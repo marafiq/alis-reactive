@@ -1486,9 +1486,10 @@
         },
         {
           "id": "controls",
-          "kind": "native",
+          "kind": "nativeSlice",
           "role": "the view buttons that run the directory and wing grid actions",
-          "declares": "NativeButton"
+          "declares": "NativeButton",
+          "module": "NativeComponents"
         },
         {
           "id": "handoff",
@@ -1559,7 +1560,8 @@
         {
           "id": "search",
           "kind": "nativeSlice",
-          "role": "the resident search field, a NativeTextBox"
+          "role": "the resident search field, a NativeTextBox",
+          "module": "NativeComponents"
         }
       ]
     },
