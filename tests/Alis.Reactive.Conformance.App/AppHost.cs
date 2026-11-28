@@ -245,6 +245,7 @@ internal static class AppHost
             .Add<Care.RepeatDoseOrderRules>()
             .Add<Care.ShiftPlanRules>()
             .Add<Care.LeastDoseRoundRules>()
+            .Add<Care.ServiceChargeApprovalRules>()
             .Add<Care.RoundValidator>()
             .Add<Care.WardRoundDoseRules>()
             .Add<Care.VisitorPassRules>()

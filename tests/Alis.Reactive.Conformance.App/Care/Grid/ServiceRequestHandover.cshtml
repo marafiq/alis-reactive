@@ -1,0 +1,54 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Grids
+@model ServiceRequestHandover
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Incoming service handover";
+    var plan = Html.ReactivePlan<ServiceRequestHandover>();
+    var columns = FusionGridColumns.Of<ServiceRequest>();
+}
+<h1>Incoming service handover</h1>
+<a href="@CarePages.ServiceExceptions">Resident service requests</a>
+@(Html.FusionGrid(plan, "service-requests", Model.Requests, build => build
+    .Columns(new List<GridColumn>
+    {
+        new() { Field = columns.Field(r => r.Reference), HeaderText = "Reference", IsPrimaryKey = true },
+        new() { Field = columns.Field(r => r.Service), HeaderText = "Service" },
+        new() { Field = columns.Field(r => r.AssignedTo), HeaderText = "Owner" },
+        new() { Field = columns.Field(r => r.Status), HeaderText = "Status" },
+    })))
+<p>Ready at handover receipt: <output id="at-handover">No handover received</output></p>
+<fieldset id="handover-delivery">
+    <legend>Handover delivery</legend>
+    <button type="button" @Html.Raises(plan, ServiceQueueEvents.ApplyHandover)>Apply handover</button>
+    <button type="button" @Html.Raises(plan, ServiceQueueEvents.ReceiveChanges)>Receive handover changes</button>
+</fieldset>
+@{
+    var pharmacyCover = new ServiceRequest("RX-11", "Medication", "Pharmacy runner", "Ready");
+    var mealDelivery = new ServiceRequest("ML-66", "Meal delivery", "Kitchen", "Ready");
+    var duplicate = Model.Requests.Single(r => r.Reference == "CB-33");
+    Html.On(plan, trigger => trigger.CustomEvent(ServiceQueueEvents.ApplyHandover, pipeline =>
+    {
+        var queue = pipeline.Component<FusionGrid>("service-requests");
+        pipeline.Element("handover-delivery").Hide();
+        queue.BatchUpdate<ServiceRequest>(new FusionGrid.RowChanges<ServiceRequest>
+        {
+            AddedRecords = [mealDelivery], ChangedRecords = [pharmacyCover], DeletedRecords = [duplicate],
+        });
+        pipeline.Element("at-handover").Text.Set(queue.DataSource<ServiceRequest>().Count(r => r.Status == "Ready"));
+    }));
+    Html.On(plan, trigger => trigger.CustomEvent(ServiceQueueEvents.ReceiveChanges, pipeline =>
+    {
+        var queue = pipeline.Component<FusionGrid>("service-requests");
+        pipeline.Element("handover-delivery").Hide();
+        queue.BatchAsyncUpdate<ServiceRequest>(new FusionGrid.RowChanges<ServiceRequest> { AddedRecords = [mealDelivery] });
+        queue.BatchAsyncUpdate<ServiceRequest>(new FusionGrid.RowChanges<ServiceRequest> { ChangedRecords = [pharmacyCover], DeletedRecords = [duplicate] });
+        pipeline.Element("at-handover").Text.Set(queue.DataSource<ServiceRequest>().Count(r => r.Status == "Ready"));
+    }));
+}
+@Html.RenderPlan(plan)

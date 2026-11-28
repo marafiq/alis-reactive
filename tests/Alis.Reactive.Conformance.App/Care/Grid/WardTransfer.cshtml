@@ -1,0 +1,62 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Alis.Reactive.ValuesAndSources
+@using Syncfusion.EJ2.Grids
+@model GridWardTransfer
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Ward transfers";
+    var plan = Html.ReactivePlan<GridWardTransfer>();
+    var fields = FusionGridColumns.Of<WardTransferResident>();
+    var wards = new[]
+    {
+        (Name: "Cedar", Id: "cedar-roster", Target: "birch-roster", Residents: Model.Cedar),
+        (Name: "Birch", Id: "birch-roster", Target: "cedar-roster", Residents: Model.Birch),
+    };
+}
+<article style="max-width: 70rem; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif">
+    <h1>Ward transfers</h1>
+    <nav aria-label="Care directory"><a href="@CarePages.GridDirectory">Resident directory</a></nav>
+    <p>Select a resident, then drag them onto the receiving ward. Hold Ctrl or Command while selecting to move several residents together.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem">
+        @foreach (var ward in wards)
+        {
+            <section aria-label="@ward.Name ward">
+                <h2>@ward.Name ward</h2>
+                @(Html.FusionGrid(plan, ward.Id, ward.Residents, build => build
+                    .AllowRowDragAndDrop(true)
+                    .RowDropSettings(new GridRowDropSettings { TargetID = ward.Target })
+                    .SelectionSettings(new GridSelectionSettings { Type = SelectionType.Multiple, Mode = SelectionMode.Row })
+                    .Columns(new List<GridColumn>
+                    {
+                        new() { Field = fields.Field(r => r.Id), IsPrimaryKey = true, Visible = false },
+                        new() { Field = fields.Field(r => r.Name), HeaderText = "Resident" },
+                        new() { Field = fields.Field(r => r.Support), HeaderText = "Travel support" },
+                    })))
+            </section>
+        }
+    </div>
+    <section aria-labelledby="staffing-heading">
+        <h2 id="staffing-heading">Staffing review</h2>
+        <p>Check each ward’s resident count and how many need an escort for handover.</p>
+        <button type="button" @Html.Raises(plan, WardStaffing.Review)>Review staffing</button>
+        <dl>
+            <dt>Cedar</dt><dd><output id="cedar-staffing" aria-label="Cedar staffing">Awaiting review</output></dd>
+            <dt>Birch</dt><dd><output id="birch-staffing" aria-label="Birch staffing">Awaiting review</output></dd>
+        </dl>
+    </section>
+</article>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(WardStaffing.Review, pipeline =>
+    {
+        var cedar = pipeline.Component<FusionGrid>("cedar-roster").GetCurrentViewRecords<WardTransferResident>();
+        var birch = pipeline.Component<FusionGrid>("birch-roster").GetCurrentViewRecords<WardTransferResident>();
+        pipeline.Element("cedar-staffing").Text.Set(pipeline.Concat("Residents ", cedar.Count(), " · escorts ", cedar.Count(resident => resident.Support == TransferSupport.Escort)));
+        pipeline.Element("birch-staffing").Text.Set(pipeline.Concat("Residents ", birch.Count(), " · escorts ", birch.Count(resident => resident.Support == TransferSupport.Escort)));
+    }));
+}
+@Html.RenderPlan(plan)

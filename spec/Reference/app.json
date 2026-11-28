@@ -1428,6 +1428,216 @@
           "module": "Vendors"
         }
       ]
+    },
+    {
+      "id": "grid-charge-approval",
+      "area": "care",
+      "under": "bed-board",
+      "title": "Service charge approvals",
+      "user": "reviews staged edits for several resident charges and approves them together after browser and MVC validation",
+      "parts": [
+        {
+          "id": "approvalGrid",
+          "kind": "fusion",
+          "role": "EJ2 batch editing for the changes being reviewed"
+        },
+        {
+          "id": "approvalContainer",
+          "kind": "form",
+          "role": "the changes submitted and the validation summary"
+        },
+        {
+          "id": "approveCharges",
+          "kind": "endpoint",
+          "role": "the approved rows or the server validation result"
+        }
+      ]
+    },
+    {
+      "id": "grid-report-layout",
+      "area": "care",
+      "under": "bed-board",
+      "title": "Handover report layout",
+      "user": "chooses which live Grid columns are included in the staff or shared handover",
+      "parts": [
+        {
+          "id": "layoutGrid",
+          "kind": "fusion",
+          "role": "the live handover column layout"
+        },
+        {
+          "id": "reportEndpoint",
+          "kind": "endpoint",
+          "role": "the manifest of fields in the requested handover"
+        }
+      ]
+    },
+    {
+      "id": "fusion-grid-showcase",
+      "area": "care",
+      "under": "residents",
+      "title": "Resident directory and wing reviews",
+      "user": "reviews residents, their care hours and the wing groups in the directory",
+      "parts": [
+        {
+          "id": "grid",
+          "kind": "fusion",
+          "role": "the resident directory and wing review use the live FusionGrid"
+        },
+        {
+          "id": "controls",
+          "kind": "native",
+          "role": "the view buttons that run the directory and wing grid actions",
+          "declares": "NativeButton"
+        },
+        {
+          "id": "handoff",
+          "kind": "endpoint",
+          "role": "the directory handoff receipt for the current page and sort"
+        }
+      ]
+    },
+    {
+      "id": "remote-resident-directory",
+      "area": "care",
+      "under": "residents",
+      "title": "Resident directory",
+      "user": "finds residents across rooms by paging or sorting a directory served one page at a time",
+      "parts": [
+        {
+          "id": "directoryGrid",
+          "kind": "fusion",
+          "role": "the resident directory, a FusionGrid with paging and sorting"
+        },
+        {
+          "id": "directoryPage",
+          "kind": "endpoint",
+          "role": "the directory page matching the requested offset, page size and sort"
+        }
+      ]
+    },
+    {
+      "id": "grid-columns",
+      "area": "care",
+      "under": "residents",
+      "title": "Morning care schedule",
+      "user": "puts rooms or residents first for rounds and chooses whether handover shows the care partner",
+      "parts": [
+        {
+          "id": "scheduleGrid",
+          "kind": "fusion",
+          "role": "the morning round's FusionGrid of scheduled visits"
+        }
+      ]
+    },
+    {
+      "id": "ward-transfer",
+      "area": "care",
+      "under": "bed-board",
+      "title": "Ward transfer",
+      "user": "plans moves between wards and reviews resident and escort counts before handover",
+      "parts": [
+        {
+          "id": "wardRosters",
+          "kind": "fusion",
+          "role": "the two FusionGrid ward rosters with row selection and cross-grid drag and drop"
+        }
+      ]
+    },
+    {
+      "id": "large-census",
+      "area": "care",
+      "under": "bed-board",
+      "title": "Resident census",
+      "user": "finds a resident across communities and reads their evening handover",
+      "parts": [
+        {
+          "id": "grid",
+          "kind": "fusion",
+          "role": "the virtual resident census, a FusionGrid whose selected record supplies handover instructions"
+        },
+        {
+          "id": "search",
+          "kind": "nativeSlice",
+          "role": "the resident search field, a NativeTextBox"
+        }
+      ]
+    },
+    {
+      "id": "grid-bulk-actions",
+      "area": "care",
+      "under": "residents",
+      "title": "Transport manifests",
+      "user": "selects upcoming transport bookings across pages and prepares a driver manifest",
+      "parts": [
+        {
+          "id": "transportGrid",
+          "kind": "fusion",
+          "role": "the local paged FusionGrid of eligible bookings with a stable booking key and checkbox selection"
+        },
+        {
+          "id": "transportManifest",
+          "kind": "endpoint",
+          "role": "the transport endpoints that resolve selected booking IDs to passengers for review and store each prepared manifest in this world"
+        }
+      ]
+    },
+    {
+      "id": "grid-cell-review",
+      "area": "care",
+      "under": "residents",
+      "title": "Visit handover",
+      "user": "marks visits in a care schedule and previews the handover for the selected visits",
+      "parts": [
+        {
+          "id": "schedule",
+          "kind": "fusion",
+          "role": "the FusionGrid of residents and their scheduled visits"
+        },
+        {
+          "id": "handover",
+          "kind": "endpoint",
+          "role": "the handover preview for visits selected in the schedule"
+        }
+      ]
+    },
+    {
+      "id": "grid-query-tools",
+      "area": "care",
+      "under": "residents",
+      "title": "Service visit register",
+      "user": "reviews the nursing workload across pages and groups the staffing breakdown by ward and service",
+      "parts": [
+        {
+          "id": "visits",
+          "kind": "fusion",
+          "role": "the paged FusionGrid of individual visits and its filtered workload"
+        },
+        {
+          "id": "staffing",
+          "kind": "fusion",
+          "role": "the grouped FusionGrid of staff visits by ward and service"
+        }
+      ]
+    },
+    {
+      "id": "grid-live-editing",
+      "area": "care",
+      "under": "residents",
+      "title": "Resident service exceptions",
+      "user": "manages resident service requests and hands the updated queue to dispatch",
+      "parts": [
+        {
+          "id": "grid",
+          "kind": "fusion",
+          "role": "the FusionGrid of resident service requests"
+        },
+        {
+          "id": "handover",
+          "kind": "fusion",
+          "role": "the FusionGrid that receives the service handover on a fresh roster"
+        }
+      ]
     }
   ],
   "placements": [
@@ -5040,6 +5250,706 @@
       ]
     },
     {
+      "feature": "M21.F23",
+      "for": "M21.X221",
+      "index": 0,
+      "screen": "fusion-grid-showcase",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid",
+        "controls"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X222",
+      "index": 0,
+      "screen": "fusion-grid-showcase",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid",
+        "controls"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X223",
+      "index": 0,
+      "screen": "fusion-grid-showcase",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid",
+        "controls"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X224",
+      "index": 0,
+      "screen": "fusion-grid-showcase",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid",
+        "controls"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X271",
+      "index": 0,
+      "screen": "grid-charge-approval",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "approvalGrid",
+        "approvalContainer",
+        "approveCharges"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X272",
+      "index": 0,
+      "screen": "grid-charge-approval",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "approvalGrid",
+        "approvalContainer",
+        "approveCharges"
+      ],
+      "harness": [
+        "seed",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Composition.tla:Answer",
+          "on": "the service charge corrections endpoint"
+        }
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X261",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid",
+        "billingEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X41000",
+      "index": 0,
+      "screen": "remote-resident-directory",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "directoryGrid",
+        "directoryPage"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X212",
+      "index": 0,
+      "screen": "remote-resident-directory",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "directoryGrid",
+        "directoryPage"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X241",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X242",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X243",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X231",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X232",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X251",
+      "index": 0,
+      "screen": "grid-columns",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "scheduleGrid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X252",
+      "index": 0,
+      "screen": "grid-columns",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "scheduleGrid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X281",
+      "index": 0,
+      "screen": "ward-transfer",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "wardRosters"
+      ],
+      "harness": []
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X282",
+      "index": 0,
+      "screen": "ward-transfer",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "wardRosters"
+      ],
+      "harness": []
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X291",
+      "index": 0,
+      "screen": "large-census",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X292",
+      "index": 0,
+      "screen": "large-census",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid",
+        "search"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X311",
+      "index": 0,
+      "screen": "grid-bulk-actions",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "transportGrid",
+        "transportManifest"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X312",
+      "index": 0,
+      "screen": "grid-bulk-actions",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "transportGrid",
+        "transportManifest"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X313",
+      "index": 0,
+      "screen": "grid-bulk-actions",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "transportGrid",
+        "transportManifest"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X314",
+      "index": 0,
+      "screen": "grid-bulk-actions",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "transportGrid",
+        "transportManifest"
+      ],
+      "harness": [
+        "seed",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Composition.tla:Answer",
+          "on": "the transport manifests endpoint"
+        }
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X18301",
+      "index": 0,
+      "screen": "grid-report-layout",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "layoutGrid",
+        "reportEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X18302",
+      "index": 0,
+      "screen": "grid-report-layout",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "layoutGrid",
+        "reportEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X18303",
+      "index": 0,
+      "screen": "grid-report-layout",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "layoutGrid",
+        "reportEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X321",
+      "index": 0,
+      "screen": "grid-cell-review",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "schedule",
+        "handover"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X322",
+      "index": 0,
+      "screen": "grid-cell-review",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "schedule",
+        "handover"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X323",
+      "index": 0,
+      "screen": "grid-cell-review",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "schedule",
+        "handover"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X18201",
+      "index": 0,
+      "screen": "grid-query-tools",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "visits"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X18202",
+      "index": 0,
+      "screen": "grid-query-tools",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "visits"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X18203",
+      "index": 0,
+      "screen": "grid-query-tools",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "staffing"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X18101",
+      "index": 0,
+      "screen": "grid-live-editing",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X18102",
+      "index": 0,
+      "screen": "grid-live-editing",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X18103",
+      "index": 0,
+      "screen": "grid-live-editing",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X18104",
+      "index": 0,
+      "screen": "grid-live-editing",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X18105",
+      "index": 0,
+      "screen": "grid-live-editing",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X18106",
+      "index": 0,
+      "screen": "grid-live-editing",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid",
+        "handover"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X18107",
+      "index": 0,
+      "screen": "grid-live-editing",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid",
+        "handover"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X41001",
+      "index": 0,
+      "screen": "grid-cell-review",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "schedule",
+        "handover"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X41002",
+      "index": 0,
+      "screen": "grid-cell-review",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "schedule",
+        "handover"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X41003",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X41004",
+      "index": 0,
+      "screen": "fusion-grid-showcase",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid",
+        "controls",
+        "handoff"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M21.F28",
       "for": "M21.X509",
       "index": 0,
@@ -5374,6 +6284,75 @@
       ],
       "harness": [
         "seed"
+      ]
+    },
+    {
+      "feature": "M21.F42",
+      "for": "M21.X42000",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "smartPaste",
+        "clinicalEndpoint"
+      ],
+      "harness": [
+        "seed",
+        "clipboard",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "clipboard",
+          "action": null,
+          "on": "the copied referral note"
+        },
+        {
+          "verb": "gate",
+          "action": "Composition.tla:Answer",
+          "on": "POST /intake/smart-paste"
+        }
+      ]
+    },
+    {
+      "feature": "M21.F42",
+      "for": "M21.X42001",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "smartPaste"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F42",
+      "for": "M21.X42002",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "smartPaste",
+        "clinicalEndpoint"
+      ],
+      "harness": [
+        "seed",
+        "clipboard"
+      ],
+      "held": [
+        {
+          "verb": "clipboard",
+          "action": null,
+          "on": "the copied referral note"
+        }
       ]
     },
     {

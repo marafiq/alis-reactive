@@ -1,0 +1,97 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Declarations
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Alis.Reactive.ValuesAndSources
+@using Syncfusion.EJ2.Grids
+@model TransportManifestDesk
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Transport manifests";
+    var plan = Html.ReactivePlan<TransportManifestDesk>();
+    var columns = FusionGridColumns.Of<TransportBooking>();
+    const string gridId = "transport-bookings";
+}
+<article class="transport-desk">
+    <header>
+        <h1>Transport manifests</h1>
+        <nav aria-label="Care directory"><a href="@CarePages.GridDirectory">Resident directory</a></nav>
+        <p>Choose the passengers for the next pickup. The header checkbox adds matching bookings across every page. Earlier picks stay selected when you filter.</p>
+    </header>
+    <section id="booking-roster" aria-label="Upcoming bookings">
+        <h2>Upcoming bookings</h2>
+        <div class="trip-actions">
+            <button type="button" @Html.Raises(plan, TransportManifestDesk.AllTrips)>All trips</button>
+            <button type="button" @Html.Raises(plan, TransportManifestDesk.Clinic)>Clinic trips</button>
+        </div>
+        @(Html.FusionGrid(plan, gridId, Model.Bookings, build => build
+            .AllowPaging(true).PageSettings(new GridPageSettings { PageSize = 2 })
+            .AllowFiltering(true).FilterSettings(new GridFilterSettings { Type = Syncfusion.EJ2.Grids.FilterType.Menu })
+            .SelectionSettings(new GridSelectionSettings { Type = SelectionType.Multiple, PersistSelection = true, CheckboxOnly = true })
+            .Columns(new List<GridColumn>
+            {
+                new() { Type = "checkbox", Width = "54", TextAlign = TextAlign.Center, AllowFiltering = false },
+                new() { Field = columns.Field(booking => booking.BookingId), IsPrimaryKey = true, Visible = false },
+                new() { Field = columns.Field(booking => booking.Passenger), HeaderText = "Passenger" },
+                new() { Field = columns.Field(booking => booking.Destination), HeaderText = "Destination" },
+                new() { Field = columns.Field(booking => booking.Departure), HeaderText = "Pickup" },
+            })))
+    </section>
+    <section aria-labelledby="passenger-list">
+        <h2 id="passenger-list">Last passenger review</h2>
+        <p id="passengers" aria-live="polite">Review your selection to see the passengers.</p>
+        <div class="trip-actions">
+            <button type="button" @Html.Raises(plan, TransportManifestDesk.Review)>Review passengers</button>
+            <button type="button" class="prepare" @Html.Raises(plan, TransportManifestDesk.Prepare)>Prepare manifest</button>
+        </div>
+    </section>
+    <section aria-labelledby="last-manifest">
+        <h2 id="last-manifest">Latest driver manifest</h2>
+        <p id="manifest" aria-live="polite">@Model.LatestManifest</p>
+    </section>
+</article>
+<style>
+    .transport-desk { max-width: 64rem; margin: 2.5rem auto; padding: 0 1rem; color: #223b40; font: 1rem/1.5 system-ui, sans-serif; }
+    .transport-desk header { max-width: 46rem; }
+    .transport-desk h1 { margin: 0; font: 600 clamp(2rem, 6vw, 3.3rem)/1.1 Georgia, serif; }
+    .transport-desk h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+    .transport-desk section { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid #c4d3d1; }
+    .transport-desk .trip-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .7rem 0; }
+    .trip-actions button { padding: .5rem .85rem; background: #fff; color: #214c49; border: 1px solid #72968e; border-radius: .35rem; font: inherit; cursor: pointer; }
+    .trip-actions .prepare { background: #19584e; color: #fff; }
+</style>
+@{
+    TypedSource<IReadOnlyList<string>> SelectedIds(Pipeline<TransportManifestDesk> pipeline) =>
+        pipeline.Component<FusionGrid>(gridId).GetSelectedRecords<TransportBooking>().Select(booking => booking.BookingId);
+
+    Html.On(plan, trigger => trigger
+        .CustomEvent(TransportManifestDesk.Clinic, pipeline =>
+            pipeline.Component<FusionGrid>(gridId).FilterByColumn(Field.Of((TransportBooking booking) => booking.Destination), FusionGrid.FilterOperator.Equal, "Clinic"))
+        .CustomEvent(TransportManifestDesk.AllTrips, pipeline => pipeline.Component<FusionGrid>(gridId).ClearFiltering())
+        .CustomEvent(TransportManifestDesk.Review, pipeline => pipeline
+            .Post<TransportBookingSelection>(TransportManifestDesk.ReviewEndpoint, request => request.Json(body => body.Set(r => r.BookingIds, SelectedIds(pipeline))))
+            .OnSuccess(Content.Text, (review, pipeline) => pipeline.Element("passengers").Text.Set(review.Body)))
+        .CustomEvent(TransportManifestDesk.Prepare, HandlerPolicy.Skip, pipeline =>
+        {
+            var ids = SelectedIds(pipeline);
+            pipeline.When(ids.Count().Gt(0))
+                .Then(pipeline => pipeline
+                    .Post<TransportBookingSelection>(CareEndpoints.PrepareTransportManifest, request => request.Json(body => body.Set(r => r.BookingIds, ids)))
+                    .Busy("booking-roster")
+                    .WhileLoading(pipeline => pipeline.Element("booking-roster").Hide())
+                    .OnSuccess(Content.Text, (prepared, pipeline) =>
+                    {
+                        pipeline.Element("manifest").Text.Set(prepared.Body);
+                        pipeline.Component<FusionGrid>(gridId).ClearSelection();
+                        pipeline.Element("passengers").Text.Set("Review your next selection to see the passengers.");
+                    })
+                    .Finally(pipeline => pipeline.Element("booking-roster").Show()))
+                .Else(pipeline => pipeline.Element("passengers").Text.Set("Select a booking before preparing a manifest."));
+        }));
+}
+@Html.RenderPlan(plan)

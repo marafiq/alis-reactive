@@ -4,6 +4,8 @@ public static partial class CarePages
 {
     private const string BedBoard = Area + "bed-board/";
 
+    public const string EveningHandoff = BedBoard + "evening-handoff";
+
     public const string BedActions = BedBoard + "bed-actions";
 
     public const string StatusCorrections = BedBoard + "status-corrections";

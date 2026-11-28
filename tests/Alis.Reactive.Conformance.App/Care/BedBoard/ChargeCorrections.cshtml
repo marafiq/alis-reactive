@@ -1,4 +1,5 @@
 @using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
 @using Alis.Reactive.Fusion.FusionComponents
 @using Alis.Reactive.RequestsAndResponses
 @using Alis.Reactive.RenderingAndDelivery
@@ -12,6 +13,11 @@
     var columns = FusionGridColumns.Of<CorrectedCharge>();
 }
 <h1>Charge corrections</h1>
+<p>Double-click a date or amount to edit it. Press Enter to keep the edit in the grid. When the rows are ready, choose Save corrections to send the batch.</p>
+<nav aria-label="Care directory">
+    <a href="@CarePages.GridDirectory">Resident directory</a>
+    <a href="@CarePages.GridChargeApproval">Review staged service charges</a>
+</nav>
 @(Html.FusionGrid(plan, "charge-corrections", Model.Charges, build => build
     .EditSettings(new GridEditSettings { AllowEditing = true, Mode = EditMode.Batch, ShowConfirmDialog = false })
     .Columns(new List<GridColumn>

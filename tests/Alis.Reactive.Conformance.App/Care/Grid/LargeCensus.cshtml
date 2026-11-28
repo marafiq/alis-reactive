@@ -1,0 +1,52 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Grids
+@model LargeCensus
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Resident census";
+    var plan = Html.ReactivePlan<LargeCensus>();
+    var columns = FusionGridColumns.Of<ResidentCensusRow>();
+    const string census = "resident-census";
+}
+<link rel="stylesheet" href="~/grid-showcase.css" asp-append-version="true">
+<section class="grid-showcase">
+<header>
+    <h1>Resident census</h1>
+    <nav aria-label="Care directory"><a href="@CarePages.GridDirectory">Resident directory</a></nav>
+</header>
+<p>@Model.Residents.Count.ToString("N0") residents across six communities. Select a resident to read their evening handover.</p>
+@using (Html.BeginRequestContainer(plan, "census-search"))
+{
+    @(Html.InputField(plan, m => m.SearchText, options => options.Label("Name or census number")).NativeTextBox())
+    <button type="button" @Html.Raises(plan, CensusDeskActions.Find)>Find resident</button>
+}
+<p>Inside the grid, press Ctrl+End to reach the last resident.</p>
+@(Html.FusionGrid(plan, census, Model.Residents, grid => grid
+    .EnableVirtualization(true)
+    .Height("360")
+    .PageSettings(new GridPageSettings { PageSize = 60 })
+    .Columns(new List<GridColumn>
+    {
+        new() { Field = columns.Field(r => r.CensusNumber), HeaderText = "Census number", IsPrimaryKey = true },
+        new() { Field = columns.Field(r => r.Community), HeaderText = "Community" },
+        new() { Field = columns.Field(r => r.Room), HeaderText = "Room" },
+        new() { Field = columns.Field(r => r.Resident), HeaderText = "Resident" },
+    }))
+    .Reactive(grid => grid.RowSelected<ResidentCensusRow>(), (selected, pipeline) =>
+        pipeline.Element("handover").Text.Set(selected.Data.Read(r => r.Handover))))
+<h2>Evening handover</h2>
+<output id="handover" aria-label="Evening handover">Select a resident for their handover.</output>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(CensusDeskActions.Find, pipeline =>
+    {
+        pipeline.Element("handover").Text.Set("Select a resident for their handover.");
+        pipeline.Component<FusionGrid>(census).Search(pipeline.Input(m => m.SearchText).Component<NativeTextBox>().Value);
+    }));
+}
+</section>
+@Html.RenderPlan(plan)

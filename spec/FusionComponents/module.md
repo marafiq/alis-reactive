@@ -321,18 +321,72 @@ Each name is gate 2's; each door is the capability it carries.
 - `M21.N23` kept: `FusionGrid`: `DataSource<TRow>()` and `Page<TRow>()` (`dataSource`, CS0111), `Refresh`, the paging,
   sorting, filtering, searching and grouping methods, the column methods (`ShowColumns` and `HideColumns` by field,
   `AutoFitColumns` with and without a field, `ReorderColumns`, `GetColumnByField` returning a `FusionGrid.Column`,
-  `RefreshHeader`, `OpenColumnChooser`), selection, editing (`AddRecord` with and without an index, `UpdateRow`,
+  `GetColumnIndexByField`, `ReorderColumnByIndex`, `GetVisibleColumns` returning live `Column` objects,
+  `RefreshHeader`, `OpenColumnChooser`), selection including `SelectCellsByRange` with two zero-based coordinates,
+  `GetSelectedRowCellIndexes` returning row and column positions, and `ClearCellSelection` retaining selected rows
+  (M21.X321 and M21.X322, `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3036`, `:3391`, `:3985`,
+  `@syncfusion/ej2-grids/src/grid/base/interface.d.ts:1019`, `:1026`), editing (`AddRecord` with and without an index, `UpdateRow`,
   `SetRowData`, `SetCellValue`, `EditCell`, `UpdateCell`, `SaveCell`, `GetBatchChanges<TRow>()` returning a
   `FusionGrid.BatchChanges<TRow>`, `StartEdit`, `EndEdit`, `CloseEdit`, `DeleteRecord`), `ExcelExport`, `CsvExport` and
   `PdfExport` as `MethodAsync`, and `Print`; ten events and their payloads, nested in `FusionGrid` under EJ2's names;
   `FusionGrid.SortDirection` and `FusionGrid.FilterOperator` with System.Text.Json's string enum converter; the render
   helper `Html.FusionGrid(plan, id, build => ..)` and `Html.FusionGrid(plan, id, rows, build => ..)`, which hands EJ2
   the rows by M21.D1; `FusionGridColumns.Of<TRow>().Field(..)`; `FusionGridEditTemplates` and its dialog form; and
-  `FusionGridValidation.From<TRow>(rules).Field(..)`, a column's rules from the validator (N16.2). It replaces main's
+  the planned projection of a validator into column rules (N16.2, the five open validator cases). It replaces main's
   twenty-two files (`Alis.Reactive.Fusion/Components/FusionGrid/` at 623dd4a27), whose doors carry their verdicts in
   `spec/FusionComponents/features.json`. Each JavaScript name is EJ2 33.1.47's public member
   (`@syncfusion/ej2-grids/src/grid/base/grid.d.ts:1558`, `:3067`, `:3076`, `:3479`, `:3565`, `:3687`, `:3849`, `:3859`,
   `:3870`).
+  The visit handover can mark nonadjacent cells with `SelectCells`, keep an existing mark with `SelectCell`,
+  toggle a mark explicitly and clear the selected resident with `ClearRowSelection`. On a keyed roster
+  `PinRows` and `UnpinRows` apply and clear EJ2’s visible emphasis on the selected residents.
+  The [Grid coverage record](audit/grid-coverage.md) links each care task to the vendor operation.
+  A separate handoff button reads the current page, page size and sort descriptors from the live Grid and sends
+  their values with the request. A filtered directory reads the live search key before offering another page
+  (M21.X41004).
+  The directory awaits `GoToPageAsync`, `SortColumnAsync` and `SearchAsync` before reading the rows on
+  the visible page (M21.X221–X223). The grouped directory calls `GroupCollapseAll` and `GroupExpandAll`
+  on its live grid (M21.X224). The pinned methods are public in
+  `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3194`, `:3226`, `:3412`, `:3897` and `:3903`.
+  A handoff selects nonadjacent rows in Multiple mode and toggles a repeated selection in Single mode
+  (M21.X231 and M21.X232, `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3359`, `:3367`). It reads the
+  selected list with `GetSelectedRecords<TRow>()`. The single-row event hands over one row and the bulk
+  event supplies the array (`@syncfusion/ej2-grids/src/grid/actions/selection.js:364`, `:485`).
+  The morning schedule reads each field's current index before moving it and counts the visible columns
+  after hide or show (M21.X251 and M21.X252, `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:2478`,
+  `:2884`, `:3627`).
+  In M21.X311–M21.X314 the transport desk renders a local collection with a primary key, multiple checkbox selection
+  and persistence. Checking the header adds every matching booking across pages, retaining earlier selections
+  outside an active filter. For this local roster, unchecking the unfiltered header clears every selection.
+  EJ2 builds the checkboxes in `@syncfusion/ej2-grids/src/grid/renderer/header-cell-renderer.js:107` and
+  `@syncfusion/ej2-grids/src/grid/renderer/cell-renderer.js:212`. The selection module keys rows at
+  `@syncfusion/ej2-grids/src/grid/actions/selection.js:2775`, reads filtered data at `:2872` and fills the
+  persistent collection at `:3077`. `GetSelectedRecords<TRow>()` reads that collection at `:4182`. The view projects
+  each record's booking ID into the manifest POST and calls `ClearSelection()` after the server prepares it.
+  Preparing a manifest uses `HandlerPolicy.Skip` while that request is in flight (Lanes.tla, SkippedTriggerStartsNothing).
+  Remote data and externally paged results take a different branch at `:3105`. A header or range selection gives
+  `rowSelected.data` a collection at `:485`. Its single-row declaration does not cover that payload.
+  The handover layout moves a column by its live UID and refreshes its changed header and visibility. It reads the
+  total and hidden columns for the layout and posts the visible field list (M21.X18301–M21.X18303).
+  The public methods are `GetColumns`, `GetColumnByUid`, `GetColumnIndexByUid`, `GetUidByColumnField`,
+  `GetColumnFieldNames`, `RefreshColumns` and `GetHiddenColumns`
+  (`@syncfusion/ej2-grids/src/grid/base/grid.d.ts:2429`, `:2893`, `:2908`, `:2916`, `:2937`, `:3839`, `:4115`).
+  The Grid falls back to the start coordinate when `SelectCellsByRange` omits its end. After selecting the Oak range,
+  the Pine shortcut selects one visit whose row and column reach MVC (M21.X323,
+  `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3391`, `@syncfusion/ej2-grids/src/grid/actions/selection.js:1106`).
+  On the visit register, `ClearSortingAsync`, `FilterByColumnAsync` on a text field, `ClearFilteringAsync`,
+  `GroupColumnAsync`, `UngroupColumnAsync` and `ClearGroupingAsync` await EJ2's Promise before the next read
+  (D11.3). `GetFilteredLocalRecords<TRow>()` reads the synchronous array for an ungrouped local source, across
+  pages. With neither a filter nor a search EJ2 returns an empty array. Grouped queries can yield group objects
+  and the remote DataManager path can return a Promise. The seven vendor members are in
+  `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3273`, `:3321`, `:3341`, `:3891`, `:3945`, `:3924` and `:4090`.
+  The local service queue awaits `AddRecordAsync` with row data and with row and index,
+  `DeleteRecordAsync` for the selection or a key field and record, `UpdateRowAsync` by position, and `EndEditAsync`
+  on an active inline editor. A text primary key identifies a row for `SetRowDataAsync` and a text cell for
+  `SetCellValueAsync` with the delay. The two batch calls take added, changed and deleted rows:
+  `BatchUpdate` starts the change now and `BatchAsyncUpdate` queues it. Both return void.
+  (`@syncfusion/ej2-grids/src/grid/base/grid.d.ts:2711`, `:2760`, `:3441`, `:3464`, `:3491`, `:3559`, `:4212`, `:4219`;
+  `@syncfusion/ej2-grids/src/grid/base/type.d.ts:39`).
 - `M21.N24` kept: `FusionInPlaceEditor<TValue>`, TValue the type of the member it binds: `Value` (`value`), a
   `Property<TValue>` whose type argument admits null (M21.X404); `Disabled` and `EnableEditMode`, a `Property<bool>`
   each; `Save`; `Element.ClassList.Add` and `Remove`; `BeginEdit`, `EndEdit`, `Change`, `ActionBegin`, `ActionSuccess`,
@@ -538,6 +592,10 @@ Each name is gate 2's; each door is the capability it carries.
   `spec/FusionComponents/features.json`. Each JavaScript name is EJ2 33.1.47's public member
   (`@syncfusion/ej2-buttons/src/button/button.d.ts:64`, `:176`, `:184`,
   `@syncfusion/ej2-buttons/src/smart-paste-button/smart-paste-button.d.ts:16`, `:23`).
+  On the referral intake, staff can pause assisted entry and activate it again after verifying the patient.
+  Live button settings change the caption, direction, styling and icon for the bedside workstation.
+  The referral review uses the toggle state and refreshes the button after staff acknowledge the entry.
+  The [Smart Paste coverage record](audit/smartpastebutton-coverage.md) identifies the typed operations and host evidence.
 - `M21.N43` kept: `FusionSmartTextArea`: `Value` as `Property<string?>` (M21.X604), `FocusIn`, `Change`,
   `BeforeSuggestionInsert` and `AfterSuggestionInsert`, with `IInputComponent.Input` committed by `Change` (M7.N3); the
   payloads `FusionSmartTextArea.ChangedEventArgs` (`Value`, `PreviousValue`, `IsInteracted`),
@@ -687,8 +745,14 @@ features they give.
   (`Alis.Reactive.Fusion/Components/FusionMultiSelect/FusionMultiSelectReactiveExtensions.cs:31-32` at 623dd4a27); the
   rendered component's `Reactive(event, pipeline)` (M12.N3) knows its id, so the slice needs no builder extension.
 - An export is awaited (M21.X201). Both lines drop the promise `excelExport`, `csvExport` and `pdfExport` return
-  (`@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3849`, `:3859`, `:3870`), so a step after an export runs before
-  its file is written; the rewrite declares them `MethodAsync` (D11.3, B15).
+  (`@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3849`, `:3859`, `:3870`), and the rewrite declares them `MethodAsync` (D11.3, B15). The status at the instant each download starts remains open (M21.X201).
+- The evening handoff downloads `Export.xlsx`, `Export.csv` and `Export.pdf` (M21.X241, M21.X242 and M21.X243).
+  Each call uses `MethodAsync`, so the step after the Grid's public promise resolves reports “Export command finished.”
+  In the Excel path `Workbook.save` starts the ZIP archive's save and returns before compression finishes
+  (`@syncfusion/ej2-excel-export/src/workbook.js:1154-1157`). CSV dispatches its download link's click in
+  `@syncfusion/ej2-excel-export/src/csv-helper.js:191`; PDF saves the named file in
+  `@syncfusion/ej2-grids/src/grid/actions/pdf-export.js:233`. A synchronous declaration stops the pipeline at the
+  returned promise under D11.3, leaving the status at “Exporting.”
 - A column's rule is checked by its editor or refused (M21.X203). Both lines drop a conditional rule and a rule the
   column validator has no key for where the view renders
   (`Alis.Reactive.Fusion/Components/FusionGrid/FusionGridValidation.cs:112` at 65fdf118d); the rewrite refuses it
@@ -701,6 +765,19 @@ features they give.
 - A column checks an email or a URL as the server does (M21.X205). Main gives a column EJ2's own email and url rules
   (`@syncfusion/ej2-inputs/src/form-validator/form-validator.js:29-32`); the rewrite writes the validator's own
   patterns (`Alis.Reactive/PlanModel/Validation/BrowserRule.cs:62` at 65fdf118d).
+- Ward transfer uses the Grid builder's row selection, row drag and reciprocal drop targets
+  (`@syncfusion/ej2-grids/src/grid/base/grid.d.ts:1362`, `:1368`). The selected residents leave the source roster
+  and enter the other ward (M21.X281). Reviewing staffing reads each grid's current records through
+  `GetCurrentViewRecords<TRow>()` and counts the residents who need an escort after the move (M21.X282).
+- A virtual census enables row virtualization and fixes the height (M21.X291,
+  `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:1187`, `:1458`). Keyboard navigation brings the resident at the
+  far end into view. Search and selection open the named resident's handover
+  (M21.X292, `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:1832`, `:3401`).
+- A charge approval passes the Grid's staged changes to a typed request container
+  (M21.X271 and M21.X272, `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3565`). The row validator checks each
+  correction. Billing checks the combined limit and leaves the staged rows available to correct when it declines.
+  The `BeforeBatchSave` handler cancels the Grid's own commit and dispatches the validated request
+  (`@syncfusion/ej2-grids/src/grid/actions/batch-edit.js:304-342`).
 - An enum argument is written as the vendor reads it (M21.X207, `@syncfusion/ej2-grids/src/grid/base/enum.d.ts:40`).
 - A Kanban dialog's action is typed (M21.X301). The redesign's `OpenDialog` takes text
   (`Alis.Reactive.Fusion/Components/FusionKanban/FusionKanban.cs:87` at 65fdf118d), and its sandbox keeps EJ2's `"Add"`

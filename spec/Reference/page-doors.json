@@ -2453,6 +2453,99 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F23 M21.X18101 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/LiveEditing.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X18102 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/LiveEditing.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X18103 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/LiveEditing.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X18104 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/LiveEditing.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X18105 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/LiveEditing.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X18106 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/LiveEditing.cshtml",
+      "/Care/Grid/ServiceRequestHandover.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X18107 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/LiveEditing.cshtml",
+      "/Care/Grid/ServiceRequestHandover.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X18201 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/ServiceVisitRegister.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X18202 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/ServiceVisitRegister.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X18203 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/ServiceVisitRegister.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X18301 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/HandoverReport.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X18302 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/HandoverReport.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X18303 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/HandoverReport.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F23 M21.X204 0": {
     "modules": [],
     "views": [
@@ -2492,6 +2585,223 @@
     "modules": [],
     "views": [
       "/Refusals/FusionComponents/ChargeBatch.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X212 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/RemoteResidentDirectory.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X221 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/GridDirectory.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X222 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/GridDirectory.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X223 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/GridDirectory.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X224 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/GridWings.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X231 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/ShiftHandoff.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X232 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/ShiftHandoff.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X241 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/EveningHandoff.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X242 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/EveningHandoff.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X243 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/EveningHandoff.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X251 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/ScheduleColumns.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X252 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/ScheduleColumns.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X261 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/ChargeCorrections.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X271 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/ServiceChargeApproval.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X272 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/ServiceChargeApproval.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X281 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/WardTransfer.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X282 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/WardTransfer.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X291 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/LargeCensus.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X292 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/LargeCensus.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X311 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/TransportManifests.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X312 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/TransportManifests.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X313 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/TransportManifests.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X314 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/TransportManifests.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X321 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/CellReview.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X322 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/CellReview.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X323 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/CellReview.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X41000 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/RemoteResidentDirectory.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X41001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/CellReview.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X41002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/CellReview.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X41003 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/ShiftHandoff.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X41004 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/GridDirectory.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },
@@ -3168,6 +3478,30 @@
     "modules": [],
     "views": [
       "/Care/RecordContacts/RoomComfort.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F42 M21.X42000 0": {
+    "modules": [],
+    "views": [
+      "/Care/AdmissionClinical/SmartPasteReferral.cshtml",
+      "/Care/AdmissionClinical/SmartPasteReferralFields.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F42 M21.X42001 0": {
+    "modules": [],
+    "views": [
+      "/Care/AdmissionClinical/SmartPasteReferral.cshtml",
+      "/Care/AdmissionClinical/SmartPasteReferralFields.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F42 M21.X42002 0": {
+    "modules": [],
+    "views": [
+      "/Care/AdmissionClinical/SmartPasteReferral.cshtml",
+      "/Care/AdmissionClinical/SmartPasteReferralFields.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },

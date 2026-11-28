@@ -1,0 +1,77 @@
+.care-schedule {
+    max-width: 66rem;
+    margin: clamp(1rem, 5vw, 4rem) auto;
+    padding: 0 clamp(1rem, 4vw, 3rem);
+    color: #203a37;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.care-schedule header {
+    padding-left: 1.25rem;
+    border-left: .35rem solid #3c7772;
+}
+
+.care-schedule header p {
+    color: #415f5b;
+    font-weight: 600;
+}
+
+.care-schedule h1 {
+    margin: .3rem 0 2rem;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.08;
+}
+
+.care-schedule .schedule-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    padding: 1.25rem;
+    background: #eff5f2;
+    border-radius: .5rem;
+}
+
+.care-schedule fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.care-schedule legend {
+    padding: 0;
+    margin-bottom: .5rem;
+    font-weight: 650;
+}
+
+.care-schedule button {
+    padding: .5rem .75rem;
+    border: 1px solid #77938c;
+    border-radius: .3rem;
+    background: white;
+    color: #244943;
+    font: inherit;
+    cursor: pointer;
+}
+
+.care-schedule button:hover,
+.care-schedule button:focus-visible {
+    background: #dbebe3;
+}
+
+.care-schedule .schedule-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 2rem 0 .8rem;
+}
+
+.care-schedule h2 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.care-schedule output {
+    color: #415f5b;
+}

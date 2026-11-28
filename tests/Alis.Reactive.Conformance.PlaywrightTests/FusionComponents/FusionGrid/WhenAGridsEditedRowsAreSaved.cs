@@ -31,4 +31,30 @@ public sealed class WhenAGridsEditedRowsAreSaved(string host) : FusionFixture(ho
         Assert.That(nothing.PostData, Is.EqualTo("{\"changed\":[]}"));
         await Expect(unedited.Page.Locator("#saved")).ToHaveTextAsync("No charges changed");
     }
+
+    [Test]
+    [FailsFor(Promises.M21_F23.M21_X261_0)]
+    public async Task two_resident_date_corrections_are_sent_and_confirmed_together()
+    {
+        var desk = await NewWorld();
+        await desk.Page.GotoAsync(CarePages.ChargeCorrections);
+        var grid = desk.Page.GetByRole(AriaRole.Grid);
+        var editor = grid.GetByRole(AriaRole.Combobox);
+
+        await grid.GetByRole(AriaRole.Gridcell, new LocatorGetByRoleOptions { Name = "11/10/2026", Exact = true }).DblClickAsync();
+        await editor.FillAsync("11/18/2026");
+        await editor.PressAsync("Enter");
+        await Expect(grid.GetByRole(AriaRole.Gridcell, new LocatorGetByRoleOptions { Name = "11/18/2026", Exact = true })).ToBeVisibleAsync();
+
+        await Expect(editor).ToHaveValueAsync("11/11/2026");
+        await editor.FillAsync("11/20/2026");
+        await editor.PressAsync("Enter");
+        await Expect(grid.GetByRole(AriaRole.Gridcell, new LocatorGetByRoleOptions { Name = "11/20/2026", Exact = true })).ToBeVisibleAsync();
+
+        var confirmation = desk.Page.Locator("#saved");
+        await Expect(confirmation).ToHaveTextAsync("-");
+        var posted = await desk.Page.RunAndWaitForRequestAsync(() => desk.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Save corrections", Exact = true }).ClickAsync(), "**/charge-corrections/saved");
+        Assert.That(posted.PostData, Is.EqualTo("{\"changed\":[{\"residentId\":\"R-101\",\"name\":\"Ada\",\"dueOn\":\"2026-11-18\",\"amount\":12.5,\"status\":0},{\"residentId\":\"R-102\",\"name\":\"Rose\",\"dueOn\":\"2026-11-20\",\"amount\":40,\"status\":1}]}"));
+        await Expect(confirmation).ToHaveTextAsync("Saved Ada due 2026-11-18T00:00 at 12.5 Due; Saved Rose due 2026-11-20T00:00 at 40 Paid");
+    }
 }

@@ -1,0 +1,103 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Declarations
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Alis.Reactive.ValuesAndSources
+@using Syncfusion.EJ2.Grids
+@model ServiceExceptions
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Resident service exceptions";
+    var plan = Html.ReactivePlan<ServiceExceptions>();
+    var columns = FusionGridColumns.Of<ServiceRequest>();
+}
+<h1>Resident service exceptions</h1>
+<p>Double-click a status to change a dispatch decision. Select a request to close it.</p>
+@(Html.FusionGrid(plan, "service-requests", Model.Requests, build => build
+    .EditSettings(new GridEditSettings { AllowEditing = true, AllowAdding = true, AllowDeleting = true, Mode = EditMode.Normal })
+    .Columns(new List<GridColumn>
+    {
+        new() { Field = columns.Field(r => r.Reference), HeaderText = "Reference", IsPrimaryKey = true },
+        new() { Field = columns.Field(r => r.Service), HeaderText = "Service", AllowEditing = false },
+        new() { Field = columns.Field(r => r.AssignedTo), HeaderText = "Owner", AllowEditing = false },
+        new() { Field = columns.Field(r => r.Status), HeaderText = "Status", EditTemplate = FusionGridEditTemplates.Select((ServiceRequest r) => r.Status, ["Awaiting call", "On hold", "Duplicate", "Ready"]) },
+    }))
+    .Reactive(grid => grid.BeginEdit<ServiceRequest>(), (edit, pipeline) =>
+    {
+        pipeline.Element("save-decision").Show();
+        pipeline.Element("queue-actions").Hide();
+    })
+    .Reactive(grid => grid.ActionComplete<ServiceRequest>(), (action, pipeline) => pipeline
+        .When(action.RequestType.In("save", "cancel"))
+        .Then(pipeline =>
+        {
+            pipeline.Element("save-decision").Hide();
+            pipeline.Element("queue-actions").Show();
+        })))
+<p>Outstanding at last queue change: <output id="outstanding">3</output></p>
+<p>Ready at last dispatch review: <output id="ready">0</output></p>
+<p>Laundry assignment on file: <output id="filed-assignment">Check the handover preview</output></p>
+<button id="save-decision" hidden type="button" @Html.Raises(plan, ServiceQueueEvents.SaveDecision)>Save decision</button>
+<div id="queue-actions">
+    <button id="schedule-follow-ups" type="button" @Html.Raises(plan, ServiceQueueEvents.Schedule)>Schedule follow-ups</button>
+    <button type="button" @Html.Raises(plan, ServiceQueueEvents.CloseDuplicate)>Close duplicate</button>
+    <button type="button" @Html.Raises(plan, ServiceQueueEvents.CloseSelected)>Close selected</button>
+    <button type="button" @Html.Raises(plan, ServiceQueueEvents.AssignCover)>Assign pharmacy cover</button>
+    <button type="button" @Html.Raises(plan, ServiceQueueEvents.Preview)>Preview handover</button>
+    <a href="@CarePages.ServiceRequestHandover">Incoming handover</a>
+</div>
+@{
+    var pharmacyCover = new ServiceRequest("RX-11", "Medication", "Pharmacy runner", "Ready");
+    var duplicate = Model.Requests.Single(r => r.Reference == "CB-33");
+    Html.On(plan, trigger => trigger.CustomEvent(ServiceQueueEvents.Schedule, pipeline =>
+    {
+        var queue = pipeline.Component<FusionGrid>("service-requests");
+        pipeline.Element("schedule-follow-ups").Hide();
+        queue.AddRecordAsync<ServiceRequest>(new ServiceRequest("ES-44", "Escort", "Porter", "On hold"));
+        queue.AddRecordAsync<ServiceRequest>(new ServiceRequest("PH-55", "Pharmacy callback", "Pharmacist", "Awaiting call"), 2);
+        pipeline.Element("outstanding").Text.Set(queue.GetCurrentViewRecords<ServiceRequest>().Count());
+    }));
+    Html.On(plan, trigger => trigger.CustomEvent(ServiceQueueEvents.CloseDuplicate, pipeline =>
+    {
+        var queue = pipeline.Component<FusionGrid>("service-requests");
+        pipeline.When(queue.GetRowIndexByPrimaryKey<string>(duplicate.Reference).Gte(0))
+            .Then(pipeline => pipeline.Component<FusionGrid>("service-requests")
+                .DeleteRecordAsync<ServiceRequest>(Field.Of((ServiceRequest r) => r.Reference), duplicate));
+        pipeline.Element("outstanding").Text.Set(queue.GetCurrentViewRecords<ServiceRequest>().Count());
+    }));
+    Html.On(plan, trigger => trigger.CustomEvent(ServiceQueueEvents.CloseSelected, pipeline =>
+    {
+        var queue = pipeline.Component<FusionGrid>("service-requests");
+        pipeline.When(queue.GetSelectedRecords<ServiceRequest>().Any())
+            .Then(pipeline => pipeline.Component<FusionGrid>("service-requests").DeleteRecordAsync());
+        pipeline.Element("outstanding").Text.Set(queue.GetCurrentViewRecords<ServiceRequest>().Count());
+    }));
+    Html.On(plan, trigger => trigger.CustomEvent(ServiceQueueEvents.SaveDecision, pipeline =>
+    {
+        var queue = pipeline.Component<FusionGrid>("service-requests");
+        pipeline.Element("save-decision").Hide();
+        queue.EndEditAsync();
+        pipeline.Element("ready").Text.Set(queue.GetCurrentViewRecords<ServiceRequest>().Count(r => r.Status == "Ready"));
+    }));
+    Html.On(plan, trigger => trigger.CustomEvent(ServiceQueueEvents.AssignCover, pipeline =>
+    {
+        var queue = pipeline.Component<FusionGrid>("service-requests");
+        var index = queue.GetRowIndexByPrimaryKey<string>(pharmacyCover.Reference);
+        pipeline.When(index.Gte(0)).Then(pipeline => pipeline.Component<FusionGrid>("service-requests")
+            .UpdateRowAsync<ServiceRequest>(index, pharmacyCover));
+        pipeline.Element("ready").Text.Set(queue.GetCurrentViewRecords<ServiceRequest>().Count(r => r.Status == "Ready"));
+    }));
+    Html.On(plan, trigger => trigger.CustomEvent(ServiceQueueEvents.Preview, pipeline =>
+    {
+        var queue = pipeline.Component<FusionGrid>("service-requests");
+        queue.SetCellValueAsync("RX-11", Field.Of((ServiceRequest r) => r.Status), "Call after lunch", 0);
+        queue.SetRowDataAsync<ServiceRequest>("LN-22", new ServiceRequest("LN-22", "Linen delivery", "Evening porter", "Staged"));
+        pipeline.Element("filed-assignment").Text.Set(queue.GetCurrentViewRecords<ServiceRequest>()
+            .Find(r => r.Reference == "LN-22", r => r.AssignedTo).OrNull().IfNull("No laundry request"));
+    }));
+}
+@Html.RenderPlan(plan)

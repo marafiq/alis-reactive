@@ -1,0 +1,49 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Grids
+@model RemoteResidentDirectory
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Resident directory";
+    var plan = Html.ReactivePlan<RemoteResidentDirectory>();
+    var columns = FusionGridColumns.Of<DirectoryResident>();
+}
+<link rel="stylesheet" href="~/grid-showcase.css" asp-append-version="true">
+<header class="grid-showcase">
+    <h1>Resident directory</h1>
+    <p>Browse all residents and sort by name or room. Use the page controls to see more rooms.</p>
+    <nav aria-label="Care directory">
+        <a href="@CarePages.GridDirectory">Resident directory</a>
+    </nav>
+</header>
+@(Html.FusionGrid<RemoteResidentDirectory, DirectoryResident>(plan, "resident-directory", build => build
+    .AllowPaging(true)
+    .PageSettings(new GridPageSettings { PageSize = RemoteResidentDirectory.PageSize })
+    .AllowSorting(true)
+    .AllowMultiSorting(false)
+    .Columns(new List<GridColumn>
+    {
+        new() { Field = columns.Field(row => row.Resident), HeaderText = "Resident" },
+        new() { Field = columns.Field(row => row.Room), HeaderText = "Room" },
+    }))
+    .Reactive(grid => grid.DataStateChange, (state, pipeline) => pipeline
+        .Get<DirectoryPageQuery>(RemoteResidentDirectory.Residents, request => request
+            .Query(query => query.Skip, state.Skip)
+            .Query(query => query.Take, state.Take)
+            .Query(query => query.SortField, state.Sorted.Find(sort => true, sort => sort.Name))
+            .Query(query => query.Direction, state.Sorted.Find(sort => true, sort => sort.Direction)))
+        .OnSuccess<FusionGrid.DataResult<DirectoryResident>>((page, pipeline) =>
+            pipeline.Component<FusionGrid>("resident-directory").Page<DirectoryResident>().Set(page.Body))))
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline
+        .Get<DirectoryPageQuery>(RemoteResidentDirectory.Residents, request => request
+            .Query(query => query.Take, RemoteResidentDirectory.PageSize))
+        .OnSuccess<FusionGrid.DataResult<DirectoryResident>>((page, pipeline) =>
+            pipeline.Component<FusionGrid>("resident-directory").Page<DirectoryResident>().Set(page.Body))));
+}
+@Html.RenderPlan(plan)

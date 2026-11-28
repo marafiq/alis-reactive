@@ -17,6 +17,15 @@ namespace Alis.Reactive.Fusion.FusionComponents;
 [Mirrors("@syncfusion/ej2-grids", "Grid")]
 public sealed class FusionGrid : FusionComponent
 {
+    /// <summary>Gets the live pager settings.</summary>
+    public PageSettingsModel PageSettings => LiveObject<PageSettingsModel>();
+
+    /// <summary>Gets the live sort settings.</summary>
+    public SortSettingsModel SortSettings => LiveObject<SortSettingsModel>();
+
+    /// <summary>Gets the live search settings.</summary>
+    public LiveSearchSettings SearchSettings => LiveObject<LiveSearchSettings>();
+
     /// <summary>Gets the rows the grid shows.</summary>
     /// <typeparam name="TRow">The class of the rows.</typeparam>
     /// <returns>The rows.</returns>
@@ -35,6 +44,10 @@ public sealed class FusionGrid : FusionComponent
     /// <param name="pageNo">The page's number, from 1.</param>
     public void GoToPage(Arg<int> pageNo) => Method([pageNo]);
 
+    /// <summary>Moves to a page and waits for the paging action to finish.</summary>
+    /// <param name="pageNo">The page's number, from 1.</param>
+    public void GoToPageAsync(Arg<int> pageNo) => MethodAsync([pageNo]);
+
     /// <summary>Reads the rows the grid's page shows.</summary>
     /// <typeparam name="TRow">The class of the rows.</typeparam>
     /// <returns>The rows.</returns>
@@ -46,8 +59,17 @@ public sealed class FusionGrid : FusionComponent
     /// <param name="isMultiSort">Whether the sort keeps the grid's other sorted columns.</param>
     public void SortColumn(Arg<Field> columnName, Arg<SortDirection> direction, Arg<bool> isMultiSort) => Method([columnName, direction, isMultiSort]);
 
+    /// <summary>Sorts by a column and waits for the sort to finish.</summary>
+    /// <param name="columnName">The column's field.</param>
+    /// <param name="direction">The direction of the sort.</param>
+    /// <param name="isMultiSort">Whether the sort keeps the grid's other sorted columns.</param>
+    public void SortColumnAsync(Arg<Field> columnName, Arg<SortDirection> direction, Arg<bool> isMultiSort) => MethodAsync([columnName, direction, isMultiSort]);
+
     /// <summary>Clears every sort of the grid.</summary>
     public void ClearSorting() => Method();
+
+    /// <summary>Clears an active sort and waits for the grid's sorting action to finish.</summary>
+    public void ClearSortingAsync() => MethodAsync();
 
     /// <summary>Filters the grid's rows by the text of a column.</summary>
     /// <param name="fieldName">The column's field, a member that holds text.</param>
@@ -55,23 +77,59 @@ public sealed class FusionGrid : FusionComponent
     /// <param name="filterValue">The filter's text.</param>
     public void FilterByColumn(Arg<Field<string>> fieldName, Arg<FilterOperator> filterOperator, Arg<string> filterValue) => Method([fieldName, filterOperator, filterValue]);
 
+    /// <summary>Filters a text column and waits for the grid's filtering action to finish.</summary>
+    /// <param name="fieldName">The column's text field.</param>
+    /// <param name="filterOperator">How to compare the two texts.</param>
+    /// <param name="filterValue">The text to compare with the field.</param>
+    public void FilterByColumnAsync(Arg<Field<string>> fieldName, Arg<FilterOperator> filterOperator, Arg<string> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
+
     /// <summary>Clears every filter of the grid.</summary>
     public void ClearFiltering() => Method();
+
+    /// <summary>Clears the grid's active filters and waits for its refresh to finish.</summary>
+    public void ClearFilteringAsync() => MethodAsync();
+
+    /// <summary>Reads all matching rows from an ungrouped grid of local data, including rows on other pages.</summary>
+    /// <remarks>With no active filter or search, this returns an empty list.</remarks>
+    /// <typeparam name="TRow">The class of the rows.</typeparam>
+    /// <returns>The matching local rows.</returns>
+    public MethodResult<IReadOnlyList<TRow>> GetFilteredLocalRecords<TRow>() => Method<IReadOnlyList<TRow>>(name: "getFilteredRecords");
 
     /// <summary>Shows the rows that hold a text; empty text shows every row.</summary>
     /// <param name="searchString">The text.</param>
     public void Search(Arg<string> searchString) => Method([searchString]);
 
+    /// <summary>Searches the grid and waits for the displayed results. Empty text clears the search.</summary>
+    /// <param name="searchString">The text to search for.</param>
+    public void SearchAsync(Arg<string> searchString) => MethodAsync([searchString]);
+
     /// <summary>Groups the grid's rows by a column.</summary>
     /// <param name="columnName">The column's field.</param>
     public void GroupColumn(Arg<Field> columnName) => Method([columnName]);
+
+    /// <summary>Groups an ungrouped column and waits for the grid's grouping action to finish.</summary>
+    /// <param name="columnName">The column's field.</param>
+    public void GroupColumnAsync(Arg<Field> columnName) => MethodAsync([columnName]);
 
     /// <summary>Stops grouping the grid's rows by a column.</summary>
     /// <param name="columnName">The column's field.</param>
     public void UngroupColumn(Arg<Field> columnName) => Method([columnName]);
 
+    /// <summary>Ungroups a grouped column and waits for the grid's ungrouping action to finish.</summary>
+    /// <param name="columnName">The grouped column's field.</param>
+    public void UngroupColumnAsync(Arg<Field> columnName) => MethodAsync([columnName]);
+
     /// <summary>Clears every grouping of the grid.</summary>
     public void ClearGrouping() => Method();
+
+    /// <summary>Clears the grid's active grouping and waits for its ungrouping action to finish.</summary>
+    public void ClearGroupingAsync() => MethodAsync();
+
+    /// <summary>Collapses every group and keeps its heading visible.</summary>
+    public void GroupCollapseAll() => Method();
+
+    /// <summary>Expands every group to show its rows.</summary>
+    public void GroupExpandAll() => Method();
 
     /// <summary>Shows a hidden column, found by its field.</summary>
     /// <param name="keys">The column's field.</param>
@@ -93,10 +151,56 @@ public sealed class FusionGrid : FusionComponent
     /// <param name="toFName">The field of the column whose place it takes.</param>
     public void ReorderColumns(Arg<Field> fromFName, Arg<Field> toFName) => Method([fromFName, toFName]);
 
+    /// <summary>Moves a column from its current position to another position.</summary>
+    /// <remarks>Enable reordering on the grid. Read the field's current position again after moving a column.</remarks>
+    /// <param name="fromIndex">The column's current position, from zero.</param>
+    /// <param name="toIndex">The position the column takes, from zero.</param>
+    public void ReorderColumnByIndex(Arg<int> fromIndex, Arg<int> toIndex) => Method([fromIndex, toIndex]);
+
+    /// <summary>Finds the current position of a column by its field.</summary>
+    /// <param name="field">The column's field.</param>
+    /// <returns>The position from zero, or -1 when the field has no column.</returns>
+    public MethodResult<int> GetColumnIndexByField(Arg<Field> field) => Method<int>([field]);
+
+    /// <summary>Finds the current position of a column by its Grid-assigned identifier.</summary>
+    /// <param name="uid">The column identifier.</param>
+    /// <returns>The position from zero, or -1 when the identifier has no column.</returns>
+    public MethodResult<int> GetColumnIndexByUid(Arg<string> uid) => Method<int>([uid]);
+
+    /// <summary>Reads the Grid-assigned identifier of a column by its field.</summary>
+    /// <param name="field">The column's field.</param>
+    /// <returns>The current identifier, or no value when the field has no column.</returns>
+    public MethodResult<string?> GetUidByColumnField(Arg<Field> field) => Method<string?>([field]);
+
+    /// <summary>Reads the columns in their current order, including hidden columns.</summary>
+    /// <remarks>Column virtualization can return the current virtual column block.</remarks>
+    /// <returns>The Grid's current live column collection.</returns>
+    public LiveObjects<Column> GetColumns() => ReturnedObjects<Column>();
+
+    /// <summary>Reads the hidden columns.</summary>
+    /// <returns>The hidden columns.</returns>
+    public LiveObjects<Column> GetHiddenColumns() => ReturnedObjects<Column>();
+
+    /// <summary>Reads the fields of the visible columns in their current order.</summary>
+    /// <returns>Each visible column's field, including empty entries for columns with no field.</returns>
+    public MethodResult<IReadOnlyList<string?>> GetColumnFieldNames() => Method<IReadOnlyList<string?>>();
+
+    /// <summary>Reads a column using its Grid-assigned identifier.</summary>
+    /// <param name="uid">The current column identifier.</param>
+    /// <returns>The live column, which can be absent when the identifier has no column.</returns>
+    public Column GetColumnByUid(Arg<string> uid) => ReturnedObject<Column>([uid], nullable: true);
+
+    /// <summary>Reads the visible columns in their current order.</summary>
+    /// <returns>The visible columns.</returns>
+    public LiveObjects<Column> GetVisibleColumns() => ReturnedObjects<Column>();
+
     /// <summary>Reads a column of the grid, found by its field.</summary>
     /// <param name="field">The column's field.</param>
     /// <returns>The column.</returns>
     public Column GetColumnByField(Arg<Field> field) => ReturnedObject<Column>([field]);
+
+    /// <summary>Applies changes to the live column definitions and renders the column layout.</summary>
+    public void RefreshColumns() => Method();
 
     /// <summary>Renders the grid's header again, so it shows a column's written text.</summary>
     public void RefreshHeader() => Method();
@@ -108,10 +212,53 @@ public sealed class FusionGrid : FusionComponent
     /// <param name="index">The row's position, from 0.</param>
     public void SelectRow(Arg<int> index) => Method([index]);
 
+    /// <summary>Selects a row and optionally removes it when it is already selected.</summary>
+    /// <param name="index">The row's position, from 0.</param>
+    /// <param name="isToggle">Whether repeating a single selection removes that row.</param>
+    public void SelectRow(Arg<int> index, Arg<bool> isToggle) => Method([index, isToggle]);
+
+    /// <summary>Selects the rows at the given positions in a grid configured for multiple selection.</summary>
+    /// <param name="rowIndexes">The positions of the rows, from 0.</param>
+    public void SelectRows(Arg<IReadOnlyList<int>> rowIndexes) => Method([rowIndexes]);
+
     /// <summary>Selects the rows from one position to another.</summary>
     /// <param name="startIndex">The first row's position, from 0.</param>
     /// <param name="endIndex">The last row's position.</param>
     public void SelectRowsByRange(Arg<int> startIndex, Arg<int> endIndex) => Method([startIndex, endIndex]);
+
+    /// <summary>Selects one cell in a grid configured for cell selection.</summary>
+    /// <param name="cellIndex">The row and column of the cell.</param>
+    public void SelectCell(Arg<IIndex> cellIndex) => Method([cellIndex]);
+
+    /// <summary>Selects one cell or removes its selection when it is already selected.</summary>
+    /// <param name="cellIndex">The row and column of the cell.</param>
+    /// <param name="isToggle">Whether repeating the selection removes it.</param>
+    public void SelectCell(Arg<IIndex> cellIndex, Arg<bool> isToggle) => Method([cellIndex, isToggle]);
+
+    /// <summary>Selects the specified cells of a grid configured for multiple cell selection.</summary>
+    /// <param name="rowCellIndexes">A nonempty list of rows and the column positions to mark in each.</param>
+    public void SelectCells(Arg<IReadOnlyList<ISelectedCell>> rowCellIndexes) => Method([rowCellIndexes]);
+
+    /// <summary>Selects one cell as a range with its end omitted.</summary>
+    /// <remarks>Use multiple selection with cell or combined selection mode.</remarks>
+    /// <param name="startIndex">The cell to select.</param>
+    public void SelectCellsByRange(Arg<IIndex> startIndex) => Method([startIndex]);
+
+    /// <summary>Selects the range between two cells, including both endpoints.</summary>
+    /// <remarks>Use multiple selection with cell or combined selection mode. Box selection marks a rectangle.</remarks>
+    /// <param name="startIndex">The first cell.</param>
+    /// <param name="endIndex">The last cell.</param>
+    public void SelectCellsByRange(Arg<IIndex> startIndex, Arg<IIndex> endIndex) => Method([startIndex, endIndex]);
+
+    /// <summary>Reads the selected column positions in each row that contains selected cells.</summary>
+    /// <returns>The selected cells, grouped by row.</returns>
+    public MethodResult<IReadOnlyList<ISelectedCell>> GetSelectedRowCellIndexes() => Method<IReadOnlyList<ISelectedCell>>();
+
+    /// <summary>Clears the selected rows and keeps any selected cells.</summary>
+    public void ClearRowSelection() => Method();
+
+    /// <summary>Clears the selected cells and keeps any selected rows.</summary>
+    public void ClearCellSelection() => Method();
 
     /// <summary>Clears the grid's selection.</summary>
     public void ClearSelection() => Method();
@@ -197,14 +344,76 @@ public sealed class FusionGrid : FusionComponent
     /// <returns>The changes.</returns>
     public BatchChanges<TRow> GetBatchChanges<TRow>() => ReturnedObject<BatchChanges<TRow>>();
 
-    /// <summary>Exports the grid's rows to an Excel file, and waits until the file is written.</summary>
+    /// <summary>Saves the active inline edit and waits for the save action to finish.</summary>
+    public void EndEditAsync() => MethodAsync();
+
+    /// <summary>Adds a record and waits for the add action to finish.</summary>
+    /// <typeparam name="TRow">The class of the rows.</typeparam>
+    /// <param name="data">The record.</param>
+    public void AddRecordAsync<TRow>(Arg<TRow> data) where TRow : class => MethodAsync([data]);
+
+    /// <summary>Inserts a record at a position and waits for the add action to finish.</summary>
+    /// <typeparam name="TRow">The class of the rows.</typeparam>
+    /// <param name="data">The record.</param>
+    /// <param name="index">The row's position, from zero.</param>
+    public void AddRecordAsync<TRow>(Arg<TRow> data, Arg<int> index) where TRow : class => MethodAsync([data, index]);
+
+    /// <summary>Deletes the selected records and waits for the delete action to finish.</summary>
+    public void DeleteRecordAsync() => MethodAsync();
+
+    /// <summary>Deletes a record identified by its field and waits for the delete action to finish.</summary>
+    /// <typeparam name="TRow">The class of the rows.</typeparam>
+    /// <param name="field">The field of the column.</param>
+    /// <param name="data">The record.</param>
+    public void DeleteRecordAsync<TRow>(Arg<Field> field, Arg<TRow> data) where TRow : class => MethodAsync([field, data]);
+
+    /// <summary>Updates a row at its position and waits for the edit action to finish.</summary>
+    /// <typeparam name="TRow">The class of the rows.</typeparam>
+    /// <param name="index">The row's position, from zero.</param>
+    /// <param name="data">The record.</param>
+    public void UpdateRowAsync<TRow>(Arg<int> index, Arg<TRow> data) where TRow : class => MethodAsync([index, data]);
+
+    /// <summary>Updates a text cell by its text key and waits for the specified delay.</summary>
+    /// <param name="key">The primary key of the row.</param>
+    /// <param name="field">The field of the column.</param>
+    /// <param name="value">The new text.</param>
+    /// <param name="delay">Milliseconds to wait after updating the cell.</param>
+    public void SetCellValueAsync(Arg<string> key, Arg<Field<string>> field, Arg<string> value, Arg<int> delay) => MethodAsync([key, field, value, delay]);
+
+    /// <summary>Updates the displayed row by its text key.</summary>
+    /// <typeparam name="TRow">The class of the rows.</typeparam>
+    /// <param name="key">The primary key of the row.</param>
+    /// <param name="rowData">The replacement row.</param>
+    public void SetRowDataAsync<TRow>(Arg<string> key, Arg<TRow> rowData) where TRow : class => MethodAsync([key, rowData]);
+
+    /// <summary>Applies added, changed and deleted records to the grid.</summary>
+    /// <typeparam name="TRow">The class of the rows.</typeparam>
+    /// <param name="changes">The records to add, change and delete.</param>
+    public void BatchUpdate<TRow>(Arg<RowChanges<TRow>> changes) where TRow : class => Method([changes]);
+
+    /// <summary>Queues changes to apply together when the grid processes its pending updates.</summary>
+    /// <typeparam name="TRow">The class of the rows.</typeparam>
+    /// <param name="changes">The records to add, change and delete.</param>
+    public void BatchAsyncUpdate<TRow>(Arg<RowChanges<TRow>> changes) where TRow : class => Method([changes]);
+
+    /// <summary>Exports the grid's rows to an Excel file and awaits EJ2's export operation.</summary>
     public void ExcelExport() => MethodAsync();
 
-    /// <summary>Exports the grid's rows to a CSV file, and waits until the file is written.</summary>
+    /// <summary>Exports the grid's rows to a CSV file and awaits EJ2's export operation.</summary>
     public void CsvExport() => MethodAsync();
 
-    /// <summary>Exports the grid's rows to a PDF file, and waits until the file is written.</summary>
+    /// <summary>Exports the grid's rows to a PDF file and awaits EJ2's export operation.</summary>
     public void PdfExport() => MethodAsync();
+
+    /// <summary>Marks the specified records as pinned in a grid with a primary key.</summary>
+    /// <typeparam name="TRow">The grid's record type.</typeparam>
+    /// <param name="data">The records to pin.</param>
+    public void PinRows<TRow>(Arg<IReadOnlyList<TRow>> data) where TRow : class => Method([data]);
+
+    /// <summary>Removes the pins from the given records in a grid with a primary key.</summary>
+    /// <typeparam name="TRow">The grid's record type.</typeparam>
+    /// <param name="data">The records to unpin.</param>
+    public void UnpinRows<TRow>(Arg<IReadOnlyList<TRow>> data) where TRow : class => Method([data]);
 
     /// <summary>Prints the grid.</summary>
     public void Print() => Method();
@@ -317,18 +526,107 @@ public sealed class FusionGrid : FusionComponent
         public int Count { get; set; }
     }
 
+    /// <summary>The settings of the Grid's current page.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "PageSettingsModel")]
+    public sealed class PageSettingsModel : JsObject
+    {
+        /// <summary>Gets the one-based page number.</summary>
+        public ReadOnly<int> CurrentPage => ReadOnly<int>(optional: true);
+
+        /// <summary>Gets the number of records shown on a full page.</summary>
+        public ReadOnly<int> PageSize => ReadOnly<int>(optional: true);
+    }
+
+    /// <summary>The current ordering of the Grid.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "SortSettingsModel")]
+    public sealed class SortSettingsModel : JsObject
+    {
+        /// <summary>Gets the sorted columns in priority order.</summary>
+        public LiveObjects<SortDescriptorModel> Columns => LiveObjects<SortDescriptorModel>(optional: true);
+    }
+
+    /// <summary>A column in the Grid's current sort order.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "SortDescriptorModel")]
+    public sealed class SortDescriptorModel : JsObject
+    {
+        /// <summary>Gets the field by which the rows are ordered.</summary>
+        public ReadOnly<string> Field => ReadOnly<string>(optional: true);
+
+        /// <summary>Gets the direction of the current sort on that column.</summary>
+        public ReadOnly<SortDirection> Direction => ReadOnly<SortDirection>(optional: true);
+    }
+
+    /// <summary>The search currently applied to the Grid.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "SearchSettings")]
+    public sealed class LiveSearchSettings : JsObject
+    {
+        /// <summary>Gets the search text, which is empty when the Grid is not searched.</summary>
+        public ReadOnly<string> Key => ReadOnly<string>();
+    }
+
+    /// <summary>A cell identified by its zero-based row and column positions.</summary>
+    /// <param name="rowIndex">The row position.</param>
+    /// <param name="cellIndex">The column position.</param>
+    [Mirrors("@syncfusion/ej2-grids", "IIndex")]
+    public sealed class IIndex(int rowIndex, int cellIndex)
+    {
+        /// <summary>Gets the row position, from zero.</summary>
+        [JsonPropertyName("rowIndex")]
+        public int RowIndex { get; } = rowIndex;
+
+        /// <summary>Gets the column position, from zero.</summary>
+        [JsonPropertyName("cellIndex")]
+        public int CellIndex { get; } = cellIndex;
+    }
+
+    /// <summary>The selected cells in one row of the grid.</summary>
+    /// <param name="rowIndex">The row position.</param>
+    /// <param name="cellIndexes">The positions of the selected columns.</param>
+    [Mirrors("@syncfusion/ej2-grids", "ISelectedCell")]
+    public sealed class ISelectedCell(int rowIndex, IReadOnlyList<int> cellIndexes)
+    {
+        /// <summary>Gets the row position, from zero.</summary>
+        [JsonPropertyName("rowIndex")]
+        public int RowIndex { get; } = rowIndex;
+
+        /// <summary>Gets the selected column positions, from zero.</summary>
+        [JsonPropertyName("cellIndexes")]
+        public IReadOnlyList<int> CellIndexes { get; } = cellIndexes;
+    }
+
     /// <summary>
-    /// A column of the grid, which <see cref="GetColumnByField"/> reads.
+    /// A column of the grid, read through its field or the visible columns.
     /// </summary>
     [Mirrors("@syncfusion/ej2-grids", "Column")]
     public sealed class Column : JsObject
     {
+        /// <summary>Gets the field bound to this column.</summary>
+        public ReadOnly<string> Field => ReadOnly<string>();
+
         /// <summary>Gets the text the column's header shows.</summary>
         /// <remarks>Call <see cref="RefreshHeader"/> after a write, so the header shows the text.</remarks>
         public Property<string> HeaderText => Property<string>();
 
         /// <summary>Gets whether the column shows.</summary>
         public Property<bool> Visible => Property<bool>();
+    }
+
+    /// <summary>Records to apply to a grid in one batch.</summary>
+    /// <typeparam name="TRow">The class of the rows.</typeparam>
+    [Mirrors("@syncfusion/ej2-grids", "BatchChanges")]
+    public sealed class RowChanges<TRow> where TRow : class
+    {
+        /// <summary>Gets or sets the records to add.</summary>
+        [JsonPropertyName("addedRecords")]
+        public IReadOnlyList<TRow> AddedRecords { get; set; } = [];
+
+        /// <summary>Gets or sets the records to replace by primary key.</summary>
+        [JsonPropertyName("changedRecords")]
+        public IReadOnlyList<TRow> ChangedRecords { get; set; } = [];
+
+        /// <summary>Gets or sets the records to delete by primary key.</summary>
+        [JsonPropertyName("deletedRecords")]
+        public IReadOnlyList<TRow> DeletedRecords { get; set; } = [];
     }
 
     /// <summary>

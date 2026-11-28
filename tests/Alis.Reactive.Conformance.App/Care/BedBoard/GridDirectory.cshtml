@@ -1,0 +1,125 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Declarations
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Alis.Reactive.ValuesAndSources
+@using Syncfusion.EJ2.Grids
+@model GridDirectory
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Resident directory";
+    var plan = Html.ReactivePlan<GridDirectory>();
+    var columns = FusionGridColumns.Of<GridShowcaseResident>();
+    const string gridId = "grid-directory";
+    const string summary = "directory-summary";
+    var hours = Field.Of((GridShowcaseResident resident) => resident.Hours);
+
+    void UpdateCommands(Pipeline<GridDirectory> pipeline)
+    {
+        var grid = pipeline.Component<FusionGrid>(gridId);
+        var search = grid.SearchSettings.Key;
+        var matches = grid.GetFilteredLocalRecords<GridShowcaseResident>().Count();
+        var pageSize = grid.PageSettings.PageSize;
+        var allRecords = search.Eq("").And(matches.Eq(0)).And(grid.GetCurrentViewRecords<GridShowcaseResident>().Count().Gt(0));
+        var hasNextPage = matches.Gt(pageSize).Or(allRecords.And(grid.DataSource<GridShowcaseResident>().Count().Gt(pageSize)));
+        var sort = grid.SortSettings.Columns;
+        var hoursFirst = sort.Count().Eq(1).And(sort.Any(column => column.Field.Eq(grid.GetColumnByField(hours).Field)
+            .And(column.Direction.Eq(FusionGrid.SortDirection.Descending))));
+        pipeline.Element("review-next-four").Hidden.Set(grid.PageSettings.CurrentPage.NotEq(1).Or(hasNextPage.Not()));
+        pipeline.Element("order-care-hours").Hidden.Set(hoursFirst);
+        pipeline.Element("find-cedar").Hidden.Set(search.Eq("Cedar"));
+        pipeline.Element("clear-resident-search").Hidden.Set(search.Eq(""));
+    }
+
+    Html.On(plan, trigger => trigger.DomReady(UpdateCommands));
+}
+<link rel="stylesheet" href="~/grid-showcase.css" asp-append-version="true">
+<section class="grid-showcase">
+    <header>
+        <h1>Resident directory</h1>
+        <p>Find residents by wing and review their scheduled care hours.</p>
+        <nav aria-label="Care directory">
+            <a href="@CarePages.GridWings">Residents by wing</a>
+            <a href="@CarePages.GridSelection">Shift handoff</a>
+            <a href="@CarePages.GridBulkActions">Transport manifests</a>
+            <a href="@CarePages.GridChargeApproval">Review staged service charges</a>
+            <a href="@CarePages.GridCellReview">Visit handover</a>
+            <a href="@CarePages.GridWardTransfer">Ward transfers</a>
+            <a href="@CarePages.LargeCensus">Resident census</a>
+            <a href="@CarePages.GridColumns">Morning care schedule</a>
+            <a href="@CarePages.GridReportLayout">Handover report layout</a>
+            <a href="@CarePages.GridQueryTools">Service visit register</a>
+            <a href="@CarePages.ServiceExceptions">Resident service queue</a>
+            <a href="@CarePages.RemoteResidentDirectory">All residents</a>
+            <a href="@CarePages.EveningHandoff">Evening handoff</a>
+            <a href="@CarePages.StatusCorrectionDialog">Resident status corrections</a>
+            <a href="@CarePages.ChargeCorrections">Date and amount corrections</a>
+        </nav>
+    </header>
+
+    <div class="grid-showcase-actions" role="group" aria-label="Directory actions">
+        @(Html.NativeButton("review-next-four", "Review next four").Reactive(plan, button => button.Click, (clicked, pipeline) =>
+        {
+            var grid = pipeline.Component<FusionGrid>(gridId);
+            pipeline.Element("review-next-four").Hide();
+            grid.GoToPageAsync(2);
+            var first = grid.GetCurrentViewRecords<GridShowcaseResident>().Find(row => true, row => row.Name);
+            pipeline.Element(summary).Text.Set(pipeline.Concat("First on this page: ", first));
+        }))
+        @(Html.NativeButton("order-care-hours", "Most care hours first").Reactive(plan, button => button.Click, (clicked, pipeline) =>
+        {
+            var grid = pipeline.Component<FusionGrid>(gridId);
+            pipeline.Element("order-care-hours").Hide();
+            grid.SortColumnAsync(hours, FusionGrid.SortDirection.Descending, false);
+            var first = grid.GetCurrentViewRecords<GridShowcaseResident>().Find(row => true, row => row.Name);
+            pipeline.Element(summary).Text.Set(pipeline.Concat("First on this page: ", first));
+        }))
+        @(Html.NativeButton("find-cedar", "Find Cedar residents").Reactive(plan, button => button.Click, (clicked, pipeline) =>
+        {
+            var grid = pipeline.Component<FusionGrid>(gridId);
+            pipeline.Element("find-cedar").Hide();
+            grid.SearchAsync("Cedar");
+            pipeline.Element(summary).Text.Set(pipeline.Concat("Residents on this page: ", grid.GetCurrentViewRecords<GridShowcaseResident>().Count()));
+        }))
+        @(Html.NativeButton("clear-resident-search", "Show all residents").Reactive(plan, button => button.Click, (clicked, pipeline) =>
+        {
+            var grid = pipeline.Component<FusionGrid>(gridId);
+            pipeline.Element("clear-resident-search").Hide();
+            grid.SearchAsync("");
+            pipeline.Element(summary).Text.Set(pipeline.Concat("Residents on this page: ", grid.GetCurrentViewRecords<GridShowcaseResident>().Count()));
+        }))
+        @(Html.NativeButton("directory-handover", "Hand over this directory").Reactive(plan, button => button.Click, (_, pipeline) =>
+        {
+            var grid = pipeline.Component<FusionGrid>(gridId);
+            pipeline.Post<DirectoryPosition>(CareEndpoints.DirectoryHandover, request => request.Json(body => body
+                .Set(position => position.Page, grid.PageSettings.CurrentPage)
+                .Set(position => position.Size, grid.PageSettings.PageSize)
+                .Set(position => position.Fields, grid.SortSettings.Columns.Select(column => column.Field))
+                .Set(position => position.Directions, grid.SortSettings.Columns.Select(column => column.Direction))))
+                .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("directory-receipt").Text.Set(saved.Body));
+        }))
+    </div>
+    <p id="directory-receipt" role="status" aria-label="Directory handover">@Model.Handover</p>
+    <div class="grid-showcase-panel">
+        @(Html.FusionGrid(plan, gridId, Model.Residents, build => build
+            .AllowPaging(true).PageSettings(new GridPageSettings { PageSize = 4 })
+            .AllowSorting(true).AllowFiltering(true).AllowReordering(true).AllowResizing(true)
+            .ShowColumnChooser(true).Toolbar(new List<string> { "Search", "ColumnChooser" })
+            .Columns(new List<GridColumn>
+            {
+                new() { Field = columns.Field(row => row.Name), HeaderText = "Resident" },
+                new() { Field = columns.Field(row => row.Wing), HeaderText = "Wing" },
+                new() { Field = columns.Field(row => row.Room), HeaderText = "Room" },
+                new() { Field = columns.Field(row => row.Hours), HeaderText = "Weekly care hours" },
+            }))
+            .Reactive(grid => grid.ActionComplete<GridShowcaseResident>(), (_, pipeline) => UpdateCommands(pipeline)))
+        <p id="@summary" role="status" aria-label="Directory summary">First on this page: @Model.Residents[0].Name</p>
+    </div>
+</section>
+@Html.RenderPlan(plan)

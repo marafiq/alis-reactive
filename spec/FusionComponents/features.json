@@ -10976,6 +10976,30 @@
      "doors": [
       "M21.N23"
      ]
+    },
+    {
+     "line": "proposed",
+     "text": "A local service queue awaits AddRecordAsync<TRow>(data) or AddRecordAsync<TRow>(data, index), DeleteRecordAsync() or DeleteRecordAsync<TRow>(field, data), UpdateRowAsync<TRow>(index, data), and EndEditAsync() on an active inline editor. SetCellValueAsync(textKey, textField, text, delay) and SetRowDataAsync<TRow>(textKey, data) update the displayed cells by reference. BatchUpdate<TRow>(changes) and BatchAsyncUpdate<TRow>(changes) take FusionGrid.RowChanges<TRow>, the added, changed and deleted records of a handover. Both return void. The queued batch applies the two incoming changes together after the receipt reads the local records.",
+     "doors": [
+      "M21.N23",
+      "N5.3"
+     ]
+    },
+    {
+     "line": "proposed",
+     "text": "The service visit register awaits ClearSortingAsync, FilterByColumnAsync for a scalar text filter, ClearFilteringAsync with no fields, GroupColumnAsync, UngroupColumnAsync and ClearGroupingAsync when they change the active view. GetFilteredLocalRecords reads the result of getFilteredRecords on an ungrouped local source, including matches on other pages, or an empty array with no active filter or search.",
+     "doors": [
+      "M21.N23",
+      "N5.3"
+     ]
+    },
+    {
+     "line": "proposed",
+     "text": "The handover layout uses GetUidByColumnField and GetColumnIndexByUid for the current position. It writes HeaderText and Visible on the live object from GetColumnByUid and applies the changes with RefreshColumns. GetColumns and GetHiddenColumns review the full layout, and GetColumnFieldNames reads the visible field names for the report. SelectCellsByRange supports the start coordinate alone and the start and end together.",
+     "doors": [
+      "M21.N23",
+      "N5.3"
+     ]
     }
    ],
    "nodes": [
@@ -11151,6 +11175,226 @@
      "id": "M21.X211",
      "rung": "behavior",
      "defect": "The ward grid drops the Beds validator's unconditional GreaterThan(0) when the column editor has no built-in strict minimum. Staff can save zero beds even though the validator rejects it (Alis.Reactive.Fusion/Components/FusionGrid/FusionGridValidation.cs:104-138 at 623dd4a27)."
+    },
+    {
+     "id": "M21.X221",
+     "rung": "behavior",
+     "defect": "The pager's typed promise is dropped or its target page is lost, so the directory summary reads the departing page."
+    },
+    {
+     "id": "M21.X222",
+     "rung": "behavior",
+     "defect": "The sort's typed promise or the descending direction is lost, so the directory summary names the prior first resident."
+    },
+    {
+     "id": "M21.X223",
+     "rung": "behavior",
+     "defect": "The search argument or grid search promise is lost, so a directory count includes residents who are outside Cedar."
+    },
+    {
+     "id": "M21.X224",
+     "rung": "behavior",
+     "defect": "A grid group command reaches one group or the wrong action, leaving resident rows visible after collapse or hidden after expansion."
+    },
+    {
+     "id": "M21.X271",
+     "rung": "behavior",
+     "defect": "Bypassing browser validation sends an overnight escort correction with an insufficient supervisor note to MVC. The rule applies to overnight escorts, so extending it to all rows also blocks valid day visit corrections."
+    },
+    {
+     "id": "M21.X272",
+     "rung": "behavior",
+     "defect": "Skipping the server-only batch limit accepts two individually valid changed rows whose sum exceeds the approval limit."
+    },
+    {
+     "id": "M21.X261",
+     "rung": "behavior",
+     "defect": "The charge endpoint processes only the first changed record in a batch. Both rows are edited in the Grid and reach MVC, but the response lists only one correction."
+    },
+    {
+     "id": "M21.X41000",
+     "rung": "behavior",
+     "defect": "The directory sends the first offset again when the Grid raises dataStateChange for a later page, or binds the page length as count. A resident outside the initial page cannot be reached. EJ2's DataStateChangeEventArgs supplies skip and take and its DataResult supplies result and count."
+    },
+    {
+     "id": "M21.X212",
+     "rung": "behavior",
+     "defect": "The directory drops the field or direction from the Grid's dataStateChange sorted list. Sorting applies only to the visible rows or the server answers in its original order, so the first resident across the whole directory cannot be found by sorting."
+    },
+    {
+     "id": "M21.X241",
+     "rung": "behavior",
+     "defect": "The bed board downloads Export.xlsx but keeps its status at Exporting when ExcelExport is declared with Method. The vendor returns a promise (@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3849); D11.3 stops a synchronous call there. Declaring ExcelExport with MethodAsync lets the step reporting completion run when the Grid's promise resolves."
+    },
+    {
+     "id": "M21.X242",
+     "rung": "behavior",
+     "defect": "The bed board downloads Export.csv but keeps its status at Exporting when CsvExport is declared with Method. The vendor returns a promise (@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3859); D11.3 stops a synchronous call there. Declaring CsvExport with MethodAsync lets the step reporting completion run when the Grid's promise resolves."
+    },
+    {
+     "id": "M21.X243",
+     "rung": "behavior",
+     "defect": "The bed board downloads Export.pdf but keeps its status at Exporting when PdfExport is declared with Method. The vendor returns a promise (@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3870); D11.3 stops a synchronous call there. Declaring PdfExport with MethodAsync lets the step reporting completion run when the Grid's promise resolves."
+    },
+    {
+     "id": "M21.X231",
+     "rung": "behavior",
+     "defect": "Passing only one position to selectRows drops a resident from the handoff. In Multiple selection mode EJ2 selects every supplied position (@syncfusion/ej2-grids/src/grid/actions/selection.js:450-457)."
+    },
+    {
+     "id": "M21.X232",
+     "rung": "behavior",
+     "defect": "Dropping isToggle from selectRow leaves a repeated selection in place. EJ2 clears the selected row when the same position and true are passed in Single selection mode (@syncfusion/ej2-grids/src/grid/actions/selection.js:272-286, :348-369)."
+    },
+    {
+     "id": "M21.X251",
+     "rung": "behavior",
+     "defect": "The room-first action moves the column at a stored position after a previous reorder, leaving a different field first on the round."
+    },
+    {
+     "id": "M21.X252",
+     "rung": "behavior",
+     "defect": "The handover counts configured columns after hiding the care partner, so its field total disagrees with the schedule staff can see."
+    },
+    {
+     "id": "M21.X281",
+     "rung": "behavior",
+     "defect": "A ward grid accepts only a single selection, so dragging two selected residents leaves one behind."
+    },
+    {
+     "id": "M21.X282",
+     "rung": "behavior",
+     "defect": "A staffing review reads the source roster for both wards, so the receiving ward reports the wrong number of residents and escorts."
+    },
+    {
+     "id": "M21.X291",
+     "rung": "behavior",
+     "defect": "The census renders the whole directory into the first viewport or ends at the first batch of rows, leaving the last resident unreachable by keyboard."
+    },
+    {
+     "id": "M21.X292",
+     "rung": "behavior",
+     "defect": "Searching the virtual census only searches the visible rows, or selecting a match keeps the previous resident’s handover instructions."
+    },
+    {
+     "id": "M21.X311",
+     "rung": "behavior",
+     "defect": "The header selection reads only the rendered page of a local roster, or the cleared header retains bookings."
+    },
+    {
+     "id": "M21.X312",
+     "rung": "behavior",
+     "defect": "Selected row positions on one page are mistaken for the same positions on another page."
+    },
+    {
+     "id": "M21.X313",
+     "rung": "behavior",
+     "defect": "The header adds every local booking outside a filter, drops an earlier selection outside it, or adds only the matching rows on the current page."
+    },
+    {
+     "id": "M21.X314",
+     "rung": "behavior",
+     "defect": "A manifest is written for every booking on a page or a retained selection can unintentionally prepare a second manifest."
+    },
+    {
+     "id": "M21.X18301",
+     "rung": "behavior",
+     "defect": "Using an incorrect UID or stale position moves the wrong column. Skipping the column refresh leaves the former header on screen."
+    },
+    {
+     "id": "M21.X18302",
+     "rung": "behavior",
+     "defect": "An inventory assembled from visible columns alone loses the total layout or the hidden field."
+    },
+    {
+     "id": "M21.X18303",
+     "rung": "behavior",
+     "defect": "A handover made from all configured columns sends a field hidden by the current layout."
+    },
+    {
+     "id": "M21.X321",
+     "rung": "behavior",
+     "defect": "The range marks other visits, or the handover reads selected residents without their selected visit columns."
+    },
+    {
+     "id": "M21.X322",
+     "rung": "behavior",
+     "defect": "Clearing the marked visits clears the independently selected resident too or leaves visit marks behind."
+    },
+    {
+     "id": "M21.X323",
+     "rung": "behavior",
+     "defect": "The one-coordinate call passes another cell as the end of the range, so the single-visit shortcut marks additional visits."
+    },
+    {
+     "id": "M21.X18201",
+     "rung": "behavior",
+     "defect": "Clearing a sort reads yesterday's first visit before the booking order is restored."
+    },
+    {
+     "id": "M21.X18202",
+     "rung": "behavior",
+     "defect": "The workload counts only the visible page, includes other services or carries on while the old rows still occupy the page."
+    },
+    {
+     "id": "M21.X18203",
+     "rung": "behavior",
+     "defect": "A staffing breakdown groups the wrong field, loses the ward grouping when service is removed, or keeps grouped records after staff return to the visit list."
+    },
+    {
+     "id": "M21.X18101",
+     "rung": "behavior",
+     "defect": "The indexed addition drops its index and puts the callback first."
+    },
+    {
+     "id": "M21.X18102",
+     "rung": "behavior",
+     "defect": "The specified duplicate is replaced by the selected row when deleting."
+    },
+    {
+     "id": "M21.X18103",
+     "rung": "behavior",
+     "defect": "The save returns a Promise through a synchronous declaration, so the dispatch count stays at zero."
+    },
+    {
+     "id": "M21.X18104",
+     "rung": "behavior",
+     "defect": "The row update returns a Promise through a synchronous declaration, so the dispatch count stays at zero."
+    },
+    {
+     "id": "M21.X18105",
+     "rung": "behavior",
+     "defect": "The cell update uses the primary key as the field and leaves the medication state untouched."
+    },
+    {
+     "id": "M21.X18106",
+     "rung": "behavior",
+     "defect": "The immediate batch is queued and the receipt counts zero ready before the updates apply."
+    },
+    {
+     "id": "M21.X18107",
+     "rung": "behavior",
+     "defect": "The queued batch applies immediately and the receipt counts two ready before the updates were due."
+    },
+    {
+     "id": "M21.X41001",
+     "rung": "behavior",
+     "defect": "Selecting every cell in the bounding rectangle adds unrelated visits. Clearing the entire selection also clears the requested visits."
+    },
+    {
+     "id": "M21.X41002",
+     "rung": "behavior",
+     "defect": "Always toggling drops a repeated choice. Dropping the toggle argument keeps a visit the coordinator removed."
+    },
+    {
+     "id": "M21.X41003",
+     "rung": "behavior",
+     "defect": "Pinning the current review marks the wrong resident. Skipping unpin leaves both overdue reviews highlighted."
+    },
+    {
+     "id": "M21.X41004",
+     "rung": "behavior",
+     "defect": "Reusing the first page or initial sort omits the position and order the next shift needs."
     }
    ],
    "promises": [
@@ -11265,6 +11509,358 @@
      "outcome": "The editor keeps the edit open and shows the validator's message under the Beds cell: \"'Beds' must be greater than '0'.\"",
      "opposite": "Correct Beds to 1 and save the edit. The editor closes and the ward row shows 1 bed.",
      "defect": "The grid accepts 0, or refuses to display the ward page before staff can edit the count."
+    },
+    {
+     "for": "M21.X221",
+     "page": "A resident directory with eight residents and four per page. The review button awaits goToPageAsync and names the first resident on the next page.",
+     "gesture": "Click Review next four.",
+     "outcome": "The page shows Owen Reed and the summary reads First on this page: Owen Reed.",
+     "opposite": "Before the click it shows Rose Shaw and the summary names Rose Shaw.",
+     "defect": "The pager's typed promise is dropped or its target page is lost, so the directory summary reads the departing page."
+    },
+    {
+     "for": "M21.X222",
+     "page": "A resident directory orders residents by scheduled weekly care hours using the grid's sortColumnAsync.",
+     "gesture": "Click Most care hours first.",
+     "outcome": "Helen Ward is the first listed resident and the summary names Helen Ward.",
+     "opposite": "Before the click the summary names Rose Shaw.",
+     "defect": "The sort's typed promise or the descending direction is lost, so the directory summary names the prior first resident."
+    },
+    {
+     "for": "M21.X223",
+     "page": "A resident directory searches the grid's ward column and shows the current count after searchAsync.",
+     "gesture": "Click Find Cedar residents and then Show all residents.",
+     "outcome": "The summary reports 3 Cedar residents and then 4 residents on the first page.",
+     "opposite": "Rose Shaw and Inez Brooks remain visible for Cedar. Clearing search restores Liam Bell.",
+     "defect": "The search argument or grid search promise is lost, so a directory count includes residents who are outside Cedar."
+    },
+    {
+     "for": "M21.X224",
+     "page": "A resident grid starts grouped by wing and gives each reviewer commands to collapse and expand every group.",
+     "gesture": "Click Collapse all wings, then Expand all wings.",
+     "outcome": "Resident rows in different wing groups disappear together and return together.",
+     "opposite": "Before collapse, a row in Cedar and a row in Willow are both visible.",
+     "defect": "A grid group command reaches one group or the wrong action, leaving resident rows visible after collapse or hidden after expansion."
+    },
+    {
+     "for": "M21.X271",
+     "page": "Billing reviews staged changes in a real batch-edit Grid containing an overnight escort and a day visit.",
+     "gesture": "Change units on both rows and try to post with the short overnight note. Correct the overnight note and post again.",
+     "outcome": "The browser shows the overnight supervisor note message. After the note is corrected both rows reach MVC and the receipt reports 9 approved units.",
+     "opposite": "The short day visit note does not block either corrected charge.",
+     "defect": "Bypassing browser validation sends the incomplete overnight edit and receives the message from MVC. Dropping the overnight condition also refuses the valid day visit."
+    },
+    {
+     "for": "M21.X272",
+     "page": "Two day visit corrections are staged in the Grid. The MVC approval endpoint holds a 12-unit limit for one review.",
+     "gesture": "Set the day visits to 7 and 8 units and post, then reduce them to 5 and 6 and post again.",
+     "outcome": "MVC returns a validation problem for the 15-unit batch and the Grid preserves both staged rows. The corrected batch posts 11 approved units.",
+     "opposite": "The accepted batch replaces the displayed current units and clears the staged changes. Staff can work in the roster again after the response. While the request is pending, the roster is unavailable for further changes.",
+     "defect": "An endpoint that skips the limit reports both rows approved at 15 units."
+    },
+    {
+     "for": "M21.X261",
+     "page": "The charge corrections page keeps each resident's pending edits in the batch and sends the changed array to MVC when staff save.",
+     "gesture": "Edit Ada's Due on cell to 11/18/2026. Press Enter to reach Rose's editor, enter 11/20/2026 and press Enter. Click Save corrections once.",
+     "outcome": "The server receives both resident keys with their own edited dates in one request. The confirmation lists Ada due 2026-11-18T00:00 at 12.5 Due and Rose due 2026-11-20T00:00 at 40 Paid.",
+     "opposite": "Before clicking Save corrections the confirmation reads a dash even after both in-grid edits are committed.",
+     "defect": "Taking only the first row from the array in the endpoint drops Rose's correction."
+    },
+    {
+     "for": "M21.X41000",
+     "page": "The resident directory opens at the first two of five residents ordered by room. Its Grid pages over the directory on the server.",
+     "gesture": "Click pages 2, 3 and 2.",
+     "outcome": "The second page lists Mina Patel in 103 and Helen Brooks in 104. The last page lists Ada Chen in 105 alone.",
+     "opposite": "The first page lists Nora Bell in 101 and Zoe Park in 102. Going back from the last page shows Mina Patel and Helen Brooks again.",
+     "defect": "Reading the first offset for every request leaves Nora Bell and Zoe Park on every page."
+    },
+    {
+     "for": "M21.X212",
+     "page": "The resident directory opens in room order with two rows per page. Its Resident header sorts every resident on the server.",
+     "gesture": "Click the Resident column header, open pages 2 and 1, then click the Resident header to reverse the sort.",
+     "outcome": "The ascending first page lists Ada Chen and Helen Brooks, then the second page lists Mina Patel and Nora Bell.",
+     "opposite": "A descending sort lists Zoe Park and Nora Bell on its first page.",
+     "defect": "Dropping the sort leaves Nora Bell and Zoe Park in room order when the Resident header is clicked."
+    },
+    {
+     "for": "M21.X241",
+     "page": "Willow House's evening handoff grid lists resident service assignments. Its Export to Excel button sets the export status to Exporting, calls ExcelExport, and writes Export command finished in the next step.",
+     "gesture": "Click Export to Excel.",
+     "outcome": "The browser downloads Export.xlsx and the export status reads Export command finished.",
+     "opposite": "Before the click the export status reads Ready.",
+     "defect": "The browser downloads Export.xlsx but the status stays at Exporting because the synchronous declaration stops the pipeline."
+    },
+    {
+     "for": "M21.X242",
+     "page": "Willow House's evening handoff grid lists resident service assignments. Its Export to CSV button sets the export status to Exporting, calls CsvExport, and writes Export command finished in the next step.",
+     "gesture": "Click Export to CSV.",
+     "outcome": "The browser downloads Export.csv and the export status reads Export command finished.",
+     "opposite": "Before the click the export status reads Ready.",
+     "defect": "The browser downloads Export.csv but the status stays at Exporting because the synchronous declaration stops the pipeline."
+    },
+    {
+     "for": "M21.X243",
+     "page": "Willow House's evening handoff grid lists resident service assignments. Its Export to PDF button sets the export status to Exporting, calls PdfExport, and writes Export command finished in the next step.",
+     "gesture": "Click Export to PDF.",
+     "outcome": "The browser downloads Export.pdf and the export status reads Export command finished.",
+     "opposite": "Before the click the export status reads Ready.",
+     "defect": "The browser downloads Export.pdf but the status stays at Exporting because the synchronous declaration stops the pipeline."
+    },
+    {
+     "for": "M21.X231",
+     "page": "A shift handoff roster in Multiple selection mode lists Helen Park and June Silva with overdue reviews and Milo Hart with a current review between them.",
+     "gesture": "Select residents due for review, then prepare the handoff preview.",
+     "outcome": "Helen Park and June Silva are the two highlighted residents and the preview reads Helen Park,June Silva.",
+     "opposite": "Preparing the preview with Milo Hart selected by hand shows only Milo Hart.",
+     "defect": "Only one overdue resident is selected and listed."
+    },
+    {
+     "for": "M21.X232",
+     "page": "The single-resident handoff mode lets the coordinator include or remove the next follow-up, Helen Park.",
+     "gesture": "Include the next follow-up, prepare the preview, then repeat both steps.",
+     "outcome": "The first preview reads Helen Park with her row highlighted. The second reads No residents selected with no row highlighted.",
+     "opposite": "Selecting the same next follow-up again restores Helen Park to the preview.",
+     "defect": "Helen Park remains highlighted and in the second preview."
+    },
+    {
+     "for": "M21.X251",
+     "page": "The morning care schedule opens with the visible headers Resident, Room, Visit and Care partner. The round leader can put Room or Resident first. Each action looks up its field in the live grid before moving it to position zero.",
+     "gesture": "Choose Put room first twice, then Put resident first.",
+     "outcome": "The first choice puts Room, Resident, Visit and Care partner across the grid.",
+     "opposite": "Putting Resident first restores Resident, Room, Visit and Care partner.",
+     "defect": "The room-first action moves the column at a stored position after a previous reorder, leaving a different field first on the round."
+    },
+    {
+     "for": "M21.X252",
+     "page": "The morning care schedule shows Resident, Room, Visit and Care partner. Its handover controls hide or show the care partner and read the visible column count from the grid.",
+     "gesture": "Choose Hide care partner, then Show care partner.",
+     "outcome": "Hiding the partner leaves Resident, Room and Visit visible and the summary reads 3 fields shown.",
+     "opposite": "Showing the partner restores the Care partner header and the summary reads 4 fields shown.",
+     "defect": "The handover counts configured columns after hiding the care partner, so its field total disagrees with the schedule staff can see."
+    },
+    {
+     "for": "M21.X281",
+     "page": "A ward transfer board has two FusionGrid rosters with row drag enabled, each configured as the other's drop target. Cedar holds Miriam Cole, Eliza Bell and Nora Singh. Birch holds Owen Reed.",
+     "gesture": "Select Miriam Cole and Nora Singh in Cedar and drag the selected residents onto Owen Reed in Birch.",
+     "outcome": "Both selected residents move to Birch and Eliza Bell stays in Cedar.",
+     "opposite": "Selecting Nora Singh in Birch and dragging her back moves only Nora Singh to Cedar.",
+     "defect": "A ward grid accepts only a single selection, so dragging two selected residents leaves one behind."
+    },
+    {
+     "for": "M21.X282",
+     "page": "The ward transfer board reviews the current records in each FusionGrid. Miriam Cole and Nora Singh in Cedar require escorts. Eliza Bell in Cedar and Owen Reed in Birch travel independently.",
+     "gesture": "Review staffing, drag Eliza Bell from Cedar onto Owen Reed in Birch, then review staffing again.",
+     "outcome": "Cedar now has two residents and needs two escorts. Birch now has two residents and needs zero escorts.",
+     "opposite": "The review before the transfer shows three residents and two escorts in Cedar, one resident and zero escorts in Birch.",
+     "defect": "A staffing review reads the source roster for both wards, so the receiving ward reports the wrong number of residents and escorts."
+    },
+    {
+     "for": "M21.X291",
+     "page": "A FusionGrid presents 2,400 resident records in one keyboard-navigable virtual census, from Ada A. Ahmed to Zora X. Tan.",
+     "gesture": "Select Ada, press Control+End and select Zora in the final window.",
+     "outcome": "The final window contains Zora X. Tan and releases Ada A. Ahmed. Selecting Zora shows Willow House, room 499 · Deliver the evening newspaper.",
+     "opposite": "The initial window contains Ada A. Ahmed, whose handover reads Alder House, room 100 · Meet daughter at reception. Zora is outside that window.",
+     "defect": "The last window stops at Zora W. Tan when the directory ends one hundred records early."
+    },
+    {
+     "for": "M21.X292",
+     "page": "A FusionGrid over the virtual census accepts the search field, and its selected row supplies the resident’s evening handover.",
+     "gesture": "Find C-1738 and select Iris R. Diaz; then find C-0942 and select Alma J. Evans.",
+     "outcome": "Iris R. Diaz is the only match for C-1738 and her instructions read Maple House, room 237 · Meet daughter at reception.",
+     "opposite": "Alma J. Evans is the only match for C-0942 and her instructions read Cedar House, room 241 · Deliver the evening newspaper.",
+     "defect": "A search fixed to C-0942 shows Alma J. Evans for C-1738, or the selected detail shows only the community."
+    },
+    {
+     "for": "M21.X311",
+     "page": "A transport desk with four bookings in a local primary-keyed Grid, two per page, a checkbox column, persistent multiple row selection, a clinic filter and a manifest endpoint.",
+     "gesture": "Click the header checkbox and review the selection, then click the same checkbox again and review.",
+     "outcome": "The review names Ada Brooks, Ben Ortiz, Cora Reed and Della Park across both pages.",
+     "opposite": "After unchecking the header the review reads No bookings selected.",
+     "defect": "The header selection reads only the rendered page of a local roster, or the cleared header retains bookings."
+    },
+    {
+     "for": "M21.X312",
+     "page": "A transport desk with four bookings in a local primary-keyed Grid, two per page, a checkbox column, persistent multiple row selection, a clinic filter and a manifest endpoint.",
+     "gesture": "Check Ben Ortiz on the first page, open the second page, check Della Park, and review the selection.",
+     "outcome": "The review names Ben Ortiz and Della Park together.",
+     "opposite": "Return to the first page, uncheck Ben Ortiz and review. Della Park alone remains selected.",
+     "defect": "Selected row positions on one page are mistaken for the same positions on another page."
+    },
+    {
+     "for": "M21.X313",
+     "page": "A transport desk with four bookings in a local primary-keyed Grid, two per page, a checkbox column, persistent multiple row selection, a clinic filter and a manifest endpoint.",
+     "gesture": "Check Ben Ortiz, choose Clinic trips, select the header checkbox and review.",
+     "outcome": "The review names the three clinic trips across both filtered pages and the earlier selection of Ben Ortiz.",
+     "opposite": "In a fresh selection, choosing Clinic trips and the header lists only Ada Brooks, Cora Reed and Della Park.",
+     "defect": "The header adds every local booking outside a filter, drops an earlier selection outside it, or adds only the matching rows on the current page."
+    },
+    {
+     "for": "M21.X314",
+     "page": "A transport desk with four bookings in a local primary-keyed Grid, two per page, a checkbox column, persistent multiple row selection, a clinic filter and a manifest endpoint.",
+     "gesture": "Check Ben Ortiz and Cora Reed on different pages, prepare a manifest, review the selection and reopen the transport desk.",
+     "outcome": "The server receives only the stable booking IDs for Ben and Cora, and the saved manifest lists their names after reopening.",
+     "opposite": "The selection is empty after the receipt, and an empty attempt leaves the saved manifest intact. Staff can work in the roster again after the response. While the request is pending, the roster is unavailable for further changes.",
+     "defect": "A manifest is written for every booking on a page or a retained selection can unintentionally prepare a second manifest."
+    },
+    {
+     "for": "M21.X18301",
+     "page": "The handover board starts with Resident, Room, Visit and Transport note. It resolves the current Grid column UID from the typed field whenever it moves a column.",
+     "gesture": "Click Put location first, then Put resident first.",
+     "outcome": "Room moves to the front and its visible header becomes Location.",
+     "opposite": "Resident returns to the front and Location stays next.",
+     "defect": "A stale position does not put Location first, or the renamed header remains Room."
+    },
+    {
+     "for": "M21.X18302",
+     "page": "The handover board keeps transport details in the staff view and can switch to a shared layout.",
+     "gesture": "Switch to Shared handover and then Staff handover.",
+     "outcome": "The shared grid has three headers and reports Showing 3 of 4 fields. Hidden: Transport note.",
+     "opposite": "The staff layout restores Transport note and reports Showing 4 of 4 fields. Hidden: none.",
+     "defect": "A read of only visible columns reports three configured fields or loses the hidden label."
+    },
+    {
+     "for": "M21.X18303",
+     "page": "The handover report uses the grid’s current visible field list. MVC returns which fields the handover includes.",
+     "gesture": "Prepare the staff handover, switch to Shared handover, then prepare it again.",
+     "outcome": "The staff receipt includes Transport note. The shared request contains resident, room and visit and the receipt names those three fields.",
+     "opposite": "The original staff request includes transportNote too.",
+     "defect": "Posting a static list after hiding Transport note leaks that field into the shared handover."
+    },
+    {
+     "for": "M21.X321",
+     "page": "The care schedule shows two Oak wing residents and one Pine wing resident in a FusionGrid, with visits at 08:00, 10:00 and 14:00. The coordinator marks visits or chooses the Oak wing mornings and previews the marked visits for handover.",
+     "gesture": "Mark Oak wing mornings, then preview the handover.",
+     "outcome": "The breakfast, courtyard, dressing and reading visits are selected. The handover lists those four visits by resident.",
+     "opposite": "Selecting speech practice alone gives only the Pine wing resident and speech practice in the handover.",
+     "defect": "The range marks other visits, or the handover reads selected residents without their selected visit columns."
+    },
+    {
+     "for": "M21.X322",
+     "page": "The care schedule shows two Oak wing residents and one Pine wing resident in a FusionGrid, with visits at 08:00, 10:00 and 14:00. The coordinator marks visits or chooses the Oak wing mornings and previews the marked visits for handover.",
+     "gesture": "Select the Pine wing resident, mark Oak wing mornings, clear the visit marks and preview the handover.",
+     "outcome": "The handover reports no marked visits, and the Pine wing resident's row stays selected.",
+     "opposite": "Before clearing, the four Oak wing visits are marked while the Pine wing resident's row is selected.",
+     "defect": "Clearing the marked visits clears the independently selected resident too or leaves visit marks behind."
+    },
+    {
+     "for": "M21.X323",
+     "page": "The care schedule has a Pine wing speech practice shortcut and an Oak wing morning range.",
+     "gesture": "Mark the Oak wing morning visits, use the speech practice shortcut, then preview the handover.",
+     "outcome": "Speech practice is the only selected cell and the handover lists only Nina Rao’s speech practice.",
+     "opposite": "The Oak wing range previously selected four morning visits.",
+     "defect": "Supplying a second coordinate instead of omitting it carries another visit into the selected cells."
+    },
+    {
+     "for": "M21.X18201",
+     "page": "A local paged visit register opens in booking order with Rosa Velasquez first and sorts by resident when the coordinator clicks the Resident header.",
+     "gesture": "Sort the Resident column, then click Restore booking order.",
+     "outcome": "The first sorted row is Ada Park. The restored page starts with Rosa Velasquez and the handoff identifies her as the next visit.",
+     "opposite": "The sort places Ada Park first before it is cleared.",
+     "defect": "Clearing a sort reads yesterday's first visit before the booking order is restored."
+    },
+    {
+     "for": "M21.X18202",
+     "page": "The visit register shows two of five bookings per page; three nursing visits total 105 minutes.",
+     "gesture": "Click Nursing visits, then click Show all visits.",
+     "outcome": "The filtered first page shows Ada Park and Inez Cole. The workload includes the third nursing visit on the next page and reports 3 visits, 105 minutes.",
+     "opposite": "After clearing the filter the first page shows Rosa Velasquez and Noah Bell, and the local filtered-records result contains zero rows.",
+     "defect": "The workload counts only the visible page, includes other services or carries on while the old rows still occupy the page."
+    },
+    {
+     "for": "M21.X18203",
+     "page": "The staffing breakdown lists five scheduled visits in two wards, across therapy and nursing.",
+     "gesture": "Group by ward and service, then keep ward totals alone, then return to individual visits.",
+     "outcome": "The grouped handoff starts with Ada Park. Cedar counts two service groups and its nursing caption counts two visits. Keeping ward totals puts Noah Bell first and shows the Service column. Cedar counts its three visits.",
+     "opposite": "Returning to individual visits restores the Ward and Service fields and the first booking is Rosa Velasquez.",
+     "defect": "A staffing breakdown groups the wrong field, loses the ward grouping when service is removed, or keeps grouped records after staff return to the visit list."
+    },
+    {
+     "for": "M21.X18101",
+     "page": "The resident service exception queue renders the local FusionGrid in normal edit mode with request references as primary keys.",
+     "gesture": "Schedule follow-ups.",
+     "outcome": "Five requests appear in the queue with the escort first and the callback third.",
+     "opposite": "The two follow-ups are missing until scheduled.",
+     "defect": "The indexed addition drops its index and puts the callback first."
+    },
+    {
+     "for": "M21.X18102",
+     "page": "The resident service exception queue renders the local FusionGrid in normal edit mode with request references as primary keys.",
+     "gesture": "Close duplicate, select the laundry row, then Close selected.",
+     "outcome": "The medication request remains alone and the outstanding count reads one.",
+     "opposite": "Before closing the laundry request, two requests remain.",
+     "defect": "The specified duplicate is replaced by the selected row when deleting."
+    },
+    {
+     "for": "M21.X18103",
+     "page": "The resident service exception queue renders the local FusionGrid in normal edit mode with request references as primary keys.",
+     "gesture": "Change Awaiting call to Ready in the inline editor and save the decision.",
+     "outcome": "The dispatch count reads one and the medication row reads Ready.",
+     "opposite": "Before the edit the dispatch count reads zero.",
+     "defect": "The save returns a Promise through a synchronous declaration, so the dispatch count stays at zero."
+    },
+    {
+     "for": "M21.X18104",
+     "page": "The resident service exception queue renders the local FusionGrid in normal edit mode with request references as primary keys.",
+     "gesture": "Assign pharmacy cover.",
+     "outcome": "The medication request now names the pharmacy runner and the dispatch count reads one.",
+     "opposite": "Before assignment the queue names the duty nurse.",
+     "defect": "The row update returns a Promise through a synchronous declaration, so the dispatch count stays at zero."
+    },
+    {
+     "for": "M21.X18105",
+     "page": "The resident service exception queue renders the local FusionGrid in normal edit mode with request references as primary keys.",
+     "gesture": "Preview handover.",
+     "outcome": "The medication request keeps its owner and changes state. The replacement laundry row changes both owner and state while its filed assignment still reads Housekeeping.",
+     "opposite": "Before preview both requests have their original owner and state.",
+     "defect": "The cell update uses the primary key as the field and leaves the medication state untouched."
+    },
+    {
+     "for": "M21.X18106",
+     "page": "The resident service exception queue renders the local FusionGrid in normal edit mode with request references as primary keys.",
+     "gesture": "Apply handover.",
+     "outcome": "The new meal delivery replaces the closed callback, the medication request changes owner and two records are ready at handover receipt.",
+     "opposite": "Before the handover the callback is still in the queue.",
+     "defect": "The immediate batch is queued and the receipt counts zero ready before the updates apply."
+    },
+    {
+     "for": "M21.X18107",
+     "page": "The resident service exception queue renders the local FusionGrid in normal edit mode with request references as primary keys.",
+     "gesture": "Receive handover changes.",
+     "outcome": "The queue has zero ready at receipt. The queued addition, reassignment and closure all appear after the Grid applies the pending updates.",
+     "opposite": "The original queue includes the callback and the duty nurse.",
+     "defect": "The queued batch applies immediately and the receipt counts two ready before the updates were due."
+    },
+    {
+     "for": "M21.X41001",
+     "page": "A nurse selects a resident, marks nonadjacent rounds, and clears the resident selection before preparing the visit handover.",
+     "gesture": "Click a resident, mark the escort rounds, clear the resident selection, and preview the handover.",
+     "outcome": "Breakfast support and Speech practice remain marked and the handover names Mara Ellis and Nina Rao.",
+     "opposite": "The resident row remains selected until staff clear the resident selection.",
+     "defect": "Selecting every cell in the bounding rectangle adds unrelated visits. Clearing the entire selection also clears the requested visits."
+    },
+    {
+     "for": "M21.X41002",
+     "page": "A coordinator prepares a handover for the courtyard walk.",
+     "gesture": "Choose the courtyard walk twice, preview it, remove it from the handover, and restore it.",
+     "outcome": "Choosing the same visit again keeps it in the handover and posts the courtyard walk for Mara Ellis.",
+     "opposite": "The explicit toggle removes it and a subsequent toggle restores it.",
+     "defect": "Always toggling drops a repeated choice. Dropping the toggle argument keeps a visit the coordinator removed."
+    },
+    {
+     "for": "M21.X41003",
+     "page": "The shift coordinator highlights overdue reviews on a roster that retains its normal sequence.",
+     "gesture": "Pin overdue reviews, then clear their pins.",
+     "outcome": "Helen Park and June Silva receive the bold pinned-row styling. The current review for Milo Hart keeps its ordinary styling.",
+     "opposite": "Clearing the pins restores the normal emphasis on both overdue rows.",
+     "defect": "Pinning the current review marks the wrong resident. Skipping unpin leaves both overdue reviews highlighted."
+    },
+    {
+     "for": "M21.X41004",
+     "page": "The resident directory lets the shift lead hand over a page and its current sort after using the pager or column headers.",
+     "gesture": "Save the initial directory handoff, sort by weekly care hours, visit page two and hand it over from the independent button.",
+     "outcome": "The receipt identifies page two of a four-resident page and weekly care hours descending. Its exact request carries the live page, size, sort field and direction.",
+     "opposite": "The first handoff carries page one, size four and no sort. The search result has only one page and the next-page command is unavailable.",
+     "defect": "Reusing the first page or initial sort omits the position and order the next shift needs."
     }
    ],
    "verdicts": [
@@ -22670,6 +23266,21 @@
      "id": "M21.X805",
      "rung": "refusal",
      "defect": "Both lines render a Smart Paste button whose AiAssistEndpoint is empty, its default (Alis.Reactive.Fusion/Components/FusionSmartPasteButton/FusionSmartPasteButtonOptions.cs:6 at 623dd4a27; Alis.Reactive.Fusion/Components/FusionSmartPasteButton/FusionSmartPasteButtonOptions.cs:13 at 65fdf118d), and then set no aiAssistHandler (Alis.Reactive.Fusion/Components/FusionSmartPasteButton/FusionSmartPasteButtonHtmlExtensions.cs:79 at 623dd4a27; Alis.Reactive.Assets/components/fusion/smart-paste-button.ts:28 at 65fdf118d), so EJ2 asks nothing (@syncfusion/ej2-buttons/src/smart-paste-button/smart-paste-button.js:124) and a click fills no field and says nothing. The rewrite's helper in M21.N42 refuses it where the view renders: \"FusionSmartPasteButton 'intake-paste' names no AiAssistEndpoint: a Smart Paste button asks the endpoint for its answer\"."
+    },
+    {
+     "id": "M21.X42000",
+     "rung": "behavior",
+     "defect": "The intake accepts pastes during a staff hold, skips activation after reopening, or treats the vendor’s pending request as a staff hold."
+    },
+    {
+     "id": "M21.X42001",
+     "rung": "behavior",
+     "defect": "The bedside button keeps the compact desk styling, or the desk button stacks its icon instead of placing it beside the caption."
+    },
+    {
+     "id": "M21.X42002",
+     "rung": "behavior",
+     "defect": "Review mode keeps ordinary momentary button behavior, or acknowledging the review leaves the active marker on the completed referral."
     }
    ],
    "promises": [
@@ -22704,6 +23315,30 @@
      "outcome": "The page is refused where the view renders, naming intake-paste and AiAssistEndpoint.",
      "opposite": "With AiAssistEndpoint /intake/smart-paste, the page shows the Smart Paste button.",
      "defect": "Both lines render the button, and a click on it fills no field and shows nothing."
+    },
+    {
+     "for": "M21.X42000",
+     "page": "The resident referral intake lets staff pause assisted entry while verifying a name, reopen it and apply the copied referral.",
+     "gesture": "Copy the referral note, pause assisted entry and apply the copied referral. Reopen assisted entry and apply the same note. With the next assist reply held, try to pause the intake and then release the reply.",
+     "outcome": "The reopened Smart Paste button has keyboard focus and applying the copied note fills the given name with Rose.",
+     "opposite": "While paused the button is disabled, the given name stays empty and the intake explains that assisted entry is paused. A pause attempted during an outstanding reply reports that the referral is being applied and keeps the staff access control open.",
+     "defect": "The intake accepts pastes during a staff hold, skips activation after reopening, or treats the vendor’s pending request as a staff hold."
+    },
+    {
+     "for": "M21.X42001",
+     "page": "The referral workstation offers an English desk control and a large right-to-left Arabic bedside control.",
+     "gesture": "Switch the intake workstation to its Arabic bedside layout and then back to its English desk layout.",
+     "outcome": "The bedside button shows its Arabic caption, its large right-to-left styling and the clipboard icon above the caption. Its instructions use Arabic.",
+     "opposite": "The desk button shows its English caption, its compact styling and the document icon beside the caption. Its instructions use English.",
+     "defect": "The bedside button keeps the compact desk styling, or the desk button stacks its icon instead of placing it beside the caption."
+    },
+    {
+     "for": "M21.X42002",
+     "page": "Referral staff can use a review marker for assisted pastes and acknowledge each checked name.",
+     "gesture": "Enable review markers, paste a copied referral, acknowledge the checked entry and paste again.",
+     "outcome": "Pasting marks the assisted button for review and fills the given name with Rose.",
+     "opposite": "Acknowledging the review clears the mark, preserves Rose and returns focus to the paste button. The next paste marks the entry again.",
+     "defect": "Review mode keeps ordinary momentary button behavior, or acknowledging the review leaves the active marker on the completed referral."
     }
    ],
    "verdicts": [

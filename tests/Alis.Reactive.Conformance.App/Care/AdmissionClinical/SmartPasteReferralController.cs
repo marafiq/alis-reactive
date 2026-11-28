@@ -1,3 +1,4 @@
+using Alis.Reactive.Conformance.App.World;
 using Alis.Reactive.Conformance.World;
 using Alis.Reactive.TriggersAndPipelines;
 using Microsoft.AspNetCore.Mvc;
@@ -20,6 +21,7 @@ public sealed class SmartPasteReferralController : Controller
 
     [HttpPost(CarePages.SmartPasteAssist)]
     [ValidateAntiForgeryToken]
+    [AtTheAnswerGate]
     public IActionResult Assist([FromBody] SmartPasteChat? chat)
     {
         var referral = chat?.Messages.FirstOrDefault(message => message.Role == "user")?.Content.Trim();

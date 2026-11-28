@@ -1,0 +1,60 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Grids
+@model VisitHandoverSchedule
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Visit handover";
+    var plan = Html.ReactivePlan<VisitHandoverSchedule>();
+    var columns = FusionGridColumns.Of<ResidentVisits>();
+}
+<link rel="stylesheet" href="~/grid-showcase.css" asp-append-version="true">
+<section class="grid-showcase">
+    <h1>Visit handover</h1>
+    <nav aria-label="Care directory"><a href="@CarePages.GridDirectory">Resident directory</a></nav>
+<p>Mark the visits to include in the handover. Select a single visit or mark both morning rounds for the Oak wing.</p>
+@(Html.FusionGrid(plan, "visit-schedule", Model.Residents, build => build
+    .SelectionSettings(new GridSelectionSettings { Mode = SelectionMode.Both, Type = SelectionType.Multiple, CellSelectionMode = CellSelectionMode.Box })
+    .Columns(new List<GridColumn>
+    {
+        new() { Field = columns.Field(r => r.Name), HeaderText = "Resident" },
+        new() { Field = columns.Field(r => r.Early), HeaderText = "08:00" },
+        new() { Field = columns.Field(r => r.Midmorning), HeaderText = "10:00" },
+        new() { Field = columns.Field(r => r.Afternoon), HeaderText = "14:00" },
+        new() { Field = columns.Field(r => r.Wing), HeaderText = "Wing" },
+    })))
+<button type="button" @Html.Raises(plan, CellReviewEvents.MarkOakMornings)>Mark Oak wing mornings</button>
+<button type="button" @Html.Raises(plan, CellReviewEvents.MarkPineSpeechPractice)>Mark Pine speech practice</button>
+<button type="button" @Html.Raises(plan, CellReviewEvents.MarkEscortVisits)>Mark escort visits</button>
+<button type="button" @Html.Raises(plan, CellReviewEvents.ChooseCourtyardWalk)>Choose courtyard walk</button>
+<button type="button" @Html.Raises(plan, CellReviewEvents.ToggleCourtyardWalk)>Include or remove courtyard walk</button>
+<button type="button" @Html.Raises(plan, CellReviewEvents.ClearResidents)>Clear resident selection</button>
+<button type="button" @Html.Raises(plan, CellReviewEvents.ClearMarks)>Clear visit marks</button>
+<button type="button" @Html.Raises(plan, CellReviewEvents.Preview)>Preview handover</button>
+<h2>Handover preview</h2>
+<output id="handover-preview" aria-label="Handover preview">Choose visits and preview the handover.</output>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(CellReviewEvents.MarkOakMornings, pipeline =>
+        pipeline.Component<FusionGrid>("visit-schedule").SelectCellsByRange(new FusionGrid.IIndex(0, 1), new FusionGrid.IIndex(1, 2))));
+    Html.On(plan, trigger => trigger.CustomEvent(CellReviewEvents.MarkPineSpeechPractice, pipeline =>
+        pipeline.Component<FusionGrid>("visit-schedule").SelectCellsByRange(new FusionGrid.IIndex(2, 3))));
+    Html.On(plan, trigger => trigger
+        .CustomEvent(CellReviewEvents.MarkEscortVisits, pipeline => pipeline.Component<FusionGrid>("visit-schedule")
+            .SelectCells(new FusionGrid.ISelectedCell[] { new(0, [1]), new(2, [3]) }))
+        .CustomEvent(CellReviewEvents.ChooseCourtyardWalk, pipeline => pipeline.Component<FusionGrid>("visit-schedule")
+            .SelectCell(new FusionGrid.IIndex(0, 2)))
+        .CustomEvent(CellReviewEvents.ToggleCourtyardWalk, pipeline => pipeline.Component<FusionGrid>("visit-schedule")
+            .SelectCell(new FusionGrid.IIndex(0, 2), true))
+        .CustomEvent(CellReviewEvents.ClearResidents, pipeline => pipeline.Component<FusionGrid>("visit-schedule").ClearRowSelection()));
+    Html.On(plan, trigger => trigger.CustomEvent(CellReviewEvents.ClearMarks, pipeline =>
+        pipeline.Component<FusionGrid>("visit-schedule").ClearCellSelection()));
+    Html.On(plan, trigger => trigger.CustomEvent(CellReviewEvents.Preview, pipeline => pipeline
+        .Post<MarkedVisits>(CellReviewEvents.PreviewUrl, request => request.Json(body => body.Set(r => r.Rows, pipeline.Component<FusionGrid>("visit-schedule").GetSelectedRowCellIndexes())))
+        .OnSuccess(Content.Text, (handover, pipeline) => pipeline.Element("handover-preview").Text.Set(handover.Body))));
+}
+</section>
+@Html.RenderPlan(plan)

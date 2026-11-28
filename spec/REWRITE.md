@@ -1439,6 +1439,8 @@ Ward staff can now file an empty linen cart, book a calendar date in the receivi
 
 On the next-of-kin page, staff can prepare a formatted phone number for the contact slip or the digits for the dialer. The resident profile lets staff lock a care note for handover and reopen it for a correction. The first-visit page offers different start times for brief check-ins and admission assessments. The [MaskedTextBox](FusionComponents/audit/maskedtextbox-coverage.md), [TextArea](FusionComponents/audit/textarea-coverage.md) and [DateTimePicker](FusionComponents/audit/datetimepicker-coverage.md) records name the typed calls and their browser cases.
 
+Ward staff can transfer residents, prepare transport manifests from selected bookings, review service charges and export the evening handoff. The [Grid record](FusionComponents/audit/grid-coverage.md) maps those actions to the pinned calls and records the eight remaining Grid cases. The [Smart Paste record](FusionComponents/audit/smartpastebutton-coverage.md) covers the protected referral intake, its bedside controls and the outstanding MVC 5 browser case.
+
 ### U27. Fusion's app-level objects
 Features: M23.F1, M23.F2
 

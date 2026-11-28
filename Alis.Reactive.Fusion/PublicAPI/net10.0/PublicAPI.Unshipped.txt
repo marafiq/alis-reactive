@@ -887,13 +887,17 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionEventArgs<TRow>.SelectedR
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionEventArgs<TRow>.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.AddRecord<TRow>(Alis.Reactive.ValuesAndSources.Arg<TRow!>! data) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.AddRecord<TRow>(Alis.Reactive.ValuesAndSources.Arg<TRow!>! data, Alis.Reactive.ValuesAndSources.Arg<int>! index) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.AddRecordAsync<TRow>(Alis.Reactive.ValuesAndSources.Arg<TRow!>! data) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.AddRecordAsync<TRow>(Alis.Reactive.ValuesAndSources.Arg<TRow!>! data, Alis.Reactive.ValuesAndSources.Arg<int>! index) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.AutoFitColumns() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.AutoFitColumns(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! fieldNames) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.BatchAsyncUpdate<TRow>(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowChanges<TRow!>!>! changes) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BatchChanges<TRow>
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BatchChanges<TRow>.AddedRecords.get -> Alis.Reactive.Declarations.ReadOnly<System.Collections.Generic.IReadOnlyList<TRow>!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BatchChanges<TRow>.BatchChanges() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BatchChanges<TRow>.ChangedRecords.get -> Alis.Reactive.Declarations.ReadOnly<System.Collections.Generic.IReadOnlyList<TRow>!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BatchChanges<TRow>.DeletedRecords.get -> Alis.Reactive.Declarations.ReadOnly<System.Collections.Generic.IReadOnlyList<TRow>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.BatchUpdate<TRow>(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowChanges<TRow!>!>! changes) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BeforeBatchSave<TRow>() -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.BeforeBatchSaveArgs<TRow>!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BeforeBatchSaveArgs<TRow>
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BeforeBatchSaveArgs<TRow>.BatchChanges.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.BatchChanges<TRow>!
@@ -918,10 +922,15 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSaveArgs<TRow, TValue>.Prev
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSaveArgs<TRow, TValue>.RowData.get -> Alis.Reactive.Declarations.ReadOnly<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSaveArgs<TRow, TValue>.Value.get -> Alis.Reactive.Declarations.ReadOnly<TValue>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSaved<TRow, TValue>() -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSaveArgs<TRow, TValue>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClearCellSelection() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClearFiltering() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClearFilteringAsync() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClearGrouping() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClearGroupingAsync() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClearRowSelection() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClearSelection() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClearSorting() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClearSortingAsync() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClickEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClickEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClickEventArgs.ClickEventArgs() -> void
@@ -930,6 +939,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClickEventArgs.Name.get -> Alis
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CloseEdit() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Column
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Column.Column() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.Column.Field.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Column.HeaderText.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Column.Visible.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CsvExport() -> void
@@ -953,10 +963,14 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.DataStateChangeEventArgs.Sorted
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.DataStateChangeEventArgs.Take.get -> Alis.Reactive.Declarations.ReadOnly<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.DataStateChangeEventArgs.Where.get -> Alis.Reactive.Declarations.ReadOnly<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionGrid.Predicate!>!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.DeleteRecord() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.DeleteRecordAsync() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.DeleteRecordAsync<TRow>(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! field, Alis.Reactive.ValuesAndSources.Arg<TRow!>! data) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.EditCell(Alis.Reactive.ValuesAndSources.Arg<int>! index, Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! field) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.EndEdit() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.EndEditAsync() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExcelExport() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.FilterByColumn(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field<string!>!>! fieldName, Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGrid.FilterOperator>! filterOperator, Alis.Reactive.ValuesAndSources.Arg<string!>! filterValue) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.FilterByColumnAsync(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field<string!>!>! fieldName, Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGrid.FilterOperator>! filterOperator, Alis.Reactive.ValuesAndSources.Arg<string!>! filterValue) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.FilterOperator
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.FilterOperator.Contains = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.FilterOperator
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.FilterOperator.EndsWith = 4 -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.FilterOperator
@@ -966,11 +980,22 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.FilterOperator.StartsWith = 3 -
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.FusionGrid() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetBatchChanges<TRow>() -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.BatchChanges<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetColumnByField(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! field) -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.Column!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetColumnByUid(Alis.Reactive.ValuesAndSources.Arg<string!>! uid) -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.Column!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetColumnFieldNames() -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<string?>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetColumnIndexByField(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! field) -> Alis.Reactive.Declarations.MethodResult<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetColumnIndexByUid(Alis.Reactive.ValuesAndSources.Arg<string!>! uid) -> Alis.Reactive.Declarations.MethodResult<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetColumns() -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionGrid.Column!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetCurrentViewRecords<TRow>() -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<TRow>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetFilteredLocalRecords<TRow>() -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<TRow>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetHiddenColumns() -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionGrid.Column!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetRowIndexByPrimaryKey<TKey>(Alis.Reactive.ValuesAndSources.Arg<TKey>! value) -> Alis.Reactive.Declarations.MethodResult<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetSelectedRecords<TRow>() -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<TRow>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetSelectedRowCellIndexes() -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionGrid.ISelectedCell!>!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetSelectedRowIndexes() -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<int>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetUidByColumnField(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! field) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GetVisibleColumns() -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionGrid.Column!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GoToPage(Alis.Reactive.ValuesAndSources.Arg<int>! pageNo) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GoToPageAsync(Alis.Reactive.ValuesAndSources.Arg<int>! pageNo) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GridActionEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GridActionEventArgs.ColumnName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GridActionEventArgs.Direction.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDirection>!
@@ -978,17 +1003,37 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.GridActionEventArgs.GridActionE
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GridActionEventArgs.Name.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GridActionEventArgs.RequestType.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GridActionEventArgs.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GroupCollapseAll() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.GroupColumn(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! columnName) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GroupColumnAsync(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! columnName) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.GroupExpandAll() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.HideColumns(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! keys) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.IIndex
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.IIndex.CellIndex.get -> int
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.IIndex.IIndex(int rowIndex, int cellIndex) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.IIndex.RowIndex.get -> int
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.ISelectedCell
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.ISelectedCell.CellIndexes.get -> System.Collections.Generic.IReadOnlyList<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.ISelectedCell.ISelectedCell(int rowIndex, System.Collections.Generic.IReadOnlyList<int>! cellIndexes) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.ISelectedCell.RowIndex.get -> int
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ItemModel
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ItemModel.Id.get -> string?
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ItemModel.Id.set -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ItemModel.ItemModel() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ItemModel.Text.get -> string?
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ItemModel.Text.set -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.LiveSearchSettings
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.LiveSearchSettings.Key.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.LiveSearchSettings.LiveSearchSettings() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.OpenColumnChooser() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Page<TRow>() -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionGrid.DataResult<TRow>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PageSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.PageSettingsModel!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PageSettingsModel
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PageSettingsModel.CurrentPage.get -> Alis.Reactive.Declarations.ReadOnly<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PageSettingsModel.PageSettingsModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PageSettingsModel.PageSize.get -> Alis.Reactive.Declarations.ReadOnly<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfExport() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PinRows<TRow>(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<TRow!>!>! data) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Predicate
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Predicate.Condition.get -> string!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Predicate.Condition.set -> void
@@ -1008,8 +1053,18 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.RecordClickEventArgs<TRow>.Reco
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RecordClickEventArgs<TRow>.RowData.get -> Alis.Reactive.Declarations.ReadOnly<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RecordClickEventArgs<TRow>.RowIndex.get -> Alis.Reactive.Declarations.ReadOnly<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Refresh() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RefreshColumns() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RefreshHeader() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.ReorderColumnByIndex(Alis.Reactive.ValuesAndSources.Arg<int>! fromIndex, Alis.Reactive.ValuesAndSources.Arg<int>! toIndex) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ReorderColumns(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! fromFName, Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! toFName) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowChanges<TRow>
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowChanges<TRow>.AddedRecords.get -> System.Collections.Generic.IReadOnlyList<TRow!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowChanges<TRow>.AddedRecords.set -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowChanges<TRow>.ChangedRecords.get -> System.Collections.Generic.IReadOnlyList<TRow!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowChanges<TRow>.ChangedRecords.set -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowChanges<TRow>.DeletedRecords.get -> System.Collections.Generic.IReadOnlyList<TRow!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowChanges<TRow>.DeletedRecords.set -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowChanges<TRow>.RowChanges() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs<TRow>
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs<TRow>.Data.get -> Alis.Reactive.Declarations.ReadOnly<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs<TRow>.IsInteracted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
@@ -1020,6 +1075,8 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs<TRow>.RowSel
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelected<TRow>() -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs<TRow>!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SaveCell() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Search(Alis.Reactive.ValuesAndSources.Arg<string!>! searchString) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SearchAsync(Alis.Reactive.ValuesAndSources.Arg<string!>! searchString) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SearchSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.LiveSearchSettings!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SearchSettingsModel
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SearchSettingsModel.Fields.get -> System.Collections.Generic.IReadOnlyList<string!>?
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SearchSettingsModel.Fields.set -> void
@@ -1028,15 +1085,33 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.SearchSettingsModel.Key.set -> 
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SearchSettingsModel.Operator.get -> string?
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SearchSettingsModel.Operator.set -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SearchSettingsModel.SearchSettingsModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SelectCell(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGrid.IIndex!>! cellIndex) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SelectCell(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGrid.IIndex!>! cellIndex, Alis.Reactive.ValuesAndSources.Arg<bool>! isToggle) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SelectCells(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionGrid.ISelectedCell!>!>! rowCellIndexes) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SelectCellsByRange(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGrid.IIndex!>! startIndex) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SelectCellsByRange(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGrid.IIndex!>! startIndex, Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGrid.IIndex!>! endIndex) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SelectRow(Alis.Reactive.ValuesAndSources.Arg<int>! index) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SelectRow(Alis.Reactive.ValuesAndSources.Arg<int>! index, Alis.Reactive.ValuesAndSources.Arg<bool>! isToggle) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SelectRows(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<int>!>! rowIndexes) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SelectRowsByRange(Alis.Reactive.ValuesAndSources.Arg<int>! startIndex, Alis.Reactive.ValuesAndSources.Arg<int>! endIndex) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SetCellValue<TKey, TValue>(Alis.Reactive.ValuesAndSources.Arg<TKey>! key, Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field<TValue>!>! field, Alis.Reactive.ValuesAndSources.Arg<TValue>! value) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SetCellValueAsync(Alis.Reactive.ValuesAndSources.Arg<string!>! key, Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field<string!>!>! field, Alis.Reactive.ValuesAndSources.Arg<string!>! value, Alis.Reactive.ValuesAndSources.Arg<int>! delay) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SetRowData<TKey, TRow>(Alis.Reactive.ValuesAndSources.Arg<TKey>! key, Alis.Reactive.ValuesAndSources.Arg<TRow!>! rowData) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SetRowDataAsync<TRow>(Alis.Reactive.ValuesAndSources.Arg<string!>! key, Alis.Reactive.ValuesAndSources.Arg<TRow!>! rowData) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ShowColumns(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! keys) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortColumn(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! columnName, Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDirection>! direction, Alis.Reactive.ValuesAndSources.Arg<bool>! isMultiSort) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortColumnAsync(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! columnName, Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDirection>! direction, Alis.Reactive.ValuesAndSources.Arg<bool>! isMultiSort) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDescriptorModel
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDescriptorModel.Direction.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDirection>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDescriptorModel.Field.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDescriptorModel.SortDescriptorModel() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDirection
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDirection.Ascending = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDirection
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDirection.Descending = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDirection
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortSettingsModel!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortSettingsModel
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortSettingsModel.Columns.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortDescriptorModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.SortSettingsModel.SortSettingsModel() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Sorts
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Sorts.Direction.get -> string?
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Sorts.Direction.set -> void
@@ -1046,8 +1121,11 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.Sorts.Sorts() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.StartEdit() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ToolbarClick.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.ClickEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.UngroupColumn(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! columnName) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.UngroupColumnAsync(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! columnName) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.UnpinRows<TRow>(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<TRow!>!>! data) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.UpdateCell<TValue>(Alis.Reactive.ValuesAndSources.Arg<int>! rowIndex, Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field<TValue>!>! field, Alis.Reactive.ValuesAndSources.Arg<TValue>! value) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.UpdateRow<TRow>(Alis.Reactive.ValuesAndSources.Arg<int>! index, Alis.Reactive.ValuesAndSources.Arg<TRow!>! data) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.UpdateRowAsync<TRow>(Alis.Reactive.ValuesAndSources.Arg<int>! index, Alis.Reactive.ValuesAndSources.Arg<TRow!>! data) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGridColumns
 Alis.Reactive.Fusion.FusionComponents.FusionGridColumns<TRow>
 Alis.Reactive.Fusion.FusionComponents.FusionGridColumns<TRow>.Field<TValue>(System.Linq.Expressions.Expression<System.Func<TRow, TValue>!>! member) -> string!
@@ -1706,10 +1784,26 @@ Alis.Reactive.Fusion.FusionComponents.FusionSlider<TValue>.Value.get -> Alis.Rea
 Alis.Reactive.Fusion.FusionComponents.FusionSliderHtml
 Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton
 Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.Content.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.CssClass.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.DataBind() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.Disabled.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.Element.get -> Alis.Reactive.Elements.ChildElement!
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.EnableRtl.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.FocusIn() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.FusionSmartPasteButton() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.GetRootElement() -> Alis.Reactive.Elements.ChildElement!
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.IconCss.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.IconPosition.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonIconPosition>!
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.IsPrimary.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.IsToggle.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButton.Refresh() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonHtml
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonIconPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonIconPosition.Bottom = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonIconPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonIconPosition.Left = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonIconPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonIconPosition.Right = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonIconPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonIconPosition.Top = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonIconPosition
 Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonOptions
 Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonOptions.AiAssistEndpoint.get -> string!
 Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonOptions.AiAssistEndpoint.set -> void

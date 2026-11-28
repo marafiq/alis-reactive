@@ -1,0 +1,76 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Grids
+@model ServiceChargeApproval
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Service charge approvals";
+    var plan = Html.ReactivePlan<ServiceChargeApproval>();
+    var columns = FusionGridColumns.Of<ServiceChargeRow>();
+    const string gridId = "service-charge-grid";
+    const string status = "approval-status";
+}
+<link rel="stylesheet" href="~/grid-showcase.css" asp-append-version="true">
+<section class="grid-showcase">
+    <header>
+        <h1>Service charge approvals</h1>
+        <p>Double-click a units or note cell to stage a correction. Review several residents, then post the batch together.</p>
+        <nav aria-label="Care directory"><a href="@CarePages.GridDirectory">Resident directory</a></nav>
+    </header>
+    @using (var review = Html.BeginRequestContainer(plan, "charge-approval"))
+    {
+        Html.On(plan, trigger => trigger.CustomEvent(ServiceChargeApprovalActions.PostStaged, HandlerPolicy.Skip, pipeline =>
+        {
+            var grid = pipeline.Component<FusionGrid>(gridId);
+            pipeline.Post<ServiceChargeApproval>(CareEndpoints.GridChargeCorrections, request =>
+                request.Json(review.Container, body => body.Set(batch => batch.Changes, grid.GetBatchChanges<ServiceChargeRow>().ChangedRecords)))
+                .Busy("approval-roster")
+                .WhileLoading(pipeline => pipeline.Element("approval-roster").Hide())
+                .OnSuccess<ServiceChargeReceipt>((approved, pipeline) =>
+                {
+                    var current = pipeline.Component<FusionGrid>(gridId);
+                    current.CloseEdit();
+                    current.DataSource<ServiceChargeRow>().Set(approved.Body.Read(receipt => receipt.Rows));
+                    current.Refresh();
+                    pipeline.Element(status).Text.Set(approved.Body.Read(receipt => receipt.Message));
+                })
+                .OnError<ValidationProblem>(400, (refused, pipeline) =>
+                {
+                    pipeline.Element(status).Text.Set("Billing returned this batch");
+                    pipeline.ShowValidationErrors(refused.Body);
+                })
+                .OnError(409, Content.Text, (conflict, pipeline) => pipeline.Element(status).Text.Set(conflict.Body))
+                .Finally(pipeline => pipeline.Element("approval-roster").Show());
+        }));
+        <legend>Pending billing review</legend>
+        <p>Overnight escorts require a supervisor note. A single approval can post up to 12 units across its changed charges.</p>
+        <div id="approval-roster" class="grid-showcase-panel">
+            @(Html.FusionGrid(plan, gridId, Model.Rows, build => build
+                .EditSettings(new GridEditSettings { AllowEditing = true, Mode = EditMode.Batch, ShowConfirmDialog = false })
+                .Columns(new List<GridColumn>
+                {
+                    new() { Field = columns.Field(row => row.Id), HeaderText = "Charge", IsPrimaryKey = true, Width = "100", AllowEditing = false },
+                    new() { Field = columns.Field(row => row.Resident), HeaderText = "Resident", Width = "160", AllowEditing = false },
+                    new() { Field = columns.Field(row => row.Service), HeaderText = "Service", Width = "180", AllowEditing = false },
+                    new() { Field = columns.Field(row => row.Units), HeaderText = "Units", Width = "85", EditType = "numericedit" },
+                    new() { Field = columns.Field(row => row.Note), HeaderText = "Supervisor note" },
+                }))
+                .Reactive(grid => grid.BeforeBatchSave<ServiceChargeRow>(), (saving, pipeline) =>
+                {
+                    saving.Cancel.Set(true);
+                    pipeline.Dispatch(ServiceChargeApprovalActions.PostStaged);
+                }))
+        </div>
+        <div class="grid-showcase-actions">
+            @(Html.NativeButton("post-charge-approval", "Post staged corrections").Reactive(plan, button => button.Click, (clicked, pipeline) =>
+                pipeline.Component<FusionGrid>(gridId).EndEdit()))
+        </div>
+        <p id="@status" role="status" aria-label="Approval status">No corrections posted</p>
+    }
+</section>
+@Html.RenderPlan(plan)

@@ -1,0 +1,101 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Declarations
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Alis.Reactive.ValuesAndSources
+@using Syncfusion.EJ2.Grids
+@model HandoverReportDesk
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Handover report layout";
+    var plan = Html.ReactivePlan<HandoverReportDesk>();
+    var columns = FusionGridColumns.Of<HandoverVisit>();
+    var resident = Field.Of((HandoverVisit visit) => visit.Resident);
+    var room = Field.Of((HandoverVisit visit) => visit.Room);
+    var transportNote = Field.Of((HandoverVisit visit) => visit.TransportNote);
+    const string gridId = "layoutGrid";
+    const string detailId = "layout-details";
+    const string receiptId = "handover-report";
+
+    void ReadLayout(Pipeline<HandoverReportDesk> pipeline)
+    {
+        var grid = pipeline.Component<FusionGrid>(gridId);
+        var hidden = grid.GetHiddenColumns().Find(column => column.Visible.Eq(false), column => column.HeaderText).OrNull().IfNull("none");
+        pipeline.Element(detailId).Text.Set(pipeline.Concat("Showing ", grid.GetVisibleColumns().Count(),
+            " of ", grid.GetColumns().Count(), " fields. Hidden: ", hidden, "."));
+    }
+
+    void IncludeTransportNote(Pipeline<HandoverReportDesk> pipeline, bool include)
+    {
+        var grid = pipeline.Component<FusionGrid>(gridId);
+        var uid = grid.GetUidByColumnField(transportNote).IfNull("");
+        grid.GetColumnByUid(uid).Visible.Set(include);
+        grid.RefreshColumns();
+        ReadLayout(pipeline);
+    }
+
+    Html.On(plan, trigger => trigger
+        .DomReady(ReadLayout)
+        .CustomEvent(HandoverReportActions.LocationFirst, pipeline =>
+        {
+            var grid = pipeline.Component<FusionGrid>(gridId);
+            grid.ReorderColumnByIndex(grid.GetColumnIndexByUid(grid.GetUidByColumnField(room).IfNull("")), 0);
+            var uid = grid.GetUidByColumnField(room).IfNull("");
+            grid.GetColumnByUid(uid).HeaderText.Set("Location");
+            grid.RefreshColumns();
+        })
+        .CustomEvent(HandoverReportActions.ResidentFirst, pipeline =>
+        {
+            var grid = pipeline.Component<FusionGrid>(gridId);
+            grid.ReorderColumnByIndex(grid.GetColumnIndexByUid(grid.GetUidByColumnField(resident).IfNull("")), 0);
+        })
+        .CustomEvent(HandoverReportActions.SharedHandover, pipeline => IncludeTransportNote(pipeline, false))
+        .CustomEvent(HandoverReportActions.StaffHandover, pipeline => IncludeTransportNote(pipeline, true))
+        .CustomEvent(HandoverReportActions.Prepare, pipeline =>
+        {
+            var grid = pipeline.Component<FusionGrid>(gridId);
+            pipeline.Post<HandoverReportFields>(HandoverReportActions.FieldsEndpoint,
+                    request => request.Json(body => body.Set(report => report.Fields, grid.GetColumnFieldNames())))
+                .OnSuccess(Content.Text, (report, pipeline) => pipeline.Element(receiptId).Text.Set(report.Body));
+        }));
+}
+<link rel="stylesheet" href="~/care/grid-columns.css" asp-append-version="true">
+<section class="care-schedule" aria-labelledby="layout-title">
+    <header>
+        <p>Cedar House · Shift handover</p>
+        <h1 id="layout-title">Handover report layout</h1>
+        <nav aria-label="Care directory"><a href="@CarePages.GridDirectory">Resident directory</a></nav>
+    </header>
+    <div class="schedule-options">
+        <fieldset>
+            <legend>Leading column</legend>
+            <button type="button" @Html.Raises(plan, HandoverReportActions.LocationFirst)>Put location first</button>
+            <button type="button" @Html.Raises(plan, HandoverReportActions.ResidentFirst)>Put resident first</button>
+        </fieldset>
+        <fieldset>
+            <legend>Handover audience</legend>
+            <button type="button" @Html.Raises(plan, HandoverReportActions.SharedHandover)>Shared handover</button>
+            <button type="button" @Html.Raises(plan, HandoverReportActions.StaffHandover)>Staff handover</button>
+            <button type="button" @Html.Raises(plan, HandoverReportActions.Prepare)>Prepare handover report</button>
+        </fieldset>
+    </div>
+    <div class="schedule-caption">
+        <h2>Handover visits</h2>
+        <output id="@detailId" aria-label="Layout details"></output>
+    </div>
+    @(Html.FusionGrid(plan, gridId, Model.Visits, build => build
+        .AllowReordering(true)
+        .Columns(new List<GridColumn>
+        {
+            new() { Field = columns.Field(visit => visit.Resident), HeaderText = "Resident" },
+            new() { Field = columns.Field(visit => visit.Room), HeaderText = "Room" },
+            new() { Field = columns.Field(visit => visit.Visit), HeaderText = "Visit" },
+            new() { Field = columns.Field(visit => visit.TransportNote), HeaderText = "Transport note" }
+        })))
+    <p id="@receiptId" role="status" aria-label="Handover report">Choose a layout to prepare the handover report.</p>
+</section>
+@Html.RenderPlan(plan)

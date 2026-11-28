@@ -1103,6 +1103,52 @@ public static class Promises
         public const string M21_X209_0 = "M21.F23 M21.X209 0";
         public const string M21_X210_0 = "M21.F23 M21.X210 0";
         public const string M21_X211_0 = "M21.F23 M21.X211 0";
+        public const string M21_X221_0 = "M21.F23 M21.X221 0";
+        public const string M21_X222_0 = "M21.F23 M21.X222 0";
+        public const string M21_X223_0 = "M21.F23 M21.X223 0";
+        public const string M21_X224_0 = "M21.F23 M21.X224 0";
+        public const string M21_X271_0 = "M21.F23 M21.X271 0";
+        [Holds(CompositionGate.Answer)]
+        public const string M21_X272_0 = "M21.F23 M21.X272 0";
+        public const string M21_X261_0 = "M21.F23 M21.X261 0";
+        public const string M21_X41000_0 = "M21.F23 M21.X41000 0";
+        public const string M21_X212_0 = "M21.F23 M21.X212 0";
+        public const string M21_X241_0 = "M21.F23 M21.X241 0";
+        public const string M21_X242_0 = "M21.F23 M21.X242 0";
+        public const string M21_X243_0 = "M21.F23 M21.X243 0";
+        public const string M21_X231_0 = "M21.F23 M21.X231 0";
+        public const string M21_X232_0 = "M21.F23 M21.X232 0";
+        public const string M21_X251_0 = "M21.F23 M21.X251 0";
+        public const string M21_X252_0 = "M21.F23 M21.X252 0";
+        public const string M21_X281_0 = "M21.F23 M21.X281 0";
+        public const string M21_X282_0 = "M21.F23 M21.X282 0";
+        public const string M21_X291_0 = "M21.F23 M21.X291 0";
+        public const string M21_X292_0 = "M21.F23 M21.X292 0";
+        public const string M21_X311_0 = "M21.F23 M21.X311 0";
+        public const string M21_X312_0 = "M21.F23 M21.X312 0";
+        public const string M21_X313_0 = "M21.F23 M21.X313 0";
+        [Holds(CompositionGate.Answer)]
+        public const string M21_X314_0 = "M21.F23 M21.X314 0";
+        public const string M21_X18301_0 = "M21.F23 M21.X18301 0";
+        public const string M21_X18302_0 = "M21.F23 M21.X18302 0";
+        public const string M21_X18303_0 = "M21.F23 M21.X18303 0";
+        public const string M21_X321_0 = "M21.F23 M21.X321 0";
+        public const string M21_X322_0 = "M21.F23 M21.X322 0";
+        public const string M21_X323_0 = "M21.F23 M21.X323 0";
+        public const string M21_X18201_0 = "M21.F23 M21.X18201 0";
+        public const string M21_X18202_0 = "M21.F23 M21.X18202 0";
+        public const string M21_X18203_0 = "M21.F23 M21.X18203 0";
+        public const string M21_X18101_0 = "M21.F23 M21.X18101 0";
+        public const string M21_X18102_0 = "M21.F23 M21.X18102 0";
+        public const string M21_X18103_0 = "M21.F23 M21.X18103 0";
+        public const string M21_X18104_0 = "M21.F23 M21.X18104 0";
+        public const string M21_X18105_0 = "M21.F23 M21.X18105 0";
+        public const string M21_X18106_0 = "M21.F23 M21.X18106 0";
+        public const string M21_X18107_0 = "M21.F23 M21.X18107 0";
+        public const string M21_X41001_0 = "M21.F23 M21.X41001 0";
+        public const string M21_X41002_0 = "M21.F23 M21.X41002 0";
+        public const string M21_X41003_0 = "M21.F23 M21.X41003 0";
+        public const string M21_X41004_0 = "M21.F23 M21.X41004 0";
     }
 
     public static class M21_F24
@@ -1276,6 +1322,10 @@ public static class Promises
         public const string M21_X803_1 = "M21.F42 M21.X803 1";
         public const string M21_X804_0 = "M21.F42 M21.X804 0";
         public const string M21_X805_0 = "M21.F42 M21.X805 0";
+        [Holds(CompositionGate.Answer)]
+        public const string M21_X42000_0 = "M21.F42 M21.X42000 0";
+        public const string M21_X42001_0 = "M21.F42 M21.X42001 0";
+        public const string M21_X42002_0 = "M21.F42 M21.X42002 0";
     }
 
     public static class M21_F43
