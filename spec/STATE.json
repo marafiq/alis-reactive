@@ -1625,7 +1625,7 @@
     },
     "module_cites": {
       "counts": {
-        "cites": 1148,
+        "cites": 1150,
         "unresolved": 0
       },
       "detail": "every cite a module.md makes resolves at the SHA it names, or at HEAD, the redesign or main, and a package's in the installed node_modules",
@@ -1687,7 +1687,7 @@
         "unrefused": 0
       },
       "detail": "276 refused plants caught and 89 accepted plants kept green; 39 of 39 checks proven both ways",
-      "digest": "93f6f1c2d3234b8420659bb4630b7b91d714dc8684e8b33468d3d71341795f85",
+      "digest": "312978ac897918ee1d7d71e389ab66ff36e0351fe55a0639d7abc16d80e9da65",
       "pass": true
     },
     "probes": {
@@ -4755,7 +4755,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "1bdf23a953eef0e61ec75b7a3d4ca9a5f5af4de4",
+  "read_at_head": "ea87eedf41ed3dcedb7f9e46a70bdc61d55c1fd6",
   "step": {
     "failing": [],
     "name": "End of session",

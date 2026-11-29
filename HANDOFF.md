@@ -1,47 +1,42 @@
 # Handoff
 
-Written at `date`: Sat Nov 28 18:25:36 EST 2026
+Written at `date`: Sat Nov 28 19:09:20 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 29, each in the notes block below
 note: closed 2026-11-25 | direction | the queue of this file | RowContainers | "1 seems more aligned, but make sure that : its follow-up RowContainers landed
-unit: landed (103): BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, OneDoor, Operators, QueueReach, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDatePickerWave, FusionDateTimePickerCare, FusionDropDownListWave, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
+unit: landed (105): BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, OneDoor, Operators, QueueReach, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDatePickerWave, FusionDateTimePickerCare, FusionDropDownListWave, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
 unit: unbriefed (20): NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, TanStackCharts, TanStackTable
 unit: returned (6): FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
 unit: ready (2): FusionNumericDecrementApi, FusionNumericTextBoxWave
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-lane: checking at 1bdf23a95 on feature/rewrite
-  leaves by: the last line `scripts/full-check.sh` prints
-  exit line: "spec check at" its commit
-  goes to: lane: checked
-ci: unread at 1bdf23a95
+lane: pushing at ea87eedf4 on feature/rewrite
+  leaves by: the last line `scripts/push.sh` prints
+  exit line: "remote equals HEAD"
+  goes to: lane: pushed
+ci: unread at ea87eedf4
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
-file: over spec/CLAUDE.md: holds 2160 lines, its limit 150
+file: over .claude/rules/process.md: holds 154 lines, its limit 150
   leaves by: a unit that splits or cuts it; the mistakes are condensed, kinds merged, each line short enough to follow
   exit line: "landed"
   goes to: gone
-file: over HANDOFF.md: holds 153 lines, its limit 150
+file: over spec/CLAUDE.md: holds 2160 lines, its limit 150
 file: over tests/Alis.Reactive.Conformance.App/CLAUDE.md: holds 201 lines, its limit 150
 file: over tests/Alis.Reactive.Conformance.PlaywrightTests/CLAUDE.md: holds 237 lines, its limit 150
-machine: review due : 38 units have landed since .claude/rules/process.md last changed
-  leaves by: a unit that changes this file, the lead's without waiting for the owner, the framework's quality bar never lowered
-  read first: the units sent back, the kinds of mistake that grew, the states no unit met
-  exit line: "landed"
-  goes to: gone
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: 1bdf23a95 Assign the Grid directory and census controls to NativeComponents
-- Full check: .work/logs/spec-check-1bdf23a95.log: spec check at 1bdf23a95: 40 of 40 checks pass
-- .work/last-run.txt: 20261128-180346-42429 1bdf23a95
+- HEAD: ea87eedf4 Show the numeric lunch score beside the rating stars
+- Full check: .work/logs/spec-check-ea87eedf4.log: spec check at ea87eedf4: 40 of 40 checks pass
+- .work/last-run.txt: 20261128-184716-97088 2a4935e89
 
 ## Landed since the commit before the last spec: STATE commit
-1bdf23a95 Assign the Grid directory and census controls to NativeComponents
-5dc3defbf Onboard Grid handovers and Smart Paste referral controls
-e512c4418 spec: STATE and handoff at 6fe24526a
+ea87eedf4 Show the numeric lunch score beside the rating stars
+2a4935e89 Shorten Fusion onboarding and scope its publication checks
+9ff21cc1c spec: STATE and handoff at 1bdf23a95
 
 ## Open
 open: 9 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
@@ -143,9 +138,7 @@ The shared net10 run passed 1166/1166 and the spec passed 40/40. The coverage re
 the limits of the pinned vendor shapes and both host manifests. Restored proof took 24m09s for Grid and 24m56s for Smart Paste.
 The batch took 82m25s through the pre-push spec check.
 
-**Next session.** Continue the next high-confidence Fusion slice from the pinned inventory and its real care page.
-The eight Grid promises and the MVC 5 Smart Paste intake are recorded above. U7 tracing is held. Use one builder per
-component, serial builds and the affected consumers. Target ten minutes per component.
+**Fusion onboarding completed.** The [skill](.claude/skills/onboard-component/SKILL.md) and Rating pilot landed through ea87eedf4. Staff can show the lunch score and lower it from 4 / 5 to 3 / 5. Mapping ShowLabel to showTooltip lost the visible label. Restored net10 proof took 2m48s from the brief. Publication through the pre-push spec check took 29m25s after proof. Both Fusion targets built. The component gate ran the Rating fixture. The eight Grid promises, MVC 5 Smart Paste and U7 tracing remain parked.
 
 **5. Gaps named, not built:** an object held as a dictionary's value in a JSON body on MVC 5 (no probe of MVC 5's
 dictionary binding); `Console` false has no browser promise; the fresh MVC 5 app's net48 consumer fixture fails on this
