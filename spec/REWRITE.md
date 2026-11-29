@@ -121,14 +121,14 @@ scripts/gate.sh                       the staged unit's checks, refusing main; f
 scripts/land.sh                       pause TLC, gate, run every browser test, compare regressions, stamp and commit, resume TLC; a unit of Markdown alone takes the gate's Markdown path and no browser run
 scripts/land-unit.sh                  merge a worktree's landing folders, apply their spec edits, refuse a kind of mistake grown while its holder stood, and land one commit
 scripts/full-check.sh                 the full spec check at HEAD, its log under .work/logs/
-scripts/push.sh                       push the checked branch, then its STATE and generated handoff together
+scripts/push.sh                       publish the scoped Fusion landing with its handoff, or the full-checked branch then its STATE and handoff
 scripts/regressions.py                compare a browser run with the last landed run
 scripts/stamp.py                      stamp a commit message with what the land ran: the browser run and regression result, or the Markdown path's checks
 scripts/tlc.sh                        pause or resume TLC processes
 scripts/open.py                       list unwritten promises, runtime cases not built and doors not implemented
 scripts/handoff.py                    generate HANDOFF.md from facts, preserving the lead's next queue
 scripts/state.py                      print the process's state machine: each note, unit, the lane, CI and each file
-scripts/ci.py                         read the jobs of the remote head's run, each by its result
+scripts/ci.py                         read the remote jobs; --require-proof gates the rewrite merge on CI proof at that exact head
 
 Alis.Reactive/                        net48;net10.0, PackageId AlisReactive, AlisSliceTree on
   SliceTree.txt BannedSymbols.txt PublicAPI/net48/ PublicAPI/net10.0/
@@ -616,7 +616,7 @@ and `--measure-parallelism` the count of tests a run takes at once (2.8).
   another count. The cases remaining after host and shard selection decide whether the net10 move-in page is
   prepared before the browser tests.
 - **`.github/workflows/ci.yml`** on every pull request and push to main, and called by the nightly and the publish
-  workflows: `pack`, once, at the version its caller names or one of the run's own, its expected ids 2.9's six, whose
+  workflows. The rewrite PR checks out its head SHA in every job. Jobs: `pack`, once, at the version its caller names or one of the run's own, its expected ids 2.9's six, whose
   files verify-net48 and delivery-net10 restore; `checks` (`scripts/check.sh` without check.py); `spec`
   (`check.py --ci`, the spec checks and verification of the Mac's recorded TLC outcomes); `playwright` per pool and shard in the
   Playwright image; `verify-net48` on Windows (pack, the twin and the fresh MVC 5 app built against the packs with

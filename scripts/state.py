@@ -7,8 +7,9 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 os.chdir(root)
 asked = sys.argv[1:]
-if asked and not (len(asked) == 3 and asked[0] == "--unit"):
-    raise SystemExit("usage: state.py [--unit <worktree> <landing folder's name>]")
+fusion_query = len(asked) == 2 and asked[0] == "--fusion-ready"
+if asked and not fusion_query and not (len(asked) == 3 and asked[0] == "--unit"):
+    raise SystemExit("usage: state.py [--unit <worktree> <landing folder's name> | --fusion-ready <remote commit>]")
 
 PROCESS = Path(".claude/rules/process.md")
 BRIEF_PARTS = ("Scope", "Rules", "Outcome", "Done", "Commands", "Reply")
@@ -146,7 +147,18 @@ def head_is_remote(lane):
 
 @guard("state-commit-unpushed")
 def state_commit_unpushed(lane):
-    return git("log", "-1", "--format=%s").startswith("spec: STATE and handoff at "), f"the remote is at {lane['remote']}"
+    return git("log", "-1", "--format=%s").startswith(("spec: STATE and handoff at ", "spec: STATE retained and handoff at ")), f"the remote is at {lane['remote']}"
+
+
+@guard("fusion-component-landed")
+def fusion_component_landed(lane):
+    if lane["branch"] != "feature/rewrite" or lane["log"].exists():
+        return False, ""
+    if git("log", "-1", "--format=%P") != lane["remote_sha"]:
+        return False, ""
+    proof = Path(".work/logs") / f"fusion-{git('rev-parse', 'HEAD')}.log"
+    passed = proof.is_file() and proof.read_text().endswith("[gate] the Fusion component path: every check passed.\n")
+    return passed, "component gate passed at HEAD" if passed else ""
 
 
 @guard("check-log-absent")
@@ -168,7 +180,7 @@ def ci_unread(ci):
 
 @guard("ci-failed")
 def ci_failed(ci):
-    failed = [line for line in ci["lines"][1:] if line.endswith(": failure")]
+    failed = [line for line in ci["lines"][1:] if not line.endswith((": success", ": running", ": queued"))]
     return bool(failed), "; ".join([ci["lines"][0], *failed])
 
 
@@ -258,6 +270,15 @@ def show(row, subject, note, item, seen):
         print(f"  goes to: {goes}")
 
 
+def lane_at(remote_sha):
+    head = git("rev-parse", "--short=9", "HEAD")
+    return {"head": head, "branch": git("branch", "--show-current") or "detached HEAD", "remote_sha": remote_sha,
+            "remote": remote_sha[:9] or "no remote", "log": Path(".work/logs") / f"spec-check-{head}.log"}
+
+
+if fusion_query:
+    raise SystemExit(0 if fusion_component_landed(lane_at(asked[1]))[0] else 1)
+
 built_units = units()
 if asked:
     wanted = (os.path.relpath(Path(asked[1]).resolve(), root), asked[2])
@@ -280,9 +301,8 @@ for unit in built_units:
     row, why = state_of("unit", unit)
     show(row, f"{unit['worktree']} {unit['name']}", why, unit, seen)
 branch = git("branch", "--show-current") or "detached HEAD"
-head = git("rev-parse", "--short=9", "HEAD")
-lane = {"branch": branch, "head": head, "remote": git("rev-parse", "--short=9", "-q", "--verify", f"refs/remotes/origin/{branch}") or "no remote",
-        "log": Path(".work/logs") / f"spec-check-{head}.log"}
+lane = lane_at(git("rev-parse", "-q", "--verify", f"refs/remotes/origin/{branch}"))
+head = lane["head"]
 row, why = state_of("lane", lane)
 show(row, f"at {head} on {branch}", why, lane, seen)
 reading = Path(".work") / f"ci-{lane['remote']}.txt"

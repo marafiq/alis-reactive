@@ -111,6 +111,7 @@ scripts/playwright.sh --unit U2
 Behavior is done when a Playwright test proves it in a real browser, and not before: a real gesture and a visible
 outcome, on a page a developer would write, found as a user finds it, with no `page.evaluate()` and no read of a
 component's object (`.claude/rules/tests.md`); a build, a typecheck and a module's pure tests are no proof of it. A Fusion component landing runs its slice and affected consumers (the owner, 2026-11-28).
+Push that scoped landing after its local gate. The rewrite PR requires green CI proof at its head before merge.
 Shared behavior or other code takes the full browser run, where a test that passed before and fails stops the commit
 (the owner, 2026-11-15; for Markdown, 2026-11-24). A non-browser project runs when it is named first, as `dotnet test tests/Alis.Reactive.ArchitectureTests`.
 

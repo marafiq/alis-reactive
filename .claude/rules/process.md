@@ -1,13 +1,8 @@
 # The process
 
-The process is one state machine, and this file is its only statement. Each track below is a table whose rows are that
-track's states in the order they are tested: the first row whose guard holds is the state. `scripts/state.py` reads
-these tables as its data and runs each guard by the function of its name; a guard that the tables name and the script
-lacks, or the other way, stops it. The script prints each item's state, what to read first and the command that leaves
-it. The tables hold the hand-offs alone; how the work inside a state is done is its builder's. A piece of the process
-that a session finds open lands in that session, never handed to the next as an open item (the owner, 2026-11-23: "why
-u have still open items"). What the queue of `HANDOFF.md` says landed names only the cases a promise's run proved, and
-what it says is open only what a read or a run at the source showed (the lead's mistakes, 2026-11-24).
+The first matching guard selects the state. `scripts/state.py` reads these tables and refuses a missing or extra guard.
+Each row gives the hand-off. The builder owns the work inside the state. An open process fix lands this session
+(the owner, 2026-11-23). The queue in `HANDOFF.md` names landed cases proved by a run and open items seen at the source.
 
 ## Track: a note of the owner's
 
@@ -31,10 +26,13 @@ what it says is open only what a read or a run at the source showed (the lead's 
 | unit: briefed | not built | the brief; each file its "Rules" names; the kinds of `spec/MISTAKES.md` | its builder starts: the lead, or the agent handed the brief | none | unit: building | none |
 | unit: ready | always | nothing | `scripts/land-unit.sh {worktree} {base} "{title}" ".landing/{name}"`, while the lane is pushed; a unit whose every staged path ends in .md takes the Markdown path of `scripts/land.sh`, the checks that read Markdown and no browser run (the owner, 2026-11-24: "for md file changes u do not need whole flow to run") | "landed", with the browser run's result line, or for Markdown alone the gate's `"[gate] the Markdown path: every check passed."` | unit: landed | unit: building |
 
-For a change confined to one Fusion component, set ALIS_FUSION_TESTS on the landing command to its slice name
-followed by any other browser fixture or folder that consumes the changed behavior. Review the staged care views,
-spec and manifests for that scope. The gate builds Fusion for both hosts and runs the named selections. A shared
-change takes the full path. Only a full run advances the full-suite comparison baseline (the owner, 2026-11-28).
+For an isolated Fusion component, set ALIS_FUSION_TESTS to its slice and consuming fixtures. Review the staged care views, spec and manifests. The gate builds both hosts and runs those selections.
+`scripts/push.sh` publishes the component and handoff together. Shared changes take the full local path. Only a full run advances its comparison baseline.
+Before merging the rewrite, require the printed commit below. Make "proof" mandatory on main at cutover (the owner, 2026-11-28).
+
+```bash
+python3 scripts/ci.py --require-proof
+```
 
 ## Track: the lane
 
@@ -46,6 +44,7 @@ change takes the full path. Only a full run advances the full-suite comparison b
 | lane: blocked | tracked-changed | nothing | the change is landed as a unit, or each file restored | none | lane: pushed | none |
 | lane: pushed | head-is-remote | the queue of `HANDOFF.md` | the landing of a unit that is ready | "landed" | lane: landed | the unit |
 | lane: state unpushed | state-commit-unpushed | nothing | `git push origin "HEAD:refs/heads/{branch}"` | the remote equal to HEAD | lane: pushed | the refusal git prints |
+| lane: component ready to push | fusion-component-landed | nothing | `scripts/push.sh` | "remote equals HEAD" | lane: pushed | the refusal line it prints |
 | lane: landed | check-log-absent | nothing | `scripts/full-check.sh` | "spec check at" its commit, every check passing | lane: checked | lane: check failed |
 | lane: checked | check-passed | nothing | `scripts/push.sh` | "remote equals HEAD" | lane: pushed | the refusal line it prints |
 | lane: check failed | always | the check's log | a unit that fixes the failing check, landed on top | "landed" | lane: landed | the unit |
@@ -94,6 +93,7 @@ change takes the full path. Only a full run advances the full-suite comparison b
 | tracked-changed | a tracked file beside "spec/STATE.json" and "HANDOFF.md" is changed in the lane |
 | head-is-remote | HEAD equals the branch's remote as last pushed or fetched |
 | state-commit-unpushed | HEAD is the STATE commit `scripts/push.sh` made and the remote lacks it |
+| fusion-component-landed | the scoped gate passed at this revision, its only parent is the remote rewrite head, and no full check has started |
 | check-log-absent | no log of a full check of HEAD stands under ".work/logs" |
 | check-passed | that log holds "spec check at" HEAD with every check passing |
 | ci-unread | no reading of the remote head's jobs is kept under ".work" |
@@ -104,7 +104,7 @@ change takes the full path. Only a full run advances the full-suite comparison b
 
 ## The files of a unit
 
-A unit is one piece of work in a worktree of its own, whoever builds it. Its landing folder is ".landing/<Name>/".
+Each unit has its own worktree and ".landing/<Name>/" folder.
 
 | File | Written by | In state | What it holds |
 |---|---|---|---|

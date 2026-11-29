@@ -34,7 +34,8 @@ changes the user's result, read the failed assertion, then restore and run the s
 landed fault result for the same pin, typed path and behavior.
 
 Find other consuming views and the tests that open them. On the usual landing command, set ALIS_FUSION_TESTS
-to the slice name followed by any additional consuming fixture or folder names. Shared changes take the full run.
+to the slice name followed by any additional consuming fixture or folder names. After that gate passes, run
+`scripts/push.sh`. CI runs the full suite on the rewrite PR. Shared changes take the full local run.
 In the component spec or existing coverage note, name the pinned signature, tested host, result and defect.
 Measure brief to restored proof against ten minutes and report publication time separately.
 

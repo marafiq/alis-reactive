@@ -63,13 +63,14 @@ def build():
     head = git("rev-parse", "--short=9", "HEAD")
     subject = git("log", "-1", "--format=%s")
     date = command("date").rstrip("\n")
-    logs = list(Path(".work/logs").glob("spec-check-*.log"))
-    full_check = "No .work/logs/spec-check-*.log exists."
-    if logs:
-        newest = max(logs, key=lambda path: (path.stat().st_mtime_ns, path.name))
-        lines = newest.read_text().splitlines()
-        verdict = next((line for line in lines if line.startswith("spec check at ")), "(no result line)")
-        full_check = f"{newest}: {verdict}"
+    log = Path(".work/logs") / f"spec-check-{head}.log"
+    component_log = Path(".work/logs") / f"fusion-{git('rev-parse', 'HEAD')}.log"
+    full_check = f"No local full spec result at {head}."
+    if log.is_file():
+        full_check = next((line for line in log.read_text().splitlines() if line.startswith(f"spec check at {head}: ")), full_check)
+    elif component_log.is_file():
+        results = [line.split(", slowest")[0] for line in component_log.read_text().splitlines() if line.startswith("[playwright:result] ")]
+        full_check += " Full CI proof is required before merge.\n" + "\n".join(results)
     last_run = Path(".work/last-run.txt")
     browser_run = last_run.read_text().rstrip("\n") if last_run.exists() else "missing"
     state = git("log", "-1", "--format=%H", "--grep=^spec: STATE")

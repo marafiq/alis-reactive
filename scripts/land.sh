@@ -25,6 +25,7 @@ elif [ -n "${ALIS_FUSION_TESTS:-}" ]; then
       *) echo "[land] $file needs the full path; run without ALIS_FUSION_TESTS"; exit 1 ;;
     esac
   done < <(git diff --cached --name-only --no-renames)
+  fusion_tree=$(git write-tree) || exit 1
   path=fusion
   passed='\[gate\] the Fusion component path: every check passed\.'
   echo "[land] the Fusion component and its consumers: $ALIS_FUSION_TESTS"
@@ -68,7 +69,10 @@ else
   python3 -I "$T/stamp.py" "$msg" "$W/stamped-$n.txt" full "$W/pw-all-$n.log" "$W/regress-$n.txt" || { echo "[land] the message could not be stamped"; exit 1; }
 fi
 ALIS_LANDING=1 git commit -q -F "$W/stamped-$n.txt" || { echo "[land] the commit failed"; exit 1; }
-if [ "$path" = full ]; then
+if [ "$path" = fusion ]; then
+  [ "$(git rev-parse HEAD^{tree})" = "$fusion_tree" ] || { echo "[land] the committed tree differs from the scoped gate"; exit 1; }
+  cp "$W/gate-$n.log" "$W/fusion-$(git rev-parse HEAD).log" || exit 1
+elif [ "$path" = full ]; then
   printf '%s %s\n' "$(basename "$run")" "$(git rev-parse --short=9 HEAD)" > .work/last-run.txt
 fi
 git log --oneline -1
