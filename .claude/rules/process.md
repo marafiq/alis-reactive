@@ -31,6 +31,11 @@ what it says is open only what a read or a run at the source showed (the lead's 
 | unit: briefed | not built | the brief; each file its "Rules" names; the kinds of `spec/MISTAKES.md` | its builder starts: the lead, or the agent handed the brief | none | unit: building | none |
 | unit: ready | always | nothing | `scripts/land-unit.sh {worktree} {base} "{title}" ".landing/{name}"`, while the lane is pushed; a unit whose every staged path ends in .md takes the Markdown path of `scripts/land.sh`, the checks that read Markdown and no browser run (the owner, 2026-11-24: "for md file changes u do not need whole flow to run") | "landed", with the browser run's result line, or for Markdown alone the gate's `"[gate] the Markdown path: every check passed."` | unit: landed | unit: building |
 
+For a change confined to one Fusion component, set ALIS_FUSION_TESTS on the landing command to its slice name
+followed by any other browser fixture or folder that consumes the changed behavior. Review the staged care views,
+spec and manifests for that scope. The gate builds Fusion for both hosts and runs the named selections. A shared
+change takes the full path. Only a full run advances the full-suite comparison baseline (the owner, 2026-11-28).
+
 ## Track: the lane
 
 | State | Guard | Read first | Leaves by | Exit line | Goes to | A failure goes to |

@@ -14,6 +14,20 @@ if [ -z "$other" ]; then
   path=markdown
   passed='\[gate\] the Markdown path: every check passed\.'
   echo "[land] the Markdown path: every staged path ends in .md"
+elif [ -n "${ALIS_FUSION_TESTS:-}" ]; then
+  read -r component consumers <<< "$ALIS_FUSION_TESTS"
+  [[ "$component" =~ ^Fusion[A-Za-z0-9]+$ ]] && [ -d "Alis.Reactive.Fusion/FusionComponents/$component" ] || { echo "[land] name the Fusion component first"; exit 1; }
+  while IFS= read -r file; do
+    case "$file" in
+      "Alis.Reactive.Fusion/FusionComponents/$component/"*.cs|Alis.Reactive.Fusion/PublicAPI/*/PublicAPI.Unshipped.txt) ;;
+      "tests/Alis.Reactive.Conformance.PlaywrightTests/FusionComponents/$component/"*.cs|tests/Alis.Reactive.Conformance.App/Care/*.cshtml) ;;
+      spec/FusionComponents/features.json|spec/FusionComponents/module.md|spec/FusionComponents/audit/*.md|spec/Reference/app.json|spec/Reference/page-doors.json|tests/Alis.Reactive.Conformance.World/Promises.g.cs) ;;
+      *) echo "[land] $file needs the full path; run without ALIS_FUSION_TESTS"; exit 1 ;;
+    esac
+  done < <(git diff --cached --name-only --no-renames)
+  path=fusion
+  passed='\[gate\] the Fusion component path: every check passed\.'
+  echo "[land] the Fusion component and its consumers: $ALIS_FUSION_TESTS"
 else
   path=full
   passed='\[check\] every check passed\.'
@@ -32,11 +46,11 @@ resume() {
 trap resume EXIT
 test -n "$paused" && kill -STOP $paused
 echo "[quiet] paused TLC: ${paused:-none}"
-bash "$T/gate.sh" "$n" "$path"
+bash "$T/gate.sh" "$n" "$path" || exit 1
 grep -q -x "$passed" "$W/gate-$n.log" || { echo "[land] the gate did not pass"; exit 1; }
 test -z "$(git diff --name-only -- . ':!HANDOFF.md')" || { echo "[land] the gate left unstaged changes:"; git diff --name-only -- . ':!HANDOFF.md'; exit 1; }
-if [ "$path" = markdown ]; then
-  python3 -I "$T/stamp.py" "$msg" "$W/stamped-$n.txt" markdown "$W/gate-$n.log" || { echo "[land] the message could not be stamped"; exit 1; }
+if [ "$path" != full ]; then
+  python3 -I "$T/stamp.py" "$msg" "$W/stamped-$n.txt" "$path" "$W/gate-$n.log" || { echo "[land] the message could not be stamped"; exit 1; }
 else
   read -r last_run last_sha < .work/last-run.txt
   caffeinate -i scripts/playwright.sh --all > "$W/pw-all-$n.log" 2>&1

@@ -110,8 +110,9 @@ scripts/playwright.sh --unit U2
 
 Behavior is done when a Playwright test proves it in a real browser, and not before: a real gesture and a visible
 outcome, on a page a developer would write, found as a user finds it, with no `page.evaluate()` and no read of a
-component's object (`.claude/rules/tests.md`); a build, a typecheck and a module's pure tests are no proof of it. Every commit of more than Markdown waits on every written test at its tree, and a test that passed at the run before and
-fails stops it (the owner, 2026-11-15; for Markdown, 2026-11-24). A non-browser project runs when it is named first, as `dotnet test tests/Alis.Reactive.ArchitectureTests`.
+component's object (`.claude/rules/tests.md`); a build, a typecheck and a module's pure tests are no proof of it. A Fusion component landing runs its slice and affected consumers (the owner, 2026-11-28).
+Shared behavior or other code takes the full browser run, where a test that passed before and fails stops the commit
+(the owner, 2026-11-15; for Markdown, 2026-11-24). A non-browser project runs when it is named first, as `dotnet test tests/Alis.Reactive.ArchitectureTests`.
 
 ## What is forbidden, and what refuses it
 

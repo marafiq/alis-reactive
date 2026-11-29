@@ -1,9 +1,9 @@
 import sys
 from pathlib import Path
 
-USAGE = "usage: stamp.py <message> <stamped> full <browser log> <compared log>, or stamp.py <message> <stamped> markdown <gate log>"
+USAGE = "usage: stamp.py <message> <stamped> full <browser log> <compared log>, or stamp.py <message> <stamped> markdown|fusion <gate log>"
 args = sys.argv[1:]
-if len(args) < 3 or len(args) != {"full": 5, "markdown": 4}.get(args[2]):
+if len(args) < 3 or len(args) != {"full": 5, "markdown": 4, "fusion": 4}.get(args[2]):
     sys.exit(USAGE)
 message, stamped, path, logs = Path(args[0]), Path(args[1]), args[2], [Path(arg) for arg in args[3:]]
 
@@ -28,7 +28,14 @@ def markdown(gate_log):
     return here, lines[-1]
 
 
-here, shown = full(*logs) if path == "full" else markdown(*logs)
+def fusion(gate_log):
+    lines = gate_log.read_text().splitlines()
+    if not lines or lines[-1] != "[gate] the Fusion component path: every check passed." or not any(line.startswith("[playwright:result] ") for line in lines):
+        sys.exit("the Fusion gate log lacks a passing component run")
+    return "\n".join(lines), lines[-1]
+
+
+here, shown = {"full": full, "markdown": markdown, "fusion": fusion}[path](*logs)
 text = message.read_text()
 found = text.count("{here}")
 if found != 1:

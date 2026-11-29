@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 cd "$(dirname "$0")/.." || exit 1
 set -u
-test "$#" -eq 2 || { echo "usage: gate.sh <name> <full or markdown>"; exit 1; }
+test "$#" -eq 2 || { echo "usage: gate.sh <name> <full, fusion or markdown>"; exit 1; }
 n="$1"; path="$2"; W=.work/logs
-test "$path" = full || test "$path" = markdown || { echo "usage: gate.sh <name> <full or markdown>"; exit 1; }
+test "$path" = full || test "$path" = fusion || test "$path" = markdown || { echo "usage: gate.sh <name> <full, fusion or markdown>"; exit 1; }
 mkdir -p "$W" || exit 1
 test "$(git branch --show-current)" != main || { echo "gate not run: main is refused"; exit 1; }
 test -z "$(git diff --name-only -- . ':!HANDOFF.md')" || { echo "gate not run: unstaged changes"; git diff --name-only -- . ':!HANDOFF.md'; exit 1; }
@@ -46,6 +46,21 @@ if [ "$path" = markdown ]; then
   python3 scripts/state.py > "$W/state-$n.log" 2>&1 || { echo "gate not run: scripts/state.py did not read the process"; tail -5 "$W/state-$n.log"; exit 1; }
   say "python3 scripts/state.py: exit 0"
   say "[gate] the Markdown path: every check passed."
+  exit 0
+fi
+if [ "$path" = fusion ]; then
+  read -r -a selections <<< "${ALIS_FUSION_TESTS:?name the component and its consuming fixtures}"
+  dotnet build Alis.Reactive.Fusion -c Release -p:RestoreLockedMode=true > "$W/fusion-build-$n.log" 2>&1 || { tail -15 "$W/fusion-build-$n.log"; exit 1; }
+  say "Fusion Release build passed for net10.0 and net48."
+  for selection in "${selections[@]}"; do
+    [[ "$selection" =~ ^[A-Za-z][A-Za-z0-9_]*$ ]] || { echo "expected a component, folder or fixture name: $selection"; exit 1; }
+    browser="$W/pw-$n-$selection.log"
+    caffeinate -i scripts/playwright.sh "$selection" > "$browser" 2>&1 || { tail -20 "$browser"; exit 1; }
+    result="$(grep -F "[playwright:result] $selection " "$browser" | tail -1)"
+    [ -n "$result" ] || { echo "no result for $selection"; exit 1; }
+    say "$result"
+  done
+  say "[gate] the Fusion component path: every check passed."
   exit 0
 fi
 caffeinate -i scripts/check.sh --no-spec >> "$log" 2>&1

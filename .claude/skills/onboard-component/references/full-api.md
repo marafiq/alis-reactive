@@ -18,6 +18,27 @@ and data are available. A public live member with the same name still needs its 
 The same applies to vendor UI gestures. A toolbar action or keyboard gesture can have a real effect even if it
 has no matching public method.
 
+## How do I declare a different kind of object?
+
+Follow the [conformance declarations and render helpers](../../../../tests/Alis.Reactive.Conformance.App/Components/)
+for an app-owned component or plugin. Choose the vendor lookup and event subscription that match the real object.
+The helpers render through the plan or its bound field. A slice that owns its object mounts and releases it with
+the page. A plugin supplies a named instance through the plugin queue.
+
+| JavaScript API | Typed declaration |
+|---|---|
+| Read-only or write-only property | `ReadOnly<T>` or `WriteOnly<T>` |
+| Nested object or list with live members | `LiveObject<T>` or `LiveObjects<T>` |
+| Call returning plain data, a live object or a list of live objects | `Method<T>`, `ReturnedObject<T>` or `ReturnedObjects<T>` |
+| Promise resolving to data | `MethodAsync<T>` |
+| Event, positional argument, callback returning a value | `Event<T>`, `Argument<T>`, `Callback<TArgs, TResult>` |
+
+Use the declared optionality for a member that can be absent and a nullable type for a value that can be null.
+A property union can support different types for reads and writes. Inspect actual usage before exposing either.
+The [ComboBox examples](../../../../spec/FusionComponents/audit/onboarding-replay.md) trace those choices
+through event payloads, queries and returned data. The [Fusion render helper](../../../../Alis.Reactive.Fusion/FusionComponents/FusionComboBox/FusionComboBoxHtml.cs)
+shows how the typed field and the host's EJ2 builder work together.
+
 ## How do I find the gaps in a Fusion slice?
 
 Run the [per-operation inventory](../../../../spec/FusionComponents/audit/README.md#which-call-forms-and-nested-objects-does-a-slice-expose)
@@ -69,16 +90,9 @@ its proof and defect. For example, [Switch coverage](../../../../spec/FusionComp
 credits M21.X1027 for initial checked state and keeps the live variants separate. Reuse a read-only vendor
 audit at the same pin after confirming the source and any changes to the slice at the assigned base.
 
-Take the new rows to the lead together. For each row name the actual view and gesture, the exact visible result
-or server receipt, its opposite on the same path, and the compiling substitution for each defect. Find a landed
-locator and assertion form before writing the test. The Switch pilot lost a build to locator and assertion
-members refused by TEST002 and a computed accessible name refused by TEST007. Use the app's accessible names and
-literal assertions through the permitted API. The lead places the promises and owns the generated files. The
-builder then takes the new cases from expected red to green, runs their own plants and links the restored run.
-
-The Switch pilot took about 62 minutes from brief to push, about 37 of them in proof and landing checks. Compare
-the next wave's brief-to-push and check times using the existing logs. Look for duplicate discovery and time
-spent waiting for the build lane between checks.
+Use the existing care page and its permitted locators. Group signatures that share a gesture and assertion.
+For a new failure mode, choose a compiling substitution that breaks the observable result. Record the actual
+assertion failure. The [component skill](../SKILL.md) describes the affected run and timing.
 
 ## Which runtime details change the declaration?
 
