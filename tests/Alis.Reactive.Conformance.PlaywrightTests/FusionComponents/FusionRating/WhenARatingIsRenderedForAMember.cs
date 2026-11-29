@@ -19,6 +19,11 @@ public sealed class WhenARatingIsRenderedForAMember(string host) : FusionFixture
 
         await Expect(four.Page.GetByRole(AriaRole.Group, new PageGetByRoleOptions { Name = "Lunch", Exact = true }).GetByRole(AriaRole.Slider)).ToHaveAttributeAsync("aria-valuenow", "4");
 
+        await four.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Show lunch score", Exact = true }).ClickAsync();
+        await Expect(four.Page.GetByText("4 / 5", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
+        await four.Page.GetByRole(AriaRole.Slider).PressAsync("ArrowLeft");
+        await Expect(four.Page.GetByText("3 / 5", new PageGetByTextOptions { Exact = true })).ToBeVisibleAsync();
+
         var two = await NewWorld();
         await two.Page.GotoAsync(CarePages.LunchRatedTwo);
 

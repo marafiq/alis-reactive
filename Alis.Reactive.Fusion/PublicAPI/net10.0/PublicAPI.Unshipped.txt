@@ -1657,6 +1657,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionRating.RatingChangedEventArgs.Previo
 Alis.Reactive.Fusion.FusionComponents.FusionRating.RatingChangedEventArgs.RatingChangedEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionRating.RatingChangedEventArgs.Value.get -> Alis.Reactive.Declarations.ReadOnly<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionRating.Reset() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionRating.ShowLabel.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionRating.Value.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionRating.ValueChanged.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionRating.RatingChangedEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionRatingHtml

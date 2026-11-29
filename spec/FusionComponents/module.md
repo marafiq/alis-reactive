@@ -543,6 +543,13 @@ Each name is gate 2's; each door is the capability it carries.
   doors carry their verdicts in `spec/FusionComponents/features.json`. Each JavaScript name is EJ2 33.1.47's public
   member (`@syncfusion/ej2-inputs/src/rating/rating.d.ts:281`, `:318`, `:381`, `:57`, `:61`, `:65`,
   `@syncfusion/ej2-base/src/component.d.ts:129`).
+  The live `ShowLabel` Boolean shows a numeric score beside the stars on request. The label follows keyboard
+  changes to the lunch rating (M21.X613). EJ2 Inputs 33.1.47 declares it at `@syncfusion/ej2-inputs/src/rating/rating.d.ts:249`.
+  Both Fusion host manifests expose `Property<bool>`. On net10 the existing meal feedback case requested the score
+  and saw `4 / 5`, then pressed ArrowLeft and saw `3 / 5`. Mapping the property to `showTooltip` compiled and failed
+  at the missing `4 / 5`. Restoring the declaration passed the affected fixture in 2m48s from the component brief.
+  The `labelTemplate` string or function at `@syncfusion/ej2-inputs/src/rating/rating.d.ts:208` has no typed path.
+  The page uses the default label and supplies no template function to establish its argument shape.
 - `M21.N38` kept: `FusionRichTextEditor`: `Value` as `Property<string?>` (M21.X610), `FocusIn` and `Change`, with
   `IInputComponent.Input` committed by `Change` (M7.N3); the payload `FusionRichTextEditor.ChangeEventArgs` (`Value`,
   `IsInteracted`); and the render helpers `field.FusionRichTextEditor()` and `field.FusionRichTextEditor(build => ..)`.

@@ -1,6 +1,8 @@
 @using Alis.Reactive.Conformance.App.Care
 @using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.Native.NativeComponents
 @using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
 @model LunchFeedback
 @{
     Layout = "/Shared/_FusionLayout.cshtml";
@@ -11,5 +13,12 @@
 <fieldset>
     <legend>Lunch</legend>
     @(Html.InputField(plan, m => m.LunchRating, options => options.Label("Lunch")).FusionRating())
+    @(Html.NativeButton("show-lunch-score", "Show lunch score")
+        .Reactive(plan, button => button.Click, (_, pipeline) =>
+        {
+            var rating = pipeline.Input(m => m.LunchRating).Component<FusionRating>();
+            rating.ShowLabel.Set(true);
+            rating.DataBind();
+        }))
 </fieldset>
 @Html.RenderPlan(plan)

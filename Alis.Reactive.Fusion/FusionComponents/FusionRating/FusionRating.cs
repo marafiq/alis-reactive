@@ -16,6 +16,9 @@ public sealed class FusionRating : FusionComponent, IInputComponent
     /// <summary>Gets the score the rating holds, 0 until a person gives one.</summary>
     public Property<double> Value => Property<double>();
 
+    /// <summary>Gets or sets whether the score appears as text beside the stars.</summary>
+    public Property<bool> ShowLabel => Property<bool>();
+
     /// <summary>Applies the changes written to the rating's properties now.</summary>
     public void DataBind() => Method();
 

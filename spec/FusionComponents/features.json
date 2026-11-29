@@ -20420,7 +20420,7 @@
   },
   {
    "id": "M21.F37",
-   "summary": "FusionRating: one declaration of the Syncfusion Rating by its JavaScript names, value, dataBind, reset and valueChanged, each EJ2 33.1.47's public member; the payload of valueChanged; the input it is, its value committed by valueChanged; and the render helpers that render it bound to a member of double. Main spreads the slice over six files whose events, writes and calls name members by strings over ComponentRef, a payload class with setters and a Reactive extension on the vendor's builder; the redesign declares it in one file, the shape the rewrite keeps, with its payload nested under EJ2's interface name and the rating started at the member's value.",
+   "summary": "FusionRating: one declaration of the Syncfusion Rating by its JavaScript names, value, showLabel, dataBind, reset and valueChanged, each EJ2 33.1.47's public member; the payload of valueChanged; the input it is, its value committed by valueChanged; and the render helpers that render it bound to a member of double. Main spreads the slice over six files whose events, writes and calls name members by strings over ComponentRef, a payload class with setters and a Reactive extension on the vendor's builder; the redesign declares it in one file, the shape the rewrite keeps, with its payload nested under EJ2's interface name and the rating started at the member's value.",
    "status": "both",
    "types": [
     "Alis.Reactive.Fusion:FusionRating",
@@ -20479,7 +20479,7 @@
     },
     {
      "line": "proposed",
-     "text": "FusionRating declares Value as Property<double>, since EJ2's value is a number that starts at 0; DataBind and Reset as methods; and ValueChanged as an event whose payload is the listener's first argument; each named as EJ2 33.1.47 names its public member.",
+     "text": "FusionRating declares Value as Property<double> with an initial score of 0, ShowLabel as Property<bool>, DataBind and Reset as methods, and ValueChanged as an event whose first listener argument carries the change. Each name matches the public EJ2 33.1.47 member.",
      "doors": [
       "M21.N37",
       "N5.4",
@@ -20602,10 +20602,10 @@
     {
      "for": "M21.X613",
      "page": "A meal feedback page whose lunch FusionRating of five stars is rendered by field.FusionRating() for a model whose LunchRating is 4.",
-     "gesture": "Open the page.",
-     "outcome": "Four of the five stars show filled.",
+     "gesture": "Open the page, request the numeric score, then lower the lunch rating one step with the keyboard.",
+     "outcome": "Four stars start filled. The numeric label shows 4 / 5 and changes to 3 / 5 after the arrow key.",
      "opposite": "A model whose LunchRating is 2 shows two stars filled.",
-     "defect": "The Rating is rendered with no starting value, so no star shows filled though the model holds 4."
+     "defect": "The Rating is rendered with no starting value, so no star shows filled though the model holds 4. Mapping ShowLabel to showTooltip leaves the staff member without the requested numeric score."
     }
    ],
    "verdicts": [

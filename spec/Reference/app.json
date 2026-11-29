@@ -940,6 +940,13 @@
           "role": "meal rating and room temperature, FusionRating and FusionSlider"
         },
         {
+          "id": "lunchScoreButton",
+          "kind": "nativeSlice",
+          "role": "shows the numeric lunch score beside the stars",
+          "declares": "NativeButton",
+          "module": "NativeComponents"
+        },
+        {
           "id": "visits",
           "kind": "fusion",
           "role": "the visit schedule, FusionSchedule in week view"
@@ -6098,7 +6105,8 @@
         "net10"
       ],
       "parts": [
-        "preferences"
+        "preferences",
+        "lunchScoreButton"
       ],
       "harness": [
         "seed"
