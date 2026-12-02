@@ -97,6 +97,7 @@ RatingChangedEventArgs	isInteracted	door	Property<bool>
 RatingChangedEventArgs	name	door	Property<string>
 RatingChangedEventArgs	previousValue	door	Property<double>
 RatingChangedEventArgs	value	door	Property<double>
+EventObject	isTrusted	door	ReadOnly<bool>
 EventObject	preventDefault	door	1 overload
 EventObject	stopPropagation	door	1 overload
 EventObject	type	door	ReadOnly<string>

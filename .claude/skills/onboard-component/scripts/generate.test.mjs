@@ -253,11 +253,12 @@ invariant("A union of DOM event types is one mirror of Event holding the closed 
     for (const name of ["Event", "MouseEvent", "KeyboardEvent"]) t.row("type", "lib.dom:" + name, "lib.dom", name, "interface", name);
     t.holds(t.member("lib.dom:Event", "type", "readonly"), "read", "other", "", "string");
     t.holds(t.member("lib.dom:Event", "timeStamp", "readonly"), "read", "other", "", "number");
+    t.holds(t.member("lib.dom:Event", "isTrusted", "readonly"), "read", "other", "", "boolean");
     const id = t.member("api:Gauge", "event", "readonly");
     t.holds(id, "read", "object", "lib.dom:MouseEvent", "", 0);
     t.holds(id, "read", "object", "lib.dom:KeyboardEvent", "", 1);
   });
-  assert.deepEqual(lines(result), ["public EventObject EventValue => LiveObject<EventObject>(name: \"event\");", "public ReadOnly<string> Type => ReadOnly<string>();"]);
+  assert.deepEqual(lines(result), ["public EventObject EventValue => LiveObject<EventObject>(name: \"event\");", "public ReadOnly<bool> IsTrusted => ReadOnly<bool>();", "public ReadOnly<string> Type => ReadOnly<string>();"]);
 });
 
 invariant("A union of one enum's members is that enum, and a list of string literals a list of an enum.", () => {

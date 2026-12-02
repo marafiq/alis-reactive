@@ -731,6 +731,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.ElementObject.TagName.g
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.ElementObject.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.EventObject
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.EventObject.EventObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.EventObject.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.EventObject.PreventDefault() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.EventObject.StopPropagation() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.EventObject.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
@@ -757,6 +758,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.FilteringEventArgs.Upda
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.FilteringEventArgs.UpdateData<TRow>(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<TRow>!>! dataSource, Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.QueryObject!>! query, Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionDropDownListFields<TRow>!>! fields) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.FocusEvent
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.FocusEvent.FocusEvent() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.FocusEvent.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.FocusEvent.PreventDefault() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.FocusEvent.StopPropagation() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.FocusEvent.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
@@ -832,6 +834,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.KeyboardEvent
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.KeyboardEvent.AltKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.KeyboardEvent.Code.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.KeyboardEvent.CtrlKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.KeyboardEvent.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.KeyboardEvent.Key.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.KeyboardEvent.KeyboardEvent() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.KeyboardEvent.MetaKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
@@ -879,6 +882,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.MouseEvent.Button.get -
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.MouseEvent.ClientX.get -> Alis.Reactive.Declarations.ReadOnly<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.MouseEvent.ClientY.get -> Alis.Reactive.Declarations.ReadOnly<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.MouseEvent.CtrlKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.MouseEvent.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.MouseEvent.MetaKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.MouseEvent.MouseEvent() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.MouseEvent.PageX.get -> Alis.Reactive.Declarations.ReadOnly<double>!
@@ -1159,6 +1163,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.SelectEventArgs.SelectE
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.TouchEvent
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.TouchEvent.AltKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.TouchEvent.CtrlKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.TouchEvent.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.TouchEvent.MetaKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.TouchEvent.PreventDefault() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownList.TouchEvent.ShiftKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
@@ -3243,6 +3248,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.EndEdit() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.EndEditAsync() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.EventObject
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.EventObject.EventObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.EventObject.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.EventObject.PreventDefault() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.EventObject.StopPropagation() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.EventObject.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
@@ -4226,6 +4232,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.KeyboardEvent
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.KeyboardEvent.AltKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.KeyboardEvent.Code.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.KeyboardEvent.CtrlKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.KeyboardEvent.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.KeyboardEvent.Key.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.KeyboardEvent.KeyboardEvent() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.KeyboardEvent.MetaKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
@@ -4374,6 +4381,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.MouseEvent.Button.get -> Alis.R
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MouseEvent.ClientX.get -> Alis.Reactive.Declarations.ReadOnly<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MouseEvent.ClientY.get -> Alis.Reactive.Declarations.ReadOnly<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MouseEvent.CtrlKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.MouseEvent.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MouseEvent.MetaKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MouseEvent.MouseEvent() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MouseEvent.PageX.get -> Alis.Reactive.Declarations.ReadOnly<double>!
@@ -4807,6 +4815,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.PointerEvent.Button.get -> Alis
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PointerEvent.ClientX.get -> Alis.Reactive.Declarations.ReadOnly<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PointerEvent.ClientY.get -> Alis.Reactive.Declarations.ReadOnly<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PointerEvent.CtrlKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PointerEvent.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PointerEvent.MetaKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PointerEvent.PageX.get -> Alis.Reactive.Declarations.ReadOnly<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PointerEvent.PageY.get -> Alis.Reactive.Declarations.ReadOnly<double>!
@@ -6715,6 +6724,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionRating.EnableRtl.get -> Alis.Reactiv
 Alis.Reactive.Fusion.FusionComponents.FusionRating.EnableSingleSelection.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionRating.EventObject
 Alis.Reactive.Fusion.FusionComponents.FusionRating.EventObject.EventObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionRating.EventObject.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionRating.EventObject.PreventDefault() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionRating.EventObject.StopPropagation() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionRating.EventObject.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!

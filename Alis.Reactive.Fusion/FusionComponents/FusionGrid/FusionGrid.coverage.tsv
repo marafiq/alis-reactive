@@ -1487,6 +1487,7 @@ InfiniteScrollSettingsModel	maxBlocks	door	Property<double>
 KeyboardEvent	altKey	door	ReadOnly<bool>
 KeyboardEvent	code	door	ReadOnly<string>
 KeyboardEvent	ctrlKey	door	ReadOnly<bool>
+KeyboardEvent	isTrusted	door	ReadOnly<bool>
 KeyboardEvent	key	door	ReadOnly<string>
 KeyboardEvent	metaKey	door	ReadOnly<bool>
 KeyboardEvent	preventDefault	door	1 overload
@@ -2481,6 +2482,7 @@ PredicateModel	predicate	door	Property<string?>
 PredicateModel	type	skip	@hidden
 PredicateModel	uid	door	Property<string>
 PredicateModel	value	skip	a union of values IReadOnlyList<DateTime>, values IReadOnlyList<bool>, values IReadOnlyList<double>, values IReadOnlyList<string>, value DateTime, value bool, value double, value string
+EventObject	isTrusted	door	ReadOnly<bool>
 EventObject	preventDefault	door	1 overload
 EventObject	stopPropagation	door	1 overload
 EventObject	type	door	ReadOnly<string>
@@ -2639,6 +2641,7 @@ PointerEvent	button	door	ReadOnly<double>
 PointerEvent	clientX	door	ReadOnly<double>
 PointerEvent	clientY	door	ReadOnly<double>
 PointerEvent	ctrlKey	door	ReadOnly<bool>
+PointerEvent	isTrusted	door	ReadOnly<bool>
 PointerEvent	metaKey	door	ReadOnly<bool>
 PointerEvent	pageX	door	ReadOnly<double>
 PointerEvent	pageY	door	ReadOnly<double>
@@ -3380,6 +3383,7 @@ MouseEvent	button	door	ReadOnly<double>
 MouseEvent	clientX	door	ReadOnly<double>
 MouseEvent	clientY	door	ReadOnly<double>
 MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
 MouseEvent	metaKey	door	ReadOnly<bool>
 MouseEvent	pageX	door	ReadOnly<double>
 MouseEvent	pageY	door	ReadOnly<double>

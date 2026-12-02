@@ -231,12 +231,14 @@ FilteringEventArgs	name	door	Property<string>
 FocusEventArgs	event	door	LiveObject<FocusEvent>
 FocusEventArgs	isInteracted	door	Property<bool>
 FocusEventArgs	name	door	Property<string>
+FocusEvent	isTrusted	door	ReadOnly<bool>
 FocusEvent	preventDefault	door	1 overload
 FocusEvent	stopPropagation	door	1 overload
 FocusEvent	type	door	ReadOnly<string>
 KeyboardEvent	altKey	door	ReadOnly<bool>
 KeyboardEvent	code	door	ReadOnly<string>
 KeyboardEvent	ctrlKey	door	ReadOnly<bool>
+KeyboardEvent	isTrusted	door	ReadOnly<bool>
 KeyboardEvent	key	door	ReadOnly<string>
 KeyboardEvent	metaKey	door	ReadOnly<bool>
 KeyboardEvent	preventDefault	door	1 overload
@@ -248,6 +250,7 @@ MouseEvent	button	door	ReadOnly<double>
 MouseEvent	clientX	door	ReadOnly<double>
 MouseEvent	clientY	door	ReadOnly<double>
 MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
 MouseEvent	metaKey	door	ReadOnly<bool>
 MouseEvent	pageX	door	ReadOnly<double>
 MouseEvent	pageY	door	ReadOnly<double>
@@ -257,6 +260,7 @@ MouseEvent	stopPropagation	door	1 overload
 MouseEvent	type	door	ReadOnly<string>
 TouchEvent	altKey	door	ReadOnly<bool>
 TouchEvent	ctrlKey	door	ReadOnly<bool>
+TouchEvent	isTrusted	door	ReadOnly<bool>
 TouchEvent	metaKey	door	ReadOnly<bool>
 TouchEvent	preventDefault	door	1 overload
 TouchEvent	shiftKey	door	ReadOnly<bool>
@@ -329,6 +333,7 @@ SelectEventArgs	isInteracted	door	Property<bool>
 SelectEventArgs	item	door	LiveObject<HTMLLIElement>
 SelectEventArgs	itemData	door	Property<TRow>
 SelectEventArgs	name	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
 EventObject	preventDefault	door	1 overload
 EventObject	stopPropagation	door	1 overload
 EventObject	type	door	ReadOnly<string>
