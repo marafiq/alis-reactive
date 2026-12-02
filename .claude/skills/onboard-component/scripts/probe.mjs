@@ -4,6 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe } from "./describe.mjs";
 import { listened } from "./generate.mjs";
+import { unraisedProblems } from "./observed.mjs";
 import { fusionTable, holdsOf, membersOf, parametersOf, readTable, repository, signaturesOf, sliceFolder, typeId } from "./table.mjs";
 
 const require = createRequire(path.join(repository, "package.json"));
@@ -33,7 +34,7 @@ const fluentChecks = Object.entries(config.construct ?? {}).flatMap(([key, globa
 });
 const browser = await chromium.launch();
 const errors = [];
-async function run(subset, stopWhenSeen) {
+async function run(subset, scene, stopWhenSeen) {
   const page = await browser.newPage();
   page.setDefaultTimeout(5000);
   page.on("pageerror", (error) => errors.push(error.message));
@@ -44,9 +45,10 @@ async function run(subset, stopWhenSeen) {
   await page.evaluate(({ global, generic, options, watched, describeText, inject }) => {
     const Type0 = global.split(".").reduce((scope, part) => scope[part], window);
     const describe = new Function("return " + describeText)();
-    const seeded = { held: generic === "TValue" && options.value !== undefined ? [options.value] : [], rows: Array.isArray(options.dataSource) ? options.dataSource : [] };
+    const seeded = { held: generic === "TValue" && options.value !== undefined ? [options.value] : [], rows: Array.isArray(options.dataSource) ? options.dataSource : Array.isArray(options.dataSource?.result) ? options.dataSource.result : [] };
     const hold = () => { if (generic === "TValue" && window.probeInstance && window.probeInstance.value !== undefined && window.probeInstance.value !== null) seeded.held.push(JSON.parse(JSON.stringify(window.probeInstance.value))); };
     window.probeSeen = [];
+    window.probeWatching = watched.map((entry) => entry.name);
     const built = { ...options };
     for (const entry of watched) {
       built[entry.name] = entry.template
@@ -58,17 +60,18 @@ async function run(subset, stopWhenSeen) {
     const Type = global.split(".").reduce((scope, part) => scope[part], window);
     window.probeInstance = new Type(built);
     window.probeInstance.appendTo("#subject");
-  }, { inject: config.inject ?? [], global: config.root.global, generic: config.generic, options: config.options, watched: subset.map((entry) => ({ name: entry.member.name, template: entry.template })), describeText: describe.toString() });
+  }, { inject: scene.inject, global: config.root.global, generic: config.generic, options: scene.options, watched: subset.map((entry) => ({ name: entry.member.name, template: entry.template })), describeText: describe.toString() });
   await page.evaluate(() => { for (const banner of document.querySelectorAll("body > div[style*='position: fixed']")) banner.remove(); });
   const settle = () => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   await settle();
-  for (const gesture of Object.values(config.gestures ?? {})) {
+  const probe = { seen: (name) => page.waitForFunction((wanted) => !window.probeWatching.includes(wanted) || window.probeSeen.some((call) => call.name === wanted), name) };
+  for (const gesture of scene.acts) {
     if (stopWhenSeen && (await page.evaluate(() => window.probeSeen.length)) > 0) break;
-    if (stopWhenSeen) { try { await gesture(page); } catch { break; } } else await gesture(page);
+    if (stopWhenSeen) { try { await gesture(page, probe); } catch { break; } } else await gesture(page, probe);
     await settle();
   }
   const found = await page.evaluate(() => window.probeSeen);
-  if (!stopWhenSeen) {
+  if (scene.base && !stopWhenSeen) {
     nulls.push(...await page.evaluate((names) => names.filter((name) => { window.probeInstance[name] = null; window.probeInstance.dataBind(); return window.probeInstance[name] === null; }), config.takesNull ?? []));
     stated.push(...await page.evaluate(({ literals, returns }) => [
       ...Object.entries(literals).flatMap(([at, entry]) => {
@@ -86,14 +89,29 @@ async function run(subset, stopWhenSeen) {
   await page.close();
   return found;
 }
-for (const name of Object.keys(config.gestures ?? {})) {
+const gestures = Object.entries(config.gestures ?? {});
+for (const [name, gesture] of gestures) {
   if (!watched.some((entry) => entry.member.name === name)) throw new Error("a gesture names " + name + ", which is not an event or template of " + config.root.name);
+  if (typeof gesture !== "function" && typeof gesture?.act !== "function") throw new Error("the gesture of " + name + " is a function, or { options, inject, act } for a page of its own");
 }
-const seen = await run(watched.filter((entry) => !entry.alone), false);
-for (const entry of watched.filter((other) => other.alone)) seen.push(...await run([entry], true));
+const scenes = [
+  { base: true, options: config.options, inject: config.inject ?? [], acts: gestures.filter(([, gesture]) => typeof gesture === "function").map(([, gesture]) => gesture) },
+  ...gestures.filter(([, gesture]) => typeof gesture !== "function").map(([, gesture]) => ({ base: false, options: { ...config.options, ...gesture.options }, inject: [...new Set([...(config.inject ?? []), ...(gesture.inject ?? [])])], acts: [gesture.act] })),
+];
+const seen = [];
+for (const scene of scenes) seen.push(...await run(watched.filter((entry) => !entry.alone), scene, false));
+for (const entry of watched.filter((other) => other.alone)) {
+  for (const scene of scenes) {
+    const found = await run([entry], scene, true);
+    seen.push(...found);
+    if (found.length > 0) break;
+  }
+}
 await browser.close();
 if (errors.length > 0) throw new Error("the page threw: " + errors.join("; "));
 if (stated.length > 0) throw new Error("the probe input states what EJ2 does not: " + stated.join("; "));
+const unraisable = unraisedProblems(watched.map((entry) => entry.member.name), seen.map((call) => call.name), config.unraisable ?? {});
+if (unraisable.length > 0) throw new Error("the probe input's unraisable differs from the run: " + unraisable.join("; "));
 
 const rows = ["probe\t1"];
 const types = new Set();

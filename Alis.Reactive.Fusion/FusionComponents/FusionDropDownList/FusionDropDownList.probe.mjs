@@ -34,4 +34,8 @@ export default {
     },
     destroyed: (page) => page.evaluate(() => document.getElementById("subject").ej2_instances[0].destroy()),
   },
+  unraisable: {
+    actionFailure: "EJ2 raises it when a DataManager request fails, and the shared DataManager has no door on a component",
+    actionFailureTemplate: "EJ2 shows it when a DataManager request fails, and the shared DataManager has no door on a component",
+  },
 };

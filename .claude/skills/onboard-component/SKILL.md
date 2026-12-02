@@ -29,8 +29,9 @@ editing the generated declaration, which the drift test refuses.
 
 - [ ] 1. Write the slice's probe input from the keys below and the landed inputs they name.
 - [ ] 2. Probe. It prints how many events and templates it watched and saw.
-- [ ] 3. Read each unraised line of the probe file. Add a gesture for each event a person can raise on the
-  page, then probe again. An event the bare page cannot raise stays unraised and its coverage line says so.
+- [ ] 3. The probe refuses a run that leaves an event or template unraised with no reason under `unraisable`, and
+  a reason for one it raised. Add a gesture for each one a person can raise, on the shared page or a page of its
+  own, and probe again; only one no gesture can raise takes its reason under `unraisable`.
 - [ ] 4. Generate. It prints the doors, the skips by reason, and enforces the analyzers on the slice by removing it
   from the unenforced list of `Alis.Reactive.Fusion/.editorconfig`.
 - [ ] 5. Write the public API lines and build both hosts. An ALIS error is a fact of the probe or a rule to fix.
@@ -49,13 +50,14 @@ dotnet build tests/Alis.Reactive.Conformance.App -c Release -p:RestoreLockedMode
 ```
 
 The probe drives Chromium through the Playwright package the browser tests build; `PLAYWRIGHT_PACKAGE` names
-another copy.
+another copy. The public API step reads the analyzers through `dotnet format`, so a fresh worktree is restored
+first, and the step throws when the analyzers did not run.
 
 ## What does the probe input say?
 
 The probe input is a JavaScript module whose default export holds the keys below. `FusionRating.probe.mjs` is the
 smallest; `FusionDropDownList.probe.mjs` adds a generic value, `takesNull` and `construct`; `FusionGrid.probe.mjs`
-adds modules, `returns`, `literals` and `fixed`.
+adds modules, `returns`, `literals`, `fixed` and gestures on pages of their own.
 
 Each key is a fact the types cannot state, and the probe or the build checks it:
 
@@ -66,7 +68,8 @@ Each key is a fact the types cannot state, and the probe or the build checks it:
 | `input` | the member a request sends and the event that commits it | the build |
 | `inject` | EJ2 modules the class needs, as `"grids.Page"` | the probe page |
 | `options` | the probe page's options; rows in `dataSource` let the probe recognize a row | the probe |
-| `gestures` | per event or template name, a real gesture that raises it | the probe |
+| `gestures` | per event or template name, a real gesture that raises it, a function of the page and the probe on the shared page, or `{ options, inject, act }` on a page of its own whose options and modules join the input's; `probe.seen("printComplete")` waits until EJ2 raised that event | the probe |
+| `unraisable` | per event or template no gesture can raise, the reason | the probe refuses an unraised one with no reason, and a reason for one it raised |
 | `arguments` | an EJ2 options type mapped to a landed data class, as `FieldSettingsModel` | the build |
 | `takesNull` | members EJ2 resets with null although its types refuse null | the probe writes null |
 | `construct` | an EJ2 class the probe may build to test which methods return their receiver | the probe |

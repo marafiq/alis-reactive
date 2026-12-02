@@ -3,6 +3,14 @@ export function emptyProbe() {
   return { types: new Set(), members: new Map(), unraised: new Set(), arguments: new Map(), takesNull: new Set(), fluent: new Set() };
 }
 
+export function unraisedProblems(watched, seen, reasons) {
+  const unraised = watched.filter((name) => !seen.includes(name));
+  return [
+    ...unraised.filter((name) => !Object.hasOwn(reasons, name)).map((name) => name + " was not raised, and unraisable gives no reason"),
+    ...Object.keys(reasons).filter((name) => !unraised.includes(name)).map((name) => name + (watched.includes(name) ? " was raised, so unraisable cannot name it" : " is no event or template the probe watches")),
+  ];
+}
+
 export function readProbe(text) {
   const probe = emptyProbe();
   const lines = text.split("\n");

@@ -8988,7 +8988,7 @@
     },
     {
      "line": "proposed",
-     "text": "FusionDropDownList<TValue>.ChangeEventArgs reads Value, a TValue, since EJ2 marks the change payload's value a generic type (@syncfusion/ej2-dropdowns/src/drop-down-list/drop-down-list.d.ts:9-15), and IsInteracted; Focus and Blur hand a payload EJ2 types as Object, of which the declaration reads no member; DataSource<TItem>().Set(source) replaces the list's items from any source, a response body's among them, as main's three SetDataSource did.",
+     "text": "FusionDropDownList<TValue>.ChangeEventArgs reads Value, a TValue, since EJ2 marks the change payload's value a generic type (@syncfusion/ej2-dropdowns/src/drop-down-list/drop-down-list.d.ts:9-15), and IsInteracted; Focus hands FusionDropDownList.FocusEventArgs, with IsInteracted, Name and the browser's focus event, and Blur FusionDropDownList.BlurEventArgs, which holds no member, as the probe saw the payloads EJ2 types as Object (@syncfusion/ej2-dropdowns/src/drop-down-list/drop-down-list.d.ts:389, :395); DataSource<TRow>().Set(source) replaces the list's items from any source, a response body's among them, as main's three SetDataSource did.",
      "doors": [
       "M21.N20",
       "N5.6",
@@ -10913,7 +10913,7 @@
     },
     {
      "line": "proposed",
-     "text": "FusionGrid declares the EJ2 Grid by its JavaScript names, each as EJ2 names it: dataSource as DataSource<TRow>(), and as Page<TRow>(), the result and count of a remote page, whose name: \"dataSource\" C# needs, the two having one parameter list (CS0111); its paging, sorting, filtering, searching and grouping; its columns' ShowColumns and HideColumns by field, AutoFitColumns with and without a field, ReorderColumns and GetColumnByField, returning a FusionGrid.Column; its selection; its editing, AddRecord with and without an index, UpdateRow, SetRowData, SetCellValue, EditCell, UpdateCell, SaveCell and GetBatchChanges<TRow>(), returning FusionGrid.BatchChanges<TRow>, whose AddedRecords, ChangedRecords and DeletedRecords are the app's rows where @syncfusion/ej2-grids/src/grid/base/grid.d.ts:3565 says Object (probe:ej2-grid-get-batch-changes); Refresh, RefreshHeader, OpenColumnChooser and Print; each EJ2 33.1.47's public member.",
+     "text": "FusionGrid declares the EJ2 Grid by its JavaScript names, each as EJ2 names it: dataSource as DataSource<TRow>(), and as DataSourceDataResult<TRow>(), a FusionGridDataResult<TRow> record of a remote page's result and count; its paging, sorting, filtering, searching and grouping; its columns' ShowColumns and HideColumns by field, AutoFitColumns with and without a field, ReorderColumns and GetColumnByField, returning a FusionGrid.Column; its selection; its editing, AddRecord with and without an index, UpdateRow, SetRowData, SetCellValue, EditCell, UpdateCell, SaveCell and GetBatchChanges<TRow>(), returning FusionGridBatchChanges<TRow>, whose AddedRecords, ChangedRecords and DeletedRecords are the app's rows where @syncfusion/ej2-grids/src/grid/base/grid.d.ts:3565 says Object (probe:ej2-grid-get-batch-changes); Refresh, RefreshHeader, OpenColumnChooser and Print; each EJ2 33.1.47's public member.",
      "doors": [
       "M21.N23",
       "N5.3"
@@ -10929,7 +10929,7 @@
     },
     {
      "line": "proposed",
-     "text": "DataStateChange, ToolbarClick, RecordClick<TRow>(), RowSelected<TRow>(), ActionBegin<TRow>(), ActionComplete<TRow>(), BeginEdit<TRow>(), CellSave<TRow, TValue>(), CellSaved<TRow, TValue>() and BeforeBatchSave<TRow>() hand payloads nested in FusionGrid under EJ2's names, FusionGrid.RecordClickEventArgs<TRow>, FusionGrid.RowSelectEventArgs<TRow> and FusionGrid.BeforeBatchSaveArgs<TRow> among them, read with Read, each payload's cancel its Property<bool>, and BeforeBatchSave's BatchChanges a FusionGrid.BatchChanges<TRow> (probe:ej2-payload-grid-beforeBatchSave); every payload, and dataStateChange's action, declares name, the event's name EJ2's observer writes on each payload a listener hears (probe:ej2-payload-grid-dataStateChange, probe:ej2-payload-grid-rowSelected).",
+     "text": "DataStateChange, ToolbarClick, RecordClick, RowSelected, ActionBegin, ActionComplete, BeginEdit, CellSave, CellSaved and BeforeBatchSave hand payloads nested in FusionGrid under EJ2's names, FusionGrid.RecordClickEventArgs, FusionGrid.RowSelectEventArgs and FusionGrid.BeforeBatchSaveArgs among them, read with Read, a row a generic member the page names its row type on, as RowSelectEventArgs.Data<TRow>(), each payload's cancel its Property<bool>, and BeforeBatchSave's BatchChanges a live object whose AddedRecords<TRow>(), ChangedRecords<TRow>() and DeletedRecords<TRow>() are the app's rows (probe:ej2-payload-grid-beforeBatchSave); every payload, and dataStateChange's action, declares name, the event's name EJ2's observer writes on each payload a listener hears (probe:ej2-payload-grid-dataStateChange, probe:ej2-payload-grid-rowSelected).",
      "doors": [
       "M21.N23",
       "N5.6",
@@ -10938,7 +10938,7 @@
     },
     {
      "line": "proposed",
-     "text": "FusionGrid.SortDirection, EJ2's SortDirection, and FusionGrid.FilterOperator, named for filterByColumn's filterOperator, which EJ2 types as text, carry System.Text.Json's string enum converter, so the live form writes Ascending and contains as sortColumn's SortDirection and filterByColumn's operator take them (D7.7).",
+     "text": "FusionGridSortDirection, EJ2's SortDirection, and FusionGridFilterOperator, named for filterByColumn's filterOperator, which EJ2 types as text, carry System.Text.Json's string enum converter, so the live form writes Ascending and contains as sortColumn's SortDirection and filterByColumn's operator take them (D7.7).",
      "doors": [
       "M21.N23"
      ]
@@ -10987,7 +10987,7 @@
     },
     {
      "line": "proposed",
-     "text": "The service visit register awaits ClearSortingAsync, FilterByColumnAsync for a scalar text filter, ClearFilteringAsync with no fields, GroupColumnAsync, UngroupColumnAsync and ClearGroupingAsync when they change the active view. GetFilteredLocalRecords reads the result of getFilteredRecords on an ungrouped local source, including matches on other pages, or an empty array with no active filter or search.",
+     "text": "The service visit register awaits ClearSortingAsync, FilterByColumnAsync for a scalar text filter, ClearFilteringAsync with no fields, GroupColumnAsync, UngroupColumnAsync and ClearGroupingAsync when they change the active view. GetFilteredRecords<TRow>() awaits the result of getFilteredRecords, the array of an ungrouped local source, including matches on other pages, or an empty array with no active filter or search.",
      "doors": [
       "M21.N23",
       "N5.3"

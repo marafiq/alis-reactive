@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { describe } from "./describe.mjs";
 import { generate } from "./generate.mjs";
-import { readProbe } from "./observed.mjs";
+import { readProbe, unraisedProblems } from "./observed.mjs";
 import { render } from "./render.mjs";
 import { SHARED_REASON, camel, enumMember, integer, summary } from "./rules.mjs";
 import { parseTable } from "./table.mjs";
@@ -69,6 +69,21 @@ invariant("A member that reads null takes a nullable type, and one that refuses 
     t.holds(t.member("api:Gauge", "shown", "property", { readsNull: true }), "read", "other", "", "string");
   });
   assert.deepEqual(lines(result), ["public Property<string?> Label => Property<string?>(optional: true);", "public ReadOnly<string?> Shown => ReadOnly<string?>();"]);
+});
+
+invariant("A payload member EJ2 types as a union keeps a door per branch when the probe saw more than one kind.", () => {
+  const result = gauge((t) => {
+    t.type("api:ChangeArgs", "ChangeArgs");
+    const width = t.member("api:ChangeArgs", "width");
+    t.holds(width, "read", "other", "", "string", 0);
+    t.holds(width, "read", "other", "", "number", 1);
+    const id = t.member("api:Gauge", "change", "property", { callable: true });
+    t.holds(id, "read", "function", "api:Fn");
+    const signature = t.signature(id);
+    t.holds(signature, "returns", "other", "", "void");
+    t.holds(t.parameter(signature, "args", 0), "value", "object", "api:ChangeArgs", "");
+  }, "probe\t1\nmember\tapi\tChangeArgs\twidth\tproperty\tfalse\tfalse\tfalse\tmixed:number|string");
+  assert.deepEqual(lines(result).filter((line) => line.includes("Width")), ["public WriteOnly<string> Width => WriteOnly<string>();", "public WriteOnly<double> WidthNumber => WriteOnly<double>(name: \"width\");"]);
 });
 
 invariant("A union of scalars with a string is written once per branch.", () => {
@@ -369,14 +384,22 @@ invariant("A Function is a template only beside a string or under a Template nam
   assert.deepEqual([lines(result), skipped(result, "handler")], [["public WriteOnly<string> RowTemplate => WriteOnly<string>();"], "a Function EJ2 gives no signature"]);
 });
 
-invariant("A payload value equal to a seeded row is a row, and a list of seeded rows is rows.", () => {
+invariant("A payload value with exactly a seeded row's keys is a row, edited or not, and a list of them is rows.", () => {
   const seeded = { held: [], rows: [{ id: 1, name: "Ada" }] };
-  assert.deepEqual([describe({ id: 1, name: "Ada" }, 0, seeded).type, describe([{ id: 1, name: "Ada" }], 0, seeded).type, describe({ id: 2 }, 0, seeded).type], ["row", "rows", "object"]);
+  assert.deepEqual([describe({ id: 1, name: "Ada" }, 0, seeded).type, describe({ name: "Adan", id: 1 }, 0, seeded).type, describe([{ id: 1, name: "Ada" }, { id: 2, name: "Ben" }], 0, seeded).type, describe({ id: 2 }, 0, seeded).type, describe({ id: 1, name: "Ada", ward: "North" }, 0, seeded).type], ["row", "row", "rows", "object", "object"]);
 });
 
 invariant("A value whose key holds value and equals a value the component held is TValue.", () => {
   const seeded = { held: ["apple"], rows: [] };
   assert.deepEqual([describe("apple", 1, seeded, "itemValue").type, describe("apple", 1, seeded, "text").type, describe("pear", 1, seeded, "value").type], ["value", "string", "string"]);
+});
+
+invariant("An event or template the probe saw no call of needs its reason under unraisable, and a reason for one it saw is refused.", () => {
+  assert.deepEqual(unraisedProblems(["open", "close", "drop"], ["open"], { close: "the page's code raises it", open: "a stale reason", shake: "no such event" }), [
+    "drop was not raised, and unraisable gives no reason",
+    "open was raised, so unraisable cannot name it",
+    "shake is no event or template the probe watches",
+  ]);
 });
 
 invariant("An object deeper than two levels is recorded as an object with no members.", () => {

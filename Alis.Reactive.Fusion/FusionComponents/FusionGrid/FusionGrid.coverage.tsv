@@ -46,12 +46,13 @@ FusionGrid	beforeBatchSave	door	Event<BeforeBatchSaveArgs>
 FusionGrid	beforeCopy	door	Event<BeforeCopyEventArgs>
 FusionGrid	beforeCustomFilterOpen	door	Event<BeforeCustomFilterOpenEventArgs>
 FusionGrid	beforeDataBound	door	Event<BeforeDataBoundArgs>
-FusionGrid	beforeDetailTemplateDetach	skip	the probe's gestures did not raise it
-FusionGrid	beforeExcelExport	skip	the probe's gestures did not raise it
+BeforeDetailTemplateDetachEventArgs	argument0	skip	argument 0 holds array
+FusionGrid	beforeDetailTemplateDetach	door	Event<BeforeDetailTemplateDetachEventArgs>
+FusionGrid	beforeExcelExport	door	Event<BeforeExcelExportEventArgs>
 FusionGrid	beforeOpenAdaptiveDialog	door	Event<AdaptiveDialogEventArgs>
 FusionGrid	beforeOpenColumnChooser	door	Event<ColumnChooserEventArgs>
 FusionGrid	beforePaste	door	Event<BeforePasteEventArgs>
-FusionGrid	beforePdfExport	skip	the probe's gestures did not raise it
+FusionGrid	beforePdfExport	door	Event<BeforePdfExportEventArgs>
 FusionGrid	beforePrint	door	Event<PrintEventArgs>
 FusionGrid	beginEdit	door	Event<BeginEditArgs>
 FusionGrid	calculatePageSizeByParentHeight	door	2 overloads
@@ -129,7 +130,7 @@ FusionGrid	deleteRow	door	1 overload
 FusionGrid	deleteRowAsync	door	1 overload
 FusionGrid	destroy	door	1 overload
 FusionGrid	destroyTemplate	door	3 overloads
-FusionGrid	destroyed	skip	the probe's gestures did not raise it
+FusionGrid	destroyed	door	Event<DestroyedEventArgs>
 FusionGrid	detailCollapse	door	Event<DetailExpandCollapseArgs>
 FusionGrid	detailCollapseAll	door	1 overload
 FusionGrid	detailDataBound	door	Event<DetailDataBoundEventArgs>
@@ -137,7 +138,9 @@ FusionGrid	detailExpand	door	Event<DetailExpandCollapseArgs>
 FusionGrid	detailExpandAll	door	1 overload
 FusionGrid	detailRowModule	skip	@hidden
 FusionGrid	detailTemplate	door	WriteOnly<string>
-FusionGrid	detailTemplate as a function	skip	a template the probe never saw called
+DetailTemplateArgs	data	door	Argument
+DetailTemplateArgs	propName	door	Argument
+FusionGrid	detailTemplate	door	Callback<DetailTemplateArgs, string>
 FusionGrid	disableRowDD	skip	@hidden
 FusionGrid	disableSelectedRecords	skip	@hidden
 FusionGrid	editCell	door	1 overload
@@ -531,30 +534,46 @@ FusionGrid	width	door	WriteOnly<double>
 FusionGrid	width	door	WriteOnly<string>
 FusionGrid	widthService	skip	@hidden
 FusionGrid	wireEvents	skip	@hidden
+ActionBeginEventArgs	action	door	Property<string>
 ActionBeginEventArgs	cancel	door	Property<bool>
 ActionBeginEventArgs	columnName	door	Property<string>
-ActionBeginEventArgs	data	skip	the probe saw mixed:object|row
+ActionBeginEventArgs	columnType	door	Property<string>
+ActionBeginEventArgs	currentPage	door	Property<int>
+ActionBeginEventArgs	data	door	Property<TRow>
 ActionBeginEventArgs	direction	door	Property<string>
+ActionBeginEventArgs	filterChoiceCount	skip	the probe saw null
+ActionBeginEventArgs	filterModel	door	LiveObject<ActionBeginEventArgsFilterModel>
 ActionBeginEventArgs	foreignKeyData	door	LiveObject<ActionBeginEventArgsForeignKeyData>
 ActionBeginEventArgs	form	door	LiveObject<HTMLElement>
+ActionBeginEventArgs	fromIndex	door	Property<int>
 ActionBeginEventArgs	index	door	Property<int>
 ActionBeginEventArgs	isScroll	door	Property<bool>
 ActionBeginEventArgs	name	door	Property<string>
+ActionBeginEventArgs	pageSize	door	Property<int>
+ActionBeginEventArgs	previousData	door	Property<TRow>
+ActionBeginEventArgs	previousPage	door	Property<double>
 ActionBeginEventArgs	primaryKey	skip	the probe saw array
 ActionBeginEventArgs	primaryKeyValue	skip	the probe saw array
+ActionBeginEventArgs	query	door	LiveObject<ActionBeginEventArgsQuery>
 ActionBeginEventArgs	requestType	door	Property<string>
 ActionBeginEventArgs	row	door	LiveObject<HTMLElement>
-ActionBeginEventArgs	rowData	skip	the probe saw mixed:object|row
+ActionBeginEventArgs	rowData	door	Property<TRow>
 ActionBeginEventArgs	rowIndex	door	Property<int>
 ActionBeginEventArgs	selectedRow	door	Property<double>
 ActionBeginEventArgs	target	door	LiveObject<HTMLElement>
+ActionBeginEventArgs	toColumnUid	door	Property<string>
+ActionBeginEventArgs	toIndex	door	Property<int>
 ActionBeginEventArgs	type	door	Property<string>
 ActionCompleteEventArgs	cancel	door	Property<bool>
 ActionCompleteEventArgs	columnName	door	Property<string>
-ActionCompleteEventArgs	data	skip	the probe saw mixed:object|row
+ActionCompleteEventArgs	columnType	door	Property<string>
+ActionCompleteEventArgs	data	door	Property<TRow>
+ActionCompleteEventArgs	dataSource	skip	the probe saw array
 ActionCompleteEventArgs	direction	door	Property<string>
+ActionCompleteEventArgs	filterModel	door	LiveObject<ActionCompleteEventArgsFilterModel>
 ActionCompleteEventArgs	foreignKeyData	door	LiveObject<ActionCompleteEventArgsForeignKeyData>
 ActionCompleteEventArgs	form	door	LiveObject<HTMLElement>
+ActionCompleteEventArgs	fromIndex	door	Property<int>
 ActionCompleteEventArgs	index	door	Property<int>
 ActionCompleteEventArgs	isScroll	door	Property<bool>
 ActionCompleteEventArgs	name	door	Property<string>
@@ -563,11 +582,13 @@ ActionCompleteEventArgs	primaryKeyValue	skip	the probe saw array
 ActionCompleteEventArgs	promise	skip	the probe saw null
 ActionCompleteEventArgs	requestType	door	Property<string>
 ActionCompleteEventArgs	row	door	LiveObject<HTMLElement>
-ActionCompleteEventArgs	rowData	skip	the probe saw mixed:object|row
+ActionCompleteEventArgs	rowData	door	Property<TRow>
 ActionCompleteEventArgs	rowIndex	door	Property<int>
 ActionCompleteEventArgs	rows	skip	the probe saw array
 ActionCompleteEventArgs	selectedRow	door	Property<double>
 ActionCompleteEventArgs	target	door	LiveObject<HTMLElement>
+ActionCompleteEventArgs	toColumnUid	door	Property<string>
+ActionCompleteEventArgs	toIndex	door	Property<int>
 ActionCompleteEventArgs	type	door	Property<string>
 FailureEventArgs	error	skip	holds other Error
 HTEle	blur	door	1 overload
@@ -593,36 +614,46 @@ HTEle	textContent	door	Property<string>
 HTEle	title	door	Property<string>
 AggregateRowModel	columns	door	LiveObjects<AggregateColumnModel>
 BatchAddArgs	cancel	door	Property<bool>
-BatchAddArgs	cell	skip	a union of element lib.dom:Element@1, elements lib.dom:Element@1, other HTMLCollection
+BatchAddArgs	cell	door	LiveObject<HTMLElement>
 BatchAddArgs	columnIndex	door	Property<int>
 BatchAddArgs	columnObject	door	LiveObject<Column>
-BatchAddArgs	defaultData	skip	untyped (any or Object), not observed by the probe
+BatchAddArgs	defaultData	door	Property<TRow>
 BatchAddArgs	primaryKey	door	Property<IReadOnlyList<string>>
-BatchAddArgs	row	skip	a union of element lib.dom:Element@1, elements lib.dom:Element@1
+BatchAddArgs	row	door	LiveObject<HTMLElement>
+BatchAddArgs	name	door	Property<string>
 BatchCancelArgs	requestType	door	Property<string>
 BatchCancelArgs	rows	skip	holds other Row<Column>
+BatchCancelArgs	name	door	Property<string>
 BatchDeleteArgs	primaryKey	door	Property<IReadOnlyList<string>>
-BatchDeleteArgs	rowData	door	Property<TRow>
+BatchDeleteArgs	rowData	door	Property<IReadOnlyList<TRow>>
 BatchDeleteArgs	rowIndex	door	Property<int>
+BatchDeleteArgs	cancel	door	Property<bool>
+BatchDeleteArgs	name	door	Property<string>
 BeforeAutoFillEventArgs	cancel	door	Property<bool>
 BeforeAutoFillEventArgs	column	door	LiveObject<Column>
 BeforeAutoFillEventArgs	value	door	Property<string>
+BeforeAutoFillEventArgs	name	door	Property<string>
 BeforeBatchAddArgs	cancel	door	Property<bool>
-BeforeBatchAddArgs	defaultData	skip	untyped (any or Object), not observed by the probe
+BeforeBatchAddArgs	defaultData	door	Property<TRow>
 BeforeBatchAddArgs	primaryKey	door	Property<IReadOnlyList<string>>
+BeforeBatchAddArgs	name	door	Property<string>
 BeforeBatchDeleteArgs	cancel	door	Property<bool>
 BeforeBatchDeleteArgs	primaryKey	door	Property<IReadOnlyList<string>>
-BeforeBatchDeleteArgs	row	skip	a union of element lib.dom:Element@1, elements lib.dom:Element@1
-BeforeBatchDeleteArgs	rowData	door	Property<TRow>
+BeforeBatchDeleteArgs	row	door	LiveObjects<HTMLElement>
+BeforeBatchDeleteArgs	rowData	door	Property<IReadOnlyList<TRow>>
 BeforeBatchDeleteArgs	rowIndex	door	Property<int>
-BeforeBatchSaveArgs	batchChanges	skip	untyped (any or Object), not observed by the probe
+BeforeBatchDeleteArgs	name	door	Property<string>
+BeforeBatchSaveArgs	batchChanges	door	LiveObject<BeforeBatchSaveArgsBatchChanges>
 BeforeBatchSaveArgs	cancel	door	Property<bool>
+BeforeBatchSaveArgs	name	door	Property<string>
 BeforeCopyEventArgs	cancel	door	Property<bool>
 BeforeCopyEventArgs	data	door	Property<string>
+BeforeCopyEventArgs	name	door	Property<string>
 BeforeCustomFilterOpenEventArgs	cancel	door	Property<bool>
 BeforeCustomFilterOpenEventArgs	column	door	Property<string>
-BeforeCustomFilterOpenEventArgs	dialogInstance	skip	untyped (any or Object), not observed by the probe
+BeforeCustomFilterOpenEventArgs	dialogInstance	door	LiveObject<BeforeCustomFilterOpenEventArgsDialogInstance>
 BeforeCustomFilterOpenEventArgs	target	door	LiveObject<ElementObject>
+BeforeCustomFilterOpenEventArgs	name	door	Property<string>
 BeforeDataBoundArgs	actionArgs	door	LiveObject<BeforeDataBoundArgsActionArgs>
 BeforeDataBoundArgs	actual	skip	untyped (any or Object), not observed by the probe
 BeforeDataBoundArgs	aggregates	door	LiveObject<BeforeDataBoundArgsAggregates>
@@ -631,27 +662,56 @@ BeforeDataBoundArgs	count	door	Property<int>
 BeforeDataBoundArgs	name	door	Property<string>
 BeforeDataBoundArgs	query	door	LiveObject<QueryObject>
 BeforeDataBoundArgs	request	door	Property<string>
-BeforeDataBoundArgs	result	door	Property<IReadOnlyList<TRow>>
+BeforeDataBoundArgs	result	skip	the probe saw mixed:array|rows
 BeforeDataBoundArgs	virtualSelectRecords	door	LiveObject<VirtualInfo>
+BeforeDataBoundArgs	enablePersistence	door	Property<bool>
+BeforeDataBoundArgs	id	door	Property<string>
+BeforeDataBoundArgs	ignoreOnPersist	skip	the probe saw array
+BeforeDataBoundArgs	json	skip	the probe saw array
+BeforeExcelExportEventArgs	cancel	door	Property<bool>
+BeforeExcelExportEventArgs	gridObject	door	LiveObject<BeforeExcelExportEventArgsGridObject>
+BeforeExcelExportEventArgs	grpFooterTemplates	skip	the probe saw array
+BeforeExcelExportEventArgs	isBlob	skip	the probe saw null
+BeforeExcelExportEventArgs	isChild	door	Property<bool>
+BeforeExcelExportEventArgs	isCsv	door	Property<bool>
+BeforeExcelExportEventArgs	isMultipleExport	skip	the probe saw null
+BeforeExcelExportEventArgs	name	door	Property<string>
+BeforeExcelExportEventArgs	requestType	door	Property<string>
+BeforeExcelExportEventArgs	workbook	skip	the probe saw null
 AdaptiveDialogEventArgs	cancel	door	Property<bool>
 AdaptiveDialogEventArgs	dialogObj	door	LiveObject<Dialog>
 AdaptiveDialogEventArgs	requestType	door	Property<string>
+AdaptiveDialogEventArgs	name	door	Property<string>
 ColumnChooserEventArgs	columns	door	LiveObjects<Column>
 ColumnChooserEventArgs	dialogInstance	skip	untyped (any or Object), not observed by the probe
 ColumnChooserEventArgs	element	door	LiveObject<ElementObject>
 ColumnChooserEventArgs	searchOperator	door	Property<string>
+ColumnChooserEventArgs	cancel	door	Property<bool>
+ColumnChooserEventArgs	name	door	Property<string>
+ColumnChooserEventArgs	requestType	door	Property<string>
+ColumnChooserEventArgs	selectedColumns	skip	the probe saw array
+ColumnChooserEventArgs	sortDirection	door	Property<string>
 BeforePasteEventArgs	cancel	door	Property<bool>
 BeforePasteEventArgs	column	door	LiveObject<Column>
 BeforePasteEventArgs	data	door	WriteOnly<bool>
 BeforePasteEventArgs	data	door	WriteOnly<double>
 BeforePasteEventArgs	data	door	WriteOnly<string>
 BeforePasteEventArgs	rowIndex	door	Property<int>
+BeforePasteEventArgs	name	door	Property<string>
+BeforePdfExportEventArgs	cancel	door	Property<bool>
+BeforePdfExportEventArgs	generateQuery	door	Property<bool>
+BeforePdfExportEventArgs	gridDrawPosition	door	LiveObject<BeforePdfExportEventArgsGridDrawPosition>
+BeforePdfExportEventArgs	gridObject	door	LiveObject<BeforePdfExportEventArgsGridObject>
+BeforePdfExportEventArgs	headerPageNumbers	skip	the probe saw array
+BeforePdfExportEventArgs	name	door	Property<string>
+BeforePdfExportEventArgs	requestType	door	Property<string>
 PrintEventArgs	cancel	door	Property<bool>
 PrintEventArgs	element	door	LiveObject<ElementObject>
 PrintEventArgs	hierarchyPrintMode	door	Property<FusionGridHierarchyGridPrintMode>
 PrintEventArgs	requestType	door	Property<FusionGridAction>
 PrintEventArgs	selectedRows	skip	holds other NodeListOf
 PrintEventArgs	type	door	Property<string>
+PrintEventArgs	name	door	Property<string>
 BeginEditArgs	cancel	door	Property<bool>
 BeginEditArgs	primaryKey	door	Property<IReadOnlyList<string>>
 BeginEditArgs	primaryKeyValue	door	Property<IReadOnlyList<string>>
@@ -667,20 +727,23 @@ BeginEditArgs	target	skip	the probe saw null
 CellDeselectEventArgs	cancel	door	Property<bool>
 CellDeselectEventArgs	cellIndexes	door	LiveObjects<ISelectedCell>
 CellDeselectEventArgs	cells	door	LiveObjects<ElementObject>
-CellDeselectEventArgs	data	door	Property<TRow>
+CellDeselectEventArgs	data	door	Property<IReadOnlyList<TRow>>
+CellDeselectEventArgs	foreignKeyData	skip	the probe saw array
+CellDeselectEventArgs	name	door	Property<string>
 CellEditArgs	cancel	door	Property<bool>
 CellEditArgs	cell	door	LiveObject<ElementObject>
 CellEditArgs	column	door	LiveObject<Column>
 CellEditArgs	columnName	door	Property<string>
 CellEditArgs	columnObject	door	LiveObject<Column>
-CellEditArgs	foreignKeyData	skip	untyped (any or Object), not observed by the probe
+CellEditArgs	foreignKeyData	door	LiveObject<CellEditArgsForeignKeyData>
 CellEditArgs	isForeignKey	door	Property<bool>
 CellEditArgs	primaryKey	door	Property<IReadOnlyList<string>>
 CellEditArgs	row	door	LiveObject<ElementObject>
 CellEditArgs	rowData	door	Property<TRow>
 CellEditArgs	type	door	Property<string>
-CellEditArgs	validationRules	skip	untyped (any or Object), not observed by the probe
+CellEditArgs	validationRules	door	LiveObject<CellEditArgsValidationRules>
 CellEditArgs	value	door	Property<string>
+CellEditArgs	name	door	Property<string>
 CellSaveArgs	cancel	door	Property<bool>
 CellSaveArgs	cell	door	LiveObject<ElementObject>
 CellSaveArgs	column	door	LiveObject<Column>
@@ -690,6 +753,7 @@ CellSaveArgs	isForeignKey	door	Property<bool>
 CellSaveArgs	previousValue	door	Property<string>
 CellSaveArgs	rowData	door	Property<TRow>
 CellSaveArgs	value	door	Property<string>
+CellSaveArgs	name	door	Property<string>
 CellSelectEventArgs	cancel	door	Property<bool>
 CellSelectEventArgs	cellIndex	door	LiveObject<IIndex>
 CellSelectEventArgs	cellIndexes	door	LiveObjects<ISelectedCell>
@@ -698,6 +762,9 @@ CellSelectEventArgs	currentCell	door	LiveObject<ElementObject>
 CellSelectEventArgs	data	door	Property<TRow>
 CellSelectEventArgs	previousRowCell	door	LiveObject<ElementObject>
 CellSelectEventArgs	previousRowCellIndex	door	Property<int>
+CellSelectEventArgs	foreignKeyData	door	LiveObject<CellSelectEventArgsForeignKeyData>
+CellSelectEventArgs	name	door	Property<string>
+CellSelectEventArgs	selectedRowCellIndex	skip	the probe saw array
 CellSelectingEventArgs	cancel	door	Property<bool>
 CellSelectingEventArgs	cellIndex	door	LiveObject<IIndex>
 CellSelectingEventArgs	cellIndexes	door	LiveObjects<ISelectedCell>
@@ -708,10 +775,13 @@ CellSelectingEventArgs	isCtrlPressed	door	Property<bool>
 CellSelectingEventArgs	isShiftPressed	door	Property<bool>
 CellSelectingEventArgs	previousRowCell	door	LiveObject<ElementObject>
 CellSelectingEventArgs	previousRowCellIndex	door	Property<int>
+CellSelectingEventArgs	foreignKeyData	door	LiveObject<CellSelectingEventArgsForeignKeyData>
+CellSelectingEventArgs	name	door	Property<string>
 CheckBoxChangeEventArgs	cancel	door	Property<bool>
 CheckBoxChangeEventArgs	checked	door	Property<bool>
 CheckBoxChangeEventArgs	selectedRowIndexes	door	Property<IReadOnlyList<int>>
 CheckBoxChangeEventArgs	target	door	LiveObject<ElementObject>
+CheckBoxChangeEventArgs	name	door	Property<string>
 GridModel	actionBegin	door	Event<ActionBeginEventArgs>
 GridModel	actionComplete	door	Event<ActionCompleteEventArgs>
 GridModel	actionFailure	door	Event<FailureEventArgs>
@@ -741,12 +811,12 @@ GridModel	beforeBatchSave	door	Event<BeforeBatchSaveArgs>
 GridModel	beforeCopy	door	Event<BeforeCopyEventArgs>
 GridModel	beforeCustomFilterOpen	door	Event<BeforeCustomFilterOpenEventArgs>
 GridModel	beforeDataBound	door	Event<BeforeDataBoundArgs>
-GridModel	beforeDetailTemplateDetach	skip	the probe's gestures did not raise it
-GridModel	beforeExcelExport	skip	the probe's gestures did not raise it
+GridModel	beforeDetailTemplateDetach	door	Event<BeforeDetailTemplateDetachEventArgs>
+GridModel	beforeExcelExport	door	Event<BeforeExcelExportEventArgs>
 GridModel	beforeOpenAdaptiveDialog	door	Event<AdaptiveDialogEventArgs>
 GridModel	beforeOpenColumnChooser	door	Event<ColumnChooserEventArgs>
 GridModel	beforePaste	door	Event<BeforePasteEventArgs>
-GridModel	beforePdfExport	skip	the probe's gestures did not raise it
+GridModel	beforePdfExport	door	Event<BeforePdfExportEventArgs>
 GridModel	beforePrint	door	Event<PrintEventArgs>
 GridModel	beginEdit	door	Event<BeginEditArgs>
 GridModel	cellDeselected	door	Event<CellDeselectEventArgs>
@@ -788,12 +858,12 @@ GridModel	dataSource	door	Property<IReadOnlyList<TRow>>
 GridModel	dataSource	door	WriteOnly<FusionGridDataResult<TRow>>
 GridModel	dataSourceChanged	door	Event<DataSourceChangedEventArgs>
 GridModel	dataStateChange	door	Event<DataStateChangeEventArgs>
-GridModel	destroyed	skip	the probe's gestures did not raise it
+GridModel	destroyed	door	Event<DestroyedEventArgs>
 GridModel	detailCollapse	door	Event<DetailExpandCollapseArgs>
 GridModel	detailDataBound	door	Event<DetailDataBoundEventArgs>
 GridModel	detailExpand	door	Event<DetailExpandCollapseArgs>
 GridModel	detailTemplate	door	WriteOnly<string>
-GridModel	detailTemplate as a function	skip	a template the probe never saw called
+GridModel	detailTemplate	door	Callback<DetailTemplateArgs, string>
 GridModel	editSettings	door	LiveObject<EditSettingsModel>
 GridModel	ej2StatePersistenceVersion	door	Property<string>
 GridModel	emptyRecordTemplate	door	WriteOnly<string>
@@ -903,24 +973,28 @@ ColumnChooserSettingsModel	renderCustomColumnChooser	door	WriteOnly<string>
 ColumnChooserSettingsModel	renderCustomColumnChooser as a function	skip	a template the probe never saw called
 ColumnChooserSettingsModel	template	door	WriteOnly<string>
 ColumnChooserSettingsModel	template as a function	skip	a template the probe never saw called
-ColumnDataStateChangeEventArgs	action	skip	a union of object %40syncfusion%2Fej2-grids:FilterEventArgs@1, object %40syncfusion%2Fej2-grids:GroupEventArgs@1, object %40syncfusion%2Fej2-grids:PageEventArgs@1, object %40syncfusion%2Fej2-grids:SearchEventArgs@1, object %40syncfusion%2Fej2-grids:SortEventArgs@1
+ColumnDataStateChangeEventArgs	action	door	LiveObject<ColumnDataStateChangeEventArgsAction>
 ColumnDataStateChangeEventArgs	search	door	LiveObjects<PredicateModel>
 ColumnDataStateChangeEventArgs	setColumnData	skip	a Function EJ2 gives no signature
 ColumnDataStateChangeEventArgs	where	door	LiveObjects<PredicateModel>
+ColumnDataStateChangeEventArgs	name	door	Property<string>
 ColumnDeselectEventArgs	cancel	door	Property<bool>
 ColumnDeselectEventArgs	column	door	LiveObject<Column>
 ColumnDeselectEventArgs	columnIndex	door	Property<int>
 ColumnDeselectEventArgs	columnIndexes	door	Property<IReadOnlyList<int>>
-ColumnDeselectEventArgs	headerCell	skip	a union of element lib.dom:Element@1, elements lib.dom:Element@1
+ColumnDeselectEventArgs	headerCell	door	LiveObject<HTMLElement>
 ColumnDeselectEventArgs	isInteracted	door	Property<bool>
 ColumnDeselectEventArgs	target	door	LiveObject<ElementObject>
+ColumnDeselectEventArgs	name	door	Property<string>
 ColumnDragEventArgs	column	door	LiveObject<Column>
 ColumnDragEventArgs	draggableType	door	Property<string>
 ColumnDragEventArgs	target	door	LiveObject<ElementObject>
+ColumnDragEventArgs	name	door	Property<string>
 MenuEventArgs	element	door	LiveObject<HTEle>
 MenuEventArgs	event	door	LiveObject<EventObject>
 MenuEventArgs	item	door	LiveObject<MenuItemModel>
 MenuEventArgs	name	door	Property<string>
+MenuEventArgs	column	door	LiveObject<MenuEventArgsColumn>
 ColumnMenuOpenEventArgs	cancel	door	Property<bool>
 ColumnMenuOpenEventArgs	column	door	LiveObject<Column>
 ColumnMenuOpenEventArgs	element	door	LiveObject<HTEle>
@@ -953,24 +1027,27 @@ ColumnSelectEventArgs	cancel	door	Property<bool>
 ColumnSelectEventArgs	column	door	LiveObject<Column>
 ColumnSelectEventArgs	columnIndex	door	Property<int>
 ColumnSelectEventArgs	columnIndexes	door	Property<IReadOnlyList<int>>
-ColumnSelectEventArgs	headerCell	skip	a union of element lib.dom:Element@1, elements lib.dom:Element@1
+ColumnSelectEventArgs	headerCell	door	LiveObject<HTMLElement>
 ColumnSelectEventArgs	isInteracted	door	Property<bool>
 ColumnSelectEventArgs	previousColumnIndex	door	Property<int>
 ColumnSelectEventArgs	target	door	LiveObject<ElementObject>
+ColumnSelectEventArgs	name	door	Property<string>
 ColumnSelectingEventArgs	cancel	door	Property<bool>
 ColumnSelectingEventArgs	column	door	LiveObject<Column>
 ColumnSelectingEventArgs	columnIndex	door	Property<int>
 ColumnSelectingEventArgs	columnIndexes	door	Property<IReadOnlyList<int>>
-ColumnSelectingEventArgs	headerCell	skip	a union of element lib.dom:Element@1, elements lib.dom:Element@1
+ColumnSelectingEventArgs	headerCell	door	LiveObject<HTMLElement>
 ColumnSelectingEventArgs	isCtrlPressed	door	Property<bool>
 ColumnSelectingEventArgs	isInteracted	door	Property<bool>
 ColumnSelectingEventArgs	isShiftPressed	door	Property<bool>
 ColumnSelectingEventArgs	previousColumnIndex	door	Property<int>
 ColumnSelectingEventArgs	target	door	LiveObject<ElementObject>
+ColumnSelectingEventArgs	name	door	Property<string>
 CommandClickEventArgs	cancel	door	Property<bool>
 CommandClickEventArgs	commandColumn	door	LiveObject<CommandModel>
 CommandClickEventArgs	rowData	door	Property<TRow>
 CommandClickEventArgs	target	door	LiveObject<HTEle>
+CommandClickEventArgs	name	door	Property<string>
 ContextMenuClickEventArgs	chartType	door	Property<FusionGridChartType>
 ContextMenuClickEventArgs	column	door	LiveObject<Column>
 ContextMenuClickEventArgs	element	door	LiveObject<HTEle>
@@ -1038,15 +1115,30 @@ DataBoundEventArgs	name	door	Property<string>
 DataSourceChangedEventArgs	action	door	Property<string>
 DataSourceChangedEventArgs	cancelEdit	skip	a Function EJ2 gives no signature
 DataSourceChangedEventArgs	changes	skip	untyped (any or Object), not observed by the probe
-DataSourceChangedEventArgs	data	door	Property<IReadOnlyList<TRow>>
+DataSourceChangedEventArgs	data	door	Property<TRow>
 DataSourceChangedEventArgs	endEdit	skip	a Function EJ2 gives no signature
 DataSourceChangedEventArgs	index	door	Property<int>
-DataSourceChangedEventArgs	key	skip	a union of value string, values IReadOnlyList<string>
+DataSourceChangedEventArgs	key	door	Property<string>
 DataSourceChangedEventArgs	primaryKeyValues	skip	untyped (any or Object), not observed by the probe
 DataSourceChangedEventArgs	query	door	LiveObject<QueryObject>
 DataSourceChangedEventArgs	requestType	door	Property<string>
 DataSourceChangedEventArgs	state	door	LiveObject<DataStateChangeEventArgs>
-DataStateChangeEventArgs	action	skip	a union of object %40syncfusion%2Fej2-grids:FilterEventArgs@1, object %40syncfusion%2Fej2-grids:GroupEventArgs@1, object %40syncfusion%2Fej2-grids:LazyLoadGroupArgs@1, object %40syncfusion%2Fej2-grids:PageEventArgs@1, object %40syncfusion%2Fej2-grids:SearchEventArgs@1, object %40syncfusion%2Fej2-grids:SortEventArgs@1
+DataSourceChangedEventArgs	cancel	door	Property<bool>
+DataSourceChangedEventArgs	foreignKeyData	door	LiveObject<DataSourceChangedEventArgsForeignKeyData>
+DataSourceChangedEventArgs	form	door	LiveObject<HTMLElement>
+DataSourceChangedEventArgs	isScroll	door	Property<bool>
+DataSourceChangedEventArgs	name	door	Property<string>
+DataSourceChangedEventArgs	previousData	door	Property<TRow>
+DataSourceChangedEventArgs	primaryKey	skip	the probe saw array
+DataSourceChangedEventArgs	primaryKeyValue	skip	the probe saw array
+DataSourceChangedEventArgs	promise	skip	the probe saw promise
+DataSourceChangedEventArgs	row	door	LiveObject<HTMLElement>
+DataSourceChangedEventArgs	rowData	door	Property<TRow>
+DataSourceChangedEventArgs	rowIndex	door	Property<int>
+DataSourceChangedEventArgs	selectedRow	door	Property<double>
+DataSourceChangedEventArgs	target	skip	the probe saw null
+DataSourceChangedEventArgs	type	door	Property<string>
+DataStateChangeEventArgs	action	door	LiveObject<DataStateChangeEventArgsAction>
 DataStateChangeEventArgs	aggregates	skip	untyped (any or Object), not observed by the probe
 DataStateChangeEventArgs	dataSource	skip	a Function EJ2 gives no signature
 DataStateChangeEventArgs	group	door	Property<IReadOnlyList<string>>
@@ -1060,6 +1152,7 @@ DataStateChangeEventArgs	sorted	door	LiveObjects<Sorts>
 DataStateChangeEventArgs	table	door	Property<string>
 DataStateChangeEventArgs	take	door	Property<int>
 DataStateChangeEventArgs	where	door	LiveObjects<Predicate>
+DataStateChangeEventArgs	name	door	Property<string>
 HTMLTableRowElement	blur	door	1 overload
 HTMLTableRowElement	className	door	Property<string>
 HTMLTableRowElement	click	door	1 overload
@@ -1081,16 +1174,20 @@ HTMLTableRowElement	scrollWidth	door	ReadOnly<double>
 HTMLTableRowElement	tagName	door	ReadOnly<string>
 HTMLTableRowElement	textContent	door	Property<string>
 HTMLTableRowElement	title	door	Property<string>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
 DetailExpandCollapseArgs	cancel	door	Property<bool>
 DetailExpandCollapseArgs	childGrid	door	LiveObject<GridModel>
 DetailExpandCollapseArgs	childGridInstance	door	LiveObject<IGrid>
 DetailExpandCollapseArgs	detailRow	door	LiveObject<ElementObject>
-DetailExpandCollapseArgs	event	skip	a union of object %40syncfusion%2Fej2-grids:KeyboardEventArgs@1, object lib.dom:MouseEvent@1
+DetailExpandCollapseArgs	event	door	LiveObject<PointerEvent>
 DetailExpandCollapseArgs	parentRow	door	LiveObject<ElementObject>
 DetailExpandCollapseArgs	rowData	door	Property<TRow>
+DetailExpandCollapseArgs	name	door	Property<string>
 DetailDataBoundEventArgs	childGrid	door	LiveObject<IGrid>
 DetailDataBoundEventArgs	data	door	Property<TRow>
 DetailDataBoundEventArgs	detailElement	door	LiveObject<ElementObject>
+DetailDataBoundEventArgs	name	door	Property<string>
 Edit	addEventListener	skip	@hidden
 Edit	addRecord	door	3 overloads
 Edit	alertDObj	door	LiveObject<Dialog>
@@ -1146,21 +1243,25 @@ EditSettingsModel	showConfirmDialog	door	Property<bool>
 EditSettingsModel	showDeleteConfirmDialog	door	Property<bool>
 EditSettingsModel	template	door	WriteOnly<string>
 EditSettingsModel	template as a function	skip	a template the probe never saw called
-AggregateQueryCellInfoEventArgs	cell	skip	untyped (any or Object), not observed by the probe
+AggregateQueryCellInfoEventArgs	cell	door	LiveObject<AggregateQueryCellInfoEventArgsCell>
 AggregateQueryCellInfoEventArgs	data	door	Property<TRow>
-AggregateQueryCellInfoEventArgs	row	skip	untyped (any or Object), not observed by the probe
-AggregateQueryCellInfoEventArgs	style	skip	untyped (any or Object), not observed by the probe
+AggregateQueryCellInfoEventArgs	row	door	LiveObject<AggregateQueryCellInfoEventArgsRow>
+AggregateQueryCellInfoEventArgs	style	door	LiveObject<AggregateQueryCellInfoEventArgsStyle>
 AggregateQueryCellInfoEventArgs	type	door	Property<FusionGridAggregateTemplateType>
 AggregateQueryCellInfoEventArgs	value	door	Property<string>
+AggregateQueryCellInfoEventArgs	name	door	Property<string>
 ExcelExportCompleteArgs	promise	skip	holds a promise: a member that holds a promise is not supported
+ExcelExportCompleteArgs	gridInstance	door	LiveObject<ExcelExportCompleteArgsGridInstance>
+ExcelExportCompleteArgs	name	door	Property<string>
 ExcelExportObject	Map	door	1 overload
 ExcelExportObject	destroy	door	1 overload
-ExcelHeaderQueryCellInfoEventArgs	cell	skip	untyped (any or Object), not observed by the probe
-ExcelHeaderQueryCellInfoEventArgs	gridCell	skip	a union of other Cell<Column>, object %40syncfusion%2Fej2-grids:ExcelCell@1
+ExcelHeaderQueryCellInfoEventArgs	cell	door	LiveObject<ExcelHeaderQueryCellInfoEventArgsCell>
+ExcelHeaderQueryCellInfoEventArgs	gridCell	door	LiveObject<ExcelHeaderQueryCellInfoEventArgsGridCell>
 ExcelHeaderQueryCellInfoEventArgs	hyperLink	door	LiveObject<Hyperlink>
 ExcelHeaderQueryCellInfoEventArgs	image	door	LiveObject<Image>
 ExcelHeaderQueryCellInfoEventArgs	style	door	LiveObject<ExcelStyle>
-ExcelQueryCellInfoEventArgs	cell	skip	a union of object %40syncfusion%2Fej2-grids:ExcelCell@1, object %40syncfusion%2Fej2-grids:ExcelStyle@1, value double, other an object type EJ2 does not name
+ExcelHeaderQueryCellInfoEventArgs	name	door	Property<string>
+ExcelQueryCellInfoEventArgs	cell	door	LiveObject<ExcelQueryCellInfoEventArgsCell>
 ExcelQueryCellInfoEventArgs	colSpan	door	Property<double>
 ExcelQueryCellInfoEventArgs	column	door	LiveObject<Column>
 ExcelQueryCellInfoEventArgs	data	door	Property<TRow>
@@ -1170,19 +1271,24 @@ ExcelQueryCellInfoEventArgs	style	door	LiveObject<ExcelStyle>
 ExcelQueryCellInfoEventArgs	value	door	WriteOnly<bool>
 ExcelQueryCellInfoEventArgs	value	door	WriteOnly<double>
 ExcelQueryCellInfoEventArgs	value	door	WriteOnly<string>
+ExcelQueryCellInfoEventArgs	foreignKeyData	skip	the probe saw null
+ExcelQueryCellInfoEventArgs	name	door	Property<string>
 ExportDetailDataBoundEventArgs	cell	door	LiveObject<PdfGridCell>
 ExportDetailDataBoundEventArgs	childGrid	door	LiveObject<IGrid>
-ExportDetailDataBoundEventArgs	exportProperties	skip	a union of object %40syncfusion%2Fej2-grids:ExcelExportProperties@1, object %40syncfusion%2Fej2-grids:PdfExportProperties@1
+ExportDetailDataBoundEventArgs	exportProperties	door	LiveObject<ExportDetailDataBoundEventArgsExportProperties>
 ExportDetailDataBoundEventArgs	row	skip	holds other Row<Column>
+ExportDetailDataBoundEventArgs	name	door	Property<string>
 ExportDetailTemplateEventArgs	action	door	Property<string>
 ExportDetailTemplateEventArgs	gridInstance	door	LiveObject<IGrid>
 ExportDetailTemplateEventArgs	parentRow	skip	holds other Row<Column>
-ExportDetailTemplateEventArgs	row	skip	a union of object %40syncfusion%2Fej2-grids:ExcelRow@1, object %40syncfusion%2Fej2-pdf-export:PdfGridRow@1
+ExportDetailTemplateEventArgs	row	door	LiveObject<ExportDetailTemplateEventArgsRow>
 ExportDetailTemplateEventArgs	value	door	LiveObject<DetailTemplateProperties>
+ExportDetailTemplateEventArgs	name	door	Property<string>
 ExportGroupCaptionEventArgs	captionText	door	Property<string>
-ExportGroupCaptionEventArgs	data	door	Property<TRow>
+ExportGroupCaptionEventArgs	data	door	LiveObject<ExportGroupCaptionEventArgsData>
 ExportGroupCaptionEventArgs	style	door	LiveObject<PdfStyle>
 ExportGroupCaptionEventArgs	type	door	Property<string>
+ExportGroupCaptionEventArgs	name	door	Property<string>
 Filter	actualData	door	Property<IReadOnlyList<string>>
 Filter	addEventListener	skip	@hidden
 Filter	checkboxFilterObject	skip	untyped (any or Object), not observed by the probe
@@ -1428,6 +1534,7 @@ LazyLoadArgs	cancel	door	Property<bool>
 LazyLoadArgs	captionRowElement	door	LiveObject<HTMLTableRowElement>
 LazyLoadArgs	enableCaching	door	Property<bool>
 LazyLoadArgs	groupInfo	skip	holds other Row<Column>
+LazyLoadArgs	name	door	Property<string>
 LoadingIndicatorModel	indicatorType	door	Property<FusionGridIndicatorType>
 PageSettingsModel	currentPage	door	Property<int>
 PageSettingsModel	enableQueryString	door	Property<bool>
@@ -1463,13 +1570,16 @@ ParentDetailsObject	parentKeyFieldValue	door	Property<string>
 ParentDetailsObject	parentPrimaryKeys	door	Property<IReadOnlyList<string>>
 ParentDetailsObject	parentRowData	skip	untyped (any or Object), not observed by the probe
 PdfExportCompleteArgs	promise	skip	holds a promise: a member that holds a promise is not supported
+PdfExportCompleteArgs	gridInstance	door	LiveObject<PdfExportCompleteArgsGridInstance>
+PdfExportCompleteArgs	name	door	Property<string>
 PdfExportObject	Map	door	6 overloads
 PdfExportObject	destroy	door	1 overload
-PdfHeaderQueryCellInfoEventArgs	cell	skip	untyped (any or Object), not observed by the probe
-PdfHeaderQueryCellInfoEventArgs	gridCell	skip	untyped (any or Object), not observed by the probe
+PdfHeaderQueryCellInfoEventArgs	cell	door	LiveObject<PdfHeaderQueryCellInfoEventArgsCell>
+PdfHeaderQueryCellInfoEventArgs	gridCell	door	LiveObject<PdfHeaderQueryCellInfoEventArgsGridCell>
 PdfHeaderQueryCellInfoEventArgs	hyperLink	door	LiveObject<Hyperlink>
 PdfHeaderQueryCellInfoEventArgs	image	skip	holds other an object type EJ2 does not name
 PdfHeaderQueryCellInfoEventArgs	style	door	LiveObject<PdfStyle>
+PdfHeaderQueryCellInfoEventArgs	name	door	Property<string>
 PdfQueryCellInfoEventArgs	cell	door	LiveObject<PdfGridCell>
 PdfQueryCellInfoEventArgs	colSpan	door	Property<double>
 PdfQueryCellInfoEventArgs	column	door	LiveObject<Column>
@@ -1477,7 +1587,8 @@ PdfQueryCellInfoEventArgs	data	door	Property<TRow>
 PdfQueryCellInfoEventArgs	hyperLink	door	LiveObject<Hyperlink>
 PdfQueryCellInfoEventArgs	image	skip	holds other an object type EJ2 does not name
 PdfQueryCellInfoEventArgs	style	door	LiveObject<PdfStyle>
-PdfQueryCellInfoEventArgs	value	skip	a union of value DateTime, object %40syncfusion%2Fej2-pdf-export:PdfImage@1, object %40syncfusion%2Fej2-pdf-export:PdfTextWebLink@1, value bool, value double, value string
+PdfQueryCellInfoEventArgs	value	door	Property<string>
+PdfQueryCellInfoEventArgs	name	door	Property<string>
 PrintObject	destroy	skip	@hidden
 PrintObject	isPrintGrid	skip	@hidden
 PrintObject	print	door	1 overload
@@ -1526,7 +1637,7 @@ QueryCellInfoEventArgs	cell	door	LiveObject<ElementObject>
 QueryCellInfoEventArgs	colSpan	door	Property<double>
 QueryCellInfoEventArgs	column	door	LiveObject<Column>
 QueryCellInfoEventArgs	data	door	Property<TRow>
-QueryCellInfoEventArgs	foreignKeyData	door	Property<bool>
+QueryCellInfoEventArgs	foreignKeyData	skip	the probe saw mixed:array|boolean
 QueryCellInfoEventArgs	requestType	door	Property<string>
 QueryCellInfoEventArgs	rowSpan	door	Property<double>
 QueryCellInfoEventArgs	name	door	Property<string>
@@ -1563,6 +1674,7 @@ ResizeSettingsModel	mode	door	Property<FusionGridResizeMode>
 ResizeArgs	cancel	door	Property<bool>
 ResizeArgs	column	door	LiveObject<Column>
 ResizeArgs	e	skip	@hidden
+ResizeArgs	name	door	Property<string>
 RowDataBoundEventArgs	data	door	Property<TRow>
 RowDataBoundEventArgs	isSelectable	door	Property<bool>
 RowDataBoundEventArgs	row	door	LiveObject<ElementObject>
@@ -1572,7 +1684,7 @@ RowDeselectEventArgs	data	skip	the probe saw mixed:row|rows
 RowDeselectEventArgs	foreignKeyData	skip	the probe saw mixed:array|object
 RowDeselectEventArgs	isHeaderCheckboxClicked	door	Property<bool>
 RowDeselectEventArgs	isInteracted	door	Property<bool>
-RowDeselectEventArgs	row	skip	the probe saw mixed:element|elements
+RowDeselectEventArgs	row	skip	a union of element lib.dom:Element@1, elements lib.dom:Element@1
 RowDeselectEventArgs	rowIndex	door	Property<int>
 RowDeselectEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
 RowDeselectEventArgs	target	door	LiveObject<ElementObject>
@@ -1582,7 +1694,7 @@ RowDeselectingEventArgs	data	skip	the probe saw mixed:row|rows
 RowDeselectingEventArgs	foreignKeyData	skip	the probe saw mixed:array|object
 RowDeselectingEventArgs	isHeaderCheckboxClicked	door	Property<bool>
 RowDeselectingEventArgs	isInteracted	door	Property<bool>
-RowDeselectingEventArgs	row	skip	the probe saw mixed:element|elements
+RowDeselectingEventArgs	row	skip	a union of element lib.dom:Element@1, elements lib.dom:Element@1
 RowDeselectingEventArgs	rowIndex	door	Property<int>
 RowDeselectingEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
 RowDeselectingEventArgs	target	door	LiveObject<ElementObject>
@@ -1592,9 +1704,13 @@ RowDragEventArgs	data	door	Property<IReadOnlyList<TRow>>
 RowDragEventArgs	draggableType	skip	@hidden
 RowDragEventArgs	dropIndex	door	Property<int>
 RowDragEventArgs	fromIndex	door	Property<int>
-RowDragEventArgs	originalEvent	skip	untyped (any or Object), not observed by the probe
+RowDragEventArgs	originalEvent	door	LiveObject<RowDragEventArgsOriginalEvent>
 RowDragEventArgs	rows	door	LiveObjects<ElementObject>
 RowDragEventArgs	target	door	LiveObject<ElementObject>
+RowDragEventArgs	cloneElement	door	LiveObject<HTMLElement>
+RowDragEventArgs	dragelement	door	LiveObject<HTMLElement>
+RowDragEventArgs	name	door	Property<string>
+RowDragEventArgs	selectedRow	door	LiveObjects<HTMLElement>
 RowDD	destroy	skip	@hidden
 RowDD	onActionComplete	skip	@hidden
 RowDD	reorderRows	door	1 overload
@@ -1611,6 +1727,7 @@ RowSelectEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
 RowSelectEventArgs	target	door	LiveObject<ElementObject>
 RowSelectEventArgs	isHeaderCheckBoxClicked	door	Property<bool>
 RowSelectEventArgs	name	door	Property<string>
+RowSelectEventArgs	prevRow	skip	the probe saw null
 RowSelectingEventArgs	cancel	door	Property<bool>
 RowSelectingEventArgs	data	door	Property<TRow>
 RowSelectingEventArgs	foreignKeyData	door	LiveObject<RowSelectingEventArgsForeignKeyData>
@@ -1625,6 +1742,7 @@ RowSelectingEventArgs	rowIndex	door	Property<int>
 RowSelectingEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
 RowSelectingEventArgs	target	door	LiveObject<ElementObject>
 RowSelectingEventArgs	name	door	Property<string>
+RowSelectingEventArgs	prevRow	skip	the probe saw null
 RowTemplateArgs	age	door	Property<double>
 RowTemplateArgs	id	door	Property<double>
 RowTemplateArgs	index	door	Property<int>
@@ -1748,6 +1866,53 @@ ToolbarObject	getFocusableToolbarItems	door	1 overload
 ToolbarObject	getToolbar	skip	@hidden
 ToolbarObject	refreshToolbarItems	skip	@hidden
 ToolbarObject	toolbar	door	LiveObject<NavigationsToolbar>
+ActionBeginEventArgsFilterModel	cBox	door	LiveObject<HTMLElement>
+ActionBeginEventArgsFilterModel	cBoxFalse	door	LiveObject<HTMLElement>
+ActionBeginEventArgsFilterModel	cBoxTrue	door	LiveObject<HTMLElement>
+ActionBeginEventArgsFilterModel	childRefs	skip	the probe saw array
+ActionBeginEventArgsFilterModel	customFilterOperators	door	LiveObject<ActionBeginEventArgsFilterModelCustomFilterOperators>
+ActionBeginEventArgsFilterModel	customQuery	door	Property<bool>
+ActionBeginEventArgsFilterModel	dialogObj	door	LiveObject<ActionBeginEventArgsFilterModelDialogObj>
+ActionBeginEventArgsFilterModel	dlg	door	LiveObject<HTMLElement>
+ActionBeginEventArgsFilterModel	eventHandlers	door	LiveObject<ActionBeginEventArgsFilterModelEventHandlers>
+ActionBeginEventArgsFilterModel	existingPredicate	door	LiveObject<ActionBeginEventArgsFilterModelExistingPredicate>
+ActionBeginEventArgsFilterModel	filterState	door	Property<bool>
+ActionBeginEventArgsFilterModel	focusedMenuItem	skip	the probe saw null
+ActionBeginEventArgsFilterModel	foreignKeyQuery	door	LiveObject<ActionBeginEventArgsFilterModelForeignKeyQuery>
+ActionBeginEventArgsFilterModel	id	door	Property<string>
+ActionBeginEventArgsFilterModel	infiniteDataCount	door	Property<int>
+ActionBeginEventArgsFilterModel	infiniteInitialLoad	door	Property<bool>
+ActionBeginEventArgsFilterModel	infiniteLoadedElem	skip	the probe saw array
+ActionBeginEventArgsFilterModel	infiniteLocalSelectAll	door	Property<bool>
+ActionBeginEventArgsFilterModel	infiniteManualSelectMaintainPred	skip	the probe saw array
+ActionBeginEventArgsFilterModel	infinitePermenantLocalData	skip	the probe saw array
+ActionBeginEventArgsFilterModel	infiniteQueryExecutionPending	door	Property<bool>
+ActionBeginEventArgsFilterModel	infiniteRenderMod	door	Property<bool>
+ActionBeginEventArgsFilterModel	infiniteScrollAppendDiff	door	Property<double>
+ActionBeginEventArgsFilterModel	infiniteSearchValChange	door	Property<bool>
+ActionBeginEventArgsFilterModel	infiniteSkipCnt	door	Property<double>
+ActionBeginEventArgsFilterModel	infiniteUnloadParentExistPred	skip	the probe saw array
+ActionBeginEventArgsFilterModel	isCheckboxFilterTemplate	door	Property<bool>
+ActionBeginEventArgsFilterModel	isDevice	door	Property<bool>
+ActionBeginEventArgsFilterModel	isExcel	door	Property<bool>
+ActionBeginEventArgsFilterModel	isFiltered	door	Property<double>
+ActionBeginEventArgsFilterModel	localInfiniteSelectAllClicked	door	Property<bool>
+ActionBeginEventArgsFilterModel	localInfiniteSelectionInteracted	door	Property<bool>
+ActionBeginEventArgsFilterModel	localeObj	door	LiveObject<ActionBeginEventArgsFilterModelLocaleObj>
+ActionBeginEventArgsFilterModel	options	door	LiveObject<ActionBeginEventArgsFilterModelOptions>
+ActionBeginEventArgsFilterModel	parent	door	LiveObject<ActionBeginEventArgsFilterModelParent>
+ActionBeginEventArgsFilterModel	prevInfiniteScrollDirection	door	Property<string>
+ActionBeginEventArgsFilterModel	queryFilteredColumn	skip	the probe saw array
+ActionBeginEventArgsFilterModel	renderEmpty	door	Property<bool>
+ActionBeginEventArgsFilterModel	sBox	door	LiveObject<HTMLElement>
+ActionBeginEventArgsFilterModel	sIcon	door	LiveObject<HTMLElement>
+ActionBeginEventArgsFilterModel	sInput	door	LiveObject<HTMLElement>
+ActionBeginEventArgsFilterModel	searchBox	door	LiveObject<HTMLElement>
+ActionBeginEventArgsFilterModel	searchHandler	door	Method
+ActionBeginEventArgsFilterModel	searchInputArgs	door	LiveObject<ActionBeginEventArgsFilterModelSearchInputArgs>
+ActionBeginEventArgsFilterModel	spinner	door	LiveObject<HTMLElement>
+ActionBeginEventArgsFilterModel	valueFormatter	door	LiveObject<ActionBeginEventArgsFilterModelValueFormatter>
+ActionBeginEventArgsFilterModel	values	door	LiveObject<ActionBeginEventArgsFilterModelValues>
 HTMLElement	blur	door	1 overload
 HTMLElement	className	door	Property<string>
 HTMLElement	click	door	1 overload
@@ -1769,13 +1934,136 @@ HTMLElement	scrollWidth	door	ReadOnly<double>
 HTMLElement	tagName	door	ReadOnly<string>
 HTMLElement	textContent	door	Property<string>
 HTMLElement	title	door	Property<string>
+ActionBeginEventArgsQuery	dataManager	skip	the probe saw null
+ActionBeginEventArgsQuery	distincts	skip	the probe saw array
+ActionBeginEventArgsQuery	expands	skip	the probe saw array
+ActionBeginEventArgsQuery	fKey	door	Property<string>
+ActionBeginEventArgsQuery	fromTable	skip	the probe saw null
+ActionBeginEventArgsQuery	groupedColumns	skip	the probe saw array
+ActionBeginEventArgsQuery	isChild	door	Property<bool>
+ActionBeginEventArgsQuery	isCountRequired	door	Property<bool>
+ActionBeginEventArgsQuery	key	door	Property<string>
+ActionBeginEventArgsQuery	lazyLoad	skip	the probe saw array
+ActionBeginEventArgsQuery	params	skip	the probe saw array
+ActionBeginEventArgsQuery	queries	skip	the probe saw array
+ActionBeginEventArgsQuery	sortedColumns	skip	the probe saw array
+ActionBeginEventArgsQuery	subQuery	skip	the probe saw null
+ActionBeginEventArgsQuery	subQuerySelector	skip	the probe saw null
+ActionCompleteEventArgsFilterModel	cBox	door	LiveObject<HTMLElement>
+ActionCompleteEventArgsFilterModel	cBoxFalse	door	LiveObject<HTMLElement>
+ActionCompleteEventArgsFilterModel	cBoxTrue	door	LiveObject<HTMLElement>
+ActionCompleteEventArgsFilterModel	childRefs	skip	the probe saw array
+ActionCompleteEventArgsFilterModel	cmenu	door	LiveObject<HTMLElement>
+ActionCompleteEventArgsFilterModel	customFilterOperators	door	LiveObject<ActionCompleteEventArgsFilterModelCustomFilterOperators>
+ActionCompleteEventArgsFilterModel	customQuery	door	Property<bool>
+ActionCompleteEventArgsFilterModel	dialogObj	door	LiveObject<ActionCompleteEventArgsFilterModelDialogObj>
+ActionCompleteEventArgsFilterModel	dlg	door	LiveObject<HTMLElement>
+ActionCompleteEventArgsFilterModel	eventHandlers	door	LiveObject<ActionCompleteEventArgsFilterModelEventHandlers>
+ActionCompleteEventArgsFilterModel	existingPredicate	door	LiveObject<ActionCompleteEventArgsFilterModelExistingPredicate>
+ActionCompleteEventArgsFilterModel	filterState	door	Property<bool>
+ActionCompleteEventArgsFilterModel	filteredData	skip	the probe saw array
+ActionCompleteEventArgsFilterModel	focusedMenuItem	skip	the probe saw null
+ActionCompleteEventArgsFilterModel	foreignKeyQuery	door	LiveObject<ActionCompleteEventArgsFilterModelForeignKeyQuery>
+ActionCompleteEventArgsFilterModel	fullData	door	Property<IReadOnlyList<TRow>>
+ActionCompleteEventArgsFilterModel	id	door	Property<string>
+ActionCompleteEventArgsFilterModel	infiniteDataCount	door	Property<int>
+ActionCompleteEventArgsFilterModel	infiniteInitialLoad	door	Property<bool>
+ActionCompleteEventArgsFilterModel	infiniteLoadedElem	skip	the probe saw array
+ActionCompleteEventArgsFilterModel	infiniteLocalSelectAll	door	Property<bool>
+ActionCompleteEventArgsFilterModel	infiniteManualSelectMaintainPred	skip	the probe saw array
+ActionCompleteEventArgsFilterModel	infinitePermenantLocalData	skip	the probe saw array
+ActionCompleteEventArgsFilterModel	infiniteQueryExecutionPending	door	Property<bool>
+ActionCompleteEventArgsFilterModel	infiniteRenderMod	door	Property<bool>
+ActionCompleteEventArgsFilterModel	infiniteScrollAppendDiff	door	Property<double>
+ActionCompleteEventArgsFilterModel	infiniteSearchValChange	door	Property<bool>
+ActionCompleteEventArgsFilterModel	infiniteSkipCnt	door	Property<double>
+ActionCompleteEventArgsFilterModel	infiniteUnloadParentExistPred	skip	the probe saw array
+ActionCompleteEventArgsFilterModel	isCMenuOpen	door	Property<bool>
+ActionCompleteEventArgsFilterModel	isCheckboxFilterTemplate	door	Property<bool>
+ActionCompleteEventArgsFilterModel	isDevice	door	Property<bool>
+ActionCompleteEventArgsFilterModel	isExcel	door	Property<bool>
+ActionCompleteEventArgsFilterModel	isFiltered	door	Property<double>
+ActionCompleteEventArgsFilterModel	itemsCnt	door	Property<double>
+ActionCompleteEventArgsFilterModel	localInfiniteSelectAllClicked	door	Property<bool>
+ActionCompleteEventArgsFilterModel	localInfiniteSelectionInteracted	door	Property<bool>
+ActionCompleteEventArgsFilterModel	localeObj	door	LiveObject<ActionCompleteEventArgsFilterModelLocaleObj>
+ActionCompleteEventArgsFilterModel	menu	door	LiveObject<HTMLElement>
+ActionCompleteEventArgsFilterModel	options	door	LiveObject<ActionCompleteEventArgsFilterModelOptions>
+ActionCompleteEventArgsFilterModel	parent	door	LiveObject<ActionCompleteEventArgsFilterModelParent>
+ActionCompleteEventArgsFilterModel	prevInfiniteScrollDirection	door	Property<string>
+ActionCompleteEventArgsFilterModel	queryFilteredColumn	skip	the probe saw array
+ActionCompleteEventArgsFilterModel	renderEmpty	door	Property<bool>
+ActionCompleteEventArgsFilterModel	result	door	LiveObject<ActionCompleteEventArgsFilterModelResult>
+ActionCompleteEventArgsFilterModel	sBox	door	LiveObject<HTMLElement>
+ActionCompleteEventArgsFilterModel	sIcon	door	LiveObject<HTMLElement>
+ActionCompleteEventArgsFilterModel	sInput	door	LiveObject<HTMLElement>
+ActionCompleteEventArgsFilterModel	searchBox	door	LiveObject<HTMLElement>
+ActionCompleteEventArgsFilterModel	searchHandler	door	Method
+ActionCompleteEventArgsFilterModel	searchInputArgs	door	LiveObject<ActionCompleteEventArgsFilterModelSearchInputArgs>
+ActionCompleteEventArgsFilterModel	spinner	door	LiveObject<HTMLElement>
+ActionCompleteEventArgsFilterModel	valueFormatter	door	LiveObject<ActionCompleteEventArgsFilterModelValueFormatter>
+ActionCompleteEventArgsFilterModel	values	door	LiveObject<ActionCompleteEventArgsFilterModelValues>
+BeforeBatchSaveArgsBatchChanges	addedRecords	door	Property<IReadOnlyList<TRow>>
+BeforeBatchSaveArgsBatchChanges	changedRecords	door	Property<IReadOnlyList<TRow>>
+BeforeBatchSaveArgsBatchChanges	deletedRecords	door	Property<IReadOnlyList<TRow>>
+BeforeCustomFilterOpenEventArgsDialogInstance	allowMaxHeight	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	allowServerDataBinding	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	btnObj	skip	the probe saw array
+BeforeCustomFilterOpenEventArgsDialogInstance	bulkChanges	door	LiveObject<BeforeCustomFilterOpenEventArgsDialogInstanceBulkChanges>
+BeforeCustomFilterOpenEventArgsDialogInstance	buttonContent	skip	the probe saw array
+BeforeCustomFilterOpenEventArgsDialogInstance	calculatezIndex	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	changedProperties	door	LiveObject<BeforeCustomFilterOpenEventArgsDialogInstanceChangedProperties>
+BeforeCustomFilterOpenEventArgsDialogInstance	childChangedProperties	door	LiveObject<BeforeCustomFilterOpenEventArgsDialogInstanceChildChangedProperties>
+BeforeCustomFilterOpenEventArgsDialogInstance	clonedEle	door	LiveObject<HTMLElement>
+BeforeCustomFilterOpenEventArgsDialogInstance	closeIconClickEventHandler	door	Method
+BeforeCustomFilterOpenEventArgsDialogInstance	contentEle	skip	the probe saw null
+BeforeCustomFilterOpenEventArgsDialogInstance	dialogOpen	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	dlgClosedBy	door	Property<string>
+BeforeCustomFilterOpenEventArgsDialogInstance	dlgOverlayClickEventHandler	door	Method
+BeforeCustomFilterOpenEventArgsDialogInstance	element	door	LiveObject<HTMLElement>
+BeforeCustomFilterOpenEventArgsDialogInstance	finalUpdate	door	Method
+BeforeCustomFilterOpenEventArgsDialogInstance	ftrTemplateContent	skip	the probe saw null
+BeforeCustomFilterOpenEventArgsDialogInstance	headerContent	skip	the probe saw null
+BeforeCustomFilterOpenEventArgsDialogInstance	ignoreCollectionWatch	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	initialRender	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	isAngular	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	isComplexArraySetter	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	isDestroyed	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	isProtectedOnChange	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	isReact	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	isReactHybrid	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	isRendered	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	isServerRendered	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	isStringTemplate	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	isVue	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	keyDownHandler	door	Method
+BeforeCustomFilterOpenEventArgsDialogInstance	l10n	door	LiveObject<BeforeCustomFilterOpenEventArgsDialogInstanceL10n>
+BeforeCustomFilterOpenEventArgsDialogInstance	localObserver	door	LiveObject<BeforeCustomFilterOpenEventArgsDialogInstanceLocalObserver>
+BeforeCustomFilterOpenEventArgsDialogInstance	modelObserver	door	LiveObject<BeforeCustomFilterOpenEventArgsDialogInstanceModelObserver>
+BeforeCustomFilterOpenEventArgsDialogInstance	moduleLoader	door	LiveObject<BeforeCustomFilterOpenEventArgsDialogInstanceModuleLoader>
+BeforeCustomFilterOpenEventArgsDialogInstance	needsID	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	oldProperties	door	LiveObject<BeforeCustomFilterOpenEventArgsDialogInstanceOldProperties>
+BeforeCustomFilterOpenEventArgsDialogInstance	popupObj	door	LiveObject<BeforeCustomFilterOpenEventArgsDialogInstancePopupObj>
+BeforeCustomFilterOpenEventArgsDialogInstance	preventVisibility	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	primaryButtonEle	door	LiveObject<HTMLElement>
+BeforeCustomFilterOpenEventArgsDialogInstance	properties	door	LiveObject<BeforeCustomFilterOpenEventArgsDialogInstanceProperties>
+BeforeCustomFilterOpenEventArgsDialogInstance	randomId	door	LiveObject<BeforeCustomFilterOpenEventArgsDialogInstanceRandomId>
+BeforeCustomFilterOpenEventArgsDialogInstance	refElement	skip	the probe saw null
+BeforeCustomFilterOpenEventArgsDialogInstance	refreshing	door	Property<bool>
+BeforeCustomFilterOpenEventArgsDialogInstance	storeActiveElement	door	LiveObject<HTMLElement>
+BeforeCustomFilterOpenEventArgsDialogInstance	targetEle	door	LiveObject<HTMLElement>
+BeforeCustomFilterOpenEventArgsDialogInstance	tooltipIndex	door	Property<int>
+BeforeCustomFilterOpenEventArgsDialogInstance	tooltipInstance	door	LiveObject<BeforeCustomFilterOpenEventArgsDialogInstanceTooltipInstance>
 BeforeDataBoundArgsActionArgs	cancel	door	Property<bool>
 BeforeDataBoundArgsActionArgs	columnName	door	Property<string>
 BeforeDataBoundArgsActionArgs	direction	door	Property<string>
+BeforeDataBoundArgsActionArgs	fromIndex	door	Property<int>
 BeforeDataBoundArgsActionArgs	name	door	Property<string>
 BeforeDataBoundArgsActionArgs	promise	skip	the probe saw null
 BeforeDataBoundArgsActionArgs	requestType	door	Property<string>
 BeforeDataBoundArgsActionArgs	target	door	LiveObject<HTMLElement>
+BeforeDataBoundArgsActionArgs	toColumnUid	door	Property<string>
+BeforeDataBoundArgsActionArgs	toIndex	door	Property<int>
 BeforeDataBoundArgsActionArgs	type	door	Property<string>
 VirtualInfo	block	door	Property<double>
 VirtualInfo	blockIndexes	door	Property<IReadOnlyList<int>>
@@ -1793,6 +2081,167 @@ VirtualInfo	offsets	skip	an object deeper than 2 levels
 VirtualInfo	page	door	Property<int>
 VirtualInfo	sentinelInfo	skip	an object deeper than 2 levels
 VirtualInfo	startIndex	door	Property<int>
+BeforeExcelExportEventArgsGridObject	addNewRowFocus	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	aggregateModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectAggregateModule>
+BeforeExcelExportEventArgsGridObject	allowServerDataBinding	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	ariaService	door	LiveObject<BeforeExcelExportEventArgsGridObjectAriaService>
+BeforeExcelExportEventArgsGridObject	asyncTimeOut	door	Property<double>
+BeforeExcelExportEventArgsGridObject	autoFitColumnsResize	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	bulkChanges	door	LiveObject<BeforeExcelExportEventArgsGridObjectBulkChanges>
+BeforeExcelExportEventArgsGridObject	changedProperties	door	LiveObject<BeforeExcelExportEventArgsGridObjectChangedProperties>
+BeforeExcelExportEventArgsGridObject	checkAllRows	door	Property<string>
+BeforeExcelExportEventArgsGridObject	childChangedProperties	door	LiveObject<BeforeExcelExportEventArgsGridObjectChildChangedProperties>
+BeforeExcelExportEventArgsGridObject	clipboardModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectClipboardModule>
+BeforeExcelExportEventArgsGridObject	columnChooserFooterTemplateFn	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	columnChooserHeaderTemplateFn	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	columnChooserTemplateFn	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	columnModel	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	commandDelIndex	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	componentRefresh	door	Method
+BeforeExcelExportEventArgsGridObject	contentMaskTable	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	contentModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectContentModule>
+BeforeExcelExportEventArgsGridObject	contentRowIndexes	door	LiveObject<BeforeExcelExportEventArgsGridObjectContentRowIndexes>
+BeforeExcelExportEventArgsGridObject	dataBoundFunction	door	Method
+BeforeExcelExportEventArgsGridObject	defaultChartLocale	door	LiveObject<BeforeExcelExportEventArgsGridObjectDefaultChartLocale>
+BeforeExcelExportEventArgsGridObject	defaultLocale	door	LiveObject<BeforeExcelExportEventArgsGridObjectDefaultLocale>
+BeforeExcelExportEventArgsGridObject	detailRowModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectDetailRowModule>
+BeforeExcelExportEventArgsGridObject	detailTemplateFn	door	Method
+BeforeExcelExportEventArgsGridObject	disableSelectedRecords	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	editFooterTemplateFn	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	editHeaderTemplateFn	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	editModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectEditModule>
+BeforeExcelExportEventArgsGridObject	editTemplateFn	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	element	door	LiveObject<HTMLElement>
+BeforeExcelExportEventArgsGridObject	emptyRecordTemplateFn	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	enableDeepCompare	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	enableLogger	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	enableSeamlessScrolling	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	excelExportModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectExcelExportModule>
+BeforeExcelExportEventArgsGridObject	expandedRows	door	LiveObject<BeforeExcelExportEventArgsGridObjectExpandedRows>
+BeforeExcelExportEventArgsGridObject	filterModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectFilterModule>
+BeforeExcelExportEventArgsGridObject	filterOperators	door	LiveObject<BeforeExcelExportEventArgsGridObjectFilterOperators>
+BeforeExcelExportEventArgsGridObject	finalUpdate	door	Method
+BeforeExcelExportEventArgsGridObject	fixedColumns	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	fixedCount	door	Property<int>
+BeforeExcelExportEventArgsGridObject	fixedcount	door	Property<double>
+BeforeExcelExportEventArgsGridObject	focusModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectFocusModule>
+BeforeExcelExportEventArgsGridObject	footerContentMaskTable	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	footerElement	door	LiveObject<HTMLElement>
+BeforeExcelExportEventArgsGridObject	freezeColumnRefresh	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	frozenLeftColumns	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	frozenLeftCount	door	Property<int>
+BeforeExcelExportEventArgsGridObject	frozenName	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	frozenRightColumns	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	frozenRightCount	door	Property<int>
+BeforeExcelExportEventArgsGridObject	getShowHideService	door	LiveObject<BeforeExcelExportEventArgsGridObjectGetShowHideService>
+BeforeExcelExportEventArgsGridObject	gridPager	door	LiveObject<HTMLElement>
+BeforeExcelExportEventArgsGridObject	groupModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectGroupModule>
+BeforeExcelExportEventArgsGridObject	headerMaskTable	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	headerModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectHeaderModule>
+BeforeExcelExportEventArgsGridObject	ignoreCollectionWatch	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	inViewIndexes	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	isAddNewRow	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isAngular	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isAutoFitColumns	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isAutoGen	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isAutoGenerateColumns	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isChangeDataSourceCall	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isCheckBoxSelection	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isComplexArraySetter	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isDestroyed	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isEdit	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isExportGrid	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isInitial	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isInitialLoad	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isManualRefresh	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isPersistSelection	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isPreparedFrozenColumns	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isPreventScrollEvent	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isProtectedOnChange	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isReact	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isReactHybrid	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isRendered	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isServerRendered	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isSpan	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isStringTemplate	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isVirtualAdaptive	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isVue	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	isWidgetsDestroyed	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	islazyloadRequest	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	keyA	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	keyConfigs	door	LiveObject<BeforeExcelExportEventArgsGridObjectKeyConfigs>
+BeforeExcelExportEventArgsGridObject	keyboardModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectKeyboardModule>
+BeforeExcelExportEventArgsGridObject	leftcount	door	Property<double>
+BeforeExcelExportEventArgsGridObject	localObserver	door	LiveObject<BeforeExcelExportEventArgsGridObjectLocalObserver>
+BeforeExcelExportEventArgsGridObject	localeObj	door	LiveObject<BeforeExcelExportEventArgsGridObjectLocaleObj>
+BeforeExcelExportEventArgsGridObject	lockcolPositionCount	door	Property<int>
+BeforeExcelExportEventArgsGridObject	loggerModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectLoggerModule>
+BeforeExcelExportEventArgsGridObject	media	door	LiveObject<BeforeExcelExportEventArgsGridObjectMedia>
+BeforeExcelExportEventArgsGridObject	mediaBindInstance	door	LiveObject<BeforeExcelExportEventArgsGridObjectMediaBindInstance>
+BeforeExcelExportEventArgsGridObject	mediaCol	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	mergeCells	door	LiveObject<BeforeExcelExportEventArgsGridObjectMergeCells>
+BeforeExcelExportEventArgsGridObject	mergePersistData	door	Method
+BeforeExcelExportEventArgsGridObject	mergedColumns	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	modelObserver	door	LiveObject<BeforeExcelExportEventArgsGridObjectModelObserver>
+BeforeExcelExportEventArgsGridObject	moduleLoader	door	LiveObject<BeforeExcelExportEventArgsGridObjectModuleLoader>
+BeforeExcelExportEventArgsGridObject	movableColumns	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	movableCount	door	Property<int>
+BeforeExcelExportEventArgsGridObject	movablecount	door	Property<double>
+BeforeExcelExportEventArgsGridObject	needsID	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	oldProperties	door	LiveObject<BeforeExcelExportEventArgsGridObjectOldProperties>
+BeforeExcelExportEventArgsGridObject	pageRequireRefresh	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	pageTemplateChange	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	pagerModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectPagerModule>
+BeforeExcelExportEventArgsGridObject	partialSelectedIndexes	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	partialSelectedRecords	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	pdfExportModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectPdfExportModule>
+BeforeExcelExportEventArgsGridObject	pinnedRowIndexes	door	LiveObject<BeforeExcelExportEventArgsGridObjectPinnedRowIndexes>
+BeforeExcelExportEventArgsGridObject	pinnedTopRecords	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	pinnedTopRowKeys	door	LiveObject<BeforeExcelExportEventArgsGridObjectPinnedTopRowKeys>
+BeforeExcelExportEventArgsGridObject	pinnedTopRowModels	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	prevPageMoving	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	preventAutoFit	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	printModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectPrintModule>
+BeforeExcelExportEventArgsGridObject	properties	door	LiveObject<BeforeExcelExportEventArgsGridObjectProperties>
+BeforeExcelExportEventArgsGridObject	randomId	door	LiveObject<BeforeExcelExportEventArgsGridObjectRandomId>
+BeforeExcelExportEventArgsGridObject	refreshing	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	renderModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectRenderModule>
+BeforeExcelExportEventArgsGridObject	reorderModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectReorderModule>
+BeforeExcelExportEventArgsGridObject	requireTemplateRef	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	resizeModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectResizeModule>
+BeforeExcelExportEventArgsGridObject	rightcount	door	Property<double>
+BeforeExcelExportEventArgsGridObject	rowTemplateFn	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	rowUid	door	Property<double>
+BeforeExcelExportEventArgsGridObject	scrollModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectScrollModule>
+BeforeExcelExportEventArgsGridObject	searchModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectSearchModule>
+BeforeExcelExportEventArgsGridObject	selectVirtualRowOnAdd	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	selectionModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectSelectionModule>
+BeforeExcelExportEventArgsGridObject	serviceLocator	door	LiveObject<BeforeExcelExportEventArgsGridObjectServiceLocator>
+BeforeExcelExportEventArgsGridObject	sortModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectSortModule>
+BeforeExcelExportEventArgsGridObject	sortedColumns	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	stackedFixed	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	stackedLeft	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	stackedMovable	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	stackedRight	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	stackedarrayFixed	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	stackedarrayLeft	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	stackedarrayMovable	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	stackedarrayRight	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	tableIndex	door	Property<int>
+BeforeExcelExportEventArgsGridObject	tablesCount	door	Property<int>
+BeforeExcelExportEventArgsGridObject	toolTipObj	door	LiveObject<BeforeExcelExportEventArgsGridObjectToolTipObj>
+BeforeExcelExportEventArgsGridObject	toolbarModule	door	LiveObject<BeforeExcelExportEventArgsGridObjectToolbarModule>
+BeforeExcelExportEventArgsGridObject	totalDataRecordsCount	door	Property<int>
+BeforeExcelExportEventArgsGridObject	translateX	door	Property<double>
+BeforeExcelExportEventArgsGridObject	vGroupOffsets	door	LiveObject<BeforeExcelExportEventArgsGridObjectVGroupOffsets>
+BeforeExcelExportEventArgsGridObject	vRows	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	valueFormatterService	door	LiveObject<BeforeExcelExportEventArgsGridObjectValueFormatterService>
+BeforeExcelExportEventArgsGridObject	vcRows	skip	the probe saw array
+BeforeExcelExportEventArgsGridObject	visibleFrozenFixed	door	Property<double>
+BeforeExcelExportEventArgsGridObject	visibleFrozenLeft	door	Property<double>
+BeforeExcelExportEventArgsGridObject	visibleFrozenRight	door	Property<double>
+BeforeExcelExportEventArgsGridObject	visibleMovable	door	Property<double>
+BeforeExcelExportEventArgsGridObject	widthService	door	LiveObject<BeforeExcelExportEventArgsGridObjectWidthService>
 Dialog	addEventListener	skip	parameter handler has no usable type
 Dialog	allowDragging	door	Property<bool>
 Dialog	allowServerDataBinding	door	Property<bool>
@@ -1849,9 +2298,9 @@ Dialog	refresh	door	1 overload
 Dialog	refreshPosition	door	1 overload
 Dialog	removeEventListener	skip	parameter handler has no usable type
 Dialog	resizeHandles	skip	holds no value
-Dialog	resizeStart	skip	the probe's gestures did not raise it
-Dialog	resizeStop	skip	the probe's gestures did not raise it
-Dialog	resizing	skip	the probe's gestures did not raise it
+Dialog	resizeStart	skip	its payload has no type and the probe saw none
+Dialog	resizeStop	skip	its payload has no type and the probe saw none
+Dialog	resizing	skip	its payload has no type and the probe saw none
 Dialog	root	skip	untyped (any or Object), not observed by the probe
 Dialog	sanitizeHelper	door	1 overload
 Dialog	serverDataBind	door	2 overloads
@@ -1862,10 +2311,183 @@ Dialog	visible	door	Property<bool>
 Dialog	width	door	WriteOnly<double>
 Dialog	width	door	WriteOnly<string>
 Dialog	zIndex	door	Property<int>
+BeforePdfExportEventArgsGridDrawPosition	xPosition	door	Property<double>
+BeforePdfExportEventArgsGridDrawPosition	yPosition	door	Property<double>
+BeforePdfExportEventArgsGridObject	addNewRowFocus	door	Property<bool>
+BeforePdfExportEventArgsGridObject	aggregateModule	door	LiveObject<BeforePdfExportEventArgsGridObjectAggregateModule>
+BeforePdfExportEventArgsGridObject	allowServerDataBinding	door	Property<bool>
+BeforePdfExportEventArgsGridObject	ariaService	door	LiveObject<BeforePdfExportEventArgsGridObjectAriaService>
+BeforePdfExportEventArgsGridObject	asyncTimeOut	door	Property<double>
+BeforePdfExportEventArgsGridObject	autoFitColumnsResize	door	Property<bool>
+BeforePdfExportEventArgsGridObject	bulkChanges	door	LiveObject<BeforePdfExportEventArgsGridObjectBulkChanges>
+BeforePdfExportEventArgsGridObject	changedProperties	door	LiveObject<BeforePdfExportEventArgsGridObjectChangedProperties>
+BeforePdfExportEventArgsGridObject	checkAllRows	door	Property<string>
+BeforePdfExportEventArgsGridObject	childChangedProperties	door	LiveObject<BeforePdfExportEventArgsGridObjectChildChangedProperties>
+BeforePdfExportEventArgsGridObject	childGridLevel	door	Property<double>
+BeforePdfExportEventArgsGridObject	clipboardModule	door	LiveObject<BeforePdfExportEventArgsGridObjectClipboardModule>
+BeforePdfExportEventArgsGridObject	columnChooserFooterTemplateFn	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	columnChooserHeaderTemplateFn	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	columnChooserTemplateFn	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	columnModel	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	commandDelIndex	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	componentRefresh	door	Method
+BeforePdfExportEventArgsGridObject	contentMaskTable	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	contentModule	door	LiveObject<BeforePdfExportEventArgsGridObjectContentModule>
+BeforePdfExportEventArgsGridObject	contentRowIndexes	door	LiveObject<BeforePdfExportEventArgsGridObjectContentRowIndexes>
+BeforePdfExportEventArgsGridObject	dataBoundFunction	door	Method
+BeforePdfExportEventArgsGridObject	defaultChartLocale	door	LiveObject<BeforePdfExportEventArgsGridObjectDefaultChartLocale>
+BeforePdfExportEventArgsGridObject	defaultLocale	door	LiveObject<BeforePdfExportEventArgsGridObjectDefaultLocale>
+BeforePdfExportEventArgsGridObject	detailRowModule	door	LiveObject<BeforePdfExportEventArgsGridObjectDetailRowModule>
+BeforePdfExportEventArgsGridObject	detailTemplateFn	door	Method
+BeforePdfExportEventArgsGridObject	disableSelectedRecords	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	editFooterTemplateFn	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	editHeaderTemplateFn	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	editModule	door	LiveObject<BeforePdfExportEventArgsGridObjectEditModule>
+BeforePdfExportEventArgsGridObject	editTemplateFn	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	element	door	LiveObject<HTMLElement>
+BeforePdfExportEventArgsGridObject	emptyRecordTemplateFn	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	enableDeepCompare	door	Property<bool>
+BeforePdfExportEventArgsGridObject	enableLogger	door	Property<bool>
+BeforePdfExportEventArgsGridObject	enableSeamlessScrolling	door	Property<bool>
+BeforePdfExportEventArgsGridObject	excelExportModule	door	LiveObject<BeforePdfExportEventArgsGridObjectExcelExportModule>
+BeforePdfExportEventArgsGridObject	expandedRows	door	LiveObject<BeforePdfExportEventArgsGridObjectExpandedRows>
+BeforePdfExportEventArgsGridObject	filterModule	door	LiveObject<BeforePdfExportEventArgsGridObjectFilterModule>
+BeforePdfExportEventArgsGridObject	filterOperators	door	LiveObject<BeforePdfExportEventArgsGridObjectFilterOperators>
+BeforePdfExportEventArgsGridObject	finalUpdate	door	Method
+BeforePdfExportEventArgsGridObject	fixedColumns	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	fixedCount	door	Property<int>
+BeforePdfExportEventArgsGridObject	fixedcount	door	Property<double>
+BeforePdfExportEventArgsGridObject	focusModule	door	LiveObject<BeforePdfExportEventArgsGridObjectFocusModule>
+BeforePdfExportEventArgsGridObject	footerContentMaskTable	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	footerElement	door	LiveObject<HTMLElement>
+BeforePdfExportEventArgsGridObject	freezeColumnRefresh	door	Property<bool>
+BeforePdfExportEventArgsGridObject	frozenLeftColumns	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	frozenLeftCount	door	Property<int>
+BeforePdfExportEventArgsGridObject	frozenName	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	frozenRightColumns	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	frozenRightCount	door	Property<int>
+BeforePdfExportEventArgsGridObject	getShowHideService	door	LiveObject<BeforePdfExportEventArgsGridObjectGetShowHideService>
+BeforePdfExportEventArgsGridObject	gridPager	door	LiveObject<HTMLElement>
+BeforePdfExportEventArgsGridObject	groupModule	door	LiveObject<BeforePdfExportEventArgsGridObjectGroupModule>
+BeforePdfExportEventArgsGridObject	headerMaskTable	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	headerModule	door	LiveObject<BeforePdfExportEventArgsGridObjectHeaderModule>
+BeforePdfExportEventArgsGridObject	id	door	Property<string>
+BeforePdfExportEventArgsGridObject	ignoreCollectionWatch	door	Property<bool>
+BeforePdfExportEventArgsGridObject	inViewIndexes	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	isAddNewRow	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isAngular	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isAutoFitColumns	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isAutoGen	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isAutoGenerateColumns	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isChangeDataSourceCall	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isCheckBoxSelection	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isComplexArraySetter	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isDestroyed	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isEdit	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isExportGrid	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isInitial	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isInitialLoad	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isManualRefresh	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isPersistSelection	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isPreparedFrozenColumns	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isPreventScrollEvent	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isProtectedOnChange	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isReact	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isReactHybrid	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isRendered	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isServerRendered	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isSpan	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isStringTemplate	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isVirtualAdaptive	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isVue	door	Property<bool>
+BeforePdfExportEventArgsGridObject	isWidgetsDestroyed	door	Property<bool>
+BeforePdfExportEventArgsGridObject	islazyloadRequest	door	Property<bool>
+BeforePdfExportEventArgsGridObject	keyA	door	Property<bool>
+BeforePdfExportEventArgsGridObject	keyConfigs	door	LiveObject<BeforePdfExportEventArgsGridObjectKeyConfigs>
+BeforePdfExportEventArgsGridObject	keyboardModule	door	LiveObject<BeforePdfExportEventArgsGridObjectKeyboardModule>
+BeforePdfExportEventArgsGridObject	leftcount	door	Property<double>
+BeforePdfExportEventArgsGridObject	localObserver	door	LiveObject<BeforePdfExportEventArgsGridObjectLocalObserver>
+BeforePdfExportEventArgsGridObject	localeObj	door	LiveObject<BeforePdfExportEventArgsGridObjectLocaleObj>
+BeforePdfExportEventArgsGridObject	lockcolPositionCount	door	Property<int>
+BeforePdfExportEventArgsGridObject	loggerModule	door	LiveObject<BeforePdfExportEventArgsGridObjectLoggerModule>
+BeforePdfExportEventArgsGridObject	media	door	LiveObject<BeforePdfExportEventArgsGridObjectMedia>
+BeforePdfExportEventArgsGridObject	mediaBindInstance	door	LiveObject<BeforePdfExportEventArgsGridObjectMediaBindInstance>
+BeforePdfExportEventArgsGridObject	mediaCol	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	mergeCells	door	LiveObject<BeforePdfExportEventArgsGridObjectMergeCells>
+BeforePdfExportEventArgsGridObject	mergePersistData	door	Method
+BeforePdfExportEventArgsGridObject	mergedColumns	door	Property<bool>
+BeforePdfExportEventArgsGridObject	modelObserver	door	LiveObject<BeforePdfExportEventArgsGridObjectModelObserver>
+BeforePdfExportEventArgsGridObject	moduleLoader	door	LiveObject<BeforePdfExportEventArgsGridObjectModuleLoader>
+BeforePdfExportEventArgsGridObject	movableColumns	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	movableCount	door	Property<int>
+BeforePdfExportEventArgsGridObject	movablecount	door	Property<double>
+BeforePdfExportEventArgsGridObject	needsID	door	Property<bool>
+BeforePdfExportEventArgsGridObject	oldProperties	door	LiveObject<BeforePdfExportEventArgsGridObjectOldProperties>
+BeforePdfExportEventArgsGridObject	pageRequireRefresh	door	Property<bool>
+BeforePdfExportEventArgsGridObject	pageTemplateChange	door	Property<bool>
+BeforePdfExportEventArgsGridObject	pagerModule	door	LiveObject<BeforePdfExportEventArgsGridObjectPagerModule>
+BeforePdfExportEventArgsGridObject	partialSelectedIndexes	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	partialSelectedRecords	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	pdfExportModule	door	LiveObject<BeforePdfExportEventArgsGridObjectPdfExportModule>
+BeforePdfExportEventArgsGridObject	pinnedRowIndexes	door	LiveObject<BeforePdfExportEventArgsGridObjectPinnedRowIndexes>
+BeforePdfExportEventArgsGridObject	pinnedTopRecords	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	pinnedTopRowKeys	door	LiveObject<BeforePdfExportEventArgsGridObjectPinnedTopRowKeys>
+BeforePdfExportEventArgsGridObject	pinnedTopRowModels	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	prevPageMoving	door	Property<bool>
+BeforePdfExportEventArgsGridObject	preventAutoFit	door	Property<bool>
+BeforePdfExportEventArgsGridObject	printModule	door	LiveObject<BeforePdfExportEventArgsGridObjectPrintModule>
+BeforePdfExportEventArgsGridObject	properties	door	LiveObject<BeforePdfExportEventArgsGridObjectProperties>
+BeforePdfExportEventArgsGridObject	randomId	door	LiveObject<BeforePdfExportEventArgsGridObjectRandomId>
+BeforePdfExportEventArgsGridObject	refreshing	door	Property<bool>
+BeforePdfExportEventArgsGridObject	renderModule	door	LiveObject<BeforePdfExportEventArgsGridObjectRenderModule>
+BeforePdfExportEventArgsGridObject	reorderModule	door	LiveObject<BeforePdfExportEventArgsGridObjectReorderModule>
+BeforePdfExportEventArgsGridObject	requireTemplateRef	door	Property<bool>
+BeforePdfExportEventArgsGridObject	resizeModule	door	LiveObject<BeforePdfExportEventArgsGridObjectResizeModule>
+BeforePdfExportEventArgsGridObject	rightcount	door	Property<double>
+BeforePdfExportEventArgsGridObject	rowTemplateFn	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	rowUid	door	Property<double>
+BeforePdfExportEventArgsGridObject	scrollModule	door	LiveObject<BeforePdfExportEventArgsGridObjectScrollModule>
+BeforePdfExportEventArgsGridObject	searchModule	door	LiveObject<BeforePdfExportEventArgsGridObjectSearchModule>
+BeforePdfExportEventArgsGridObject	selectVirtualRowOnAdd	door	Property<bool>
+BeforePdfExportEventArgsGridObject	selectionModule	door	LiveObject<BeforePdfExportEventArgsGridObjectSelectionModule>
+BeforePdfExportEventArgsGridObject	serviceLocator	door	LiveObject<BeforePdfExportEventArgsGridObjectServiceLocator>
+BeforePdfExportEventArgsGridObject	sortModule	door	LiveObject<BeforePdfExportEventArgsGridObjectSortModule>
+BeforePdfExportEventArgsGridObject	sortedColumns	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	stackedFixed	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	stackedLeft	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	stackedMovable	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	stackedRight	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	stackedarrayFixed	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	stackedarrayLeft	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	stackedarrayMovable	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	stackedarrayRight	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	tableIndex	door	Property<int>
+BeforePdfExportEventArgsGridObject	tablesCount	door	Property<int>
+BeforePdfExportEventArgsGridObject	toolTipObj	door	LiveObject<BeforePdfExportEventArgsGridObjectToolTipObj>
+BeforePdfExportEventArgsGridObject	toolbarModule	door	LiveObject<BeforePdfExportEventArgsGridObjectToolbarModule>
+BeforePdfExportEventArgsGridObject	totalDataRecordsCount	door	Property<int>
+BeforePdfExportEventArgsGridObject	translateX	door	Property<double>
+BeforePdfExportEventArgsGridObject	vGroupOffsets	door	LiveObject<BeforePdfExportEventArgsGridObjectVGroupOffsets>
+BeforePdfExportEventArgsGridObject	vRows	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	valueFormatterService	door	LiveObject<BeforePdfExportEventArgsGridObjectValueFormatterService>
+BeforePdfExportEventArgsGridObject	vcRows	skip	the probe saw array
+BeforePdfExportEventArgsGridObject	visibleFrozenFixed	door	Property<double>
+BeforePdfExportEventArgsGridObject	visibleFrozenLeft	door	Property<double>
+BeforePdfExportEventArgsGridObject	visibleFrozenRight	door	Property<double>
+BeforePdfExportEventArgsGridObject	visibleMovable	door	Property<double>
+BeforePdfExportEventArgsGridObject	widthService	door	LiveObject<BeforePdfExportEventArgsGridObjectWidthService>
 ISelectedCell	cellIndexes	door	Property<IReadOnlyList<int>>
 ISelectedCell	rowIndex	door	Property<int>
 IIndex	cellIndex	door	Property<int>
 IIndex	rowIndex	door	Property<int>
+ColumnDataStateChangeEventArgsAction	cancel	door	Property<bool>
+ColumnDataStateChangeEventArgsAction	columnName	door	Property<string>
+ColumnDataStateChangeEventArgsAction	direction	door	Property<string>
+ColumnDataStateChangeEventArgsAction	name	door	Property<string>
+ColumnDataStateChangeEventArgsAction	promise	skip	the probe saw null
+ColumnDataStateChangeEventArgsAction	requestType	door	Property<string>
+ColumnDataStateChangeEventArgsAction	target	door	LiveObject<HTMLElement>
+ColumnDataStateChangeEventArgsAction	type	door	Property<string>
 PredicateModel	actualFilterValue	skip	@hidden
 PredicateModel	actualOperator	skip	@hidden
 PredicateModel	condition	door	Property<string>
@@ -1889,6 +2511,38 @@ MenuItemModel	items	door	LiveObjects<MenuItemModel>
 MenuItemModel	separator	door	Property<bool>
 MenuItemModel	text	door	Property<string>
 MenuItemModel	url	door	Property<string>
+MenuEventArgsColumn	allowEditing	door	Property<bool>
+MenuEventArgsColumn	allowFiltering	door	Property<bool>
+MenuEventArgsColumn	allowGrouping	door	Property<bool>
+MenuEventArgsColumn	allowReordering	door	Property<bool>
+MenuEventArgsColumn	allowResizing	door	Property<bool>
+MenuEventArgsColumn	allowSearching	door	Property<bool>
+MenuEventArgsColumn	allowSorting	door	Property<bool>
+MenuEventArgsColumn	autoFit	door	Property<bool>
+MenuEventArgsColumn	disableHtmlEncode	door	Property<bool>
+MenuEventArgsColumn	edit	door	LiveObject<MenuEventArgsColumnEdit>
+MenuEventArgsColumn	enableColumnSpan	door	Property<bool>
+MenuEventArgsColumn	enableGroupByFormat	door	Property<bool>
+MenuEventArgsColumn	enableRowSpan	door	Property<bool>
+MenuEventArgsColumn	field	door	Property<string>
+MenuEventArgsColumn	filter	door	LiveObject<MenuEventArgsColumnFilter>
+MenuEventArgsColumn	foreignKeyField	door	Property<string>
+MenuEventArgsColumn	getEditTemplate	door	Method
+MenuEventArgsColumn	getFilterTemplate	door	Method
+MenuEventArgsColumn	headerText	door	Property<string>
+MenuEventArgsColumn	headerValueAccessor	skip	the probe saw null
+MenuEventArgsColumn	index	door	Property<int>
+MenuEventArgsColumn	parent	door	LiveObject<MenuEventArgsColumnParent>
+MenuEventArgsColumn	showColumnMenu	door	Property<bool>
+MenuEventArgsColumn	showInColumnChooser	door	Property<bool>
+MenuEventArgsColumn	sortDirection	door	Property<string>
+MenuEventArgsColumn	templateOptions	door	LiveObject<MenuEventArgsColumnTemplateOptions>
+MenuEventArgsColumn	toJSON	door	Method
+MenuEventArgsColumn	type	door	Property<string>
+MenuEventArgsColumn	uid	door	Property<string>
+MenuEventArgsColumn	valueAccessor	door	Method
+MenuEventArgsColumn	visible	door	Property<bool>
+MenuEventArgsColumn	width	door	Property<string>
 CommandModel	buttonOption	skip	an object deeper than 2 levels
 CommandModel	title	door	Property<string>
 CommandModel	type	door	Property<FusionGridCommandButtonType>
@@ -1959,7 +2613,7 @@ IGrid	deleteRow	door	1 overload
 IGrid	destroyTemplate	door	2 overloads
 IGrid	detailRowModule	skip	an object deeper than 2 levels
 IGrid	detailTemplate	door	WriteOnly<string>
-IGrid	detailTemplate as a function	skip	a template the probe never saw called
+IGrid	detailTemplate	door	Callback<DetailTemplateArgs, string>
 IGrid	disableSelectedRecords	skip	untyped (any or Object), not observed by the probe
 IGrid	editModule	door	LiveObject<Edit>
 IGrid	editSettings	door	LiveObject<EditSettingsModel>
@@ -2335,6 +2989,16 @@ ContextMenuObject	setItem	skip	parameter item has no usable type
 ContextMenuObject	showItemOnClick	door	Property<bool>
 ContextMenuObject	showItems	door	2 overloads
 ContextMenuObject	target	door	Property<string>
+DataStateChangeEventArgsAction	cancel	door	Property<bool>
+DataStateChangeEventArgsAction	currentPage	door	Property<int>
+DataStateChangeEventArgsAction	filterChoiceCount	door	Property<int>
+DataStateChangeEventArgsAction	filterModel	door	LiveObject<DataStateChangeEventArgsActionFilterModel>
+DataStateChangeEventArgsAction	name	door	Property<string>
+DataStateChangeEventArgsAction	pageSize	door	Property<int>
+DataStateChangeEventArgsAction	previousPage	door	Property<double>
+DataStateChangeEventArgsAction	query	door	LiveObject<DataStateChangeEventArgsActionQuery>
+DataStateChangeEventArgsAction	requestType	door	Property<string>
+DataStateChangeEventArgsAction	type	door	Property<string>
 Sorts	direction	door	Property<string>
 Sorts	name	door	Property<string>
 Predicate	[index]	skip	not a C# identifier
@@ -2354,7 +3018,212 @@ Predicate	predicates	skip	@hidden
 Predicate	toJson	door	1 overload
 Predicate	validate	door	1 overload
 Predicate	value	skip	@hidden
+PointerEvent	altKey	door	ReadOnly<bool>
+PointerEvent	button	door	ReadOnly<double>
+PointerEvent	clientX	door	ReadOnly<double>
+PointerEvent	clientY	door	ReadOnly<double>
+PointerEvent	ctrlKey	door	ReadOnly<bool>
+PointerEvent	metaKey	door	ReadOnly<bool>
+PointerEvent	pageX	door	ReadOnly<double>
+PointerEvent	pageY	door	ReadOnly<double>
+PointerEvent	preventDefault	door	1 overload
+PointerEvent	shiftKey	door	ReadOnly<bool>
+PointerEvent	stopPropagation	door	1 overload
+PointerEvent	type	door	ReadOnly<string>
 IDialogUI	params	skip	an object deeper than 2 levels
+AggregateQueryCellInfoEventArgsCell	attributes	door	LiveObject<AggregateQueryCellInfoEventArgsCellAttributes>
+AggregateQueryCellInfoEventArgsCell	cellType	door	Property<double>
+AggregateQueryCellInfoEventArgsCell	column	door	LiveObject<AggregateQueryCellInfoEventArgsCellColumn>
+AggregateQueryCellInfoEventArgsCell	isDataCell	door	Property<bool>
+AggregateQueryCellInfoEventArgsCell	isRowSpanned	door	Property<bool>
+AggregateQueryCellInfoEventArgsCell	isSpanned	door	Property<bool>
+AggregateQueryCellInfoEventArgsCell	isTemplate	door	Property<bool?>
+AggregateQueryCellInfoEventArgsCell	visible	door	Property<bool>
+AggregateQueryCellInfoEventArgsRow	attributes	door	LiveObject<AggregateQueryCellInfoEventArgsRowAttributes>
+AggregateQueryCellInfoEventArgsRow	cells	skip	the probe saw array
+AggregateQueryCellInfoEventArgsRow	data	door	LiveObject<AggregateQueryCellInfoEventArgsRowData>
+AggregateQueryCellInfoEventArgsRow	isAggregateRow	door	Property<bool>
+AggregateQueryCellInfoEventArgsRow	parent	skip	the probe saw null
+AggregateQueryCellInfoEventArgsRow	parentUid	skip	the probe saw null
+AggregateQueryCellInfoEventArgsRow	uid	door	Property<string>
+AggregateQueryCellInfoEventArgsRow	visible	door	Property<bool>
+AggregateQueryCellInfoEventArgsStyle	cells	skip	the probe saw array
+AggregateQueryCellInfoEventArgsStyle	gridRow	door	LiveObject<AggregateQueryCellInfoEventArgsStyleGridRow>
+AggregateQueryCellInfoEventArgsStyle	index	door	Property<int>
+AggregateQueryCellInfoEventArgsStyle	style	door	LiveObject<AggregateQueryCellInfoEventArgsStyleStyle>
+AggregateQueryCellInfoEventArgsStyle	value	door	Property<string>
+ExcelExportCompleteArgsGridInstance	addNewRowFocus	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	aggregateModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceAggregateModule>
+ExcelExportCompleteArgsGridInstance	allowServerDataBinding	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	ariaService	door	LiveObject<ExcelExportCompleteArgsGridInstanceAriaService>
+ExcelExportCompleteArgsGridInstance	asyncTimeOut	door	Property<double>
+ExcelExportCompleteArgsGridInstance	autoFitColumnsResize	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	bulkChanges	door	LiveObject<ExcelExportCompleteArgsGridInstanceBulkChanges>
+ExcelExportCompleteArgsGridInstance	changedProperties	door	LiveObject<ExcelExportCompleteArgsGridInstanceChangedProperties>
+ExcelExportCompleteArgsGridInstance	checkAllRows	door	Property<string>
+ExcelExportCompleteArgsGridInstance	childChangedProperties	door	LiveObject<ExcelExportCompleteArgsGridInstanceChildChangedProperties>
+ExcelExportCompleteArgsGridInstance	childGridLevel	door	Property<double>
+ExcelExportCompleteArgsGridInstance	clipboardModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceClipboardModule>
+ExcelExportCompleteArgsGridInstance	columnChooserFooterTemplateFn	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	columnChooserHeaderTemplateFn	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	columnChooserTemplateFn	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	columnModel	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	commandDelIndex	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	componentRefresh	door	Method
+ExcelExportCompleteArgsGridInstance	contentMaskTable	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	contentModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceContentModule>
+ExcelExportCompleteArgsGridInstance	contentRowIndexes	door	LiveObject<ExcelExportCompleteArgsGridInstanceContentRowIndexes>
+ExcelExportCompleteArgsGridInstance	dataBoundFunction	door	Method
+ExcelExportCompleteArgsGridInstance	defaultChartLocale	door	LiveObject<ExcelExportCompleteArgsGridInstanceDefaultChartLocale>
+ExcelExportCompleteArgsGridInstance	defaultLocale	door	LiveObject<ExcelExportCompleteArgsGridInstanceDefaultLocale>
+ExcelExportCompleteArgsGridInstance	detailRowModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceDetailRowModule>
+ExcelExportCompleteArgsGridInstance	detailTemplateFn	door	Method
+ExcelExportCompleteArgsGridInstance	disableSelectedRecords	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	editFooterTemplateFn	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	editHeaderTemplateFn	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	editModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceEditModule>
+ExcelExportCompleteArgsGridInstance	editTemplateFn	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	element	door	LiveObject<HTMLElement>
+ExcelExportCompleteArgsGridInstance	emptyRecordTemplateFn	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	enableDeepCompare	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableLogger	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	enableSeamlessScrolling	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	excelExportModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceExcelExportModule>
+ExcelExportCompleteArgsGridInstance	filterModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceFilterModule>
+ExcelExportCompleteArgsGridInstance	filterOperators	door	LiveObject<ExcelExportCompleteArgsGridInstanceFilterOperators>
+ExcelExportCompleteArgsGridInstance	finalUpdate	door	Method
+ExcelExportCompleteArgsGridInstance	fixedColumns	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	fixedCount	door	Property<int>
+ExcelExportCompleteArgsGridInstance	fixedcount	door	Property<double>
+ExcelExportCompleteArgsGridInstance	focusModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceFocusModule>
+ExcelExportCompleteArgsGridInstance	footerContentMaskTable	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	footerElement	door	LiveObject<HTMLElement>
+ExcelExportCompleteArgsGridInstance	freezeColumnRefresh	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	frozenLeftColumns	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	frozenLeftCount	door	Property<int>
+ExcelExportCompleteArgsGridInstance	frozenName	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	frozenRightColumns	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	frozenRightCount	door	Property<int>
+ExcelExportCompleteArgsGridInstance	getShowHideService	door	LiveObject<ExcelExportCompleteArgsGridInstanceGetShowHideService>
+ExcelExportCompleteArgsGridInstance	gridPager	door	LiveObject<HTMLElement>
+ExcelExportCompleteArgsGridInstance	groupModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceGroupModule>
+ExcelExportCompleteArgsGridInstance	headerMaskTable	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	headerModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceHeaderModule>
+ExcelExportCompleteArgsGridInstance	id	door	Property<string>
+ExcelExportCompleteArgsGridInstance	ignoreCollectionWatch	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	inViewIndexes	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	isAddNewRow	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isAngular	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isAutoFitColumns	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isAutoGen	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isAutoGenerateColumns	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isChangeDataSourceCall	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isCheckBoxSelection	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isComplexArraySetter	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isDestroyed	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isEdit	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isExportGrid	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isInitial	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isInitialLoad	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isManualRefresh	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isPersistSelection	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isPreparedFrozenColumns	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isPreventScrollEvent	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isPrinting	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isProtectedOnChange	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isReact	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isReactHybrid	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isRendered	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isServerRendered	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isSpan	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isStringTemplate	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isVirtualAdaptive	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isVue	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	isWidgetsDestroyed	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	islazyloadRequest	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	keyA	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	keyConfigs	door	LiveObject<ExcelExportCompleteArgsGridInstanceKeyConfigs>
+ExcelExportCompleteArgsGridInstance	keyboardModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceKeyboardModule>
+ExcelExportCompleteArgsGridInstance	leftcount	door	Property<double>
+ExcelExportCompleteArgsGridInstance	localObserver	door	LiveObject<ExcelExportCompleteArgsGridInstanceLocalObserver>
+ExcelExportCompleteArgsGridInstance	localeObj	door	LiveObject<ExcelExportCompleteArgsGridInstanceLocaleObj>
+ExcelExportCompleteArgsGridInstance	lockcolPositionCount	door	Property<int>
+ExcelExportCompleteArgsGridInstance	loggerModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceLoggerModule>
+ExcelExportCompleteArgsGridInstance	media	door	LiveObject<ExcelExportCompleteArgsGridInstanceMedia>
+ExcelExportCompleteArgsGridInstance	mediaBindInstance	door	LiveObject<ExcelExportCompleteArgsGridInstanceMediaBindInstance>
+ExcelExportCompleteArgsGridInstance	mediaCol	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	mergeCells	door	LiveObject<ExcelExportCompleteArgsGridInstanceMergeCells>
+ExcelExportCompleteArgsGridInstance	mergePersistData	door	Method
+ExcelExportCompleteArgsGridInstance	mergedColumns	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	modelObserver	door	LiveObject<ExcelExportCompleteArgsGridInstanceModelObserver>
+ExcelExportCompleteArgsGridInstance	moduleLoader	door	LiveObject<ExcelExportCompleteArgsGridInstanceModuleLoader>
+ExcelExportCompleteArgsGridInstance	movableColumns	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	movableCount	door	Property<int>
+ExcelExportCompleteArgsGridInstance	movablecount	door	Property<double>
+ExcelExportCompleteArgsGridInstance	needsID	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	oldProperties	door	LiveObject<ExcelExportCompleteArgsGridInstanceOldProperties>
+ExcelExportCompleteArgsGridInstance	pageRequireRefresh	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	pageTemplateChange	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	pagerModule	door	LiveObject<ExcelExportCompleteArgsGridInstancePagerModule>
+ExcelExportCompleteArgsGridInstance	partialSelectedIndexes	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	partialSelectedRecords	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	pdfExportModule	door	LiveObject<ExcelExportCompleteArgsGridInstancePdfExportModule>
+ExcelExportCompleteArgsGridInstance	pinnedRowIndexes	door	LiveObject<ExcelExportCompleteArgsGridInstancePinnedRowIndexes>
+ExcelExportCompleteArgsGridInstance	pinnedTopRecords	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	pinnedTopRowKeys	door	LiveObject<ExcelExportCompleteArgsGridInstancePinnedTopRowKeys>
+ExcelExportCompleteArgsGridInstance	pinnedTopRowModels	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	prevPageMoving	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	preventAutoFit	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	printModule	door	LiveObject<ExcelExportCompleteArgsGridInstancePrintModule>
+ExcelExportCompleteArgsGridInstance	properties	door	LiveObject<ExcelExportCompleteArgsGridInstanceProperties>
+ExcelExportCompleteArgsGridInstance	randomId	door	LiveObject<ExcelExportCompleteArgsGridInstanceRandomId>
+ExcelExportCompleteArgsGridInstance	refreshing	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	renderModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceRenderModule>
+ExcelExportCompleteArgsGridInstance	reorderModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceReorderModule>
+ExcelExportCompleteArgsGridInstance	requireTemplateRef	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	resizeModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceResizeModule>
+ExcelExportCompleteArgsGridInstance	rightcount	door	Property<double>
+ExcelExportCompleteArgsGridInstance	rowTemplateFn	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	rowUid	door	Property<double>
+ExcelExportCompleteArgsGridInstance	scrollModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceScrollModule>
+ExcelExportCompleteArgsGridInstance	searchModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceSearchModule>
+ExcelExportCompleteArgsGridInstance	selectVirtualRowOnAdd	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	selectionModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceSelectionModule>
+ExcelExportCompleteArgsGridInstance	serviceLocator	door	LiveObject<ExcelExportCompleteArgsGridInstanceServiceLocator>
+ExcelExportCompleteArgsGridInstance	sortModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceSortModule>
+ExcelExportCompleteArgsGridInstance	sortedColumns	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	stackedFixed	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	stackedLeft	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	stackedMovable	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	stackedRight	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	stackedarrayFixed	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	stackedarrayLeft	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	stackedarrayMovable	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	stackedarrayRight	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	tableIndex	door	Property<int>
+ExcelExportCompleteArgsGridInstance	tablesCount	door	Property<int>
+ExcelExportCompleteArgsGridInstance	toolTipObj	door	LiveObject<ExcelExportCompleteArgsGridInstanceToolTipObj>
+ExcelExportCompleteArgsGridInstance	toolbarModule	door	LiveObject<ExcelExportCompleteArgsGridInstanceToolbarModule>
+ExcelExportCompleteArgsGridInstance	totalDataRecordsCount	door	Property<int>
+ExcelExportCompleteArgsGridInstance	translateX	door	Property<double>
+ExcelExportCompleteArgsGridInstance	vGroupOffsets	door	LiveObject<ExcelExportCompleteArgsGridInstanceVGroupOffsets>
+ExcelExportCompleteArgsGridInstance	vRows	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	valueFormatterService	door	LiveObject<ExcelExportCompleteArgsGridInstanceValueFormatterService>
+ExcelExportCompleteArgsGridInstance	vcRows	skip	the probe saw array
+ExcelExportCompleteArgsGridInstance	visibleFrozenFixed	door	Property<double>
+ExcelExportCompleteArgsGridInstance	visibleFrozenLeft	door	Property<double>
+ExcelExportCompleteArgsGridInstance	visibleFrozenRight	door	Property<double>
+ExcelExportCompleteArgsGridInstance	visibleMovable	door	Property<double>
+ExcelExportCompleteArgsGridInstance	widthService	door	LiveObject<ExcelExportCompleteArgsGridInstanceWidthService>
+ExcelHeaderQueryCellInfoEventArgsCell	index	door	Property<int>
+ExcelHeaderQueryCellInfoEventArgsCell	value	door	Property<string>
+ExcelHeaderQueryCellInfoEventArgsGridCell	cellType	door	Property<double>
+ExcelHeaderQueryCellInfoEventArgsGridCell	column	door	LiveObject<ExcelHeaderQueryCellInfoEventArgsGridCellColumn>
+ExcelHeaderQueryCellInfoEventArgsGridCell	index	door	Property<int>
+ExcelHeaderQueryCellInfoEventArgsGridCell	isDataCell	door	Property<bool>
+ExcelHeaderQueryCellInfoEventArgsGridCell	isRowSpanned	door	Property<bool>
+ExcelHeaderQueryCellInfoEventArgsGridCell	isSpanned	door	Property<bool>
+ExcelHeaderQueryCellInfoEventArgsGridCell	visible	door	Property<bool>
 Hyperlink	displayText	door	Property<string>
 Hyperlink	target	door	Property<string>
 Image	base64	door	Property<string>
@@ -2383,12 +3252,39 @@ PdfGridCell	isCellMergeContinue	door	Property<bool>
 PdfGridCell	isCellMergeStart	door	Property<bool>
 PdfGridCell	isRowMergeContinue	door	Property<bool>
 PdfGridCell	isRowMergeStart	door	Property<bool>
+ExportDetailDataBoundEventArgsExportProperties	columns	skip	the probe saw null
+ExportDetailDataBoundEventArgsExportProperties	dataSource	skip	the probe saw null
+ExportDetailDataBoundEventArgsExportProperties	query	skip	the probe saw null
+ExportDetailTemplateEventArgsRow	bColumnSpanExists	door	Property<bool>
+ExportDetailTemplateEventArgsRow	cells	skip	the probe saw array
+ExportDetailTemplateEventArgsRow	gridCells	door	LiveObject<ExportDetailTemplateEventArgsRowGridCells>
+ExportDetailTemplateEventArgsRow	gridRowOverflowIndex	door	Property<int>
+ExportDetailTemplateEventArgsRow	grouping	door	LiveObject<ExportDetailTemplateEventArgsRowGrouping>
+ExportDetailTemplateEventArgsRow	index	door	Property<int>
+ExportDetailTemplateEventArgsRow	isHeaderRow	door	Property<bool>
+ExportDetailTemplateEventArgsRow	isPageBreakRowSpanApplied	door	Property<bool>
+ExportDetailTemplateEventArgsRow	isRowHeightSet	door	Property<bool>
+ExportDetailTemplateEventArgsRow	isRowMergeComplete	door	Property<bool>
+ExportDetailTemplateEventArgsRow	isRowSpanRowHeightSet	door	Property<bool>
+ExportDetailTemplateEventArgsRow	isrowFinish	door	Property<bool>
+ExportDetailTemplateEventArgsRow	noOfPageCount	door	Property<int>
+ExportDetailTemplateEventArgsRow	pdfGrid	door	LiveObject<ExportDetailTemplateEventArgsRowPdfGrid>
+ExportDetailTemplateEventArgsRow	repeatFlag	door	Property<bool>
+ExportDetailTemplateEventArgsRow	rowFontSplit	door	Property<bool>
+ExportDetailTemplateEventArgsRow	rowHeight	door	Property<double>
+ExportDetailTemplateEventArgsRow	rowStyle	door	LiveObject<ExportDetailTemplateEventArgsRowRowStyle>
+ExportDetailTemplateEventArgsRow	rowWidth	door	Property<double>
 DetailTemplateProperties	columnCount	door	Property<int>
 DetailTemplateProperties	columnHeader	skip	an object deeper than 2 levels
 DetailTemplateProperties	hyperLink	door	LiveObject<Hyperlink>
 DetailTemplateProperties	image	skip	holds other an object type EJ2 does not name
 DetailTemplateProperties	rows	skip	an object deeper than 2 levels
 DetailTemplateProperties	text	door	Property<string>
+ExportGroupCaptionEventArgsData	aggregates	door	LiveObject<ExportGroupCaptionEventArgsDataAggregates>
+ExportGroupCaptionEventArgsData	count	door	Property<int>
+ExportGroupCaptionEventArgsData	field	door	Property<string>
+ExportGroupCaptionEventArgsData	items	door	Property<IReadOnlyList<TRow>>
+ExportGroupCaptionEventArgsData	key	door	Property<string>
 PdfStyle	backgroundColor	door	Property<string>
 PdfStyle	bold	door	Property<bool>
 PdfStyle	border	skip	an object deeper than 2 levels
@@ -2490,18 +3386,190 @@ KeyboardEventArgs	timeStamp	door	ReadOnly<double>
 KeyboardEventArgs	type	door	ReadOnly<string>
 KeyboardEventArgs	view	skip	holds other Window
 KeyboardEventArgs	which	skip	@deprecated
-PointerEvent	altKey	door	ReadOnly<bool>
-PointerEvent	button	door	ReadOnly<double>
-PointerEvent	clientX	door	ReadOnly<double>
-PointerEvent	clientY	door	ReadOnly<double>
-PointerEvent	ctrlKey	door	ReadOnly<bool>
-PointerEvent	metaKey	door	ReadOnly<bool>
-PointerEvent	pageX	door	ReadOnly<double>
-PointerEvent	pageY	door	ReadOnly<double>
-PointerEvent	preventDefault	door	1 overload
-PointerEvent	shiftKey	door	ReadOnly<bool>
-PointerEvent	stopPropagation	door	1 overload
-PointerEvent	type	door	ReadOnly<string>
+PdfExportCompleteArgsGridInstance	addNewRowFocus	door	Property<bool>
+PdfExportCompleteArgsGridInstance	aggregateModule	door	LiveObject<PdfExportCompleteArgsGridInstanceAggregateModule>
+PdfExportCompleteArgsGridInstance	allowServerDataBinding	door	Property<bool>
+PdfExportCompleteArgsGridInstance	ariaService	door	LiveObject<PdfExportCompleteArgsGridInstanceAriaService>
+PdfExportCompleteArgsGridInstance	asyncTimeOut	door	Property<double>
+PdfExportCompleteArgsGridInstance	autoFitColumnsResize	door	Property<bool>
+PdfExportCompleteArgsGridInstance	bulkChanges	door	LiveObject<PdfExportCompleteArgsGridInstanceBulkChanges>
+PdfExportCompleteArgsGridInstance	changedProperties	door	LiveObject<PdfExportCompleteArgsGridInstanceChangedProperties>
+PdfExportCompleteArgsGridInstance	checkAllRows	door	Property<string>
+PdfExportCompleteArgsGridInstance	childChangedProperties	door	LiveObject<PdfExportCompleteArgsGridInstanceChildChangedProperties>
+PdfExportCompleteArgsGridInstance	childGridLevel	door	Property<double>
+PdfExportCompleteArgsGridInstance	clipboardModule	door	LiveObject<PdfExportCompleteArgsGridInstanceClipboardModule>
+PdfExportCompleteArgsGridInstance	columnChooserFooterTemplateFn	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	columnChooserHeaderTemplateFn	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	columnChooserTemplateFn	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	columnModel	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	commandDelIndex	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	componentRefresh	door	Method
+PdfExportCompleteArgsGridInstance	contentMaskTable	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	contentModule	door	LiveObject<PdfExportCompleteArgsGridInstanceContentModule>
+PdfExportCompleteArgsGridInstance	contentRowIndexes	door	LiveObject<PdfExportCompleteArgsGridInstanceContentRowIndexes>
+PdfExportCompleteArgsGridInstance	dataBoundFunction	door	Method
+PdfExportCompleteArgsGridInstance	defaultChartLocale	door	LiveObject<PdfExportCompleteArgsGridInstanceDefaultChartLocale>
+PdfExportCompleteArgsGridInstance	defaultLocale	door	LiveObject<PdfExportCompleteArgsGridInstanceDefaultLocale>
+PdfExportCompleteArgsGridInstance	detailRowModule	door	LiveObject<PdfExportCompleteArgsGridInstanceDetailRowModule>
+PdfExportCompleteArgsGridInstance	detailTemplateFn	door	Method
+PdfExportCompleteArgsGridInstance	disableSelectedRecords	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	editFooterTemplateFn	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	editHeaderTemplateFn	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	editModule	door	LiveObject<PdfExportCompleteArgsGridInstanceEditModule>
+PdfExportCompleteArgsGridInstance	editTemplateFn	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	element	door	LiveObject<HTMLElement>
+PdfExportCompleteArgsGridInstance	emptyRecordTemplateFn	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	enableDeepCompare	door	Property<bool>
+PdfExportCompleteArgsGridInstance	enableLogger	door	Property<bool>
+PdfExportCompleteArgsGridInstance	enableSeamlessScrolling	door	Property<bool>
+PdfExportCompleteArgsGridInstance	excelExportModule	door	LiveObject<PdfExportCompleteArgsGridInstanceExcelExportModule>
+PdfExportCompleteArgsGridInstance	filterModule	door	LiveObject<PdfExportCompleteArgsGridInstanceFilterModule>
+PdfExportCompleteArgsGridInstance	filterOperators	door	LiveObject<PdfExportCompleteArgsGridInstanceFilterOperators>
+PdfExportCompleteArgsGridInstance	finalUpdate	door	Method
+PdfExportCompleteArgsGridInstance	fixedColumns	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	fixedCount	door	Property<int>
+PdfExportCompleteArgsGridInstance	fixedcount	door	Property<double>
+PdfExportCompleteArgsGridInstance	focusModule	door	LiveObject<PdfExportCompleteArgsGridInstanceFocusModule>
+PdfExportCompleteArgsGridInstance	footerContentMaskTable	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	footerElement	door	LiveObject<HTMLElement>
+PdfExportCompleteArgsGridInstance	freezeColumnRefresh	door	Property<bool>
+PdfExportCompleteArgsGridInstance	frozenLeftColumns	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	frozenLeftCount	door	Property<int>
+PdfExportCompleteArgsGridInstance	frozenName	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	frozenRightColumns	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	frozenRightCount	door	Property<int>
+PdfExportCompleteArgsGridInstance	getShowHideService	door	LiveObject<PdfExportCompleteArgsGridInstanceGetShowHideService>
+PdfExportCompleteArgsGridInstance	gridPager	door	LiveObject<HTMLElement>
+PdfExportCompleteArgsGridInstance	groupModule	door	LiveObject<PdfExportCompleteArgsGridInstanceGroupModule>
+PdfExportCompleteArgsGridInstance	headerMaskTable	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	headerModule	door	LiveObject<PdfExportCompleteArgsGridInstanceHeaderModule>
+PdfExportCompleteArgsGridInstance	id	door	Property<string>
+PdfExportCompleteArgsGridInstance	ignoreCollectionWatch	door	Property<bool>
+PdfExportCompleteArgsGridInstance	inViewIndexes	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	isAddNewRow	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isAngular	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isAutoFitColumns	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isAutoGen	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isAutoGenerateColumns	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isChangeDataSourceCall	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isCheckBoxSelection	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isComplexArraySetter	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isDestroyed	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isEdit	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isExportGrid	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isInitial	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isInitialLoad	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isManualRefresh	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isPersistSelection	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isPreparedFrozenColumns	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isPreventScrollEvent	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isProtectedOnChange	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isReact	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isReactHybrid	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isRendered	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isServerRendered	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isSpan	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isStringTemplate	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isVirtualAdaptive	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isVue	door	Property<bool>
+PdfExportCompleteArgsGridInstance	isWidgetsDestroyed	door	Property<bool>
+PdfExportCompleteArgsGridInstance	islazyloadRequest	door	Property<bool>
+PdfExportCompleteArgsGridInstance	keyA	door	Property<bool>
+PdfExportCompleteArgsGridInstance	keyConfigs	door	LiveObject<PdfExportCompleteArgsGridInstanceKeyConfigs>
+PdfExportCompleteArgsGridInstance	keyboardModule	door	LiveObject<PdfExportCompleteArgsGridInstanceKeyboardModule>
+PdfExportCompleteArgsGridInstance	leftcount	door	Property<double>
+PdfExportCompleteArgsGridInstance	localObserver	door	LiveObject<PdfExportCompleteArgsGridInstanceLocalObserver>
+PdfExportCompleteArgsGridInstance	localeObj	door	LiveObject<PdfExportCompleteArgsGridInstanceLocaleObj>
+PdfExportCompleteArgsGridInstance	lockcolPositionCount	door	Property<int>
+PdfExportCompleteArgsGridInstance	loggerModule	door	LiveObject<PdfExportCompleteArgsGridInstanceLoggerModule>
+PdfExportCompleteArgsGridInstance	media	door	LiveObject<PdfExportCompleteArgsGridInstanceMedia>
+PdfExportCompleteArgsGridInstance	mediaBindInstance	door	LiveObject<PdfExportCompleteArgsGridInstanceMediaBindInstance>
+PdfExportCompleteArgsGridInstance	mediaCol	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	mergeCells	door	LiveObject<PdfExportCompleteArgsGridInstanceMergeCells>
+PdfExportCompleteArgsGridInstance	mergePersistData	door	Method
+PdfExportCompleteArgsGridInstance	mergedColumns	door	Property<bool>
+PdfExportCompleteArgsGridInstance	modelObserver	door	LiveObject<PdfExportCompleteArgsGridInstanceModelObserver>
+PdfExportCompleteArgsGridInstance	moduleLoader	door	LiveObject<PdfExportCompleteArgsGridInstanceModuleLoader>
+PdfExportCompleteArgsGridInstance	movableColumns	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	movableCount	door	Property<int>
+PdfExportCompleteArgsGridInstance	movablecount	door	Property<double>
+PdfExportCompleteArgsGridInstance	needsID	door	Property<bool>
+PdfExportCompleteArgsGridInstance	oldProperties	door	LiveObject<PdfExportCompleteArgsGridInstanceOldProperties>
+PdfExportCompleteArgsGridInstance	pageRequireRefresh	door	Property<bool>
+PdfExportCompleteArgsGridInstance	pageTemplateChange	door	Property<bool>
+PdfExportCompleteArgsGridInstance	pagerModule	door	LiveObject<PdfExportCompleteArgsGridInstancePagerModule>
+PdfExportCompleteArgsGridInstance	partialSelectedIndexes	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	partialSelectedRecords	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	pdfExportModule	door	LiveObject<PdfExportCompleteArgsGridInstancePdfExportModule>
+PdfExportCompleteArgsGridInstance	pinnedRowIndexes	door	LiveObject<PdfExportCompleteArgsGridInstancePinnedRowIndexes>
+PdfExportCompleteArgsGridInstance	pinnedTopRecords	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	pinnedTopRowKeys	door	LiveObject<PdfExportCompleteArgsGridInstancePinnedTopRowKeys>
+PdfExportCompleteArgsGridInstance	pinnedTopRowModels	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	prevPageMoving	door	Property<bool>
+PdfExportCompleteArgsGridInstance	preventAutoFit	door	Property<bool>
+PdfExportCompleteArgsGridInstance	printModule	door	LiveObject<PdfExportCompleteArgsGridInstancePrintModule>
+PdfExportCompleteArgsGridInstance	properties	door	LiveObject<PdfExportCompleteArgsGridInstanceProperties>
+PdfExportCompleteArgsGridInstance	randomId	door	LiveObject<PdfExportCompleteArgsGridInstanceRandomId>
+PdfExportCompleteArgsGridInstance	refreshing	door	Property<bool>
+PdfExportCompleteArgsGridInstance	renderModule	door	LiveObject<PdfExportCompleteArgsGridInstanceRenderModule>
+PdfExportCompleteArgsGridInstance	reorderModule	door	LiveObject<PdfExportCompleteArgsGridInstanceReorderModule>
+PdfExportCompleteArgsGridInstance	requireTemplateRef	door	Property<bool>
+PdfExportCompleteArgsGridInstance	resizeModule	door	LiveObject<PdfExportCompleteArgsGridInstanceResizeModule>
+PdfExportCompleteArgsGridInstance	rightcount	door	Property<double>
+PdfExportCompleteArgsGridInstance	rowTemplateFn	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	rowUid	door	Property<double>
+PdfExportCompleteArgsGridInstance	scrollModule	door	LiveObject<PdfExportCompleteArgsGridInstanceScrollModule>
+PdfExportCompleteArgsGridInstance	searchModule	door	LiveObject<PdfExportCompleteArgsGridInstanceSearchModule>
+PdfExportCompleteArgsGridInstance	selectVirtualRowOnAdd	door	Property<bool>
+PdfExportCompleteArgsGridInstance	selectionModule	door	LiveObject<PdfExportCompleteArgsGridInstanceSelectionModule>
+PdfExportCompleteArgsGridInstance	serviceLocator	door	LiveObject<PdfExportCompleteArgsGridInstanceServiceLocator>
+PdfExportCompleteArgsGridInstance	sortModule	door	LiveObject<PdfExportCompleteArgsGridInstanceSortModule>
+PdfExportCompleteArgsGridInstance	sortedColumns	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	stackedFixed	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	stackedLeft	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	stackedMovable	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	stackedRight	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	stackedarrayFixed	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	stackedarrayLeft	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	stackedarrayMovable	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	stackedarrayRight	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	tableIndex	door	Property<int>
+PdfExportCompleteArgsGridInstance	tablesCount	door	Property<int>
+PdfExportCompleteArgsGridInstance	toolTipObj	door	LiveObject<PdfExportCompleteArgsGridInstanceToolTipObj>
+PdfExportCompleteArgsGridInstance	toolbarModule	door	LiveObject<PdfExportCompleteArgsGridInstanceToolbarModule>
+PdfExportCompleteArgsGridInstance	totalDataRecordsCount	door	Property<int>
+PdfExportCompleteArgsGridInstance	translateX	door	Property<double>
+PdfExportCompleteArgsGridInstance	vGroupOffsets	door	LiveObject<PdfExportCompleteArgsGridInstanceVGroupOffsets>
+PdfExportCompleteArgsGridInstance	vRows	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	valueFormatterService	door	LiveObject<PdfExportCompleteArgsGridInstanceValueFormatterService>
+PdfExportCompleteArgsGridInstance	vcRows	skip	the probe saw array
+PdfExportCompleteArgsGridInstance	visibleFrozenFixed	door	Property<double>
+PdfExportCompleteArgsGridInstance	visibleFrozenLeft	door	Property<double>
+PdfExportCompleteArgsGridInstance	visibleFrozenRight	door	Property<double>
+PdfExportCompleteArgsGridInstance	visibleMovable	door	Property<double>
+PdfExportCompleteArgsGridInstance	widthService	door	LiveObject<PdfExportCompleteArgsGridInstanceWidthService>
+PdfHeaderQueryCellInfoEventArgsCell	cellHeight	door	Property<double>
+PdfHeaderQueryCellInfoEventArgsCell	cellStyle	door	LiveObject<PdfHeaderQueryCellInfoEventArgsCellCellStyle>
+PdfHeaderQueryCellInfoEventArgsCell	cellWidth	door	Property<double>
+PdfHeaderQueryCellInfoEventArgsCell	colSpan	door	Property<double>
+PdfHeaderQueryCellInfoEventArgsCell	finsh	door	Property<bool>
+PdfHeaderQueryCellInfoEventArgsCell	fontSpilt	door	Property<bool>
+PdfHeaderQueryCellInfoEventArgsCell	gridRow	door	LiveObject<PdfHeaderQueryCellInfoEventArgsCellGridRow>
+PdfHeaderQueryCellInfoEventArgsCell	gridRowSpan	door	Property<double>
+PdfHeaderQueryCellInfoEventArgsCell	hasColSpan	door	Property<bool>
+PdfHeaderQueryCellInfoEventArgsCell	hasRowSpan	door	Property<bool>
+PdfHeaderQueryCellInfoEventArgsCell	isFinish	door	Property<bool>
+PdfHeaderQueryCellInfoEventArgsCell	objectValue	door	Property<string>
+PdfHeaderQueryCellInfoEventArgsCell	present	door	Property<bool>
+PdfHeaderQueryCellInfoEventArgsCell	rowSpanRemainingHeight	door	Property<double>
+PdfHeaderQueryCellInfoEventArgsCell	tempval	door	Property<double>
+PdfHeaderQueryCellInfoEventArgsGridCell	cellType	door	Property<double>
+PdfHeaderQueryCellInfoEventArgsGridCell	column	door	LiveObject<PdfHeaderQueryCellInfoEventArgsGridCellColumn>
+PdfHeaderQueryCellInfoEventArgsGridCell	index	door	Property<int>
+PdfHeaderQueryCellInfoEventArgsGridCell	isDataCell	door	Property<bool>
+PdfHeaderQueryCellInfoEventArgsGridCell	isRowSpanned	door	Property<bool>
+PdfHeaderQueryCellInfoEventArgsGridCell	isSpanned	door	Property<bool>
+PdfHeaderQueryCellInfoEventArgsGridCell	visible	door	Property<bool>
 MouseEvent	altKey	door	ReadOnly<bool>
 MouseEvent	button	door	ReadOnly<double>
 MouseEvent	clientX	door	ReadOnly<double>
@@ -2514,6 +3582,10 @@ MouseEvent	preventDefault	door	1 overload
 MouseEvent	shiftKey	door	ReadOnly<bool>
 MouseEvent	stopPropagation	door	1 overload
 MouseEvent	type	door	ReadOnly<string>
+RowDragEventArgsOriginalEvent	element	door	LiveObject<HTMLElement>
+RowDragEventArgsOriginalEvent	event	door	LiveObject<MouseEvent>
+RowDragEventArgsOriginalEvent	name	door	Property<string>
+RowDragEventArgsOriginalEvent	target	door	LiveObject<HTMLElement>
 SortDescriptorModel	direction	door	Property<FusionGridSortDirection>
 SortDescriptorModel	field	door	Property<string>
 SortDescriptorModel	isFromGroup	skip	@hidden

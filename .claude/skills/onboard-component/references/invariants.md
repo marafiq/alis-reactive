@@ -18,6 +18,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A TypeScript enum is an enum named by the slice and the enum.
 - A member that reads null takes a nullable type, and one that refuses a null write is read only.
 - A union of scalars with a string is written once per branch.
+- A payload member EJ2 types as a union keeps a door per branch when the probe saw more than one kind.
 - Untyped data under a `ROWS` name is the caller's rows, as a property, an argument and a return.
 - A member that holds a promise has no door.
 - A null write the types refuse needs the slice to name it and the probe to see it kept.
@@ -55,15 +56,17 @@ when a line here and a test there differ. The lines under the last heading are h
 ## What does the probe record?
 
 - The probe fills a payload member EJ2's type lacks, and a seeded row overrides EJ2's type.
-- A payload value equal to a seeded row is a row, and a list of seeded rows is rows.
+- A payload value with exactly a seeded row's keys is a row, edited or not, and a list of them is rows.
 - A value whose key holds value and equals a value the component held is `TValue`.
+- An event or template the probe saw no call of needs its reason under `unraisable`, and a reason for one it saw is refused.
 - An object deeper than two levels is recorded as an object with no members.
 
 ## What does a probe run hold?
 
 - Every onboarded slice is what the generator writes from its committed probe: `scripts/slices.test.mjs`.
 - Two runs of the probe write the same file: probe the slice twice and compare the files.
-- Void events share one page; a template, or a callback that answers a value, is probed alone until it is called.
+- Void events share one page, and a gesture with its own options or modules runs on a page of its own; a template, or a callback that answers a value, is probed alone, page by page, until it is called.
+- The seeded rows are the page's `dataSource`, or its `result` where the page binds one page of rows.
 - A recorded template answers one empty element, the shape EJ2's compile returns.
 - The probe refuses a stated literal EJ2's table lacks, and a stated return whose keys its type does not hold.
 - A member in `takesNull` is declared nullable only when the probe saw EJ2 keep the null it wrote.

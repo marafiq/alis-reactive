@@ -280,11 +280,12 @@ Each name is gate 2's; each door is the capability it carries.
   `@syncfusion/ej2-base/src/component.d.ts:129`).
 - `M21.N20` kept: `FusionDropDownList<TValue>`, TValue the type of the member it binds, as EJ2 marks DropDownList's
   value a generic type (`@syncfusion/ej2-dropdowns/src/drop-down-list/drop-down-list.d.ts:306`): `Value`, a
-  `Property<TValue>` whose type argument admits null, `Text` as `Property<string?>` (M21.X506), `DataSource<TItem>()`,
+  `Property<TValue>` whose type argument admits null, `Text` as `Property<string?>` (M21.X506), `DataSource<TRow>()`,
   `DataBind`, `FocusIn`, `FocusOut`, `ShowPopup`, `HidePopup`, `Clear`, `Change`, `Focus` and `Blur`, with
   `IInputComponent.Input` committed by `Change` (M7.N3); the payload `FusionDropDownList<TValue>.ChangeEventArgs`
-  (`Value`, `IsInteracted`, the current and previous items and their data, and the original event). Focus and blur
-  use payload-free event declarations for EJ2’s `Object` notifications. The render helpers `field.FusionDropDownList()`, `field.FusionDropDownList(build => ..)`
+  (`Value`, `IsInteracted`, the current and previous items and their data, and the original event). Focus hands `FusionDropDownList.FocusEventArgs` (`IsInteracted`, `Name` and the browser's focus event) and blur
+  `FusionDropDownList.BlurEventArgs`, which holds no member, as the probe saw the payloads EJ2 types as `Object`
+  (`@syncfusion/ej2-dropdowns/src/drop-down-list/drop-down-list.d.ts:389`, `:395`). The render helpers `field.FusionDropDownList()`, `field.FusionDropDownList(build => ..)`
   and `field.FusionDropDownList(items, build => ..)` render it with the bound member's type and hand EJ2 the
   items by M21.D1, with `Fields<TItem>(text, value)` and `Fields<TItem>(text, value, groupBy)` (M21.X507). It replaces
   main's eight files (`Alis.Reactive.Fusion/Components/FusionDropDownList/` at 623dd4a27), whose doors carry their
@@ -295,7 +296,8 @@ Each name is gate 2's; each door is the capability it carries.
   the selected and previous ward. Local queries accept typed field mappings and preserve the configured JSON names.
   Item and value templates receive the actual row. The list supplies selection, filtering, popup and binding events.
   While the ward request is held at `Lanes.tla:Respond`, the page shows the list’s loading indicator. Success
-  binds the returned wards and an HTTP error leaves the current list available (`Request.tla:OneRouteRuns`). The [operation record](audit/dropdownlist-coverage.md) names the supported forms and limits.
+  binds the returned wards and an HTTP error leaves the current list available (`Request.tla:OneRouteRuns`). `FusionDropDownList.coverage.tsv`, beside the declaration, names each EJ2 member's door or why it has none; the
+  [operation record](audit/dropdownlist-coverage.md) is the hand onboarding's, which the generated declaration replaced.
 - `M21.N21` kept: `FusionDropDownTree`: `Value` as `Property<string[]?>` and `Text` as `Property<string?>` (M21.X508),
   `DataBind`, `ShowPopup`, `HidePopup`, `Clear` and `Change`, with `IInputComponent.Input` committed by `Change`
   (M7.N3); the payload `FusionDropDownTree.DdtChangeEventArgs` (`Value`, `OldValue`, `IsInteracted`); and the render
@@ -318,7 +320,8 @@ Each name is gate 2's; each door is the capability it carries.
   623dd4a27), whose doors carry their verdicts in `spec/FusionComponents/features.json`. Each JavaScript name is EJ2
   33.1.47's public member (`@syncfusion/ej2-inputs/src/uploader/uploader.d.ts:1177`, `:1170`, `:724`, `:162`, `:166`,
   `:92`, `:101`, `:109`, `:105`, `:97`).
-- `M21.N23` kept: `FusionGrid`: `DataSource<TRow>()` and `Page<TRow>()` (`dataSource`, CS0111), `Refresh`, the paging,
+- `M21.N23` kept: `FusionGrid`: `DataSource<TRow>()` and `DataSourceDataResult<TRow>()`, a `FusionGridDataResult<TRow>` of a remote
+  page's result and count, `Refresh`, the paging,
   sorting, filtering, searching and grouping methods, the column methods (`ShowColumns` and `HideColumns` by field,
   `AutoFitColumns` with and without a field, `ReorderColumns`, `GetColumnByField` returning a `FusionGrid.Column`,
   `GetColumnIndexByField`, `ReorderColumnByIndex`, `GetVisibleColumns` returning live `Column` objects,
@@ -327,9 +330,10 @@ Each name is gate 2's; each door is the capability it carries.
   (M21.X321 and M21.X322, `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3036`, `:3391`, `:3985`,
   `@syncfusion/ej2-grids/src/grid/base/interface.d.ts:1019`, `:1026`), editing (`AddRecord` with and without an index, `UpdateRow`,
   `SetRowData`, `SetCellValue`, `EditCell`, `UpdateCell`, `SaveCell`, `GetBatchChanges<TRow>()` returning a
-  `FusionGrid.BatchChanges<TRow>`, `StartEdit`, `EndEdit`, `CloseEdit`, `DeleteRecord`), `ExcelExport`, `CsvExport` and
-  `PdfExport` as `MethodAsync`, and `Print`; ten events and their payloads, nested in `FusionGrid` under EJ2's names;
-  `FusionGrid.SortDirection` and `FusionGrid.FilterOperator` with System.Text.Json's string enum converter; the render
+  `FusionGridBatchChanges<TRow>`, `StartEdit`, `EndEdit`, `CloseEdit`, `DeleteRecord`), `ExcelExport`, `CsvExport` and
+  `PdfExport` as `MethodAsync`, and `Print`; every event EJ2 declares on it, with the payload EJ2 types or the probe saw,
+  nested in `FusionGrid` under EJ2's names, and `FusionGrid.coverage.tsv` names each member left without a door and why;
+  `FusionGridSortDirection` and `FusionGridFilterOperator` with System.Text.Json's string enum converter; the render
   helper `Html.FusionGrid(plan, id, build => ..)` and `Html.FusionGrid(plan, id, rows, build => ..)`, which hands EJ2
   the rows by M21.D1; `FusionGridColumns.Of<TRow>().Field(..)`; `FusionGridEditTemplates` and its dialog form; and
   the planned projection of a validator into column rules (N16.2, the five open validator cases). It replaces main's
@@ -376,7 +380,7 @@ Each name is gate 2's; each door is the capability it carries.
   `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3391`, `@syncfusion/ej2-grids/src/grid/actions/selection.js:1106`).
   On the visit register, `ClearSortingAsync`, `FilterByColumnAsync` on a text field, `ClearFilteringAsync`,
   `GroupColumnAsync`, `UngroupColumnAsync` and `ClearGroupingAsync` await EJ2's Promise before the next read
-  (D11.3). `GetFilteredLocalRecords<TRow>()` reads the synchronous array for an ungrouped local source, across
+  (D11.3). `GetFilteredRecords<TRow>()` awaits what EJ2 answers (`MethodAsync`): the array of an ungrouped local source, across
   pages. With neither a filter nor a search EJ2 returns an empty array. Grouped queries can yield group objects
   and the remote DataManager path can return a Promise. The seven vendor members are in
   `@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3273`, `:3321`, `:3341`, `:3891`, `:3945`, `:3924` and `:4090`.

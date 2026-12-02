@@ -1,6 +1,7 @@
 export function describe(value, depth, seeded, key = "") {
   const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
-  const plain = (item) => { try { return JSON.parse(JSON.stringify(item)); } catch { return undefined; } };
+  const shape = (item) => item !== null && typeof item === "object" && !Array.isArray(item) ? Object.keys(item).sort().join("|") : undefined;
+  const isRow = (item) => shape(item) !== undefined && seeded.rows.some((row) => shape(row) === shape(item));
   if (value === null) return { type: "null" };
   if (value === undefined) return { type: "undefined" };
   if (typeof value === "function") return { type: "function" };
@@ -13,11 +14,11 @@ export function describe(value, depth, seeded, key = "") {
   if (Array.isArray(value)) {
     if (value.length === 0) return { type: "empty" };
     if (value.every((item) => typeof Element !== "undefined" && item instanceof Element)) return { type: "elements" };
-    if (value.length > 0 && value.every((item) => seeded.rows.some((row) => same(plain(item), row)))) return { type: "rows" };
+    if (value.every(isRow)) return { type: "rows" };
     if (held) return { type: "value" };
     return { type: "array" };
   }
-  if (seeded.rows.some((row) => same(plain(value), row))) return { type: "row" };
+  if (isRow(value)) return { type: "row" };
   if (depth >= 2) return { type: "object" };
   const members = {};
   for (const name of Object.keys(value)) members[name] = describe(value[name], depth + 1, seeded, name);

@@ -152,7 +152,8 @@ export function generate(model, config, probe = emptyProbe()) {
     }
     const found = branches(context, value.parts, member.name, { alias: alias(documented.typeText), owner: owner.mirror });
     const seen = (probe.members.get(owner.module + "|" + owner.mirror) ?? []).find((other) => other.name === member.name);
-    if (seen && owner !== root && (["row", "rows", "value"].includes(seen.observed) || found.length !== 1 || found.every((branch) => branch.kind === "weak" || branch.kind === "row" || branch.kind === "rows"))) return declareSeen({ ...seen, optional: member.optional }, owner);
+    const confirmsUnion = found.length > 1 && seen?.observed.startsWith("mixed:");
+    if (seen && owner !== root && (["row", "rows", "value"].includes(seen.observed) || (found.length !== 1 && !confirmsUnion) || found.every((branch) => branch.kind === "weak" || branch.kind === "row" || branch.kind === "rows"))) return declareSeen({ ...seen, optional: member.optional }, owner);
     const kind = member.kind === "readonly" ? "ReadOnly" : member.kind === "writeonly" ? "WriteOnly" : "Property";
     const takesNull = owner === root && probe.takesNull.has(config.root.module + "|" + config.root.name + "|" + member.name);
     const nullable = member.readsNull || model.defaultNull.has(member.id) || takesNull;

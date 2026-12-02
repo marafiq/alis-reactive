@@ -15,6 +15,7 @@ for (const framework of ["net48", "net10.0"]) {
 }
 execFileSync("dotnet", ["format", "analyzers", path.join(fusion, "Alis.Reactive.Fusion.csproj"), "--diagnostics", "RS0016", "--severity", "error", "--no-restore"], { stdio: ["ignore", "inherit", "inherit"] });
 const written = readFileSync(file("net48"), "utf8").split("\n");
+if (!written.some((line) => owned.test(line))) throw new Error(slice + ": dotnet format wrote no public API line, so the analyzers did not run; restore with dotnet restore Alis.Reactive.slnx --locked-mode and run this again");
 const target = readFileSync(file("net10.0"), "utf8").split("\n");
 for (const [index, line] of written.entries()) {
   if (!owned.test(line) || target.includes(line)) continue;
