@@ -1625,7 +1625,7 @@
     },
     "module_cites": {
       "counts": {
-        "cites": 1150,
+        "cites": 1152,
         "unresolved": 0
       },
       "detail": "every cite a module.md makes resolves at the SHA it names, or at HEAD, the redesign or main, and a package's in the installed node_modules",
@@ -1686,8 +1686,8 @@
         "unaccepted": 0,
         "unrefused": 0
       },
-      "detail": "276 refused plants caught and 89 accepted plants kept green; 39 of 39 checks proven both ways; check.py and its plants unchanged since that run",
-      "digest": "a845c3e4c8608337d21f9e9596f0c59bd5217970adbbc96122dbd998bc04703c",
+      "detail": "276 refused plants caught and 89 accepted plants kept green; 39 of 39 checks proven both ways",
+      "digest": "dfad5d287841e2cf60d2fce40c07f942a928dc90fd9d09a80cf8699806e9a21c",
       "pass": true
     },
     "probes": {
@@ -4755,7 +4755,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "23febfc8d634b90d79a44894cd1d794d1255d2d7",
+  "read_at_head": "369d037a9dac26d002de27f9a2c1827b9fbf87da",
   "step": {
     "failing": [],
     "name": "End of session",
