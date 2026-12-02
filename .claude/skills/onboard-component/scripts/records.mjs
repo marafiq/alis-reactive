@@ -1,4 +1,4 @@
-import { ROWS, pascal, summary } from "./rules.mjs";
+import { ROWS, identifier, pascal, summary } from "./rules.mjs";
 import { branches, modulePascal, shape } from "./shapes.mjs";
 import { holdsOf, membersOf } from "./table.mjs";
 
@@ -26,6 +26,7 @@ export function recordWriter(model, config, context, rootId, alias) {
     for (const member of membersOf(model, ref)) {
       const documented = model.documented.get(member.id) ?? {};
       if (documented.hidden || documented.deprecated) continue;
+      if (!identifier(member.name)) { if (member.optional) continue; plain = false; break; }
       if (member.kind === "method" || member.callable) { plain = false; break; }
       const parts = shape(model, holdsOf(model, member.id, "read"), rootId).parts;
       const found = branches(context, parts, member.name, { alias: alias(documented.typeText), owner: type.name });

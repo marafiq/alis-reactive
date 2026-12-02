@@ -1,5 +1,5 @@
 import { holdsOf, membersOf, parametersOf, signaturesOf, typeId } from "./table.mjs";
-import { camel, csName, ELEMENT_MEMBERS, enumMember, EVENT_MEMBERS, FIELDS, identifier, integer, parameter, pascal, PLUMBING, product, RESERVED, ROWS, HIDDEN_LIVE, SHARED_REASON, summary, TEMPLATE_ARGUMENTS, xml } from "./rules.mjs";
+import { camel, csName, ELEMENT_MEMBERS, enumMember, EVENT_MEMBERS, FIELDS, identifier, integer, parameter, pascal, PLUMBING, product, RESERVED, ROWS, HIDDEN_LIVE, SHARED_REASON, TWIN, summary, TEMPLATE_ARGUMENTS, xml } from "./rules.mjs";
 import { branches, isTemplate, modulePascal, shape, sharedOnly, untypedFunction, usableValue } from "./shapes.mjs";
 import { recordWriter } from "./records.mjs";
 import { emptyProbe } from "./observed.mjs";
@@ -75,8 +75,9 @@ export function generate(model, config, probe = emptyProbe()) {
   const queue = [];
   const nested = (ref, depth, wanted, only) => {
     if (classes.has(ref)) return classes.get(ref).name;
+    if (twin(ref)) return null;
     const type = model.types.get(ref);
-    const base = wanted ?? type.name.replace(/#[0-9]+$/, "");
+    const base = wanted ?? pascal(type.name.replace(/#[0-9]+$/, ""));
     const name = className([base, base + "Object", modulePascal(type.module) + base, modulePascal(type.module) + base + "Object"]);
     const entry = { name, ref, module: type.module, mirror: type.name, depth, members: [], doc: model.documented.get(ref)?.text, probed: false, only };
     classes.set(ref, entry);
@@ -91,6 +92,7 @@ export function generate(model, config, probe = emptyProbe()) {
     queue.push(entry);
     return entry.name;
   };
+  const twin = (ref) => { const type = model.types.get(ref); return type !== undefined && (model.names.get(type.module + "|" + type.name) ?? []).length > 1; };
   const hiddenLive = (ref) => model.documented.get(ref)?.hidden === true && membersOf(model, ref).some((member) => {
     const documented = model.documented.get(member.id) ?? {};
     return !documented.hidden && !documented.deprecated && (member.kind === "method" || member.callable);
@@ -118,6 +120,12 @@ export function generate(model, config, probe = emptyProbe()) {
     const names = new Set();
     for (const member of membersOf(model, entry.ref)) { if (entry.only && !entry.only.includes(member.name)) continue; names.add(member.name); entry.members.push(...declare(member, entry, entry.depth + 1)); }
     if (!entry.only) for (const seen of probe.members.get(entry.module + "|" + entry.mirror) ?? []) if (!names.has(seen.name)) entry.members.push(...declareSeen(seen, entry));
+  }
+  if (config.input) {
+    const rows = coverage.filter((row) => row[0] === config.slice);
+    const held = rows.filter((row) => row[1] === config.input.value);
+    if (!held.some((row) => row[2] === "door" && /^(Property|ReadOnly|LiveObjects)</.test(row[3]))) throw new Error("input names " + config.input.value + ", which has no readable door on " + config.slice + (held.length === 0 ? ": no member of that name" : ": " + held.map((row) => row[3]).join("; ")));
+    if (!rows.some((row) => row[1] === config.input.committedBy && row[2] === "door" && /^Event(<|$)/.test(row[3]))) throw new Error("input names the event " + config.input.committedBy + ", which " + config.slice + " has no event door for");
   }
   for (const name of valueTyped) throw new Error("valueTyped names " + name + ", which no member of " + config.slice + " holds");
   for (const section of Object.keys(used)) for (const key of Object.keys(config[section] ?? {})) if (!used[section].has(key)) throw new Error(section + " names " + key + ", which no " + (section === "arguments" ? "member" : "method") + " of " + config.slice + " takes");
@@ -179,16 +187,17 @@ export function generate(model, config, probe = emptyProbe()) {
     const confirmsUnion = found.length > 1 && seen?.observed.startsWith("mixed:");
     const rowOrRows = ROWS.has(member.name) && found.length === 2 && found.some((branch) => branch.kind === "row") && found.some((branch) => branch.kind === "rows");
     const pair = twoForms(found);
-    if (seen && owner !== root && !rowOrRows && pair === null && (["row", "rows", "value"].includes(seen.observed) || (found.length !== 1 && !confirmsUnion) || found.every((branch) => branch.kind === "weak" || branch.kind === "row" || branch.kind === "rows"))) return declareSeen({ ...seen, optional: member.optional }, owner);
+    const inputUnion = owner === root && config.input?.value === member.name && found.length > 1 && found.every((branch) => branch.kind === "value");
+    if (seen && (owner !== root || inputUnion) && !rowOrRows && pair === null && (["row", "rows", "value"].includes(seen.observed) || (found.length !== 1 && !confirmsUnion) || found.every((branch) => branch.kind === "weak" || branch.kind === "row" || branch.kind === "rows"))) return declareSeen({ ...seen, optional: member.optional, refusesNull: !member.writesNull }, owner);
     const kind = member.kind === "readonly" ? "ReadOnly" : member.kind === "writeonly" ? "WriteOnly" : "Property";
     const takesNull = owner === root && probe.takesNull.has(config.root.module + "|" + config.root.name + "|" + member.name);
-    const nullable = member.readsNull || model.defaultNull.has(member.id) || takesNull;
+    const nullable = member.readsNull || model.defaultNull.has(member.id) || takesNull || seen?.readsNull === true;
     const access = nullable && !member.writesNull && !takesNull && kind === "Property" ? "ReadOnly" : kind;
     if (rowOrRows) {
       const row = "TRow" + (nullable ? "?" : "");
       const list = { ...member, cs: cs + "Rows" };
       return [
-        ...door(member, owner, "public " + kind + "<" + row + "> " + cs + "<TRow>() => " + kind + "<" + row + ">(" + flags(member).join(", ") + ");", doc),
+        ...door(member, owner, "public " + access + "<" + row + "> " + cs + "<TRow>() => " + access + "<" + row + ">(" + flags(member).join(", ") + ");", doc),
         ...door(list, owner, "public " + kind + "<IReadOnlyList<TRow>> " + list.cs + "<TRow>() => " + kind + "<IReadOnlyList<TRow>>(" + flags(list).join(", ") + ");", doc),
       ];
     }
@@ -229,7 +238,8 @@ export function generate(model, config, probe = emptyProbe()) {
       }
       case "row": case "rows": {
         const type = branch.kind === "rows" ? "IReadOnlyList<TRow>" : "TRow" + (nullable ? "?" : "");
-        return door(member, owner, "public " + kind + "<" + type + "> " + cs + "<TRow>() => " + kind + "<" + type + ">(" + flags(member).join(", ") + ");", doc);
+        const rowKind = branch.kind === "row" ? access : kind;
+        return door(member, owner, "public " + rowKind + "<" + type + "> " + cs + "<TRow>() => " + rowKind + "<" + type + ">(" + flags(member).join(", ") + ");", doc);
       }
       case "object": case "objects": case "element": case "elements": {
         const mapped = keyed("arguments", model.types.get(branch.ref)?.name);
@@ -237,6 +247,7 @@ export function generate(model, config, probe = emptyProbe()) {
         if (member.kind === "writeonly") return skip(member, owner, "a write-only object");
         if (hiddenLive(branch.ref)) return skip(member, owner, HIDDEN_LIVE);
         const name = branch.kind.startsWith("element") ? nested(branch.ref, depth, null, ELEMENT_MEMBERS) : nested(branch.ref, depth, null, branch.dom);
+        if (name === null) return skip(member, owner, TWIN);
         const extra = nullable ? ["nullable: true"] : [];
         return branch.kind === "object" || branch.kind === "element"
           ? door(member, owner, "public " + name + " " + cs + " => LiveObject<" + name + ">(" + flags(member, extra).join(", ") + ");", doc)
@@ -282,6 +293,7 @@ export function generate(model, config, probe = emptyProbe()) {
     const holds = first ? holdsOf(model, first.id, "value") : [];
     const answer = branches(context, shape(model, holdsOf(model, signature.id, "returns"), rootId).parts, "");
     const mirror = config.root.name + "." + member.name;
+    if (first && branches(context, shape(model, holds, rootId).parts, "").some((branch) => branch.kind === "object" && twin(branch.ref))) return skip(member, owner, "its payload is " + TWIN);
     const args = positional(member, cs + "EventArgs", false)?.name ?? (first ? payload(holds, mirror, cs + "EventArgs", depth) : null);
     if (answer.length === 0) {
       if (first && args === null && probe.unraised.has(member.name)) return skip(member, owner, "the probe's gestures did not raise it");
@@ -368,6 +380,7 @@ export function generate(model, config, probe = emptyProbe()) {
           } else if (["object", "objects", "element", "elements"].includes(returnedBranch.kind)) {
             if (hiddenLive(returnedBranch.ref)) { coverage.push([owner.name, member.name, "skip", "returns " + HIDDEN_LIVE]); continue; }
             const name = returnedBranch.kind.startsWith("element") ? nested(returnedBranch.ref, depth, null, ELEMENT_MEMBERS) : nested(returnedBranch.ref, depth, null, returnedBranch.dom);
+            if (name === null) { coverage.push([owner.name, member.name, "skip", "returns " + TWIN]); continue; }
             const extra = signature.readsNull ? ["nullable: true"] : [];
             if (returnedBranch.kind === "object" && probe.fluent.has(owner.module + "|" + owner.mirror + "|" + member.name)) line = "public MethodResult<" + name + "> " + head + " => Method<" + name + ">(" + [...call, ...flags(member)].join(", ") + ");";
             else line = returnedBranch.kind === "object" || returnedBranch.kind === "element"
@@ -386,8 +399,8 @@ export function generate(model, config, probe = emptyProbe()) {
     if (!identifier(seen.name)) return skip(seen, owner, "not a C# identifier");
     const cs = csName(seen, owner);
     const doc = "Gets " + xml(seen.name) + ", which EJ2 passes here at run time (seen by the probe).";
-    const member = { ...seen, writesNull: seen.readsNull };
-    const kind = seen.kind === "readonly" ? "ReadOnly" : "Property";
+    const member = { ...seen, writesNull: seen.readsNull && seen.refusesNull !== true };
+    const kind = seen.kind === "readonly" || (seen.readsNull && seen.refusesNull === true) ? "ReadOnly" : "Property";
     if (seen.callable) return door(member, owner, "public void " + cs + "() => Method(" + flags(member).join(", ") + ");", doc);
     const nullable = seen.readsNull ? "?" : "";
     switch (seen.observed) {

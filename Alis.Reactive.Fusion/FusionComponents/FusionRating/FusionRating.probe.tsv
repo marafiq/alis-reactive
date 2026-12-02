@@ -1,9 +1,9 @@
 probe	1
-observed	beforeItemRender	5
+observed	beforeItemRender	10
 argument	beforeItemRender	0	object	false
-observed	onItemHover	2
+observed	onItemHover	4
 argument	onItemHover	0	object	false
-observed	valueChanged	1
+observed	valueChanged	2
 argument	valueChanged	0	object	false
 observed	emptyTemplate	5
 argument	emptyTemplate	0	object	false
@@ -43,3 +43,4 @@ type	@syncfusion/ej2-inputs	Rating.labelTemplate
 member	@syncfusion/ej2-inputs	Rating.labelTemplate	value	property	false	false	false	number
 type	@syncfusion/ej2-inputs	Rating.tooltipTemplate
 member	@syncfusion/ej2-inputs	Rating.tooltipTemplate	value	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Rating	value	property	false	false	false	number

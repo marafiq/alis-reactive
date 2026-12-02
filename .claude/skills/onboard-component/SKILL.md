@@ -71,7 +71,7 @@ return their receiver, is stated once for every slice in `CONSTRUCT` of `scripts
 | `summary` | the declaration's one sentence for IntelliSense | the build |
 | `html` | the probe page's markup, holding the element with the id "subject" that EJ2 renders into | the probe page |
 | `generic` | `"TValue"` when the component's value has the caller's type | the build |
-| `input` | the member a request sends and the event that commits it | the build |
+| `input` | the member a request sends and the event that commits it; for a component with no generic value the probe reads the value, runs the shared gestures again with no starting value, and clears the value in code where EJ2 lets a page write null to it | the build stops unless the member has a door `ComponentInput.Of` takes, a readable value or a list of objects, and the event a door |
 | `inject` | EJ2 modules the class needs, as `"grids.Page"` | the probe page |
 | `options` | the probe page's options; rows in `dataSource` let the probe recognize a row | the probe |
 | `gestures` | per event or template name, a real gesture that raises it, a function of the page and the probe on the shared page, or `{ options, inject, act }` on a page of its own whose options and modules join the input's; `probe.seen("printComplete")` waits until EJ2 raised that event | the probe |
@@ -79,7 +79,7 @@ return their receiver, is stated once for every slice in `CONSTRUCT` of `scripts
 | `arguments` | an EJ2 options type mapped to a landed data class, as `FieldSettingsModel` | the build |
 | `valueTyped` | members that hold a value of the component's value type, as a numeric box's `min` and `max` | the build |
 | `takesNull` | members EJ2 resets with null although its types refuse null | the probe writes null |
-| `returns` | a method EJ2 types as returning `Object`, with the EJ2 type it answers | the probe calls it on every page it opens |
+| `returns` | a method EJ2 types as returning `Object` or a union, with the EJ2 type it answers | the probe calls it on every page it opens |
 | `literals` | a string parameter's closed values, C# name to EJ2 value, and the EJ2 table they come from | the probe reads the table |
 | `fixed` | a trailing parameter the door always sends, as `HideColumns` sends "field" to name a column by its field | the browser tests |
 

@@ -765,7 +765,7 @@ CellSelectEventArgs	cells	door	LiveObjects<ElementObject>
 CellSelectEventArgs	currentCell	door	LiveObject<ElementObject>
 CellSelectEventArgs	data	door	Property<TRow>
 CellSelectEventArgs	previousRowCell	door	LiveObject<ElementObject>
-CellSelectEventArgs	previousRowCellIndex	door	Property<int>
+CellSelectEventArgs	previousRowCellIndex	door	ReadOnly<int?>
 CellSelectEventArgs	foreignKeyData	door	LiveObject<CellSelectEventArgsForeignKeyData>
 CellSelectEventArgs	name	door	Property<string>
 CellSelectEventArgs	selectedRowCellIndex	skip	the probe saw array
@@ -778,7 +778,7 @@ CellSelectingEventArgs	data	door	Property<TRow>
 CellSelectingEventArgs	isCtrlPressed	door	Property<bool>
 CellSelectingEventArgs	isShiftPressed	door	Property<bool>
 CellSelectingEventArgs	previousRowCell	door	LiveObject<ElementObject>
-CellSelectingEventArgs	previousRowCellIndex	door	Property<int>
+CellSelectingEventArgs	previousRowCellIndex	door	ReadOnly<int?>
 CellSelectingEventArgs	foreignKeyData	door	LiveObject<CellSelectingEventArgsForeignKeyData>
 CellSelectingEventArgs	name	door	Property<string>
 CheckBoxChangeEventArgs	cancel	door	Property<bool>
@@ -1028,7 +1028,7 @@ ColumnSelectEventArgs	columnIndexes	door	Property<IReadOnlyList<int>>
 ColumnSelectEventArgs	headerCell	door	LiveObject<ElementObject>
 ColumnSelectEventArgs	headerCell	door	LiveObjects<ElementObject>
 ColumnSelectEventArgs	isInteracted	door	Property<bool>
-ColumnSelectEventArgs	previousColumnIndex	door	Property<int>
+ColumnSelectEventArgs	previousColumnIndex	door	ReadOnly<int?>
 ColumnSelectEventArgs	target	door	LiveObject<ElementObject>
 ColumnSelectEventArgs	name	door	Property<string>
 ColumnSelectingEventArgs	cancel	door	Property<bool>
@@ -1040,7 +1040,7 @@ ColumnSelectingEventArgs	headerCell	door	LiveObjects<ElementObject>
 ColumnSelectingEventArgs	isCtrlPressed	door	Property<bool>
 ColumnSelectingEventArgs	isInteracted	door	Property<bool>
 ColumnSelectingEventArgs	isShiftPressed	door	Property<bool>
-ColumnSelectingEventArgs	previousColumnIndex	door	Property<int>
+ColumnSelectingEventArgs	previousColumnIndex	door	ReadOnly<int?>
 ColumnSelectingEventArgs	target	door	LiveObject<ElementObject>
 ColumnSelectingEventArgs	name	door	Property<string>
 CommandClickEventArgs	cancel	door	Property<bool>
@@ -1613,7 +1613,7 @@ QueryCellInfoEventArgs	colSpan	door	Property<double>
 QueryCellInfoEventArgs	column	door	LiveObject<Column>
 QueryCellInfoEventArgs	data	door	Property<TRow>
 QueryCellInfoEventArgs	foreignKeyData	skip	the probe saw mixed:array|boolean
-QueryCellInfoEventArgs	requestType	door	Property<string>
+QueryCellInfoEventArgs	requestType	door	ReadOnly<string?>
 QueryCellInfoEventArgs	rowSpan	door	Property<double>
 QueryCellInfoEventArgs	name	door	Property<string>
 RecordClickEventArgs	cell	door	LiveObject<ElementObject>
@@ -1653,9 +1653,9 @@ ResizeArgs	name	door	Property<string>
 RowDataBoundEventArgs	data	door	Property<TRow>
 RowDataBoundEventArgs	isSelectable	door	Property<bool>
 RowDataBoundEventArgs	row	door	LiveObject<ElementObject>
-RowDataBoundEventArgs	rowHeight	door	Property<double>
+RowDataBoundEventArgs	rowHeight	door	ReadOnly<double?>
 RowDataBoundEventArgs	name	door	Property<string>
-RowDeselectEventArgs	data	door	Property<TRow>
+RowDeselectEventArgs	data	door	ReadOnly<TRow?>
 RowDeselectEventArgs	data	door	Property<IReadOnlyList<TRow>>
 RowDeselectEventArgs	foreignKeyData	skip	the probe saw mixed:array|object
 RowDeselectEventArgs	isHeaderCheckboxClicked	door	Property<bool>
@@ -1667,7 +1667,7 @@ RowDeselectEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
 RowDeselectEventArgs	target	door	LiveObject<ElementObject>
 RowDeselectEventArgs	name	door	Property<string>
 RowDeselectingEventArgs	cancel	door	Property<bool>
-RowDeselectingEventArgs	data	door	Property<TRow>
+RowDeselectingEventArgs	data	door	ReadOnly<TRow?>
 RowDeselectingEventArgs	data	door	Property<IReadOnlyList<TRow>>
 RowDeselectingEventArgs	foreignKeyData	skip	the probe saw mixed:array|object
 RowDeselectingEventArgs	isHeaderCheckboxClicked	door	Property<bool>
@@ -1697,7 +1697,7 @@ RowSelectEventArgs	foreignKeyData	door	LiveObject<RowSelectEventArgsForeignKeyDa
 RowSelectEventArgs	isHeaderCheckboxClicked	door	Property<bool>
 RowSelectEventArgs	isInteracted	door	Property<bool>
 RowSelectEventArgs	previousRow	door	LiveObject<ElementObject>
-RowSelectEventArgs	previousRowIndex	door	Property<int>
+RowSelectEventArgs	previousRowIndex	door	ReadOnly<int?>
 RowSelectEventArgs	row	door	LiveObject<ElementObject>
 RowSelectEventArgs	row	door	LiveObjects<ElementObject>
 RowSelectEventArgs	rowIndex	door	Property<int>
@@ -1715,7 +1715,7 @@ RowSelectingEventArgs	isHeaderCheckboxClicked	door	Property<bool>
 RowSelectingEventArgs	isInteracted	door	Property<bool>
 RowSelectingEventArgs	isShiftPressed	door	Property<bool>
 RowSelectingEventArgs	previousRow	door	LiveObject<ElementObject>
-RowSelectingEventArgs	previousRowIndex	door	Property<int>
+RowSelectingEventArgs	previousRowIndex	door	ReadOnly<int?>
 RowSelectingEventArgs	row	door	LiveObject<ElementObject>
 RowSelectingEventArgs	row	door	LiveObjects<ElementObject>
 RowSelectingEventArgs	rowIndex	door	Property<int>

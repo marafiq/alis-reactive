@@ -2297,10 +2297,10 @@ public sealed class FusionGrid : FusionComponent
         public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
 
         /// <summary>Defines the previously selected cell element.</summary>
-        public ElementObject PreviousRowCell => LiveObject<ElementObject>(optional: true);
+        public ElementObject PreviousRowCell => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Defines the previously selected cell index.</summary>
-        public Property<int> PreviousRowCellIndex => Property<int>(optional: true);
+        public ReadOnly<int?> PreviousRowCellIndex => ReadOnly<int?>(optional: true);
 
         /// <summary>Gets foreignKeyData, which EJ2 passes here at run time (seen by the probe).</summary>
         public CellSelectEventArgsForeignKeyData ForeignKeyData => LiveObject<CellSelectEventArgsForeignKeyData>();
@@ -2338,10 +2338,10 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> IsShiftPressed => Property<bool>(optional: true);
 
         /// <summary>Defines the previously selected cell element.</summary>
-        public ElementObject PreviousRowCell => LiveObject<ElementObject>(optional: true);
+        public ElementObject PreviousRowCell => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Defines the previously selected cell index.</summary>
-        public Property<int> PreviousRowCellIndex => Property<int>(optional: true);
+        public ReadOnly<int?> PreviousRowCellIndex => ReadOnly<int?>(optional: true);
 
         /// <summary>Gets foreignKeyData, which EJ2 passes here at run time (seen by the probe).</summary>
         public CellSelectingEventArgsForeignKeyData ForeignKeyData => LiveObject<CellSelectingEventArgsForeignKeyData>();
@@ -3049,7 +3049,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Mirrors EJ2's parentItem.</summary>
-        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
+        public MenuItemModel ParentItem => LiveObject<MenuItemModel>(nullable: true);
 
         /// <summary>Mirrors EJ2's showSubMenuOn.</summary>
         public Property<FusionGridMenuOpenType> ShowSubMenuOn => Property<FusionGridMenuOpenType>(optional: true);
@@ -3110,7 +3110,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> IsInteracted => Property<bool>(optional: true);
 
         /// <summary>Defines the previously selected column index.</summary>
-        public Property<int> PreviousColumnIndex => Property<int>(optional: true);
+        public ReadOnly<int?> PreviousColumnIndex => ReadOnly<int?>(optional: true);
 
         /// <summary>Defines the target element for column selection.</summary>
         public ElementObject Target => LiveObject<ElementObject>(optional: true);
@@ -3151,7 +3151,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> IsShiftPressed => Property<bool>(optional: true);
 
         /// <summary>Defines the previously selected column index.</summary>
-        public Property<int> PreviousColumnIndex => Property<int>(optional: true);
+        public ReadOnly<int?> PreviousColumnIndex => ReadOnly<int?>(optional: true);
 
         /// <summary>Defines the target element for column selection.</summary>
         public ElementObject Target => LiveObject<ElementObject>(optional: true);
@@ -3238,7 +3238,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Mirrors EJ2's parentItem.</summary>
-        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
+        public MenuItemModel ParentItem => LiveObject<MenuItemModel>(nullable: true);
 
         /// <summary>Mirrors EJ2's rowInfo.</summary>
         public RowInfo RowInfo => LiveObject<RowInfo>(optional: true);
@@ -3582,7 +3582,7 @@ public sealed class FusionGrid : FusionComponent
         public GridModel ChildGrid => LiveObject<GridModel>(optional: true);
 
         /// <summary>Defines the detail row element.</summary>
-        public ElementObject DetailRow => LiveObject<ElementObject>(optional: true);
+        public ElementObject DetailRow => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Gets event, which EJ2 passes here at run time (seen by the probe).</summary>
         public PointerEvent EventValue => LiveObject<PointerEvent>(name: "event", optional: true);
@@ -3849,7 +3849,7 @@ public sealed class FusionGrid : FusionComponent
         public Image Image => LiveObject<Image>(optional: true);
 
         /// <summary>Defines the style of the current cell.</summary>
-        public ExcelStyle Style => LiveObject<ExcelStyle>(optional: true);
+        public ExcelStyle Style => LiveObject<ExcelStyle>(optional: true, nullable: true);
 
         /// <summary>Defines the value of the current cell.</summary>
         public WriteOnly<bool> ValueBoolean => WriteOnly<bool>(name: "value", optional: true);
@@ -3906,7 +3906,7 @@ public sealed class FusionGrid : FusionComponent
         public ExportGroupCaptionEventArgsData Data => LiveObject<ExportGroupCaptionEventArgsData>(optional: true);
 
         /// <summary>Defines the style of the grouped cell.</summary>
-        public PdfStyle Style => LiveObject<PdfStyle>(optional: true);
+        public PdfStyle Style => LiveObject<PdfStyle>(optional: true, nullable: true);
 
         /// <summary>Defines the export type.</summary>
         public Property<string> Type => Property<string>(optional: true);
@@ -4631,7 +4631,7 @@ public sealed class FusionGrid : FusionComponent
         public Hyperlink HyperLink => LiveObject<Hyperlink>(optional: true);
 
         /// <summary>Defines the style of the current cell.</summary>
-        public PdfStyle Style => LiveObject<PdfStyle>(optional: true);
+        public PdfStyle Style => LiveObject<PdfStyle>(optional: true, nullable: true);
 
         /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Value => Property<string>(optional: true);
@@ -4892,7 +4892,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
 
         /// <summary>Defines the current action.</summary>
-        public Property<string> RequestType => Property<string>(optional: true);
+        public ReadOnly<string?> RequestType => ReadOnly<string?>(optional: true);
 
         /// <summary>Defines the no.</summary>
         public Property<double> RowSpan => Property<double>(optional: true);
@@ -5021,7 +5021,7 @@ public sealed class FusionGrid : FusionComponent
         public ElementObject Row => LiveObject<ElementObject>(optional: true);
 
         /// <summary>Defines the row height.</summary>
-        public Property<double> RowHeight => Property<double>(optional: true);
+        public ReadOnly<double?> RowHeight => ReadOnly<double?>(optional: true);
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
@@ -5032,7 +5032,7 @@ public sealed class FusionGrid : FusionComponent
     public sealed class RowDeselectEventArgs : JsObject
     {
         /// <summary>Defines the current selected/deselected row data.</summary>
-        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+        public ReadOnly<TRow?> Data<TRow>() => ReadOnly<TRow?>(optional: true);
 
         /// <summary>Defines the current selected/deselected row data.</summary>
         public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
@@ -5044,10 +5044,10 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> IsInteracted => Property<bool>(optional: true);
 
         /// <summary>Defines the selected/deselected row.</summary>
-        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+        public ElementObject Row => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Defines the selected/deselected row.</summary>
-        public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true);
+        public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true, nullable: true);
 
         /// <summary>Defines the selected/deselected row index.</summary>
         public Property<int> RowIndex => Property<int>(optional: true);
@@ -5056,7 +5056,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<IReadOnlyList<int>> RowIndexes => Property<IReadOnlyList<int>>(optional: true);
 
         /// <summary>Defines the target element for row deselect.</summary>
-        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+        public ElementObject Target => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
@@ -5070,7 +5070,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>Defines the current selected/deselected row data.</summary>
-        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+        public ReadOnly<TRow?> Data<TRow>() => ReadOnly<TRow?>(optional: true);
 
         /// <summary>Defines the current selected/deselected row data.</summary>
         public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
@@ -5082,10 +5082,10 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> IsInteracted => Property<bool>(optional: true);
 
         /// <summary>Defines the selected/deselected row.</summary>
-        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+        public ElementObject Row => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Defines the selected/deselected row.</summary>
-        public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true);
+        public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true, nullable: true);
 
         /// <summary>Defines the selected/deselected row index.</summary>
         public Property<int> RowIndex => Property<int>(optional: true);
@@ -5094,7 +5094,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<IReadOnlyList<int>> RowIndexes => Property<IReadOnlyList<int>>(optional: true);
 
         /// <summary>Defines the target element for row deselect.</summary>
-        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+        public ElementObject Target => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
@@ -5166,10 +5166,10 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> IsInteracted => Property<bool>(optional: true);
 
         /// <summary>Defines the previously selected row.</summary>
-        public ElementObject PreviousRow => LiveObject<ElementObject>(optional: true);
+        public ElementObject PreviousRow => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Defines the previously selected row index.</summary>
-        public Property<int> PreviousRowIndex => Property<int>(optional: true);
+        public ReadOnly<int?> PreviousRowIndex => ReadOnly<int?>(optional: true);
 
         /// <summary>Defines the selected/deselected row.</summary>
         public ElementObject Row => LiveObject<ElementObject>(optional: true);
@@ -5184,7 +5184,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<IReadOnlyList<int>> RowIndexes => Property<IReadOnlyList<int>>(optional: true);
 
         /// <summary>Defines the target element for selection.</summary>
-        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+        public ElementObject Target => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Gets isHeaderCheckBoxClicked, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> IsHeaderCheckBoxClicked => Property<bool>(optional: true);
@@ -5222,10 +5222,10 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> IsShiftPressed => Property<bool>(optional: true);
 
         /// <summary>Defines the previously selected row.</summary>
-        public ElementObject PreviousRow => LiveObject<ElementObject>(optional: true);
+        public ElementObject PreviousRow => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Defines the previously selected row index.</summary>
-        public Property<int> PreviousRowIndex => Property<int>(optional: true);
+        public ReadOnly<int?> PreviousRowIndex => ReadOnly<int?>(optional: true);
 
         /// <summary>Defines the selected/deselected row.</summary>
         public ElementObject Row => LiveObject<ElementObject>(optional: true);
@@ -5240,7 +5240,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<IReadOnlyList<int>> RowIndexes => Property<IReadOnlyList<int>>(optional: true);
 
         /// <summary>Defines the target element for selection.</summary>
-        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+        public ElementObject Target => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();

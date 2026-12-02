@@ -37,6 +37,13 @@ when a line here and a test there differ. The lines under the last heading are h
 - A union of two forms is a door for each, the second named by its form: Number, Boolean, Date, List, Element, Elements, Object or Objects.
 - A nested object is mirrored at any depth, each type once.
 - A member the slice names under valueTyped holds the component's value type.
+- A record member whose EJ2 name is no C# identifier is left out, and a required one leaves its type no record.
+- A class takes its EJ2 type's name in PascalCase, and its Mirrors keeps EJ2's.
+- A type EJ2 declares twice under one name in one module gets no mirror, and a member or a payload that holds it gets no door.
+- The input names a readable door and an event door of the component, or the generator stops.
+- An input value EJ2 types as a union of scalars takes the type the probe read.
+- A member the probe saw hold null reads null, though EJ2 types it without null.
+- A row that reads null and refuses a null write is read-only, like a value.
 - A DOM element is a mirror of its DOM type holding only the closed list.
 - A member EJ2 types as a union of DOM elements is one mirror of HTMLElement holding the closed list.
 - A class name that clashes takes `Object`, then its EJ2 module, never a number.
@@ -53,7 +60,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A method EJ2 types as returning a promise uses `MethodAsync`.
 - An async return keeps values, row lists and records, and never a single untyped row.
 - A parameter that names fields takes one `Field`, never a list of strings.
-- The slice names an untyped return's EJ2 type under `returns`.
+- The slice names an untyped or a union return's EJ2 type under `returns`.
 - The slice states an enum for a string parameter under `literals`, from EJ2's own table.
 - The slice pins a trailing parameter under `fixed`, and the door no longer takes it.
 

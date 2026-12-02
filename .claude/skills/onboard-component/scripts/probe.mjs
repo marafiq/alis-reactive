@@ -23,7 +23,7 @@ const nulls = [];
 const stated = [];
 const fluent = [];
 const sample = (holds) => holds.some((hold) => hold.text === "number") ? 1 : holds.some((hold) => hold.text === "string") ? "a" : holds.some((hold) => hold.text === "boolean") ? true : undefined;
-const reached = new Set(generate(model, { ...config, slice }).classes.map((entry) => entry.module + "|" + entry.mirror));
+const reached = new Set(generate(model, { ...config, slice, input: null }).classes.map((entry) => entry.module + "|" + entry.mirror));
 const fluentChecks = Object.entries(CONSTRUCT).filter(([key]) => reached.has(key)).flatMap(([key, entry]) => {
   const [module, name] = key.split("|");
   const id = typeId(model, module, name);
@@ -63,6 +63,7 @@ async function open(subset, scene) {
     for (const module of inject) Type0.Inject(module.split(".").reduce((scope, part) => scope[part], window.ej));
     const Type = global.split(".").reduce((scope, part) => scope[part], window);
     window.probeInstance = new Type(built);
+    window.probeRead = (name) => describe(window.probeInstance[name], 0, seeded, name);
     window.probeInstance.appendTo("#subject");
   }, { inject: scene.inject, global: config.root.global, generic: config.generic, options: scene.options, watched: subset.map((entry) => ({ name: entry.member.name, template: entry.template })), describeText: describe.toString() });
   await page.evaluate(() => { for (const banner of document.querySelectorAll("body > div[style*='position: fixed']")) banner.remove(); });
@@ -93,8 +94,15 @@ async function run(subset, scene, stopWhenSeen) {
   const probe = { seen: (name) => page.waitForFunction((wanted) => !window.probeWatching.includes(wanted) || window.probeSeen.some((call) => call.name === wanted), name) };
   for (const gesture of scene.acts) {
     if (stopWhenSeen && (await page.evaluate(() => window.probeSeen.length)) > 0) break;
-    if (stopWhenSeen) { try { await gesture(page, probe); } catch { break; } } else await gesture(page, probe);
+    if (stopWhenSeen || scene.empty) { try { await gesture(page, probe); } catch { break; } } else await gesture(page, probe);
     await settle();
+  }
+  if (!stopWhenSeen && scene.reads) {
+    if (scene.clear) {
+      await page.evaluate((name) => { window.probeInstance[name] = null; window.probeInstance.dataBind(); }, config.input.value);
+      await settle();
+    }
+    reads.push(await page.evaluate((name) => window.probeRead(name), config.input.value));
   }
   const found = await page.evaluate(() => window.probeSeen);
   await page.close();
@@ -109,6 +117,14 @@ const scenes = [
   { options: config.options, inject: config.inject ?? [], acts: gestures.filter(([, gesture]) => typeof gesture === "function").map(([, gesture]) => gesture) },
   ...gestures.filter(([, gesture]) => typeof gesture !== "function").map(([, gesture]) => ({ options: { ...config.options, ...gesture.options }, inject: [...new Set([...(config.inject ?? []), ...(gesture.inject ?? [])])], acts: [gesture.act] })),
 ];
+if (config.input && config.generic !== "TValue") {
+  scenes[0].reads = true;
+  const options = Object.fromEntries(Object.entries(config.options).filter(([key]) => key !== config.input.value));
+  scenes.push({ options, inject: config.inject ?? [], acts: scenes[0].acts, reads: true, empty: true });
+  const held = membersOf(model, typeId(model, config.root.module, config.root.name)).find((member) => member.name === config.input.value);
+  if (held?.writesNull === true || (config.takesNull ?? []).includes(config.input.value)) scenes.push({ options: config.options, inject: config.inject ?? [], acts: [], reads: true, clear: true });
+}
+const reads = [];
 await check();
 const seen = [];
 for (const scene of scenes) seen.push(...await run(watched.filter((entry) => !entry.alone), scene, false));
@@ -174,6 +190,7 @@ for (const entry of watched) {
   targets.set(key, target);
 }
 for (const target of targets.values()) emit(target.module, target.mirror, target.calls, !target.named);
+if (reads.length > 0) emit(config.root.module, config.root.name, reads.map((value) => ({ type: "object", members: { [config.input.value]: value } })), false);
 for (const name of config.takesNull ?? []) {
   if (!nulls.includes(name)) throw new Error(config.root.name + "." + name + " did not keep a null the probe wrote; remove it from takesNull");
   rows.push(["takes-null", config.root.module, config.root.name, name].join("\t"));

@@ -2545,7 +2545,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectEventArgs.Data<TRow>(
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectEventArgs.ForeignKeyData.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectEventArgsForeignKeyData!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectEventArgs.PreviousRowCell.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectEventArgs.PreviousRowCellIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectEventArgs.PreviousRowCellIndex.get -> Alis.Reactive.Declarations.ReadOnly<int?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectEventArgsForeignKeyData
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectEventArgsForeignKeyData.CellSelectEventArgsForeignKeyData() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelecting.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectingEventArgs!>!
@@ -2562,7 +2562,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectingEventArgs.IsCtrlPr
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectingEventArgs.IsShiftPressed.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectingEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectingEventArgs.PreviousRowCell.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectingEventArgs.PreviousRowCellIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectingEventArgs.PreviousRowCellIndex.get -> Alis.Reactive.Declarations.ReadOnly<int?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectingEventArgsForeignKeyData
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CellSelectingEventArgsForeignKeyData.CellSelectingEventArgsForeignKeyData() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ChangeDataSource() -> void
@@ -2752,7 +2752,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectEventArgs.HeaderCel
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectEventArgs.HeaderCellElements.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectEventArgs.PreviousColumnIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectEventArgs.PreviousColumnIndex.get -> Alis.Reactive.Declarations.ReadOnly<int?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectEventArgs.Target.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelecting.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectingEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectingEventArgs
@@ -2767,7 +2767,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectingEventArgs.IsCtrl
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectingEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectingEventArgs.IsShiftPressed.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectingEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectingEventArgs.PreviousColumnIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectingEventArgs.PreviousColumnIndex.get -> Alis.Reactive.Declarations.ReadOnly<int?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ColumnSelectingEventArgs.Target.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CommandButtonOptions
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.CommandButtonOptions.Click.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.EventObject!>!
@@ -4979,7 +4979,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.QueryCellInfoEventArgs.Column.g
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.QueryCellInfoEventArgs.Data<TRow>() -> Alis.Reactive.Declarations.Property<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.QueryCellInfoEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.QueryCellInfoEventArgs.QueryCellInfoEventArgs() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.QueryCellInfoEventArgs.RequestType.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.QueryCellInfoEventArgs.RequestType.get -> Alis.Reactive.Declarations.ReadOnly<string?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.QueryCellInfoEventArgs.RowSpan.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.QueryObject
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.QueryObject.AddParams(Alis.Reactive.ValuesAndSources.Arg<string!>! key, Alis.Reactive.ValuesAndSources.Arg<string!>! value) -> Alis.Reactive.Declarations.MethodResult<Alis.Reactive.Fusion.FusionComponents.FusionGrid.QueryObject!>!
@@ -5119,10 +5119,10 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDataBoundEventArgs.IsSelecta
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDataBoundEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDataBoundEventArgs.Row.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDataBoundEventArgs.RowDataBoundEventArgs() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDataBoundEventArgs.RowHeight.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDataBoundEventArgs.RowHeight.get -> Alis.Reactive.Declarations.ReadOnly<double?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselected.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectEventArgs
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectEventArgs.Data<TRow>() -> Alis.Reactive.Declarations.Property<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectEventArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectEventArgs.DataRows<TRow>() -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<TRow>!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectEventArgs.IsHeaderCheckboxClicked.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
@@ -5136,7 +5136,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectEventArgs.Target.get
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselecting.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectingEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectingEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectingEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectingEventArgs.Data<TRow>() -> Alis.Reactive.Declarations.Property<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectingEventArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectingEventArgs.DataRows<TRow>() -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<TRow>!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectingEventArgs.IsHeaderCheckboxClicked.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowDeselectingEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
@@ -5193,7 +5193,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs.IsHeaderChec
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs.PreviousRow.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs.PreviousRowIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs.PreviousRowIndex.get -> Alis.Reactive.Declarations.ReadOnly<int?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs.Row.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs.RowElements.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectEventArgs.RowIndex.get -> Alis.Reactive.Declarations.Property<int>!
@@ -5214,7 +5214,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectingEventArgs.IsInterac
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectingEventArgs.IsShiftPressed.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectingEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectingEventArgs.PreviousRow.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectingEventArgs.PreviousRowIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectingEventArgs.PreviousRowIndex.get -> Alis.Reactive.Declarations.ReadOnly<int?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectingEventArgs.Row.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectingEventArgs.RowElements.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.RowSelectingEventArgs.RowIndex.get -> Alis.Reactive.Declarations.Property<int>!
