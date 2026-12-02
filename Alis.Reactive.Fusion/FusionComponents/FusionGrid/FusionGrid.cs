@@ -193,12 +193,6 @@ public sealed class FusionGrid : FusionComponent
     public Event<CellSelectingEventArgs> CellSelecting => Event<CellSelectingEventArgs>();
 
     /// <summary>Remove the existing columns along with the grid actions like sorting, filtering, searching, grouping, aggregate, etc., and grid will refresh with new columns based on the updated new data source.</summary>
-    public void ChangeDataSource<TRow>(Arg<FusionGridDataResult<TRow>> dataSource, Arg<IReadOnlyList<string>> columns, Arg<TRow> properties) => Method([dataSource, columns, properties]);
-
-    /// <summary>Remove the existing columns along with the grid actions like sorting, filtering, searching, grouping, aggregate, etc., and grid will refresh with new columns based on the updated new data source.</summary>
-    public void ChangeDataSource<TRow>(Arg<IReadOnlyList<TRow>> dataSource, Arg<IReadOnlyList<string>> columns, Arg<TRow> properties) => Method([dataSource, columns, properties]);
-
-    /// <summary>Remove the existing columns along with the grid actions like sorting, filtering, searching, grouping, aggregate, etc., and grid will refresh with new columns based on the updated new data source.</summary>
     public void ChangeDataSource<TRow>(Arg<FusionGridDataResult<TRow>> dataSource, Arg<IReadOnlyList<string>> columns) => Method([dataSource, columns]);
 
     /// <summary>Remove the existing columns along with the grid actions like sorting, filtering, searching, grouping, aggregate, etc., and grid will refresh with new columns based on the updated new data source.</summary>
@@ -398,9 +392,6 @@ public sealed class FusionGrid : FusionComponent
 
     /// <summary>Destroys the component (detaches/removes all event handlers, attributes, classes, and empties the component element).</summary>
     public void Destroy() => Method();
-
-    /// <summary>Destroys the given template reference.</summary>
-    public void DestroyTemplate<TRow>(Arg<IReadOnlyList<string>> propertyNames, Arg<TRow> index) => Method([propertyNames, index]);
 
     /// <summary>Destroys the given template reference.</summary>
     public void DestroyTemplate(Arg<IReadOnlyList<string>> propertyNames) => Method([propertyNames]);
@@ -997,9 +988,6 @@ public sealed class FusionGrid : FusionComponent
     public ElementObject GetRowByIndex(Arg<int> index) => ReturnedObject<ElementObject>([index]);
 
     /// <summary>Get row index by primary key or row data.</summary>
-    public MethodResult<int> GetRowIndexByPrimaryKey<TRow>(Arg<TRow> value) => Method<int>([value]);
-
-    /// <summary>Get row index by primary key or row data.</summary>
     public MethodResult<int> GetRowIndexByPrimaryKey(Arg<double> value) => Method<int>([value]);
 
     /// <summary>Get row index by primary key or row data.</summary>
@@ -1031,9 +1019,6 @@ public sealed class FusionGrid : FusionComponent
 
     /// <summary>Gets the collection of selected rows.</summary>
     public LiveObjects<ElementObject> GetSelectedRows() => ReturnedObjects<ElementObject>();
-
-    /// <summary>To perform aggregate operation on a column.</summary>
-    public MethodResult<double> GetSummaryValues<TRow>(TypedSource<AggregateColumnModel> summaryCol, Arg<TRow> summaryData) => Method<double>([(Arg<AggregateColumnModel>)summaryCol, summaryData]);
 
     /// <summary>Gets UID by column name.</summary>
     public MethodResult<string> GetUidByColumnField(Arg<Field> field) => Method<string>([field]);
@@ -1160,12 +1145,6 @@ public sealed class FusionGrid : FusionComponent
 
     /// <summary>Triggers before exporting aggregate cell to PDF document.</summary>
     public Event<AggregateQueryCellInfoEventArgs> PdfAggregateQueryCellInfo => Event<AggregateQueryCellInfoEventArgs>();
-
-    /// <summary>Export Grid data to PDF document.</summary>
-    public void PdfExport<TRow>(Arg<FusionGridPdfExportProperties<TRow>> pdfExportProperties, Arg<bool> isMultipleExport, Arg<TRow> pdfDoc, Arg<bool> isBlob) => MethodAsync([pdfExportProperties, isMultipleExport, pdfDoc, isBlob]);
-
-    /// <summary>Export Grid data to PDF document.</summary>
-    public void PdfExport<TRow>(Arg<FusionGridPdfExportProperties<TRow>> pdfExportProperties, Arg<bool> isMultipleExport, Arg<TRow> pdfDoc) => MethodAsync([pdfExportProperties, isMultipleExport, pdfDoc]);
 
     /// <summary>Export Grid data to PDF document.</summary>
     public void PdfExport<TRow>(Arg<FusionGridPdfExportProperties<TRow>> pdfExportProperties, Arg<bool> isMultipleExport) => MethodAsync([pdfExportProperties, isMultipleExport]);
@@ -3972,78 +3951,6 @@ public sealed class FusionGrid : FusionComponent
         public CustomOperators CustomOperators => LiveObject<CustomOperators>();
 
         /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator, Arg<bool> isForeignColumn) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator, isForeignColumn]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator, Arg<bool> isForeignColumn) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator, isForeignColumn]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator, Arg<bool> isForeignColumn) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator, isForeignColumn]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator, Arg<bool> isForeignColumn) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator, isForeignColumn]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator, Arg<bool> isForeignColumn) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator, isForeignColumn]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator, Arg<bool> isForeignColumn) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator, isForeignColumn]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator, Arg<bool> isForeignColumn) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator, isForeignColumn]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator, Arg<bool> isForeignColumn) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator, isForeignColumn]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue, Arg<TRow> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
-        public void FilterByColumn<TRow>(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<TRow> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
-
-        /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
         public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
         /// <summary>Filters the Grid row by fieldName, filterOperator, and filterValue.</summary>
@@ -4627,9 +4534,6 @@ public sealed class FusionGrid : FusionComponent
         public Event<KeyboardEventArgs> KeyAction => Event<KeyboardEventArgs>();
 
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
-        public void ServerDataBind<TRow>(Arg<TRow> newChanges) => Method([newChanges]);
-
-        /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();
     }
 
@@ -4757,12 +4661,6 @@ public sealed class FusionGrid : FusionComponent
     public sealed class PdfExportObject : JsObject
     {
         /// <summary>Used to map the input data.</summary>
-        public void Map<TRow>(TypedSource<IGrid> parent, Arg<FusionGridPdfExportProperties<TRow>> pdfExportProperties, Arg<bool> isMultipleExport, Arg<TRow> pdfDoc, Arg<bool> isBlob) => MethodAsync([(Arg<IGrid>)parent, pdfExportProperties, isMultipleExport, pdfDoc, isBlob], name: "Map");
-
-        /// <summary>Used to map the input data.</summary>
-        public void Map<TRow>(TypedSource<IGrid> parent, Arg<FusionGridPdfExportProperties<TRow>> pdfExportProperties, Arg<bool> isMultipleExport, Arg<TRow> pdfDoc) => MethodAsync([(Arg<IGrid>)parent, pdfExportProperties, isMultipleExport, pdfDoc], name: "Map");
-
-        /// <summary>Used to map the input data.</summary>
         public void Map<TRow>(TypedSource<IGrid> parent, Arg<FusionGridPdfExportProperties<TRow>> pdfExportProperties, Arg<bool> isMultipleExport) => MethodAsync([(Arg<IGrid>)parent, pdfExportProperties, isMultipleExport], name: "Map");
 
         /// <summary>Used to map the input data.</summary>
@@ -4840,235 +4738,226 @@ public sealed class FusionGrid : FusionComponent
     public sealed class QueryObject : JsObject
     {
         /// <summary>Adds additional parameter which will be sent along with the request which will be generated while DataManager execute.</summary>
-        public QueryObject AddParams(Arg<string> key, Arg<string> value) => ReturnedObject<QueryObject>([key, value]);
+        public MethodResult<QueryObject> AddParams(Arg<string> key, Arg<string> value) => Method<QueryObject>([key, value]);
 
         /// <summary>Aggregate the data with given type and field name.</summary>
-        public QueryObject Aggregate(Arg<string> type, Arg<Field> field) => ReturnedObject<QueryObject>([type, field]);
+        public MethodResult<QueryObject> Aggregate(Arg<string> type, Arg<Field> field) => Method<QueryObject>([type, field]);
 
         /// <summary>Creates deep copy of the Query object.</summary>
         public QueryObject Clone() => ReturnedObject<QueryObject>();
 
-        /// <summary>Executes query with the given DataManager.</summary>
-        public void Execute() => MethodAsync();
-
-        /// <summary>Executes query with the local datasource.</summary>
-        public MethodResult<IReadOnlyList<TRow>> ExecuteLocal<TRow>() => Method<IReadOnlyList<TRow>>();
-
         /// <summary>Expands the related table.</summary>
-        public QueryObject Expand<TRow>(Arg<IReadOnlyList<TRow>> tables) => ReturnedObject<QueryObject>([tables]);
-
-        /// <summary>Expands the related table.</summary>
-        public QueryObject Expand(Arg<string> tables) => ReturnedObject<QueryObject>([tables]);
+        public MethodResult<QueryObject> Expand(Arg<string> tables) => Method<QueryObject>([tables]);
 
         /// <summary>Sets the foreign key which is used to get data from the related table.</summary>
-        public QueryObject ForeignKey(Arg<string> key) => ReturnedObject<QueryObject>([key]);
+        public MethodResult<QueryObject> ForeignKey(Arg<string> key) => Method<QueryObject>([key]);
 
         /// <summary>Specifies the name of table to retrieve data in query execution.</summary>
-        public QueryObject From(Arg<string> tableName) => ReturnedObject<QueryObject>([tableName]);
+        public MethodResult<QueryObject> From(Arg<string> tableName) => Method<QueryObject>([tableName]);
 
         /// <summary>Groups data with the given field name.</summary>
-        public QueryObject Group(Arg<Field> fieldName) => ReturnedObject<QueryObject>([fieldName]);
+        public MethodResult<QueryObject> Group(Arg<Field> fieldName) => Method<QueryObject>([fieldName]);
 
         /// <summary>Gets data based on the given page index and size.</summary>
-        public QueryObject Page(Arg<int> pageIndex, Arg<int> pageSize) => ReturnedObject<QueryObject>([pageIndex, pageSize]);
+        public MethodResult<QueryObject> Page(Arg<int> pageIndex, Arg<int> pageSize) => Method<QueryObject>([pageIndex, pageSize]);
 
         /// <summary>Gets data based on the given start and end index.</summary>
-        public QueryObject Range(Arg<double> start, Arg<double> end) => ReturnedObject<QueryObject>([start, end]);
+        public MethodResult<QueryObject> Range(Arg<double> start, Arg<double> end) => Method<QueryObject>([start, end]);
 
         /// <summary>It is used to get total number of records in the DataManager execution result.</summary>
-        public QueryObject RequiresCount() => ReturnedObject<QueryObject>();
+        public MethodResult<QueryObject> RequiresCount() => Method<QueryObject>();
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<bool> searchKey, Arg<Field> fieldNames, Arg<string> @operator, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([searchKey, fieldNames, @operator, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Search(Arg<bool> searchKey, Arg<Field> fieldNames, Arg<string> @operator, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([searchKey, fieldNames, @operator, ignoreCase, ignoreAccent]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<double> searchKey, Arg<Field> fieldNames, Arg<string> @operator, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([searchKey, fieldNames, @operator, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Search(Arg<double> searchKey, Arg<Field> fieldNames, Arg<string> @operator, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([searchKey, fieldNames, @operator, ignoreCase, ignoreAccent]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<string> searchKey, Arg<Field> fieldNames, Arg<string> @operator, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([searchKey, fieldNames, @operator, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Search(Arg<string> searchKey, Arg<Field> fieldNames, Arg<string> @operator, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([searchKey, fieldNames, @operator, ignoreCase, ignoreAccent]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<bool> searchKey, Arg<Field> fieldNames, Arg<string> @operator, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([searchKey, fieldNames, @operator, ignoreCase]);
+        public MethodResult<QueryObject> Search(Arg<bool> searchKey, Arg<Field> fieldNames, Arg<string> @operator, Arg<bool> ignoreCase) => Method<QueryObject>([searchKey, fieldNames, @operator, ignoreCase]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<double> searchKey, Arg<Field> fieldNames, Arg<string> @operator, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([searchKey, fieldNames, @operator, ignoreCase]);
+        public MethodResult<QueryObject> Search(Arg<double> searchKey, Arg<Field> fieldNames, Arg<string> @operator, Arg<bool> ignoreCase) => Method<QueryObject>([searchKey, fieldNames, @operator, ignoreCase]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<string> searchKey, Arg<Field> fieldNames, Arg<string> @operator, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([searchKey, fieldNames, @operator, ignoreCase]);
+        public MethodResult<QueryObject> Search(Arg<string> searchKey, Arg<Field> fieldNames, Arg<string> @operator, Arg<bool> ignoreCase) => Method<QueryObject>([searchKey, fieldNames, @operator, ignoreCase]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<bool> searchKey, Arg<Field> fieldNames, Arg<string> @operator) => ReturnedObject<QueryObject>([searchKey, fieldNames, @operator]);
+        public MethodResult<QueryObject> Search(Arg<bool> searchKey, Arg<Field> fieldNames, Arg<string> @operator) => Method<QueryObject>([searchKey, fieldNames, @operator]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<double> searchKey, Arg<Field> fieldNames, Arg<string> @operator) => ReturnedObject<QueryObject>([searchKey, fieldNames, @operator]);
+        public MethodResult<QueryObject> Search(Arg<double> searchKey, Arg<Field> fieldNames, Arg<string> @operator) => Method<QueryObject>([searchKey, fieldNames, @operator]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<string> searchKey, Arg<Field> fieldNames, Arg<string> @operator) => ReturnedObject<QueryObject>([searchKey, fieldNames, @operator]);
+        public MethodResult<QueryObject> Search(Arg<string> searchKey, Arg<Field> fieldNames, Arg<string> @operator) => Method<QueryObject>([searchKey, fieldNames, @operator]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<bool> searchKey, Arg<Field> fieldNames) => ReturnedObject<QueryObject>([searchKey, fieldNames]);
+        public MethodResult<QueryObject> Search(Arg<bool> searchKey, Arg<Field> fieldNames) => Method<QueryObject>([searchKey, fieldNames]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<double> searchKey, Arg<Field> fieldNames) => ReturnedObject<QueryObject>([searchKey, fieldNames]);
+        public MethodResult<QueryObject> Search(Arg<double> searchKey, Arg<Field> fieldNames) => Method<QueryObject>([searchKey, fieldNames]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<string> searchKey, Arg<Field> fieldNames) => ReturnedObject<QueryObject>([searchKey, fieldNames]);
+        public MethodResult<QueryObject> Search(Arg<string> searchKey, Arg<Field> fieldNames) => Method<QueryObject>([searchKey, fieldNames]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<bool> searchKey) => ReturnedObject<QueryObject>([searchKey]);
+        public MethodResult<QueryObject> Search(Arg<bool> searchKey) => Method<QueryObject>([searchKey]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<double> searchKey) => ReturnedObject<QueryObject>([searchKey]);
+        public MethodResult<QueryObject> Search(Arg<double> searchKey) => Method<QueryObject>([searchKey]);
 
         /// <summary>Search data with given search criteria.</summary>
-        public QueryObject Search(Arg<string> searchKey) => ReturnedObject<QueryObject>([searchKey]);
+        public MethodResult<QueryObject> Search(Arg<string> searchKey) => Method<QueryObject>([searchKey]);
 
         /// <summary>Selects specified columns from the data source.</summary>
-        public QueryObject Select(Arg<Field> fieldNames) => ReturnedObject<QueryObject>([fieldNames]);
+        public MethodResult<QueryObject> Select(Arg<Field> fieldNames) => Method<QueryObject>([fieldNames]);
 
         /// <summary>Sets the primary key.</summary>
-        public QueryObject SetKey(Arg<Field> field) => ReturnedObject<QueryObject>([field]);
+        public MethodResult<QueryObject> SetKey(Arg<Field> field) => Method<QueryObject>([field]);
 
         /// <summary>Skips data with given number of records count from the top of the data source.</summary>
-        public QueryObject Skip(Arg<double> nos) => ReturnedObject<QueryObject>([nos]);
+        public MethodResult<QueryObject> Skip(Arg<double> nos) => Method<QueryObject>([nos]);
 
         /// <summary>Sort the data with given sort criteria.</summary>
-        public QueryObject SortBy(Arg<Field> fieldName, Arg<string> comparer, Arg<bool> isFromGroup) => ReturnedObject<QueryObject>([fieldName, comparer, isFromGroup]);
+        public MethodResult<QueryObject> SortBy(Arg<Field> fieldName, Arg<string> comparer, Arg<bool> isFromGroup) => Method<QueryObject>([fieldName, comparer, isFromGroup]);
 
         /// <summary>Sort the data with given sort criteria.</summary>
-        public QueryObject SortBy(Arg<Field> fieldName, Arg<string> comparer) => ReturnedObject<QueryObject>([fieldName, comparer]);
+        public MethodResult<QueryObject> SortBy(Arg<Field> fieldName, Arg<string> comparer) => Method<QueryObject>([fieldName, comparer]);
 
         /// <summary>Sort the data with given sort criteria.</summary>
-        public QueryObject SortBy(Arg<Field> fieldName) => ReturnedObject<QueryObject>([fieldName]);
+        public MethodResult<QueryObject> SortBy(Arg<Field> fieldName) => Method<QueryObject>([fieldName]);
 
         /// <summary>Sorts data in descending order.</summary>
-        public QueryObject SortByDesc(Arg<Field> fieldName) => ReturnedObject<QueryObject>([fieldName]);
+        public MethodResult<QueryObject> SortByDesc(Arg<Field> fieldName) => Method<QueryObject>([fieldName]);
 
         /// <summary>Sort the data with given sort criteria.</summary>
-        public QueryObject SortByForeignKey(Arg<Field> fieldName, Arg<string> comparer, Arg<bool> isFromGroup, Arg<string> direction, Arg<string> foreignKeyValue) => ReturnedObject<QueryObject>([fieldName, comparer, isFromGroup, direction, foreignKeyValue]);
+        public MethodResult<QueryObject> SortByForeignKey(Arg<Field> fieldName, Arg<string> comparer, Arg<bool> isFromGroup, Arg<string> direction, Arg<string> foreignKeyValue) => Method<QueryObject>([fieldName, comparer, isFromGroup, direction, foreignKeyValue]);
 
         /// <summary>Sort the data with given sort criteria.</summary>
-        public QueryObject SortByForeignKey(Arg<Field> fieldName, Arg<string> comparer, Arg<bool> isFromGroup, Arg<string> direction) => ReturnedObject<QueryObject>([fieldName, comparer, isFromGroup, direction]);
+        public MethodResult<QueryObject> SortByForeignKey(Arg<Field> fieldName, Arg<string> comparer, Arg<bool> isFromGroup, Arg<string> direction) => Method<QueryObject>([fieldName, comparer, isFromGroup, direction]);
 
         /// <summary>Sort the data with given sort criteria.</summary>
-        public QueryObject SortByForeignKey(Arg<Field> fieldName, Arg<string> comparer, Arg<bool> isFromGroup) => ReturnedObject<QueryObject>([fieldName, comparer, isFromGroup]);
+        public MethodResult<QueryObject> SortByForeignKey(Arg<Field> fieldName, Arg<string> comparer, Arg<bool> isFromGroup) => Method<QueryObject>([fieldName, comparer, isFromGroup]);
 
         /// <summary>Sort the data with given sort criteria.</summary>
-        public QueryObject SortByForeignKey(Arg<Field> fieldName, Arg<string> comparer) => ReturnedObject<QueryObject>([fieldName, comparer]);
+        public MethodResult<QueryObject> SortByForeignKey(Arg<Field> fieldName, Arg<string> comparer) => Method<QueryObject>([fieldName, comparer]);
 
         /// <summary>Sort the data with given sort criteria.</summary>
-        public QueryObject SortByForeignKey(Arg<Field> fieldName) => ReturnedObject<QueryObject>([fieldName]);
+        public MethodResult<QueryObject> SortByForeignKey(Arg<Field> fieldName) => Method<QueryObject>([fieldName]);
 
         /// <summary>Gets data from the top of the data source based on given number of records count.</summary>
-        public QueryObject Take(Arg<double> nos) => ReturnedObject<QueryObject>([nos]);
+        public MethodResult<QueryObject> Take(Arg<double> nos) => Method<QueryObject>([nos]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value) => ReturnedObject<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value) => ReturnedObject<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value) => ReturnedObject<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator) => ReturnedObject<QueryObject>([fieldName, @operator]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator) => Method<QueryObject>([fieldName, @operator]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName) => Method<QueryObject>([(Arg<Predicate>)fieldName]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName) => ReturnedObject<QueryObject>([fieldName]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName) => Method<QueryObject>([fieldName]);
     }
 
     /// <summary>What EJ2 passes or holds as QueryCellInfoEventArgs.</summary>
@@ -5611,19 +5500,13 @@ public sealed class FusionGrid : FusionComponent
         public void AddEventListener() => Method();
 
         /// <summary>Hides a column by column name.</summary>
-        public void Hide(Arg<Field> columnName, Arg<string> hideBy) => Method([columnName, hideBy]);
-
-        /// <summary>Hides a column by column name.</summary>
-        public void Hide(Arg<Field> columnName) => Method([columnName]);
+        public void Hide(Arg<Field> columnName) => Method([columnName, Fixed("field")]);
 
         /// <summary>Mirrors EJ2's resetColumnState.</summary>
         public void ResetColumnState() => Method();
 
         /// <summary>Shows a column by column name.</summary>
-        public void Show(Arg<Field> columnName, Arg<string> showBy) => Method([columnName, showBy]);
-
-        /// <summary>Shows a column by column name.</summary>
-        public void Show(Arg<Field> columnName) => Method([columnName]);
+        public void Show(Arg<Field> columnName) => Method([columnName, Fixed("field")]);
     }
 
     /// <summary>The Sort module is used to handle sorting action.</summary>
@@ -6795,9 +6678,6 @@ public sealed class FusionGrid : FusionComponent
         public MethodResult<string> SanitizeHelper(Arg<string> value) => Method<string>([value]);
 
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
-        public void ServerDataBind<TRow>(Arg<TRow> newChanges) => Method([newChanges]);
-
-        /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();
 
         /// <summary>Opens the dialog if it is in hidden state.</summary>
@@ -7627,15 +7507,6 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> CssClass => Property<string>(optional: true);
 
         /// <summary>Mirrors EJ2's csvExport.</summary>
-        public void CsvExport<TRow>(Arg<TRow> exportProperties, Arg<bool> isMultipleExport, Arg<TRow> workbook) => MethodAsync([exportProperties, isMultipleExport, workbook]);
-
-        /// <summary>Mirrors EJ2's csvExport.</summary>
-        public void CsvExport<TRow>(Arg<TRow> exportProperties, Arg<bool> isMultipleExport) => MethodAsync([exportProperties, isMultipleExport]);
-
-        /// <summary>Mirrors EJ2's csvExport.</summary>
-        public void CsvExport<TRow>(Arg<TRow> exportProperties) => MethodAsync([exportProperties]);
-
-        /// <summary>Mirrors EJ2's csvExport.</summary>
         public void CsvExport() => MethodAsync();
 
         /// <summary>Mirrors EJ2's currentAction.</summary>
@@ -7661,9 +7532,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Mirrors EJ2's deleteRow.</summary>
         public void DeleteRow(TypedSource<HTMLTableRowElement> tr) => Method([(Arg<HTMLTableRowElement>)tr], optional: true);
-
-        /// <summary>Mirrors EJ2's destroyTemplate.</summary>
-        public void DestroyTemplate<TRow>(Arg<IReadOnlyList<string>> templateName, Arg<TRow> index) => Method([templateName, index], optional: true);
 
         /// <summary>Mirrors EJ2's destroyTemplate.</summary>
         public void DestroyTemplate(Arg<IReadOnlyList<string>> templateName) => Method([templateName], optional: true);
@@ -7748,15 +7616,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Mirrors EJ2's endEdit.</summary>
         public void EndEdit() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's excelExport.</summary>
-        public void ExcelExport<TRow>(Arg<TRow> exportProperties, Arg<bool> isMultipleExport, Arg<TRow> workbook) => MethodAsync([exportProperties, isMultipleExport, workbook]);
-
-        /// <summary>Mirrors EJ2's excelExport.</summary>
-        public void ExcelExport<TRow>(Arg<TRow> exportProperties, Arg<bool> isMultipleExport) => MethodAsync([exportProperties, isMultipleExport]);
-
-        /// <summary>Mirrors EJ2's excelExport.</summary>
-        public void ExcelExport<TRow>(Arg<TRow> exportProperties) => MethodAsync([exportProperties]);
 
         /// <summary>Mirrors EJ2's excelExport.</summary>
         public void ExcelExport() => MethodAsync();
@@ -8002,9 +7861,6 @@ public sealed class FusionGrid : FusionComponent
         public ElementObject GetPager() => ReturnedObject<ElementObject>(optional: true);
 
         /// <summary>Mirrors EJ2's getPinnedRowObjectByKey.</summary>
-        public void GetPinnedRowObjectByKey<TRow>(Arg<TRow> value) => Method([value], optional: true);
-
-        /// <summary>Mirrors EJ2's getPinnedRowObjectByKey.</summary>
         public void GetPinnedRowObjectByKey(Arg<double> value) => Method([value], optional: true);
 
         /// <summary>Mirrors EJ2's getPinnedRowObjectByKey.</summary>
@@ -8027,9 +7883,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Mirrors EJ2's getRowHeight.</summary>
         public MethodResult<double> GetRowHeight() => Method<double>(optional: true);
-
-        /// <summary>Mirrors EJ2's getRowIndexByPrimaryKey.</summary>
-        public MethodResult<int> GetRowIndexByPrimaryKey<TRow>(Arg<TRow> value) => Method<int>([value]);
 
         /// <summary>Mirrors EJ2's getRowIndexByPrimaryKey.</summary>
         public MethodResult<int> GetRowIndexByPrimaryKey(Arg<string> value) => Method<int>([value]);
@@ -8245,19 +8098,10 @@ public sealed class FusionGrid : FusionComponent
         public Property<int> LockcolPositionCount => Property<int>(optional: true);
 
         /// <summary>Mirrors EJ2's log.</summary>
-        public void Log<TRow>(Arg<string> type, Arg<TRow> args) => Method([type, args], optional: true);
-
-        /// <summary>Mirrors EJ2's log.</summary>
-        public void Log<TRow>(Arg<IReadOnlyList<string>> type, Arg<TRow> args) => Method([type, args], optional: true);
-
-        /// <summary>Mirrors EJ2's log.</summary>
         public void Log(Arg<string> type) => Method([type], optional: true);
 
         /// <summary>Mirrors EJ2's log.</summary>
         public void Log(Arg<IReadOnlyList<string>> type) => Method([type], optional: true);
-
-        /// <summary>Mirrors EJ2's mergePersistGridData.</summary>
-        public void MergePersistGridData<TRow>(Arg<TRow> setData) => Method([setData], optional: true);
 
         /// <summary>Mirrors EJ2's mergePersistGridData.</summary>
         public void MergePersistGridData() => Method(optional: true);
@@ -8279,15 +8123,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Mirrors EJ2's partialSelectedIndexes.</summary>
         public Property<IReadOnlyList<int>> PartialSelectedIndexes => Property<IReadOnlyList<int>>(optional: true);
-
-        /// <summary>Mirrors EJ2's pdfExport.</summary>
-        public void PdfExport<TRow>(Arg<TRow> exportProperties, Arg<bool> isMultipleExport, Arg<TRow> pdfDoc) => MethodAsync([exportProperties, isMultipleExport, pdfDoc]);
-
-        /// <summary>Mirrors EJ2's pdfExport.</summary>
-        public void PdfExport<TRow>(Arg<TRow> exportProperties, Arg<bool> isMultipleExport) => MethodAsync([exportProperties, isMultipleExport]);
-
-        /// <summary>Mirrors EJ2's pdfExport.</summary>
-        public void PdfExport<TRow>(Arg<TRow> exportProperties) => MethodAsync([exportProperties]);
 
         /// <summary>Mirrors EJ2's pdfExport.</summary>
         public void PdfExport() => MethodAsync();
@@ -8414,9 +8249,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Specifies the selectionSettings for Grid.</summary>
         public SelectionSettingsModel SelectionSettings => LiveObject<SelectionSettingsModel>(optional: true);
-
-        /// <summary>Mirrors EJ2's serverDataBind.</summary>
-        public void ServerDataBind<TRow>(Arg<TRow> newChanges) => Method([newChanges]);
 
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();
@@ -8798,9 +8630,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Triggers while selecting menu item.</summary>
         public Event<MenuEventArgs> Select => Event<MenuEventArgs>();
-
-        /// <summary>Mirrors EJ2's serverDataBind.</summary>
-        public void ServerDataBind<TRow>(Arg<TRow> newChanges) => Method([newChanges]);
 
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();
@@ -10914,9 +10743,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Specifies the scrolling distance in scroller.</summary>
         public Property<double?> ScrollStep => Property<double?>();
-
-        /// <summary>Mirrors EJ2's serverDataBind.</summary>
-        public void ServerDataBind<TRow>(Arg<TRow> newChanges) => Method([newChanges]);
 
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();

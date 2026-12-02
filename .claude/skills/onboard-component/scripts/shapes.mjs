@@ -71,7 +71,7 @@ export function branches(context, parts, name, naming) {
       case "object": add({ kind: p.items ? "objects" : "object", ref: p.ref, cs: p.ref }); break;
       case "element": add({ kind: p.items ? "elements" : "element", ref: p.ref, cs: p.ref }); break;
       case "domevent": add({ kind: p.items ? "objects" : "object", ref: p.ref, cs: p.ref, dom: EVENT_MEMBERS }); break;
-      case "weak": if (ROWS.has(name) || context.rowsByDefault) { const rows = p.items || name === "records" || name === "dataSource"; add({ kind: rows ? "rows" : "row", cs: rows ? "IReadOnlyList<TRow>" : "TRow" }); } else add({ kind: "weak", cs: "" }); break;
+      case "weak": if (ROWS.has(name)) { const rows = p.items || name === "records" || name === "dataSource"; add({ kind: rows ? "rows" : "row", cs: rows ? "IReadOnlyList<TRow>" : "TRow" }); } else add({ kind: "weak", cs: "" }); break;
       default: add({ kind: p.s, cs: p.t ?? "" });
     }
   }

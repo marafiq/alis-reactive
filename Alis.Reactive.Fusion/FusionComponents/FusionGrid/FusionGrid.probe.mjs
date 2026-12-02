@@ -15,7 +15,7 @@ export default {
   input: null,
   inject: ["grids.Page", "grids.Sort", "grids.Filter", "grids.Edit", "grids.Toolbar", "grids.Group", "grids.Search", "grids.Reorder", "grids.Resize", "grids.Selection", "grids.Clipboard"],
   returns: { getBatchChanges: "BatchChanges" },
-  fixed: { "hideColumns.hideBy": "field", "showColumns.showBy": "field" },
+  fixed: { "hideColumns.hideBy": "field", "showColumns.showBy": "field", "hide.hideBy": "field", "show.showBy": "field" },
   literals: { "filterByColumn.filterOperator": filterOperator, "filterByColumnAsync.filterOperator": filterOperator },
   html: "<div id=\"subject\"></div>",
   options: {

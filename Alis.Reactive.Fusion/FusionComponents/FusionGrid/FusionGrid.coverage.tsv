@@ -63,7 +63,7 @@ FusionGrid	cellSave	door	Event<CellSaveArgs>
 FusionGrid	cellSaved	door	Event<CellSaveArgs>
 FusionGrid	cellSelected	door	Event<CellSelectEventArgs>
 FusionGrid	cellSelecting	door	Event<CellSelectingEventArgs>
-FusionGrid	changeDataSource	door	7 overloads
+FusionGrid	changeDataSource	door	5 overloads
 FusionGrid	checkAllRows	skip	@hidden
 FusionGrid	checkBoxChange	door	Event<CheckBoxChangeEventArgs>
 FusionGrid	childGrid	door	LiveObject<GridModel>
@@ -129,7 +129,7 @@ FusionGrid	deleteRecordAsync	door	3 overloads
 FusionGrid	deleteRow	door	1 overload
 FusionGrid	deleteRowAsync	door	1 overload
 FusionGrid	destroy	door	1 overload
-FusionGrid	destroyTemplate	door	3 overloads
+FusionGrid	destroyTemplate	door	2 overloads
 FusionGrid	destroyed	door	Event<DestroyedEventArgs>
 FusionGrid	detailCollapse	door	Event<DetailExpandCollapseArgs>
 FusionGrid	detailCollapseAll	door	1 overload
@@ -271,7 +271,7 @@ FusionGrid	getRootElement	door	1 overload
 FusionGrid	getRowByIndex	door	1 overload
 FusionGrid	getRowElementByUID	skip	@hidden
 FusionGrid	getRowHeight	skip	@hidden
-FusionGrid	getRowIndexByPrimaryKey	door	3 overloads
+FusionGrid	getRowIndexByPrimaryKey	door	2 overloads
 FusionGrid	getRowInfo	door	2 overloads
 FusionGrid	getRowObjectFromUID	skip	@hidden
 FusionGrid	getRowUid	skip	@hidden
@@ -283,7 +283,7 @@ FusionGrid	getSelectedRowCellIndexes	door	1 overload
 FusionGrid	getSelectedRowIndexes	door	1 overload
 FusionGrid	getSelectedRows	door	1 overload
 FusionGrid	getStackedColumns	skip	@hidden
-FusionGrid	getSummaryValues	door	1 overload
+FusionGrid	getSummaryValues	skip	parameter summaryData has no usable type
 FusionGrid	getTablesCount	skip	@hidden
 FusionGrid	getUidByColumnField	door	1 overload
 FusionGrid	getVisibleColumns	door	1 overload
@@ -374,7 +374,7 @@ FusionGrid	parentDetails	door	LiveObject<ParentDetailsObject>
 FusionGrid	partialSelectedIndexes	skip	@hidden
 FusionGrid	partialSelectedRecords	skip	@hidden
 FusionGrid	pdfAggregateQueryCellInfo	door	Event<AggregateQueryCellInfoEventArgs>
-FusionGrid	pdfExport	door	5 overloads
+FusionGrid	pdfExport	door	3 overloads
 FusionGrid	pdfExportComplete	door	Event<PdfExportCompleteArgs>
 FusionGrid	pdfExportModule	door	LiveObject<PdfExportObject>
 FusionGrid	pdfHeaderQueryCellInfo	door	Event<PdfHeaderQueryCellInfoEventArgs>
@@ -1297,7 +1297,7 @@ Filter	clearFiltering	door	2 overloads
 Filter	createOptions	skip	@hidden
 Filter	customOperators	door	LiveObject<CustomOperators>
 Filter	destroy	skip	@hidden
-Filter	filterByColumn	door	56 overloads
+Filter	filterByColumn	door	32 overloads
 Filter	filterModule	skip	@hidden
 Filter	filterObjIndex	door	Property<int>
 Filter	filterOperators	skip	@hidden
@@ -1433,7 +1433,7 @@ Column	width	door	WriteOnly<double>
 Column	width	door	WriteOnly<string>
 Data	aggregateQuery	skip	@hidden
 Data	clearCache	skip	@hidden
-Data	dataManager	skip	the shared DataManager, onboarded once for every component
+Data	dataManager	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
 Data	foreignKeyDataState	door	LiveObject<PendingState>
 Data	generateQuery	door	3 overloads
 Data	getData	skip	@hidden
@@ -1529,7 +1529,7 @@ KeyboardEvents	isServerRendered	door	Property<bool>
 KeyboardEvents	keyAction	door	Event<KeyboardEventArgs>
 KeyboardEvents	keyConfigs	skip	untyped (any or Object), not observed by the probe
 KeyboardEvents	removeEventListener	skip	parameter handler has no usable type
-KeyboardEvents	serverDataBind	door	2 overloads
+KeyboardEvents	serverDataBind	door	1 overload
 LazyLoadArgs	cancel	door	Property<bool>
 LazyLoadArgs	captionRowElement	door	LiveObject<HTMLTableRowElement>
 LazyLoadArgs	enableCaching	door	Property<bool>
@@ -1572,7 +1572,7 @@ ParentDetailsObject	parentRowData	skip	untyped (any or Object), not observed by 
 PdfExportCompleteArgs	promise	skip	holds a promise: a member that holds a promise is not supported
 PdfExportCompleteArgs	gridInstance	door	LiveObject<PdfExportCompleteArgsGridInstance>
 PdfExportCompleteArgs	name	door	Property<string>
-PdfExportObject	Map	door	6 overloads
+PdfExportObject	Map	door	4 overloads
 PdfExportObject	destroy	door	1 overload
 PdfHeaderQueryCellInfoEventArgs	cell	door	LiveObject<PdfHeaderQueryCellInfoEventArgsCell>
 PdfHeaderQueryCellInfoEventArgs	gridCell	door	LiveObject<PdfHeaderQueryCellInfoEventArgsGridCell>
@@ -1598,9 +1598,9 @@ QueryObject	clone	door	1 overload
 QueryObject	dataManager	skip	@hidden
 QueryObject	distinct	skip	@hidden
 QueryObject	distincts	skip	@hidden
-QueryObject	execute	door	1 overload
-QueryObject	executeLocal	door	1 overload
-QueryObject	expand	door	2 overloads
+QueryObject	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	expand	door	1 overload
 QueryObject	expands	skip	@hidden
 QueryObject	fKey	skip	@hidden
 QueryObject	foreignKey	door	1 overload
@@ -1631,7 +1631,7 @@ QueryObject	sortedColumns	skip	@hidden
 QueryObject	subQuery	skip	@hidden
 QueryObject	subQuerySelector	skip	@hidden
 QueryObject	take	door	1 overload
-QueryObject	using	skip	the shared DataManager, onboarded once for every component
+QueryObject	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
 QueryObject	where	door	36 overloads
 QueryCellInfoEventArgs	cell	door	LiveObject<ElementObject>
 QueryCellInfoEventArgs	colSpan	door	Property<double>
@@ -1835,10 +1835,10 @@ SelectionSettingsModel	persistSelection	door	Property<bool>
 SelectionSettingsModel	type	door	Property<FusionGridSelectionType>
 ExportHeaders	headers	skip	untyped (any or Object), not observed by the probe
 ShowHide	addEventListener	door	1 overload
-ShowHide	hide	door	2 overloads
+ShowHide	hide	door	1 overload
 ShowHide	removeEventListener	skip	@hidden
 ShowHide	resetColumnState	door	1 overload
-ShowHide	show	door	2 overloads
+ShowHide	show	door	1 overload
 Sort	addEventListener	skip	@hidden
 Sort	clearSorting	door	1 overload
 Sort	destroy	skip	@hidden
@@ -2303,7 +2303,7 @@ Dialog	resizeStop	skip	its payload has no type and the probe saw none
 Dialog	resizing	skip	its payload has no type and the probe saw none
 Dialog	root	skip	untyped (any or Object), not observed by the probe
 Dialog	sanitizeHelper	door	1 overload
-Dialog	serverDataBind	door	2 overloads
+Dialog	serverDataBind	door	1 overload
 Dialog	show	door	2 overloads
 Dialog	showCloseIcon	door	Property<bool>
 Dialog	target	skip	a union of element %40syncfusion%2Fej2-navigations:HTEle@1, value string
@@ -2600,7 +2600,7 @@ IGrid	contextMenuModule	skip	@hidden
 IGrid	copy	door	2 overloads
 IGrid	createColumnchooser	door	1 overload
 IGrid	cssClass	door	Property<string>
-IGrid	csvExport	door	4 overloads
+IGrid	csvExport	door	1 overload
 IGrid	currentAction	door	LiveObject<ActionArgs>
 IGrid	currentContext	skip	holds other an object type EJ2 does not name
 IGrid	currentViewData	skip	untyped (any or Object), not observed by the probe
@@ -2610,7 +2610,7 @@ IGrid	dataStateChange	door	Event<DataStateChangeEventArgs>
 IGrid	defaultChartLocale	skip	untyped (any or Object), not observed by the probe
 IGrid	deleteRecord	door	3 overloads
 IGrid	deleteRow	door	1 overload
-IGrid	destroyTemplate	door	2 overloads
+IGrid	destroyTemplate	door	1 overload
 IGrid	detailRowModule	skip	an object deeper than 2 levels
 IGrid	detailTemplate	door	WriteOnly<string>
 IGrid	detailTemplate	door	Callback<DetailTemplateArgs, string>
@@ -2641,7 +2641,7 @@ IGrid	enableVirtualMaskRow	door	Property<bool>
 IGrid	enableVirtualization	door	Property<bool>
 IGrid	endEdit	door	1 overload
 IGrid	ensureModuleInjected	skip	parameter module has no usable type
-IGrid	excelExport	door	4 overloads
+IGrid	excelExport	door	1 overload
 IGrid	expandedRows	skip	untyped (any or Object), not observed by the probe
 IGrid	exportGroupCaption	door	Event<ExportGroupCaptionEventArgs>
 IGrid	filterModule	door	LiveObject<Filter>
@@ -2721,14 +2721,14 @@ IGrid	getMovableRowByIndex	door	1 overload
 IGrid	getMovableRowsObject	door	1 overload
 IGrid	getNormalizedColumnIndex	door	1 overload
 IGrid	getPager	door	1 overload
-IGrid	getPinnedRowObjectByKey	door	3 overloads
+IGrid	getPinnedRowObjectByKey	door	2 overloads
 IGrid	getPrimaryKeyFieldNames	door	1 overload
 IGrid	getQuery	door	1 overload
 IGrid	getRootElement	door	1 overload
 IGrid	getRowByIndex	door	1 overload
 IGrid	getRowElementByUID	door	1 overload
 IGrid	getRowHeight	door	1 overload
-IGrid	getRowIndexByPrimaryKey	door	2 overloads
+IGrid	getRowIndexByPrimaryKey	door	1 overload
 IGrid	getRowInfo	door	1 overload
 IGrid	getRowObjectFromUID	door	3 overloads
 IGrid	getRowTemplate	door	1 overload
@@ -2806,9 +2806,9 @@ IGrid	loadingIndicator	door	LiveObject<LoadingIndicatorModel>
 IGrid	locale	door	Property<string>
 IGrid	localeObj	skip	an object deeper than 2 levels
 IGrid	lockcolPositionCount	door	Property<int>
-IGrid	log	door	4 overloads
+IGrid	log	door	2 overloads
 IGrid	mergeCells	skip	untyped (any or Object), not observed by the probe
-IGrid	mergePersistGridData	door	2 overloads
+IGrid	mergePersistGridData	door	1 overload
 IGrid	pageRequireRefresh	door	Property<bool>
 IGrid	pageSettings	door	LiveObject<PageSettingsModel>
 IGrid	pageTemplateChange	door	Property<bool>
@@ -2817,7 +2817,7 @@ IGrid	pagerTemplate	skip	@hidden
 IGrid	parentDetails	door	LiveObject<ParentDetailsObject>
 IGrid	partialSelectedIndexes	door	Property<IReadOnlyList<int>>
 IGrid	partialSelectedRecords	skip	untyped (any or Object), not observed by the probe
-IGrid	pdfExport	door	4 overloads
+IGrid	pdfExport	door	1 overload
 IGrid	pinRows	door	1 overload
 IGrid	pinnedRowIndexes	skip	untyped (any or Object), not observed by the probe
 IGrid	pinnedTopRecords	skip	untyped (any or Object), not observed by the probe
@@ -2869,7 +2869,7 @@ IGrid	selectVirtualRowOnAdd	door	Property<bool>
 IGrid	selectedRowIndex	door	Property<int>
 IGrid	selectionModule	door	LiveObject<Selection>
 IGrid	selectionSettings	door	LiveObject<SelectionSettingsModel>
-IGrid	serverDataBind	door	2 overloads
+IGrid	serverDataBind	door	1 overload
 IGrid	serverExcelExport	door	1 overload
 IGrid	serverPdfExport	door	1 overload
 IGrid	setCellValue	door	8 overloads
@@ -2984,7 +2984,7 @@ ContextMenuObject	removeEventListener	skip	parameter handler has no usable type
 ContextMenuObject	removeItems	door	2 overloads
 ContextMenuObject	root	skip	untyped (any or Object), not observed by the probe
 ContextMenuObject	select	door	Event<MenuEventArgs>
-ContextMenuObject	serverDataBind	door	2 overloads
+ContextMenuObject	serverDataBind	door	1 overload
 ContextMenuObject	setItem	skip	parameter item has no usable type
 ContextMenuObject	showItemOnClick	door	Property<bool>
 ContextMenuObject	showItems	door	2 overloads
@@ -3652,7 +3652,7 @@ NavigationsToolbar	removeEventListener	skip	parameter handler has no usable type
 NavigationsToolbar	removeItems	door	3 overloads
 NavigationsToolbar	root	skip	untyped (any or Object), not observed by the probe
 NavigationsToolbar	scrollStep	door	Property<double?>
-NavigationsToolbar	serverDataBind	door	2 overloads
+NavigationsToolbar	serverDataBind	door	1 overload
 NavigationsToolbar	width	door	WriteOnly<double>
 NavigationsToolbar	width	door	WriteOnly<string>
 HTMLUListElement	blur	door	1 overload

@@ -1,5 +1,5 @@
 import { DEPTH, ROWS, pascal, summary } from "./rules.mjs";
-import { branches, shape } from "./shapes.mjs";
+import { branches, modulePascal, shape } from "./shapes.mjs";
 import { holdsOf, membersOf } from "./table.mjs";
 
 const valueType = (branch, recordOf, depth) => {
@@ -37,8 +37,9 @@ export function recordWriter(model, config, context, rootId, alias) {
     }
     building.delete(ref);
     if (!plain || members.length === 0) { records.set(ref, null); return null; }
-    const name = config.slice + type.name.replace(/#[0-9]+$/, "").replace(/^I(?=[A-Z])/, "");
-    if ([...records.values()].some((entry) => entry?.name === name)) throw new Error("two EJ2 types are both written as the record " + name);
+    const bare = type.name.replace(/#[0-9]+$/, "").replace(/^I(?=[A-Z])/, "");
+    const name = [config.slice + bare, config.slice + modulePascal(type.module) + bare].find((candidate) => ![...records.values()].some((entry) => entry?.name === candidate));
+    if (name === undefined) throw new Error("two EJ2 types of one module are both written as the record " + config.slice + bare);
     const entry = { name, ref, module: type.module, mirror: type.name, generic: members.some((member) => /(^|<)TRow(>|$)/.test(member.type)), members, doc: model.documented.get(ref)?.text };
     records.set(ref, entry);
     return name + (entry.generic ? "<TRow>" : "");

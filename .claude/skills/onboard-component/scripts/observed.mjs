@@ -1,6 +1,6 @@
 
 export function emptyProbe() {
-  return { types: new Set(), members: new Map(), unraised: new Set(), arguments: new Map(), takesNull: new Set(), fluent: new Set() };
+  return { types: new Set(), members: new Map(), unraised: new Set(), arguments: new Map(), takesNull: new Set(), fluent: new Set(), threw: new Set() };
 }
 
 export function unraisedProblems(watched, seen, reasons) {
@@ -28,6 +28,7 @@ export function readProbe(text) {
     if (c[0] === "unraised") probe.unraised.add(c[1]);
     if (c[0] === "takes-null") probe.takesNull.add(c[1] + "|" + c[2] + "|" + c[3]);
     if (c[0] === "fluent" && c[4] === "true") probe.fluent.add(c[1] + "|" + c[2] + "|" + c[3]);
+    if (c[0] === "fluent" && c[4] === "threw") probe.threw.add(c[1] + "|" + c[2] + "|" + c[3]);
     if (c[0] === "argument") { const list = probe.arguments.get(c[1]) ?? []; list.push({ position: Number(c[2]), observed: c[3], readsNull: c[4] === "true" }); probe.arguments.set(c[1], list); }
   }
   return probe;

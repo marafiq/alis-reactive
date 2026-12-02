@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { generate } from "./generate.mjs";
-import { emptyProbe, readProbe } from "./observed.mjs";
+import { readProbe } from "./observed.mjs";
 import { render } from "./render.mjs";
 import { fusionTable, readTable, sliceFolder } from "./table.mjs";
 
@@ -11,7 +11,8 @@ if (!slice) throw new Error("usage: node onboard.mjs <Slice>, as FusionRating");
 const folder = sliceFolder(slice);
 const config = (await import(pathToFileURL(path.join(folder, slice + ".probe.mjs")).href)).default;
 const observed = path.join(folder, slice + ".probe.tsv");
-const probe = existsSync(observed) ? readProbe(readFileSync(observed, "utf8")) : emptyProbe();
+if (!existsSync(observed)) throw new Error(slice + " has no probe file: run probe.mjs " + slice + " first");
+const probe = readProbe(readFileSync(observed, "utf8"));
 const result = generate(readTable(fusionTable()), { ...config, slice }, probe);
 writeFileSync(path.join(folder, slice + ".cs"), render(result, { ...config, slice }));
 writeFileSync(path.join(folder, slice + ".coverage.tsv"), ["coverage\t1", ...result.coverage.map((row) => row.join("\t"))].join("\n") + "\n");

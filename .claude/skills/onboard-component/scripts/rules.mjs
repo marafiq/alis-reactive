@@ -1,10 +1,11 @@
 export const PLUMBING = new Set(["addEventListener", "allowServerDataBinding", "appendTo", "created", "currentContext", "ej2StatePersistenceVersion", "ignoreCollectionWatch", "isAngular", "isReact", "isServerRendered", "isVue", "portals", "removeEventListener", "root", "serverDataBind"]);
-export const ROWS = new Set(["addedRecords", "changedRecords", "data", "dataSource", "deletedRecords", "itemData", "previousRowData", "record", "records", "result", "rowData"]);
+export const ROWS = new Set(["addedRecords", "changedRecords", "data", "dataSource", "deletedRecords", "item", "itemData", "items", "previousRowData", "record", "records", "result", "rowData"]);
 export const FIELDS = new Set(["columnName", "field", "fieldName", "fieldNames", "fieldname", "fromFName", "keys", "toFName"]);
 export const INTEGERS = new Set(["activeStep", "count", "currentPage", "day", "hour", "index", "length", "minute", "month", "page", "pageNo", "pageSize", "second", "skip", "take", "year"]);
 export const DEPTH = 2;
 export const SHARED = new Set(["@syncfusion/ej2-data|DataManager"]);
-export const SHARED_REASON = "the shared DataManager, onboarded once for every component";
+export const CONSTRUCT = { "@syncfusion/ej2-data|Query": { global: "data.Query", samples: { where: ["a", "equal", 1] } } };
+export const SHARED_REASON = "EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component";
 export const TEMPLATE_ARGUMENTS = ["data", "component", "propName"];
 export const ELEMENT_MEMBERS = ["blur", "className", "click", "clientHeight", "clientWidth", "focus", "getAttribute", "hasAttribute", "id", "innerText", "offsetHeight", "offsetLeft", "offsetTop", "offsetWidth", "scrollHeight", "scrollLeft", "scrollTop", "scrollWidth", "tagName", "textContent", "title"];
 export const EVENT_MEMBERS = ["altKey", "button", "clientX", "clientY", "code", "ctrlKey", "key", "metaKey", "pageX", "pageY", "preventDefault", "shiftKey", "stopPropagation", "type"];

@@ -187,9 +187,9 @@ QueryObject	clone	door	1 overload
 QueryObject	dataManager	skip	@hidden
 QueryObject	distinct	skip	@hidden
 QueryObject	distincts	skip	@hidden
-QueryObject	execute	door	1 overload
-QueryObject	executeLocal	door	1 overload
-QueryObject	expand	door	2 overloads
+QueryObject	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	expand	door	1 overload
 QueryObject	expands	skip	@hidden
 QueryObject	fKey	skip	@hidden
 QueryObject	foreignKey	door	1 overload
@@ -220,7 +220,7 @@ QueryObject	sortedColumns	skip	@hidden
 QueryObject	subQuery	skip	@hidden
 QueryObject	subQuerySelector	skip	@hidden
 QueryObject	take	door	1 overload
-QueryObject	using	skip	the shared DataManager, onboarded once for every component
+QueryObject	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
 QueryObject	where	door	36 overloads
 FilteringEventArgs	baseEventArgs	door	LiveObject<KeyboardEvent>
 FilteringEventArgs	cancel	door	Property<bool>
@@ -387,7 +387,7 @@ Popup	relateTo	skip	a union of element %40syncfusion%2Fej2-navigations:HTEle@1, 
 Popup	removeEventListener	skip	parameter handler has no usable type
 Popup	resolveCollision	door	1 overload
 Popup	root	skip	untyped (any or Object), not observed by the probe
-Popup	serverDataBind	door	2 overloads
+Popup	serverDataBind	door	1 overload
 Popup	show	door	3 overloads
 Popup	showAnimation	door	LiveObject<AnimationModel>
 Popup	targetExitViewport	skip	its payload has no type and the probe saw none

@@ -3,7 +3,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe } from "./describe.mjs";
-import { listened } from "./generate.mjs";
+import { generate, listened } from "./generate.mjs";
+import { CONSTRUCT } from "./rules.mjs";
 import { unraisedProblems } from "./observed.mjs";
 import { fusionTable, holdsOf, membersOf, parametersOf, readTable, repository, signaturesOf, sliceFolder, typeId } from "./table.mjs";
 
@@ -22,19 +23,22 @@ const nulls = [];
 const stated = [];
 const fluent = [];
 const sample = (holds) => holds.some((hold) => hold.text === "number") ? 1 : holds.some((hold) => hold.text === "string") ? "a" : holds.some((hold) => hold.text === "boolean") ? true : undefined;
-const fluentChecks = Object.entries(config.construct ?? {}).flatMap(([key, global]) => {
+const reached = new Set(generate(model, { ...config, slice }).classes.map((entry) => entry.module + "|" + entry.mirror));
+const fluentChecks = Object.entries(CONSTRUCT).filter(([key]) => reached.has(key)).flatMap(([key, entry]) => {
   const [module, name] = key.split("|");
   const id = typeId(model, module, name);
   return membersOf(model, id).filter((member) => member.kind === "method").flatMap((member) => {
     const signature = signaturesOf(model, member.id).find((candidate) => holdsOf(model, candidate.id, "returns").some((hold) => hold.ref === id));
     if (signature === undefined) return [];
-    const samples = parametersOf(model, signature.id).filter((parameter) => !parameter.optional).map((parameter) => sample(holdsOf(model, parameter.id, "value")));
-    return samples.includes(undefined) ? [] : [{ global, samples, method: [module, name, member.name] }];
+    const samples = entry.samples[member.name] ?? parametersOf(model, signature.id).filter((parameter) => !parameter.optional).map((parameter) => sample(holdsOf(model, parameter.id, "value")));
+    return samples.includes(undefined) ? [] : [{ global: entry.global, samples, method: [module, name, member.name] }];
   });
 });
+const returnsAt = Object.fromEntries(Object.entries(config.returns ?? {}).map(([method, name]) => [method, membersOf(model, typeId(model, config.root.module, name)).map((member) => member.name)]));
+const answered = new Map(Object.keys(returnsAt).map((method) => [method, new Set()]));
 const browser = await chromium.launch();
 const errors = [];
-async function run(subset, scene, stopWhenSeen) {
+async function open(subset, scene) {
   const page = await browser.newPage();
   page.setDefaultTimeout(5000);
   page.on("pageerror", (error) => errors.push(error.message));
@@ -64,6 +68,28 @@ async function run(subset, scene, stopWhenSeen) {
   await page.evaluate(() => { for (const banner of document.querySelectorAll("body > div[style*='position: fixed']")) banner.remove(); });
   const settle = () => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   await settle();
+  return { page, settle };
+}
+async function check() {
+  const { page } = await open([], { options: config.options, inject: config.inject ?? [] });
+  nulls.push(...await page.evaluate((names) => names.filter((name) => { window.probeInstance[name] = null; window.probeInstance.dataBind(); return window.probeInstance[name] === null; }), config.takesNull ?? []));
+  stated.push(...await page.evaluate((literals) => Object.entries(literals).flatMap(([at, entry]) => {
+    const table = entry.from.split(".").reduce((scope, part) => scope[part], window.ej);
+    return Object.values(entry.values).filter((value) => !(value in table)).map((value) => at + ": " + value + " is not a key of ej." + entry.from);
+  }), config.literals ?? {}));
+  fluent.push(...await page.evaluate((checks) => checks.map((check) => {
+    const Type = check.global.split(".").reduce((scope, part) => scope[part], window.ej);
+    const receiver = new Type();
+    try { return [...check.method, String(receiver[check.method[2]](...check.samples) === receiver)]; } catch { return [...check.method, "threw"]; }
+  }), fluentChecks));
+  await page.close();
+}
+async function run(subset, scene, stopWhenSeen) {
+  const { page, settle } = await open(subset, scene);
+  if (!stopWhenSeen) {
+    const answers = await page.evaluate((methods) => methods.map((method) => { const answer = window.probeInstance[method](); return [method, answer !== null && typeof answer === "object" && !Array.isArray(answer) ? Object.keys(answer) : []]; }), Object.keys(returnsAt));
+    for (const [method, keys] of answers) for (const key of keys) answered.get(method).add(key);
+  }
   const probe = { seen: (name) => page.waitForFunction((wanted) => !window.probeWatching.includes(wanted) || window.probeSeen.some((call) => call.name === wanted), name) };
   for (const gesture of scene.acts) {
     if (stopWhenSeen && (await page.evaluate(() => window.probeSeen.length)) > 0) break;
@@ -71,21 +97,6 @@ async function run(subset, scene, stopWhenSeen) {
     await settle();
   }
   const found = await page.evaluate(() => window.probeSeen);
-  if (scene.base && !stopWhenSeen) {
-    nulls.push(...await page.evaluate((names) => names.filter((name) => { window.probeInstance[name] = null; window.probeInstance.dataBind(); return window.probeInstance[name] === null; }), config.takesNull ?? []));
-    stated.push(...await page.evaluate(({ literals, returns }) => [
-      ...Object.entries(literals).flatMap(([at, entry]) => {
-        const table = entry.from.split(".").reduce((scope, part) => scope[part], window.ej);
-        return Object.values(entry.values).filter((value) => !(value in table)).map((value) => at + ": " + value + " is not a key of ej." + entry.from);
-      }),
-      ...Object.entries(returns).flatMap(([method, members]) => Object.keys(window.probeInstance[method]() ?? {}).filter((key) => !members.includes(key)).map((key) => method + " answered " + key + ", which its stated type does not hold")),
-    ], { literals: config.literals ?? {}, returns: Object.fromEntries(Object.entries(config.returns ?? {}).map(([method, name]) => [method, membersOf(model, typeId(model, config.root.module, name)).map((member) => member.name)])) }));
-    fluent.push(...await page.evaluate((checks) => checks.flatMap((check) => {
-      const Type = check.global.split(".").reduce((scope, part) => scope[part], window.ej);
-      const receiver = new Type();
-      try { return [[...check.method, receiver[check.method[2]](...check.samples) === receiver]]; } catch { return []; }
-    }), fluentChecks));
-  }
   await page.close();
   return found;
 }
@@ -95,9 +106,10 @@ for (const [name, gesture] of gestures) {
   if (typeof gesture !== "function" && typeof gesture?.act !== "function") throw new Error("the gesture of " + name + " is a function, or { options, inject, act } for a page of its own");
 }
 const scenes = [
-  { base: true, options: config.options, inject: config.inject ?? [], acts: gestures.filter(([, gesture]) => typeof gesture === "function").map(([, gesture]) => gesture) },
-  ...gestures.filter(([, gesture]) => typeof gesture !== "function").map(([, gesture]) => ({ base: false, options: { ...config.options, ...gesture.options }, inject: [...new Set([...(config.inject ?? []), ...(gesture.inject ?? [])])], acts: [gesture.act] })),
+  { options: config.options, inject: config.inject ?? [], acts: gestures.filter(([, gesture]) => typeof gesture === "function").map(([, gesture]) => gesture) },
+  ...gestures.filter(([, gesture]) => typeof gesture !== "function").map(([, gesture]) => ({ options: { ...config.options, ...gesture.options }, inject: [...new Set([...(config.inject ?? []), ...(gesture.inject ?? [])])], acts: [gesture.act] })),
 ];
+await check();
 const seen = [];
 for (const scene of scenes) seen.push(...await run(watched.filter((entry) => !entry.alone), scene, false));
 for (const entry of watched.filter((other) => other.alone)) {
@@ -108,6 +120,10 @@ for (const entry of watched.filter((other) => other.alone)) {
   }
 }
 await browser.close();
+for (const [method, keys] of answered) {
+  if (keys.size === 0) stated.push(method + " answered no member on any probe page, so its stated type is unchecked");
+  for (const key of keys) if (!returnsAt[method].includes(key)) stated.push(method + " answered " + key + ", which its stated type does not hold");
+}
 if (errors.length > 0) throw new Error("the page threw: " + errors.join("; "));
 if (stated.length > 0) throw new Error("the probe input states what EJ2 does not: " + stated.join("; "));
 const unraisable = unraisedProblems(watched.map((entry) => entry.member.name), seen.map((call) => call.name), config.unraisable ?? {});

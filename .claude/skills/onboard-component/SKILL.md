@@ -9,8 +9,8 @@ A Fusion slice's declaration is generated, never written by hand. Two sources de
 TypeScript types, read into the vendor contract table, and a browser probe that records what EJ2 passes at run
 time. The generator applies the rules in [references/invariants.md](references/invariants.md), and the analyzers
 ALIS014 to ALIS022 refuse a declaration that disagrees with either source. A rule that writes a wrong door is fixed
-in the scripts with its test, and every onboarded slice is generated again; EJ2's DataManager is shared by every
-component and is onboarded once, on its own.
+in the scripts with its test, and every onboarded slice is generated again. EJ2's DataManager gets no door on any
+component: the owner left it out of 1.0 on 2026-12-01, since the framework's HTTP feeds a component.
 
 ## What does a slice hold?
 
@@ -34,13 +34,15 @@ editing the generated declaration, which the drift test refuses.
   own, and probe again; only one no gesture can raise takes its reason under `unraisable`.
 - [ ] 4. Generate. It prints the doors, the skips by reason, and enforces the analyzers on the slice by removing it
   from the unenforced list of `Alis.Reactive.Fusion/.editorconfig`.
-- [ ] 5. Write the public API lines and build both hosts. An ALIS error is a fact of the probe or a rule to fix.
+- [ ] 5. Write the public API lines and build both hosts. An ALIS error is a fact of the probe or a rule to fix. A
+  type of the slice's folder that the declaration now writes, an enum or a record, is deleted and its uses moved.
 - [ ] 6. Run the skill's tests; the drift test compares every onboarded slice with what the generator writes.
 - [ ] 7. Build the conformance app. Rename each consuming page's use to the generated door; a page that needs a
   door no rule gives is a gap to raise with its use case, never a hand edit.
 - [ ] 8. Prove it on the pages, below.
 
 ```bash
+dotnet build tests/Alis.Reactive.Conformance.PlaywrightTests -c Release -p:RestoreLockedMode=true
 node .claude/skills/onboard-component/scripts/probe.mjs FusionRating
 node .claude/skills/onboard-component/scripts/onboard.mjs FusionRating
 node .claude/skills/onboard-component/scripts/publicapi.mjs FusionRating
@@ -49,21 +51,25 @@ node --test ".claude/skills/onboard-component/scripts/*.test.mjs"
 dotnet build tests/Alis.Reactive.Conformance.App -c Release -p:RestoreLockedMode=true
 ```
 
-The probe drives Chromium through the Playwright package the browser tests build; `PLAYWRIGHT_PACKAGE` names
-another copy. The public API step reads the analyzers through `dotnet format`, so a fresh worktree is restored
+The probe drives Chromium through the Playwright package the browser tests build, so a fresh worktree builds them
+first; `PLAYWRIGHT_PACKAGE` names another copy. The public API step reads the analyzers through `dotnet format`, so a fresh worktree is restored
 first, and the step throws when the analyzers did not run.
 
 ## What does the probe input say?
 
 The probe input is a JavaScript module whose default export holds the keys below. `FusionRating.probe.mjs` is the
-smallest; `FusionDropDownList.probe.mjs` adds a generic value, `takesNull` and `construct`; `FusionGrid.probe.mjs`
+smallest; `FusionDropDownList.probe.mjs` adds a generic value, `arguments`, `takesNull` and `unraisable`; `FusionGrid.probe.mjs`
 adds modules, `returns`, `literals`, `fixed` and gestures on pages of their own.
 
-Each key is a fact the types cannot state, and the probe or the build checks it:
+Each key is a fact the types cannot state, and the probe or the build checks it; a `fixed`, `literals`, `returns` or
+`arguments` entry that names no member stops the generator. A fact of EJ2 itself, such as which methods of its query
+return their receiver, is stated once for every slice in `CONSTRUCT` of `scripts/rules.mjs`:
 
 | Key | Says | Checked by |
 |---|---|---|
 | `root` | the EJ2 class, its module and its global | the contract table and the probe page |
+| `summary` | the declaration's one sentence for IntelliSense | the build |
+| `html` | the probe page's markup, holding the element with the id "subject" that EJ2 renders into | the probe page |
 | `generic` | `"TValue"` when the component's value has the caller's type | the build |
 | `input` | the member a request sends and the event that commits it | the build |
 | `inject` | EJ2 modules the class needs, as `"grids.Page"` | the probe page |
@@ -72,8 +78,7 @@ Each key is a fact the types cannot state, and the probe or the build checks it:
 | `unraisable` | per event or template no gesture can raise, the reason | the probe refuses an unraised one with no reason, and a reason for one it raised |
 | `arguments` | an EJ2 options type mapped to a landed data class, as `FieldSettingsModel` | the build |
 | `takesNull` | members EJ2 resets with null although its types refuse null | the probe writes null |
-| `construct` | an EJ2 class the probe may build to test which methods return their receiver | the probe |
-| `returns` | a method EJ2 types as returning `Object`, with the EJ2 type it answers | the probe calls it |
+| `returns` | a method EJ2 types as returning `Object`, with the EJ2 type it answers | the probe calls it on every page it opens |
 | `literals` | a string parameter's closed values, C# name to EJ2 value, and the EJ2 table they come from | the probe reads the table |
 | `fixed` | a trailing parameter the door always sends, as `HideColumns` sends "field" to name a column by its field | the browser tests |
 
@@ -85,8 +90,12 @@ fail, then restore. Land on the Fusion path with ALIS_FUSION_TESTS set to the sl
 publish with `scripts/push.sh`; a change to the skill's tools or an analyzer takes the full run. Time the work from
 the probe input to the restored proof against ten minutes.
 
+The fixtures that use a slice are the tests that open a page `git grep -l` finds the slice's class in, under
+`tests/Alis.Reactive.Conformance.App`; a planted mistake names one test's promise constant and the exact text it replaces.
+
 ```bash
 scripts/playwright.sh FusionRating
+scripts/plant-defect.sh --test M21_F23.M21_X291_0 --in Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGrid.cs --replace "Property<TRow>(optional: true);" --with "Property<TRow>(name: \"rowIndex\", optional: true);"
 ```
 
 ## What about a plugin or an app object?

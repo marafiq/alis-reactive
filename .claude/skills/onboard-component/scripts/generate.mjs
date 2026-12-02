@@ -50,7 +50,10 @@ export function generate(model, config, probe = emptyProbe()) {
     },
     enumOfStated(name, values) {
       const full = config.slice + name;
-      if (!enums.has(full)) enums.set(full, { name: full, values: Object.entries(values).map(([cs, js]) => ({ js, cs })), numeric: false });
+      const entry = { name: full, values: Object.entries(values).map(([cs, js]) => ({ js, cs })), numeric: false };
+      const existing = enums.get(full);
+      if (existing !== undefined && JSON.stringify(existing.values) !== JSON.stringify(entry.values)) throw new Error("two stated enums are both written as " + full);
+      enums.set(full, entry);
       return full;
     },
     enumOfType(ref) {
@@ -94,6 +97,8 @@ export function generate(model, config, probe = emptyProbe()) {
     return null;
   };
 
+  const used = { fixed: new Set(), literals: new Set(), returns: new Set(), arguments: new Set() };
+  const keyed = (section, key) => { const value = config[section]?.[key]; if (value !== undefined) used[section].add(key); return value; };
   const root = { name: config.slice, ref: rootId, members: [], depth: 0, module: config.root.module, mirror: config.root.name };
   for (const member of rootMembers) root.members.push(...declare(member, root, 1));
   while (queue.length > 0) {
@@ -106,6 +111,7 @@ export function generate(model, config, probe = emptyProbe()) {
     for (const member of membersOf(model, entry.ref)) { if (entry.only && !entry.only.includes(member.name)) continue; names.add(member.name); entry.members.push(...declare(member, entry, entry.depth + 1)); }
     if (!entry.only) for (const seen of probe.members.get(entry.module + "|" + entry.mirror) ?? []) if (!names.has(seen.name)) entry.members.push(...declareSeen(seen, entry));
   }
+  for (const section of Object.keys(used)) for (const key of Object.keys(config[section] ?? {})) if (!used[section].has(key)) throw new Error(section + " names " + key + ", which no " + (section === "arguments" ? "member" : "method") + " of " + config.slice + " takes");
   const named = nameUnions([...unions.values()], new Set(enums.keys()), config.slice);
   for (const union of unions.values()) enums.set(named.get(union.token), { name: named.get(union.token), key: union.key, values: union.values.map((value) => ({ js: value, cs: enumMember(value) })), numeric: false });
   const resolve = (text) => text.replace(/@@union[0-9]+@@/g, (token) => named.get(token));
@@ -158,7 +164,7 @@ export function generate(model, config, probe = emptyProbe()) {
     const takesNull = owner === root && probe.takesNull.has(config.root.module + "|" + config.root.name + "|" + member.name);
     const nullable = member.readsNull || model.defaultNull.has(member.id) || takesNull;
     const access = nullable && !member.writesNull && !takesNull && kind === "Property" ? "ReadOnly" : kind;
-    if (ROWS.has(member.name) && (value.parts.some((p) => p.items) || found.some((branch) => branch.kind === "rows"))) {
+    if (ROWS.has(member.name) && (value.parts.some((p) => p.items && p.s === "weak") || found.some((branch) => branch.kind === "rows"))) {
       const rows = "IReadOnlyList<TRow>" + (nullable ? "?" : "");
       const records = found.filter((branch) => branch.kind === "object" && writer.recordOf(branch.ref) !== null).map((branch) => ({ name: cs + model.types.get(branch.ref).name.replace(/^I(?=[A-Z])/, ""), type: writer.recordOf(branch.ref) }));
       return [
@@ -182,7 +188,7 @@ export function generate(model, config, probe = emptyProbe()) {
         return door(member, owner, "public " + kind + "<" + type + "> " + cs + "<TRow>() => " + kind + "<" + type + ">(" + flags(member).join(", ") + ");", doc);
       }
       case "object": case "objects": case "element": case "elements": {
-        const mapped = config.arguments?.[model.types.get(branch.ref)?.name];
+        const mapped = keyed("arguments", model.types.get(branch.ref)?.name);
         if (mapped !== undefined && owner === root) return door(member, owner, "public WriteOnly<" + mapped + "> " + cs + "<TRow>() => WriteOnly<" + mapped + ">(" + flags(member).join(", ") + ");", doc);
         if (member.kind === "writeonly") return skip(member, owner, "a write-only object");
         const name = branch.kind.startsWith("element") ? nested(branch.ref, depth, null, ELEMENT_MEMBERS) : nested(branch.ref, depth, null, branch.dom);
@@ -252,16 +258,17 @@ export function generate(model, config, probe = emptyProbe()) {
     return [...text, ...door(callback, owner, "public Callback<" + args + ", string> " + cs + "Callback => Callback<" + args + ", string>(" + flags(callback).join(", ") + ");", doc)];
   }
   function method(member, owner, cs, doc, depth) {
+    if (probe.threw.has(owner.module + "|" + owner.mirror + "|" + member.name)) return skip(member, owner, "EJ2 threw on the probe's sample call, so whether it returns its receiver is unknown");
     const lines = [];
     const signatures = new Set();
     for (const signature of signaturesOf(model, member.id)) {
-      const named = config.returns?.[member.name];
+      const named = keyed("returns", member.name);
       const returnedParts = named === undefined ? shape(model, holdsOf(model, signature.id, "returns"), rootId).parts : [{ s: "object", ref: typeId(model, config.root.module, named) }];
       const record = returnedParts.some((p) => p.s === "weak");
       const returned = record ? [{ kind: returnedParts.some((p) => p.s === "weak" && p.items) ? "rows" : "row", cs: "TRow" }] : branches(context, returnedParts, member.name, { owner: owner.mirror });
       const result = signature.mode === "none" ? returned : returned.filter((branch) => ["value", "values", "rows"].includes(branch.kind) || (["object", "objects"].includes(branch.kind) && writer.recordOf(branch.ref) !== null));
       if (result.length > 1) { coverage.push([owner.name, member.name, "skip", "a return that is a union"]); continue; }
-      const fixedAt = (p) => config.fixed?.[member.name + "." + p.name];
+      const fixedAt = (p) => keyed("fixed", member.name + "." + p.name);
       const allParameters = parametersOf(model, signature.id);
       const parameters = allParameters.filter((p) => fixedAt(p) === undefined);
       const pinned = allParameters.filter((p) => fixedAt(p) !== undefined);
@@ -270,12 +277,12 @@ export function generate(model, config, probe = emptyProbe()) {
       const options = [];
       for (const p of parameters) {
         const parts = p.rest ? [] : shape(model, holdsOf(model, p.id, "value"), rootId).parts;
-        const stated = config.literals?.[member.name + "." + p.name];
-        const found = stated !== undefined ? [{ kind: "value", cs: context.enumOfStated(pascal(p.name), stated.values) }] : branches({ ...context, rowsByDefault: true }, parts, p.name ?? "", { alias: alias(p.typeText), owner: owner.mirror }).filter((branch) => usableValue(branch) || (branch.kind === "objects" && writer.recordOf(branch.ref) !== null));
+        const stated = keyed("literals", member.name + "." + p.name);
+        const found = stated !== undefined ? [{ kind: "value", cs: context.enumOfStated(pascal(p.name), stated.values) }] : branches(context, parts, p.name ?? "", { alias: alias(p.typeText), owner: owner.mirror }).filter((branch) => usableValue(branch) || (branch.kind === "objects" && writer.recordOf(branch.ref) !== null));
         const typed = found.flatMap((branch) => {
           if (FIELDS.has(p.name) && branch.cs === "IReadOnlyList<string>") return [];
           if (!["object", "objects", "element"].includes(branch.kind)) return [{ ...branch, cs: FIELDS.has(p.name) && branch.cs === "string" ? "Field" : branch.cs }];
-          const mapped = config.arguments?.[model.types.get(branch.ref)?.name];
+          const mapped = keyed("arguments", model.types.get(branch.ref)?.name);
           if (mapped !== undefined) return [{ ...branch, cs: mapped }];
           const record = writer.recordOf(branch.ref);
           if (record !== null) return [{ ...branch, cs: branch.kind === "objects" ? "IReadOnlyList<" + record + ">" : record }];
@@ -284,9 +291,10 @@ export function generate(model, config, probe = emptyProbe()) {
         });
         options.push({ p, typed, shared: sharedOnly(parts) });
       }
+      if (options.some((option) => option.shared)) { coverage.push([owner.name, member.name, "skip", SHARED_REASON]); continue; }
       const required = options.findIndex((option) => option.typed.length === 0 && !option.p.optional);
       const unusable = options.findIndex((option) => option.typed.length === 0);
-      if (required !== -1 && required === unusable) { coverage.push([owner.name, member.name, "skip", options[required].shared ? SHARED_REASON : "parameter " + options[required].p.name + " has no usable type"]); continue; }
+      if (required !== -1 && required === unusable) { coverage.push([owner.name, member.name, "skip", "parameter " + options[required].p.name + " has no usable type"]); continue; }
       const longest = unusable === -1 ? options.length : unusable;
       const returnedRecord = ["object", "objects"].includes(result[0]?.kind) ? writer.recordOf(result[0].ref) : null;
       for (let arity = longest; arity >= 0; arity--) {

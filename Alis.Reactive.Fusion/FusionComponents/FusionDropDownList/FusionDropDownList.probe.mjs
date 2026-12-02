@@ -5,7 +5,6 @@ export default {
   input: { value: "value", committedBy: "change" },
   arguments: { FieldSettingsModel: "FusionDropDownListFields<TRow>" },
   takesNull: ["noRecordsTemplate"],
-  construct: { "@syncfusion/ej2-data|Query": "data.Query" },
   html: "<input id=\"subject\" />",
   options: {
     dataSource: [{ id: "apple", name: "Apple", kind: "Fruit" }, { id: "banana", name: "Banana", kind: "Fruit" }, { id: "cherry", name: "Cherry", kind: "Berry" }],

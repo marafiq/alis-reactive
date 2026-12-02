@@ -64,7 +64,7 @@
     Html.On(plan, trigger => trigger.CustomEvent(ServiceQueueEvents.CloseDuplicate, pipeline =>
     {
         var queue = pipeline.Component<FusionGrid>("service-requests");
-        pipeline.When(queue.GetRowIndexByPrimaryKey<string>(duplicate.Reference).Gte(0))
+        pipeline.When(queue.GetRowIndexByPrimaryKey(duplicate.Reference).Gte(0))
             .Then(pipeline => pipeline.Component<FusionGrid>("service-requests")
                 .DeleteRecordAsync<ServiceRequest>(Field.Of((ServiceRequest r) => r.Reference), duplicate));
         pipeline.Element("outstanding").Text.Set(queue.GetCurrentViewRecords<ServiceRequest>().Count());
@@ -86,7 +86,7 @@
     Html.On(plan, trigger => trigger.CustomEvent(ServiceQueueEvents.AssignCover, pipeline =>
     {
         var queue = pipeline.Component<FusionGrid>("service-requests");
-        var index = queue.GetRowIndexByPrimaryKey<string>(pharmacyCover.Reference);
+        var index = queue.GetRowIndexByPrimaryKey(pharmacyCover.Reference);
         pipeline.When(index.Gte(0)).Then(pipeline => pipeline.Component<FusionGrid>("service-requests")
             .UpdateRowAsync<ServiceRequest>(index, pharmacyCover));
         pipeline.Element("ready").Text.Set(queue.GetCurrentViewRecords<ServiceRequest>().Count(r => r.Status == "Ready"));

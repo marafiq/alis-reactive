@@ -18,7 +18,7 @@ export function buildTable(tsconfig, output) {
 
 export function fusionTable() {
   const output = path.join(repository, ".work/onboard/vendor-contract.tsv");
-  const inputs = [script, path.join(repository, "package-lock.json"), path.join(fusion, "vendor-contract.d.ts")];
+  const inputs = [script, path.join(repository, "package-lock.json"), path.join(repository, "node_modules/.package-lock.json"), path.join(fusion, "vendor-contract.d.ts"), path.join(fusion, "vendor-contract.tsconfig.json")];
   const fresh = existsSync(output) && inputs.every((input) => statSync(input).mtimeMs <= statSync(output).mtimeMs);
   return fresh ? output : buildTable(path.join(fusion, "vendor-contract.tsconfig.json"), output);
 }

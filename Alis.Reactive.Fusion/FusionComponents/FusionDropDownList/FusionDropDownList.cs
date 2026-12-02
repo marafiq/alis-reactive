@@ -665,15 +665,6 @@ public static class FusionDropDownList
         /// <summary>Creates deep copy of the Query object.</summary>
         public QueryObject Clone() => ReturnedObject<QueryObject>();
 
-        /// <summary>Executes query with the given DataManager.</summary>
-        public void Execute() => MethodAsync();
-
-        /// <summary>Executes query with the local datasource.</summary>
-        public MethodResult<IReadOnlyList<TRow>> ExecuteLocal<TRow>() => Method<IReadOnlyList<TRow>>();
-
-        /// <summary>Expands the related table.</summary>
-        public MethodResult<QueryObject> Expand<TRow>(Arg<IReadOnlyList<TRow>> tables) => Method<QueryObject>([tables]);
-
         /// <summary>Expands the related table.</summary>
         public MethodResult<QueryObject> Expand(Arg<string> tables) => Method<QueryObject>([tables]);
 
@@ -780,112 +771,112 @@ public static class FusionDropDownList
         public MethodResult<QueryObject> Take(Arg<double> nos) => Method<QueryObject>([nos]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value) => ReturnedObject<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value) => ReturnedObject<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value) => ReturnedObject<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName, Arg<string> @operator) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName, @operator]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName, Arg<string> @operator) => ReturnedObject<QueryObject>([fieldName, @operator]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator) => Method<QueryObject>([fieldName, @operator]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(TypedSource<Predicate> fieldName) => ReturnedObject<QueryObject>([(Arg<Predicate>)fieldName]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName) => Method<QueryObject>([(Arg<Predicate>)fieldName]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public QueryObject Where(Arg<Field> fieldName) => ReturnedObject<QueryObject>([fieldName]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName) => Method<QueryObject>([fieldName]);
     }
 
     /// <summary>What EJ2 passes or holds as FilteringEventArgs.</summary>
@@ -1461,9 +1452,6 @@ public static class FusionDropDownList
 
         /// <summary>To resolve if any collision occurs.</summary>
         public void ResolveCollision() => Method();
-
-        /// <summary>Mirrors EJ2's serverDataBind.</summary>
-        public void ServerDataBind<TRow>(Arg<TRow> newChanges) => Method([newChanges]);
 
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();

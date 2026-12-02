@@ -19,19 +19,23 @@ when a line here and a test there differ. The lines under the last heading are h
 - A member that reads null takes a nullable type, and one that refuses a null write is read only.
 - A union of scalars with a string is written once per branch.
 - A payload member EJ2 types as a union keeps a door per branch when the probe saw more than one kind.
-- Untyped data under a `ROWS` name is the caller's rows, as a property, an argument and a return.
+- Untyped data is the caller's rows under a `ROWS` name as a property and an argument, and as any return.
+- An untyped member the probe did not observe gets no door.
 - A member that holds a promise has no door.
 - A null write the types refuse needs the slice to name it and the probe to see it kept.
 - A summary is the first sentence of EJ2's text, escaped.
+- A name that is no C# identifier gets no door.
 
 ## What does an object become?
 
 - An object a component holds is a nested mirror of its type, read as a live object.
 - A DOM element is a mirror of its DOM type holding only the closed list.
 - A class name that clashes takes `Object`, then its EJ2 module, never a number.
+- A record name that clashes takes its EJ2 module, never a number.
 - A plain-data argument or return is a record the page builds, and a member of that type stays a live mirror.
 - An object argument that is not plain data is a typed source, never a live handle.
 - A method the probe saw return its receiver is read as a value.
+- A method whose sample call threw in the probe gets no door.
 - A generic component reads its held value as `TValue` and keeps value-free types in a non-generic twin.
 
 ## What does a method become?
@@ -48,6 +52,7 @@ when a line here and a test there differ. The lines under the last heading are h
 
 - An event's payload is its named type, else what the probe saw, else no door.
 - An event door never takes optional.
+- A callback that answers with a promise gets no door.
 - A function that answers a value is a callback when its argument and answer have one type each.
 - A template is text, and a callback once the probe saw it called.
 - A Function is a template only beside a string or under a Template name.
@@ -68,5 +73,5 @@ when a line here and a test there differ. The lines under the last heading are h
 - Void events share one page, and a gesture with its own options or modules runs on a page of its own; a template, or a callback that answers a value, is probed alone, page by page, until it is called.
 - The seeded rows are the page's `dataSource`, or its `result` where the page binds one page of rows.
 - A recorded template answers one empty element, the shape EJ2's compile returns.
-- The probe refuses a stated literal EJ2's table lacks, and a stated return whose keys its type does not hold.
+- The probe refuses a stated literal EJ2's table lacks, and a stated return that answers no member on any page it opens or a member its type does not hold.
 - A member in `takesNull` is declared nullable only when the probe saw EJ2 keep the null it wrote.

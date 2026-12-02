@@ -183,3 +183,4 @@ fluent	@syncfusion/ej2-data	Query	sortBy	true
 fluent	@syncfusion/ej2-data	Query	sortByDesc	true
 fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
 fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

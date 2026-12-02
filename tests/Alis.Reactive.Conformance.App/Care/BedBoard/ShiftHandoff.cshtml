@@ -36,7 +36,7 @@
         @(Html.NativeButton("follow-up", "Include or remove " + Model.NextFollowUp.Name).Reactive(plan, b => b.Click, (clicked, pipeline) =>
         {
             var grid = pipeline.Component<FusionGrid>("handoff-roster");
-            grid.SelectRow(grid.GetRowIndexByPrimaryKey<string>(Model.NextFollowUp.ResidentId), true);
+            grid.SelectRow(grid.GetRowIndexByPrimaryKey(Model.NextFollowUp.ResidentId), true);
         }))
     }
     else
