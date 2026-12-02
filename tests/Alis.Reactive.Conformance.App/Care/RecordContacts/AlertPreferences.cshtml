@@ -77,9 +77,9 @@
                             })
                             .Else(pipeline => pipeline.Element("alert-policy").Text.Set("Replacing paused setting"));
                     }
-                    pipeline.When(changing.OriginalEvent.IsTrusted.Eq(true))
+                    pipeline.When(changing.EventValue.IsTrusted.Eq(true))
                         .Then(pipeline => pipeline.Element("alert-request-source").Text.Set("Resident requested routing"))
-                        .ElseIf(changing.OriginalEvent.IsTrusted.Eq(false))
+                        .ElseIf(changing.EventValue.IsTrusted.Eq(false))
                         .Then(pipeline => pipeline.Element("alert-request-source").Text.Set("Control requested routing"))
                         .Else(pipeline => pipeline.Element("alert-request-source").Text.Set("Panel requested routing"));
                 })
@@ -97,9 +97,9 @@
                             applied.Element("alert-change").Text.Set("Night alerts paused");
                             applied.Element("alert-routing").Text.Set("Do not send alerts");
                         });
-                    pipeline.When(changed.OriginalEvent.IsTrusted.Eq(true))
+                    pipeline.When(changed.EventValue.IsTrusted.Eq(true))
                         .Then(applied => applied.Element("alert-activation").Text.Set("Resident activation"))
-                        .ElseIf(changed.OriginalEvent.IsTrusted.Eq(false))
+                        .ElseIf(changed.EventValue.IsTrusted.Eq(false))
                         .Then(applied => applied.Element("alert-activation").Text.Set("Panel activated control"))
                         .Else(applied => applied.Element("alert-activation").Text.Set("Panel adjustment"));
                     pipeline.When(changed.Name.Eq("change"))

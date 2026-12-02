@@ -1,97 +1,258 @@
+using System.Text.Json.Serialization;
 using Alis.Reactive.Declarations;
-using Alis.Reactive.Elements;
 using Alis.Reactive.InputsAndIds;
+using Alis.Reactive.ValuesAndSources;
 
 namespace Alis.Reactive.Fusion.FusionComponents;
 
 /// <summary>
-/// A check box: EJ2's CheckBox, which holds whether a member of <see cref="bool"/> is true.
+/// A check box: EJ2's CheckBox, one choice a person ticks or clears.
 /// </summary>
-/// <remarks>
-/// A check box bound to a member is an input: a request container sends its <see cref="Checked"/> and a check reads it. EJ2 raises
-/// <see cref="Change"/> when a person checks or clears it.
-/// </remarks>
 [Mirrors("@syncfusion/ej2-buttons", "CheckBox")]
 public sealed class FusionCheckBox : FusionComponent, IInputComponent
 {
-    /// <summary>Gets whether the box is checked.</summary>
+    /// <summary>Triggers when the CheckBox state has been changed by user interaction.</summary>
+    public Event<ChangeEventArgs> Change => Event<ChangeEventArgs>();
+
+    /// <summary>Specifies a value that indicates whether the CheckBox is checked or not.</summary>
     public Property<bool> Checked => Property<bool>();
 
-    /// <summary>Gets whether the box shows neither checked nor cleared.</summary>
-    public Property<bool> Indeterminate => Property<bool>();
-
-    /// <summary>Gets whether the box is disabled.</summary>
-    public Property<bool> Disabled => Property<bool>();
-
-    /// <summary>Gets the classes applied to the check box wrapper.</summary>
-    public Property<string> CssClass => Property<string>();
-
-    /// <summary>Gets the native input owned by the check box.</summary>
-    public ChildElement Element => LiveObject<ChildElement>();
-
-    /// <summary>Gets whether EJ2 sanitizes the HTML of a caption when it renders that caption.</summary>
-    public Property<bool> EnableHtmlSanitizer => Property<bool>();
-
-    /// <summary>Gets whether the browser remembers the checked and indeterminate states.</summary>
-    /// <remarks>Refresh after enabling persistence to attach EJ2's page-exit listener. Clearing the setting leaves an attached listener active.</remarks>
-    public Property<bool> EnablePersistence => Property<bool>();
-
-    /// <summary>Gets whether the box uses right-to-left layout.</summary>
-    public Property<bool> EnableRtl => Property<bool>();
-
-    /// <summary>Gets the caption displayed next to the mark.</summary>
-    public Property<string> Label => Property<string>();
-
-    /// <summary>Gets where the caption appears relative to the mark.</summary>
-    public Property<FusionCheckBoxLabelPosition> LabelPosition => Property<FusionCheckBoxLabelPosition>();
-
-    /// <summary>Gets the text a native form sends for the checked input.</summary>
-    public Property<string> Value => Property<string>();
-
-    /// <summary>Applies the changes written to the box's properties now.</summary>
-    public void DataBind() => Method();
-
-    /// <summary>Clicks the box, as a person does.</summary>
+    /// <summary>Click the CheckBox element its native method.</summary>
     public void Click() => Method();
 
-    /// <summary>Moves the keyboard's focus to the box.</summary>
-    public void FocusIn() => Method();
+    /// <summary>Defines class/multiple classes separated by a space in the CheckBox element.</summary>
+    public Property<string> CssClass => Property<string>();
 
-    /// <summary>Gets the root element returned by the box.</summary>
-    public ChildElement GetRootElement() => ReturnedObject<ChildElement>();
+    /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
+    public void DataBind() => Method();
 
-    /// <summary>Rebuilds the check box with its current settings.</summary>
-    public void Refresh() => Method();
-
-    /// <summary>Removes the enhanced box and clears its original input.</summary>
+    /// <summary>Destroys the widget.</summary>
     public void Destroy() => Method();
 
-    /// <summary>Gets the event raised when a person checks or clears the box.</summary>
-    public Event<ChangeEventArgs> Change => Event<ChangeEventArgs>();
+    /// <summary>Specifies a value that indicates whether the CheckBox is disabled or not.</summary>
+    public Property<bool> Disabled => Property<bool>();
+
+    /// <summary>Mirrors EJ2's element.</summary>
+    public HTMLInputElement Element => LiveObject<HTMLInputElement>();
+
+    /// <summary>Specifies whether to enable the rendering of untrusted HTML values in the CheckBox component.</summary>
+    public Property<bool> EnableHtmlSanitizer => Property<bool>();
+
+    /// <summary>Enable or disable persisting component's state between page reloads.</summary>
+    public Property<bool> EnablePersistence => Property<bool>();
+
+    /// <summary>Enable or disable rendering component in right to left direction.</summary>
+    public Property<bool> EnableRtl => Property<bool>();
+
+    /// <summary>Sets the focus to CheckBox its native method.</summary>
+    public void FocusIn() => Method();
+
+    /// <summary>Returns the route element of the component.</summary>
+    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+
+    /// <summary>Specifies a value that indicates whether the CheckBox is in indeterminate state or not.</summary>
+    public Property<bool> Indeterminate => Property<bool>();
+
+    /// <summary>Mirrors EJ2's isDestroyed.</summary>
+    public Property<bool> IsDestroyed => Property<bool>();
+
+    /// <summary>Defines the caption for the CheckBox, that describes the purpose of the CheckBox.</summary>
+    public Property<string> Label => Property<string>();
+
+    /// <summary>Positions label before/after the CheckBox.</summary>
+    public Property<FusionCheckBoxLabelPosition> LabelPosition => Property<FusionCheckBoxLabelPosition>();
+
+    /// <summary>Overrides the global culture and localization value for this component.</summary>
+    public Property<string> Locale => Property<string>();
+
+    /// <summary>Defines name attribute for the CheckBox.</summary>
+    public Property<string> Name => Property<string>();
+
+    /// <summary>Applies all the pending property changes and render the component again.</summary>
+    public void Refresh() => Method();
+
+    /// <summary>Defines value attribute for the CheckBox.</summary>
+    public Property<string> Value => Property<string>();
 
     ComponentInput IInputComponent.Input => ComponentInput.Of(Checked, committedBy: Change);
 
-    /// <summary>
-    /// What a listener of <see cref="Change"/> receives.
-    /// </summary>
+    /// <summary>Interface for change event arguments.</summary>
     [Mirrors("@syncfusion/ej2-buttons", "ChangeEventArgs")]
     public sealed class ChangeEventArgs : JsObject
     {
-        /// <summary>Gets whether the box is checked after the change.</summary>
-        public ReadOnly<bool> Checked => ReadOnly<bool>(optional: true);
+        /// <summary>Returns the checked value of the CheckBox or Switch.</summary>
+        public Property<bool> Checked => Property<bool>(optional: true);
 
-        /// <summary>Gets the category of the vendor notification.</summary>
-        public ReadOnly<string> Name => ReadOnly<string>(optional: true);
+        /// <summary>Returns the event parameters of the CheckBox or Switch.</summary>
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
 
-        /// <summary>Gets the browser event that activated the box when EJ2 supplies one.</summary>
-        public ActivationEvent OriginalEvent => LiveObject<ActivationEvent>(name: "event", optional: true, nullable: true);
+        /// <summary>Specifies name of the event.</summary>
+        public Property<string> Name => Property<string>(optional: true);
     }
 
-    /// <summary>The original browser activation that caused a change.</summary>
-    [Mirrors("lib.dom", "Event")]
-    public sealed class ActivationEvent : JsObject
+    /// <summary>The HTMLInputElement interface provides special properties and methods for manipulating the options, layout, and presentation of elements.</summary>
+    [Mirrors("lib.dom", "HTMLInputElement")]
+    public sealed class HTMLInputElement : JsObject
     {
-        /// <summary>Gets whether the browser dispatched the event as a trusted user activation.</summary>
-        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
+        public void Blur() => Method();
+
+        /// <summary>The className property of the Element interface gets and sets the value of the class attribute of the specified element.</summary>
+        public Property<string> ClassName => Property<string>();
+
+        /// <summary>The HTMLElement.click() method simulates a mouse click on an element.</summary>
+        public void Click() => Method();
+
+        /// <summary>The clientHeight read-only property of the Element interface is zero for elements with no CSS or inline layout boxes; otherwise, it's the inner height of an element in pixels.</summary>
+        public ReadOnly<double> ClientHeight => ReadOnly<double>();
+
+        /// <summary>The clientWidth read-only property of the Element interface is zero for inline elements and elements with no CSS; otherwise, it's the inner width of an element in pixels.</summary>
+        public ReadOnly<double> ClientWidth => ReadOnly<double>();
+
+        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus).</summary>
+        public void Focus() => Method();
+
+        /// <summary>The getAttribute() method of the Element interface returns the value of a specified attribute on the element.</summary>
+        public MethodResult<string?> GetAttribute(Arg<string> qualifiedName) => Method<string?>([qualifiedName]);
+
+        /// <summary>The Element.hasAttribute() method returns a Boolean value indicating whether the specified element has the specified attribute or not.</summary>
+        public MethodResult<bool> HasAttribute(Arg<string> qualifiedName) => Method<bool>([qualifiedName]);
+
+        /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
+        public Property<string> Id => Property<string>();
+
+        /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
+        public Property<string> InnerText => Property<string>();
+
+        /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
+        public ReadOnly<double> OffsetHeight => ReadOnly<double>();
+
+        /// <summary>The offsetLeft read-only property of the HTMLElement interface returns the number of pixels that the upper left corner of the current element is offset to the left within the HTMLElement.offsetParent node.</summary>
+        public ReadOnly<double> OffsetLeft => ReadOnly<double>();
+
+        /// <summary>The offsetTop read-only property of the HTMLElement interface returns the distance from the outer border of the current element (including its margin) to the top padding edge of the offsetParent, the closest positioned ancestor element.</summary>
+        public ReadOnly<double> OffsetTop => ReadOnly<double>();
+
+        /// <summary>The offsetWidth read-only property of the HTMLElement interface returns the layout width of an element as an integer.</summary>
+        public ReadOnly<double> OffsetWidth => ReadOnly<double>();
+
+        /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
+        public ReadOnly<double> ScrollHeight => ReadOnly<double>();
+
+        /// <summary>The scrollLeft property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its left edge.</summary>
+        public Property<double> ScrollLeft => Property<double>();
+
+        /// <summary>The scrollTop property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its top edge.</summary>
+        public Property<double> ScrollTop => Property<double>();
+
+        /// <summary>The scrollWidth read-only property of the Element interface is a measurement of the width of an element's content, including content not visible on the screen due to overflow.</summary>
+        public ReadOnly<double> ScrollWidth => ReadOnly<double>();
+
+        /// <summary>The tagName read-only property of the Element interface returns the tag name of the element on which it's called.</summary>
+        public ReadOnly<string> TagName => ReadOnly<string>();
+
+        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
+        public Property<string> TextContent => Property<string>();
+
+        /// <summary>The HTMLElement.title property represents the title of the element: the text usually displayed in a 'tooltip' popup when the mouse is over the node.</summary>
+        public Property<string> Title => Property<string>();
     }
+
+    /// <summary>What EJ2 passes or holds as HTEle.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
+    public sealed class HTEle : JsObject
+    {
+        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
+        public void Blur() => Method();
+
+        /// <summary>The className property of the Element interface gets and sets the value of the class attribute of the specified element.</summary>
+        public Property<string> ClassName => Property<string>();
+
+        /// <summary>The HTMLElement.click() method simulates a mouse click on an element.</summary>
+        public void Click() => Method();
+
+        /// <summary>The clientHeight read-only property of the Element interface is zero for elements with no CSS or inline layout boxes; otherwise, it's the inner height of an element in pixels.</summary>
+        public ReadOnly<double> ClientHeight => ReadOnly<double>();
+
+        /// <summary>The clientWidth read-only property of the Element interface is zero for inline elements and elements with no CSS; otherwise, it's the inner width of an element in pixels.</summary>
+        public ReadOnly<double> ClientWidth => ReadOnly<double>();
+
+        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus).</summary>
+        public void Focus() => Method();
+
+        /// <summary>The getAttribute() method of the Element interface returns the value of a specified attribute on the element.</summary>
+        public MethodResult<string?> GetAttribute(Arg<string> qualifiedName) => Method<string?>([qualifiedName]);
+
+        /// <summary>The Element.hasAttribute() method returns a Boolean value indicating whether the specified element has the specified attribute or not.</summary>
+        public MethodResult<bool> HasAttribute(Arg<string> qualifiedName) => Method<bool>([qualifiedName]);
+
+        /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
+        public Property<string> Id => Property<string>();
+
+        /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
+        public Property<string> InnerText => Property<string>();
+
+        /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
+        public ReadOnly<double> OffsetHeight => ReadOnly<double>();
+
+        /// <summary>The offsetLeft read-only property of the HTMLElement interface returns the number of pixels that the upper left corner of the current element is offset to the left within the HTMLElement.offsetParent node.</summary>
+        public ReadOnly<double> OffsetLeft => ReadOnly<double>();
+
+        /// <summary>The offsetTop read-only property of the HTMLElement interface returns the distance from the outer border of the current element (including its margin) to the top padding edge of the offsetParent, the closest positioned ancestor element.</summary>
+        public ReadOnly<double> OffsetTop => ReadOnly<double>();
+
+        /// <summary>The offsetWidth read-only property of the HTMLElement interface returns the layout width of an element as an integer.</summary>
+        public ReadOnly<double> OffsetWidth => ReadOnly<double>();
+
+        /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
+        public ReadOnly<double> ScrollHeight => ReadOnly<double>();
+
+        /// <summary>The scrollLeft property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its left edge.</summary>
+        public Property<double> ScrollLeft => Property<double>();
+
+        /// <summary>The scrollTop property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its top edge.</summary>
+        public Property<double> ScrollTop => Property<double>();
+
+        /// <summary>The scrollWidth read-only property of the Element interface is a measurement of the width of an element's content, including content not visible on the screen due to overflow.</summary>
+        public ReadOnly<double> ScrollWidth => ReadOnly<double>();
+
+        /// <summary>The tagName read-only property of the Element interface returns the tag name of the element on which it's called.</summary>
+        public ReadOnly<string> TagName => ReadOnly<string>();
+
+        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
+        public Property<string> TextContent => Property<string>();
+
+        /// <summary>The HTMLElement.title property represents the title of the element: the text usually displayed in a 'tooltip' popup when the mouse is over the node.</summary>
+        public Property<string> Title => Property<string>();
+    }
+
+    /// <summary>The Event interface represents an event which takes place on an EventTarget.</summary>
+    [Mirrors("lib.dom", "Event")]
+    public sealed class EventObject : JsObject
+    {
+        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
+        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+
+        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
+        public void PreventDefault() => Method();
+
+        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
+        public void StopPropagation() => Method();
+
+        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
+        public ReadOnly<string> Type => ReadOnly<string>();
+    }
+}
+
+/// <summary>The values EJ2 takes here, written by name.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionCheckBoxLabelPosition>))]
+public enum FusionCheckBoxLabelPosition
+{
+    /// <summary>EJ2's After.</summary>
+    [JsonStringEnumMemberName("After")]
+    After,
+
+    /// <summary>EJ2's Before.</summary>
+    [JsonStringEnumMemberName("Before")]
+    Before,
 }

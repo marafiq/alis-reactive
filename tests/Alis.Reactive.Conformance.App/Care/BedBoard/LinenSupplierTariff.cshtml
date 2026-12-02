@@ -45,10 +45,10 @@
             var rate = pipeline.Input(m => m.Rate).Component<FusionNumericTextBox<decimal?>>();
             var width = focused.Container.GetAttribute("style");
             pipeline.When(width.Eq("width: 180px;").And(rate.CssClass.Eq("compact-tariff")).And(rate.Locale.Eq("en-GB"))
-                    .And(rate.FloatLabelType.Eq(FusionNumericLabelMode.Always)).And(rate.Placeholder.Eq("European contract rate")))
+                    .And(rate.FloatLabelType.Eq(FusionNumericTextBoxFloatLabelType.Always)).And(rate.Placeholder.Eq("European contract rate")))
                 .Then(p => p.Element("tariff-review").Text.Set("Compact European tariff"))
                 .ElseIf(width.Eq("width: 75%;").And(rate.CssClass.Eq("domestic-tariff")).And(rate.Locale.Eq("en-US"))
-                    .And(rate.FloatLabelType.Eq(FusionNumericLabelMode.Never)).And(rate.Placeholder.Eq("Domestic contract rate")))
+                    .And(rate.FloatLabelType.Eq(FusionNumericTextBoxFloatLabelType.Never)).And(rate.Placeholder.Eq("Domestic contract rate")))
                 .Then(p => p.Element("tariff-review").Text.Set("Full domestic tariff"));
         }))
     @(Html.NativeButton("review-tariff", "Review printed tariff")

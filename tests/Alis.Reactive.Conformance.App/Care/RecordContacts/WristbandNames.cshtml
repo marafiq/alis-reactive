@@ -20,10 +20,10 @@
         @(Html.InputField(plan, m => m.PreferredName, options => options.Label("Preferred name"))
             .FusionTextBox(build => build.Enabled(!Model.Locked).Readonly(Model.Protected).EnablePersistence(Model.Remember)
                 .CssClass("wristband-entry").Placeholder("Name for the wristband"))
-            .Reactive(box => box.Input, (entry, pipeline) =>
+            .Reactive(box => box.InputValue, (entry, pipeline) =>
             {
                 var forWristband = entry.Container.GetAttribute("class").Contains("wristband-entry");
-                var typing = entry.OriginalEvent.Type.Eq("input").And(forWristband).And(entry.Value.NotEmpty());
+                var typing = entry.EventValue.Type.Eq("input").And(forWristband).And(entry.Value.NotEmpty());
                 pipeline.When(typing.And(entry.PreviousValue.IsNull()))
                     .Then(pipeline => pipeline.Element("name-draft").Text.Set("Add a wristband name"))
                     .ElseIf(typing.And(entry.PreviousValue.Eq("Nell")))
@@ -37,10 +37,10 @@
                     .ElseIf(changed.Value.Eq(string.Empty).And(changed.IsInteracted).And(changed.PreviousValue.NotEmpty()))
                     .Then(pipeline => pipeline.Element("name-withdrawal").Text.Set("Staff cleared the printed name"));
                 var onWristband = changed.Container.GetAttribute("class").Contains("wristband-entry");
-                var fromStaff = changed.IsInteracted.And(changed.OriginalEvent.Type.In("change", "blur"));
+                var fromStaff = changed.IsInteracted.And(changed.EventValue.Type.In("change", "blur"));
                 pipeline.When(fromStaff.And(onWristband).And(changed.PreviousValue.Eq("Nell")).And(changed.Value.Eq(current)).And(current.NotEmpty()))
                     .Then(pipeline => pipeline.Element("name-decision").Text.Set("Staff amendment to Nell"))
-                    .ElseIf(changed.OriginalEvent.Type.NotNull())
+                    .ElseIf(changed.EventValue.Type.NotNull())
                     .Then(pipeline => pipeline.Element("name-decision").Text.Set("Review current wristband"))
                     .ElseIf(changed.IsInteracted.Eq(false).And(changed.PreviousValue.IsNull()).And(changed.Value.Eq("Eleanor")).And(current.Eq("Eleanor")))
                     .Then(pipeline => pipeline.Element("name-decision").Text.Set("Directory entry for Eleanor"))
@@ -48,7 +48,7 @@
             })
             .Reactive(box => box.Focus, (focused, pipeline) =>
             {
-                var editing = focused.OriginalEvent.Type.Eq("focus").And(focused.Container.GetAttribute("class").Contains("wristband-entry"));
+                var editing = focused.EventValue.Type.Eq("focus").And(focused.Container.GetAttribute("class").Contains("wristband-entry"));
                 pipeline.When(editing.And(focused.Value.NotEmpty()))
                     .Then(pipeline => pipeline.Element("name-guidance").Text.Set("Editing the recorded name"))
                     .ElseIf(editing.And(focused.Value.IsNull()))
@@ -56,7 +56,7 @@
             })
             .Reactive(box => box.Blur, (left, pipeline) =>
             {
-                var complete = left.OriginalEvent.Type.Eq("blur").And(left.Container.GetAttribute("class").Contains("wristband-entry"));
+                var complete = left.EventValue.Type.Eq("blur").And(left.Container.GetAttribute("class").Contains("wristband-entry"));
                 pipeline.When(complete.And(left.Value.NotEmpty()))
                     .Then(pipeline => pipeline.Element("name-print").Text.Set("Ready to print"))
                     .ElseIf(complete.And(left.Value.IsNull()))

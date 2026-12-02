@@ -23,11 +23,11 @@
             {
                 var history = "photo-consent-history";
                 pipeline.When(changed.Name.Eq("change"))
-                    .Then(pipeline => pipeline.When(changed.OriginalEvent.IsTrusted.Eq(true))
+                    .Then(pipeline => pipeline.When(changed.EventValue.IsTrusted.Eq(true))
                         .Then(pipeline => pipeline.When(changed.Checked)
                             .Then(pipeline => pipeline.Element(history).Text.Set("Resident granted photo permission"))
                             .Else(pipeline => pipeline.Element(history).Text.Set("Resident declined photo permission")))
-                        .ElseIf(changed.OriginalEvent.IsTrusted.Eq(false))
+                        .ElseIf(changed.EventValue.IsTrusted.Eq(false))
                         .Then(pipeline => pipeline.When(changed.Checked)
                             .Then(pipeline => pipeline.Element(history).Text.Set("Staff recorded photo permission"))
                             .Else(pipeline => pipeline.Element(history).Text.Set("Staff recorded photo refusal"))));

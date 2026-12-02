@@ -21,10 +21,10 @@
         .HtmlAttributes(new Dictionary<string, object> { ["name"] = count.Name, ["title"] = "Ward trolley tally", ["aria-label"] = Model.Receiving ? "Count towels at receiving" : "Count towels on the ward floor" }))
         .Reactive(box => box.Change, (notice, pipeline) =>
         {
-            pipeline.When(notice.Name.Eq("change").And(notice.IsInteracted).And(notice.OriginalEvent.Type.Eq("keydown"))
+            pipeline.When(notice.Name.Eq("change").And(notice.IsInteracted).And(notice.EventValue.Type.Eq("keydown"))
                     .And(notice.PreviousValue.Eq(8)).And(notice.Value.Eq(9)))
                 .Then(p => p.Element("stock-change").Text.Set("Staff counted one extra towel"))
-                .ElseIf(notice.OriginalEvent.Type.NotNull())
+                .ElseIf(notice.EventValue.Type.NotNull())
                 .Then(p => p.Element("stock-change").Text.Set("Review staff adjustment"))
                 .ElseIf(notice.Name.Eq("change").And(notice.IsInteracted.Eq(false))
                     .And(notice.PreviousValue.Eq(8)).And(notice.Value.Eq(10)))
@@ -36,7 +36,7 @@
         })
         .Reactive(box => box.Focus, (notice, pipeline) =>
         {
-            pipeline.When(notice.Name.Eq("focus").And(notice.OriginalEvent.Type.Eq("focus"))
+            pipeline.When(notice.Name.Eq("focus").And(notice.EventValue.Type.Eq("focus"))
                     .And(notice.Value.Eq(8)).And(notice.Container.GetAttribute("title").Eq("Ward trolley tally")))
                 .Then(p => p.Element("tally-handoff").Text.Set("Counting the ward trolley"))
                 .ElseIf(notice.Value.IsNull()).Then(p => p.Element("tally-handoff").Text.Set("Count towels before signing"))
@@ -44,7 +44,7 @@
         })
         .Reactive(box => box.Blur, (notice, pipeline) =>
         {
-            pipeline.When(notice.Name.Eq("blur").And(notice.OriginalEvent.Type.Eq("blur"))
+            pipeline.When(notice.Name.Eq("blur").And(notice.EventValue.Type.Eq("blur"))
                     .And(notice.Value.Eq(8)).And(notice.Container.GetAttribute("title").Eq("Ward trolley tally")))
                 .Then(p => p.Element("tally-handoff").Text.Set("Ward tally ready for review"))
                 .ElseIf(notice.Value.IsNull()).Then(p => p.Element("tally-handoff").Text.Set("Return held pending a count"))

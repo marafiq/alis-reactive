@@ -1,0 +1,123 @@
+coverage	1
+FusionNumericTextBox	addEventListener	skip	EJ2 base plumbing
+FusionNumericTextBox	allowMouseWheel	door	Property<bool>
+FusionNumericTextBox	allowServerDataBinding	skip	EJ2 base plumbing
+FusionNumericTextBox	appendTemplate	door	WriteOnly<string?>
+AppendTemplateArgs	propName	door	Argument
+FusionNumericTextBox	appendTemplate	door	Callback<AppendTemplateArgs, string>
+FusionNumericTextBox	appendTo	skip	EJ2 base plumbing
+FusionNumericTextBox	blur	door	Event<NumericBlurEventArgs>
+FusionNumericTextBox	change	door	Event<ChangeEventArgs>
+FusionNumericTextBox	created	skip	EJ2 base plumbing
+FusionNumericTextBox	cssClass	door	Property<string?>
+FusionNumericTextBox	currency	door	Property<string?>
+FusionNumericTextBox	currentContext	skip	EJ2 base plumbing
+FusionNumericTextBox	dataBind	door	1 overload
+FusionNumericTextBox	decimals	door	Property<double?>
+FusionNumericTextBox	decrement	door	2 overloads
+FusionNumericTextBox	destroy	door	1 overload
+FusionNumericTextBox	destroyed	door	Event<DestroyedEventArgs>
+FusionNumericTextBox	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionNumericTextBox	element	door	LiveObject<HTMLInputElement>
+FusionNumericTextBox	enablePersistence	door	Property<bool>
+FusionNumericTextBox	enableRtl	door	Property<bool>
+FusionNumericTextBox	enabled	door	Property<bool>
+FusionNumericTextBox	floatLabelType	door	Property<FusionNumericTextBoxFloatLabelType>
+FusionNumericTextBox	focus	door	Event<NumericFocusEventArgs>
+FusionNumericTextBox	focusIn	door	1 overload
+FusionNumericTextBox	focusOut	door	1 overload
+FusionNumericTextBox	format	door	Property<string>
+FusionNumericTextBox	getPersistData	door	1 overload
+FusionNumericTextBox	getRootElement	door	1 overload
+FusionNumericTextBox	getText	door	1 overload
+FusionNumericTextBox	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+FusionNumericTextBox	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionNumericTextBox	increment	door	2 overloads
+FusionNumericTextBox	isAngular	skip	EJ2 base plumbing
+FusionNumericTextBox	isDestroyed	door	Property<bool>
+FusionNumericTextBox	isReact	skip	EJ2 base plumbing
+FusionNumericTextBox	isServerRendered	skip	EJ2 base plumbing
+FusionNumericTextBox	isVue	skip	EJ2 base plumbing
+FusionNumericTextBox	locale	door	Property<string>
+FusionNumericTextBox	max	door	Property<TValue?>
+FusionNumericTextBox	min	door	Property<TValue?>
+FusionNumericTextBox	placeholder	door	Property<string?>
+FusionNumericTextBox	portals	skip	EJ2 base plumbing
+FusionNumericTextBox	prependTemplate	door	WriteOnly<string?>
+PrependTemplateArgs	propName	door	Argument
+FusionNumericTextBox	prependTemplate	door	Callback<PrependTemplateArgs, string>
+FusionNumericTextBox	readonly	door	Property<bool>
+FusionNumericTextBox	refresh	door	1 overload
+FusionNumericTextBox	removeEventListener	skip	EJ2 base plumbing
+FusionNumericTextBox	root	skip	EJ2 base plumbing
+FusionNumericTextBox	serverDataBind	skip	EJ2 base plumbing
+FusionNumericTextBox	showClearButton	door	Property<bool>
+FusionNumericTextBox	showSpinButton	door	Property<bool>
+FusionNumericTextBox	step	door	Property<TValue>
+FusionNumericTextBox	strictMode	door	Property<bool>
+FusionNumericTextBox	validateDecimalOnType	door	Property<bool>
+FusionNumericTextBox	value	door	Property<TValue?>
+FusionNumericTextBox	width	door	WriteOnly<double?>
+FusionNumericTextBox	width	door	WriteOnly<string?>
+NumericBlurEventArgs	container	door	LiveObject<HTEle>
+NumericBlurEventArgs	event	door	LiveObject<EventObject>
+NumericBlurEventArgs	name	door	Property<string>
+NumericBlurEventArgs	value	door	Property<TValue>
+ChangeEventArgs	event	door	LiveObject<EventObject>
+ChangeEventArgs	isInteracted	door	Property<bool>
+ChangeEventArgs	name	door	Property<string>
+ChangeEventArgs	previousValue	door	Property<TValue>
+ChangeEventArgs	value	door	Property<TValue>
+ChangeEventArgs	isInteraction	door	Property<bool>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+HTMLInputElement	blur	door	1 overload
+HTMLInputElement	className	door	Property<string>
+HTMLInputElement	click	door	1 overload
+HTMLInputElement	clientHeight	door	ReadOnly<double>
+HTMLInputElement	clientWidth	door	ReadOnly<double>
+HTMLInputElement	focus	door	1 overload
+HTMLInputElement	getAttribute	door	1 overload
+HTMLInputElement	hasAttribute	door	1 overload
+HTMLInputElement	id	door	Property<string>
+HTMLInputElement	innerText	door	Property<string>
+HTMLInputElement	offsetHeight	door	ReadOnly<double>
+HTMLInputElement	offsetLeft	door	ReadOnly<double>
+HTMLInputElement	offsetTop	door	ReadOnly<double>
+HTMLInputElement	offsetWidth	door	ReadOnly<double>
+HTMLInputElement	scrollHeight	door	ReadOnly<double>
+HTMLInputElement	scrollLeft	door	Property<double>
+HTMLInputElement	scrollTop	door	Property<double>
+HTMLInputElement	scrollWidth	door	ReadOnly<double>
+HTMLInputElement	tagName	door	ReadOnly<string>
+HTMLInputElement	textContent	door	Property<string>
+HTMLInputElement	title	door	Property<string>
+NumericFocusEventArgs	container	door	LiveObject<HTEle>
+NumericFocusEventArgs	event	door	LiveObject<EventObject>
+NumericFocusEventArgs	name	door	Property<string>
+NumericFocusEventArgs	value	door	Property<TValue>
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>

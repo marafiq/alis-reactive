@@ -1,0 +1,7 @@
+probe	1
+observed	change	2
+argument	change	0	object	false
+member	@syncfusion/ej2-buttons	ChangeEventArgs	checked	property	false	false	false	boolean
+member	@syncfusion/ej2-buttons	ChangeEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-buttons	ChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-buttons	CheckBox	checked	property	false	false	false	boolean

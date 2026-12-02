@@ -8,14 +8,14 @@
     Layout = "/Shared/_FusionLayout.cshtml";
     ViewData["Title"] = "Ward linen count";
     var plan = Html.ReactivePlan<LinenCount>();
-    void SelectBundle(Pipeline<LinenCount> pipeline, double quantity)
+    void SelectBundle(Pipeline<LinenCount> pipeline, int quantity)
     {
         var stock = pipeline.Input(m => m.Towels).Component<FusionNumericTextBox<int?>>();
         stock.Step.Set(quantity);
         stock.DataBind();
-        pipeline.When(stock.Step.Eq(3d))
+        pipeline.When(stock.Step.Eq(3))
             .Then(p => p.Element("pick-list").Text.Set("Bundle of 3"))
-            .ElseIf(stock.Step.Eq(4d)).Then(p => p.Element("pick-list").Text.Set("Bundle of 4"));
+            .ElseIf(stock.Step.Eq(4)).Then(p => p.Element("pick-list").Text.Set("Bundle of 4"));
     }
     void PostAdjustment(Pipeline<LinenCount> pipeline, bool delivery)
     {
@@ -79,8 +79,8 @@
         pipeline.Input(m => m.Towels).Component<FusionNumericTextBox<int?>>().Decrement(6d)));
     Html.On(plan, trigger => trigger.CustomEvent(LinenCounts.TakeOne, pipeline =>
         pipeline.Input(m => m.Towels).Component<FusionNumericTextBox<int?>>().Decrement()));
-    Html.On(plan, trigger => trigger.CustomEvent(LinenCounts.ThreePerBundle, pipeline => SelectBundle(pipeline, 3d)));
-    Html.On(plan, trigger => trigger.CustomEvent(LinenCounts.FourPerBundle, pipeline => SelectBundle(pipeline, 4d)));
+    Html.On(plan, trigger => trigger.CustomEvent(LinenCounts.ThreePerBundle, pipeline => SelectBundle(pipeline, 3)));
+    Html.On(plan, trigger => trigger.CustomEvent(LinenCounts.FourPerBundle, pipeline => SelectBundle(pipeline, 4)));
     Html.On(plan, trigger => trigger.CustomEvent(LinenCounts.ZeroDelivery, pipeline => PostAdjustment(pipeline, true)));
     Html.On(plan, trigger => trigger.CustomEvent(LinenCounts.ZeroReturn, pipeline => PostAdjustment(pipeline, false)));
     Html.On(plan, trigger => trigger.CustomEvent(LinenCounts.EnforceCapacity, pipeline => SetCartPolicy(pipeline, true)));

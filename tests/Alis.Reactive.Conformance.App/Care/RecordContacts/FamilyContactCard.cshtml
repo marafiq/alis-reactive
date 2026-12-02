@@ -32,7 +32,7 @@
             .ElseIf(contact.Placeholder.Eq(string.Empty).And(fieldHasNoHint))
             .Then(pipeline => pipeline.Element("printed-contact-instructions").Text.Set("Ask the front desk before contacting the family"));
     }
-    void AddReminders(FusionTextBox contact, FusionTextBox.IconPosition position)
+    void AddReminders(FusionTextBox contact, string position)
     {
         if (Model.ReminderIcons is { } saved)
             contact.AddIcon(position, saved);
@@ -56,9 +56,9 @@
                     .Type(Model.Directions ? "text" : Model.Email ? "email" : "tel").Autocomplete(Model.Email ? "email" : "tel")
                     .Enabled(!Model.Protected).Readonly(Model.Protected).EnableRtl(Model.Email)
                     .HtmlAttributes(new Dictionary<string, object> { ["name"] = entry.Name, ["aria-label"] = Model.Email ? "Write to reception" : "Call the front desk", ["style"] = "width: 100%;" }))
-                .Reactive(box => box.Input, (input, pipeline) =>
+                .Reactive(box => box.InputValue, (input, pipeline) =>
                 {
-                    pipeline.When(input.Value.IsEmpty().And(input.OriginalEvent.Type.Eq("mousedown")))
+                    pipeline.When(input.Value.IsEmpty().And(input.EventValue.Type.Eq("mousedown")))
                         .Then(pipeline => pipeline.Element("contact-draft").Text.Set("Enter a replacement contact"));
                 }))
             <p><output id="contact-draft" aria-label="Contact draft">Contact on file</output></p>
@@ -135,7 +135,7 @@
                 .Reactive(plan, button => button.Click, (_, pipeline) =>
                 {
                     var contact = pipeline.Input(m => m.Contact).Component<FusionTextBox>();
-                    contact.RemoveAttributes(new[] { FusionTextBox.RemovableAttribute.Disabled, FusionTextBox.RemovableAttribute.Readonly, FusionTextBox.RemovableAttribute.Placeholder });
+                    contact.RemoveAttributes(new[] { "disabled", "readonly", "placeholder" });
                     contact.FocusIn();
                     pipeline.When(contact.Enabled.And(contact.Readonly.Not()).And(contact.Placeholder.IsNull()).And(contact.Element.HasAttribute("placeholder").Not()))
                         .Then(pipeline => pipeline.Element("contact-protection").Text.Set("Released without a hint"));
@@ -144,7 +144,7 @@
                 .Reactive(plan, button => button.Click, (_, pipeline) =>
                 {
                     var contact = pipeline.Input(m => m.Contact).Component<FusionTextBox>();
-                    contact.RemoveAttributes(new[] { FusionTextBox.RemovableAttribute.AccessibleName });
+                    contact.RemoveAttributes(new[] { "aria-label" });
                     pipeline.When(contact.Element.HasAttribute("aria-label").Not().And(contact.Readonly).And(contact.Enabled.Not()))
                         .Then(pipeline => pipeline.Element("contact-protection").Text.Set("Protected field uses contact label"));
                 }))
@@ -159,7 +159,7 @@
                 var contact = pipeline.Input(m => m.Contact).Component<FusionTextBox>();
                 contact.CssClass.Set("compact-contact");
                 contact.EnableRtl.Set(true);
-                contact.WidthInPixels.Set(176);
+                contact.WidthNumber.Set(176);
                 contact.DataBind();
                 pipeline.When(contact.CssClass.Eq("compact-contact").And(contact.EnableRtl))
                     .Then(pipeline => pipeline.Element("contact-layout").Text.Set("Compact Arabic contact card"));
@@ -179,7 +179,7 @@
             .Reactive(plan, button => button.Click, (_, pipeline) =>
             {
                 var contact = pipeline.Input(m => m.Contact).Component<FusionTextBox>();
-                contact.WidthInPixels.Set((double?)null);
+                contact.WidthNumber.Set((double?)null);
                 contact.Refresh();
             }))
         @(Html.NativeButton("rebuild-contact-width", "Rebuild printed card")
@@ -190,27 +190,27 @@
             .Reactive(plan, button => button.Click, (_, pipeline) =>
             {
                 var contact = pipeline.Input(m => m.Contact).Component<FusionTextBox>();
-                contact.FloatLabelType.Set(FusionTextBox.LabelMode.Always);
+                contact.FloatLabelType.Set(FusionTextBoxFloatLabelType.Always);
                 contact.DataBind();
-                pipeline.When(contact.FloatLabelType.Eq(FusionTextBox.LabelMode.Always))
+                pipeline.When(contact.FloatLabelType.Eq(FusionTextBoxFloatLabelType.Always))
                     .Then(pipeline => pipeline.Element("contact-caption").Text.Set("Always above"));
             }))
         @(Html.NativeButton("caption-auto", "Raise caption on entry")
             .Reactive(plan, button => button.Click, (_, pipeline) =>
             {
                 var contact = pipeline.Input(m => m.Contact).Component<FusionTextBox>();
-                contact.FloatLabelType.Set(FusionTextBox.LabelMode.Auto);
+                contact.FloatLabelType.Set(FusionTextBoxFloatLabelType.Auto);
                 contact.DataBind();
-                pipeline.When(contact.FloatLabelType.Eq(FusionTextBox.LabelMode.Auto))
+                pipeline.When(contact.FloatLabelType.Eq(FusionTextBoxFloatLabelType.Auto))
                     .Then(pipeline => pipeline.Element("contact-caption").Text.Set("Follows focus"));
             }))
         @(Html.NativeButton("caption-inline", "Use inline caption")
             .Reactive(plan, button => button.Click, (_, pipeline) =>
             {
                 var contact = pipeline.Input(m => m.Contact).Component<FusionTextBox>();
-                contact.FloatLabelType.Set(FusionTextBox.LabelMode.Never);
+                contact.FloatLabelType.Set(FusionTextBoxFloatLabelType.Never);
                 contact.DataBind();
-                pipeline.When(contact.FloatLabelType.Eq(FusionTextBox.LabelMode.Never))
+                pipeline.When(contact.FloatLabelType.Eq(FusionTextBoxFloatLabelType.Never))
                     .Then(pipeline => pipeline.Element("contact-caption").Text.Set("Inline wording"));
             }))
         <p><output id="contact-caption" aria-label="Caption choice">Choose how to label the field</output></p>
@@ -221,13 +221,13 @@
             .Reactive(plan, button => button.Click, (_, pipeline) =>
             {
                 var contact = pipeline.Input(m => m.Contact).Component<FusionTextBox>();
-                AddReminders(contact, FusionTextBox.IconPosition.Prepend);
+                AddReminders(contact, "prepend");
             }))
         @(Html.NativeButton("remind-at-checkin", "Contact at check-in")
             .Reactive(plan, button => button.Click, (_, pipeline) =>
             {
                 var contact = pipeline.Input(m => m.Contact).Component<FusionTextBox>();
-                AddReminders(contact, FusionTextBox.IconPosition.Append);
+                AddReminders(contact, "append");
             }))
         @(Html.NativeButton("visitor-contact-labels", "Add visitor contact labels")
             .Reactive(plan, button => button.Click, (_, pipeline) =>
@@ -326,8 +326,8 @@
             var transfer = pipeline.Input(m => m.Extension).Component<FusionTextBox>();
             void ApplyRoutes(FusionTextBox field)
             {
-                field.PrependTemplateCallback.Set(request => request.TemplateName.Eq("template").And(field.Type.Eq("email")).Choose(emailRoute, phoneRoute));
-                field.AppendTemplateCallback.Set(request => request.TemplateName.Eq("template").And(field.Type.Eq("email")).Choose(mailDestination, phoneDestination));
+                field.PrependTemplateCallback.Set(request => request.PropName.Eq("template").And(field.Type.Eq("email")).Choose(emailRoute, phoneRoute));
+                field.AppendTemplateCallback.Set(request => request.PropName.Eq("template").And(field.Type.Eq("email")).Choose(mailDestination, phoneDestination));
                 field.DataBind();
             }
             ApplyRoutes(contact);

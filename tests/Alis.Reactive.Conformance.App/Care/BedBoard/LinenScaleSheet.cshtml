@@ -40,7 +40,7 @@
             var scale = pipeline.Input(m => m.Reading).Component<FusionNumericTextBox<decimal?>>();
             scale.CssClass.Set("compact-scale");
             scale.EnableRtl.Set(true);
-            scale.WidthInPixels.Set(180d);
+            scale.WidthNumber.Set(180d);
             scale.DataBind();
             pipeline.When(scale.CssClass.Eq("compact-scale").And(scale.EnableRtl.Eq(true)))
                 .Then(p => p.Element("printed-layout").Text.Set("Right-to-left scale column"));
@@ -67,7 +67,7 @@
         .Reactive(plan, button => button.Click, (_, pipeline) =>
         {
             var scale = pipeline.Input(m => m.Reading).Component<FusionNumericTextBox<decimal?>>();
-            scale.WidthInPixels.Set((double?)null);
+            scale.WidthNumber.Set((double?)null);
             scale.DataBind();
         }))
     <p><output id="printed-layout" aria-label="Print layout">Choose the print layout</output></p>
@@ -78,27 +78,27 @@
         .Reactive(plan, button => button.Click, (_, pipeline) =>
         {
             var scale = pipeline.Input(m => m.Reading).Component<FusionNumericTextBox<decimal?>>();
-            scale.FloatLabelType.Set(FusionNumericLabelMode.Always);
+            scale.FloatLabelType.Set(FusionNumericTextBoxFloatLabelType.Always);
             scale.DataBind();
-            pipeline.When(scale.FloatLabelType.Eq(FusionNumericLabelMode.Always))
+            pipeline.When(scale.FloatLabelType.Eq(FusionNumericTextBoxFloatLabelType.Always))
                 .Then(p => p.Element("printed-caption").Text.Set("Permanent weight caption"));
         }))
     @(Html.NativeButton("float-caption", "Raise caption on focus")
         .Reactive(plan, button => button.Click, (_, pipeline) =>
         {
             var scale = pipeline.Input(m => m.Reading).Component<FusionNumericTextBox<decimal?>>();
-            scale.FloatLabelType.Set(FusionNumericLabelMode.Auto);
+            scale.FloatLabelType.Set(FusionNumericTextBoxFloatLabelType.Auto);
             scale.DataBind();
-            pipeline.When(scale.FloatLabelType.Eq(FusionNumericLabelMode.Auto))
+            pipeline.When(scale.FloatLabelType.Eq(FusionNumericTextBoxFloatLabelType.Auto))
                 .Then(p => p.Element("printed-caption").Text.Set("Focus-raised weight caption"));
         }))
     @(Html.NativeButton("inline-caption", "Use inline caption")
         .Reactive(plan, button => button.Click, (_, pipeline) =>
         {
             var scale = pipeline.Input(m => m.Reading).Component<FusionNumericTextBox<decimal?>>();
-            scale.FloatLabelType.Set(FusionNumericLabelMode.Never);
+            scale.FloatLabelType.Set(FusionNumericTextBoxFloatLabelType.Never);
             scale.Refresh();
-            pipeline.When(scale.FloatLabelType.Eq(FusionNumericLabelMode.Never))
+            pipeline.When(scale.FloatLabelType.Eq(FusionNumericTextBoxFloatLabelType.Never))
                 .Then(p => p.Element("printed-caption").Text.Set("Inline weight caption"));
         }))
     <p><output id="printed-caption" aria-label="Printed caption">Choose a caption</output></p>
@@ -176,8 +176,8 @@
         {
             var scale = pipeline.Input(m => m.Reading).Component<FusionNumericTextBox<decimal?>>();
             scale.Format.Set("n3");
-            scale.PrependTemplateCallback.Set(request => request.TemplateName.Eq("template").And(scale.Format.Eq("n3")).Choose(wardLaundry, supplierDelivery));
-            scale.AppendTemplateCallback.Set(request => request.TemplateName.Eq("template").And(scale.Format.Eq("n3")).Choose(netKilos, grossPounds));
+            scale.PrependTemplateCallback.Set(request => request.PropName.Eq("template").And(scale.Format.Eq("n3")).Choose(wardLaundry, supplierDelivery));
+            scale.AppendTemplateCallback.Set(request => request.PropName.Eq("template").And(scale.Format.Eq("n3")).Choose(netKilos, grossPounds));
             scale.DataBind();
         }))
     @(Html.NativeButton("delivery-labels", "Attach receiving labels")
@@ -185,8 +185,8 @@
         {
             var scale = pipeline.Input(m => m.Reading).Component<FusionNumericTextBox<decimal?>>();
             scale.Format.Set("n1");
-            scale.PrependTemplateCallback.Set(request => request.TemplateName.Eq("template").And(scale.Format.Eq("n3")).Choose(wardLaundry, supplierDelivery));
-            scale.AppendTemplateCallback.Set(request => request.TemplateName.Eq("template").And(scale.Format.Eq("n3")).Choose(netKilos, grossPounds));
+            scale.PrependTemplateCallback.Set(request => request.PropName.Eq("template").And(scale.Format.Eq("n3")).Choose(wardLaundry, supplierDelivery));
+            scale.AppendTemplateCallback.Set(request => request.PropName.Eq("template").And(scale.Format.Eq("n3")).Choose(netKilos, grossPounds));
             scale.DataBind();
         }))
     <p><output id="replacement-slip" aria-label="Replacement slip">Use the printed unit</output></p>
