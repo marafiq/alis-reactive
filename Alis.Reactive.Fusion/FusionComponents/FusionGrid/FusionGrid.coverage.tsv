@@ -91,7 +91,7 @@ FusionGrid	columnDrop	door	Event<ColumnDragEventArgs>
 FusionGrid	columnMenuClick	door	Event<MenuEventArgs>
 FusionGrid	columnMenuClose	door	Event<ColumnMenuOpenEventArgs>
 FusionGrid	columnMenuItems	door	LiveObjects<ColumnMenuItemModel>
-FusionGrid	columnMenuModule	door	LiveObject<ColumnMenu>
+FusionGrid	columnMenuModule	skip	a live object of a type EJ2 marks @hidden
 FusionGrid	columnMenuOpen	door	Event<ColumnMenuOpenEventArgs>
 FusionGrid	columnQueryMode	door	Property<FusionGridColumnQueryModeType>
 FusionGrid	columnSelected	door	Event<ColumnSelectEventArgs>
@@ -177,7 +177,7 @@ FusionGrid	ensureModuleInjected	skip	@hidden
 FusionGrid	excelAggregateQueryCellInfo	door	Event<AggregateQueryCellInfoEventArgs>
 FusionGrid	excelExport	door	5 overloads
 FusionGrid	excelExportComplete	door	Event<ExcelExportCompleteArgs>
-FusionGrid	excelExportModule	door	LiveObject<ExcelExportObject>
+FusionGrid	excelExportModule	skip	a live object of a type EJ2 marks @hidden
 FusionGrid	excelHeaderQueryCellInfo	door	Event<ExcelHeaderQueryCellInfoEventArgs>
 FusionGrid	excelQueryCellInfo	door	Event<ExcelQueryCellInfoEventArgs>
 FusionGrid	exportDetailDataBound	door	Event<ExportDetailDataBoundEventArgs>
@@ -217,7 +217,7 @@ FusionGrid	getContent	door	1 overload
 FusionGrid	getContentTable	door	1 overload
 FusionGrid	getCurrentViewRecords	door	1 overload
 FusionGrid	getCurrentVisibleColumns	skip	@hidden
-FusionGrid	getDataModule	door	1 overload
+FusionGrid	getDataModule	skip	returns a live object of a type EJ2 marks @hidden
 FusionGrid	getDataRows	door	1 overload
 FusionGrid	getFilterUIInfo	door	1 overload
 FusionGrid	getFilteredRecords	door	1 overload
@@ -311,7 +311,7 @@ FusionGrid	hideScroll	door	1 overload
 FusionGrid	hideSpinner	door	1 overload
 FusionGrid	hierarchyPrintMode	door	Property<FusionGridHierarchyGridPrintMode>
 FusionGrid	ignoreCollectionWatch	skip	EJ2 base plumbing
-FusionGrid	infiniteScrollModule	door	LiveObject<InfiniteScroll>
+FusionGrid	infiniteScrollModule	skip	a live object of a type EJ2 marks @hidden
 FusionGrid	infiniteScrollSettings	door	LiveObject<InfiniteScrollSettingsModel>
 FusionGrid	invokedFromMedia	skip	@hidden
 FusionGrid	isAddNewRow	skip	@hidden
@@ -376,7 +376,7 @@ FusionGrid	partialSelectedRecords	skip	@hidden
 FusionGrid	pdfAggregateQueryCellInfo	door	Event<AggregateQueryCellInfoEventArgs>
 FusionGrid	pdfExport	door	3 overloads
 FusionGrid	pdfExportComplete	door	Event<PdfExportCompleteArgs>
-FusionGrid	pdfExportModule	door	LiveObject<PdfExportObject>
+FusionGrid	pdfExportModule	skip	a live object of a type EJ2 marks @hidden
 FusionGrid	pdfHeaderQueryCellInfo	door	Event<PdfHeaderQueryCellInfoEventArgs>
 FusionGrid	pdfQueryCellInfo	door	Event<PdfQueryCellInfoEventArgs>
 FusionGrid	pinRows	door	1 overload
@@ -436,7 +436,7 @@ FusionGrid	rowDataBound	door	Event<RowDataBoundEventArgs>
 FusionGrid	rowDeselected	door	Event<RowDeselectEventArgs>
 FusionGrid	rowDeselecting	door	Event<RowDeselectingEventArgs>
 FusionGrid	rowDrag	door	Event<RowDragEventArgs>
-FusionGrid	rowDragAndDropModule	door	LiveObject<RowDD>
+FusionGrid	rowDragAndDropModule	skip	a live object of a type EJ2 marks @hidden
 FusionGrid	rowDragStart	door	Event<RowDragEventArgs>
 FusionGrid	rowDragStartHelper	door	Event<RowDragEventArgs>
 FusionGrid	rowDrop	door	Event<RowDragEventArgs>
@@ -1014,15 +1014,6 @@ ColumnMenuItemModel	items	door	LiveObjects<MenuItemModel>
 ColumnMenuItemModel	separator	door	Property<bool>
 ColumnMenuItemModel	text	door	Property<string>
 ColumnMenuItemModel	url	door	Property<string>
-ColumnMenu	addEventListener	skip	@hidden
-ColumnMenu	columnMenuHandlerClick	door	1 overload
-ColumnMenu	destroy	skip	@hidden
-ColumnMenu	getColumnMenu	skip	@hidden
-ColumnMenu	openColumnMenuByField	skip	@hidden
-ColumnMenu	parent	skip	@hidden
-ColumnMenu	removeEventListener	skip	@hidden
-ColumnMenu	responsiveDialogRenderer	skip	@hidden
-ColumnMenu	serviceLocator	skip	@hidden
 ColumnSelectEventArgs	cancel	door	Property<bool>
 ColumnSelectEventArgs	column	door	LiveObject<Column>
 ColumnSelectEventArgs	columnIndex	door	Property<int>
@@ -1052,7 +1043,7 @@ ContextMenuClickEventArgs	chartType	door	Property<FusionGridChartType>
 ContextMenuClickEventArgs	column	door	LiveObject<Column>
 ContextMenuClickEventArgs	element	door	LiveObject<HTEle>
 ContextMenuClickEventArgs	event	door	LiveObject<EventObject>
-ContextMenuClickEventArgs	gridInstance	door	LiveObject<IGrid>
+ContextMenuClickEventArgs	gridInstance	skip	a live object of a type EJ2 marks @hidden
 ContextMenuClickEventArgs	item	door	LiveObject<MenuItemModel>
 ContextMenuClickEventArgs	name	door	Property<string>
 ContextMenuClickEventArgs	records	door	Property<IReadOnlyList<TRow>>
@@ -1116,6 +1107,7 @@ DataSourceChangedEventArgs	action	door	Property<string>
 DataSourceChangedEventArgs	cancelEdit	skip	a Function EJ2 gives no signature
 DataSourceChangedEventArgs	changes	skip	untyped (any or Object), not observed by the probe
 DataSourceChangedEventArgs	data	door	Property<TRow>
+DataSourceChangedEventArgs	data	door	Property<IReadOnlyList<TRow>>
 DataSourceChangedEventArgs	endEdit	skip	a Function EJ2 gives no signature
 DataSourceChangedEventArgs	index	door	Property<int>
 DataSourceChangedEventArgs	key	door	Property<string>
@@ -1178,13 +1170,13 @@ DestroyedEventArgs	cancel	door	Property<bool>
 DestroyedEventArgs	name	door	Property<string>
 DetailExpandCollapseArgs	cancel	door	Property<bool>
 DetailExpandCollapseArgs	childGrid	door	LiveObject<GridModel>
-DetailExpandCollapseArgs	childGridInstance	door	LiveObject<IGrid>
+DetailExpandCollapseArgs	childGridInstance	skip	a live object of a type EJ2 marks @hidden
 DetailExpandCollapseArgs	detailRow	door	LiveObject<ElementObject>
 DetailExpandCollapseArgs	event	door	LiveObject<PointerEvent>
 DetailExpandCollapseArgs	parentRow	door	LiveObject<ElementObject>
 DetailExpandCollapseArgs	rowData	door	Property<TRow>
 DetailExpandCollapseArgs	name	door	Property<string>
-DetailDataBoundEventArgs	childGrid	door	LiveObject<IGrid>
+DetailDataBoundEventArgs	childGrid	skip	a live object of a type EJ2 marks @hidden
 DetailDataBoundEventArgs	data	door	Property<TRow>
 DetailDataBoundEventArgs	detailElement	door	LiveObject<ElementObject>
 DetailDataBoundEventArgs	name	door	Property<string>
@@ -1253,8 +1245,6 @@ AggregateQueryCellInfoEventArgs	name	door	Property<string>
 ExcelExportCompleteArgs	promise	skip	holds a promise: a member that holds a promise is not supported
 ExcelExportCompleteArgs	gridInstance	door	LiveObject<ExcelExportCompleteArgsGridInstance>
 ExcelExportCompleteArgs	name	door	Property<string>
-ExcelExportObject	Map	door	1 overload
-ExcelExportObject	destroy	door	1 overload
 ExcelHeaderQueryCellInfoEventArgs	cell	door	LiveObject<ExcelHeaderQueryCellInfoEventArgsCell>
 ExcelHeaderQueryCellInfoEventArgs	gridCell	door	LiveObject<ExcelHeaderQueryCellInfoEventArgsGridCell>
 ExcelHeaderQueryCellInfoEventArgs	hyperLink	door	LiveObject<Hyperlink>
@@ -1274,12 +1264,12 @@ ExcelQueryCellInfoEventArgs	value	door	WriteOnly<string>
 ExcelQueryCellInfoEventArgs	foreignKeyData	skip	the probe saw null
 ExcelQueryCellInfoEventArgs	name	door	Property<string>
 ExportDetailDataBoundEventArgs	cell	door	LiveObject<PdfGridCell>
-ExportDetailDataBoundEventArgs	childGrid	door	LiveObject<IGrid>
+ExportDetailDataBoundEventArgs	childGrid	skip	a live object of a type EJ2 marks @hidden
 ExportDetailDataBoundEventArgs	exportProperties	door	LiveObject<ExportDetailDataBoundEventArgsExportProperties>
 ExportDetailDataBoundEventArgs	row	skip	holds other Row<Column>
 ExportDetailDataBoundEventArgs	name	door	Property<string>
 ExportDetailTemplateEventArgs	action	door	Property<string>
-ExportDetailTemplateEventArgs	gridInstance	door	LiveObject<IGrid>
+ExportDetailTemplateEventArgs	gridInstance	skip	a live object of a type EJ2 marks @hidden
 ExportDetailTemplateEventArgs	parentRow	skip	holds other Row<Column>
 ExportDetailTemplateEventArgs	row	door	LiveObject<ExportDetailTemplateEventArgsRow>
 ExportDetailTemplateEventArgs	value	door	LiveObject<DetailTemplateProperties>
@@ -1366,7 +1356,7 @@ Column	defaultValue	door	WriteOnly<double>
 Column	defaultValue	door	WriteOnly<string>
 Column	disableHtmlEncode	door	Property<bool>
 Column	displayAsCheckBox	door	Property<bool>
-Column	edit	door	LiveObject<IEditCell>
+Column	edit	skip	a live object of a type EJ2 marks @hidden
 Column	editTemplate	door	WriteOnly<string>
 Column	editTemplate as a function	skip	a template the probe never saw called
 Column	editType	door	Property<string>
@@ -1374,8 +1364,8 @@ Column	enableColumnSpan	door	Property<bool>
 Column	enableGroupByFormat	door	Property<bool>
 Column	enableRowSpan	door	Property<bool>
 Column	field	door	Property<string>
-Column	filter	door	LiveObject<IFilter>
-Column	filterBarTemplate	door	LiveObject<IFilterUI>
+Column	filter	skip	a live object of a type EJ2 marks @hidden
+Column	filterBarTemplate	skip	a live object of a type EJ2 marks @hidden
 Column	filterTemplate	door	WriteOnly<string>
 Column	filterTemplate as a function	skip	a template the probe never saw called
 Column	foreignKeyField	door	Property<string?>
@@ -1431,23 +1421,6 @@ Column	valueAccessor	skip	a callback whose answer or argument has no single type
 Column	visible	door	Property<bool>
 Column	width	door	WriteOnly<double>
 Column	width	door	WriteOnly<string>
-Data	aggregateQuery	skip	@hidden
-Data	clearCache	skip	@hidden
-Data	dataManager	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
-Data	foreignKeyDataState	door	LiveObject<PendingState>
-Data	generateQuery	door	3 overloads
-Data	getData	skip	@hidden
-Data	getForeignKeyDataState	door	1 overload
-Data	getState	door	1 overload
-Data	getStateEventArgument	door	1 overload
-Data	isQueryInvokedFromData	skip	@hidden
-Data	isRemote	skip	@hidden
-Data	pinnedData	skip	@hidden
-Data	pinnedDataQuery	skip	@hidden
-Data	saveChanges	skip	@hidden
-Data	searchQuery	skip	@hidden
-Data	setForeignKeyDataState	door	1 overload
-Data	setState	door	1 overload
 AggregateColumnModel	columnName	door	Property<string?>
 AggregateColumnModel	customAggregate	skip	a callback whose answer or argument has no single type
 AggregateColumnModel	field	door	Property<string?>
@@ -1497,14 +1470,6 @@ GroupSettingsModel	showUngroupButton	door	Property<bool>
 HeaderCellInfoEventArgs	cell	skip	holds other Cell<Column>
 HeaderCellInfoEventArgs	node	door	LiveObject<ElementObject>
 HeaderCellInfoEventArgs	name	door	Property<string>
-InfiniteScroll	addEventListener	skip	@hidden
-InfiniteScroll	destroy	skip	@hidden
-InfiniteScroll	getModuleName	door	1 overload
-InfiniteScroll	infiniteDetailDestroy	skip	@hidden
-InfiniteScroll	onActionComplete	skip	@hidden
-InfiniteScroll	removeEventListener	skip	@hidden
-InfiniteScroll	requestType	skip	@hidden
-InfiniteScroll	resetInfiniteCache	skip	@hidden
 InfiniteScrollSettingsModel	enableCache	door	Property<bool>
 InfiniteScrollSettingsModel	initialBlocks	door	Property<double>
 InfiniteScrollSettingsModel	maxBlocks	door	Property<double>
@@ -1564,7 +1529,7 @@ PagerTemplateArgs	pageSize	door	Property<int>
 PagerTemplateArgs	totalPages	door	Property<double?>
 PagerTemplateArgs	totalRecordsCount	door	Property<int?>
 ParentDetailsObject	parentID	door	Property<string>
-ParentDetailsObject	parentInstObj	door	LiveObject<IGrid>
+ParentDetailsObject	parentInstObj	skip	a live object of a type EJ2 marks @hidden
 ParentDetailsObject	parentKeyField	door	Property<string>
 ParentDetailsObject	parentKeyFieldValue	door	Property<string>
 ParentDetailsObject	parentPrimaryKeys	door	Property<IReadOnlyList<string>>
@@ -1572,8 +1537,6 @@ ParentDetailsObject	parentRowData	skip	untyped (any or Object), not observed by 
 PdfExportCompleteArgs	promise	skip	holds a promise: a member that holds a promise is not supported
 PdfExportCompleteArgs	gridInstance	door	LiveObject<PdfExportCompleteArgsGridInstance>
 PdfExportCompleteArgs	name	door	Property<string>
-PdfExportObject	Map	door	4 overloads
-PdfExportObject	destroy	door	1 overload
 PdfHeaderQueryCellInfoEventArgs	cell	door	LiveObject<PdfHeaderQueryCellInfoEventArgsCell>
 PdfHeaderQueryCellInfoEventArgs	gridCell	door	LiveObject<PdfHeaderQueryCellInfoEventArgsGridCell>
 PdfHeaderQueryCellInfoEventArgs	hyperLink	door	LiveObject<Hyperlink>
@@ -1680,7 +1643,8 @@ RowDataBoundEventArgs	isSelectable	door	Property<bool>
 RowDataBoundEventArgs	row	door	LiveObject<ElementObject>
 RowDataBoundEventArgs	rowHeight	door	Property<double>
 RowDataBoundEventArgs	name	door	Property<string>
-RowDeselectEventArgs	data	skip	the probe saw mixed:row|rows
+RowDeselectEventArgs	data	door	Property<TRow>
+RowDeselectEventArgs	data	door	Property<IReadOnlyList<TRow>>
 RowDeselectEventArgs	foreignKeyData	skip	the probe saw mixed:array|object
 RowDeselectEventArgs	isHeaderCheckboxClicked	door	Property<bool>
 RowDeselectEventArgs	isInteracted	door	Property<bool>
@@ -1690,7 +1654,8 @@ RowDeselectEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
 RowDeselectEventArgs	target	door	LiveObject<ElementObject>
 RowDeselectEventArgs	name	door	Property<string>
 RowDeselectingEventArgs	cancel	door	Property<bool>
-RowDeselectingEventArgs	data	skip	the probe saw mixed:row|rows
+RowDeselectingEventArgs	data	door	Property<TRow>
+RowDeselectingEventArgs	data	door	Property<IReadOnlyList<TRow>>
 RowDeselectingEventArgs	foreignKeyData	skip	the probe saw mixed:array|object
 RowDeselectingEventArgs	isHeaderCheckboxClicked	door	Property<bool>
 RowDeselectingEventArgs	isInteracted	door	Property<bool>
@@ -1711,11 +1676,9 @@ RowDragEventArgs	cloneElement	door	LiveObject<HTMLElement>
 RowDragEventArgs	dragelement	door	LiveObject<HTMLElement>
 RowDragEventArgs	name	door	Property<string>
 RowDragEventArgs	selectedRow	door	LiveObjects<HTMLElement>
-RowDD	destroy	skip	@hidden
-RowDD	onActionComplete	skip	@hidden
-RowDD	reorderRows	door	1 overload
 RowDropSettingsModel	targetID	door	Property<string?>
 RowSelectEventArgs	data	door	Property<TRow>
+RowSelectEventArgs	data	door	Property<IReadOnlyList<TRow>>
 RowSelectEventArgs	foreignKeyData	door	LiveObject<RowSelectEventArgsForeignKeyData>
 RowSelectEventArgs	isHeaderCheckboxClicked	door	Property<bool>
 RowSelectEventArgs	isInteracted	door	Property<bool>
@@ -1730,6 +1693,7 @@ RowSelectEventArgs	name	door	Property<string>
 RowSelectEventArgs	prevRow	skip	the probe saw null
 RowSelectingEventArgs	cancel	door	Property<bool>
 RowSelectingEventArgs	data	door	Property<TRow>
+RowSelectingEventArgs	data	door	Property<IReadOnlyList<TRow>>
 RowSelectingEventArgs	foreignKeyData	door	LiveObject<RowSelectingEventArgsForeignKeyData>
 RowSelectingEventArgs	isCtrlPressed	door	Property<bool>
 RowSelectingEventArgs	isHeaderCheckboxClicked	door	Property<bool>
@@ -2546,370 +2510,6 @@ MenuEventArgsColumn	width	door	Property<string>
 CommandModel	buttonOption	skip	an object deeper than 2 levels
 CommandModel	title	door	Property<string>
 CommandModel	type	door	Property<FusionGridCommandButtonType>
-IGrid	adaptiveDlgTarget	door	LiveObject<HTEle>
-IGrid	adaptiveUIMode	door	Property<string>
-IGrid	addEventListener	skip	parameter handler has no usable type
-IGrid	addFreezeRows	skip	parameter fRows has no usable type
-IGrid	addMovableRows	skip	parameter fRows has no usable type
-IGrid	addNewRowFocus	door	Property<bool>
-IGrid	addRecord	door	2 overloads
-IGrid	addShimmerEffect	door	1 overload
-IGrid	aggregateModule	skip	an object deeper than 2 levels
-IGrid	aggregates	door	LiveObjects<AggregateRowModel>
-IGrid	allowExcelExport	door	Property<bool?>
-IGrid	allowFiltering	door	Property<bool?>
-IGrid	allowGrouping	door	Property<bool?>
-IGrid	allowKeyboard	door	Property<bool?>
-IGrid	allowMultiSorting	door	Property<bool?>
-IGrid	allowPaging	door	Property<bool?>
-IGrid	allowPdfExport	door	Property<bool?>
-IGrid	allowReordering	door	Property<bool?>
-IGrid	allowResizing	door	Property<bool>
-IGrid	allowRowDragAndDrop	door	Property<bool>
-IGrid	allowSearching	door	Property<bool>
-IGrid	allowSelection	door	Property<bool?>
-IGrid	allowServerDataBinding	door	Property<bool>
-IGrid	allowSorting	door	Property<bool?>
-IGrid	allowTextWrap	door	Property<bool?>
-IGrid	appendTo	door	3 overloads
-IGrid	applyBiggerTheme	door	1 overload
-IGrid	autoFit	door	Property<bool?>
-IGrid	autoFitColumns	door	2 overloads
-IGrid	changeDataSource	door	4 overloads
-IGrid	checkAllRows	door	Property<FusionGridCheckState>
-IGrid	childGrid	door	LiveObject<GridModel>
-IGrid	clearGridActions	door	1 overload
-IGrid	clearRowSelection	door	1 overload
-IGrid	clearSelection	door	1 overload
-IGrid	clearSorting	door	1 overload
-IGrid	clipMode	door	Property<FusionGridClipMode>
-IGrid	clipboardModule	door	LiveObject<Clipboard>
-IGrid	closeEdit	door	1 overload
-IGrid	columnChooserModule	skip	an object deeper than 2 levels
-IGrid	columnChooserSettings	door	LiveObject<ColumnChooserSettingsModel>
-IGrid	columnDataStateChange	door	Event<ColumnDataStateChangeEventArgs>
-IGrid	columnMenuItems	skip	a union of objects %40syncfusion%2Fej2-grids:ContextMenuItemModel@1, values IReadOnlyList<string>
-IGrid	columnQueryMode	skip	@hidden
-IGrid	columns	skip	a union of objects %40syncfusion%2Fej2-grids:ColumnModel@1, objects %40syncfusion%2Fej2-grids:Column@1, values IReadOnlyList<string>
-IGrid	commandDelIndex	door	Property<int>
-IGrid	commonQuery	door	LiveObject<QueryObject>
-IGrid	contentModule	skip	an object deeper than 2 levels
-IGrid	contentRowIndexes	skip	untyped (any or Object), not observed by the probe
-IGrid	contextMenuItems	door	LiveObjects<ContextMenuItemModel>
-IGrid	contextMenuModule	skip	@hidden
-IGrid	copy	door	2 overloads
-IGrid	createColumnchooser	door	1 overload
-IGrid	cssClass	door	Property<string>
-IGrid	csvExport	door	1 overload
-IGrid	currentAction	door	LiveObject<ActionArgs>
-IGrid	currentContext	skip	holds other an object type EJ2 does not name
-IGrid	currentViewData	skip	untyped (any or Object), not observed by the probe
-IGrid	dataBind	door	1 overload
-IGrid	dataSource	door	Property<IReadOnlyList<TRow>>
-IGrid	dataStateChange	door	Event<DataStateChangeEventArgs>
-IGrid	defaultChartLocale	skip	untyped (any or Object), not observed by the probe
-IGrid	deleteRecord	door	3 overloads
-IGrid	deleteRow	door	1 overload
-IGrid	destroyTemplate	door	1 overload
-IGrid	detailRowModule	skip	an object deeper than 2 levels
-IGrid	detailTemplate	door	WriteOnly<string>
-IGrid	detailTemplate	door	Callback<DetailTemplateArgs, string>
-IGrid	disableSelectedRecords	skip	untyped (any or Object), not observed by the probe
-IGrid	editModule	door	LiveObject<Edit>
-IGrid	editSettings	door	LiveObject<EditSettingsModel>
-IGrid	ej2StatePersistenceVersion	door	Property<string>
-IGrid	element	door	LiveObject<HTEle>
-IGrid	emptyRecordTemplate	door	WriteOnly<string>
-IGrid	emptyRecordTemplate	door	Callback<EmptyRecordTemplateArgs, string>
-IGrid	enableAdaptiveUI	door	Property<bool>
-IGrid	enableAltRow	door	Property<bool?>
-IGrid	enableAutoFill	door	Property<bool>
-IGrid	enableColumnSpan	door	Property<bool>
-IGrid	enableColumnVirtualization	door	Property<bool>
-IGrid	enableDeepCompare	door	Property<bool>
-IGrid	enableHeaderFocus	door	Property<bool>
-IGrid	enableHover	door	Property<bool?>
-IGrid	enableHtmlSanitizer	door	Property<bool?>
-IGrid	enableImmutableMode	door	Property<bool?>
-IGrid	enableInfiniteScrolling	door	Property<bool>
-IGrid	enablePersistence	door	Property<bool>
-IGrid	enableRowSpan	door	Property<bool>
-IGrid	enableRtl	door	Property<bool>
-IGrid	enableSeamlessScrolling	door	Property<bool>
-IGrid	enableStickyHeader	door	Property<bool?>
-IGrid	enableVirtualMaskRow	door	Property<bool>
-IGrid	enableVirtualization	door	Property<bool>
-IGrid	endEdit	door	1 overload
-IGrid	ensureModuleInjected	skip	parameter module has no usable type
-IGrid	excelExport	door	1 overload
-IGrid	expandedRows	skip	untyped (any or Object), not observed by the probe
-IGrid	exportGroupCaption	door	Event<ExportGroupCaptionEventArgs>
-IGrid	filterModule	door	LiveObject<Filter>
-IGrid	filterSettings	door	LiveObject<FilterSettingsModel>
-IGrid	focusModule	skip	an object deeper than 2 levels
-IGrid	frozenColumns	door	Property<double>
-IGrid	frozenRows	door	Property<double>
-IGrid	getAllDataRows	door	1 overload
-IGrid	getAllFrozenDataRows	door	1 overload
-IGrid	getAllFrozenRightDataRows	door	1 overload
-IGrid	getAllMovableDataRows	door	1 overload
-IGrid	getCellFromIndex	door	1 overload
-IGrid	getColumnByField	door	1 overload
-IGrid	getColumnByIndex	door	1 overload
-IGrid	getColumnByUid	door	2 overloads
-IGrid	getColumnChooserFooterTemplate	door	1 overload
-IGrid	getColumnChooserHeaderTemplate	door	1 overload
-IGrid	getColumnChooserTemplate	door	1 overload
-IGrid	getColumnFieldNames	door	1 overload
-IGrid	getColumnHeaderByField	door	1 overload
-IGrid	getColumnHeaderByIndex	door	1 overload
-IGrid	getColumnHeaderByUid	door	1 overload
-IGrid	getColumnIndexByField	door	1 overload
-IGrid	getColumnIndexByUid	door	1 overload
-IGrid	getColumnIndexesInView	door	1 overload
-IGrid	getColumns	door	2 overloads
-IGrid	getContent	door	1 overload
-IGrid	getContentTable	door	1 overload
-IGrid	getCurrentViewRecords	door	1 overload
-IGrid	getCurrentVisibleColumns	door	2 overloads
-IGrid	getDataModule	door	1 overload
-IGrid	getDataRows	door	1 overload
-IGrid	getDetailTemplate	door	1 overload
-IGrid	getEditFooterTemplate	door	1 overload
-IGrid	getEditHeaderTemplate	door	1 overload
-IGrid	getEditTemplate	door	1 overload
-IGrid	getEmptyRecordTemplate	door	1 overload
-IGrid	getFilterTemplate	door	1 overload
-IGrid	getFilteredRecords	door	1 overload
-IGrid	getFooterContent	door	1 overload
-IGrid	getFooterContentTable	door	1 overload
-IGrid	getForeignKeyColumns	door	1 overload
-IGrid	getFrozenColumns	door	1 overload
-IGrid	getFrozenDataRows	door	1 overload
-IGrid	getFrozenHeaderTbody	door	1 overload
-IGrid	getFrozenLeftColumnHeaderByIndex	door	1 overload
-IGrid	getFrozenLeftColumns	door	1 overload
-IGrid	getFrozenLeftColumnsCount	door	1 overload
-IGrid	getFrozenLeftContentTbody	door	1 overload
-IGrid	getFrozenLeftCount	door	1 overload
-IGrid	getFrozenMode	door	1 overload
-IGrid	getFrozenRightCellFromIndex	door	1 overload
-IGrid	getFrozenRightColumnHeaderByIndex	door	1 overload
-IGrid	getFrozenRightColumns	door	1 overload
-IGrid	getFrozenRightColumnsCount	door	1 overload
-IGrid	getFrozenRightContent	door	1 overload
-IGrid	getFrozenRightContentTbody	door	1 overload
-IGrid	getFrozenRightDataRows	door	1 overload
-IGrid	getFrozenRightHeader	door	1 overload
-IGrid	getFrozenRightHeaderTbody	door	1 overload
-IGrid	getFrozenRightRowByIndex	door	1 overload
-IGrid	getFrozenRightRowsObject	door	1 overload
-IGrid	getFrozenRowByIndex	door	1 overload
-IGrid	getHeaderContent	door	1 overload
-IGrid	getHeaderTable	door	1 overload
-IGrid	getIndentCount	door	1 overload
-IGrid	getLocaleConstants	door	1 overload
-IGrid	getMediaColumns	door	1 overload
-IGrid	getMovableCellFromIndex	door	1 overload
-IGrid	getMovableColumnHeaderByIndex	door	1 overload
-IGrid	getMovableColumns	door	1 overload
-IGrid	getMovableColumnsCount	door	1 overload
-IGrid	getMovableContentTbody	door	1 overload
-IGrid	getMovableDataRows	door	1 overload
-IGrid	getMovableHeaderTbody	door	1 overload
-IGrid	getMovableRowByIndex	door	1 overload
-IGrid	getMovableRowsObject	door	1 overload
-IGrid	getNormalizedColumnIndex	door	1 overload
-IGrid	getPager	door	1 overload
-IGrid	getPinnedRowObjectByKey	door	2 overloads
-IGrid	getPrimaryKeyFieldNames	door	1 overload
-IGrid	getQuery	door	1 overload
-IGrid	getRootElement	door	1 overload
-IGrid	getRowByIndex	door	1 overload
-IGrid	getRowElementByUID	door	1 overload
-IGrid	getRowHeight	door	1 overload
-IGrid	getRowIndexByPrimaryKey	door	1 overload
-IGrid	getRowInfo	door	1 overload
-IGrid	getRowObjectFromUID	door	3 overloads
-IGrid	getRowTemplate	door	1 overload
-IGrid	getRowUid	door	1 overload
-IGrid	getRows	door	1 overload
-IGrid	getRowsObject	door	1 overload
-IGrid	getSelectedColumnsUid	door	1 overload
-IGrid	getSelectedRecords	door	1 overload
-IGrid	getSelectedRowCellIndexes	door	1 overload
-IGrid	getSelectedRowIndexes	door	1 overload
-IGrid	getSelectedRows	door	1 overload
-IGrid	getStackedColumns	skip	parameter column has no usable type
-IGrid	getStackedHeaderColumnByHeaderText	skip	parameter col has no usable type
-IGrid	getState	door	1 overload
-IGrid	getTablesCount	door	1 overload
-IGrid	getUidByColumnField	door	1 overload
-IGrid	getVisibleColumns	door	1 overload
-IGrid	getVisibleFrozenColumns	door	1 overload
-IGrid	getVisibleFrozenLeftCount	door	1 overload
-IGrid	getVisibleFrozenRightCount	door	1 overload
-IGrid	getVisibleMovableCount	door	1 overload
-IGrid	goToPage	door	1 overload
-IGrid	grabColumnByFieldFromAllCols	door	2 overloads
-IGrid	grabColumnByUidFromAllCols	door	1 overload
-IGrid	gridLines	door	Property<FusionGridGridLine?>
-IGrid	groupColumn	door	1 overload
-IGrid	groupSettings	door	LiveObject<GroupSettingsModel>
-IGrid	headerModule	skip	an object deeper than 2 levels
-IGrid	height	door	WriteOnly<double>
-IGrid	height	door	WriteOnly<string>
-IGrid	hideColumns	door	1 overload
-IGrid	hideScroll	door	1 overload
-IGrid	hideSpinner	door	1 overload
-IGrid	hierarchyPrintMode	door	Property<FusionGridHierarchyGridPrintMode>
-IGrid	id	door	Property<string>
-IGrid	ignoreCollectionWatch	door	Property<bool>
-IGrid	infiniteScrollModule	door	LiveObject<InfiniteScroll>
-IGrid	infiniteScrollSettings	door	LiveObject<InfiniteScrollSettingsModel>
-IGrid	invokedFromMedia	door	Property<bool>
-IGrid	isAddNewRow	door	Property<bool>
-IGrid	isAngular	door	Property<bool>
-IGrid	isAutoFitColumns	door	Property<bool>
-IGrid	isAutoGen	door	Property<bool>
-IGrid	isCheckBoxSelection	door	Property<bool>
-IGrid	isCollapseStateEnabled	door	1 overload
-IGrid	isColumnMenuFilterClosing	skip	@hidden
-IGrid	isContextMenuOpen	door	1 overload
-IGrid	isDestroyed	door	Property<bool>
-IGrid	isDetail	door	1 overload
-IGrid	isEdit	door	Property<bool>
-IGrid	isFocusFirstCell	door	Property<bool>
-IGrid	isFrozenGrid	door	1 overload
-IGrid	isInitialLoad	skip	@hidden
-IGrid	isLastCellPrimaryKey	door	Property<bool>
-IGrid	isManualRefresh	door	Property<bool>
-IGrid	isPersistSelection	door	Property<bool>
-IGrid	isPreventScrollEvent	door	Property<bool>
-IGrid	isPrinting	door	Property<bool>
-IGrid	isReact	door	Property<bool>
-IGrid	isRemote	door	1 overload
-IGrid	isRowDragable	door	1 overload
-IGrid	isRowPinned	door	Callback<IsRowPinnedEventArgs, bool>
-IGrid	isRowSelectable	door	Callback<IsRowSelectableEventArgs, bool>
-IGrid	isSelectedRowIndexUpdating	door	Property<bool>
-IGrid	isServerRendered	door	Property<bool>
-IGrid	isSpan	door	Property<bool>
-IGrid	isVirtualAdaptive	skip	@hidden
-IGrid	isVue	door	Property<bool>
-IGrid	isVue3	door	Property<bool>
-IGrid	isWidgetsDestroyed	skip	@hidden
-IGrid	islazyloadRequest	door	Property<bool>
-IGrid	lazyLoadRender	skip	an object deeper than 2 levels
-IGrid	leftrightColumnWidth	skip	a Function EJ2 gives no signature
-IGrid	loadingIndicator	door	LiveObject<LoadingIndicatorModel>
-IGrid	locale	door	Property<string>
-IGrid	localeObj	skip	an object deeper than 2 levels
-IGrid	lockcolPositionCount	door	Property<int>
-IGrid	log	door	2 overloads
-IGrid	mergeCells	skip	untyped (any or Object), not observed by the probe
-IGrid	mergePersistGridData	door	1 overload
-IGrid	pageRequireRefresh	door	Property<bool>
-IGrid	pageSettings	door	LiveObject<PageSettingsModel>
-IGrid	pageTemplateChange	door	Property<bool>
-IGrid	pagerModule	door	LiveObject<Page>
-IGrid	pagerTemplate	skip	@hidden
-IGrid	parentDetails	door	LiveObject<ParentDetailsObject>
-IGrid	partialSelectedIndexes	door	Property<IReadOnlyList<int>>
-IGrid	partialSelectedRecords	skip	untyped (any or Object), not observed by the probe
-IGrid	pdfExport	door	1 overload
-IGrid	pinRows	door	1 overload
-IGrid	pinnedRowIndexes	skip	untyped (any or Object), not observed by the probe
-IGrid	pinnedTopRecords	skip	untyped (any or Object), not observed by the probe
-IGrid	pinnedTopRowKeys	skip	untyped (any or Object), not observed by the probe
-IGrid	pinnedTopRowModels	skip	holds other Row<Column>
-IGrid	portals	skip	untyped (any or Object), not observed by the probe
-IGrid	prevPageMoving	door	Property<bool>
-IGrid	preventAdjustColumns	door	1 overload
-IGrid	preventAutoFit	door	Property<bool>
-IGrid	print	door	1 overload
-IGrid	printGridParent	door	LiveObject<IGrid>
-IGrid	printMode	door	Property<FusionGridExportType>
-IGrid	printModule	door	LiveObject<PrintObject>
-IGrid	query	door	LiveObject<QueryObject>
-IGrid	queryString	door	Property<string>
-IGrid	recalcIndentWidth	door	1 overload
-IGrid	refresh	door	1 overload
-IGrid	refreshGroupCaptionFooterTemplate	door	1 overload
-IGrid	refreshHeader	door	1 overload
-IGrid	refreshReactColumnTemplateByUid	door	2 overloads
-IGrid	refreshReactHeaderTemplateByUid	door	1 overload
-IGrid	refreshTooltip	door	1 overload
-IGrid	registeredTemplate	skip	untyped (any or Object), not observed by the probe
-IGrid	removeEventListener	skip	parameter handler has no usable type
-IGrid	removeMaskRow	door	1 overload
-IGrid	removeSortColumn	door	1 overload
-IGrid	renderModule	skip	an object deeper than 2 levels
-IGrid	renderTemplates	skip	a Function EJ2 gives no signature
-IGrid	reorderModule	door	LiveObject<Reorder>
-IGrid	requestTypeAction	door	Property<string>
-IGrid	requireTemplateRef	door	Property<bool>
-IGrid	resizeModule	skip	an object deeper than 2 levels
-IGrid	resizeSettings	door	LiveObject<ResizeSettingsModel>
-IGrid	root	skip	untyped (any or Object), not observed by the probe
-IGrid	rowDropSettings	door	LiveObject<RowDropSettingsModel>
-IGrid	rowHeight	door	Property<double?>
-IGrid	rowRenderingMode	door	Property<FusionGridRowRenderingDirection>
-IGrid	rowTemplate	door	WriteOnly<string>
-IGrid	rowTemplate	door	Callback<RowTemplateArgs, string>
-IGrid	sanitize	door	1 overload
-IGrid	scrollModule	door	LiveObject<Scroll>
-IGrid	scrollPosition	skip	an object deeper than 2 levels
-IGrid	search	door	1 overload
-IGrid	searchModule	door	LiveObject<SearchObject>
-IGrid	searchSettings	door	LiveObject<SearchSettingsModel>
-IGrid	selectRow	door	2 overloads
-IGrid	selectRows	door	1 overload
-IGrid	selectVirtualRowOnAdd	door	Property<bool>
-IGrid	selectedRowIndex	door	Property<int>
-IGrid	selectionModule	door	LiveObject<Selection>
-IGrid	selectionSettings	door	LiveObject<SelectionSettingsModel>
-IGrid	serverDataBind	door	1 overload
-IGrid	serverExcelExport	door	1 overload
-IGrid	serverPdfExport	door	1 overload
-IGrid	setCellValue	door	8 overloads
-IGrid	setColumnIndexesInView	door	2 overloads
-IGrid	setForeignKeyData	door	1 overload
-IGrid	setFrozenCount	door	1 overload
-IGrid	setGridContent	door	1 overload
-IGrid	setGridContentTable	door	1 overload
-IGrid	setGridHeaderContent	door	1 overload
-IGrid	setGridHeaderTable	door	1 overload
-IGrid	setGridPager	door	1 overload
-IGrid	setRowData	door	4 overloads
-IGrid	showColumnChooser	door	Property<bool>
-IGrid	showColumnMenu	door	Property<bool?>
-IGrid	showColumns	door	1 overload
-IGrid	showMaskRow	door	3 overloads
-IGrid	showResponsiveCustomColumnChooser	door	1 overload
-IGrid	showResponsiveCustomFilter	door	1 overload
-IGrid	showResponsiveCustomSort	door	1 overload
-IGrid	showSpinner	door	1 overload
-IGrid	sortColumn	door	2 overloads
-IGrid	sortSettings	door	LiveObject<SortSettingsModel>
-IGrid	startEdit	door	1 overload
-IGrid	tableIndex	door	Property<int>
-IGrid	textWrapSettings	door	LiveObject<TextWrapSettingsModel>
-IGrid	toolbar	skip	@hidden
-IGrid	toolbarTemplate	skip	@hidden
-IGrid	totalDataRecordsCount	door	Property<int>
-IGrid	translateX	door	Property<double>
-IGrid	ungroupColumn	door	1 overload
-IGrid	unpinRows	door	1 overload
-IGrid	updateDefaultCursor	door	1 overload
-IGrid	updateExternalMessage	door	1 overload
-IGrid	updateMediaColumns	door	1 overload
-IGrid	updateVisibleExpandCollapseRows	door	1 overload
-IGrid	vGroupOffsets	skip	@hidden
-IGrid	vRows	skip	@hidden
-IGrid	vcRows	skip	@hidden
-IGrid	width	door	WriteOnly<double>
-IGrid	width	door	WriteOnly<string>
 RowInfo	cell	door	LiveObject<ElementObject>
 RowInfo	cellIndex	door	Property<int>
 RowInfo	column	skip	untyped (any or Object), not observed by the probe
@@ -3311,37 +2911,7 @@ ICustomOptr	dateOperator	skip	untyped (any or Object), not observed by the probe
 ICustomOptr	datetimeOperator	skip	untyped (any or Object), not observed by the probe
 ICustomOptr	numberOperator	skip	untyped (any or Object), not observed by the probe
 ICustomOptr	stringOperator	skip	untyped (any or Object), not observed by the probe
-IEditCell	create	door	WriteOnly<string>
-IEditCell	create as a function	skip	a template the probe never saw called
-IEditCell	destroy	door	WriteOnly<string>
-IEditCell	destroy as a function	skip	a template the probe never saw called
-IEditCell	params	skip	a union of object %40syncfusion%2Fej2-dropdowns:AutoCompleteModel@1, object %40syncfusion%2Fej2-buttons:CheckBoxModel@1, object %40syncfusion%2Fej2-inputs:TextBoxModel@1, object %40syncfusion%2Fej2-calendars:TimePickerModel@1, object %40syncfusion%2Fej2-dropdowns:ComboBoxModel@1, object %40syncfusion%2Fej2-calendars:DatePickerModel@1, object %40syncfusion%2Fej2-calendars:DateTimePickerModel@1, object %40syncfusion%2Fej2-dropdowns:DropDownListModel@1, object %40syncfusion%2Fej2-inputs:MaskedTextBoxModel@1, object %40syncfusion%2Fej2-dropdowns:MultiSelectModel@1, object %40syncfusion%2Fej2-inputs:NumericTextBoxModel@1, object %40syncfusion%2Fej2-buttons:SwitchModel@1
-IEditCell	read	door	WriteOnly<string>
-IEditCell	read as a function	skip	a template the probe never saw called
-IEditCell	write	door	WriteOnly<string>
-IEditCell	write as a function	skip	a template the probe never saw called
-IFilter	dataSource	door	Property<IReadOnlyList<TRow>>
-IFilter	hideSearchbox	door	Property<bool>
-IFilter	itemTemplate	door	WriteOnly<string>
-IFilter	itemTemplate as a function	skip	a template the probe never saw called
-IFilter	operator	door	Property<string>
-IFilter	params	skip	a union of object %40syncfusion%2Fej2-dropdowns:AutoCompleteModel@1, object %40syncfusion%2Fej2-calendars:DatePickerModel@1, object %40syncfusion%2Fej2-calendars:DateTimePickerModel@1, object %40syncfusion%2Fej2-dropdowns:DropDownListModel@1, object %40syncfusion%2Fej2-inputs:NumericTextBoxModel@1
-IFilter	type	door	Property<string>
-IFilter	ui	skip	an object deeper than 2 levels
-IFilterUI	create	door	WriteOnly<string>
-IFilterUI	create as a function	skip	a template the probe never saw called
-IFilterUI	destroy	door	WriteOnly<string>
-IFilterUI	destroy as a function	skip	a template the probe never saw called
-IFilterUI	read	door	WriteOnly<string>
-IFilterUI	read as a function	skip	a template the probe never saw called
-IFilterUI	write	door	WriteOnly<string>
-IFilterUI	write as a function	skip	a template the probe never saw called
 TemplateProps	enableAriaLabel	door	Property<bool>
-PendingState	aggregates	skip	untyped (any or Object), not observed by the probe
-PendingState	group	door	Property<IReadOnlyList<string>>
-PendingState	isDataChanged	door	Property<bool>
-PendingState	isPending	door	Property<bool>
-PendingState	resolver	skip	a Function EJ2 gives no signature
 KeyboardEventArgs	AT_TARGET	skip	not a C# identifier
 KeyboardEventArgs	BUBBLING_PHASE	skip	not a C# identifier
 KeyboardEventArgs	CAPTURING_PHASE	skip	not a C# identifier

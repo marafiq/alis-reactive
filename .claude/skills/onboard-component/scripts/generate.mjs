@@ -1,5 +1,5 @@
 import { holdsOf, membersOf, parametersOf, signaturesOf, typeId } from "./table.mjs";
-import { camel, csName, DEPTH, ELEMENT_MEMBERS, enumMember, EVENT_MEMBERS, FIELDS, identifier, integer, parameter, pascal, PLUMBING, product, RESERVED, ROWS, SHARED_REASON, summary, TEMPLATE_ARGUMENTS, xml } from "./rules.mjs";
+import { camel, csName, DEPTH, ELEMENT_MEMBERS, enumMember, EVENT_MEMBERS, FIELDS, identifier, integer, parameter, pascal, PLUMBING, product, RESERVED, ROWS, HIDDEN_LIVE, SHARED_REASON, summary, TEMPLATE_ARGUMENTS, xml } from "./rules.mjs";
 import { branches, isTemplate, modulePascal, shape, sharedOnly, untypedFunction, usableValue } from "./shapes.mjs";
 import { recordWriter } from "./records.mjs";
 import { emptyProbe } from "./observed.mjs";
@@ -89,6 +89,10 @@ export function generate(model, config, probe = emptyProbe()) {
     queue.push(entry);
     return entry.name;
   };
+  const hiddenLive = (ref) => model.documented.get(ref)?.hidden === true && membersOf(model, ref).some((member) => {
+    const documented = model.documented.get(member.id) ?? {};
+    return !documented.hidden && !documented.deprecated && (member.kind === "method" || member.callable);
+  });
   const payload = (holds, mirror, wanted, depth) => {
     const found = branches(context, shape(model, holds, rootId).parts, "");
     const object = found.find((branch) => branch.kind === "object");
@@ -159,11 +163,20 @@ export function generate(model, config, probe = emptyProbe()) {
     const found = branches(context, value.parts, member.name, { alias: alias(documented.typeText), owner: owner.mirror });
     const seen = (probe.members.get(owner.module + "|" + owner.mirror) ?? []).find((other) => other.name === member.name);
     const confirmsUnion = found.length > 1 && seen?.observed.startsWith("mixed:");
-    if (seen && owner !== root && (["row", "rows", "value"].includes(seen.observed) || (found.length !== 1 && !confirmsUnion) || found.every((branch) => branch.kind === "weak" || branch.kind === "row" || branch.kind === "rows"))) return declareSeen({ ...seen, optional: member.optional }, owner);
+    const rowOrRows = ROWS.has(member.name) && found.length === 2 && found.some((branch) => branch.kind === "row") && found.some((branch) => branch.kind === "rows");
+    if (seen && owner !== root && !rowOrRows && (["row", "rows", "value"].includes(seen.observed) || (found.length !== 1 && !confirmsUnion) || found.every((branch) => branch.kind === "weak" || branch.kind === "row" || branch.kind === "rows"))) return declareSeen({ ...seen, optional: member.optional }, owner);
     const kind = member.kind === "readonly" ? "ReadOnly" : member.kind === "writeonly" ? "WriteOnly" : "Property";
     const takesNull = owner === root && probe.takesNull.has(config.root.module + "|" + config.root.name + "|" + member.name);
     const nullable = member.readsNull || model.defaultNull.has(member.id) || takesNull;
     const access = nullable && !member.writesNull && !takesNull && kind === "Property" ? "ReadOnly" : kind;
+    if (rowOrRows) {
+      const row = "TRow" + (nullable ? "?" : "");
+      const list = { ...member, cs: cs + "Rows" };
+      return [
+        ...door(member, owner, "public " + kind + "<" + row + "> " + cs + "<TRow>() => " + kind + "<" + row + ">(" + flags(member).join(", ") + ");", doc),
+        ...door(list, owner, "public " + kind + "<IReadOnlyList<TRow>> " + list.cs + "<TRow>() => " + kind + "<IReadOnlyList<TRow>>(" + flags(list).join(", ") + ");", doc),
+      ];
+    }
     if (ROWS.has(member.name) && (value.parts.some((p) => p.items && p.s === "weak") || found.some((branch) => branch.kind === "rows"))) {
       const rows = "IReadOnlyList<TRow>" + (nullable ? "?" : "");
       const records = found.filter((branch) => branch.kind === "object" && writer.recordOf(branch.ref) !== null).map((branch) => ({ name: cs + model.types.get(branch.ref).name.replace(/^I(?=[A-Z])/, ""), type: writer.recordOf(branch.ref) }));
@@ -191,6 +204,7 @@ export function generate(model, config, probe = emptyProbe()) {
         const mapped = keyed("arguments", model.types.get(branch.ref)?.name);
         if (mapped !== undefined && owner === root) return door(member, owner, "public WriteOnly<" + mapped + "> " + cs + "<TRow>() => WriteOnly<" + mapped + ">(" + flags(member).join(", ") + ");", doc);
         if (member.kind === "writeonly") return skip(member, owner, "a write-only object");
+        if (hiddenLive(branch.ref)) return skip(member, owner, HIDDEN_LIVE);
         const name = branch.kind.startsWith("element") ? nested(branch.ref, depth, null, ELEMENT_MEMBERS) : nested(branch.ref, depth, null, branch.dom);
         if (name === null) return skip(member, owner, "an object deeper than " + DEPTH + " levels");
         const extra = nullable ? ["nullable: true"] : [];
@@ -275,6 +289,7 @@ export function generate(model, config, probe = emptyProbe()) {
       if (pinned.length > 0 && allParameters.slice(0, parameters.length).some((p) => fixedAt(p) !== undefined || p.optional)) throw new Error(member.name + ": a fixed parameter follows only required ones");
       const pins = pinned.map((p) => "Fixed(" + JSON.stringify(fixedAt(p)) + ")");
       const options = [];
+      const hidden = new Set();
       for (const p of parameters) {
         const parts = p.rest ? [] : shape(model, holdsOf(model, p.id, "value"), rootId).parts;
         const stated = keyed("literals", member.name + "." + p.name);
@@ -286,6 +301,7 @@ export function generate(model, config, probe = emptyProbe()) {
           if (mapped !== undefined) return [{ ...branch, cs: mapped }];
           const record = writer.recordOf(branch.ref);
           if (record !== null) return [{ ...branch, cs: branch.kind === "objects" ? "IReadOnlyList<" + record + ">" : record }];
+          if (hiddenLive(branch.ref)) { hidden.add(p.name); return []; }
           const name = nested(branch.ref, depth, null, branch.kind === "element" ? ELEMENT_MEMBERS : branch.dom);
           return name === null ? [] : [{ ...branch, cs: name, source: true }];
         });
@@ -294,7 +310,7 @@ export function generate(model, config, probe = emptyProbe()) {
       if (options.some((option) => option.shared)) { coverage.push([owner.name, member.name, "skip", SHARED_REASON]); continue; }
       const required = options.findIndex((option) => option.typed.length === 0 && !option.p.optional);
       const unusable = options.findIndex((option) => option.typed.length === 0);
-      if (required !== -1 && required === unusable) { coverage.push([owner.name, member.name, "skip", "parameter " + options[required].p.name + " has no usable type"]); continue; }
+      if (required !== -1 && required === unusable) { coverage.push([owner.name, member.name, "skip", "parameter " + options[required].p.name + (hidden.has(options[required].p.name) ? " is " + HIDDEN_LIVE : " has no usable type")]); continue; }
       const longest = unusable === -1 ? options.length : unusable;
       const returnedRecord = ["object", "objects"].includes(result[0]?.kind) ? writer.recordOf(result[0].ref) : null;
       for (let arity = longest; arity >= 0; arity--) {
@@ -320,6 +336,7 @@ export function generate(model, config, probe = emptyProbe()) {
             const type = (returnedBranch.kind === "objects" ? "IReadOnlyList<" + returnedRecord + ">" : returnedRecord) + (signature.readsNull ? "?" : "");
             line = "public MethodResult<" + type + "> " + head + " => " + (async ? "MethodAsync" : "Method") + "<" + type + ">(" + [...call, ...flags(member)].join(", ") + ");";
           } else if (["object", "objects", "element", "elements"].includes(returnedBranch.kind)) {
+            if (hiddenLive(returnedBranch.ref)) { coverage.push([owner.name, member.name, "skip", "returns " + HIDDEN_LIVE]); continue; }
             const name = returnedBranch.kind.startsWith("element") ? nested(returnedBranch.ref, depth, null, ELEMENT_MEMBERS) : nested(returnedBranch.ref, depth, null, returnedBranch.dom);
             if (name === null) { coverage.push([owner.name, member.name, "skip", "returns an object deeper than " + DEPTH + " levels"]); continue; }
             const extra = signature.readsNull ? ["nullable: true"] : [];

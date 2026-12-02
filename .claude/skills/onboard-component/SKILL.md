@@ -91,11 +91,11 @@ publish with `scripts/push.sh`; a change to the skill's tools or an analyzer tak
 the probe input to the restored proof against ten minutes.
 
 The fixtures that use a slice are the tests that open a page `git grep -l` finds the slice's class in, under
-`tests/Alis.Reactive.Conformance.App`; a planted mistake names one test's promise constant and the exact text it replaces.
+`tests/Alis.Reactive.Conformance.App`; a planted mistake names one test's promise constant and text that stands once in the file.
 
 ```bash
 scripts/playwright.sh FusionRating
-scripts/plant-defect.sh --test M21_F23.M21_X291_0 --in Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGrid.cs --replace "Property<TRow>(optional: true);" --with "Property<TRow>(name: \"rowIndex\", optional: true);"
+scripts/plant-defect.sh --test M21_F23.M21_X18102_0 --in Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGrid.cs --replace "GetRowIndexByPrimaryKey(Arg<string> value) => Method<int>([value]);" --with "GetRowIndexByPrimaryKey(Arg<string> value) => Method<int>([value], name: \"getColumnIndexByField\");"
 ```
 
 ## What about a plugin or an app object?

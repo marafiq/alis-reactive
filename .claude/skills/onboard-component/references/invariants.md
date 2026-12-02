@@ -20,6 +20,8 @@ when a line here and a test there differ. The lines under the last heading are h
 - A union of scalars with a string is written once per branch.
 - A payload member EJ2 types as a union keeps a door per branch when the probe saw more than one kind.
 - Untyped data is the caller's rows under a `ROWS` name as a property and an argument, and as any return.
+- A member EJ2 types as one row or a list of them gets a door for each, the list's named with Rows.
+- A type EJ2 marks @hidden with a method or a function member gets no live mirror, and one of plain data keeps its record and its mirror.
 - An untyped member the probe did not observe gets no door.
 - A member that holds a promise has no door.
 - A null write the types refuse needs the slice to name it and the probe to see it kept.

@@ -108,6 +108,43 @@ invariant("Untyped data is the caller's rows under a ROWS name as a property and
   assert.deepEqual([lines(result), skipped(result, "handle"), skipped(result, "export")], [["public Property<IReadOnlyList<TRow>> DataSource<TRow>() => Property<IReadOnlyList<TRow>>();", "public MethodResult<TRow?> GetRow<TRow>(Arg<TRow> record) => Method<TRow?>([record]);", "public LiveObjects<Entry> Items => LiveObjects<Entry>();", "public Property<string> Label => Property<string>();"], "untyped (any or Object), not observed by the probe", "parameter pdfDoc has no usable type"]);
 });
 
+invariant("A member EJ2 types as one row or a list of them gets a door for each, the list's named with Rows.", () => {
+  const result = gauge((t) => {
+    t.type("api:SelectArgs", "SelectArgs");
+    const data = t.member("api:SelectArgs", "data", "property", { optional: true });
+    t.holds(data, "read", "other", "", "Object", 0);
+    t.holds(data, "read", "items", "", "Object", 1);
+    const id = t.member("api:Gauge", "select", "property", { callable: true });
+    t.holds(id, "read", "function", "api:Fn");
+    const signature = t.signature(id);
+    t.holds(signature, "returns", "other", "", "void");
+    t.holds(t.parameter(signature, "args", 0), "value", "object", "api:SelectArgs");
+  }, "probe\t1\nmember\tapi\tSelectArgs\tdata\tproperty\ttrue\tfalse\tfalse\trow");
+  assert.deepEqual(lines(result), ["public Event<SelectArgs> Select => Event<SelectArgs>();", "public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);", "public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: \"data\", optional: true);"]);
+});
+
+invariant("A type EJ2 marks @hidden with a method or a function member gets no live mirror, and one of plain data keeps its record and its mirror.", () => {
+  const result = gauge((t) => {
+    t.type("api:Host", "Host");
+    t.row("documented", "api:Host", "", true, false, "");
+    t.holds(t.member("api:Host", "count"), "read", "other", "", "number");
+    t.holds(t.signature(t.member("api:Host", "refresh", "method", { callable: true })), "returns", "other", "", "void");
+    t.type("api:Spot", "Spot");
+    t.row("documented", "api:Spot", "", true, false, "");
+    t.holds(t.member("api:Spot", "row"), "read", "other", "", "number");
+    t.holds(t.member("api:Gauge", "host"), "read", "object", "api:Host");
+    t.holds(t.member("api:Gauge", "spot"), "read", "object", "api:Spot");
+    const attach = t.signature(t.member("api:Gauge", "attach", "method", { callable: true }));
+    t.holds(attach, "returns", "other", "", "void");
+    t.holds(t.parameter(attach, "host", 0), "value", "object", "api:Host");
+    const select = t.signature(t.member("api:Gauge", "select", "method", { callable: true }));
+    t.holds(select, "returns", "other", "", "void");
+    t.holds(t.parameter(select, "spot", 0), "value", "object", "api:Spot");
+    t.holds(t.signature(t.member("api:Gauge", "getHost", "method", { callable: true })), "returns", "object", "api:Host");
+  });
+  assert.deepEqual([lines(result), result.classes.map((entry) => entry.mirror), result.records.map((entry) => entry.name), skipped(result, "host"), skipped(result, "attach"), skipped(result, "getHost")], [["public void Select(Arg<FusionGaugeSpot> spot) => Method([spot]);", "public SpotObject Spot => LiveObject<SpotObject>();", "public Property<double> Row => Property<double>();"], ["Spot"], ["FusionGaugeSpot"], "a live object of a type EJ2 marks @hidden", "parameter host is a live object of a type EJ2 marks @hidden", "returns a live object of a type EJ2 marks @hidden"]);
+});
+
 invariant("An object a component holds is a nested mirror of its type, read as a live object.", () => {
   const result = gauge((t) => { t.type("api:Range", "Range"); t.holds(t.member("api:Range", "low"), "read", "other", "", "number"); t.holds(t.member("api:Gauge", "range"), "read", "object", "api:Range"); });
   assert.deepEqual(lines(result), ["public RangeObject Range => LiveObject<RangeObject>();", "public Property<double> Low => Property<double>();"]);

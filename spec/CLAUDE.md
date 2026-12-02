@@ -550,6 +550,16 @@ goes here; `spec/NOTES.md` holds the decisions, facts and owner answers, append-
   (`spec/probes/ej2-payloads.mjs`) pins what the browser hands or takes where that TypeScript says `any`, `Object` or a
   loose union. Any other member is refused with its reason, carried by the doors an app onboards it with (M21.N2,
   M12.N1), and the probes rerun on every vendor upgrade.
+- The owner, 2026-12-01 (verbatim in `spec/NOTES.md`), on EJ2's DataManager: it leaves 1.0. The framework's HTTP
+  feeds a component, and DataManager has done its work, proving that members typed with promises onboard. No generated
+  door takes or holds it, and the pages and tests that use it are deleted in a unit of their own. Where a string takes
+  a stable closed set, a typed enum is preferred, as the onboarding skill's `literals` state one.
+- The owner, 2026-12-01 (verbatim in `spec/NOTES.md`), answering two questions of the onboarding skill. A member EJ2
+  types as one row or a list of them, as Grid's RowSelected data, is two doors on every slice, `Data<TRow>()` for one
+  row and `DataRows<TRow>()` for the list, and the page reads the one its grid hands. A type EJ2 marks `@hidden` with
+  a method or a function member is never mirrored as a live object, so Grid's IGrid, IEditCell, IFilter and data
+  module get no door; one of plain data keeps its record and its mirror, as `FusionGridIndex` and
+  `FusionGridDataResult` do.
 - The owner, 2026-11-09, on a Fusion slice's class name: "I prefixed with Fusion*" "to avoid name collision", and
   chose Syncfusion's name after the prefix. A slice's class is `Fusion` and the EJ2 class it renders, so an app that
   imports Syncfusion's own C# types (its MaskedTextBox in Syncfusion.EJ2.Inputs) meets no ambiguous name, and Syncfusion's
@@ -1236,7 +1246,8 @@ goes here; `spec/NOTES.md` holds the decisions, facts and owner answers, append-
   attribute doors are N18.4's, whose forms go to gate 2, so only its `CssClass` is declared. The two confirms'
   `Ask` rest on `ConfirmAsks.tla`'s six invariants with `Run.tla`'s and `Lanes.tla`'s. The owner can overrule each.
 - The lead, 2026-11-13, landing FusionGrid (M21.N23) as signatures from a fork's work read at the source. The forms the
-  fork took stand: a member beyond the line where a renamed door needs one (`GetCurrentViewRecords<TRow>()`,
+  fork took stood until the generated declaration replaced them on 2026-12-01, `FusionGrid.coverage.tsv` naming each
+  door now: a member beyond the line where a renamed door needs one (`GetCurrentViewRecords<TRow>()`,
   `GetRowIndexByPrimaryKey<TKey>`); `Page<TRow>()` holding `FusionGrid.DataResult<TRow>`, EJ2's `DataResult` nested; a
   row's key as the view's `TKey`, since EJ2 takes text or a number; the filter operators of text alone; a payload's
   `Name` optional only where EJ2 marks it, and `Cancel` only where EJ2's type declares it; the edit templates returning

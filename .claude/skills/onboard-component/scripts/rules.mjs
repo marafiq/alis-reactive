@@ -5,6 +5,7 @@ export const INTEGERS = new Set(["activeStep", "count", "currentPage", "day", "h
 export const DEPTH = 2;
 export const SHARED = new Set(["@syncfusion/ej2-data|DataManager"]);
 export const CONSTRUCT = { "@syncfusion/ej2-data|Query": { global: "data.Query", samples: { where: ["a", "equal", 1] } } };
+export const HIDDEN_LIVE = "a live object of a type EJ2 marks @hidden";
 export const SHARED_REASON = "EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component";
 export const TEMPLATE_ARGUMENTS = ["data", "component", "propName"];
 export const ELEMENT_MEMBERS = ["blur", "className", "click", "clientHeight", "clientWidth", "focus", "getAttribute", "hasAttribute", "id", "innerText", "offsetHeight", "offsetLeft", "offsetTop", "offsetWidth", "scrollHeight", "scrollLeft", "scrollTop", "scrollWidth", "tagName", "textContent", "title"];

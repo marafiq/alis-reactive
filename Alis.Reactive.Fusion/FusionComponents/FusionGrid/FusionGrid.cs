@@ -285,9 +285,6 @@ public sealed class FusionGrid : FusionComponent
     /// <summary>columnMenuItems defines both built-in and custom column menu items.</summary>
     public LiveObjects<ColumnMenuItemModel> ColumnMenuItems => LiveObjects<ColumnMenuItemModel>(nullable: true);
 
-    /// <summary>The columnMenuModule is used to manipulate column menu items and its action in the Grid.</summary>
-    public ColumnMenu ColumnMenuModule => LiveObject<ColumnMenu>();
-
     /// <summary>Triggers before column menu opens.</summary>
     public Event<ColumnMenuOpenEventArgs> ColumnMenuOpen => Event<ColumnMenuOpenEventArgs>();
 
@@ -518,9 +515,6 @@ public sealed class FusionGrid : FusionComponent
 
     /// <summary>Triggers after Grid data is exported to Excel file.</summary>
     public Event<ExcelExportCompleteArgs> ExcelExportComplete => Event<ExcelExportCompleteArgs>();
-
-    /// <summary>The excelExportModule is used to handle Excel exporting feature in the Grid.</summary>
-    public ExcelExportObject ExcelExportModule => LiveObject<ExcelExportObject>();
 
     /// <summary>Triggers before exporting each header cell to Excel file.</summary>
     public Event<ExcelHeaderQueryCellInfoEventArgs> ExcelHeaderQueryCellInfo => Event<ExcelHeaderQueryCellInfoEventArgs>();
@@ -891,9 +885,6 @@ public sealed class FusionGrid : FusionComponent
     /// <summary>Get current visible data of grid.</summary>
     public MethodResult<IReadOnlyList<TRow>> GetCurrentViewRecords<TRow>() => Method<IReadOnlyList<TRow>>();
 
-    /// <summary>Returns the data module used by the grid.</summary>
-    public Data GetDataModule() => ReturnedObject<Data>();
-
     /// <summary>Gets all the Grid's data rows.</summary>
     public LiveObjects<ElementObject> GetDataRows() => ReturnedObjects<ElementObject>();
 
@@ -1074,9 +1065,6 @@ public sealed class FusionGrid : FusionComponent
     /// <summary>Defines the hierarchy grid print modes.</summary>
     public Property<FusionGridHierarchyGridPrintMode> HierarchyPrintMode => Property<FusionGridHierarchyGridPrintMode>();
 
-    /// <summary>The infiniteScrollModule is used to manipulate infinite scrolling in the Grid.</summary>
-    public InfiniteScroll InfiniteScrollModule => LiveObject<InfiniteScroll>();
-
     /// <summary>Configures the infinite scroll settings.</summary>
     public InfiniteScrollSettingsModel InfiniteScrollSettings => LiveObject<InfiniteScrollSettingsModel>();
 
@@ -1157,9 +1145,6 @@ public sealed class FusionGrid : FusionComponent
 
     /// <summary>Triggers after Grid data is exported to PDF document.</summary>
     public Event<PdfExportCompleteArgs> PdfExportComplete => Event<PdfExportCompleteArgs>();
-
-    /// <summary>The pdfExportModule is used to handle PDF exporting feature in the Grid.</summary>
-    public PdfExportObject PdfExportModule => LiveObject<PdfExportObject>();
 
     /// <summary>Triggers before exporting each header cell to PDF document.</summary>
     public Event<PdfHeaderQueryCellInfoEventArgs> PdfHeaderQueryCellInfo => Event<PdfHeaderQueryCellInfoEventArgs>();
@@ -1253,9 +1238,6 @@ public sealed class FusionGrid : FusionComponent
 
     /// <summary>Triggers when row elements are dragged (moved) continuously.</summary>
     public Event<RowDragEventArgs> RowDrag => Event<RowDragEventArgs>();
-
-    /// <summary>The rowDragAndDropModule is used to manipulate row reordering in the Grid.</summary>
-    public RowDD RowDragAndDropModule => LiveObject<RowDD>();
 
     /// <summary>Triggers when row element's drag(move) starts.</summary>
     public Event<RowDragEventArgs> RowDragStart => Event<RowDragEventArgs>();
@@ -3081,14 +3063,6 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Url => Property<string>(optional: true);
     }
 
-    /// <summary>'column menu module used to handle column menu actions'.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ColumnMenu")]
-    public sealed class ColumnMenu : JsObject
-    {
-        /// <summary>Mirrors EJ2's columnMenuHandlerClick.</summary>
-        public void ColumnMenuHandlerClick(TypedSource<EventObject> e) => Method([(Arg<EventObject>)e]);
-    }
-
     /// <summary>What EJ2 passes or holds as ColumnSelectEventArgs.</summary>
     [Mirrors("@syncfusion/ej2-grids", "ColumnSelectEventArgs")]
     public sealed class ColumnSelectEventArgs : JsObject
@@ -3194,9 +3168,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
-
-        /// <summary>Defines the Grid instance.</summary>
-        public IGrid GridInstance => LiveObject<IGrid>(optional: true);
 
         /// <summary>Defines the Menu Items.</summary>
         public MenuItemModel Item => LiveObject<MenuItemModel>();
@@ -3392,8 +3363,11 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Defines the current action.</summary>
         public Property<string> Action => Property<string>(optional: true);
 
-        /// <summary>Gets data, which EJ2 passes here at run time (seen by the probe).</summary>
+        /// <summary>Defines the selected row data.</summary>
         public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the selected row data.</summary>
+        public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
 
         /// <summary>Defines the index value.</summary>
         public Property<int> Index => Property<int>(optional: true);
@@ -3577,9 +3551,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Defines the child grid of the current row.</summary>
         public GridModel ChildGrid => LiveObject<GridModel>(optional: true);
 
-        /// <summary>Defines the child grid of the current row.</summary>
-        public IGrid ChildGridInstance => LiveObject<IGrid>(optional: true);
-
         /// <summary>Defines the detail row element.</summary>
         public ElementObject DetailRow => LiveObject<ElementObject>(optional: true);
 
@@ -3600,9 +3571,6 @@ public sealed class FusionGrid : FusionComponent
     [Mirrors("@syncfusion/ej2-grids", "DetailDataBoundEventArgs")]
     public sealed class DetailDataBoundEventArgs : JsObject
     {
-        /// <summary>Defines the child grid of the current row.</summary>
-        public IGrid ChildGrid => LiveObject<IGrid>(optional: true);
-
         /// <summary>Gets data, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
 
@@ -3805,17 +3773,6 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Name => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExport.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExport")]
-    public sealed class ExcelExportObject : JsObject
-    {
-        /// <summary>Export Grid to Excel file.</summary>
-        public void Map<TRow>(TypedSource<IGrid> grid, Arg<FusionGridExcelExportProperties<TRow>> exportProperties, Arg<bool> isMultipleExport, TypedSource<Workbook> workbook, Arg<bool> isCsv, Arg<bool> isBlob) => MethodAsync([(Arg<IGrid>)grid, exportProperties, isMultipleExport, (Arg<Workbook>)workbook, isCsv, isBlob], name: "Map");
-
-        /// <summary>Mirrors EJ2's destroy.</summary>
-        public void Destroy() => Method();
-    }
-
     /// <summary>What EJ2 passes or holds as ExcelHeaderQueryCellInfoEventArgs.</summary>
     [Mirrors("@syncfusion/ej2-grids", "ExcelHeaderQueryCellInfoEventArgs")]
     public sealed class ExcelHeaderQueryCellInfoEventArgs : JsObject
@@ -3884,9 +3841,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Defines the PDF grid current cell.</summary>
         public PdfGridCell Cell => LiveObject<PdfGridCell>(optional: true);
 
-        /// <summary>Defines the child grid of the current row.</summary>
-        public IGrid ChildGrid => LiveObject<IGrid>(optional: true);
-
         /// <summary>Gets exportProperties, which EJ2 passes here at run time (seen by the probe).</summary>
         public ExportDetailDataBoundEventArgsExportProperties ExportProperties => LiveObject<ExportDetailDataBoundEventArgsExportProperties>(optional: true);
 
@@ -3900,9 +3854,6 @@ public sealed class FusionGrid : FusionComponent
     {
         /// <summary>Defines the action.</summary>
         public Property<string> Action => Property<string>(optional: true);
-
-        /// <summary>Defines the grid object.</summary>
-        public IGrid GridInstance => LiveObject<IGrid>(optional: true);
 
         /// <summary>Gets row, which EJ2 passes here at run time (seen by the probe).</summary>
         public ExportDetailTemplateEventArgsRow Row => LiveObject<ExportDetailTemplateEventArgsRow>(optional: true);
@@ -4196,9 +4147,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>If displayAsCheckBox is set to true, it displays the column value as a check box instead of Boolean value.</summary>
         public Property<bool> DisplayAsCheckBox => Property<bool>();
 
-        /// <summary>Defines the IEditCell object to customize default edit cell.</summary>
-        public IEditCell Edit => LiveObject<IEditCell>();
-
         /// <summary>Defines the cell edit template that used as editor for a particular column.</summary>
         public WriteOnly<string> EditTemplate => WriteOnly<string>();
 
@@ -4216,12 +4164,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Defines the field name of column which is mapped with mapping name of DataSource.</summary>
         public Property<string> Field => Property<string>();
-
-        /// <summary>It is used to customize the default filter options for a specific columns.</summary>
-        public IFilter Filter => LiveObject<IFilter>();
-
-        /// <summary>The filterBarTemplate is used to add a custom component instead of default input component for filter bar.</summary>
-        public IFilterUI FilterBarTemplate => LiveObject<IFilterUI>(nullable: true);
 
         /// <summary>Defines the filter template/UI that used as filter for a particular column.</summary>
         public WriteOnly<string> FilterTemplate => WriteOnly<string>();
@@ -4303,38 +4245,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Defines the width of the column in pixels or percentage.</summary>
         public WriteOnly<string> Width => WriteOnly<string>();
-    }
-
-    /// <summary>Grid data module is used to generate query and data source.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Data")]
-    public sealed class Data : JsObject
-    {
-        /// <summary>Mirrors EJ2's foreignKeyDataState.</summary>
-        public PendingState ForeignKeyDataState => LiveObject<PendingState>();
-
-        /// <summary>Generates a query based on the current grid configuration.</summary>
-        public QueryObject GenerateQuery(Arg<bool> skipPage, Arg<bool> skipGroup) => ReturnedObject<QueryObject>([skipPage, skipGroup]);
-
-        /// <summary>Generates a query based on the current grid configuration.</summary>
-        public QueryObject GenerateQuery(Arg<bool> skipPage) => ReturnedObject<QueryObject>([skipPage]);
-
-        /// <summary>Generates a query based on the current grid configuration.</summary>
-        public QueryObject GenerateQuery() => ReturnedObject<QueryObject>();
-
-        /// <summary>Mirrors EJ2's getForeignKeyDataState.</summary>
-        public PendingState GetForeignKeyDataState() => ReturnedObject<PendingState>();
-
-        /// <summary>Mirrors EJ2's getState.</summary>
-        public PendingState GetState() => ReturnedObject<PendingState>();
-
-        /// <summary>Mirrors EJ2's getStateEventArgument.</summary>
-        public PendingState GetStateEventArgument(TypedSource<QueryObject> query) => ReturnedObject<PendingState>([(Arg<QueryObject>)query]);
-
-        /// <summary>Mirrors EJ2's setForeignKeyDataState.</summary>
-        public void SetForeignKeyDataState(TypedSource<PendingState> state) => Method([(Arg<PendingState>)state]);
-
-        /// <summary>Mirrors EJ2's setState.</summary>
-        public MethodResult<TRow?> SetState<TRow>(TypedSource<PendingState> state) => Method<TRow?>([(Arg<PendingState>)state]);
     }
 
     /// <summary>The EventTarget interface is implemented by objects that can receive events and may have listeners for them.</summary>
@@ -4430,14 +4340,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
-    }
-
-    /// <summary>Infinite Scrolling class.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "InfiniteScroll")]
-    public sealed class InfiniteScroll : JsObject
-    {
-        /// <summary>Mirrors EJ2's getModuleName.</summary>
-        public MethodResult<string> GetModuleName() => Method<string>();
     }
 
     /// <summary>Interface for a class InfiniteScrollSettings.</summary>
@@ -4632,9 +4534,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Mirrors EJ2's parentID.</summary>
         public Property<string> ParentID => Property<string>(optional: true);
 
-        /// <summary>Mirrors EJ2's parentInstObj.</summary>
-        public IGrid ParentInstObj => LiveObject<IGrid>(optional: true);
-
         /// <summary>Mirrors EJ2's parentKeyField.</summary>
         public Property<string> ParentKeyField => Property<string>(optional: true);
 
@@ -4654,26 +4553,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
-    }
-
-    /// <summary>PDF Export module is used to handle the exportToPDF action.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExport")]
-    public sealed class PdfExportObject : JsObject
-    {
-        /// <summary>Used to map the input data.</summary>
-        public void Map<TRow>(TypedSource<IGrid> parent, Arg<FusionGridPdfExportProperties<TRow>> pdfExportProperties, Arg<bool> isMultipleExport) => MethodAsync([(Arg<IGrid>)parent, pdfExportProperties, isMultipleExport], name: "Map");
-
-        /// <summary>Used to map the input data.</summary>
-        public void Map<TRow>(TypedSource<IGrid> parent, Arg<FusionGridPdfExportProperties<TRow>> pdfExportProperties) => MethodAsync([(Arg<IGrid>)parent, pdfExportProperties], name: "Map");
-
-        /// <summary>Used to map the input data.</summary>
-        public void Map(TypedSource<IGrid> parent) => MethodAsync([(Arg<IGrid>)parent], name: "Map");
-
-        /// <summary>Used to map the input data.</summary>
-        public void Map() => MethodAsync(name: "Map");
-
-        /// <summary>Mirrors EJ2's destroy.</summary>
-        public void Destroy() => Method();
     }
 
     /// <summary>What EJ2 passes or holds as PdfHeaderQueryCellInfoEventArgs.</summary>
@@ -5116,6 +4995,12 @@ public sealed class FusionGrid : FusionComponent
     [Mirrors("@syncfusion/ej2-grids", "RowDeselectEventArgs")]
     public sealed class RowDeselectEventArgs : JsObject
     {
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
+
         /// <summary>Defines whether header checkbox is clicked or not.</summary>
         public Property<bool> IsHeaderCheckboxClicked => Property<bool>(optional: true);
 
@@ -5141,6 +5026,12 @@ public sealed class FusionGrid : FusionComponent
     {
         /// <summary>Defines the cancel option value.</summary>
         public Property<bool> Cancel => Property<bool>(optional: true);
+
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
 
         /// <summary>Defines whether header checkbox is clicked or not.</summary>
         public Property<bool> IsHeaderCheckboxClicked => Property<bool>(optional: true);
@@ -5199,14 +5090,6 @@ public sealed class FusionGrid : FusionComponent
         public LiveObjects<HTMLElement> SelectedRow => LiveObjects<HTMLElement>(optional: true);
     }
 
-    /// <summary>Reorder module is used to handle row reordering.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "RowDD")]
-    public sealed class RowDD : JsObject
-    {
-        /// <summary>Mirrors EJ2's reorderRows.</summary>
-        public void ReorderRows(Arg<IReadOnlyList<int>> fromIndexes, Arg<int> toIndex) => Method([fromIndexes, toIndex]);
-    }
-
     /// <summary>Interface for a class RowDropSettings.</summary>
     [Mirrors("@syncfusion/ej2-grids", "RowDropSettingsModel")]
     public sealed class RowDropSettingsModel : JsObject
@@ -5219,8 +5102,11 @@ public sealed class FusionGrid : FusionComponent
     [Mirrors("@syncfusion/ej2-grids", "RowSelectEventArgs")]
     public sealed class RowSelectEventArgs : JsObject
     {
-        /// <summary>Gets data, which EJ2 passes here at run time (seen by the probe).</summary>
+        /// <summary>Defines the current selected/deselected row data.</summary>
         public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
 
         /// <summary>Gets foreignKeyData, which EJ2 passes here at run time (seen by the probe).</summary>
         public RowSelectEventArgsForeignKeyData ForeignKeyData => LiveObject<RowSelectEventArgsForeignKeyData>(optional: true);
@@ -5263,8 +5149,11 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Defines the cancel option value.</summary>
         public Property<bool> Cancel => Property<bool>(optional: true);
 
-        /// <summary>Gets data, which EJ2 passes here at run time (seen by the probe).</summary>
+        /// <summary>Defines the current selected/deselected row data.</summary>
         public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the current selected/deselected row data.</summary>
+        public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
 
         /// <summary>Gets foreignKeyData, which EJ2 passes here at run time (seen by the probe).</summary>
         public RowSelectingEventArgsForeignKeyData ForeignKeyData => LiveObject<RowSelectingEventArgsForeignKeyData>(optional: true);
@@ -7349,1058 +7238,6 @@ public sealed class FusionGrid : FusionComponent
         public Property<FusionGridCommandButtonType> Type => Property<FusionGridCommandButtonType>(optional: true);
     }
 
-    /// <summary>Specifies grid interfaces.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "IGrid")]
-    public sealed class IGrid : JsObject
-    {
-        /// <summary>Mirrors EJ2's adaptiveDlgTarget.</summary>
-        public HTEle AdaptiveDlgTarget => LiveObject<HTEle>(optional: true);
-
-        /// <summary>One of the adaptiveUIMode enumeration that specifies the Adaptive Mode.</summary>
-        public Property<string> AdaptiveUIMode => Property<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's addNewRowFocus.</summary>
-        public Property<bool> AddNewRowFocus => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's addRecord.</summary>
-        public void AddRecord<TRow>(Arg<TRow> data) => Method([data], optional: true);
-
-        /// <summary>Mirrors EJ2's addRecord.</summary>
-        public void AddRecord() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's addShimmerEffect.</summary>
-        public void AddShimmerEffect() => Method(optional: true);
-
-        /// <summary>Specifies the summaryRows for Grid.</summary>
-        public LiveObjects<AggregateRowModel> Aggregates => LiveObjects<AggregateRowModel>(optional: true);
-
-        /// <summary>Specifies whether the Excel exporting is enable or not.</summary>
-        public Property<bool?> AllowExcelExport => Property<bool?>(optional: true);
-
-        /// <summary>Specifies whether the filtering is enable or not.</summary>
-        public Property<bool?> AllowFiltering => Property<bool?>(optional: true);
-
-        /// <summary>Specifies whether the grouping is enable or not.</summary>
-        public Property<bool?> AllowGrouping => Property<bool?>(optional: true);
-
-        /// <summary>Specifies the allowKeyboard Navigation for the Grid.</summary>
-        public Property<bool?> AllowKeyboard => Property<bool?>(optional: true);
-
-        /// <summary>Specifies whether the multi-sorting is enable or not.</summary>
-        public Property<bool?> AllowMultiSorting => Property<bool?>(optional: true);
-
-        /// <summary>Specifies whether the paging is enable or not.</summary>
-        public Property<bool?> AllowPaging => Property<bool?>(optional: true);
-
-        /// <summary>Specifies whether the Pdf exporting is enable or not.</summary>
-        public Property<bool?> AllowPdfExport => Property<bool?>(optional: true);
-
-        /// <summary>Specifies whether the reordering is enable or not.</summary>
-        public Property<bool?> AllowReordering => Property<bool?>(optional: true);
-
-        /// <summary>If allowResizing set to true, then the Grid columns can be resized.</summary>
-        public Property<bool> AllowResizing => Property<bool>(optional: true);
-
-        /// <summary>Specifies whether the allowRowDragAndDrop is enable or not.</summary>
-        public Property<bool> AllowRowDragAndDrop => Property<bool>(optional: true);
-
-        /// <summary>Specifies whether the Searching for columns is enable or not.</summary>
-        public Property<bool> AllowSearching => Property<bool>(optional: true);
-
-        /// <summary>Specifies whether the selection is enable or not.</summary>
-        public Property<bool?> AllowSelection => Property<bool?>(optional: true);
-
-        /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
-        public Property<bool> AllowServerDataBinding => Property<bool>();
-
-        /// <summary>Specifies whether the sorting is enable or not.</summary>
-        public Property<bool?> AllowSorting => Property<bool?>(optional: true);
-
-        /// <summary>Specifies whether the allowTextWrap is enabled or not.</summary>
-        public Property<bool?> AllowTextWrap => Property<bool?>(optional: true);
-
-        /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle> selector) => Method([(Arg<HTEle>)selector]);
-
-        /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(Arg<string> selector) => Method([selector]);
-
-        /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo() => Method();
-
-        /// <summary>Mirrors EJ2's applyBiggerTheme.</summary>
-        public void ApplyBiggerTheme(TypedSource<ElementObject> args) => Method([(Arg<ElementObject>)args]);
-
-        /// <summary>Specifies whether to auto fit the columns based on given width.</summary>
-        public Property<bool?> AutoFit => Property<bool?>(optional: true);
-
-        /// <summary>Mirrors EJ2's autoFitColumns.</summary>
-        public void AutoFitColumns(Arg<Field> fieldNames) => Method([fieldNames]);
-
-        /// <summary>Mirrors EJ2's autoFitColumns.</summary>
-        public void AutoFitColumns() => Method();
-
-        /// <summary>Mirrors EJ2's changeDataSource.</summary>
-        public void ChangeDataSource<TRow>(Arg<IReadOnlyList<string>> columns, Arg<FusionGridDataResult<TRow>> data) => Method([columns, data], optional: true);
-
-        /// <summary>Mirrors EJ2's changeDataSource.</summary>
-        public void ChangeDataSource<TRow>(Arg<IReadOnlyList<string>> columns, Arg<TRow> data) => Method([columns, data], optional: true);
-
-        /// <summary>Mirrors EJ2's changeDataSource.</summary>
-        public void ChangeDataSource(Arg<IReadOnlyList<string>> columns) => Method([columns], optional: true);
-
-        /// <summary>Mirrors EJ2's changeDataSource.</summary>
-        public void ChangeDataSource() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's checkAllRows.</summary>
-        public Property<FusionGridCheckState> CheckAllRows => Property<FusionGridCheckState>(optional: true);
-
-        /// <summary>Defines the child Grid to add inside the data rows of the parent Grid with expand/collapse options.</summary>
-        public GridModel ChildGrid => LiveObject<GridModel>(optional: true);
-
-        /// <summary>Mirrors EJ2's clearGridActions.</summary>
-        public void ClearGridActions() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's clearRowSelection.</summary>
-        public void ClearRowSelection() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's clearSelection.</summary>
-        public void ClearSelection() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's clearSorting.</summary>
-        public void ClearSorting() => Method(optional: true);
-
-        /// <summary>Defines the mode of clip.</summary>
-        public Property<FusionGridClipMode> ClipMode => Property<FusionGridClipMode>(optional: true);
-
-        /// <summary>Mirrors EJ2's clipboardModule.</summary>
-        public Clipboard ClipboardModule => LiveObject<Clipboard>(optional: true);
-
-        /// <summary>Mirrors EJ2's closeEdit.</summary>
-        public void CloseEdit() => Method(optional: true);
-
-        /// <summary>Specifies the 'columnChooserSettings' for Grid.</summary>
-        public ColumnChooserSettingsModel ColumnChooserSettings => LiveObject<ColumnChooserSettingsModel>(optional: true);
-
-        /// <summary>Mirrors EJ2's columnDataStateChange.</summary>
-        public Event<ColumnDataStateChangeEventArgs> ColumnDataStateChange => Event<ColumnDataStateChangeEventArgs>();
-
-        /// <summary>Mirrors EJ2's commandDelIndex.</summary>
-        public Property<int> CommandDelIndex => Property<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's commonQuery.</summary>
-        public QueryObject CommonQuery => LiveObject<QueryObject>(optional: true);
-
-        /// <summary>Specifies the context menu items for Grid.</summary>
-        public LiveObjects<ContextMenuItemModel> ContextMenuItems => LiveObjects<ContextMenuItemModel>(optional: true, nullable: true);
-
-        /// <summary>Mirrors EJ2's copy.</summary>
-        public void Copy(Arg<bool> withHeader) => Method([withHeader], optional: true);
-
-        /// <summary>Mirrors EJ2's copy.</summary>
-        public void Copy() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's createColumnchooser.</summary>
-        public void CreateColumnchooser(Arg<double> x, Arg<double> y, TypedSource<ElementObject> target) => Method([x, y, (Arg<ElementObject>)target]);
-
-        /// <summary>Defines the own class for the grid element.</summary>
-        public Property<string> CssClass => Property<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's csvExport.</summary>
-        public void CsvExport() => MethodAsync();
-
-        /// <summary>Mirrors EJ2's currentAction.</summary>
-        public ActionArgs CurrentAction => LiveObject<ActionArgs>(optional: true);
-
-        /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
-        public void DataBind() => Method();
-
-        /// <summary>Specifies the dataSource for Grid.</summary>
-        public Property<IReadOnlyList<TRow>> DataSource<TRow>() => Property<IReadOnlyList<TRow>>(optional: true);
-
-        /// <summary>Mirrors EJ2's dataStateChange.</summary>
-        public Event<DataStateChangeEventArgs> DataStateChange => Event<DataStateChangeEventArgs>();
-
-        /// <summary>Mirrors EJ2's deleteRecord.</summary>
-        public void DeleteRecord<TRow>(Arg<Field> fieldname, Arg<TRow> data) => Method([fieldname, data], optional: true);
-
-        /// <summary>Mirrors EJ2's deleteRecord.</summary>
-        public void DeleteRecord(Arg<Field> fieldname) => Method([fieldname], optional: true);
-
-        /// <summary>Mirrors EJ2's deleteRecord.</summary>
-        public void DeleteRecord() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's deleteRow.</summary>
-        public void DeleteRow(TypedSource<HTMLTableRowElement> tr) => Method([(Arg<HTMLTableRowElement>)tr], optional: true);
-
-        /// <summary>Mirrors EJ2's destroyTemplate.</summary>
-        public void DestroyTemplate(Arg<IReadOnlyList<string>> templateName) => Method([templateName], optional: true);
-
-        /// <summary>Specifies detailTemplate.</summary>
-        public WriteOnly<string> DetailTemplate => WriteOnly<string>(optional: true);
-
-        /// <summary>Specifies detailTemplate.</summary>
-        public Callback<DetailTemplateArgs, string> DetailTemplateCallback => Callback<DetailTemplateArgs, string>(name: "detailTemplate", optional: true);
-
-        /// <summary>Mirrors EJ2's editModule.</summary>
-        public Edit EditModule => LiveObject<Edit>(optional: true);
-
-        /// <summary>Specifies the editSettings for Grid.</summary>
-        public EditSettingsModel EditSettings => LiveObject<EditSettingsModel>(optional: true);
-
-        /// <summary>Mirrors EJ2's ej2StatePersistenceVersion.</summary>
-        public Property<string> Ej2StatePersistenceVersion => Property<string>();
-
-        /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
-
-        /// <summary>Specifies the template for rendering a customized element or text instead of displaying the empty record message.</summary>
-        public WriteOnly<string> EmptyRecordTemplate => WriteOnly<string>(optional: true);
-
-        /// <summary>Specifies the template for rendering a customized element or text instead of displaying the empty record message.</summary>
-        public Callback<EmptyRecordTemplateArgs, string> EmptyRecordTemplateCallback => Callback<EmptyRecordTemplateArgs, string>(name: "emptyRecordTemplate", optional: true);
-
-        /// <summary>If enableAdaptiveUI set to true the grid dialogs will be displayed at fullscreen.</summary>
-        public Property<bool> EnableAdaptiveUI => Property<bool>(optional: true);
-
-        /// <summary>Specifies whether the enableAltRow is enable or not.</summary>
-        public Property<bool?> EnableAltRow => Property<bool?>(optional: true);
-
-        /// <summary>Specifies the 'enableAutoFill' for Grid.</summary>
-        public Property<bool> EnableAutoFill => Property<bool>(optional: true);
-
-        /// <summary>Enables or disables column spanning for adjacent cells with similar data.</summary>
-        public Property<bool> EnableColumnSpan => Property<bool>(optional: true);
-
-        /// <summary>Specifies whether the ColumnVirtualization is enable or not.</summary>
-        public Property<bool> EnableColumnVirtualization => Property<bool>();
-
-        /// <summary>Mirrors EJ2's enableDeepCompare.</summary>
-        public Property<bool> EnableDeepCompare => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's enableHeaderFocus.</summary>
-        public Property<bool> EnableHeaderFocus => Property<bool>(optional: true);
-
-        /// <summary>Specifies whether the enable row hover is enable or not.</summary>
-        public Property<bool?> EnableHover => Property<bool?>(optional: true);
-
-        /// <summary>If 'enableHtmlSanitizer' set to true, then it will sanitize any suspected untrusted strings and scripts before rendering them.</summary>
-        public Property<bool?> EnableHtmlSanitizer => Property<bool?>(optional: true);
-
-        /// <summary>Specifies whether the immutable mode is enable or not.</summary>
-        public Property<bool?> EnableImmutableMode => Property<bool?>(optional: true);
-
-        /// <summary>Specifies whether the InfiniteScrolling is enable or not.</summary>
-        public Property<bool> EnableInfiniteScrolling => Property<bool>();
-
-        /// <summary>Enable or disable persisting component's state between page reloads.</summary>
-        public Property<bool> EnablePersistence => Property<bool>();
-
-        /// <summary>Enables or disables row spanning for adjacent cells with similar data.</summary>
-        public Property<bool> EnableRowSpan => Property<bool>(optional: true);
-
-        /// <summary>Enable or disable rendering component in right to left direction.</summary>
-        public Property<bool> EnableRtl => Property<bool>();
-
-        /// <summary>Mirrors EJ2's enableSeamlessScrolling.</summary>
-        public Property<bool> EnableSeamlessScrolling => Property<bool>(optional: true);
-
-        /// <summary>If 'enableStickyHeader' set to true, then the user can able to make the column headers visible when the document is scrolled.</summary>
-        public Property<bool?> EnableStickyHeader => Property<bool?>(optional: true);
-
-        /// <summary>Specifies the shimmer effect for Grid virtual and infinite scrolling.</summary>
-        public Property<bool> EnableVirtualMaskRow => Property<bool>(optional: true);
-
-        /// <summary>Specifies whether the Virtualization is enable or not.</summary>
-        public Property<bool> EnableVirtualization => Property<bool>();
-
-        /// <summary>Mirrors EJ2's endEdit.</summary>
-        public void EndEdit() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's excelExport.</summary>
-        public void ExcelExport() => MethodAsync();
-
-        /// <summary>Mirrors EJ2's exportGroupCaption.</summary>
-        public Event<ExportGroupCaptionEventArgs> ExportGroupCaption => Event<ExportGroupCaptionEventArgs>();
-
-        /// <summary>Mirrors EJ2's filterModule.</summary>
-        public Filter FilterModule => LiveObject<Filter>(optional: true);
-
-        /// <summary>Specifies the filterSettings for Grid.</summary>
-        public FilterSettingsModel FilterSettings => LiveObject<FilterSettingsModel>(optional: true);
-
-        /// <summary>Defines the frozen columns for the grid content.</summary>
-        public Property<double> FrozenColumns => Property<double>(optional: true);
-
-        /// <summary>Defines the frozen rows for the grid content.</summary>
-        public Property<double> FrozenRows => Property<double>(optional: true);
-
-        /// <summary>Mirrors EJ2's getAllDataRows.</summary>
-        public LiveObjects<ElementObject> GetAllDataRows(Arg<bool> includeBatch) => ReturnedObjects<ElementObject>([includeBatch], optional: true);
-
-        /// <summary>Mirrors EJ2's getAllFrozenDataRows.</summary>
-        public LiveObjects<ElementObject> GetAllFrozenDataRows(Arg<bool> includeBatch) => ReturnedObjects<ElementObject>([includeBatch], optional: true);
-
-        /// <summary>Mirrors EJ2's getAllFrozenRightDataRows.</summary>
-        public LiveObjects<ElementObject> GetAllFrozenRightDataRows(Arg<bool> includeBatch) => ReturnedObjects<ElementObject>([includeBatch], optional: true);
-
-        /// <summary>Mirrors EJ2's getAllMovableDataRows.</summary>
-        public LiveObjects<ElementObject> GetAllMovableDataRows(Arg<bool> includeBatch) => ReturnedObjects<ElementObject>([includeBatch], optional: true);
-
-        /// <summary>Mirrors EJ2's getCellFromIndex.</summary>
-        public ElementObject GetCellFromIndex(Arg<int> rowIndex, Arg<int> columnIndex) => ReturnedObject<ElementObject>([rowIndex, columnIndex], optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnByField.</summary>
-        public Column GetColumnByField(Arg<Field> field) => ReturnedObject<Column>([field], optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnByIndex.</summary>
-        public Column GetColumnByIndex(Arg<int> index) => ReturnedObject<Column>([index], optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnByUid.</summary>
-        public Column GetColumnByUid(Arg<string> uid, Arg<bool> isColumn) => ReturnedObject<Column>([uid, isColumn], optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnByUid.</summary>
-        public Column GetColumnByUid(Arg<string> uid) => ReturnedObject<Column>([uid], optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnChooserFooterTemplate.</summary>
-        public void GetColumnChooserFooterTemplate() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnChooserHeaderTemplate.</summary>
-        public void GetColumnChooserHeaderTemplate() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnChooserTemplate.</summary>
-        public void GetColumnChooserTemplate() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnFieldNames.</summary>
-        public MethodResult<IReadOnlyList<string>> GetColumnFieldNames() => Method<IReadOnlyList<string>>(optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnHeaderByField.</summary>
-        public ElementObject GetColumnHeaderByField(Arg<Field> field) => ReturnedObject<ElementObject>([field], optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnHeaderByIndex.</summary>
-        public ElementObject GetColumnHeaderByIndex(Arg<int> index) => ReturnedObject<ElementObject>([index], optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnHeaderByUid.</summary>
-        public ElementObject GetColumnHeaderByUid(Arg<string> uid) => ReturnedObject<ElementObject>([uid], optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnIndexByField.</summary>
-        public MethodResult<int> GetColumnIndexByField(Arg<Field> field) => Method<int>([field], optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnIndexByUid.</summary>
-        public MethodResult<int> GetColumnIndexByUid(Arg<string> uid) => Method<int>([uid], optional: true);
-
-        /// <summary>Mirrors EJ2's getColumnIndexesInView.</summary>
-        public MethodResult<IReadOnlyList<int>> GetColumnIndexesInView() => Method<IReadOnlyList<int>>();
-
-        /// <summary>Mirrors EJ2's getColumns.</summary>
-        public LiveObjects<Column> GetColumns(Arg<bool> isRefresh) => ReturnedObjects<Column>([isRefresh], optional: true);
-
-        /// <summary>Mirrors EJ2's getColumns.</summary>
-        public LiveObjects<Column> GetColumns() => ReturnedObjects<Column>(optional: true);
-
-        /// <summary>Mirrors EJ2's getContent.</summary>
-        public ElementObject GetContent() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getContentTable.</summary>
-        public ElementObject GetContentTable() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getCurrentViewRecords.</summary>
-        public MethodResult<IReadOnlyList<TRow>> GetCurrentViewRecords<TRow>() => Method<IReadOnlyList<TRow>>();
-
-        /// <summary>Mirrors EJ2's getCurrentVisibleColumns.</summary>
-        public LiveObjects<Column> GetCurrentVisibleColumns(Arg<bool> isColVirtualization) => ReturnedObjects<Column>([isColVirtualization], optional: true);
-
-        /// <summary>Mirrors EJ2's getCurrentVisibleColumns.</summary>
-        public LiveObjects<Column> GetCurrentVisibleColumns() => ReturnedObjects<Column>(optional: true);
-
-        /// <summary>Mirrors EJ2's getDataModule.</summary>
-        public Data GetDataModule() => ReturnedObject<Data>(optional: true);
-
-        /// <summary>Mirrors EJ2's getDataRows.</summary>
-        public LiveObjects<ElementObject> GetDataRows() => ReturnedObjects<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getDetailTemplate.</summary>
-        public void GetDetailTemplate() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getEditFooterTemplate.</summary>
-        public void GetEditFooterTemplate() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getEditHeaderTemplate.</summary>
-        public void GetEditHeaderTemplate() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getEditTemplate.</summary>
-        public void GetEditTemplate() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getEmptyRecordTemplate.</summary>
-        public void GetEmptyRecordTemplate() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getFilterTemplate.</summary>
-        public void GetFilterTemplate() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getFilteredRecords.</summary>
-        public MethodResult<IReadOnlyList<TRow>> GetFilteredRecords<TRow>() => MethodAsync<IReadOnlyList<TRow>>();
-
-        /// <summary>Mirrors EJ2's getFooterContent.</summary>
-        public ElementObject GetFooterContent() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFooterContentTable.</summary>
-        public ElementObject GetFooterContentTable() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getForeignKeyColumns.</summary>
-        public LiveObjects<Column> GetForeignKeyColumns() => ReturnedObjects<Column>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenColumns.</summary>
-        public MethodResult<double> GetFrozenColumns() => Method<double>();
-
-        /// <summary>Mirrors EJ2's getFrozenDataRows.</summary>
-        public LiveObjects<ElementObject> GetFrozenDataRows() => ReturnedObjects<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenHeaderTbody.</summary>
-        public ElementObject GetFrozenHeaderTbody() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenLeftColumnHeaderByIndex.</summary>
-        public ElementObject GetFrozenLeftColumnHeaderByIndex(Arg<int> index) => ReturnedObject<ElementObject>([index], optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenLeftColumns.</summary>
-        public LiveObjects<Column> GetFrozenLeftColumns() => ReturnedObjects<Column>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenLeftColumnsCount.</summary>
-        public MethodResult<int> GetFrozenLeftColumnsCount() => Method<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenLeftContentTbody.</summary>
-        public ElementObject GetFrozenLeftContentTbody() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenLeftCount.</summary>
-        public MethodResult<int> GetFrozenLeftCount() => Method<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenMode.</summary>
-        public MethodResult<FusionGridGetFrozenMode> GetFrozenMode() => Method<FusionGridGetFrozenMode>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenRightCellFromIndex.</summary>
-        public ElementObject GetFrozenRightCellFromIndex(Arg<int> rowIndex, Arg<int> columnIndex) => ReturnedObject<ElementObject>([rowIndex, columnIndex], optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenRightColumnHeaderByIndex.</summary>
-        public ElementObject GetFrozenRightColumnHeaderByIndex(Arg<int> index) => ReturnedObject<ElementObject>([index], optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenRightColumns.</summary>
-        public LiveObjects<Column> GetFrozenRightColumns() => ReturnedObjects<Column>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenRightColumnsCount.</summary>
-        public MethodResult<int> GetFrozenRightColumnsCount() => Method<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenRightContent.</summary>
-        public ElementObject GetFrozenRightContent() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenRightContentTbody.</summary>
-        public ElementObject GetFrozenRightContentTbody() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenRightDataRows.</summary>
-        public LiveObjects<ElementObject> GetFrozenRightDataRows() => ReturnedObjects<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenRightHeader.</summary>
-        public ElementObject GetFrozenRightHeader() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenRightHeaderTbody.</summary>
-        public ElementObject GetFrozenRightHeaderTbody() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenRightRowByIndex.</summary>
-        public ElementObject GetFrozenRightRowByIndex(Arg<int> index) => ReturnedObject<ElementObject>([index], optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenRightRowsObject.</summary>
-        public void GetFrozenRightRowsObject() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getFrozenRowByIndex.</summary>
-        public ElementObject GetFrozenRowByIndex(Arg<int> index) => ReturnedObject<ElementObject>([index], optional: true);
-
-        /// <summary>Mirrors EJ2's getHeaderContent.</summary>
-        public ElementObject GetHeaderContent() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getHeaderTable.</summary>
-        public ElementObject GetHeaderTable() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getIndentCount.</summary>
-        public MethodResult<int> GetIndentCount() => Method<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's getLocaleConstants.</summary>
-        public MethodResult<TRow?> GetLocaleConstants<TRow>() => Method<TRow?>(optional: true);
-
-        /// <summary>Mirrors EJ2's getMediaColumns.</summary>
-        public void GetMediaColumns() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getMovableCellFromIndex.</summary>
-        public ElementObject GetMovableCellFromIndex(Arg<int> rowIndex, Arg<int> columnIndex) => ReturnedObject<ElementObject>([rowIndex, columnIndex], optional: true);
-
-        /// <summary>Mirrors EJ2's getMovableColumnHeaderByIndex.</summary>
-        public ElementObject GetMovableColumnHeaderByIndex(Arg<int> index) => ReturnedObject<ElementObject>([index], optional: true);
-
-        /// <summary>Mirrors EJ2's getMovableColumns.</summary>
-        public LiveObjects<Column> GetMovableColumns() => ReturnedObjects<Column>(optional: true);
-
-        /// <summary>Mirrors EJ2's getMovableColumnsCount.</summary>
-        public MethodResult<int> GetMovableColumnsCount() => Method<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's getMovableContentTbody.</summary>
-        public ElementObject GetMovableContentTbody() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getMovableDataRows.</summary>
-        public LiveObjects<ElementObject> GetMovableDataRows() => ReturnedObjects<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getMovableHeaderTbody.</summary>
-        public ElementObject GetMovableHeaderTbody() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getMovableRowByIndex.</summary>
-        public ElementObject GetMovableRowByIndex(Arg<int> index) => ReturnedObject<ElementObject>([index], optional: true);
-
-        /// <summary>Mirrors EJ2's getMovableRowsObject.</summary>
-        public void GetMovableRowsObject() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getNormalizedColumnIndex.</summary>
-        public MethodResult<int> GetNormalizedColumnIndex(Arg<string> uid) => Method<int>([uid], optional: true);
-
-        /// <summary>Mirrors EJ2's getPager.</summary>
-        public ElementObject GetPager() => ReturnedObject<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getPinnedRowObjectByKey.</summary>
-        public void GetPinnedRowObjectByKey(Arg<double> value) => Method([value], optional: true);
-
-        /// <summary>Mirrors EJ2's getPinnedRowObjectByKey.</summary>
-        public void GetPinnedRowObjectByKey(Arg<string> value) => Method([value], optional: true);
-
-        /// <summary>Mirrors EJ2's getPrimaryKeyFieldNames.</summary>
-        public MethodResult<IReadOnlyList<string>> GetPrimaryKeyFieldNames() => Method<IReadOnlyList<string>>(optional: true);
-
-        /// <summary>Mirrors EJ2's getQuery.</summary>
-        public QueryObject GetQuery() => ReturnedObject<QueryObject>(optional: true);
-
-        /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
-
-        /// <summary>Mirrors EJ2's getRowByIndex.</summary>
-        public ElementObject GetRowByIndex(Arg<int> index) => ReturnedObject<ElementObject>([index], optional: true);
-
-        /// <summary>Mirrors EJ2's getRowElementByUID.</summary>
-        public ElementObject GetRowElementByUID(Arg<string> uid) => ReturnedObject<ElementObject>([uid], optional: true);
-
-        /// <summary>Mirrors EJ2's getRowHeight.</summary>
-        public MethodResult<double> GetRowHeight() => Method<double>(optional: true);
-
-        /// <summary>Mirrors EJ2's getRowIndexByPrimaryKey.</summary>
-        public MethodResult<int> GetRowIndexByPrimaryKey(Arg<string> value) => Method<int>([value]);
-
-        /// <summary>Mirrors EJ2's getRowInfo.</summary>
-        public MethodResult<FusionGridRowInfo<TRow>> GetRowInfo<TRow>(TypedSource<ElementObject> target) => Method<FusionGridRowInfo<TRow>>([(Arg<ElementObject>)target], optional: true);
-
-        /// <summary>Mirrors EJ2's getRowObjectFromUID.</summary>
-        public void GetRowObjectFromUID(Arg<string> uid, Arg<bool> isMovable, Arg<bool> isFrozenRight) => Method([uid, isMovable, isFrozenRight], optional: true);
-
-        /// <summary>Mirrors EJ2's getRowObjectFromUID.</summary>
-        public void GetRowObjectFromUID(Arg<string> uid, Arg<bool> isMovable) => Method([uid, isMovable], optional: true);
-
-        /// <summary>Mirrors EJ2's getRowObjectFromUID.</summary>
-        public void GetRowObjectFromUID(Arg<string> uid) => Method([uid], optional: true);
-
-        /// <summary>Mirrors EJ2's getRowTemplate.</summary>
-        public void GetRowTemplate() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getRowUid.</summary>
-        public MethodResult<string> GetRowUid(Arg<string> prefix) => Method<string>([prefix]);
-
-        /// <summary>Mirrors EJ2's getRows.</summary>
-        public LiveObjects<ElementObject> GetRows() => ReturnedObjects<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getRowsObject.</summary>
-        public void GetRowsObject() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's getSelectedColumnsUid.</summary>
-        public MethodResult<IReadOnlyList<string>> GetSelectedColumnsUid() => Method<IReadOnlyList<string>>(optional: true);
-
-        /// <summary>Mirrors EJ2's getSelectedRecords.</summary>
-        public MethodResult<IReadOnlyList<TRow>> GetSelectedRecords<TRow>() => Method<IReadOnlyList<TRow>>(optional: true);
-
-        /// <summary>Mirrors EJ2's getSelectedRowCellIndexes.</summary>
-        public MethodResult<IReadOnlyList<FusionGridSelectedCell>> GetSelectedRowCellIndexes() => Method<IReadOnlyList<FusionGridSelectedCell>>();
-
-        /// <summary>Mirrors EJ2's getSelectedRowIndexes.</summary>
-        public MethodResult<IReadOnlyList<int>> GetSelectedRowIndexes() => Method<IReadOnlyList<int>>(optional: true);
-
-        /// <summary>Mirrors EJ2's getSelectedRows.</summary>
-        public LiveObjects<ElementObject> GetSelectedRows() => ReturnedObjects<ElementObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's getState.</summary>
-        public MethodResult<TRow?> GetState<TRow>() => Method<TRow?>(optional: true);
-
-        /// <summary>Mirrors EJ2's getTablesCount.</summary>
-        public MethodResult<int> GetTablesCount() => Method<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's getUidByColumnField.</summary>
-        public MethodResult<string> GetUidByColumnField(Arg<Field> field) => Method<string>([field], optional: true);
-
-        /// <summary>Mirrors EJ2's getVisibleColumns.</summary>
-        public LiveObjects<Column> GetVisibleColumns() => ReturnedObjects<Column>(optional: true);
-
-        /// <summary>Mirrors EJ2's getVisibleFrozenColumns.</summary>
-        public MethodResult<double> GetVisibleFrozenColumns() => Method<double>();
-
-        /// <summary>Mirrors EJ2's getVisibleFrozenLeftCount.</summary>
-        public MethodResult<int> GetVisibleFrozenLeftCount() => Method<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's getVisibleFrozenRightCount.</summary>
-        public MethodResult<int> GetVisibleFrozenRightCount() => Method<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's getVisibleMovableCount.</summary>
-        public MethodResult<int> GetVisibleMovableCount() => Method<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's goToPage.</summary>
-        public void GoToPage(Arg<int> pageNo) => Method([pageNo]);
-
-        /// <summary>Mirrors EJ2's grabColumnByFieldFromAllCols.</summary>
-        public Column GrabColumnByFieldFromAllCols(Arg<Field> field, Arg<bool> isForeignKey) => ReturnedObject<Column>([field, isForeignKey]);
-
-        /// <summary>Mirrors EJ2's grabColumnByFieldFromAllCols.</summary>
-        public Column GrabColumnByFieldFromAllCols(Arg<Field> field) => ReturnedObject<Column>([field]);
-
-        /// <summary>Mirrors EJ2's grabColumnByUidFromAllCols.</summary>
-        public Column GrabColumnByUidFromAllCols(Arg<string> uid) => ReturnedObject<Column>([uid]);
-
-        /// <summary>Specifies whether the gridLines mode.</summary>
-        public Property<FusionGridGridLine?> GridLines => Property<FusionGridGridLine?>(optional: true);
-
-        /// <summary>Mirrors EJ2's groupColumn.</summary>
-        public void GroupColumn(Arg<Field> columnName) => Method([columnName]);
-
-        /// <summary>Specifies the groupSettings for Grid.</summary>
-        public GroupSettingsModel GroupSettings => LiveObject<GroupSettingsModel>(optional: true);
-
-        /// <summary>Specifies scrollable height of the grid content.</summary>
-        public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height", optional: true);
-
-        /// <summary>Specifies scrollable height of the grid content.</summary>
-        public WriteOnly<string> Height => WriteOnly<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's hideColumns.</summary>
-        public void HideColumns(Arg<Field> keys) => Method([keys, Fixed("field")], optional: true);
-
-        /// <summary>Mirrors EJ2's hideScroll.</summary>
-        public void HideScroll() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's hideSpinner.</summary>
-        public void HideSpinner() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's hierarchyPrintMode.</summary>
-        public Property<FusionGridHierarchyGridPrintMode> HierarchyPrintMode => Property<FusionGridHierarchyGridPrintMode>(optional: true);
-
-        /// <summary>Mirrors EJ2's id.</summary>
-        public Property<string> Id => Property<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's ignoreCollectionWatch.</summary>
-        public Property<bool> IgnoreCollectionWatch => Property<bool>();
-
-        /// <summary>Mirrors EJ2's infiniteScrollModule.</summary>
-        public InfiniteScroll InfiniteScrollModule => LiveObject<InfiniteScroll>(optional: true);
-
-        /// <summary>Specifies the infinite scroll settings for Grid.</summary>
-        public InfiniteScrollSettingsModel InfiniteScrollSettings => LiveObject<InfiniteScrollSettingsModel>(optional: true);
-
-        /// <summary>Mirrors EJ2's invokedFromMedia.</summary>
-        public Property<bool> InvokedFromMedia => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isAddNewRow.</summary>
-        public Property<bool> IsAddNewRow => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isAngular.</summary>
-        public Property<bool> IsAngular => Property<bool>();
-
-        /// <summary>Mirrors EJ2's isAutoFitColumns.</summary>
-        public Property<bool> IsAutoFitColumns => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isAutoGen.</summary>
-        public Property<bool> IsAutoGen => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isCheckBoxSelection.</summary>
-        public Property<bool> IsCheckBoxSelection => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isCollapseStateEnabled.</summary>
-        public MethodResult<bool> IsCollapseStateEnabled() => Method<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isContextMenuOpen.</summary>
-        public MethodResult<bool> IsContextMenuOpen() => Method<bool>();
-
-        /// <summary>Mirrors EJ2's isDestroyed.</summary>
-        public Property<bool> IsDestroyed => Property<bool>();
-
-        /// <summary>Mirrors EJ2's isDetail.</summary>
-        public MethodResult<bool> IsDetail() => Method<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isEdit.</summary>
-        public Property<bool> IsEdit => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isFocusFirstCell.</summary>
-        public Property<bool> IsFocusFirstCell => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isFrozenGrid.</summary>
-        public MethodResult<bool> IsFrozenGrid() => Method<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isLastCellPrimaryKey.</summary>
-        public Property<bool> IsLastCellPrimaryKey => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isManualRefresh.</summary>
-        public Property<bool> IsManualRefresh => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isPersistSelection.</summary>
-        public Property<bool> IsPersistSelection => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isPreventScrollEvent.</summary>
-        public Property<bool> IsPreventScrollEvent => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isPrinting.</summary>
-        public Property<bool> IsPrinting => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isReact.</summary>
-        public Property<bool> IsReact => Property<bool>();
-
-        /// <summary>Mirrors EJ2's isRemote.</summary>
-        public MethodResult<bool> IsRemote() => Method<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isRowDragable.</summary>
-        public MethodResult<bool> IsRowDragable() => Method<bool>();
-
-        /// <summary>Specifies pin rows to top across all pages.</summary>
-        public Callback<IsRowPinnedEventArgs, bool> IsRowPinned => Callback<IsRowPinnedEventArgs, bool>(optional: true);
-
-        /// <summary>Specifies whether the row selectable or not.</summary>
-        public Callback<IsRowSelectableEventArgs, bool> IsRowSelectable => Callback<IsRowSelectableEventArgs, bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isSelectedRowIndexUpdating.</summary>
-        public Property<bool> IsSelectedRowIndexUpdating => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isServerRendered.</summary>
-        public Property<bool> IsServerRendered => Property<bool>();
-
-        /// <summary>Mirrors EJ2's isSpan.</summary>
-        public Property<bool> IsSpan => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's isVue.</summary>
-        public Property<bool> IsVue => Property<bool>();
-
-        /// <summary>Mirrors EJ2's isVue3.</summary>
-        public Property<bool> IsVue3 => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's islazyloadRequest.</summary>
-        public Property<bool> IslazyloadRequest => Property<bool>(optional: true);
-
-        /// <summary>Configures the Loading Indicator of the Grid.</summary>
-        public LoadingIndicatorModel LoadingIndicator => LiveObject<LoadingIndicatorModel>(optional: true);
-
-        /// <summary>Overrides the global culture and localization value for this component.</summary>
-        public Property<string> Locale => Property<string>();
-
-        /// <summary>Mirrors EJ2's lockcolPositionCount.</summary>
-        public Property<int> LockcolPositionCount => Property<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's log.</summary>
-        public void Log(Arg<string> type) => Method([type], optional: true);
-
-        /// <summary>Mirrors EJ2's log.</summary>
-        public void Log(Arg<IReadOnlyList<string>> type) => Method([type], optional: true);
-
-        /// <summary>Mirrors EJ2's mergePersistGridData.</summary>
-        public void MergePersistGridData() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's pageRequireRefresh.</summary>
-        public Property<bool> PageRequireRefresh => Property<bool>(optional: true);
-
-        /// <summary>Specifies the pageSettings for Grid.</summary>
-        public PageSettingsModel PageSettings => LiveObject<PageSettingsModel>(optional: true);
-
-        /// <summary>Mirrors EJ2's pageTemplateChange.</summary>
-        public Property<bool> PageTemplateChange => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's pagerModule.</summary>
-        public Page PagerModule => LiveObject<Page>(optional: true);
-
-        /// <summary>Mirrors EJ2's parentDetails.</summary>
-        public ParentDetailsObject ParentDetails => LiveObject<ParentDetailsObject>(optional: true);
-
-        /// <summary>Mirrors EJ2's partialSelectedIndexes.</summary>
-        public Property<IReadOnlyList<int>> PartialSelectedIndexes => Property<IReadOnlyList<int>>(optional: true);
-
-        /// <summary>Mirrors EJ2's pdfExport.</summary>
-        public void PdfExport() => MethodAsync();
-
-        /// <summary>Mirrors EJ2's pinRows.</summary>
-        public void PinRows<TRow>(Arg<IReadOnlyList<TRow>> data) => Method([data], optional: true);
-
-        /// <summary>Mirrors EJ2's prevPageMoving.</summary>
-        public Property<bool> PrevPageMoving => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's preventAdjustColumns.</summary>
-        public void PreventAdjustColumns() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's preventAutoFit.</summary>
-        public Property<bool> PreventAutoFit => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's print.</summary>
-        public void Print() => Method();
-
-        /// <summary>Mirrors EJ2's printGridParent.</summary>
-        public IGrid PrintGridParent => LiveObject<IGrid>(optional: true);
-
-        /// <summary>Specifies the printMode.</summary>
-        public Property<FusionGridExportType> PrintMode => Property<FusionGridExportType>(optional: true);
-
-        /// <summary>Mirrors EJ2's printModule.</summary>
-        public PrintObject PrintModule => LiveObject<PrintObject>(optional: true);
-
-        /// <summary>Specifies the query for Grid.</summary>
-        public QueryObject Query => LiveObject<QueryObject>(optional: true);
-
-        /// <summary>Defines the relation between parent and child grid.</summary>
-        public Property<string> QueryString => Property<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's recalcIndentWidth.</summary>
-        public void RecalcIndentWidth() => Method(optional: true);
-
-        /// <summary>Applies all the pending property changes and render the component again.</summary>
-        public void Refresh() => Method();
-
-        /// <summary>Mirrors EJ2's refreshGroupCaptionFooterTemplate.</summary>
-        public void RefreshGroupCaptionFooterTemplate() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's refreshHeader.</summary>
-        public void RefreshHeader() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's refreshReactColumnTemplateByUid.</summary>
-        public void RefreshReactColumnTemplateByUid(Arg<string> columnUid, Arg<bool> renderTemplates) => Method([columnUid, renderTemplates], optional: true);
-
-        /// <summary>Mirrors EJ2's refreshReactColumnTemplateByUid.</summary>
-        public void RefreshReactColumnTemplateByUid(Arg<string> columnUid) => Method([columnUid], optional: true);
-
-        /// <summary>Mirrors EJ2's refreshReactHeaderTemplateByUid.</summary>
-        public void RefreshReactHeaderTemplateByUid(Arg<string> columnUid) => Method([columnUid], optional: true);
-
-        /// <summary>Mirrors EJ2's refreshTooltip.</summary>
-        public void RefreshTooltip() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's removeMaskRow.</summary>
-        public void RemoveMaskRow() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's removeSortColumn.</summary>
-        public void RemoveSortColumn(Arg<Field> field) => Method([field], optional: true);
-
-        /// <summary>Mirrors EJ2's reorderModule.</summary>
-        public Reorder ReorderModule => LiveObject<Reorder>(optional: true);
-
-        /// <summary>Mirrors EJ2's requestTypeAction.</summary>
-        public Property<string> RequestTypeAction => Property<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's requireTemplateRef.</summary>
-        public Property<bool> RequireTemplateRef => Property<bool>(optional: true);
-
-        /// <summary>Defines the resizing behavior of the Grid.</summary>
-        public ResizeSettingsModel ResizeSettings => LiveObject<ResizeSettingsModel>(optional: true);
-
-        /// <summary>Specifies the rowDropSettings for Grid.</summary>
-        public RowDropSettingsModel RowDropSettings => LiveObject<RowDropSettingsModel>(optional: true);
-
-        /// <summary>Defines the row height for Grid rows.</summary>
-        public Property<double?> RowHeight => Property<double?>(optional: true);
-
-        /// <summary>Defines the grid rows displaying direction.</summary>
-        public Property<FusionGridRowRenderingDirection> RowRenderingMode => Property<FusionGridRowRenderingDirection>(optional: true);
-
-        /// <summary>Specifies rowTemplate.</summary>
-        public WriteOnly<string> RowTemplate => WriteOnly<string>(optional: true);
-
-        /// <summary>Specifies rowTemplate.</summary>
-        public Callback<RowTemplateArgs, string> RowTemplateCallback => Callback<RowTemplateArgs, string>(name: "rowTemplate", optional: true);
-
-        /// <summary>Mirrors EJ2's sanitize.</summary>
-        public MethodResult<string> Sanitize(Arg<string> value) => Method<string>([value], optional: true);
-
-        /// <summary>Mirrors EJ2's scrollModule.</summary>
-        public Scroll ScrollModule => LiveObject<Scroll>(optional: true);
-
-        /// <summary>Mirrors EJ2's search.</summary>
-        public void Search(Arg<string> searchString) => Method([searchString]);
-
-        /// <summary>Mirrors EJ2's searchModule.</summary>
-        public SearchObject SearchModule => LiveObject<SearchObject>();
-
-        /// <summary>Specifies the searchSettings for Grid.</summary>
-        public SearchSettingsModel SearchSettings => LiveObject<SearchSettingsModel>(optional: true);
-
-        /// <summary>Mirrors EJ2's selectRow.</summary>
-        public void SelectRow(Arg<int> index, Arg<bool> isToggle) => Method([index, isToggle], optional: true);
-
-        /// <summary>Mirrors EJ2's selectRow.</summary>
-        public void SelectRow(Arg<int> index) => Method([index], optional: true);
-
-        /// <summary>Mirrors EJ2's selectRows.</summary>
-        public void SelectRows(Arg<IReadOnlyList<double>> indexes) => Method([indexes], optional: true);
-
-        /// <summary>Mirrors EJ2's selectVirtualRowOnAdd.</summary>
-        public Property<bool> SelectVirtualRowOnAdd => Property<bool>();
-
-        /// <summary>It is used to select the row while initializing the grid.</summary>
-        public Property<int> SelectedRowIndex => Property<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's selectionModule.</summary>
-        public Selection SelectionModule => LiveObject<Selection>(optional: true);
-
-        /// <summary>Specifies the selectionSettings for Grid.</summary>
-        public SelectionSettingsModel SelectionSettings => LiveObject<SelectionSettingsModel>(optional: true);
-
-        /// <summary>Mirrors EJ2's serverDataBind.</summary>
-        public void ServerDataBind() => Method();
-
-        /// <summary>Mirrors EJ2's serverExcelExport.</summary>
-        public void ServerExcelExport(Arg<string> url) => Method([url], optional: true);
-
-        /// <summary>Mirrors EJ2's serverPdfExport.</summary>
-        public void ServerPdfExport(Arg<string> url) => Method([url], optional: true);
-
-        /// <summary>Mirrors EJ2's setCellValue.</summary>
-        public void SetCellValue(Arg<double> key, Arg<Field> field, Arg<DateTime> value) => Method([key, field, value]);
-
-        /// <summary>Mirrors EJ2's setCellValue.</summary>
-        public void SetCellValue(Arg<double> key, Arg<Field> field, Arg<bool> value) => Method([key, field, value]);
-
-        /// <summary>Mirrors EJ2's setCellValue.</summary>
-        public void SetCellValue(Arg<double> key, Arg<Field> field, Arg<double> value) => Method([key, field, value]);
-
-        /// <summary>Mirrors EJ2's setCellValue.</summary>
-        public void SetCellValue(Arg<double> key, Arg<Field> field, Arg<string> value) => Method([key, field, value]);
-
-        /// <summary>Mirrors EJ2's setCellValue.</summary>
-        public void SetCellValue(Arg<string> key, Arg<Field> field, Arg<DateTime> value) => Method([key, field, value]);
-
-        /// <summary>Mirrors EJ2's setCellValue.</summary>
-        public void SetCellValue(Arg<string> key, Arg<Field> field, Arg<bool> value) => Method([key, field, value]);
-
-        /// <summary>Mirrors EJ2's setCellValue.</summary>
-        public void SetCellValue(Arg<string> key, Arg<Field> field, Arg<double> value) => Method([key, field, value]);
-
-        /// <summary>Mirrors EJ2's setCellValue.</summary>
-        public void SetCellValue(Arg<string> key, Arg<Field> field, Arg<string> value) => Method([key, field, value]);
-
-        /// <summary>Mirrors EJ2's setColumnIndexesInView.</summary>
-        public void SetColumnIndexesInView(Arg<IReadOnlyList<double>> indexes) => Method([indexes]);
-
-        /// <summary>Mirrors EJ2's setColumnIndexesInView.</summary>
-        public void SetColumnIndexesInView() => Method();
-
-        /// <summary>Mirrors EJ2's setForeignKeyData.</summary>
-        public void SetForeignKeyData<TRow>(Arg<FusionGridDataResult<TRow>> args) => Method([args], optional: true);
-
-        /// <summary>Mirrors EJ2's setFrozenCount.</summary>
-        public void SetFrozenCount() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's setGridContent.</summary>
-        public void SetGridContent(TypedSource<ElementObject> value) => Method([(Arg<ElementObject>)value], optional: true);
-
-        /// <summary>Mirrors EJ2's setGridContentTable.</summary>
-        public void SetGridContentTable(TypedSource<ElementObject> value) => Method([(Arg<ElementObject>)value], optional: true);
-
-        /// <summary>Mirrors EJ2's setGridHeaderContent.</summary>
-        public void SetGridHeaderContent(TypedSource<ElementObject> value) => Method([(Arg<ElementObject>)value], optional: true);
-
-        /// <summary>Mirrors EJ2's setGridHeaderTable.</summary>
-        public void SetGridHeaderTable(TypedSource<ElementObject> value) => Method([(Arg<ElementObject>)value], optional: true);
-
-        /// <summary>Mirrors EJ2's setGridPager.</summary>
-        public void SetGridPager(TypedSource<ElementObject> value) => Method([(Arg<ElementObject>)value], optional: true);
-
-        /// <summary>Mirrors EJ2's setRowData.</summary>
-        public void SetRowData<TRow>(Arg<double> key, Arg<TRow> rowData) => Method([key, rowData]);
-
-        /// <summary>Mirrors EJ2's setRowData.</summary>
-        public void SetRowData<TRow>(Arg<string> key, Arg<TRow> rowData) => Method([key, rowData]);
-
-        /// <summary>Mirrors EJ2's setRowData.</summary>
-        public void SetRowData(Arg<double> key) => Method([key]);
-
-        /// <summary>Mirrors EJ2's setRowData.</summary>
-        public void SetRowData(Arg<string> key) => Method([key]);
-
-        /// <summary>if showColumnChooser is true, then column chooser will be enabled in Grid.</summary>
-        public Property<bool> ShowColumnChooser => Property<bool>(optional: true);
-
-        /// <summary>Specifies whether the column menu is show or not.</summary>
-        public Property<bool?> ShowColumnMenu => Property<bool?>(optional: true);
-
-        /// <summary>Mirrors EJ2's showColumns.</summary>
-        public void ShowColumns(Arg<Field> keys) => Method([keys, Fixed("field")], optional: true);
-
-        /// <summary>Mirrors EJ2's showMaskRow.</summary>
-        public void ShowMaskRow(Arg<string> axisDirection, TypedSource<ElementObject> dialogElement) => Method([axisDirection, (Arg<ElementObject>)dialogElement], optional: true);
-
-        /// <summary>Mirrors EJ2's showMaskRow.</summary>
-        public void ShowMaskRow(Arg<string> axisDirection) => Method([axisDirection], optional: true);
-
-        /// <summary>Mirrors EJ2's showMaskRow.</summary>
-        public void ShowMaskRow() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's showResponsiveCustomColumnChooser.</summary>
-        public void ShowResponsiveCustomColumnChooser() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's showResponsiveCustomFilter.</summary>
-        public void ShowResponsiveCustomFilter() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's showResponsiveCustomSort.</summary>
-        public void ShowResponsiveCustomSort() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's showSpinner.</summary>
-        public void ShowSpinner() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's sortColumn.</summary>
-        public void SortColumn(Arg<Field> columnName, Arg<FusionGridSortDirection> sortDirection, Arg<bool> isMultiSort) => Method([columnName, sortDirection, isMultiSort], optional: true);
-
-        /// <summary>Mirrors EJ2's sortColumn.</summary>
-        public void SortColumn(Arg<Field> columnName, Arg<FusionGridSortDirection> sortDirection) => Method([columnName, sortDirection], optional: true);
-
-        /// <summary>Specifies the sortSettings for Grid.</summary>
-        public SortSettingsModel SortSettings => LiveObject<SortSettingsModel>(optional: true);
-
-        /// <summary>Mirrors EJ2's startEdit.</summary>
-        public void StartEdit() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's tableIndex.</summary>
-        public Property<int> TableIndex => Property<int>(optional: true);
-
-        /// <summary>Specifies the 'textWrapSettings' for Grid.</summary>
-        public TextWrapSettingsModel TextWrapSettings => LiveObject<TextWrapSettingsModel>(optional: true);
-
-        /// <summary>Mirrors EJ2's totalDataRecordsCount.</summary>
-        public Property<int> TotalDataRecordsCount => Property<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's translateX.</summary>
-        public Property<double> TranslateX => Property<double>(optional: true);
-
-        /// <summary>Mirrors EJ2's ungroupColumn.</summary>
-        public void UngroupColumn(Arg<Field> columnName) => Method([columnName]);
-
-        /// <summary>Mirrors EJ2's unpinRows.</summary>
-        public void UnpinRows<TRow>(Arg<IReadOnlyList<TRow>> data) => Method([data], optional: true);
-
-        /// <summary>Mirrors EJ2's updateDefaultCursor.</summary>
-        public void UpdateDefaultCursor() => Method(optional: true);
-
-        /// <summary>Mirrors EJ2's updateExternalMessage.</summary>
-        public void UpdateExternalMessage(Arg<string> message) => Method([message], optional: true);
-
-        /// <summary>Mirrors EJ2's updateMediaColumns.</summary>
-        public void UpdateMediaColumns(TypedSource<Column> col) => Method([(Arg<Column>)col], optional: true);
-
-        /// <summary>Mirrors EJ2's updateVisibleExpandCollapseRows.</summary>
-        public void UpdateVisibleExpandCollapseRows() => Method(optional: true);
-
-        /// <summary>Specifies scrollable width of the grid content.</summary>
-        public WriteOnly<double> WidthNumber => WriteOnly<double>(name: "width", optional: true);
-
-        /// <summary>Specifies scrollable width of the grid content.</summary>
-        public WriteOnly<string> Width => WriteOnly<string>(optional: true);
-    }
-
     /// <summary>What EJ2 passes or holds as RowInfo.</summary>
     [Mirrors("@syncfusion/ej2-grids", "RowInfo")]
     public sealed class RowInfo : JsObject
@@ -9841,80 +8678,12 @@ public sealed class FusionGrid : FusionComponent
     {
     }
 
-    /// <summary>What EJ2 passes or holds as IEditCell.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "IEditCell")]
-    public sealed class IEditCell : JsObject
-    {
-        /// <summary>Mirrors EJ2's create.</summary>
-        public WriteOnly<string> Create => WriteOnly<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's destroy.</summary>
-        public WriteOnly<string> Destroy => WriteOnly<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's read.</summary>
-        public WriteOnly<string> Read => WriteOnly<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's write.</summary>
-        public WriteOnly<string> Write => WriteOnly<string>(optional: true);
-    }
-
-    /// <summary>What EJ2 passes or holds as IFilter.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "IFilter")]
-    public sealed class IFilter : JsObject
-    {
-        /// <summary>Mirrors EJ2's dataSource.</summary>
-        public Property<IReadOnlyList<TRow>> DataSource<TRow>() => Property<IReadOnlyList<TRow>>(optional: true);
-
-        /// <summary>Mirrors EJ2's hideSearchbox.</summary>
-        public Property<bool> HideSearchbox => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's itemTemplate.</summary>
-        public WriteOnly<string> ItemTemplate => WriteOnly<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's operator.</summary>
-        public Property<string> Operator => Property<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's type.</summary>
-        public Property<string> Type => Property<string>(optional: true);
-    }
-
-    /// <summary>What EJ2 passes or holds as IFilterUI.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "IFilterUI")]
-    public sealed class IFilterUI : JsObject
-    {
-        /// <summary>Mirrors EJ2's create.</summary>
-        public WriteOnly<string> Create => WriteOnly<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's destroy.</summary>
-        public WriteOnly<string> Destroy => WriteOnly<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's read.</summary>
-        public WriteOnly<string> Read => WriteOnly<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's write.</summary>
-        public WriteOnly<string> Write => WriteOnly<string>(optional: true);
-    }
-
     /// <summary>What EJ2 passes or holds as TemplateProps.</summary>
     [Mirrors("@syncfusion/ej2-grids", "TemplateProps")]
     public sealed class TemplateProps : JsObject
     {
         /// <summary>Specifies whether the aria-label attribute is enabled for template column cells.</summary>
         public Property<bool> EnableAriaLabel => Property<bool>(optional: true);
-    }
-
-    /// <summary>Defines the pending state for Custom Service Data.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PendingState")]
-    public sealed class PendingState : JsObject
-    {
-        /// <summary>Grouping property for Custom data service.</summary>
-        public Property<IReadOnlyList<string>> Group => Property<IReadOnlyList<string>>(optional: true);
-
-        /// <summary>DataSource changed through set model.</summary>
-        public Property<bool> IsDataChanged => Property<bool>(optional: true);
-
-        /// <summary>Defines the current state of the action.</summary>
-        public Property<bool> IsPending => Property<bool>(optional: true);
     }
 
     /// <summary>KeyboardEvents.</summary>
@@ -13301,27 +12070,6 @@ public enum FusionGridChartType
     /// <summary>EJ2's StackingLine100.</summary>
     [JsonStringEnumMemberName("StackingLine100")]
     StackingLine100,
-}
-
-/// <summary>The values EJ2 takes here, written by name.</summary>
-[JsonConverter(typeof(JsonStringEnumConverter<FusionGridCheckState>))]
-public enum FusionGridCheckState
-{
-    /// <summary>EJ2's Check.</summary>
-    [JsonStringEnumMemberName("Check")]
-    Check,
-
-    /// <summary>EJ2's Intermediate.</summary>
-    [JsonStringEnumMemberName("Intermediate")]
-    Intermediate,
-
-    /// <summary>EJ2's None.</summary>
-    [JsonStringEnumMemberName("None")]
-    None,
-
-    /// <summary>EJ2's Uncheck.</summary>
-    [JsonStringEnumMemberName("Uncheck")]
-    Uncheck,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>
