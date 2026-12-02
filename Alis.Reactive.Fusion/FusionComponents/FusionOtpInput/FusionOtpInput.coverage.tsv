@@ -1,0 +1,87 @@
+coverage	1
+FusionOtpInput	addEventListener	skip	EJ2 base plumbing
+FusionOtpInput	allowServerDataBinding	skip	EJ2 base plumbing
+FusionOtpInput	appendTo	skip	EJ2 base plumbing
+FusionOtpInput	ariaLabels	door	Property<IReadOnlyList<string>>
+FusionOtpInput	autoFocus	door	Property<bool>
+FusionOtpInput	blur	door	Event<OtpFocusEventArgs>
+FusionOtpInput	created	skip	EJ2 base plumbing
+FusionOtpInput	cssClass	door	Property<string>
+FusionOtpInput	currentContext	skip	EJ2 base plumbing
+FusionOtpInput	dataBind	door	1 overload
+FusionOtpInput	destroy	door	1 overload
+FusionOtpInput	disabled	door	Property<bool>
+FusionOtpInput	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionOtpInput	element	door	LiveObject<HTEle>
+FusionOtpInput	enablePersistence	door	Property<bool>
+FusionOtpInput	enableRtl	door	Property<bool>
+FusionOtpInput	focus	door	Event<OtpFocusEventArgs>
+FusionOtpInput	focusIn	door	1 overload
+FusionOtpInput	focusOut	door	1 overload
+FusionOtpInput	getRootElement	door	1 overload
+FusionOtpInput	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+FusionOtpInput	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionOtpInput	input	door	Event<OtpInputEventArgs>
+FusionOtpInput	isAngular	skip	EJ2 base plumbing
+FusionOtpInput	isDestroyed	door	Property<bool>
+FusionOtpInput	isReact	skip	EJ2 base plumbing
+FusionOtpInput	isServerRendered	skip	EJ2 base plumbing
+FusionOtpInput	isVue	skip	EJ2 base plumbing
+FusionOtpInput	length	door	Property<int>
+FusionOtpInput	locale	door	Property<string>
+FusionOtpInput	placeholder	door	Property<string>
+FusionOtpInput	portals	skip	EJ2 base plumbing
+FusionOtpInput	refresh	door	1 overload
+FusionOtpInput	removeEventListener	skip	EJ2 base plumbing
+FusionOtpInput	render	door	1 overload
+FusionOtpInput	root	skip	EJ2 base plumbing
+FusionOtpInput	separator	door	Property<string>
+FusionOtpInput	serverDataBind	skip	EJ2 base plumbing
+FusionOtpInput	stylingMode	door	Property<string>
+FusionOtpInput	textTransform	door	Property<string>
+FusionOtpInput	type	door	Property<string>
+FusionOtpInput	value	door	Property<string>
+FusionOtpInput	valueChanged	door	Event<OtpChangedEventArgs>
+OtpFocusEventArgs	element	door	LiveObject<HTEle>
+OtpFocusEventArgs	event	door	LiveObject<EventObject>
+OtpFocusEventArgs	index	door	Property<int>
+OtpFocusEventArgs	isInteracted	door	Property<bool>
+OtpFocusEventArgs	value	door	Property<string>
+OtpFocusEventArgs	name	door	Property<string>
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+OtpInputEventArgs	element	door	LiveObject<HTEle>
+OtpInputEventArgs	event	door	LiveObject<EventObject>
+OtpInputEventArgs	index	door	Property<int>
+OtpInputEventArgs	previousValue	door	Property<string>
+OtpInputEventArgs	value	door	Property<string>
+OtpInputEventArgs	name	door	Property<string>
+OtpChangedEventArgs	element	door	LiveObject<HTEle>
+OtpChangedEventArgs	event	door	LiveObject<EventObject>
+OtpChangedEventArgs	isInteracted	door	Property<bool>
+OtpChangedEventArgs	previousValue	door	Property<string>
+OtpChangedEventArgs	value	door	Property<string>
+OtpChangedEventArgs	name	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>

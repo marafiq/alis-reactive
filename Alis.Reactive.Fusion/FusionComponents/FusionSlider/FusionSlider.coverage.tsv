@@ -1,0 +1,124 @@
+coverage	1
+FusionSlider	addEventListener	skip	EJ2 base plumbing
+FusionSlider	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSlider	appendTo	skip	EJ2 base plumbing
+FusionSlider	change	door	Event<SliderChangeEventArgs>
+FusionSlider	changed	door	Event<SliderChangeEventArgs>
+FusionSlider	colorRange	door	LiveObjects<ColorRangeDataModel>
+FusionSlider	created	skip	EJ2 base plumbing
+FusionSlider	cssClass	door	Property<string>
+FusionSlider	currentContext	skip	EJ2 base plumbing
+FusionSlider	customValues	skip	a union of values IReadOnlyList<double>, values IReadOnlyList<string>
+FusionSlider	dataBind	door	1 overload
+FusionSlider	destroy	door	1 overload
+FusionSlider	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSlider	element	door	LiveObject<HTEle>
+FusionSlider	enableAnimation	door	Property<bool>
+FusionSlider	enableHtmlSanitizer	door	Property<bool>
+FusionSlider	enablePersistence	door	Property<bool>
+FusionSlider	enableRtl	door	Property<bool>
+FusionSlider	enabled	door	Property<bool>
+FusionSlider	getRootElement	door	1 overload
+FusionSlider	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSlider	initialTooltip	door	Property<bool>
+FusionSlider	isAngular	skip	EJ2 base plumbing
+FusionSlider	isDestroyed	door	Property<bool>
+FusionSlider	isReact	skip	EJ2 base plumbing
+FusionSlider	isServerRendered	skip	EJ2 base plumbing
+FusionSlider	isVue	skip	EJ2 base plumbing
+FusionSlider	limits	door	LiveObject<LimitDataModel>
+FusionSlider	locale	door	Property<string>
+FusionSlider	max	door	Property<double>
+FusionSlider	min	door	Property<double>
+FusionSlider	orientation	door	Property<FusionSliderSliderOrientation>
+FusionSlider	portals	skip	EJ2 base plumbing
+FusionSlider	readonly	door	Property<bool>
+FusionSlider	refresh	door	1 overload
+FusionSlider	removeEventListener	skip	EJ2 base plumbing
+FusionSlider	renderedTicks	door	Event<SliderTickRenderedEventArgs>
+FusionSlider	renderingTicks	door	Event<SliderTickEventArgs>
+FusionSlider	reposition	door	1 overload
+FusionSlider	root	skip	EJ2 base plumbing
+FusionSlider	serverDataBind	skip	EJ2 base plumbing
+FusionSlider	setTooltip	door	2 overloads
+FusionSlider	showButtons	door	Property<bool>
+FusionSlider	step	door	Property<double>
+FusionSlider	ticks	door	LiveObject<TicksDataModel>
+FusionSlider	tooltip	door	LiveObject<TooltipDataModel>
+FusionSlider	tooltipChange	door	Event<SliderTooltipEventArgs>
+FusionSlider	type	door	Property<FusionSliderSliderType>
+FusionSlider	value	door	Property<TValue?>
+FusionSlider	width	door	WriteOnly<double>
+FusionSlider	width	door	WriteOnly<string>
+SliderChangeEventArgs	action	door	Property<string>
+SliderChangeEventArgs	isInteracted	door	Property<bool>
+SliderChangeEventArgs	previousValue	door	Property<double>
+SliderChangeEventArgs	previousValue	door	Property<IReadOnlyList<double>>
+SliderChangeEventArgs	text	door	Property<string>
+SliderChangeEventArgs	value	door	Property<double>
+SliderChangeEventArgs	value	door	Property<IReadOnlyList<double>>
+SliderChangeEventArgs	name	door	Property<string>
+ColorRangeDataModel	color	door	Property<string>
+ColorRangeDataModel	end	door	Property<double?>
+ColorRangeDataModel	start	door	Property<double?>
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+LimitDataModel	enabled	door	Property<bool>
+LimitDataModel	endHandleFixed	door	Property<bool>
+LimitDataModel	maxEnd	door	Property<double?>
+LimitDataModel	maxStart	door	Property<double?>
+LimitDataModel	minEnd	door	Property<double?>
+LimitDataModel	minStart	door	Property<double?>
+LimitDataModel	startHandleFixed	door	Property<bool>
+SliderTickRenderedEventArgs	tickElements	door	LiveObjects<HTEle>
+SliderTickRenderedEventArgs	ticksWrapper	door	LiveObject<HTEle>
+SliderTickRenderedEventArgs	name	door	Property<string>
+SliderTickEventArgs	text	door	Property<string>
+SliderTickEventArgs	tickElement	door	LiveObject<ElementObject>
+SliderTickEventArgs	value	door	Property<double>
+SliderTickEventArgs	name	door	Property<string>
+TicksDataModel	format	door	Property<string>
+TicksDataModel	largeStep	door	Property<double>
+TicksDataModel	placement	door	Property<FusionSliderPlacement>
+TicksDataModel	showSmallTicks	door	Property<bool>
+TicksDataModel	smallStep	door	Property<double>
+TooltipDataModel	cssClass	door	Property<string>
+TooltipDataModel	format	door	Property<string>
+TooltipDataModel	isVisible	door	Property<bool>
+TooltipDataModel	placement	door	Property<FusionSliderTooltipPlacement>
+TooltipDataModel	showOn	door	Property<FusionSliderTooltipShowOn>
+SliderTooltipEventArgs	text	door	Property<string>
+SliderTooltipEventArgs	value	door	Property<double>
+SliderTooltipEventArgs	value	door	Property<IReadOnlyList<double>>
+SliderTooltipEventArgs	name	door	Property<string>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>

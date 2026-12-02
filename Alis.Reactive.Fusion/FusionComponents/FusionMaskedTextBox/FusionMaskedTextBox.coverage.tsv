@@ -1,0 +1,112 @@
+coverage	1
+FusionMaskedTextBox	addEventListener	skip	EJ2 base plumbing
+FusionMaskedTextBox	allowServerDataBinding	skip	EJ2 base plumbing
+FusionMaskedTextBox	appendTemplate	door	WriteOnly<string>
+AppendTemplateArgs	propName	door	Argument
+FusionMaskedTextBox	appendTemplate	door	Callback<AppendTemplateArgs, string>
+FusionMaskedTextBox	appendTo	skip	EJ2 base plumbing
+FusionMaskedTextBox	blur	door	Event<MaskBlurEventArgs>
+FusionMaskedTextBox	change	door	Event<MaskChangeEventArgs>
+FusionMaskedTextBox	created	skip	EJ2 base plumbing
+FusionMaskedTextBox	cssClass	door	Property<string?>
+FusionMaskedTextBox	currentContext	skip	EJ2 base plumbing
+FusionMaskedTextBox	customCharacters	skip	untyped (any or Object), not observed by the probe
+FusionMaskedTextBox	dataBind	door	1 overload
+FusionMaskedTextBox	destroy	door	1 overload
+FusionMaskedTextBox	destroyed	door	Event<DestroyedEventArgs>
+FusionMaskedTextBox	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionMaskedTextBox	element	door	LiveObject<HTMLInputElement>
+FusionMaskedTextBox	enablePersistence	door	Property<bool>
+FusionMaskedTextBox	enableRtl	door	Property<bool>
+FusionMaskedTextBox	enabled	door	Property<bool>
+FusionMaskedTextBox	floatLabelType	door	Property<FusionMaskedTextBoxFloatLabelType>
+FusionMaskedTextBox	focus	skip	its payload is a type EJ2 declares twice under one name in one module, which the vendor contract cannot tell apart
+FusionMaskedTextBox	focusIn	door	1 overload
+FusionMaskedTextBox	focusOut	door	1 overload
+FusionMaskedTextBox	getMaskedValue	door	1 overload
+FusionMaskedTextBox	getPersistData	door	1 overload
+FusionMaskedTextBox	getRootElement	door	1 overload
+FusionMaskedTextBox	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+FusionMaskedTextBox	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionMaskedTextBox	isAngular	skip	EJ2 base plumbing
+FusionMaskedTextBox	isDestroyed	door	Property<bool>
+FusionMaskedTextBox	isReact	skip	EJ2 base plumbing
+FusionMaskedTextBox	isServerRendered	skip	EJ2 base plumbing
+FusionMaskedTextBox	isVue	skip	EJ2 base plumbing
+FusionMaskedTextBox	locale	door	Property<string>
+FusionMaskedTextBox	mask	door	Property<string?>
+FusionMaskedTextBox	onPropertyChanged	skip	@hidden
+FusionMaskedTextBox	placeholder	door	Property<string?>
+FusionMaskedTextBox	portals	skip	EJ2 base plumbing
+FusionMaskedTextBox	prependTemplate	door	WriteOnly<string>
+PrependTemplateArgs	propName	door	Argument
+FusionMaskedTextBox	prependTemplate	door	Callback<PrependTemplateArgs, string>
+FusionMaskedTextBox	promptChar	door	Property<string>
+FusionMaskedTextBox	readonly	door	Property<bool>
+FusionMaskedTextBox	refresh	door	1 overload
+FusionMaskedTextBox	removeEventListener	skip	EJ2 base plumbing
+FusionMaskedTextBox	root	skip	EJ2 base plumbing
+FusionMaskedTextBox	serverDataBind	skip	EJ2 base plumbing
+FusionMaskedTextBox	showClearButton	door	Property<bool>
+FusionMaskedTextBox	value	door	Property<string?>
+FusionMaskedTextBox	width	door	WriteOnly<double>
+FusionMaskedTextBox	width	door	WriteOnly<string>
+MaskBlurEventArgs	container	door	LiveObject<HTEle>
+MaskBlurEventArgs	event	door	LiveObject<EventObject>
+MaskBlurEventArgs	maskedValue	door	Property<string>
+MaskBlurEventArgs	name	door	Property<string>
+MaskBlurEventArgs	value	door	Property<string>
+MaskChangeEventArgs	event	door	LiveObject<EventObject>
+MaskChangeEventArgs	isInteracted	door	Property<bool>
+MaskChangeEventArgs	maskedValue	door	Property<string>
+MaskChangeEventArgs	name	door	Property<string>
+MaskChangeEventArgs	value	door	Property<string>
+MaskChangeEventArgs	isInteraction	door	Property<bool>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+HTMLInputElement	blur	door	1 overload
+HTMLInputElement	className	door	Property<string>
+HTMLInputElement	click	door	1 overload
+HTMLInputElement	clientHeight	door	ReadOnly<double>
+HTMLInputElement	clientWidth	door	ReadOnly<double>
+HTMLInputElement	focus	door	1 overload
+HTMLInputElement	getAttribute	door	1 overload
+HTMLInputElement	hasAttribute	door	1 overload
+HTMLInputElement	id	door	Property<string>
+HTMLInputElement	innerText	door	Property<string>
+HTMLInputElement	offsetHeight	door	ReadOnly<double>
+HTMLInputElement	offsetLeft	door	ReadOnly<double>
+HTMLInputElement	offsetTop	door	ReadOnly<double>
+HTMLInputElement	offsetWidth	door	ReadOnly<double>
+HTMLInputElement	scrollHeight	door	ReadOnly<double>
+HTMLInputElement	scrollLeft	door	Property<double>
+HTMLInputElement	scrollTop	door	Property<double>
+HTMLInputElement	scrollWidth	door	ReadOnly<double>
+HTMLInputElement	tagName	door	ReadOnly<string>
+HTMLInputElement	textContent	door	Property<string>
+HTMLInputElement	title	door	Property<string>
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>

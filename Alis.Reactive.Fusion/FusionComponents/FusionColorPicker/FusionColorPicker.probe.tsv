@@ -1,0 +1,43 @@
+probe	1
+observed	beforeClose	4
+argument	beforeClose	0	object	false
+observed	beforeModeSwitch	4
+argument	beforeModeSwitch	0	object	false
+observed	beforeOpen	6
+argument	beforeOpen	0	object	false
+observed	beforeTileRender	800
+argument	beforeTileRender	0	object	false
+observed	change	2
+argument	change	0	object	false
+observed	onModeSwitch	4
+argument	onModeSwitch	0	object	false
+observed	open	6
+argument	open	0	object	false
+observed	select	4
+argument	select	0	object	false
+member	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs	items	property	true	false	false	array
+member	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ModeSwitchEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-inputs	ModeSwitchEventArgs	mode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ModeSwitchEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	PaletteTileEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-inputs	PaletteTileEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	PaletteTileEventArgs	presetName	property	false	false	false	string
+member	@syncfusion/ej2-inputs	PaletteTileEventArgs	value	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ColorPickerEventArgs	currentValue	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ColorPickerEventArgs.currentValue
+member	@syncfusion/ej2-inputs	ColorPickerEventArgs.currentValue	hex	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ColorPickerEventArgs.currentValue	rgba	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ColorPickerEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-inputs	ColorPickerEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ColorPickerEventArgs	previousValue	property	false	false	false	object
+type	@syncfusion/ej2-inputs	ColorPickerEventArgs.previousValue
+member	@syncfusion/ej2-inputs	ColorPickerEventArgs.previousValue	hex	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ColorPickerEventArgs.previousValue	rgba	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ColorPickerEventArgs	value	property	true	false	false	string
+member	@syncfusion/ej2-inputs	OpenEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-inputs	OpenEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ColorPicker	value	property	false	false	false	string
