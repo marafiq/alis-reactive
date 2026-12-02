@@ -1,22 +1,21 @@
 # Handoff
 
-Written at `date`: Sat Nov 28 20:11:07 EST 2026
+Written at `date`: Tue Dec  1 21:14:37 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
-note: open: 29, each in the notes block below
+note: open: 43, each in the notes block below
 note: closed 2026-11-25 | direction | the queue of this file | RowContainers | "1 seems more aligned, but make sure that : its follow-up RowContainers landed
-unit: landed (106): BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, OneDoor, Operators, QueueReach, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDatePickerWave, FusionDateTimePickerCare, FusionDropDownListWave, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
+unit: landed (107): BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NpmAudit, OneDoor, Operators, QueueReach, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDatePickerWave, FusionDateTimePickerCare, FusionDropDownListWave, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
 unit: unbriefed (20): NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, TanStackCharts, TanStackTable
 unit: returned (6): FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
-unit: ready (2): FusionNumericDecrementApi, FusionNumericTextBoxWave
+unit: ready (3): OnboardingTools, FusionNumericDecrementApi, FusionNumericTextBoxWave
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-lane: pushed at cd5377ea1 on feature/rewrite: equal to the remote
-  leaves by: the landing of a unit that is ready
-  read first: the queue of `HANDOFF.md`
-  exit line: "landed"
-  goes to: lane: landed
-ci: unread at cd5377ea1
+lane: pushing at 9970f6d64 on feature/rewrite
+  leaves by: the last line `scripts/push.sh` prints
+  exit line: "remote equals HEAD"
+  goes to: lane: pushed
+ci: unread at 9970f6d64
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
@@ -26,18 +25,19 @@ file: over CLAUDE.md: holds 201 lines, its limit 200
   goes to: gone
 file: over .claude/rules/process.md: holds 154 lines, its limit 150
 file: over spec/CLAUDE.md: holds 2160 lines, its limit 150
+file: over HANDOFF.md: holds 161 lines, its limit 150
 file: over tests/Alis.Reactive.Conformance.App/CLAUDE.md: holds 201 lines, its limit 150
 file: over tests/Alis.Reactive.Conformance.PlaywrightTests/CLAUDE.md: holds 237 lines, its limit 150
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: cd5377ea1 Publish isolated Fusion components after the affected tests pass
-- Full check: spec check at cd5377ea1: 40 of 40 checks pass
-- .work/last-run.txt: 20261128-194922-50714 cd5377ea1
+- HEAD: 9970f6d64 Clear npm's new audit findings by moving ws and minimatch to their latest
+- Full check: spec check at 9970f6d64: 40 of 40 checks pass
+- .work/last-run.txt: 20261201-205216-72517 9970f6d64
 
 ## Landed since the commit before the last spec: STATE commit
-cd5377ea1 Publish isolated Fusion components after the affected tests pass
-afdb8eac0 spec: STATE and handoff at ea87eedf4
+9970f6d64 Clear npm's new audit findings by moving ws and minimatch to their latest
+ddb9b7bb5 spec: STATE and handoff at cd5377ea1
 
 ## Open
 open: 9 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
@@ -78,6 +78,20 @@ spec/CLAUDE.md:9: - The owner, 2026-11-27 (verbatim in `spec/NOTES.md`), on the 
 - 2026-11-23 | direction | the queue of this file | queue | "nah splitting inputbinidng now is such a huge change, explain in more detail, that could set us back to zero", then "yes, on input i will not approve that change in isolation, must have thought through design so prepare that, adhoc recommondations are forbidden"
 - 2026-11-24 | direction | the queue of this file | queue | "never lower the quality - just reminder"
 - 2026-11-25 | direction | the queue of this file | RowContainers | "1 seems more aligned, but make sure that all use cases are satified, including where bulk edit say row gets validated. I would like to see each use case form here before you action it." "Its very critical to get this right with high quality code and keep grammer and dev experience." "Bulk Edit is not about checking one row alone, it has two use cases, if action is in row, then row validate, if its applying to all rows then all validate." "write these use cases a md document, take this to fable xhigh designer, ask it to deliver on correctness, grammer consistency, quality, typed and your document must contain small but complete use examples. so design from fable is expected to be complete, then it gets tla+ and then it lands without loosing quality"
+- 2026-12-01 | direction | the queue of this file | queue | "Framework is complete in current shape. The onboarding has been stalled because of the onboarding skill for fusion components has been performing poorly in scoping what to onboard with high confidence ... We onboard public members, and do target browser verification for features where confidence is low to get high. Access the situation, where onboarding of one component is done within 5 mins, and stable 1.0 can be shipped. I expect a clear headed plan with exact defination of done. Know that its green field project." Then "what if we do not test the fusion components because framework behavior is already tested. The only gap is how accurate the skill onboards, and some parts for sure can be determistic."
+- 2026-12-01 | correction | .claude/skills/onboard-component/SKILL.md, a line that the framework freeze of 2026-11-26 leaves the onboarding skill and its tools open | the unit that switches the vendor contract on for Fusion | "how the build tooling is frozen, framework itself is frozen but onboarding skill and its tools are wide open sir"
+- 2026-12-01 | direction | the queue of this file | queue | "Find the optimal path to 1.0 that proves high quality, correctness and determistic onboarding (where applicable) with high confidence"
+- 2026-12-01 | direction | the queue of this file | queue | "Ok before you start. List the features of framework that will be used in onboarding fusion components public members. I want to make sure that the following are covered. 1- Nest complex Event Payload as Nested clases, in vertical slice. 2- Vertical slice is maintained. 3-If there are promises in the public API, framework support that. From my memory, framework support all public members of JS, that includes props, methods, callbacks, events, nested props, a method call nested in complex object as dot path, return values etc. If you can reliable prove for one component, I am willing to nuke the existing onboarding of fusion and use this skill to do it in jiffy"
+- 2026-12-01 | direction | the queue of this file | queue | "i know for sure Promise is supported in framework, but i do not understand your callback line. well promise is supported, not sure if its for property. Lets build a list of exact knowns so onboardding skill can written that works detemeristically ...so on - stop hedging. this is critcial to success of it. If you prove on a component, yes nuking does not cost us anything"
+- 2026-12-01 | direction | the queue of this file | queue | "once you have the whole skill and its tooling done. use fable xhigh judge to solidfy the process, so we move forward and not stuck in procastinate mode"
+- 2026-12-01 | correction | .claude/skills/onboard-component/SKILL.md, the per-component browser probe that settles each member EJ2's types leave open | the unit that rewrites the onboarding skill | "I do not agree with Always skipped: That part is non-determistic, because almost every event payload is any, meaning none of it will be onboarded. That is why the skill must have a per component html based tooling to get the JS Members and onboarded. It will become near determistic, if you are thinking clearly. That is exactly where existing trashed/bad skill went wrong."
+- 2026-12-01 | direction | the queue of this file | queue | "totally re-write the skill as per claude best practices and then use skill after nuking one simple, medium and complex component. Do not bloat or repeate previous attempts on skills. This is critical to the success of framework."
+- 2026-12-01 | direction | the queue of this file | queue | "please ensure the focus on the skill. we have to achieve high confidence in it."
+- 2026-12-01 | direction | the queue of this file | queue | "the skil is the critical piece, please make sure you are writing a high quality code that is maintainable, and provide us the determistic high confidence."
+- 2026-12-01 | direction | the queue of this file | queue | "If you find yourself going into edge cases for the skill, bring it up to me with concerte example, i can help you decide if you can not yourself"
+- 2026-12-01 | direction | the queue of this file | queue | "the existing skill migh have onboarded wrongly, so do not use as your correction benchmark sir"
+- 2026-12-01 | direction | the queue of this file | queue | "yeah in special cases, enum is prefered if it offer typeness and stable, but i will drop Datamanager altoghter, and delete tests cases that use datamanger. The reason is that datamanager is special case and can be onboarded as shared on every component where it support since its api stays same."
+- 2026-12-01 | direction | the queue of this file | queue | "another reason is that we have first class support of http, datamanager was onboarded to push framework to see if promises types...members can be onboarded which is proven from datamanager"
 <!-- /notes -->
 
 ## Next
