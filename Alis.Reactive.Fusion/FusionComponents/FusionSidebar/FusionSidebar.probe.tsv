@@ -15,50 +15,21 @@ member	@syncfusion/ej2-navigations	EventArgs	event	property	false	true	false	nul
 member	@syncfusion/ej2-navigations	EventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	EventArgs	model	property	false	false	false	object
 type	@syncfusion/ej2-navigations	EventArgs.model
-member	@syncfusion/ej2-navigations	EventArgs.model	allowServerDataBinding	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	bulkChanges	property	false	false	false	object
-type	@syncfusion/ej2-navigations	EventArgs.model.bulkChanges
-member	@syncfusion/ej2-navigations	EventArgs.model	changedProperties	property	false	false	false	object
-type	@syncfusion/ej2-navigations	EventArgs.model.changedProperties
-member	@syncfusion/ej2-navigations	EventArgs.model	childChangedProperties	property	false	false	false	object
-type	@syncfusion/ej2-navigations	EventArgs.model.childChangedProperties
-member	@syncfusion/ej2-navigations	EventArgs.model	documentClickContext	method	false	false	true	function
-member	@syncfusion/ej2-navigations	EventArgs.model	element	property	false	false	false	element
-member	@syncfusion/ej2-navigations	EventArgs.model	finalUpdate	method	false	false	true	function
-member	@syncfusion/ej2-navigations	EventArgs.model	firstRender	property	true	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	ignoreCollectionWatch	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	isAngular	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	isComplexArraySetter	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	isDestroyed	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	isProtectedOnChange	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	isReact	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	isReactHybrid	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	isRendered	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	isServerRendered	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	isStringTemplate	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	isVue	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	localObserver	property	false	false	false	object
-type	@syncfusion/ej2-navigations	EventArgs.model.localObserver
-member	@syncfusion/ej2-navigations	EventArgs.model	mainContentEle	property	false	false	false	object
-type	@syncfusion/ej2-navigations	EventArgs.model.mainContentEle
-member	@syncfusion/ej2-navigations	EventArgs.model	modelObserver	property	false	false	false	object
-type	@syncfusion/ej2-navigations	EventArgs.model.modelObserver
-member	@syncfusion/ej2-navigations	EventArgs.model	moduleLoader	property	false	false	false	object
-type	@syncfusion/ej2-navigations	EventArgs.model.moduleLoader
-member	@syncfusion/ej2-navigations	EventArgs.model	needsID	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	oldProperties	property	false	false	false	object
-type	@syncfusion/ej2-navigations	EventArgs.model.oldProperties
-member	@syncfusion/ej2-navigations	EventArgs.model	properties	property	false	false	false	object
-type	@syncfusion/ej2-navigations	EventArgs.model.properties
-member	@syncfusion/ej2-navigations	EventArgs.model	randomId	property	false	false	false	object
-type	@syncfusion/ej2-navigations	EventArgs.model.randomId
-member	@syncfusion/ej2-navigations	EventArgs.model	refreshing	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	resizeHandler	method	false	false	true	function
-member	@syncfusion/ej2-navigations	EventArgs.model	sidebarEle	property	false	false	false	object
-type	@syncfusion/ej2-navigations	EventArgs.model.sidebarEle
-member	@syncfusion/ej2-navigations	EventArgs.model	sidebarEleCopy	property	false	false	false	element
-member	@syncfusion/ej2-navigations	EventArgs.model	tabIndex	property	false	true	false	null
-member	@syncfusion/ej2-navigations	EventArgs.model	targetEle	property	false	false	false	element
+member	@syncfusion/ej2-navigations	EventArgs.model	animate	property	true	false	false	boolean
+member	@syncfusion/ej2-navigations	EventArgs.model	closeOnDocumentClick	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	EventArgs.model	enableDock	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	EventArgs.model	enableGestures	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	EventArgs.model	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	EventArgs.model	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	EventArgs.model	isOpen	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	EventArgs.model	locale	property	false	false	false	string
+member	@syncfusion/ej2-navigations	EventArgs.model	mediaQuery	property	false	true	false	null
+member	@syncfusion/ej2-navigations	EventArgs.model	position	property	false	false	false	string
+member	@syncfusion/ej2-navigations	EventArgs.model	showBackdrop	property	true	false	false	boolean
+member	@syncfusion/ej2-navigations	EventArgs.model	target	property	false	true	false	null
+member	@syncfusion/ej2-navigations	EventArgs.model	type	property	false	false	false	string
+member	@syncfusion/ej2-navigations	EventArgs.model	width	property	false	false	false	string
+member	@syncfusion/ej2-navigations	EventArgs.model	zIndex	property	false	false	false	number
 member	@syncfusion/ej2-navigations	EventArgs	name	property	false	false	false	string
 type	@syncfusion/ej2-navigations	Sidebar.destroyed
 member	@syncfusion/ej2-navigations	Sidebar.destroyed	cancel	property	false	false	false	boolean

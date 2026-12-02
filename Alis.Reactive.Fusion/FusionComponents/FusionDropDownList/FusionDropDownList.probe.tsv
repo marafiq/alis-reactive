@@ -93,41 +93,23 @@ member	@syncfusion/ej2-dropdowns	PopupEventArgs	event	property	false	true	false	
 member	@syncfusion/ej2-dropdowns	PopupEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	PopupEventArgs	popup	property	false	false	false	object
 type	@syncfusion/ej2-dropdowns	PopupEventArgs.popup
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	allowServerDataBinding	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	bulkChanges	property	false	false	false	object
-type	@syncfusion/ej2-dropdowns	PopupEventArgs.popup.bulkChanges
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	changedProperties	property	false	false	false	object
-type	@syncfusion/ej2-dropdowns	PopupEventArgs.popup.changedProperties
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	childChangedProperties	property	false	false	false	object
-type	@syncfusion/ej2-dropdowns	PopupEventArgs.popup.childChangedProperties
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	element	property	false	false	false	element
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	finalUpdate	method	false	false	true	function
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	fixedParent	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	ignoreCollectionWatch	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	isAngular	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	isComplexArraySetter	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	isDestroyed	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	isProtectedOnChange	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	isReact	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	isReactHybrid	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	isRendered	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	isServerRendered	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	isStringTemplate	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	isVue	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	localObserver	property	false	false	false	object
-type	@syncfusion/ej2-dropdowns	PopupEventArgs.popup.localObserver
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	modelObserver	property	false	false	false	object
-type	@syncfusion/ej2-dropdowns	PopupEventArgs.popup.modelObserver
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	moduleLoader	property	false	false	false	object
-type	@syncfusion/ej2-dropdowns	PopupEventArgs.popup.moduleLoader
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	needsID	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	oldProperties	property	false	false	false	object
-type	@syncfusion/ej2-dropdowns	PopupEventArgs.popup.oldProperties
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	properties	property	false	false	false	object
-type	@syncfusion/ej2-dropdowns	PopupEventArgs.popup.properties
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	randomId	property	false	false	false	object
-type	@syncfusion/ej2-dropdowns	PopupEventArgs.popup.randomId
-member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	refreshing	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	actionOnScroll	property	true	false	false	string
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	collision	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	PopupEventArgs.popup.collision
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	content	property	false	true	false	null
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	height	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	locale	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	offsetX	property	false	false	false	number
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	offsetY	property	false	false	false	number
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	position	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	PopupEventArgs.popup.position
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	relateTo	property	false	false	false	element
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	targetType	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	viewPortElement	property	false	true	false	null
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	width	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	PopupEventArgs.popup	zIndex	property	false	false	false	number
 type	@syncfusion/ej2-dropdowns	DropDownList.dataBound
 member	@syncfusion/ej2-dropdowns	DropDownList.dataBound	e	property	false	true	false	null
 member	@syncfusion/ej2-dropdowns	DropDownList.dataBound	items	property	false	false	false	rows

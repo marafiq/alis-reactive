@@ -448,11 +448,13 @@ invariant("A row that reads null and refuses a null write is read-only, like a v
 
 invariant("An EJ2 model object is read by its properties, never by EJ2's plumbing around them.", () => {
   class ChildProperty { constructor(properties) { this.parentObj = {}; this.propName = "items"; this.properties = properties; } }
-  globalThis.ej = { base: { ChildProperty } };
+  class Base { constructor(properties) { this.moduleLoader = {}; this.activeIndex = 0; this.properties = properties; } }
+  globalThis.ej = { base: { ChildProperty, Base } };
   try {
     const seeded = { held: [], rows: [] };
     assert.deepEqual(describe(new ChildProperty({ text: "Edit", id: "edit" }), 0, seeded), { type: "object", members: { text: { type: "string" }, id: { type: "string" } } });
     assert.deepEqual(describe({ parentObj: {}, propName: "items" }, 0, seeded), { type: "object", members: { parentObj: { type: "object", members: {} }, propName: { type: "string" } } });
+    assert.deepEqual(describe(new Base({ enabled: true, placeholder: "Stay", blur: () => {} }), 0, seeded), { type: "object", members: { enabled: { type: "boolean" }, placeholder: { type: "string" } } });
   } finally {
     delete globalThis.ej;
   }
