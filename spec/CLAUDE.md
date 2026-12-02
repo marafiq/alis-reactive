@@ -560,6 +560,16 @@ goes here; `spec/NOTES.md` holds the decisions, facts and owner answers, append-
   a method or a function member is never mirrored as a live object, so Grid's IGrid, IEditCell, IFilter and data
   module get no door; one of plain data keeps its record and its mirror, as `FusionGridIndex` and
   `FusionGridDataResult` do.
+- The owner, 2026-12-02 (verbatim in `spec/NOTES.md`), on onboarding: each Fusion slice is onboarded by its slice
+  script in its folder, as `Alis.Reactive.Fusion/FusionComponents/FusionRating/FusionRating.onboard.ts`, over one
+  tool, `Alis.Reactive.Fusion/Onboarding`, whose `Alis.Reactive.Fusion/Onboarding/onboard-all.ts` onboards every slice
+  and ends on how many of 51 it onboarded. A new Syncfusion version regenerates
+  every slice and an app moves to its doors, with no previous version supported. The tool is compiler code in
+  TypeScript checked by tsc, one responsibility a module, and a regular expression in it is an exception.
+- The owner, 2026-12-02 (verbatim in `spec/NOTES.md`): a Fusion slice is proved by its primitives, the analyzers
+  against EJ2's contract, the probe's record, the drift test and the tool's invariants, never by a page test of its
+  own, and the pages that use it keep passing. The analyzers check each door's member, kind, promise, null and event;
+  an analyzer unit after the tool adds the value types, the Argument doors and the members only the probe saw.
 - The owner, 2026-11-09, on a Fusion slice's class name: "I prefixed with Fusion*" "to avoid name collision", and
   chose Syncfusion's name after the prefix. A slice's class is `Fusion` and the EJ2 class it renders, so an app that
   imports Syncfusion's own C# types (its MaskedTextBox in Syncfusion.EJ2.Inputs) meets no ambiguous name, and Syncfusion's

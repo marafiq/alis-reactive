@@ -12,7 +12,7 @@ Runs every check that needs no browser, in order, and stops at the first that fa
   1. the plan contract, generated from the grammar and compared with the tracked plan.ts and plan.schema.json
   2. the net48 time zone table, written by scripts/windows-zones.cs from CLDR's windowsZones.xml at its pin and
      compared with the tracked Alis.Reactive/PathsAndWire/WindowsZones.g.Net48.cs
-  3. npm ci when node_modules is missing, then npm audit by scripts/npm-audit.mjs, past the advisories it excuses
+  3. npm ci when node_modules is missing or differs from package-lock.json, then npm audit by scripts/npm-audit.mjs, past the advisories it excuses
   4. the Syncfusion pin's agreement in NuGet, npm and the lock
   5. tsc -b over the runtime, the OpenTelemetry adapter, the Native components, the Fusion components and templates and conformance app, eslint with --max-warnings 0,
      vitest over the runtime's pure tests, the onboarding skill's rules and every onboarded Fusion slice, then the browser bundle
@@ -60,14 +60,14 @@ if ! git diff --exit-code -- "$zones"; then
 fi
 
 step "npm audit"
-[ -d node_modules ] || npm ci
+{ [ -d node_modules ] && npm ls --all > /dev/null 2>&1; } || npm ci
 node scripts/npm-audit.mjs
 
 step "the Syncfusion pin"
 node scripts/pin-syncfusion.mjs --check
 
 step "tsc -b over the runtime, the OpenTelemetry adapter, the Native components, the Fusion components and templates and conformance app"
-node node_modules/typescript/bin/tsc -b Alis.Reactive.Assets Alis.Reactive.OpenTelemetry Alis.Reactive.Native Alis.Reactive.Fusion tests/Alis.Reactive.Conformance.App
+node node_modules/typescript/bin/tsc -b Alis.Reactive.Assets Alis.Reactive.OpenTelemetry Alis.Reactive.Native Alis.Reactive.Fusion Alis.Reactive.Fusion/Onboarding tests/Alis.Reactive.Conformance.App
 
 step "eslint over the runtime, the OpenTelemetry adapter, the Native components, the Fusion components and templates and conformance app"
 node node_modules/eslint/bin/eslint.js Alis.Reactive.Assets Alis.Reactive.OpenTelemetry Alis.Reactive.Native Alis.Reactive.Fusion tests/Alis.Reactive.Conformance.App --max-warnings 0
@@ -75,8 +75,8 @@ node node_modules/eslint/bin/eslint.js Alis.Reactive.Assets Alis.Reactive.OpenTe
 step "vitest over the runtime's and the adapter's pure tests"
 node node_modules/vitest/vitest.mjs run
 
-step "the onboarding skill's rules and every onboarded Fusion slice"
-node --test .claude/skills/onboard-component/scripts/*.test.mjs
+step "the onboarding tool's rules and every onboarded Fusion slice"
+node --test Alis.Reactive.Fusion/Onboarding/*.test.ts Alis.Reactive.Fusion/Onboarding/*.test.mjs
 
 step "the browser bundle"
 node build.mjs

@@ -28,6 +28,10 @@ const aFile = "[^/]+";
 
 const eachFolder = "*";
 
+const sliceScripts = "Alis.Reactive.Fusion/**/*.onboard.ts";
+
+const onboardingFiles = ["Alis.Reactive.Fusion/Onboarding/**/*.ts", sliceScripts];
+
 function rowsOf(table) {
   const rows = readFileSync(new URL(table + "/SliceTree.txt", import.meta.url), "utf8")
     .split("\n")
@@ -130,6 +134,15 @@ export default defineConfig(
     },
   },
   ...sliceTables.flatMap(rowsRule),
+  {
+    files: onboardingFiles,
+    languageOptions: { parserOptions: { projectService: false, project: "Alis.Reactive.Fusion/Onboarding/tsconfig.json" } },
+    rules: {
+      "@typescript-eslint/no-floating-promises": ["error", { allowForKnownSafeCalls: [{ from: "package", name: ["test"], package: "node:test" }] }],
+    },
+  },
+  restricted(["Alis.Reactive.Fusion/Onboarding/**/*.ts"], "^\\.\\./", "The onboarding engine imports its own files alone."),
+  restricted([sliceScripts], "^(?!\\.\\./\\.\\./(Onboarding/)?(slice|facts)\\.ts$)\\.", "A slice script imports slice.ts and facts.ts of the onboarding engine alone."),
   restricted(
     ["Alis.Reactive.Assets/runtime/**/*.test.ts", "tests/Alis.Reactive.ArchitectureTests/LintCases/**/*.test.ts"],
     beyondItsModulesIndex,
