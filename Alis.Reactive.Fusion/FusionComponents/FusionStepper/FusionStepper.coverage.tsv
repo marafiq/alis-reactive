@@ -1,0 +1,126 @@
+coverage	1
+FusionStepper	activeStep	door	Property<int>
+FusionStepper	addEventListener	skip	EJ2 base plumbing
+FusionStepper	allowServerDataBinding	skip	EJ2 base plumbing
+FusionStepper	animation	door	LiveObject<StepperAnimationSettingsModel>
+FusionStepper	appendTo	skip	EJ2 base plumbing
+FusionStepper	beforeStepRender	door	Event<StepperRenderingEventArgs>
+FusionStepper	created	skip	EJ2 base plumbing
+FusionStepper	cssClass	door	Property<string>
+FusionStepper	currentContext	skip	EJ2 base plumbing
+FusionStepper	dataBind	door	1 overload
+FusionStepper	destroy	door	1 overload
+FusionStepper	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionStepper	element	door	LiveObject<HTEle>
+FusionStepper	enablePersistence	door	Property<bool>
+FusionStepper	enableRtl	door	Property<bool>
+FusionStepper	getRootElement	door	1 overload
+FusionStepper	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionStepper	isAngular	skip	EJ2 base plumbing
+FusionStepper	isDestroyed	door	Property<bool>
+FusionStepper	isReact	skip	EJ2 base plumbing
+FusionStepper	isServerRendered	skip	EJ2 base plumbing
+FusionStepper	isVue	skip	EJ2 base plumbing
+FusionStepper	labelPosition	door	Property<string>
+FusionStepper	linear	door	Property<bool>
+FusionStepper	locale	door	Property<string>
+FusionStepper	nextStep	door	1 overload
+FusionStepper	orientation	door	Property<string>
+FusionStepper	portals	skip	EJ2 base plumbing
+FusionStepper	previousStep	door	1 overload
+FusionStepper	readOnly	door	Property<bool>
+FusionStepper	refresh	door	1 overload
+FusionStepper	refreshProgressbar	door	1 overload
+FusionStepper	removeEventListener	skip	EJ2 base plumbing
+FusionStepper	reset	door	1 overload
+FusionStepper	root	skip	EJ2 base plumbing
+FusionStepper	serverDataBind	skip	EJ2 base plumbing
+FusionStepper	showTooltip	door	Property<bool>
+FusionStepper	stepChanged	door	Event<StepperChangedEventArgs>
+FusionStepper	stepChanging	door	Event<StepperChangingEventArgs>
+FusionStepper	stepClick	door	Event<StepperClickEventArgs>
+FusionStepper	stepType	door	Property<string>
+FusionStepper	steps	door	LiveObjects<StepModel>
+FusionStepper	template	door	WriteOnly<string>
+TemplateArgs	propName	door	Argument
+TemplateArgs	data	door	Argument
+FusionStepper	template	door	Callback<TemplateArgs, string>
+FusionStepper	tooltipTemplate	door	WriteOnly<string>
+TooltipTemplateArgs	propName	door	Argument
+TooltipTemplateArgs	data	door	Argument
+FusionStepper	tooltipTemplate	door	Callback<TooltipTemplateArgs, string>
+StepperAnimationSettingsModel	delay	door	Property<double>
+StepperAnimationSettingsModel	duration	door	Property<double>
+StepperAnimationSettingsModel	enable	door	Property<bool>
+StepperRenderingEventArgs	element	door	LiveObject<HTEle>
+StepperRenderingEventArgs	index	door	Property<int>
+StepperRenderingEventArgs	name	door	Property<string>
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+StepperChangedEventArgs	activeStep	door	Property<int>
+StepperChangedEventArgs	element	door	LiveObject<HTEle>
+StepperChangedEventArgs	event	door	LiveObject<EventObject>
+StepperChangedEventArgs	isInteracted	door	Property<bool>
+StepperChangedEventArgs	name	door	Property<string>
+StepperChangedEventArgs	previousStep	door	Property<double>
+StepperChangingEventArgs	activeStep	door	Property<int>
+StepperChangingEventArgs	cancel	door	Property<bool>
+StepperChangingEventArgs	element	door	LiveObject<HTEle>
+StepperChangingEventArgs	event	door	LiveObject<EventObject>
+StepperChangingEventArgs	isInteracted	door	Property<bool>
+StepperChangingEventArgs	name	door	Property<string>
+StepperChangingEventArgs	previousStep	door	Property<double>
+StepperClickEventArgs	activeStep	door	Property<int>
+StepperClickEventArgs	element	door	LiveObject<HTEle>
+StepperClickEventArgs	event	door	LiveObject<EventObject>
+StepperClickEventArgs	name	door	Property<string>
+StepperClickEventArgs	previousStep	door	Property<double>
+StepModel	cssClass	door	Property<string>
+StepModel	disabled	door	Property<bool>
+StepModel	iconCss	door	Property<string>
+StepModel	isValid	door	Property<bool?>
+StepModel	label	door	Property<string>
+StepModel	optional	door	Property<bool>
+StepModel	status	door	Property<string>
+StepModel	text	door	Property<string>
+TemplateArgs	currentStep	door	Property<double>
+TemplateArgs	step	door	LiveObject<TemplateArgsStep>
+TooltipTemplateArgs	value	door	LiveObject<TooltipTemplateArgsValue>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+TemplateArgsStep	cssClass	door	Property<string>
+TemplateArgsStep	disabled	door	Property<bool>
+TemplateArgsStep	iconCss	door	Property<string>
+TemplateArgsStep	isValid	skip	the probe saw null
+TemplateArgsStep	label	door	Property<string>
+TemplateArgsStep	optional	door	Property<bool>
+TemplateArgsStep	text	door	Property<string>
+TooltipTemplateArgsValue	cssClass	door	Property<string>
+TooltipTemplateArgsValue	disabled	door	Property<bool>
+TooltipTemplateArgsValue	iconCss	door	Property<string>
+TooltipTemplateArgsValue	isValid	skip	the probe saw null
+TooltipTemplateArgsValue	label	door	Property<string>
+TooltipTemplateArgsValue	optional	door	Property<bool>
+TooltipTemplateArgsValue	status	door	Property<string>
+TooltipTemplateArgsValue	text	door	Property<string>

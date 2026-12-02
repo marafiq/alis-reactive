@@ -1,0 +1,32 @@
+probe	1
+observed	afterClose
+argument	afterClose	0	object	false
+observed	afterOpen
+argument	afterOpen	0	object	false
+observed	beforeClose
+argument	beforeClose	0	object	false
+observed	beforeCollision
+argument	beforeCollision	0	object	false
+observed	beforeOpen
+argument	beforeOpen	0	object	false
+observed	beforeRender
+argument	beforeRender	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	content
+argument	content	0	object	false
+argument	content	1	object	false
+argument	content	2	string	false
+argument	content	3	element	false
+member	@syncfusion/ej2-popups	TooltipEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-popups	TooltipEventArgs	collidedPosition	property	true	false	false	string
+member	@syncfusion/ej2-popups	TooltipEventArgs	element	property	false	true	false	element
+member	@syncfusion/ej2-popups	TooltipEventArgs	event	property	false	true	false	event:MouseEvent
+member	@syncfusion/ej2-popups	TooltipEventArgs	isInteracted	property	true	false	false	boolean
+member	@syncfusion/ej2-popups	TooltipEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-popups	TooltipEventArgs	target	property	false	false	false	element
+member	@syncfusion/ej2-popups	TooltipEventArgs	type	property	false	true	false	string
+type	@syncfusion/ej2-popups	Tooltip.destroyed
+member	@syncfusion/ej2-popups	Tooltip.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-popups	Tooltip.destroyed	name	property	false	false	false	string
+type	@syncfusion/ej2-popups	Tooltip.content

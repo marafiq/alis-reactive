@@ -453,28 +453,181 @@ Alis.Reactive.Fusion.FusionComponents.FusionButton.Locale.get -> Alis.Reactive.D
 Alis.Reactive.Fusion.FusionComponents.FusionButton.Refresh() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionButtonHtml
 Alis.Reactive.Fusion.FusionComponents.FusionCarousel
-Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselSlideDirection
-Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselSlideDirection.Next = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselSlideDirection
-Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselSlideDirection.Previous = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselSlideDirection
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.AllowKeyboardInteraction.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.AnimationEffect.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselAnimationEffect>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.AutoPlay.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.ButtonsVisibility.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselButtonVisibility>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselItemModel
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselItemModel.CarouselItemModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselItemModel.CssClass.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselItemModel.Interval.get -> Alis.Reactive.Declarations.Property<double?>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselItemModel.Template.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.AllowKeyboardInteraction.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.AnimationEffect.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselAnimationEffect>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.AutoPlay.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.ButtonsVisibility.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselButtonVisibility>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.CarouselModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.CssClass.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.EnablePersistence.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.EnableRtl.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.EnableTouchSwipe.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.Height.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.HeightNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.IndicatorsTemplate.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.IndicatorsTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.IndicatorsTemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.IndicatorsType.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselIndicatorsType>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.Interval.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.Items.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselItemModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.ItemTemplate.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.ItemTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.ItemTemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.Locale.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.Loop.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.NextButtonTemplate.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.NextButtonTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.NextButtonTemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.PartialVisible.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.PauseOnHover.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.PlayButtonTemplate.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.PlayButtonTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PlayButtonTemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.PreviousButtonTemplate.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.PreviousButtonTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PreviousButtonTemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.SelectedIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.ShowIndicators.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.ShowPlayButton.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.SlideChanged.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.SlideChanging.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.SwipeMode.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSwipeMode>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.Width.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel.WidthNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CssClass.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.DataBind() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.Destroy() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.EnablePersistence.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.EnableRtl.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.EnableTouchSwipe.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionCarousel.FusionCarousel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.GetRootElement() -> Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.Height.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HeightNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.Blur() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.Focus() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.HTEle() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.InnerText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.OffsetHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.OffsetLeft.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.OffsetTop.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.OffsetWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.IndicatorsTemplate.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.IndicatorsTemplateArgs
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.IndicatorsTemplateArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.IndicatorsTemplateArgs.Index.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.IndicatorsTemplateArgs.IndicatorsTemplateArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.IndicatorsTemplateArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.IndicatorsTemplateArgs.SelectedIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.IndicatorsTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.IndicatorsTemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.IndicatorsType.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselIndicatorsType>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.Interval.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.IsDestroyed.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.Items.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselItemModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.ItemTemplate.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.ItemTemplateArgs
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.ItemTemplateArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.ItemTemplateArgs.ItemTemplateArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.ItemTemplateArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.ItemTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.ItemTemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.Locale.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.Loop.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionCarousel.Next() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.NextButtonTemplate.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.NextButtonTemplateArgs
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.NextButtonTemplateArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.NextButtonTemplateArgs.NextButtonTemplateArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.NextButtonTemplateArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.NextButtonTemplateArgs.Type.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.NextButtonTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.NextButtonTemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.OnPropertyChanged(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel!>! newProp, Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselModel!>! oldProp) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PartialVisible.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.Pause() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PauseOnHover.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.Play() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PlayButtonTemplate.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PlayButtonTemplateArgs
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PlayButtonTemplateArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PlayButtonTemplateArgs.PlayButtonTemplateArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PlayButtonTemplateArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PlayButtonTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PlayButtonTemplateArgs!, string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionCarousel.Prev() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PreviousButtonTemplate.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PreviousButtonTemplateArgs
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PreviousButtonTemplateArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PreviousButtonTemplateArgs.PreviousButtonTemplateArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PreviousButtonTemplateArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PreviousButtonTemplateArgs.Type.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PreviousButtonTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.PreviousButtonTemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.Refresh() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SelectedIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.ShowIndicators.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.ShowPlayButton.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChanged.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs
-Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs.CurrentIndex.get -> Alis.Reactive.Declarations.ReadOnly<int>!
-Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs.IsSwiped.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs.PreviousIndex.get -> Alis.Reactive.Declarations.ReadOnly<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs.CurrentIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs.CurrentSlide.get -> Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs.IsSwiped.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs.PreviousIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs.PreviousSlide.get -> Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle!
 Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs.SlideChangedEventArgs() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs.SlideDirection.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselSlideDirection>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangedEventArgs.SlideDirection.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSlideDirection>!
 Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChanging.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs.CurrentIndex.get -> Alis.Reactive.Declarations.ReadOnly<int>!
-Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs.IsSwiped.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs.NextIndex.get -> Alis.Reactive.Declarations.ReadOnly<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs.CurrentIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs.CurrentSlide.get -> Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs.IsSwiped.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs.NextIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs.NextSlide.get -> Alis.Reactive.Fusion.FusionComponents.FusionCarousel.HTEle!
 Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs.SlideChangingEventArgs() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs.SlideDirection.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionCarousel.CarouselSlideDirection>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SlideChangingEventArgs.SlideDirection.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSlideDirection>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.SwipeMode.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSwipeMode>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.Width.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarousel.WidthNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselAnimationEffect
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselAnimationEffect.Custom = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselAnimationEffect
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselAnimationEffect.Fade = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselAnimationEffect
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselAnimationEffect.None = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselAnimationEffect
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselAnimationEffect.Slide = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselAnimationEffect
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselButtonVisibility
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselButtonVisibility.Hidden = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselButtonVisibility
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselButtonVisibility.Visible = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselButtonVisibility
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselButtonVisibility.VisibleOnHover = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselButtonVisibility
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselIndicatorsType
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselIndicatorsType.Default = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselIndicatorsType
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselIndicatorsType.Dynamic = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselIndicatorsType
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselIndicatorsType.Fraction = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselIndicatorsType
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselIndicatorsType.Progress = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselIndicatorsType
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSlideDirection
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSlideDirection.Next = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSlideDirection
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSlideDirection.Previous = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSlideDirection
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSwipeMode
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSwipeMode.Mouse = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSwipeMode
+Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSwipeMode.Touch = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionCarouselCarouselSwipeMode
 Alis.Reactive.Fusion.FusionComponents.FusionCarouselHtml
 Alis.Reactive.Fusion.FusionComponents.FusionCheckBox
 Alis.Reactive.Fusion.FusionComponents.FusionCheckBox.Change.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionCheckBox.ChangeEventArgs!>!
@@ -783,45 +936,197 @@ Alis.Reactive.Fusion.FusionComponents.FusionComboBoxHtml
 Alis.Reactive.Fusion.FusionComponents.FusionComponent
 Alis.Reactive.Fusion.FusionComponents.FusionComponent.FusionComponent() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.AnimationSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuAnimationSettingsModel!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeClose.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeItemRender.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpen.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs.BeforeOpenCloseMenuEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EventObject!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs.IsFocused.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs.Items.get -> Alis.Reactive.Declarations.ReadOnly<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel!>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs.Items.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel!>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs.Left.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs.ParentItem.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs.ParentItem.get -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs.ShowSubMenuOn.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuOpenType>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.BeforeOpenCloseMenuEventArgs.Top.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.Close() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.CssClass.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.DataBind() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.Destroy() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject.ElementObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EnableHtmlSanitizer.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EnableItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EnableItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items, Alis.Reactive.ValuesAndSources.Arg<bool>! enable) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EnableItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items, Alis.Reactive.ValuesAndSources.Arg<bool>! enable, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EnablePersistence.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EnableRtl.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EnableScrolling.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EventObject
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EventObject.EventObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EventObject.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EventObject.PreventDefault() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EventObject.StopPropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EventObject.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.Filter.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.FusionContextMenu() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.GetItemIndex(Alis.Reactive.ValuesAndSources.Arg<string!>! item) -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<int>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.GetItemIndex(Alis.Reactive.ValuesAndSources.Arg<string!>! item, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<int>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.GetItemIndex(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItem!>! item) -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<int>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.GetItemIndex(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItem!>! item, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<int>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.GetMenuWidth(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ElementObject!>! menuElement, Alis.Reactive.ValuesAndSources.Arg<double>! width, Alis.Reactive.ValuesAndSources.Arg<bool>! isRtl) -> Alis.Reactive.Declarations.MethodResult<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.GetRootElement() -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HideItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HideItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HoverDelay.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.Blur() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.Focus() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.HTEle() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.InnerText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.OffsetHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.OffsetLeft.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.OffsetTop.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.OffsetWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.Blur() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.Focus() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.HTMLUListElement() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.InnerText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.OffsetHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.OffsetLeft.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.OffsetTop.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.OffsetWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTMLUListElement.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.InsertAfter(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel!>!>! items, Alis.Reactive.ValuesAndSources.Arg<string!>! text) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.InsertAfter(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel!>!>! items, Alis.Reactive.ValuesAndSources.Arg<string!>! text, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.InsertBefore(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel!>!>! items, Alis.Reactive.ValuesAndSources.Arg<string!>! text) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.InsertBefore(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel!>!>! items, Alis.Reactive.ValuesAndSources.Arg<string!>! text, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.IsDestroyed.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.Items.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ItemTemplate.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ItemTemplateArgs
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ItemTemplateArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ItemTemplateArgs.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ItemTemplateArgs.ItemTemplateArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ItemTemplateArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ItemTemplateArgs.Separator.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ItemTemplateArgs.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ItemTemplateArgs.Url.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ItemTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ItemTemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.Locale.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuAnimationSettingsModel
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuAnimationSettingsModel.Duration.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuAnimationSettingsModel.Easing.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuAnimationSettingsModel.Effect.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuEffect>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuAnimationSettingsModel.MenuAnimationSettingsModel() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuEventArgs
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuEventArgs.Item.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.EventObject!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuEventArgs.Item.get -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuEventArgs.MenuEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItem
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItem.IconCss.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItem.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItem.Items.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItem.MenuItem() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItem.Separator.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItem.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItem.Url.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.IconCss.get -> string?
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.IconCss.set -> void
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Id.get -> string?
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Id.set -> void
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Items.get -> System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel!>?
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Items.set -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.IconCss.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Items.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel!>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.MenuItemModel() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Separator.get -> bool?
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Separator.set -> void
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Text.get -> string?
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Text.set -> void
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Url.get -> string?
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Url.set -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Separator.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel.Url.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.OnClose.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.OpenCloseMenuEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.OnOpen.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.OpenCloseMenuEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.Open(Alis.Reactive.ValuesAndSources.Arg<double>! top, Alis.Reactive.ValuesAndSources.Arg<double>! left) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.Open(Alis.Reactive.ValuesAndSources.Arg<double>! top, Alis.Reactive.ValuesAndSources.Arg<double>! left, Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle!>! target) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.OpenCloseMenuEventArgs
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.OpenCloseMenuEventArgs.Items.get -> Alis.Reactive.Declarations.ReadOnly<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel!>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.OpenCloseMenuEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.OpenCloseMenuEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.OpenCloseMenuEventArgs.OpenCloseMenuEventArgs() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.OpenCloseMenuEventArgs.ParentItem.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.OpenCloseMenuEventArgs.ParentItem.get -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItemModel!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.Refresh() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.RemoveItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.RemoveItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.Select.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.SetItem(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItem!>! item) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.SetItem(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItem!>! item, Alis.Reactive.ValuesAndSources.Arg<string!>! id) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.SetItem(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.MenuItem!>! item, Alis.Reactive.ValuesAndSources.Arg<string!>! id, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ShowItemOnClick.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ShowItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.ShowItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenu.Target.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionContextMenuHtml
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuEffect
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuEffect.FadeIn = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuEffect
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuEffect.None = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuEffect
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuEffect.SlideDown = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuEffect
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuEffect.ZoomIn = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuEffect
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel.FusionContextMenuMenuItemModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel.IconCss.get -> string?
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel.IconCss.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel.Id.get -> string?
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel.Id.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel.Separator.get -> bool?
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel.Separator.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel.Text.get -> string?
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel.Text.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel.Url.get -> string?
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuItemModel.Url.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuOpenType
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuOpenType.Auto = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuOpenType
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuOpenType.Click = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuOpenType
+Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuOpenType.Hover = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionContextMenuMenuOpenType
 Alis.Reactive.Fusion.FusionComponents.FusionDateFormatPattern
 Alis.Reactive.Fusion.FusionComponents.FusionDateFormatPattern.FusionDateFormatPattern() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDateFormatPattern.Skeleton.get -> string?
@@ -1091,23 +1396,320 @@ Alis.Reactive.Fusion.FusionComponents.FusionDateTimePicker<TValue>.Step.get -> A
 Alis.Reactive.Fusion.FusionComponents.FusionDateTimePicker<TValue>.Value.get -> Alis.Reactive.Declarations.Property<TValue>!
 Alis.Reactive.Fusion.FusionComponents.FusionDateTimePickerHtml
 Alis.Reactive.Fusion.FusionComponents.FusionDialog
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.AllowDragging.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.AnimationSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.AnimationSettingsModel!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.AnimationSettingsModel
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.AnimationSettingsModel.AnimationSettingsModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.AnimationSettingsModel.Delay.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.AnimationSettingsModel.Duration.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.AnimationSettingsModel.Effect.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect>!
 Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeClose.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs.BeforeCloseEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs.ClosedBy.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs.Container.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs.PreventFocus.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs.Target.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeCloseEventArgs.TargetElement.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle!
 Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeOpen.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeOpenEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeOpenEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeOpenEventArgs.BeforeOpenEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeOpenEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionDialog.Close.get -> Alis.Reactive.Declarations.Event!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeOpenEventArgs.Container.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeOpenEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeOpenEventArgs.MaxHeight.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeOpenEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeOpenEventArgs.Target.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeOpenEventArgs.TargetElement.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeSanitizeHtml.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeSanitizeHtmlArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeSanitizeHtmlArgs
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeSanitizeHtmlArgs.BeforeSanitizeHtmlArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeSanitizeHtmlArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeSanitizeHtmlArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.BeforeSanitizeHtmlArgs.Selectors.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.SanitizeSelectors!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel.ButtonModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel.Content.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel.Created.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel.CssClass.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel.Disabled.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel.EnableHtmlSanitizer.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel.EnablePersistence.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel.EnableRtl.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel.IconCss.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel.IconPosition.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel.IsPrimary.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel.IsToggle.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel.Locale.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonPropsModel
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonPropsModel.ButtonModel.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonModel!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonPropsModel.ButtonPropsModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonPropsModel.IsFlat.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonPropsModel.Type.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Buttons.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionDialog.ButtonPropsModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Close.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.CloseEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.CloseEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.CloseEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.CloseEventArgs.ClosedBy.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.CloseEventArgs.CloseEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.CloseEventArgs.Container.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.CloseEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.CloseEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.CloseEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.CloseEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.CloseEventArgs.PreventFocus.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.CloseEventArgs.Target.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.CloseOnEscape.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Content.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ContentArgs
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ContentArgs.ContentArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ContentArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ContentArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ContentCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionDialog.ContentArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.CssClass.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DataBind() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Destroy() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Destroyed.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Drag.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragEventArgs.DragEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragEventArgs.Target.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStart.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStartEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStartEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStartEventArgs.DragElement.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStartEventArgs.DragStartEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStartEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStartEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStartEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStartEventArgs.Target.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStop.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStopEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStopEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStopEventArgs.DragStopEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStopEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStopEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStopEventArgs.Helper.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStopEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.DragStopEventArgs.Target.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject.ElementObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ElementObject.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EnableHtmlSanitizer.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EnablePersistence.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EnableResize.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EnableRtl.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.Bubbles.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.Cancelable.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.Composed.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.ComposedPath() -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventTarget!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.CurrentTarget.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventTarget!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.DefaultPrevented.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.EventObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.EventPhase.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.NONE.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.PreventDefault() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.StopImmediatePropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.StopPropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.Target.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventTarget!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.TimeStamp.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventTarget
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventTarget.EventTarget() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.FooterTemplate.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.FooterTemplateArgs
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.FooterTemplateArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.FooterTemplateArgs.FooterTemplateArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.FooterTemplateArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.FooterTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionDialog.FooterTemplateArgs!, string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionDialog.FusionDialog() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.GetDimension() -> Alis.Reactive.Declarations.MethodResult<Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogDimension!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.GetRootElement() -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Header.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HeaderArgs
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HeaderArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HeaderArgs.HeaderArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HeaderArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HeaderCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionDialog.HeaderArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Height.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HeightNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionDialog.Hide() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionDialog.Open.get -> Alis.Reactive.Declarations.Event!
-Alis.Reactive.Fusion.FusionComponents.FusionDialog.OverlayClick.get -> Alis.Reactive.Declarations.Event!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Hide(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionDialog.EventObject!>! event) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.Blur() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.Focus() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.HTEle() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.InnerText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.OffsetHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.OffsetLeft.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.OffsetTop.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.OffsetWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.Blur() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.Focus() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.HTMLElement() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.InnerText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.OffsetHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.OffsetLeft.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.OffsetTop.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.OffsetWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.IsDestroyed.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.IsModal.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Locale.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MinHeight.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MinHeightNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.AltKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.Button.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.ClientX.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.ClientY.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.CtrlKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.MetaKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.MouseEvent() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.PageX.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.PageY.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.PreventDefault() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.ShiftKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.StopPropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Open.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.OpenEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.OpenEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.OpenEventArgs.Container.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.OpenEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.OpenEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.OpenEventArgs.OpenEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.OpenEventArgs.PreventFocus.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.OpenEventArgs.Target.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.OverlayClick.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.AltKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.Button.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.ClientX.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.ClientY.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.CtrlKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.MetaKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.PageX.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.PageY.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.PointerEvent() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.PreventDefault() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.ShiftKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.StopPropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PointerEvent.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Position.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.PositionDataModel!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PositionDataModel
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PositionDataModel.PositionDataModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PositionDataModel.X.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PositionDataModel.XNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PositionDataModel.Y.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.PositionDataModel.YNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Refresh() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDialog.RefreshPosition() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ResizeHandles.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ResizeStart.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ResizeStop.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Resizing.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDialog.MouseEvent!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.SanitizeHelper(Alis.Reactive.ValuesAndSources.Arg<string!>! value) -> Alis.Reactive.Declarations.MethodResult<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.SanitizeRemoveAttrs
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.SanitizeRemoveAttrs.Attribute.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.SanitizeRemoveAttrs.SanitizeRemoveAttrs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.SanitizeRemoveAttrs.Selector.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.SanitizeSelectors
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.SanitizeSelectors.Attributes.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionDialog.SanitizeRemoveAttrs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.SanitizeSelectors.SanitizeSelectors() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.SanitizeSelectors.Tags.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<string!>!>!
 Alis.Reactive.Fusion.FusionComponents.FusionDialog.Show() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Show(Alis.Reactive.ValuesAndSources.Arg<bool>! isFullScreen) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ShowCloseIcon.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Target.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.TargetElement.get -> Alis.Reactive.Fusion.FusionComponents.FusionDialog.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Visible.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.Width.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.WidthNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialog.ZIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogDimension
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogDimension.FusionDialogDialogDimension() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogDimension.Height.get -> double
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogDimension.Height.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogDimension.Width.get -> double
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogDimension.Width.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.Fade = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.FadeZoom = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.FlipLeftDown = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.FlipLeftUp = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.FlipRightDown = 4 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.FlipRightUp = 5 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.FlipXDown = 6 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.FlipXUp = 7 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.FlipYLeft = 8 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.FlipYRight = 9 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.None = 10 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.SlideBottom = 11 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.SlideLeft = 12 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.SlideRight = 13 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.SlideTop = 14 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
+Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect.Zoom = 15 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogDialogEffect
 Alis.Reactive.Fusion.FusionComponents.FusionDialogHtml
+Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles
+Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles.All = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles
+Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles.East = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles
+Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles.North = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles
+Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles.NorthEast = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles
+Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles.NorthWest = 4 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles
+Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles.South = 5 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles
+Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles.SouthEast = 6 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles
+Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles.SouthWest = 7 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles
+Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles.West = 8 -> Alis.Reactive.Fusion.FusionComponents.FusionDialogResizeHandles
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownButton
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownButton.AddItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionDropDownButtonItemModel!>!>! items) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDropDownButton.AddItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionDropDownButtonItemModel!>!>! items, Alis.Reactive.ValuesAndSources.Arg<string!>! text) -> void
@@ -7120,45 +7722,218 @@ Alis.Reactive.Fusion.FusionComponents.FusionMention<TValue>.Search(Alis.Reactive
 Alis.Reactive.Fusion.FusionComponents.FusionMention<TValue>.ShowPopup() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionMentionHtml
 Alis.Reactive.Fusion.FusionComponents.FusionMenu
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.AnimationSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuAnimationSettingsModel!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeClose.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeItemRender.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpen.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs.BeforeOpenCloseMenuEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionMenu.EventObject!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs.IsFocused.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs.Items.get -> Alis.Reactive.Declarations.ReadOnly<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel!>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs.Items.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs.Left.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs.ParentItem.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs.ParentItem.get -> Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs.ShowSubMenuOn.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuOpenType>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.BeforeOpenCloseMenuEventArgs.Top.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.Close() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.CssClass.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.DataBind() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.Destroy() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject.ElementObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.EnableHtmlSanitizer.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.EnableItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.EnableItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items, Alis.Reactive.ValuesAndSources.Arg<bool>! enable) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.EnableItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items, Alis.Reactive.ValuesAndSources.Arg<bool>! enable, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.EnablePersistence.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.EnableRtl.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.EnableScrolling.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.EventObject
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.EventObject.EventObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.EventObject.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.EventObject.PreventDefault() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.EventObject.StopPropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.EventObject.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.Fields.get -> Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.Children.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.ChildrenList.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<string!>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.FieldSettingsModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.IconCss.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.IconCssList.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<string!>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.ItemId.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.ItemIdList.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<string!>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.ParentId.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.ParentIdList.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<string!>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.Separator.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.SeparatorList.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<string!>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.TextList.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<string!>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.Url.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.FieldSettingsModel.UrlList.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<string!>!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.FusionMenu() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.GetItemIndex(Alis.Reactive.ValuesAndSources.Arg<string!>! item) -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<int>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.GetItemIndex(Alis.Reactive.ValuesAndSources.Arg<string!>! item, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<int>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.GetItemIndex(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItem!>! item) -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<int>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.GetItemIndex(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItem!>! item, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> Alis.Reactive.Declarations.MethodResult<System.Collections.Generic.IReadOnlyList<int>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.GetMenuWidth(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionMenu.ElementObject!>! menuElement, Alis.Reactive.ValuesAndSources.Arg<double>! width, Alis.Reactive.ValuesAndSources.Arg<bool>! isRtl) -> Alis.Reactive.Declarations.MethodResult<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.GetRootElement() -> Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HamburgerMode.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HideItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HideItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HoverDelay.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.Blur() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.Focus() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.HTEle() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.InnerText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.OffsetHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.OffsetLeft.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.OffsetTop.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.OffsetWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.Blur() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.Focus() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.HTMLUListElement() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.InnerText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.OffsetHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.OffsetLeft.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.OffsetTop.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.OffsetWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTMLUListElement.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.InsertAfter(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel!>!>! items, Alis.Reactive.ValuesAndSources.Arg<string!>! text) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.InsertAfter(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel!>!>! items, Alis.Reactive.ValuesAndSources.Arg<string!>! text, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.InsertBefore(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel!>!>! items, Alis.Reactive.ValuesAndSources.Arg<string!>! text) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.InsertBefore(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel!>!>! items, Alis.Reactive.ValuesAndSources.Arg<string!>! text, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.IsDestroyed.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.Items<TRow>() -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<TRow>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.Locale.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuAnimationSettingsModel
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuAnimationSettingsModel.Duration.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuAnimationSettingsModel.Easing.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuAnimationSettingsModel.Effect.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuEffect>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuAnimationSettingsModel.MenuAnimationSettingsModel() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuEventArgs
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuEventArgs.Item.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionMenu.EventObject!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuEventArgs.Item.get -> Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuEventArgs.MenuEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItem
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItem.IconCss.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItem.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItem.Items.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItem.MenuItem() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItem.Separator.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItem.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItem.Url.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.IconCss.get -> string?
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.IconCss.set -> void
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Id.get -> string?
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Id.set -> void
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Items.get -> System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel!>?
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Items.set -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.IconCss.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Items.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.MenuItemModel() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Separator.get -> bool?
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Separator.set -> void
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Text.get -> string?
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Text.set -> void
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Url.get -> string?
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Url.set -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Separator.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel.Url.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.OnClose.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionMenu.OpenCloseMenuEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.OnOpen.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionMenu.OpenCloseMenuEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.Open() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.OpenCloseMenuEventArgs
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.OpenCloseMenuEventArgs.Items.get -> Alis.Reactive.Declarations.ReadOnly<System.Collections.Generic.IReadOnlyList<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel!>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.OpenCloseMenuEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionMenu.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.OpenCloseMenuEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.OpenCloseMenuEventArgs.OpenCloseMenuEventArgs() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionMenu.OpenCloseMenuEventArgs.ParentItem.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.OpenCloseMenuEventArgs.ParentItem.get -> Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItemModel!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.Orientation.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionMenuOrientation>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.Refresh() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.RemoveItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.RemoveItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionMenu.Select.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.SetItem(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItem!>! item) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.SetItem(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItem!>! item, Alis.Reactive.ValuesAndSources.Arg<string!>! id) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.SetItem(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionMenu.MenuItem!>! item, Alis.Reactive.ValuesAndSources.Arg<string!>! id, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ShowItemOnClick.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ShowItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.ShowItems(Alis.Reactive.ValuesAndSources.Arg<System.Collections.Generic.IReadOnlyList<string!>!>! items, Alis.Reactive.ValuesAndSources.Arg<bool>! isUniqueId) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.Target.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.Template.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.TemplateArgs
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.TemplateArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.TemplateArgs.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.TemplateArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.TemplateArgs.Separator.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.TemplateArgs.TemplateArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.TemplateArgs.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.TemplateArgs.Url.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.TemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionMenu.TemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionMenu.Title.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMenuHtml
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuEffect
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuEffect.FadeIn = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuEffect
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuEffect.None = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuEffect
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuEffect.SlideDown = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuEffect
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuEffect.ZoomIn = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuEffect
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel.FusionMenuMenuItemModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel.IconCss.get -> string?
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel.IconCss.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel.Id.get -> string?
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel.Id.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel.Separator.get -> bool?
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel.Separator.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel.Text.get -> string?
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel.Text.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel.Url.get -> string?
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuItemModel.Url.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuOpenType
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuOpenType.Auto = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuOpenType
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuOpenType.Click = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuOpenType
+Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuOpenType.Hover = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionMenuMenuOpenType
+Alis.Reactive.Fusion.FusionComponents.FusionMenuOrientation
+Alis.Reactive.Fusion.FusionComponents.FusionMenuOrientation.Horizontal = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionMenuOrientation
+Alis.Reactive.Fusion.FusionComponents.FusionMenuOrientation.Vertical = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionMenuOrientation
 Alis.Reactive.Fusion.FusionComponents.FusionMultiColumnComboBox<TValue>
 Alis.Reactive.Fusion.FusionComponents.FusionMultiColumnComboBox<TValue>.Change.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionMultiColumnComboBox<TValue>.ChangeEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMultiColumnComboBox<TValue>.ChangeEventArgs
@@ -8385,29 +9160,138 @@ Alis.Reactive.Fusion.FusionComponents.FusionSplitButtonSplitButtonIconPosition.L
 Alis.Reactive.Fusion.FusionComponents.FusionSplitButtonSplitButtonIconPosition.Top = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionSplitButtonSplitButtonIconPosition
 Alis.Reactive.Fusion.FusionComponents.FusionStepper
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.ActiveStep.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.Animation.get -> Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperAnimationSettingsModel!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.BeforeStepRender.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperRenderingEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.CssClass.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.DataBind() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.Destroy() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.EnablePersistence.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.EnableRtl.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.EventObject
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.EventObject.EventObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.EventObject.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.EventObject.PreventDefault() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.EventObject.StopPropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.EventObject.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.FusionStepper() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.GetRootElement() -> Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.Blur() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.Focus() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.HTEle() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.InnerText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.OffsetHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.OffsetLeft.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.OffsetTop.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.OffsetWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.IsDestroyed.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.LabelPosition.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.Linear.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.Locale.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.NextStep() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.Orientation.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.PreviousStep() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.ReadOnlyValue.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.Refresh() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.RefreshProgressbar() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.Reset() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.ShowTooltip.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepChanged.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangedEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepChanging.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangingEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepClick.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperClickEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepModel
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepModel.CssClass.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepModel.Disabled.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepModel.IconCss.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepModel.IsValid.get -> Alis.Reactive.Declarations.Property<bool?>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepModel.Label.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepModel.Optional.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepModel.Status.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepModel.StepModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepModel.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperAnimationSettingsModel
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperAnimationSettingsModel.Delay.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperAnimationSettingsModel.Duration.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperAnimationSettingsModel.Enable.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperAnimationSettingsModel.StepperAnimationSettingsModel() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangedEventArgs
-Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangedEventArgs.ActiveStep.get -> Alis.Reactive.Declarations.ReadOnly<int>!
-Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangedEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangedEventArgs.PreviousStep.get -> Alis.Reactive.Declarations.ReadOnly<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangedEventArgs.ActiveStep.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangedEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangedEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionStepper.EventObject!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangedEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangedEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangedEventArgs.PreviousStep.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangedEventArgs.StepperChangedEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangingEventArgs
-Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangingEventArgs.ActiveStep.get -> Alis.Reactive.Declarations.ReadOnly<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangingEventArgs.ActiveStep.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangingEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangingEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangingEventArgs.PreviousStep.get -> Alis.Reactive.Declarations.ReadOnly<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangingEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangingEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionStepper.EventObject!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangingEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangingEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangingEventArgs.PreviousStep.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperChangingEventArgs.StepperChangingEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperClickEventArgs
-Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperClickEventArgs.ActiveStep.get -> Alis.Reactive.Declarations.ReadOnly<int>!
-Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperClickEventArgs.PreviousStep.get -> Alis.Reactive.Declarations.ReadOnly<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperClickEventArgs.ActiveStep.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperClickEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperClickEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionStepper.EventObject!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperClickEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperClickEventArgs.PreviousStep.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperClickEventArgs.StepperClickEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperRenderingEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperRenderingEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionStepper.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperRenderingEventArgs.Index.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperRenderingEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepperRenderingEventArgs.StepperRenderingEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.Steps.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.StepType.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.Template.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgs
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgs.CurrentStep.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgs.Step.get -> Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgsStep!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgs.TemplateArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgsStep
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgsStep.CssClass.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgsStep.Disabled.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgsStep.IconCss.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgsStep.Label.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgsStep.Optional.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgsStep.TemplateArgsStep() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgsStep.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionStepper.TemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplate.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgs
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgs.TooltipTemplateArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgs.Value.get -> Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgsValue!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgsValue
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgsValue.CssClass.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgsValue.Disabled.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgsValue.IconCss.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgsValue.Label.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgsValue.Optional.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgsValue.Status.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgsValue.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgsValue.TooltipTemplateArgsValue() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionStepper.TooltipTemplateArgs!, string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionStepperHtml
 Alis.Reactive.Fusion.FusionComponents.FusionSwitch
 Alis.Reactive.Fusion.FusionComponents.FusionSwitch.BeforeChange.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionSwitch.BeforeChangeEventArgs!>!
@@ -9219,18 +10103,150 @@ Alis.Reactive.Fusion.FusionComponents.FusionToolbarOverflowOption.Show = 2 -> Al
 Alis.Reactive.Fusion.FusionComponents.FusionTooltip
 Alis.Reactive.Fusion.FusionComponents.FusionTooltip.AfterClose.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionTooltip.AfterOpen.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Animation.get -> Alis.Reactive.Fusion.FusionComponents.FusionTooltip.AnimationModel!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.AnimationModel
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.AnimationModel.AnimationModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.AnimationModel.Close.get -> Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipAnimationSettings!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.AnimationModel.Open.get -> Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipAnimationSettings!
 Alis.Reactive.Fusion.FusionComponents.FusionTooltip.BeforeClose.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.BeforeCollision.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionTooltip.BeforeOpen.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionTooltip.BeforeRender.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Close() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Close(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionTooltipTooltipAnimationSettings!>! animation) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.CloseDelay.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Container.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.ContainerElement.get -> Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Content.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.ContentArgs
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.ContentArgs.ContentArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.ContentArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.ContentArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.ContentCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionTooltip.ContentArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.CssClass.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.DataBind() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Destroy() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Destroyed.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionTooltip.DestroyedEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.DestroyedEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.DestroyedEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.DestroyedEventArgs.DestroyedEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.DestroyedEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.EnableHtmlParse.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.EnableHtmlSanitizer.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.EnablePersistence.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.EnableRtl.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.EventObject
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.EventObject.EventObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.EventObject.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.EventObject.PreventDefault() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.EventObject.StopPropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.EventObject.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionTooltip.FusionTooltip() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.GetRootElement() -> Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Height.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HeightNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.Blur() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.Focus() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.HTEle() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.InnerText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.OffsetHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.OffsetLeft.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.OffsetTop.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.OffsetWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.IsDestroyed.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.IsSticky.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Locale.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.MouseTrail.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.OffsetX.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.OffsetY.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Open() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Open(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle!>! element) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Open(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle!>! element, Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionTooltipTooltipAnimationSettings!>! animation) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.OpenDelay.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.OpensOn.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Position.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition>!
 Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Refresh() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Refresh(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle!>! target) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.ShowTipPointer.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Target.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TipPointerPosition.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionTooltipTipPointerPosition>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipAnimationSettings
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipAnimationSettings.Delay.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipAnimationSettings.Duration.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipAnimationSettings.Effect.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipAnimationSettings.TooltipAnimationSettings() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs.CollidedPosition.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionTooltip.EventObject!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs.Target.get -> Alis.Reactive.Fusion.FusionComponents.FusionTooltip.HTEle!
 Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs.TooltipEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.TooltipEventArgs.Type.get -> Alis.Reactive.Declarations.ReadOnly<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.Width.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.WidthNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltip.WindowCollision.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.FadeIn = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.FadeOut = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.FadeZoomIn = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.FadeZoomOut = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.FlipXDownIn = 4 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.FlipXDownOut = 5 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.FlipXUpIn = 6 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.FlipXUpOut = 7 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.FlipYLeftIn = 8 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.FlipYLeftOut = 9 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.FlipYRightIn = 10 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.FlipYRightOut = 11 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.None = 12 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.ZoomIn = 13 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect.ZoomOut = 14 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect
 Alis.Reactive.Fusion.FusionComponents.FusionTooltipHtml
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition.BottomCenter = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition.BottomLeft = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition.BottomRight = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition.LeftBottom = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition.LeftCenter = 4 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition.LeftTop = 5 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition.RightBottom = 6 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition.RightCenter = 7 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition.RightTop = 8 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition.TopCenter = 9 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition.TopLeft = 10 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition.TopRight = 11 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipTipPointerPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipTipPointerPosition.Auto = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipTipPointerPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipTipPointerPosition.End = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipTipPointerPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipTipPointerPosition.Middle = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipTipPointerPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipTipPointerPosition.Start = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipTipPointerPosition
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipTooltipAnimationSettings
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipTooltipAnimationSettings.Delay.get -> double?
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipTooltipAnimationSettings.Delay.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipTooltipAnimationSettings.Duration.get -> double?
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipTooltipAnimationSettings.Duration.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipTooltipAnimationSettings.Effect.get -> Alis.Reactive.Fusion.FusionComponents.FusionTooltipEffect?
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipTooltipAnimationSettings.Effect.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionTooltipTooltipAnimationSettings.FusionTooltipTooltipAnimationSettings() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionUploader
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.ClearAll() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo

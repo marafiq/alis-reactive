@@ -1,0 +1,52 @@
+probe	1
+observed	beforeClose
+argument	beforeClose	0	object	false
+observed	beforeItemRender
+argument	beforeItemRender	0	object	false
+observed	beforeOpen
+argument	beforeOpen	0	object	false
+observed	onClose
+argument	onClose	0	object	false
+observed	onOpen
+argument	onOpen	0	object	false
+observed	select
+argument	select	0	object	false
+observed	itemTemplate
+argument	itemTemplate	0	object	false
+argument	itemTemplate	1	object	false
+argument	itemTemplate	2	string	false
+argument	itemTemplate	3	element	false
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	event	property	false	false	false	event:Event
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	isFocused	property	true	false	false	boolean
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	left	property	true	false	false	number
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	parentItem	property	false	true	false	null
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	showSubMenuOn	property	true	false	false	string
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	top	property	true	false	false	number
+member	@syncfusion/ej2-navigations	MenuEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-navigations	MenuEventArgs	event	property	true	false	false	event:PointerEvent
+member	@syncfusion/ej2-navigations	MenuEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-navigations	MenuEventArgs.item
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	iconCss	property	false	true	false	null
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	items	property	false	false	false	array
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	url	property	false	false	false	string
+member	@syncfusion/ej2-navigations	MenuEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	parentItem	property	false	true	false	null
+type	@syncfusion/ej2-navigations	ContextMenu.itemTemplate
+member	@syncfusion/ej2-navigations	ContextMenu.itemTemplate	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ContextMenu.itemTemplate	iconCss	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ContextMenu.itemTemplate	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ContextMenu.itemTemplate	items	property	false	false	false	array
+member	@syncfusion/ej2-navigations	ContextMenu.itemTemplate	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ContextMenu.itemTemplate	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ContextMenu.itemTemplate	url	property	false	false	false	string

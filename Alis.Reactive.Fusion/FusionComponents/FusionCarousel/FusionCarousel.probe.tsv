@@ -1,0 +1,49 @@
+probe	1
+observed	slideChanged
+argument	slideChanged	0	object	false
+observed	slideChanging
+argument	slideChanging	0	object	false
+observed	indicatorsTemplate
+argument	indicatorsTemplate	0	object	false
+argument	indicatorsTemplate	1	object	false
+argument	indicatorsTemplate	2	string	false
+observed	itemTemplate
+argument	itemTemplate	0	row	false
+argument	itemTemplate	1	object	false
+argument	itemTemplate	2	string	false
+observed	nextButtonTemplate
+argument	nextButtonTemplate	0	object	false
+argument	nextButtonTemplate	1	object	false
+argument	nextButtonTemplate	2	string	false
+observed	playButtonTemplate
+argument	playButtonTemplate	0	object	false
+argument	playButtonTemplate	1	object	false
+argument	playButtonTemplate	2	string	false
+observed	previousButtonTemplate
+argument	previousButtonTemplate	0	object	false
+argument	previousButtonTemplate	1	object	false
+argument	previousButtonTemplate	2	string	false
+member	@syncfusion/ej2-navigations	SlideChangedEventArgs	currentIndex	property	false	false	false	number
+member	@syncfusion/ej2-navigations	SlideChangedEventArgs	currentSlide	property	false	false	false	element
+member	@syncfusion/ej2-navigations	SlideChangedEventArgs	isSwiped	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	SlideChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	SlideChangedEventArgs	previousIndex	property	false	false	false	number
+member	@syncfusion/ej2-navigations	SlideChangedEventArgs	previousSlide	property	false	false	false	element
+member	@syncfusion/ej2-navigations	SlideChangedEventArgs	slideDirection	property	false	false	false	string
+member	@syncfusion/ej2-navigations	SlideChangingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	SlideChangingEventArgs	currentIndex	property	false	false	false	number
+member	@syncfusion/ej2-navigations	SlideChangingEventArgs	currentSlide	property	false	false	false	element
+member	@syncfusion/ej2-navigations	SlideChangingEventArgs	isSwiped	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	SlideChangingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	SlideChangingEventArgs	nextIndex	property	false	false	false	number
+member	@syncfusion/ej2-navigations	SlideChangingEventArgs	nextSlide	property	false	false	false	element
+member	@syncfusion/ej2-navigations	SlideChangingEventArgs	slideDirection	property	false	false	false	string
+type	@syncfusion/ej2-navigations	Carousel.indicatorsTemplate
+member	@syncfusion/ej2-navigations	Carousel.indicatorsTemplate	index	property	false	false	false	number
+member	@syncfusion/ej2-navigations	Carousel.indicatorsTemplate	selectedIndex	property	false	false	false	number
+type	@syncfusion/ej2-navigations	Carousel.itemTemplate
+type	@syncfusion/ej2-navigations	Carousel.nextButtonTemplate
+member	@syncfusion/ej2-navigations	Carousel.nextButtonTemplate	type	property	false	false	false	string
+type	@syncfusion/ej2-navigations	Carousel.playButtonTemplate
+type	@syncfusion/ej2-navigations	Carousel.previousButtonTemplate
+member	@syncfusion/ej2-navigations	Carousel.previousButtonTemplate	type	property	false	false	false	string
