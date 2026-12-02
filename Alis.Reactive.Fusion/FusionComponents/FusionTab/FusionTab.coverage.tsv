@@ -1,0 +1,180 @@
+coverage	1
+FusionTab	addEventListener	skip	EJ2 base plumbing
+FusionTab	addTab	skip	parameter items has no usable type
+FusionTab	added	door	Event<AddEventArgs>
+FusionTab	adding	door	Event<AddEventArgs>
+FusionTab	allowDragAndDrop	door	Property<bool>
+FusionTab	allowServerDataBinding	skip	EJ2 base plumbing
+FusionTab	animation	door	LiveObject<TabAnimationSettingsModel>
+FusionTab	appendTo	skip	EJ2 base plumbing
+FusionTab	clearTemplates	door	Property<bool>
+FusionTab	created	skip	EJ2 base plumbing
+FusionTab	cssClass	door	Property<string>
+FusionTab	currentContext	skip	EJ2 base plumbing
+FusionTab	dataBind	door	1 overload
+FusionTab	destroy	door	1 overload
+FusionTab	destroyed	door	Event<EventObject>
+FusionTab	disable	door	1 overload
+FusionTab	dragArea	door	Property<string?>
+FusionTab	dragged	door	Event<DragEventArgs>
+FusionTab	dragging	door	Event<DragEventArgs>
+FusionTab	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionTab	element	door	LiveObject<HTEle>
+FusionTab	enableHtmlSanitizer	door	Property<bool>
+FusionTab	enablePersistence	door	Property<bool>
+FusionTab	enableRtl	door	Property<bool>
+FusionTab	enableTab	door	1 overload
+FusionTab	getItemIndex	door	1 overload
+FusionTab	getRootElement	door	1 overload
+FusionTab	headerPlacement	door	Property<FusionTabHeaderPosition>
+FusionTab	height	door	WriteOnly<double>
+FusionTab	height	door	WriteOnly<string>
+FusionTab	heightAdjustMode	door	Property<FusionTabHeightStyles>
+FusionTab	hideTab	door	2 overloads
+FusionTab	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionTab	isAngular	skip	EJ2 base plumbing
+FusionTab	isDestroyed	door	Property<bool>
+FusionTab	isReact	skip	EJ2 base plumbing
+FusionTab	isServerRendered	skip	EJ2 base plumbing
+FusionTab	isVue	skip	EJ2 base plumbing
+FusionTab	items	door	LiveObjects<TabItemModel>
+FusionTab	loadOn	door	Property<FusionTabContentLoad>
+FusionTab	locale	door	Property<string>
+FusionTab	onDragStart	door	Event<DragEventArgs>
+FusionTab	overflowMode	door	Property<FusionTabOverflowMode>
+FusionTab	portals	skip	EJ2 base plumbing
+FusionTab	refresh	door	1 overload
+FusionTab	refreshActiveTab	door	1 overload
+FusionTab	refreshActiveTabBorder	door	1 overload
+FusionTab	refreshOverflow	door	1 overload
+FusionTab	removeEventListener	skip	EJ2 base plumbing
+FusionTab	removeTab	door	1 overload
+FusionTab	removed	door	Event<RemoveEventArgs>
+FusionTab	removing	door	Event<RemoveEventArgs>
+FusionTab	reorderActiveTab	door	Property<bool>
+FusionTab	root	skip	EJ2 base plumbing
+FusionTab	scrollStep	door	Property<double?>
+FusionTab	select	door	4 overloads
+FusionTab	selected	door	Event<SelectEventArgs>
+FusionTab	selectedItem	door	Property<double>
+FusionTab	selecting	door	Event<SelectingEventArgs>
+FusionTab	serverDataBind	skip	EJ2 base plumbing
+FusionTab	showCloseButton	door	Property<bool>
+FusionTab	swipeMode	door	Property<FusionTabTabSwipeMode>
+FusionTab	tabId	door	Property<string>
+FusionTab	width	door	WriteOnly<double>
+FusionTab	width	door	WriteOnly<string>
+AddEventArgs	addedItems	door	LiveObjects<TabItemModel>
+AddEventArgs	cancel	door	Property<bool>
+AddEventArgs	name	door	Property<string>
+TabAnimationSettingsModel	next	door	LiveObject<TabActionSettingsModel>
+TabAnimationSettingsModel	previous	door	LiveObject<TabActionSettingsModel>
+EventObject	AT_TARGET	skip	not a C# identifier
+EventObject	BUBBLING_PHASE	skip	not a C# identifier
+EventObject	CAPTURING_PHASE	skip	not a C# identifier
+EventObject	NONE	door	ReadOnly<double>
+EventObject	bubbles	door	ReadOnly<bool>
+EventObject	cancelBubble	skip	@deprecated
+EventObject	cancelable	door	ReadOnly<bool>
+EventObject	composed	door	ReadOnly<bool>
+EventObject	composedPath	door	1 overload
+EventObject	currentTarget	door	LiveObject<EventTarget>
+EventObject	defaultPrevented	door	ReadOnly<bool>
+EventObject	eventPhase	door	ReadOnly<double>
+EventObject	initEvent	skip	@deprecated
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	returnValue	skip	@deprecated
+EventObject	srcElement	skip	@deprecated
+EventObject	stopImmediatePropagation	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	target	door	LiveObject<EventTarget>
+EventObject	timeStamp	door	ReadOnly<double>
+EventObject	type	door	ReadOnly<string>
+DragEventArgs	cancel	door	Property<bool>
+DragEventArgs	clonedElement	door	LiveObject<HTEle>
+DragEventArgs	draggedItem	door	LiveObject<HTEle>
+DragEventArgs	droppedItem	door	LiveObject<HTEle>
+DragEventArgs	event	door	LiveObject<MouseEvent>
+DragEventArgs	index	door	Property<int>
+DragEventArgs	name	door	Property<string>
+DragEventArgs	target	door	LiveObject<HTEle>
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+TabItemModel	content	door	WriteOnly<string>
+TabItemModel	content as a function	skip	a template the probe never saw called
+TabItemModel	cssClass	door	Property<string>
+TabItemModel	disabled	door	Property<bool>
+TabItemModel	header	door	LiveObject<HeaderModel>
+TabItemModel	headerTemplate	door	WriteOnly<string>
+TabItemModel	headerTemplate as a function	skip	a template the probe never saw called
+TabItemModel	id	door	Property<string?>
+TabItemModel	tabIndex	door	Property<int>
+TabItemModel	visible	door	Property<bool>
+RemoveEventArgs	cancel	door	Property<bool>
+RemoveEventArgs	name	door	Property<string>
+RemoveEventArgs	removedIndex	door	Property<int>
+RemoveEventArgs	removedItem	door	LiveObject<HTEle>
+SelectEventArgs	cancel	door	Property<bool>
+SelectEventArgs	isInteracted	door	Property<bool>
+SelectEventArgs	isSwiped	door	Property<bool>
+SelectEventArgs	name	door	Property<string>
+SelectEventArgs	preventFocus	door	Property<bool>
+SelectEventArgs	previousIndex	door	Property<int>
+SelectEventArgs	previousItem	door	LiveObject<HTEle>
+SelectEventArgs	selectedContent	door	LiveObject<HTEle>
+SelectEventArgs	selectedIndex	door	Property<int>
+SelectEventArgs	selectedItem	door	LiveObject<HTEle>
+SelectingEventArgs	cancel	door	Property<bool>
+SelectingEventArgs	event	door	LiveObject<EventObject>
+SelectingEventArgs	isInteracted	door	Property<bool>
+SelectingEventArgs	isSwiped	door	Property<bool>
+SelectingEventArgs	name	door	Property<string>
+SelectingEventArgs	preventFocus	door	Property<bool>
+SelectingEventArgs	previousIndex	door	Property<int>
+SelectingEventArgs	previousItem	door	LiveObject<HTEle>
+SelectingEventArgs	selectedContent	door	LiveObject<HTEle>
+SelectingEventArgs	selectedIndex	door	Property<int>
+SelectingEventArgs	selectedItem	door	LiveObject<HTEle>
+SelectingEventArgs	selectingContent	door	LiveObject<HTEle>
+SelectingEventArgs	selectingIndex	door	Property<int>
+SelectingEventArgs	selectingItem	door	LiveObject<HTEle>
+TabActionSettingsModel	duration	door	Property<double>
+TabActionSettingsModel	easing	door	Property<string>
+TabActionSettingsModel	effect	door	Property<FusionTabEffect>
+MouseEvent	altKey	door	ReadOnly<bool>
+MouseEvent	button	door	ReadOnly<double>
+MouseEvent	clientX	door	ReadOnly<double>
+MouseEvent	clientY	door	ReadOnly<double>
+MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
+MouseEvent	metaKey	door	ReadOnly<bool>
+MouseEvent	pageX	door	ReadOnly<double>
+MouseEvent	pageY	door	ReadOnly<double>
+MouseEvent	preventDefault	door	1 overload
+MouseEvent	shiftKey	door	ReadOnly<bool>
+MouseEvent	stopPropagation	door	1 overload
+MouseEvent	type	door	ReadOnly<string>
+HeaderModel	iconCss	door	Property<string>
+HeaderModel	iconPosition	door	Property<string>
+HeaderModel	text	door	Property<string>
+HeaderModel	text	door	LiveObject<HTEle>

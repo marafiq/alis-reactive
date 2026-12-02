@@ -1,0 +1,67 @@
+probe	1
+observed	clicked	4
+argument	clicked	0	object	false
+observed	destroyed	1
+argument	destroyed	0	object	false
+observed	expanded	4
+argument	expanded	0	object	false
+observed	expanding	4
+argument	expanding	0	object	false
+observed	headerTemplate	2
+argument	headerTemplate	0	object	false
+argument	headerTemplate	1	object	false
+argument	headerTemplate	2	string	false
+observed	itemTemplate	1
+argument	itemTemplate	0	row	false
+argument	itemTemplate	1	object	false
+argument	itemTemplate	2	string	false
+member	@syncfusion/ej2-navigations	AccordionClickArgs	item	property	false	true	false	object
+type	@syncfusion/ej2-navigations	AccordionClickArgs.item
+member	@syncfusion/ej2-navigations	AccordionClickArgs.item	content	property	false	false	false	string
+member	@syncfusion/ej2-navigations	AccordionClickArgs.item	cssClass	property	false	true	false	null
+member	@syncfusion/ej2-navigations	AccordionClickArgs.item	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	AccordionClickArgs.item	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	AccordionClickArgs.item	header	property	false	false	false	string
+member	@syncfusion/ej2-navigations	AccordionClickArgs.item	iconCss	property	false	true	false	null
+member	@syncfusion/ej2-navigations	AccordionClickArgs.item	id	property	false	true	false	null
+member	@syncfusion/ej2-navigations	AccordionClickArgs.item	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	AccordionClickArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	AccordionClickArgs	originalEvent	property	false	false	false	event:PointerEvent
+type	@syncfusion/ej2-navigations	Accordion.destroyed
+member	@syncfusion/ej2-navigations	Accordion.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Accordion.destroyed	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ExpandedEventArgs	content	property	false	false	false	element
+member	@syncfusion/ej2-navigations	ExpandedEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-navigations	ExpandedEventArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-navigations	ExpandedEventArgs	isExpanded	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ExpandedEventArgs	item	property	false	true	false	object
+type	@syncfusion/ej2-navigations	ExpandedEventArgs.item
+member	@syncfusion/ej2-navigations	ExpandedEventArgs.item	content	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ExpandedEventArgs.item	cssClass	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ExpandedEventArgs.item	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ExpandedEventArgs.item	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ExpandedEventArgs.item	header	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ExpandedEventArgs.item	iconCss	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ExpandedEventArgs.item	id	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ExpandedEventArgs.item	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ExpandedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ExpandEventArgs	content	property	false	false	false	element
+member	@syncfusion/ej2-navigations	ExpandEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-navigations	ExpandEventArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-navigations	ExpandEventArgs	isExpanded	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ExpandEventArgs	item	property	false	true	false	object
+type	@syncfusion/ej2-navigations	ExpandEventArgs.item
+member	@syncfusion/ej2-navigations	ExpandEventArgs.item	content	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ExpandEventArgs.item	cssClass	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ExpandEventArgs.item	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ExpandEventArgs.item	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ExpandEventArgs.item	header	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ExpandEventArgs.item	iconCss	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ExpandEventArgs.item	id	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ExpandEventArgs.item	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ExpandEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-navigations	Accordion.headerTemplate
+member	@syncfusion/ej2-navigations	Accordion.headerTemplate	content	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Accordion.headerTemplate	header	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Accordion.headerTemplate	id	property	false	true	false	null
+type	@syncfusion/ej2-navigations	Accordion.itemTemplate

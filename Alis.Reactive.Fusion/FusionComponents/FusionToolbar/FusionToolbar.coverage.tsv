@@ -1,0 +1,178 @@
+coverage	1
+FusionToolbar	addEventListener	skip	EJ2 base plumbing
+FusionToolbar	addItems	skip	parameter items has no usable type
+FusionToolbar	allowKeyboard	door	Property<bool>
+FusionToolbar	allowServerDataBinding	skip	EJ2 base plumbing
+FusionToolbar	appendTo	skip	EJ2 base plumbing
+FusionToolbar	beforeCreate	door	Event<BeforeCreateArgs>
+FusionToolbar	changeOrientation	skip	@hidden
+FusionToolbar	clicked	door	Event<ClickEventArgs>
+FusionToolbar	created	skip	EJ2 base plumbing
+FusionToolbar	cssClass	door	Property<string>
+FusionToolbar	currentContext	skip	EJ2 base plumbing
+FusionToolbar	dataBind	door	1 overload
+FusionToolbar	destroy	door	1 overload
+FusionToolbar	destroyed	door	Event<EventObject>
+FusionToolbar	disable	door	1 overload
+FusionToolbar	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionToolbar	element	door	LiveObject<HTEle>
+FusionToolbar	enableCollision	door	Property<bool>
+FusionToolbar	enableHtmlSanitizer	door	Property<bool>
+FusionToolbar	enableItems	door	4 overloads
+FusionToolbar	enablePersistence	door	Property<bool>
+FusionToolbar	enableRtl	door	Property<bool>
+FusionToolbar	getRootElement	door	1 overload
+FusionToolbar	height	door	WriteOnly<double>
+FusionToolbar	height	door	WriteOnly<string>
+FusionToolbar	hideItem	door	6 overloads
+FusionToolbar	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionToolbar	isAngular	skip	EJ2 base plumbing
+FusionToolbar	isDestroyed	door	Property<bool>
+FusionToolbar	isReact	skip	EJ2 base plumbing
+FusionToolbar	isServerRendered	skip	EJ2 base plumbing
+FusionToolbar	isVue	skip	EJ2 base plumbing
+FusionToolbar	items	door	LiveObjects<ItemModel>
+FusionToolbar	keyDown	door	Event<KeyDownEventArgs>
+FusionToolbar	locale	door	Property<string>
+FusionToolbar	overflowMode	door	Property<FusionToolbarOverflowMode>
+FusionToolbar	portals	skip	EJ2 base plumbing
+FusionToolbar	refresh	door	1 overload
+FusionToolbar	refreshOverflow	door	1 overload
+FusionToolbar	removeEventListener	skip	EJ2 base plumbing
+FusionToolbar	removeItems	door	3 overloads
+FusionToolbar	root	skip	EJ2 base plumbing
+FusionToolbar	scrollStep	door	Property<double?>
+FusionToolbar	serverDataBind	skip	EJ2 base plumbing
+FusionToolbar	width	door	WriteOnly<double>
+FusionToolbar	width	door	WriteOnly<string>
+BeforeCreateArgs	enableCollision	door	Property<bool>
+BeforeCreateArgs	name	door	Property<string>
+BeforeCreateArgs	scrollStep	door	ReadOnly<double?>
+ClickEventArgs	cancel	door	Property<bool>
+ClickEventArgs	item	door	LiveObject<ItemModel>
+ClickEventArgs	name	door	Property<string>
+ClickEventArgs	originalEvent	door	LiveObject<EventObject>
+EventObject	AT_TARGET	skip	not a C# identifier
+EventObject	BUBBLING_PHASE	skip	not a C# identifier
+EventObject	CAPTURING_PHASE	skip	not a C# identifier
+EventObject	NONE	door	ReadOnly<double>
+EventObject	bubbles	door	ReadOnly<bool>
+EventObject	cancelBubble	skip	@deprecated
+EventObject	cancelable	door	ReadOnly<bool>
+EventObject	composed	door	ReadOnly<bool>
+EventObject	composedPath	door	1 overload
+EventObject	currentTarget	door	LiveObject<EventTarget>
+EventObject	defaultPrevented	door	ReadOnly<bool>
+EventObject	eventPhase	door	ReadOnly<double>
+EventObject	initEvent	skip	@deprecated
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	returnValue	skip	@deprecated
+EventObject	srcElement	skip	@deprecated
+EventObject	stopImmediatePropagation	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	target	door	LiveObject<EventTarget>
+EventObject	timeStamp	door	ReadOnly<double>
+EventObject	type	door	ReadOnly<string>
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+ItemModel	align	door	Property<FusionToolbarItemAlign>
+ItemModel	click	door	Event<ClickEventArgs>
+ItemModel	cssClass	door	Property<string>
+ItemModel	disabled	door	Property<bool>
+ItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+ItemModel	id	door	Property<string>
+ItemModel	overflow	door	Property<FusionToolbarOverflowOption>
+ItemModel	prefixIcon	door	Property<string>
+ItemModel	showAlwaysInPopup	door	Property<bool>
+ItemModel	showTextOn	door	Property<FusionToolbarDisplayMode>
+ItemModel	suffixIcon	door	Property<string>
+ItemModel	tabIndex	door	Property<int>
+ItemModel	template	door	WriteOnly<string>
+ItemModel	template as a function	skip	a template the probe never saw called
+ItemModel	text	door	Property<string>
+ItemModel	tooltipText	door	Property<string>
+ItemModel	type	door	Property<FusionToolbarItemType>
+ItemModel	visible	door	Property<bool>
+ItemModel	width	door	WriteOnly<double>
+ItemModel	width	door	WriteOnly<string>
+KeyDownEventArgs	cancel	door	Property<bool>
+KeyDownEventArgs	currentItem	door	LiveObject<HTEle>
+KeyDownEventArgs	name	door	Property<string>
+KeyDownEventArgs	nextItem	door	LiveObject<HTEle>
+KeyDownEventArgs	originalEvent	door	LiveObject<KeyboardEventArgs>
+KeyboardEventArgs	AT_TARGET	skip	not a C# identifier
+KeyboardEventArgs	BUBBLING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	CAPTURING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_LEFT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_NUMPAD	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_RIGHT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_STANDARD	skip	not a C# identifier
+KeyboardEventArgs	NONE	door	ReadOnly<double>
+KeyboardEventArgs	action	door	Property<string>
+KeyboardEventArgs	altKey	door	ReadOnly<bool>
+KeyboardEventArgs	bubbles	door	ReadOnly<bool>
+KeyboardEventArgs	cancelBubble	skip	@deprecated
+KeyboardEventArgs	cancelable	door	ReadOnly<bool>
+KeyboardEventArgs	charCode	skip	@deprecated
+KeyboardEventArgs	code	door	ReadOnly<string>
+KeyboardEventArgs	composed	door	ReadOnly<bool>
+KeyboardEventArgs	composedPath	door	1 overload
+KeyboardEventArgs	ctrlKey	door	ReadOnly<bool>
+KeyboardEventArgs	currentTarget	door	LiveObject<EventTarget>
+KeyboardEventArgs	defaultPrevented	door	ReadOnly<bool>
+KeyboardEventArgs	detail	door	ReadOnly<double>
+KeyboardEventArgs	eventPhase	door	ReadOnly<double>
+KeyboardEventArgs	getModifierState	door	1 overload
+KeyboardEventArgs	initEvent	skip	@deprecated
+KeyboardEventArgs	initKeyboardEvent	skip	@deprecated
+KeyboardEventArgs	initUIEvent	skip	@deprecated
+KeyboardEventArgs	isComposing	door	ReadOnly<bool>
+KeyboardEventArgs	isTrusted	door	ReadOnly<bool>
+KeyboardEventArgs	key	door	ReadOnly<string>
+KeyboardEventArgs	keyCode	skip	@deprecated
+KeyboardEventArgs	location	door	ReadOnly<double>
+KeyboardEventArgs	metaKey	door	ReadOnly<bool>
+KeyboardEventArgs	preventDefault	door	1 overload
+KeyboardEventArgs	repeat	door	ReadOnly<bool>
+KeyboardEventArgs	returnValue	skip	@deprecated
+KeyboardEventArgs	shiftKey	door	ReadOnly<bool>
+KeyboardEventArgs	srcElement	skip	@deprecated
+KeyboardEventArgs	stopImmediatePropagation	door	1 overload
+KeyboardEventArgs	stopPropagation	door	1 overload
+KeyboardEventArgs	target	door	LiveObject<EventTarget>
+KeyboardEventArgs	timeStamp	door	ReadOnly<double>
+KeyboardEventArgs	type	door	ReadOnly<string>
+KeyboardEventArgs	view	skip	holds other Window
+KeyboardEventArgs	which	skip	@deprecated

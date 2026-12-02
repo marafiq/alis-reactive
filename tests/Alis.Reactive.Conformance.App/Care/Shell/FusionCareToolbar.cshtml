@@ -17,7 +17,7 @@
             new() { Text = Model.DischargeLabel },
         }))
         .Reactive(toolbar => toolbar.Clicked, (command, pipeline) => pipeline
-            .Element("toolbar-clicked").Text.Set(command.Item.Read(item => item.Text))))
+            .Element("toolbar-clicked").Text.Set(command.Item.Text)))
     <p>Selected workflow: <output id="toolbar-clicked" aria-label="Selected workflow">Nothing clicked</output></p>
 </section>
 @Html.RenderPlan(plan)
