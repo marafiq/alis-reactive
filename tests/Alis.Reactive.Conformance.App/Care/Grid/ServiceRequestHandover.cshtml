@@ -36,7 +36,7 @@
     {
         var queue = pipeline.Component<FusionGrid>("service-requests");
         pipeline.Element("handover-delivery").Hide();
-        queue.BatchUpdate<ServiceRequest>(new FusionGrid.RowChanges<ServiceRequest>
+        queue.BatchUpdate<ServiceRequest>(new FusionGridBatchChanges<ServiceRequest>
         {
             AddedRecords = [mealDelivery], ChangedRecords = [pharmacyCover], DeletedRecords = [duplicate],
         });
@@ -46,8 +46,8 @@
     {
         var queue = pipeline.Component<FusionGrid>("service-requests");
         pipeline.Element("handover-delivery").Hide();
-        queue.BatchAsyncUpdate<ServiceRequest>(new FusionGrid.RowChanges<ServiceRequest> { AddedRecords = [mealDelivery] });
-        queue.BatchAsyncUpdate<ServiceRequest>(new FusionGrid.RowChanges<ServiceRequest> { ChangedRecords = [pharmacyCover], DeletedRecords = [duplicate] });
+        queue.BatchAsyncUpdate<ServiceRequest>(new FusionGridBatchChanges<ServiceRequest> { AddedRecords = [mealDelivery] });
+        queue.BatchAsyncUpdate<ServiceRequest>(new FusionGridBatchChanges<ServiceRequest> { ChangedRecords = [pharmacyCover], DeletedRecords = [duplicate] });
         pipeline.Element("at-handover").Text.Set(queue.DataSource<ServiceRequest>().Count(r => r.Status == "Ready"));
     }));
 }

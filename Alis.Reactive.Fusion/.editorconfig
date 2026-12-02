@@ -1,0 +1,22 @@
+[FusionAppLevelObjects/**.cs]
+dotnet_diagnostic.ALIS014.severity = none
+dotnet_diagnostic.ALIS015.severity = none
+dotnet_diagnostic.ALIS016.severity = none
+dotnet_diagnostic.ALIS017.severity = none
+dotnet_diagnostic.ALIS018.severity = none
+dotnet_diagnostic.ALIS019.severity = none
+dotnet_diagnostic.ALIS020.severity = none
+dotnet_diagnostic.ALIS022.severity = none
+
+[FusionComponents/{FusionAccordion,FusionAIAssistView,FusionAutoComplete,FusionBreadcrumb,FusionBulletChart,FusionButton,FusionCarousel,FusionCheckBox,FusionChipList,FusionColorPicker,FusionComboBox,FusionContextMenu,FusionDatePicker,FusionDateRangePicker,FusionDateTimePicker,FusionDialog,FusionDropDownButton,FusionDropDownTree,FusionInPlaceEditor,FusionKanban,FusionListBox,FusionListView,FusionMaskedTextBox,FusionMention,FusionMenu,FusionMultiColumnComboBox,FusionMultiSelect,FusionNumericTextBox,FusionOtpInput,FusionPivotView,FusionProgressButton,FusionRadioButton,FusionRichTextEditor,FusionSchedule,FusionSidebar,FusionSlider,FusionSmartPasteButton,FusionSmartTextArea,FusionSplitButton,FusionStepper,FusionSwitch,FusionTab,FusionTextArea,FusionTextBox,FusionTimePicker,FusionToolbar,FusionTooltip,FusionUploader}/**.cs]
+dotnet_diagnostic.ALIS014.severity = none
+dotnet_diagnostic.ALIS015.severity = none
+dotnet_diagnostic.ALIS016.severity = none
+dotnet_diagnostic.ALIS017.severity = none
+dotnet_diagnostic.ALIS018.severity = none
+dotnet_diagnostic.ALIS019.severity = none
+dotnet_diagnostic.ALIS020.severity = none
+dotnet_diagnostic.ALIS022.severity = none
+
+[FusionComponents/FusionComponent.cs]
+dotnet_diagnostic.ALIS014.severity = none

@@ -33,7 +33,7 @@ public sealed class GridShowcaseController : Controller
                 _ => null,
             };
             if (heading is null) return BadRequest();
-            order.Add(heading + (position.Directions[i] == FusionGrid.SortDirection.Descending ? " descending" : " ascending"));
+            order.Add(heading + (position.Directions[i] == FusionGridSortDirection.Descending ? " descending" : " ascending"));
         }
         var receipt = $"Page {position.Page}, {position.Size} residents per page, {(order.Count == 0 ? "roster order" : string.Join(", then ", order))}.";
         Handoff.Receipt = receipt;
@@ -61,7 +61,7 @@ public sealed class GridShowcaseController : Controller
 
 public sealed record GridDirectory(IReadOnlyList<GridShowcaseResident> Residents, string Handover);
 
-public sealed record DirectoryPosition(int Page, int Size, IReadOnlyList<string> Fields, IReadOnlyList<FusionGrid.SortDirection> Directions);
+public sealed record DirectoryPosition(int Page, int Size, IReadOnlyList<string> Fields, IReadOnlyList<FusionGridSortDirection> Directions);
 
 internal sealed class DirectoryHandoff : IOwnedByAWorld
 {

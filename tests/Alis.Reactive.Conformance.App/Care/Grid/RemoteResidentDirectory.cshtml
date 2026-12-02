@@ -1,5 +1,6 @@
 @using Alis.Reactive.ArrayLambdas
 @using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conditions
 @using Alis.Reactive.Conformance.World
 @using Alis.Reactive.Fusion.FusionComponents
 @using Alis.Reactive.RenderingAndDelivery
@@ -35,15 +36,15 @@
         .Get<DirectoryPageQuery>(RemoteResidentDirectory.Residents, request => request
             .Query(query => query.Skip, state.Skip)
             .Query(query => query.Take, state.Take)
-            .Query(query => query.SortField, state.Sorted.Find(sort => true, sort => sort.Name))
-            .Query(query => query.Direction, state.Sorted.Find(sort => true, sort => sort.Direction)))
-        .OnSuccess<FusionGrid.DataResult<DirectoryResident>>((page, pipeline) =>
-            pipeline.Component<FusionGrid>("resident-directory").Page<DirectoryResident>().Set(page.Body))))
+            .Query(query => query.SortField, state.Sorted.Find(sort => sort.Name.NotEq(""), sort => sort.Name))
+            .Query(query => query.Direction, state.Sorted.Find(sort => sort.Name.NotEq(""), sort => sort.Direction)))
+        .OnSuccess<FusionGridDataResult<DirectoryResident>>((page, pipeline) =>
+            pipeline.Component<FusionGrid>("resident-directory").DataSourceDataResult<DirectoryResident>().Set(page.Body))))
 @{
     Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline
         .Get<DirectoryPageQuery>(RemoteResidentDirectory.Residents, request => request
             .Query(query => query.Take, RemoteResidentDirectory.PageSize))
-        .OnSuccess<FusionGrid.DataResult<DirectoryResident>>((page, pipeline) =>
-            pipeline.Component<FusionGrid>("resident-directory").Page<DirectoryResident>().Set(page.Body))));
+        .OnSuccess<FusionGridDataResult<DirectoryResident>>((page, pipeline) =>
+            pipeline.Component<FusionGrid>("resident-directory").DataSourceDataResult<DirectoryResident>().Set(page.Body))));
 }
 @Html.RenderPlan(plan)

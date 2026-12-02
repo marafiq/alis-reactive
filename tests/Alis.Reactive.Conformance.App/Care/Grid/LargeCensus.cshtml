@@ -37,8 +37,8 @@
         new() { Field = columns.Field(r => r.Room), HeaderText = "Room" },
         new() { Field = columns.Field(r => r.Resident), HeaderText = "Resident" },
     }))
-    .Reactive(grid => grid.RowSelected<ResidentCensusRow>(), (selected, pipeline) =>
-        pipeline.Element("handover").Text.Set(selected.Data.Read(r => r.Handover))))
+    .Reactive(grid => grid.RowSelected, (selected, pipeline) =>
+        pipeline.Element("handover").Text.Set(selected.Data<ResidentCensusRow>().Read(r => r.Handover))))
 <h2>Evening handover</h2>
 <output id="handover" aria-label="Evening handover">Select a resident for their handover.</output>
 @{

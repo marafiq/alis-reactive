@@ -1,0 +1,102 @@
+coverage	1
+FusionRating	addEventListener	skip	EJ2 base plumbing
+FusionRating	allowReset	door	Property<bool>
+FusionRating	allowServerDataBinding	skip	EJ2 base plumbing
+FusionRating	appendTo	skip	EJ2 base plumbing
+FusionRating	beforeItemRender	door	Event<RatingItemEventArgs>
+FusionRating	created	skip	EJ2 base plumbing
+FusionRating	cssClass	door	Property<string>
+FusionRating	currentContext	skip	EJ2 base plumbing
+FusionRating	dataBind	door	1 overload
+FusionRating	destroy	door	1 overload
+FusionRating	disabled	door	Property<bool>
+FusionRating	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionRating	element	door	LiveObject<HTEle>
+FusionRating	emptyTemplate	door	WriteOnly<string>
+EmptyTemplateArgs	propName	door	Argument
+EmptyTemplateArgs	data	door	Argument
+FusionRating	emptyTemplate	door	Callback<EmptyTemplateArgs, string>
+FusionRating	enableAnimation	door	Property<bool>
+FusionRating	enablePersistence	door	Property<bool>
+FusionRating	enableRtl	door	Property<bool>
+FusionRating	enableSingleSelection	door	Property<bool>
+FusionRating	fullTemplate	door	WriteOnly<string>
+FullTemplateArgs	propName	door	Argument
+FullTemplateArgs	data	door	Argument
+FusionRating	fullTemplate	door	Callback<FullTemplateArgs, string>
+FusionRating	getRootElement	door	1 overload
+FusionRating	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionRating	isAngular	skip	EJ2 base plumbing
+FusionRating	isDestroyed	door	Property<bool>
+FusionRating	isReact	skip	EJ2 base plumbing
+FusionRating	isServerRendered	skip	EJ2 base plumbing
+FusionRating	isVue	skip	EJ2 base plumbing
+FusionRating	itemsCount	door	Property<int>
+FusionRating	labelPosition	door	Property<string>
+FusionRating	labelTemplate	door	WriteOnly<string>
+LabelTemplateArgs	propName	door	Argument
+LabelTemplateArgs	data	door	Argument
+FusionRating	labelTemplate	door	Callback<LabelTemplateArgs, string>
+FusionRating	locale	door	Property<string>
+FusionRating	min	door	Property<double>
+FusionRating	onItemHover	door	Event<RatingHoverEventArgs>
+FusionRating	portals	skip	EJ2 base plumbing
+FusionRating	precision	door	Property<string>
+FusionRating	readOnly	door	Property<bool>
+FusionRating	refresh	door	1 overload
+FusionRating	removeEventListener	skip	EJ2 base plumbing
+FusionRating	render	door	1 overload
+FusionRating	reset	door	1 overload
+FusionRating	root	skip	EJ2 base plumbing
+FusionRating	serverDataBind	skip	EJ2 base plumbing
+FusionRating	showLabel	door	Property<bool>
+FusionRating	showTooltip	door	Property<bool>
+FusionRating	tooltipTemplate	door	WriteOnly<string>
+TooltipTemplateArgs	propName	door	Argument
+TooltipTemplateArgs	data	door	Argument
+FusionRating	tooltipTemplate	door	Callback<TooltipTemplateArgs, string>
+FusionRating	value	door	Property<double>
+FusionRating	valueChanged	door	Event<RatingChangedEventArgs>
+FusionRating	visible	door	Property<bool>
+RatingItemEventArgs	element	door	LiveObject<HTEle>
+RatingItemEventArgs	name	door	Property<string>
+RatingItemEventArgs	value	door	Property<double>
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+EmptyTemplateArgs	index	door	Property<int>
+EmptyTemplateArgs	ratingValue	door	Property<double>
+FullTemplateArgs	index	door	Property<int>
+FullTemplateArgs	ratingValue	door	Property<double>
+LabelTemplateArgs	value	door	Property<double>
+RatingHoverEventArgs	element	door	LiveObject<HTEle>
+RatingHoverEventArgs	event	door	LiveObject<EventObject>
+RatingHoverEventArgs	name	door	Property<string>
+RatingHoverEventArgs	value	door	Property<double>
+TooltipTemplateArgs	value	door	Property<double>
+RatingChangedEventArgs	event	door	LiveObject<EventObject>
+RatingChangedEventArgs	isInteracted	door	Property<bool>
+RatingChangedEventArgs	name	door	Property<string>
+RatingChangedEventArgs	previousValue	door	Property<double>
+RatingChangedEventArgs	value	door	Property<double>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>

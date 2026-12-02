@@ -1,0 +1,69 @@
+# The onboarding invariants
+
+Each line below the title is the name of the test in `scripts/generate.test.mjs` that holds it, and that file's last test fails
+when a line here and a test there differ. The lines under the last heading are held by a run, named beside them.
+
+## Which members get a door?
+
+- A member EJ2 marks @hidden or @deprecated, or a member of `PLUMBING`, gets no door and a coverage line that names why.
+- A name that clashes with a declaration door takes the suffix `Value` and writes its JavaScript name.
+- A JavaScript name is written when camel case of the C# name differs from it.
+- The shared DataManager gets no door on a component.
+
+## What type does a value take?
+
+- A number is an int when its name counts or indexes, and a double otherwise.
+- Two or more string literals are an enum named by EJ2's alias, else by the member.
+- Two unions that would share an enum name are told apart by their owner, never by a number.
+- A TypeScript enum is an enum named by the slice and the enum.
+- A member that reads null takes a nullable type, and one that refuses a null write is read only.
+- A union of scalars with a string is written once per branch.
+- Untyped data under a `ROWS` name is the caller's rows, as a property, an argument and a return.
+- A member that holds a promise has no door.
+- A null write the types refuse needs the slice to name it and the probe to see it kept.
+- A summary is the first sentence of EJ2's text, escaped.
+
+## What does an object become?
+
+- An object a component holds is a nested mirror of its type, read as a live object.
+- A DOM element is a mirror of its DOM type holding only the closed list.
+- A class name that clashes takes `Object`, then its EJ2 module, never a number.
+- A plain-data argument or return is a record the page builds, and a member of that type stays a live mirror.
+- An object argument that is not plain data is a typed source, never a live handle.
+- A method the probe saw return its receiver is read as a value.
+- A generic component reads its held value as `TValue` and keeps value-free types in a non-generic twin.
+
+## What does a method become?
+
+- A method writes one overload per usable branch and per optional arity.
+- A method EJ2 types as returning a promise uses `MethodAsync`.
+- An async return keeps values, row lists and records, and never a single untyped row.
+- A parameter that names fields takes one `Field`, never a list of strings.
+- The slice names an untyped return's EJ2 type under `returns`.
+- The slice states an enum for a string parameter under `literals`, from EJ2's own table.
+- The slice pins a trailing parameter under `fixed`, and the door no longer takes it.
+
+## What do events, callbacks and templates become?
+
+- An event's payload is its named type, else what the probe saw, else no door.
+- An event door never takes optional.
+- A function that answers a value is a callback when its argument and answer have one type each.
+- A template is text, and a callback once the probe saw it called.
+- A Function is a template only beside a string or under a Template name.
+- An event whose argument is a DOM event takes the DOM event's mirror.
+
+## What does the probe record?
+
+- The probe fills a payload member EJ2's type lacks, and a seeded row overrides EJ2's type.
+- A payload value equal to a seeded row is a row, and a list of seeded rows is rows.
+- A value whose key holds value and equals a value the component held is `TValue`.
+- An object deeper than two levels is recorded as an object with no members.
+
+## What does a probe run hold?
+
+- Every onboarded slice is what the generator writes from its committed probe: `scripts/slices.test.mjs`.
+- Two runs of the probe write the same file: probe the slice twice and compare the files.
+- Void events share one page; a template, or a callback that answers a value, is probed alone until it is called.
+- A recorded template answers one empty element, the shape EJ2's compile returns.
+- The probe refuses a stated literal EJ2's table lacks, and a stated return whose keys its type does not hold.
+- A member in `takesNull` is declared nullable only when the probe saw EJ2 keep the null it wrote.

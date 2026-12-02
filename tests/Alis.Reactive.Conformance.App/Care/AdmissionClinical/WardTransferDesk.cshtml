@@ -183,8 +183,8 @@
         .CustomEvent(WardTransferDeskActions.UnknownReferral, pipeline => CheckReferral(pipeline, "R9"))
         .CustomEvent(WardTransferDeskActions.ReleaseOak, pipeline => pipeline.Input(m => m.Overflow).Component<FusionDropDownList<string?>>().AddItem<TransferWard>(Model.ReleasedWards[0]))
         .CustomEvent(WardTransferDeskActions.PrioritizeOak, pipeline => pipeline.Input(m => m.Overflow).Component<FusionDropDownList<string?>>().AddItem<TransferWard>(Model.ReleasedWards[0], 1))
-        .CustomEvent(WardTransferDeskActions.ReleaseBoth, pipeline => pipeline.Input(m => m.Overflow).Component<FusionDropDownList<string?>>().AddItems<TransferWard>(Model.ReleasedWards.ToArray()))
-        .CustomEvent(WardTransferDeskActions.PrioritizeBoth, pipeline => pipeline.Input(m => m.Overflow).Component<FusionDropDownList<string?>>().AddItems<TransferWard>(Model.ReleasedWards.ToArray(), 1))
+        .CustomEvent(WardTransferDeskActions.ReleaseBoth, pipeline => pipeline.Input(m => m.Overflow).Component<FusionDropDownList<string?>>().AddItem<TransferWard>(Model.ReleasedWards.ToArray()))
+        .CustomEvent(WardTransferDeskActions.PrioritizeBoth, pipeline => pipeline.Input(m => m.Overflow).Component<FusionDropDownList<string?>>().AddItem<TransferWard>(Model.ReleasedWards.ToArray(), 1))
         .CustomEvent(WardTransferDeskActions.OpenConfirmation, pipeline => pipeline.Input(m => m.Confirmation).Component<FusionDropDownList<string?>>().ShowPopup())
         .CustomEvent(WardTransferDeskActions.CloseConfirmation, pipeline => pipeline.Input(m => m.Confirmation).Component<FusionDropDownList<string?>>().HidePopup()));
 }

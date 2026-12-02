@@ -48,7 +48,7 @@
                 .Then(pipeline =>
                 {
                     selected.Cancel.Set(true);
-                    pipeline.Input(m => m.Choice).Component<FusionDropDownList<string?>>().DisableItem<FusionDropDownList<string?>.ListOption>(selected.Item);
+                    pipeline.Input(m => m.Choice).Component<FusionDropDownList<string?>>().DisableItem<ReferralWard>(ward);
                     pipeline.Element("receiving-desk").Text.Set(ward.Read(row => row!.Name));
                     pipeline.Element("receiving-desk").Text.Append(" withdrawn from this round.");
                 })
@@ -111,11 +111,11 @@
         .CustomEvent(ReferralDirectoryActions.PrintOrder, pipeline =>
         {
             var order = pipeline.Input(m => m.Notice).Component<FusionDropDownList<string?>>().SortOrder;
-            pipeline.When(order.Eq(FusionDropDownListOrder.None))
+            pipeline.When(order.Eq(FusionDropDownListSortOrder.None))
                 .Then(pipeline => pipeline.Element("printed-order").Text.Set("Call the wards in clinical priority order."))
-                .ElseIf(order.Eq(FusionDropDownListOrder.Ascending))
+                .ElseIf(order.Eq(FusionDropDownListSortOrder.Ascending))
                 .Then(pipeline => pipeline.Element("printed-order").Text.Set("Work from the first ward name to the last."))
-                .ElseIf(order.Eq(FusionDropDownListOrder.Descending))
+                .ElseIf(order.Eq(FusionDropDownListSortOrder.Descending))
                 .Then(pipeline => pipeline.Element("printed-order").Text.Set("Start at the end of the alphabetical ward register."));
         })
         .CustomEvent(ReferralDirectoryActions.SearchDirections, pipeline =>
@@ -139,19 +139,19 @@
         .CustomEvent(ReferralDirectoryActions.Clinical, pipeline =>
         {
             var ward = pipeline.Input(m => m.Notice).Component<FusionDropDownList<string?>>();
-            ward.SortOrder.Set(FusionDropDownListOrder.None);
+            ward.SortOrder.Set(FusionDropDownListSortOrder.None);
             ward.DataBind();
         })
         .CustomEvent(ReferralDirectoryActions.Alphabetical, pipeline =>
         {
             var ward = pipeline.Input(m => m.Notice).Component<FusionDropDownList<string?>>();
-            ward.SortOrder.Set(FusionDropDownListOrder.Ascending);
+            ward.SortOrder.Set(FusionDropDownListSortOrder.Ascending);
             ward.DataBind();
         })
         .CustomEvent(ReferralDirectoryActions.Reverse, pipeline =>
         {
             var ward = pipeline.Input(m => m.Notice).Component<FusionDropDownList<string?>>();
-            ward.SortOrder.Set(FusionDropDownListOrder.Descending);
+            ward.SortOrder.Set(FusionDropDownListSortOrder.Descending);
             ward.DataBind();
         })
         .CustomEvent(ReferralDirectoryActions.ClinicalSearch, pipeline =>
@@ -178,25 +178,25 @@
         .CustomEvent(ReferralDirectoryActions.Urgent, pipeline =>
         {
             var ward = pipeline.Input(m => m.Service).Component<FusionDropDownList<string?>>();
-            ward.HeaderTemplateCallback.Set(template => template.TemplateName.Eq("headerTemplate").Choose("<h2>Urgent transfer wards</h2>", "<h2>Placement service</h2>"));
-            ward.FooterTemplateCallback.Set(template => template.TemplateName.Eq("footerTemplate").Choose("<p>Clear the receiving bed before transfer.</p>", "<p>Contact placement.</p>"));
-            ward.GroupTemplateCallback.Set(template => template.Row<ReferralGroup>().Read(group => group.Unit).Eq("Memory care").Choose("<strong>Secure care contacts</strong>", "<strong>Recovery contacts</strong>"));
+            ward.HeaderTemplateCallback.Set(template => template.PropName.Eq("headerTemplate").Choose("<h2>Urgent transfer wards</h2>", "<h2>Placement service</h2>"));
+            ward.FooterTemplateCallback.Set(template => template.PropName.Eq("footerTemplate").Choose("<p>Clear the receiving bed before transfer.</p>", "<p>Contact placement.</p>"));
+            ward.GroupTemplateCallback.Set(template => template.Data<ReferralGroup>().Read(group => group.Unit).Eq("Memory care").Choose("<strong>Secure care contacts</strong>", "<strong>Recovery contacts</strong>"));
             ward.DataSource<ReferralWard>().Set(Model.Wards);
             ward.DataBind();
         })
         .CustomEvent(ReferralDirectoryActions.Routine, pipeline =>
         {
             var ward = pipeline.Input(m => m.Service).Component<FusionDropDownList<string?>>();
-            ward.HeaderTemplateCallback.Set(template => template.TemplateName.Eq("headerTemplate").Choose("<h2>Routine placements</h2>", "<h2>Placement service</h2>"));
-            ward.FooterTemplateCallback.Set(template => template.TemplateName.Eq("footerTemplate").Choose("<p>Confirm the handover time.</p>", "<p>Contact placement.</p>"));
-            ward.GroupTemplateCallback.Set(template => template.Row<ReferralGroup>().Read(group => group.Unit).Eq("Memory care").Choose("<strong>Memory care wards</strong>", "<strong>Recovery wards</strong>"));
+            ward.HeaderTemplateCallback.Set(template => template.PropName.Eq("headerTemplate").Choose("<h2>Routine placements</h2>", "<h2>Placement service</h2>"));
+            ward.FooterTemplateCallback.Set(template => template.PropName.Eq("footerTemplate").Choose("<p>Confirm the handover time.</p>", "<p>Contact placement.</p>"));
+            ward.GroupTemplateCallback.Set(template => template.Data<ReferralGroup>().Read(group => group.Unit).Eq("Memory care").Choose("<strong>Memory care wards</strong>", "<strong>Recovery wards</strong>"));
             ward.DataSource<ReferralWard>().Set(Model.Wards);
             ward.DataBind();
         })
         .CustomEvent(ReferralDirectoryActions.Closed, pipeline =>
         {
             var ward = pipeline.Input(m => m.Service).Component<FusionDropDownList<string?>>();
-            ward.NoRecordsTemplateCallback.Set(template => template.TemplateName.Eq("noRecordsTemplate").Choose("<p>Telephone the night placement desk.</p>", "<p>Call placement.</p>"));
+            ward.NoRecordsTemplateCallback.Set(template => template.PropName.Eq("noRecordsTemplate").Choose("<p>Telephone the night placement desk.</p>", "<p>Call placement.</p>"));
             ward.DataSource<ReferralWard>().Set(Array.Empty<ReferralWard>());
             ward.DataBind();
         })
@@ -215,19 +215,19 @@
         .CustomEvent(ReferralDirectoryActions.Always, pipeline =>
         {
             var ward = pipeline.Input(m => m.Destination).Component<FusionDropDownList<string?>>();
-            ward.FloatLabelType.Set(FusionDropDownListLabelMode.Always);
+            ward.FloatLabelType.Set(FusionDropDownListFloatLabelType.Always);
             ward.DataBind();
         })
         .CustomEvent(ReferralDirectoryActions.Floating, pipeline =>
         {
             var ward = pipeline.Input(m => m.Destination).Component<FusionDropDownList<string?>>();
-            ward.FloatLabelType.Set(FusionDropDownListLabelMode.Auto);
+            ward.FloatLabelType.Set(FusionDropDownListFloatLabelType.Auto);
             ward.DataBind();
         })
         .CustomEvent(ReferralDirectoryActions.Simple, pipeline =>
         {
             var ward = pipeline.Input(m => m.Destination).Component<FusionDropDownList<string?>>();
-            ward.FloatLabelType.Set(FusionDropDownListLabelMode.Never);
+            ward.FloatLabelType.Set(FusionDropDownListFloatLabelType.Never);
             ward.DataBind();
         }));
 }

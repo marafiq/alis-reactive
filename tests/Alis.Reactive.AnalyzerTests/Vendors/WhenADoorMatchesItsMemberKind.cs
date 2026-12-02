@@ -239,6 +239,52 @@ public sealed class WhenADoorMatchesItsMemberKind
     public Task callback_can_name_a_writable_callable_property()
         => InGauge("public Callback<Gauge, int> Value => Callback<Gauge, int>();", Property.Replace("\tfalse\n", "\ttrue\n"));
 
+    [RefusedCase]
+    public Task property_cannot_declare_a_member_that_holds_a_promise()
+        => InGauge("public Property<int> Value => {|#0:Property|}<int>();", Property + "holds-promise\tapi:Gauge@1.value\n", "Declaration member 'Gauge.Value' uses Property for vendor member 'value', which holds a promise; a member that holds a promise is not supported");
+
+    [RefusedCase]
+    public Task liveobject_cannot_declare_a_member_that_holds_a_promise()
+        => InGauge("public Gauge Value => {|#0:LiveObject|}<Gauge>();", Property + "holds-promise\tapi:Gauge@1.value\n", "Declaration member 'Gauge.Value' uses LiveObject for vendor member 'value', which holds a promise; a member that holds a promise is not supported");
+
+    [AcceptedCase]
+    public Task a_promise_on_another_member_does_not_reach_this_one()
+        => InGauge("public Property<int> Value => Property<int>();", Property + "holds-promise\tapi:Gauge@1.other\n");
+
+    [RefusedCase]
+    public async Task an_extracted_member_that_holds_a_promise_is_not_supported()
+    {
+        using var program = new VendorProgram("interface Promise<T> { readonly value: T; } export interface Gauge { value: Promise<number>; }");
+        var table = await program.Extract();
+        await InGauge("public ReadOnly<int> Value => {|#0:ReadOnly|}<int>();", string.Join("\n", table), "Declaration member 'Gauge.Value' uses ReadOnly for vendor member 'value', which holds a promise; a member that holds a promise is not supported");
+    }
+
+    [AcceptedCase]
+    public async Task an_extracted_member_that_holds_a_value_is_declared()
+    {
+        using var program = new VendorProgram("interface Promise<T> { readonly value: T; } export interface Gauge { value: number; }");
+        var table = await program.Extract();
+        await InGauge("public ReadOnly<int> Value => ReadOnly<int>();", string.Join("\n", table));
+    }
+
+    [AcceptedCase]
+    public async Task callback_can_answer_a_template_typed_as_a_function()
+    {
+        using var program = new VendorProgram("export interface Gauge { template: string | Function; }");
+        program.Write("tsconfig.json", """{"compilerOptions":{"strict":true,"lib":["ES2022"],"types":[],"target":"ES2022"},"files":["api.ts"]}""");
+        var table = await program.Extract();
+        await InGauge("public Callback<Gauge, string> Template => Callback<Gauge, string>();", string.Join("\n", table));
+    }
+
+    [RefusedCase]
+    public async Task callback_cannot_answer_a_template_typed_as_text()
+    {
+        using var program = new VendorProgram("export interface Gauge { template: string; }");
+        program.Write("tsconfig.json", """{"compilerOptions":{"strict":true,"lib":["ES2022"],"types":[],"target":"ES2022"},"files":["api.ts"]}""");
+        var table = await program.Extract();
+        await InGauge("public Callback<Gauge, string> Template => {|#0:Callback|}<Gauge, string>();", string.Join("\n", table), "Declaration member 'Gauge.Template' uses Callback for vendor member 'template', which is not a writable callable property; name a writable callable property");
+    }
+
     private static Task InGauge(string members, string? table, string? message = null)
         => Source("[Mirrors(\"api\", \"Gauge\")] public sealed class Gauge : JsObject { " + members + " }", table, message);
 

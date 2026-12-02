@@ -154,15 +154,15 @@
         })
         .CustomEvent(RegionalWardActions.Release, pipeline =>
         {
-            pipeline.Input(m => m.ReleasedRoute).Component<FusionDropDownList<string?>>().AddItems<string>(new[] { "Ambulance", "Courtyard" });
-            pipeline.Input(m => m.ReleasedNotice).Component<FusionDropDownList<double?>>().AddItems<double>(new[] { 0d, 30d });
-            pipeline.Input(m => m.ReleasedEscort).Component<FusionDropDownList<bool?>>().AddItems<bool>(new[] { true });
+            pipeline.Input(m => m.ReleasedRoute).Component<FusionDropDownList<string?>>().AddItem<string>(new[] { "Ambulance", "Courtyard" });
+            pipeline.Input(m => m.ReleasedNotice).Component<FusionDropDownList<double?>>().AddItem<double>(new[] { 0d, 30d });
+            pipeline.Input(m => m.ReleasedEscort).Component<FusionDropDownList<bool?>>().AddItem<bool>(new[] { true });
         })
         .CustomEvent(RegionalWardActions.Prioritize, pipeline =>
         {
-            pipeline.Input(m => m.ReleasedRoute).Component<FusionDropDownList<string?>>().AddItems<string>(new[] { "Ambulance", "Courtyard" }, 0);
-            pipeline.Input(m => m.ReleasedNotice).Component<FusionDropDownList<double?>>().AddItems<double>(new[] { 0d, 30d }, 0);
-            pipeline.Input(m => m.ReleasedEscort).Component<FusionDropDownList<bool?>>().AddItems<bool>(new[] { true }, 0);
+            pipeline.Input(m => m.ReleasedRoute).Component<FusionDropDownList<string?>>().AddItem<string>(new[] { "Ambulance", "Courtyard" }, 0);
+            pipeline.Input(m => m.ReleasedNotice).Component<FusionDropDownList<double?>>().AddItem<double>(new[] { 0d, 30d }, 0);
+            pipeline.Input(m => m.ReleasedEscort).Component<FusionDropDownList<bool?>>().AddItem<bool>(new[] { true }, 0);
         }));
 }
 @Html.RenderPlan(plan)

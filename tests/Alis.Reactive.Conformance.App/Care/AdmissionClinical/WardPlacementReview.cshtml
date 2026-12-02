@@ -31,7 +31,7 @@
                 .Then(pipeline =>
                 {
                     pipeline.Element("assignment-now").Text.Set(changed.Item.TextContent);
-                    pipeline.When(changed.IsInteracted.And(changed.OriginalEvent.Type.Eq("keydown")).And(changed.E.Type.Eq("keydown")))
+                    pipeline.When(changed.IsInteracted.And(changed.EventValue.Type.Eq("keydown")).And(changed.E.Type.Eq("keydown")))
                         .Then(pipeline => pipeline.Element("assignment-method").Text.Set("Staff chose the destination with the keyboard."))
                         .Else(pipeline => pipeline.Element("assignment-method").Text.Set("Applied from the referral."));
                 })
@@ -76,8 +76,8 @@
     <button type="button" @Html.Raises(plan, PlacementReviewActions.Blur)>Finish keyboard review</button>
     @(Html.InputField(plan, m => m.Keys, options => options.Label("Keyboard placement"))
         .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code))
-        .Reactive(list => list.Focus, pipeline => pipeline.Element("keyboard-instruction").Text.Set("Use the arrow keys to choose a receiving ward."))
-        .Reactive(list => list.Blur, pipeline => pipeline.Element("keyboard-instruction").Text.Set("Return to the transfer handover."))
+        .Reactive(list => list.Focus, (_, pipeline) => pipeline.Element("keyboard-instruction").Text.Set("Use the arrow keys to choose a receiving ward."))
+        .Reactive(list => list.Blur, (_, pipeline) => pipeline.Element("keyboard-instruction").Text.Set("Return to the transfer handover."))
         .Reactive(list => list.Change, (chosen, pipeline) => pipeline
             .When(chosen.Value.Eq("C2"))
             .Then(pipeline => pipeline.Input(m => m.Keys).Component<FusionDropDownList<string?>>().FocusOut())))

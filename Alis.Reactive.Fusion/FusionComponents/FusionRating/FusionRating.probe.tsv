@@ -1,0 +1,45 @@
+probe	1
+observed	beforeItemRender	5
+argument	beforeItemRender	0	object	false
+observed	onItemHover	2
+argument	onItemHover	0	object	false
+observed	valueChanged	1
+argument	valueChanged	0	object	false
+observed	emptyTemplate	5
+argument	emptyTemplate	0	object	false
+argument	emptyTemplate	1	object	false
+argument	emptyTemplate	2	string	false
+observed	fullTemplate	2
+argument	fullTemplate	0	object	false
+argument	fullTemplate	1	object	false
+argument	fullTemplate	2	string	false
+observed	labelTemplate	1
+argument	labelTemplate	0	object	false
+argument	labelTemplate	1	object	false
+argument	labelTemplate	2	string	false
+observed	tooltipTemplate	1
+argument	tooltipTemplate	0	object	false
+argument	tooltipTemplate	1	object	false
+argument	tooltipTemplate	2	string	false
+member	@syncfusion/ej2-inputs	RatingItemEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-inputs	RatingItemEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	RatingItemEventArgs	value	property	false	false	false	number
+member	@syncfusion/ej2-inputs	RatingHoverEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-inputs	RatingHoverEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-inputs	RatingHoverEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	RatingHoverEventArgs	value	property	false	false	false	number
+member	@syncfusion/ej2-inputs	RatingChangedEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-inputs	RatingChangedEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	RatingChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	RatingChangedEventArgs	previousValue	property	false	false	false	number
+member	@syncfusion/ej2-inputs	RatingChangedEventArgs	value	property	false	false	false	number
+type	@syncfusion/ej2-inputs	Rating.emptyTemplate
+member	@syncfusion/ej2-inputs	Rating.emptyTemplate	index	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Rating.emptyTemplate	ratingValue	property	false	false	false	number
+type	@syncfusion/ej2-inputs	Rating.fullTemplate
+member	@syncfusion/ej2-inputs	Rating.fullTemplate	index	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Rating.fullTemplate	ratingValue	property	false	false	false	number
+type	@syncfusion/ej2-inputs	Rating.labelTemplate
+member	@syncfusion/ej2-inputs	Rating.labelTemplate	value	property	false	false	false	number
+type	@syncfusion/ej2-inputs	Rating.tooltipTemplate
+member	@syncfusion/ej2-inputs	Rating.tooltipTemplate	value	property	false	false	false	number

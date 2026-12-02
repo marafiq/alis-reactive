@@ -131,9 +131,9 @@
             directory.DataBind();
             DescribeStation(pipeline, directory);
         })
-        .CustomEvent(WardStationActions.FullWidth, pipeline => pipeline.Input(m => m.Ward).Component<FusionDropDownList<string?>>().PopupWidthInPixels.Set(520d))
+        .CustomEvent(WardStationActions.FullWidth, pipeline => pipeline.Input(m => m.Ward).Component<FusionDropDownList<string?>>().PopupWidthNumber.Set(520d))
         .CustomEvent(WardStationActions.PocketWidth, pipeline => pipeline.Input(m => m.Ward).Component<FusionDropDownList<string?>>().PopupWidth.Set("75%"))
-        .CustomEvent(WardStationActions.Tall, pipeline => pipeline.Input(m => m.Ward).Component<FusionDropDownList<string?>>().PopupHeightInPixels.Set(320d))
+        .CustomEvent(WardStationActions.Tall, pipeline => pipeline.Input(m => m.Ward).Component<FusionDropDownList<string?>>().PopupHeightNumber.Set(320d))
         .CustomEvent(WardStationActions.Short, pipeline => pipeline.Input(m => m.Ward).Component<FusionDropDownList<string?>>().PopupHeight.Set("160px"))
         .CustomEvent(WardStationActions.Reminders, pipeline => pipeline.Element("station-reminders").Show())
         .CustomEvent(WardStationActions.Prepare, pipeline =>

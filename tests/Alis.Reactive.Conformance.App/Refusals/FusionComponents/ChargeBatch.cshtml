@@ -23,7 +23,7 @@
 <button type="button" @Html.Raises(plan, ChargeBatchEvents.Save)>Save the batch</button>
 @{
     Html.On(plan, trigger => trigger.CustomEvent(ChargeBatchEvents.Save, pipeline => pipeline
-        .Post<SavedBatch>(ChargeBatchEvents.Saved, request => request.Json(body => body.Set(r => r.Changed, pipeline.Component<FusionGrid>("charge-batch").GetBatchChanges<BatchCharge>().ChangedRecords)))
+        .Post<SavedBatch>(ChargeBatchEvents.Saved, request => request.Json(body => body.Set(r => r.Changed, pipeline.Component<FusionGrid>("charge-batch").GetBatchChanges<BatchCharge>().Read(changes => changes.ChangedRecords!))))
         .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))));
 }
 @Html.RenderPlan(plan)

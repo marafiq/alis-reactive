@@ -71,7 +71,7 @@
 
     Html.On(plan, trigger => trigger
         .CustomEvent(TransportManifestDesk.Clinic, pipeline =>
-            pipeline.Component<FusionGrid>(gridId).FilterByColumn(Field.Of((TransportBooking booking) => booking.Destination), FusionGrid.FilterOperator.Equal, "Clinic"))
+            pipeline.Component<FusionGrid>(gridId).FilterByColumn(Field.Of((TransportBooking booking) => booking.Destination), FusionGridFilterOperator.Equal, "Clinic"))
         .CustomEvent(TransportManifestDesk.AllTrips, pipeline => pipeline.Component<FusionGrid>(gridId).ClearFiltering())
         .CustomEvent(TransportManifestDesk.Review, pipeline => pipeline
             .Post<TransportBookingSelection>(TransportManifestDesk.ReviewEndpoint, request => request.Json(body => body.Set(r => r.BookingIds, SelectedIds(pipeline))))

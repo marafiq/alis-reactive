@@ -33,7 +33,7 @@
             .AllowPaging(true).PageSettings(new GridPageSettings { PageSize = 2 })
             .AllowFiltering(true).FilterSettings(new GridFilterSettings { Type = FilterType.Menu })
             .AllowSorting(true).Columns(VisitColumns()))
-            .Reactive(grid => grid.ActionComplete<RegisterVisit>(), (action, pipeline) =>
+            .Reactive(grid => grid.ActionComplete, (action, pipeline) =>
                 pipeline.When(action.RequestType.Eq("sorting"))
                     .Then(pipeline => pipeline.Element("restore-sort").Show())))
         <span id="restore-sort" hidden>
@@ -49,8 +49,8 @@
             @(Html.NativeButton("nursing", "Nursing visits").Reactive(plan, button => button.Click, (_, pipeline) =>
             {
                 var grid = pipeline.Component<FusionGrid>("individual-visits");
-                grid.FilterByColumnAsync(service, FusionGrid.FilterOperator.Equal, "Nursing");
-                var visits = grid.GetFilteredLocalRecords<RegisterVisit>();
+                grid.FilterByColumnAsync(service, FusionGridFilterOperator.Equal, "Nursing");
+                var visits = grid.GetFilteredRecords<RegisterVisit>();
                 pipeline.Element("visit-handoff").Text.Set(pipeline.Concat(visits.Count(), " nursing visits, ", visits.Sum(v => v.Minutes), " minutes. First visit: ", FirstVisit(grid), "."));
                 pipeline.Element("nursing-filter").Hide();
                 pipeline.Element("clear-filter").Show();
@@ -61,7 +61,7 @@
             {
                 var grid = pipeline.Component<FusionGrid>("individual-visits");
                 grid.ClearFilteringAsync();
-                var matches = grid.GetFilteredLocalRecords<RegisterVisit>();
+                var matches = grid.GetFilteredRecords<RegisterVisit>();
                 pipeline.When(matches.IsEmpty()).Then(pipeline => pipeline.Element("visit-handoff").Text.Set(
                     pipeline.Concat(grid.DataSource<RegisterVisit>().Count(), " visits across all services. First visit: ", FirstVisit(grid), ".")));
                 pipeline.Element("nursing-filter").Show();

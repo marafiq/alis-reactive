@@ -80,8 +80,8 @@ public sealed class WardRoundQueries : Plugin
     {
     }
 
-    public FusionDropDownListQuery Itinerary => LiveObject<FusionDropDownListQuery>();
-    public ReadOnly<FusionDropDownListQuery> FirstStop => ReadOnly<FusionDropDownListQuery>();
-    public ReadOnly<FusionDropDownListQuery> StandbyStop => ReadOnly<FusionDropDownListQuery>();
-    public ReadOnly<FusionDropDownListQuery> LastStop => ReadOnly<FusionDropDownListQuery>();
+    public FusionDropDownList.QueryObject Itinerary => LiveObject<FusionDropDownList.QueryObject>();
+    public ReadOnly<FusionDropDownList.QueryObject> FirstStop => ReadOnly<FusionDropDownList.QueryObject>();
+    public ReadOnly<FusionDropDownList.QueryObject> StandbyStop => ReadOnly<FusionDropDownList.QueryObject>();
+    public ReadOnly<FusionDropDownList.QueryObject> LastStop => ReadOnly<FusionDropDownList.QueryObject>();
 }

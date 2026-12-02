@@ -24,13 +24,13 @@
     {
         var grid = pipeline.Component<FusionGrid>(gridId);
         var search = grid.SearchSettings.Key;
-        var matches = grid.GetFilteredLocalRecords<GridShowcaseResident>().Count();
+        var matches = grid.GetFilteredRecords<GridShowcaseResident>().Count();
         var pageSize = grid.PageSettings.PageSize;
         var allRecords = search.Eq("").And(matches.Eq(0)).And(grid.GetCurrentViewRecords<GridShowcaseResident>().Count().Gt(0));
         var hasNextPage = matches.Gt(pageSize).Or(allRecords.And(grid.DataSource<GridShowcaseResident>().Count().Gt(pageSize)));
         var sort = grid.SortSettings.Columns;
         var hoursFirst = sort.Count().Eq(1).And(sort.Any(column => column.Field.Eq(grid.GetColumnByField(hours).Field)
-            .And(column.Direction.Eq(FusionGrid.SortDirection.Descending))));
+            .And(column.Direction.Eq(FusionGridSortDirection.Descending))));
         pipeline.Element("review-next-four").Hidden.Set(grid.PageSettings.CurrentPage.NotEq(1).Or(hasNextPage.Not()));
         pipeline.Element("order-care-hours").Hidden.Set(hoursFirst);
         pipeline.Element("find-cedar").Hidden.Set(search.Eq("Cedar"));
@@ -76,7 +76,7 @@
         {
             var grid = pipeline.Component<FusionGrid>(gridId);
             pipeline.Element("order-care-hours").Hide();
-            grid.SortColumnAsync(hours, FusionGrid.SortDirection.Descending, false);
+            grid.SortColumnAsync(hours, FusionGridSortDirection.Descending, false);
             var first = grid.GetCurrentViewRecords<GridShowcaseResident>().Find(row => true, row => row.Name);
             pipeline.Element(summary).Text.Set(pipeline.Concat("First on this page: ", first));
         }))
@@ -118,7 +118,7 @@
                 new() { Field = columns.Field(row => row.Room), HeaderText = "Room" },
                 new() { Field = columns.Field(row => row.Hours), HeaderText = "Weekly care hours" },
             }))
-            .Reactive(grid => grid.ActionComplete<GridShowcaseResident>(), (_, pipeline) => UpdateCommands(pipeline)))
+            .Reactive(grid => grid.ActionComplete, (_, pipeline) => UpdateCommands(pipeline)))
         <p id="@summary" role="status" aria-label="Directory summary">First on this page: @Model.Residents[0].Name</p>
     </div>
 </section>

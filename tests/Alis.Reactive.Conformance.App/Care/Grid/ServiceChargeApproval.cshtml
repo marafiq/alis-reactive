@@ -28,7 +28,7 @@
         {
             var grid = pipeline.Component<FusionGrid>(gridId);
             pipeline.Post<ServiceChargeApproval>(CareEndpoints.GridChargeCorrections, request =>
-                request.Json(review.Container, body => body.Set(batch => batch.Changes, grid.GetBatchChanges<ServiceChargeRow>().ChangedRecords)))
+                request.Json(review.Container, body => body.Set(batch => batch.Changes, grid.GetBatchChanges<ServiceChargeRow>().Read(changes => changes.ChangedRecords!))))
                 .Busy("approval-roster")
                 .WhileLoading(pipeline => pipeline.Element("approval-roster").Hide())
                 .OnSuccess<ServiceChargeReceipt>((approved, pipeline) =>
@@ -60,7 +60,7 @@
                     new() { Field = columns.Field(row => row.Units), HeaderText = "Units", Width = "85", EditType = "numericedit" },
                     new() { Field = columns.Field(row => row.Note), HeaderText = "Supervisor note" },
                 }))
-                .Reactive(grid => grid.BeforeBatchSave<ServiceChargeRow>(), (saving, pipeline) =>
+                .Reactive(grid => grid.BeforeBatchSave, (saving, pipeline) =>
                 {
                     saving.Cancel.Set(true);
                     pipeline.Dispatch(ServiceChargeApprovalActions.PostStaged);

@@ -1,0 +1,525 @@
+probe	1
+observed	actionBegin	5
+argument	actionBegin	0	object	false
+observed	actionComplete	5
+argument	actionComplete	0	object	false
+observed	actionFailure	0
+unraised	actionFailure
+observed	batchAdd	0
+unraised	batchAdd
+observed	batchCancel	0
+unraised	batchCancel
+observed	batchDelete	0
+unraised	batchDelete
+observed	beforeAutoFill	0
+unraised	beforeAutoFill
+observed	beforeBatchAdd	0
+unraised	beforeBatchAdd
+observed	beforeBatchDelete	0
+unraised	beforeBatchDelete
+observed	beforeBatchSave	0
+unraised	beforeBatchSave
+observed	beforeCopy	0
+unraised	beforeCopy
+observed	beforeCustomFilterOpen	0
+unraised	beforeCustomFilterOpen
+observed	beforeDataBound	2
+argument	beforeDataBound	0	object	false
+observed	beforeDetailTemplateDetach	0
+unraised	beforeDetailTemplateDetach
+observed	beforeExcelExport	0
+unraised	beforeExcelExport
+observed	beforeOpenAdaptiveDialog	0
+unraised	beforeOpenAdaptiveDialog
+observed	beforeOpenColumnChooser	0
+unraised	beforeOpenColumnChooser
+observed	beforePaste	0
+unraised	beforePaste
+observed	beforePdfExport	0
+unraised	beforePdfExport
+observed	beforePrint	0
+unraised	beforePrint
+observed	beginEdit	1
+argument	beginEdit	0	object	false
+observed	cellDeselected	0
+unraised	cellDeselected
+observed	cellDeselecting	0
+unraised	cellDeselecting
+observed	cellEdit	0
+unraised	cellEdit
+observed	cellSave	0
+unraised	cellSave
+observed	cellSaved	0
+unraised	cellSaved
+observed	cellSelected	0
+unraised	cellSelected
+observed	cellSelecting	0
+unraised	cellSelecting
+observed	checkBoxChange	0
+unraised	checkBoxChange
+observed	columnDataStateChange	0
+unraised	columnDataStateChange
+observed	columnDeselected	0
+unraised	columnDeselected
+observed	columnDeselecting	0
+unraised	columnDeselecting
+observed	columnDrag	0
+unraised	columnDrag
+observed	columnDragStart	0
+unraised	columnDragStart
+observed	columnDrop	0
+unraised	columnDrop
+observed	columnMenuClick	0
+unraised	columnMenuClick
+observed	columnMenuClose	0
+unraised	columnMenuClose
+observed	columnMenuOpen	0
+unraised	columnMenuOpen
+observed	columnSelected	0
+unraised	columnSelected
+observed	columnSelecting	0
+unraised	columnSelecting
+observed	commandClick	0
+unraised	commandClick
+observed	contextMenuClick	0
+unraised	contextMenuClick
+observed	contextMenuClose	0
+unraised	contextMenuClose
+observed	contextMenuOpen	0
+unraised	contextMenuOpen
+observed	dataBound	2
+argument	dataBound	0	object	false
+observed	dataSourceChanged	0
+unraised	dataSourceChanged
+observed	dataStateChange	0
+unraised	dataStateChange
+observed	destroyed	0
+unraised	destroyed
+observed	detailCollapse	0
+unraised	detailCollapse
+observed	detailDataBound	0
+unraised	detailDataBound
+observed	detailExpand	0
+unraised	detailExpand
+observed	excelAggregateQueryCellInfo	0
+unraised	excelAggregateQueryCellInfo
+observed	excelExportComplete	0
+unraised	excelExportComplete
+observed	excelHeaderQueryCellInfo	0
+unraised	excelHeaderQueryCellInfo
+observed	excelQueryCellInfo	0
+unraised	excelQueryCellInfo
+observed	exportDetailDataBound	0
+unraised	exportDetailDataBound
+observed	exportDetailTemplate	0
+unraised	exportDetailTemplate
+observed	exportGroupCaption	0
+unraised	exportGroupCaption
+observed	headerCellInfo	4
+argument	headerCellInfo	0	object	false
+observed	isRowPinned	3
+argument	isRowPinned	0	row	false
+observed	isRowSelectable	3
+argument	isRowSelectable	0	row	false
+argument	isRowSelectable	1	array	false
+observed	keyPressed	2
+argument	keyPressed	0	event:KeyboardEvent	false
+observed	lazyLoadGroupCollapse	0
+unraised	lazyLoadGroupCollapse
+observed	lazyLoadGroupExpand	0
+unraised	lazyLoadGroupExpand
+observed	load	1
+observed	pdfAggregateQueryCellInfo	0
+unraised	pdfAggregateQueryCellInfo
+observed	pdfExportComplete	0
+unraised	pdfExportComplete
+observed	pdfHeaderQueryCellInfo	0
+unraised	pdfHeaderQueryCellInfo
+observed	pdfQueryCellInfo	0
+unraised	pdfQueryCellInfo
+observed	printComplete	0
+unraised	printComplete
+observed	queryCellInfo	20
+argument	queryCellInfo	0	object	false
+observed	recordClick	3
+argument	recordClick	0	object	false
+observed	recordDoubleClick	1
+argument	recordDoubleClick	0	object	false
+observed	resizeStart	0
+unraised	resizeStart
+observed	resizeStop	0
+unraised	resizeStop
+observed	resizing	0
+unraised	resizing
+observed	rowDataBound	5
+argument	rowDataBound	0	object	false
+observed	rowDeselected	3
+argument	rowDeselected	0	object	false
+observed	rowDeselecting	3
+argument	rowDeselecting	0	object	false
+observed	rowDrag	0
+unraised	rowDrag
+observed	rowDragStart	0
+unraised	rowDragStart
+observed	rowDragStartHelper	0
+unraised	rowDragStartHelper
+observed	rowDrop	0
+unraised	rowDrop
+observed	rowSelected	4
+argument	rowSelected	0	object	false
+observed	rowSelecting	4
+argument	rowSelecting	0	object	false
+observed	toolbarClick	1
+argument	toolbarClick	0	object	false
+observed	detailTemplate	0
+unraised	detailTemplate
+observed	emptyRecordTemplate	1
+argument	emptyRecordTemplate	0	rows	false
+argument	emptyRecordTemplate	1	object	false
+argument	emptyRecordTemplate	2	string	false
+observed	pagerTemplate	2
+argument	pagerTemplate	0	object	false
+observed	rowTemplate	2
+argument	rowTemplate	0	object	false
+argument	rowTemplate	1	object	false
+argument	rowTemplate	2	string	false
+observed	toolbarTemplate	1
+argument	toolbarTemplate	0	object	false
+argument	toolbarTemplate	1	object	false
+argument	toolbarTemplate	2	string	false
+type	@syncfusion/ej2-grids	Grid.actionBegin
+member	@syncfusion/ej2-grids	Grid.actionBegin	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Grid.actionBegin	columnName	property	true	false	false	string
+member	@syncfusion/ej2-grids	Grid.actionBegin	data	property	true	false	false	mixed:object|row
+member	@syncfusion/ej2-grids	Grid.actionBegin	direction	property	true	false	false	string
+member	@syncfusion/ej2-grids	Grid.actionBegin	foreignKeyData	property	true	false	false	object
+type	@syncfusion/ej2-grids	Grid.actionBegin.foreignKeyData
+member	@syncfusion/ej2-grids	Grid.actionBegin	form	property	true	false	false	element
+member	@syncfusion/ej2-grids	Grid.actionBegin	index	property	true	false	false	number
+member	@syncfusion/ej2-grids	Grid.actionBegin	isScroll	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	Grid.actionBegin	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	Grid.actionBegin	primaryKey	property	true	false	false	array
+member	@syncfusion/ej2-grids	Grid.actionBegin	primaryKeyValue	property	true	false	false	array
+member	@syncfusion/ej2-grids	Grid.actionBegin	requestType	property	false	false	false	string
+member	@syncfusion/ej2-grids	Grid.actionBegin	row	property	true	false	false	element
+member	@syncfusion/ej2-grids	Grid.actionBegin	rowData	property	true	false	false	mixed:object|row
+member	@syncfusion/ej2-grids	Grid.actionBegin	rowIndex	property	true	false	false	number
+member	@syncfusion/ej2-grids	Grid.actionBegin	selectedRow	property	true	false	false	number
+member	@syncfusion/ej2-grids	Grid.actionBegin	target	property	false	true	false	element
+member	@syncfusion/ej2-grids	Grid.actionBegin	type	property	false	false	false	string
+type	@syncfusion/ej2-grids	Grid.actionComplete
+member	@syncfusion/ej2-grids	Grid.actionComplete	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Grid.actionComplete	columnName	property	true	false	false	string
+member	@syncfusion/ej2-grids	Grid.actionComplete	data	property	true	false	false	mixed:object|row
+member	@syncfusion/ej2-grids	Grid.actionComplete	direction	property	true	false	false	string
+member	@syncfusion/ej2-grids	Grid.actionComplete	foreignKeyData	property	true	false	false	object
+type	@syncfusion/ej2-grids	Grid.actionComplete.foreignKeyData
+member	@syncfusion/ej2-grids	Grid.actionComplete	form	property	true	false	false	element
+member	@syncfusion/ej2-grids	Grid.actionComplete	index	property	true	false	false	number
+member	@syncfusion/ej2-grids	Grid.actionComplete	isScroll	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	Grid.actionComplete	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	Grid.actionComplete	primaryKey	property	true	false	false	array
+member	@syncfusion/ej2-grids	Grid.actionComplete	primaryKeyValue	property	true	false	false	array
+member	@syncfusion/ej2-grids	Grid.actionComplete	promise	property	true	true	false	null
+member	@syncfusion/ej2-grids	Grid.actionComplete	requestType	property	false	false	false	string
+member	@syncfusion/ej2-grids	Grid.actionComplete	row	property	true	false	false	element
+member	@syncfusion/ej2-grids	Grid.actionComplete	rowData	property	true	false	false	mixed:object|row
+member	@syncfusion/ej2-grids	Grid.actionComplete	rowIndex	property	true	false	false	number
+member	@syncfusion/ej2-grids	Grid.actionComplete	rows	property	true	false	false	array
+member	@syncfusion/ej2-grids	Grid.actionComplete	selectedRow	property	true	false	false	number
+member	@syncfusion/ej2-grids	Grid.actionComplete	target	property	false	true	false	element
+member	@syncfusion/ej2-grids	Grid.actionComplete	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	actionArgs	property	false	false	false	object
+type	@syncfusion/ej2-grids	BeforeDataBoundArgs.actionArgs
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.actionArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.actionArgs	columnName	property	true	false	false	string
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.actionArgs	direction	property	true	false	false	string
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.actionArgs	name	property	true	false	false	string
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.actionArgs	promise	property	false	true	false	null
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.actionArgs	requestType	property	true	false	false	string
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.actionArgs	target	property	true	false	false	element
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.actionArgs	type	property	true	false	false	string
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	aggregates	property	false	false	false	object
+type	@syncfusion/ej2-grids	BeforeDataBoundArgs.aggregates
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	count	property	false	false	false	number
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	query	property	false	false	false	object
+type	@syncfusion/ej2-grids	BeforeDataBoundArgs.query
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	dataManager	property	false	true	false	null
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	distincts	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	expands	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	fKey	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	fromTable	property	false	true	false	null
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	groupedColumns	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	isChild	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	isCountRequired	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	key	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	lazyLoad	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	params	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	queries	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	sortedColumns	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	subQuery	property	false	true	false	null
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs.query	subQuerySelector	property	false	true	false	null
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	result	property	false	false	false	rows
+member	@syncfusion/ej2-grids	BeginEditArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	BeginEditArgs	foreignKeyData	property	false	false	false	object
+type	@syncfusion/ej2-grids	BeginEditArgs.foreignKeyData
+member	@syncfusion/ej2-grids	BeginEditArgs	isScroll	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	BeginEditArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeginEditArgs	primaryKey	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeginEditArgs	primaryKeyValue	property	false	false	false	array
+member	@syncfusion/ej2-grids	BeginEditArgs	requestType	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeginEditArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-grids	BeginEditArgs	rowData	property	false	false	false	row
+member	@syncfusion/ej2-grids	BeginEditArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	BeginEditArgs	target	property	false	true	false	null
+member	@syncfusion/ej2-grids	BeginEditArgs	type	property	false	false	false	string
+type	@syncfusion/ej2-grids	Grid.dataBound
+member	@syncfusion/ej2-grids	Grid.dataBound	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell	cellType	property	false	false	false	number
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell	className	property	false	false	false	string
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell	colIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell.column
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell	isColumnSelected	property	false	true	false	null
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell	isDataCell	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell	isRowSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell	isSelected	property	false	true	false	null
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell	isSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell	isTemplate	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell	rowID	property	false	false	false	string
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs.cell	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	node	property	false	false	false	element
+type	@syncfusion/ej2-grids	Grid.isRowPinned
+type	@syncfusion/ej2-grids	Grid.isRowSelectable
+type	@syncfusion/ej2-grids	Grid.load
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	cell	property	false	false	false	element
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	colSpan	property	false	false	false	number
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column.edit
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column.filter
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	isPrimaryKey	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column.parent
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	parserFn	method	true	false	true	function
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	foreignKeyData	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	requestType	property	false	true	false	null
+member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	rowSpan	property	false	false	false	number
+member	@syncfusion/ej2-grids	RecordClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs	cell	property	false	false	false	element
+member	@syncfusion/ej2-grids	RecordClickEventArgs	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	RecordClickEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	RecordClickEventArgs.column
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	RecordClickEventArgs.column.edit
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	RecordClickEventArgs.column.filter
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	RecordClickEventArgs.column.parent
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	RecordClickEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordClickEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	RecordClickEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-grids	RecordClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordClickEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-grids	RecordClickEventArgs	rowData	property	false	false	false	row
+member	@syncfusion/ej2-grids	RecordClickEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	RecordClickEventArgs	target	property	false	false	false	element
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	cell	property	false	false	false	element
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column.edit
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column.filter
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column.parent
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	rowData	property	false	false	false	row
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	target	property	false	false	false	element
+member	@syncfusion/ej2-grids	RowDataBoundEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-grids	RowDataBoundEventArgs	isSelectable	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowDataBoundEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RowDataBoundEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-grids	RowDataBoundEventArgs	rowHeight	property	false	true	false	null
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	data	property	false	false	false	mixed:row|rows
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	foreignKeyData	property	false	false	false	mixed:array|object
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	isHeaderCheckboxClicked	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	row	property	false	false	false	mixed:element|elements
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	rowIndexes	property	true	false	false	array
+member	@syncfusion/ej2-grids	RowDeselectEventArgs	target	property	false	true	false	element
+member	@syncfusion/ej2-grids	RowDeselectingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowDeselectingEventArgs	data	property	false	false	false	mixed:row|rows
+member	@syncfusion/ej2-grids	RowDeselectingEventArgs	foreignKeyData	property	false	false	false	mixed:array|object
+member	@syncfusion/ej2-grids	RowDeselectingEventArgs	isHeaderCheckboxClicked	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowDeselectingEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowDeselectingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RowDeselectingEventArgs	row	property	false	false	false	mixed:element|elements
+member	@syncfusion/ej2-grids	RowDeselectingEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	RowDeselectingEventArgs	rowIndexes	property	true	false	false	array
+member	@syncfusion/ej2-grids	RowDeselectingEventArgs	target	property	false	true	false	element
+member	@syncfusion/ej2-grids	RowSelectEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-grids	RowSelectEventArgs	foreignKeyData	property	false	false	false	object
+type	@syncfusion/ej2-grids	RowSelectEventArgs.foreignKeyData
+member	@syncfusion/ej2-grids	RowSelectEventArgs	isHeaderCheckBoxClicked	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RowSelectEventArgs	previousRow	property	false	true	false	null
+member	@syncfusion/ej2-grids	RowSelectEventArgs	previousRowIndex	property	false	true	false	null
+member	@syncfusion/ej2-grids	RowSelectEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-grids	RowSelectEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	RowSelectEventArgs	rowIndexes	property	false	false	false	number
+member	@syncfusion/ej2-grids	RowSelectEventArgs	target	property	false	true	false	element
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	foreignKeyData	property	false	false	false	object
+type	@syncfusion/ej2-grids	RowSelectingEventArgs.foreignKeyData
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	isCtrlPressed	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	isHeaderCheckboxClicked	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	isShiftPressed	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	previousRow	property	false	true	false	null
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	previousRowIndex	property	false	true	false	null
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	RowSelectingEventArgs	target	property	false	true	false	element
+member	@syncfusion/ej2-navigations	ClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ClickEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-navigations	ClickEventArgs.item
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	callChildDataBind	method	false	false	true	function
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	changedProperties	property	false	false	false	object
+type	@syncfusion/ej2-navigations	ClickEventArgs.item.changedProperties
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	childChangedProperties	property	false	false	false	object
+type	@syncfusion/ej2-navigations	ClickEventArgs.item.childChangedProperties
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	controlParent	property	false	false	false	object
+type	@syncfusion/ej2-navigations	ClickEventArgs.item.controlParent
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	finalUpdate	method	false	false	true	function
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	isComplexArraySetter	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	isParentArray	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	oldProperties	property	false	false	false	object
+type	@syncfusion/ej2-navigations	ClickEventArgs.item.oldProperties
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	parentObj	property	false	false	false	object
+type	@syncfusion/ej2-navigations	ClickEventArgs.item.parentObj
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	propName	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	properties	property	false	false	false	object
+type	@syncfusion/ej2-navigations	ClickEventArgs.item.properties
+member	@syncfusion/ej2-navigations	ClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs	originalEvent	property	false	false	false	event:PointerEvent
+type	@syncfusion/ej2-grids	Grid.emptyRecordTemplate
+type	@syncfusion/ej2-grids	Grid.pagerTemplate
+member	@syncfusion/ej2-grids	Grid.pagerTemplate	currentPage	property	false	false	false	number
+member	@syncfusion/ej2-grids	Grid.pagerTemplate	pageCount	property	false	false	false	number
+member	@syncfusion/ej2-grids	Grid.pagerTemplate	pageSize	property	false	false	false	number
+member	@syncfusion/ej2-grids	Grid.pagerTemplate	totalPages	property	false	true	false	number
+member	@syncfusion/ej2-grids	Grid.pagerTemplate	totalRecordsCount	property	false	true	false	number
+type	@syncfusion/ej2-grids	Grid.rowTemplate
+member	@syncfusion/ej2-grids	Grid.rowTemplate	age	property	false	false	false	number
+member	@syncfusion/ej2-grids	Grid.rowTemplate	id	property	false	false	false	number
+member	@syncfusion/ej2-grids	Grid.rowTemplate	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	Grid.rowTemplate	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	Grid.rowTemplate	ward	property	false	false	false	string
+type	@syncfusion/ej2-grids	Grid.toolbarTemplate

@@ -214,7 +214,7 @@
         .CustomEvent(WardBulletinActions.Wide, pipeline =>
         {
             var ward = pipeline.Input(m => m.Card).Component<FusionDropDownList<string?>>();
-            ward.WidthInPixels.Set(420d);
+            ward.WidthNumber.Set(420d);
             ward.EnableRtl.Set(true);
             ward.CssClass.Set("accessible-placement");
             ward.DataBind();
@@ -243,15 +243,15 @@
         .CustomEvent(WardBulletinActions.RichBadges, pipeline =>
         {
             var ward = pipeline.Input(m => m.Badge).Component<FusionDropDownList<string?>>();
-            ward.ItemTemplateCallback.Set(template => template.Row<BulletinWard>().Read(row => row.Secure).Choose("<strong>Secure care ward</strong>", "<span>Open care ward</span>"));
-            ward.ValueTemplateCallback.Set(template => template.Row<BulletinWard>().Read(row => row.Secure).Choose("<strong>Secure placement handover</strong>", "<span>Open placement handover</span>"));
+            ward.ItemTemplateCallback.Set(template => template.Data<BulletinWard>().Read(row => row.Secure).Choose("<strong>Secure care ward</strong>", "<span>Open care ward</span>"));
+            ward.ValueTemplateCallback.Set(template => template.Data<BulletinWard>().Read(row => row.Secure).Choose("<strong>Secure placement handover</strong>", "<span>Open placement handover</span>"));
             ward.DataBind();
         })
         .CustomEvent(WardBulletinActions.ShortBadges, pipeline =>
         {
             var ward = pipeline.Input(m => m.Badge).Component<FusionDropDownList<string?>>();
-            ward.ItemTemplateCallback.Set(template => template.Row<BulletinWard>().Read(row => row.Secure).Choose("<strong>Secure</strong>", "<span>Open</span>"));
-            ward.ValueTemplateCallback.Set(template => template.Row<BulletinWard>().Read(row => row.Secure).Choose("<strong>Secure transfer</strong>", "<span>Open transfer</span>"));
+            ward.ItemTemplateCallback.Set(template => template.Data<BulletinWard>().Read(row => row.Secure).Choose("<strong>Secure</strong>", "<span>Open</span>"));
+            ward.ValueTemplateCallback.Set(template => template.Data<BulletinWard>().Read(row => row.Secure).Choose("<strong>Secure transfer</strong>", "<span>Open transfer</span>"));
             ward.DataBind();
         })
         .CustomEvent(WardBulletinActions.ZeroBed, pipeline => ReviewReferral(pipeline, 0d, false))

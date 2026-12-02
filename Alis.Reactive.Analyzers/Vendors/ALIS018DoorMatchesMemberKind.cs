@@ -81,7 +81,15 @@ public sealed class ALIS018DoorMatchesMemberKind : DiagnosticAnalyzer
         DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(PropertyOnMethod, NotCallable, CannotWrite, CannotRead, CallbackProperty, NotCallableListening, NotFunctionRemover, NotAssignableEvent, EventAnswers);
+    private static readonly DiagnosticDescriptor HoldsPromise = new(
+        Id,
+        "A member that holds a promise is not supported",
+        "Declaration member '{0}' uses {1} for vendor member '{2}', which holds a promise; a member that holds a promise is not supported",
+        "Alis.Reactive.Analyzers",
+        DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(PropertyOnMethod, NotCallable, CannotWrite, CannotRead, CallbackProperty, NotCallableListening, NotFunctionRemover, NotAssignableEvent, EventAnswers, HoldsPromise);
 
     public override void Initialize(AnalysisContext context)
     {
@@ -115,6 +123,12 @@ public sealed class ALIS018DoorMatchesMemberKind : DiagnosticAnalyzer
     {
         if (door.IsEvent) return;
         if (door.Vendor is not { } member) return;
+        if (member.HoldsPromise && door.Door is "Property" or "ReadOnly" or "WriteOnly" or "LiveObject" or "LiveObjects")
+        {
+            context.ReportDiagnostic(Diagnostic.Create(HoldsPromise, door.DoorLocation, door.Member, door.Door, door.Name));
+            return;
+        }
+
         var rule = door.Door == "Callback"
             ? member.Kind != "property" || !member.Callable ? CallbackProperty : null
             : door.IsMethod

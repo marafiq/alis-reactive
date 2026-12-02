@@ -26,12 +26,12 @@
         new() { Field = columns.Field(r => r.AssignedTo), HeaderText = "Owner", AllowEditing = false },
         new() { Field = columns.Field(r => r.Status), HeaderText = "Status", EditTemplate = FusionGridEditTemplates.Select((ServiceRequest r) => r.Status, ["Awaiting call", "On hold", "Duplicate", "Ready"]) },
     }))
-    .Reactive(grid => grid.BeginEdit<ServiceRequest>(), (edit, pipeline) =>
+    .Reactive(grid => grid.BeginEdit, (edit, pipeline) =>
     {
         pipeline.Element("save-decision").Show();
         pipeline.Element("queue-actions").Hide();
     })
-    .Reactive(grid => grid.ActionComplete<ServiceRequest>(), (action, pipeline) => pipeline
+    .Reactive(grid => grid.ActionComplete, (action, pipeline) => pipeline
         .When(action.RequestType.In("save", "cancel"))
         .Then(pipeline =>
         {

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using Microsoft.CodeAnalysis.Diagnostics;
+using Microsoft.CodeAnalysis.Text;
 
 namespace Alis.Reactive.Analyzers.Vendors;
 
@@ -15,32 +16,39 @@ internal sealed class VendorContract
 
     private readonly ImmutableDictionary<(string Module, string Name), (Table Table, string Id)> _roots;
 
-    private VendorContract(ImmutableDictionary<(string Module, string Name), int> types, ImmutableDictionary<(string Module, string Name), (Table Table, string Id)> roots)
+    private readonly ImmutableDictionary<(string Module, string Name), ImmutableDictionary<string, Member>> _probed;
+
+    private readonly ImmutableHashSet<(string Module, string Type, string Name)> _takesNull;
+
+    private VendorContract(ImmutableDictionary<(string Module, string Name), int> types, ImmutableDictionary<(string Module, string Name), (Table Table, string Id)> roots, ImmutableDictionary<(string Module, string Name), ImmutableDictionary<string, Member>> probed, ImmutableHashSet<(string Module, string Type, string Name)> takesNull)
     {
         _types = types;
         _roots = roots;
+        _probed = probed;
+        _takesNull = takesNull;
     }
 
     internal bool TryMember(string module, string type, string name, CancellationToken cancellationToken, out Member? member)
     {
         member = null;
         if (Count(module, type) != 1) return false;
-        var root = _roots[(module, type)];
-        member = root.Table.Find(root.Id, name, new HashSet<string>(StringComparer.Ordinal), cancellationToken);
+        if (_roots.TryGetValue((module, type), out var root)) member = root.Table.Find(root.Id, name, new HashSet<string>(StringComparer.Ordinal), cancellationToken);
+        if (member is null && _probed.TryGetValue((module, type), out var observed) && observed.TryGetValue(name, out var seen)) member = seen;
+        if (member is not null && _takesNull.Contains((module, type, name))) member = member.TakingNull();
         return true;
     }
 
     internal bool DeclaresEvent(string module, string type, string name, CancellationToken cancellationToken)
     {
-        if (Count(module, type) != 1) return false;
-        var root = _roots[(module, type)];
+        if (Count(module, type) != 1 || !_roots.TryGetValue((module, type), out var root)) return false;
         return root.Table.DeclaresEvent(root.Id, name, cancellationToken);
     }
 
     internal sealed class Member
     {
-        internal Member(string kind, bool callable, bool hasSignatures, bool returnsPromise, bool optional, bool readsNull, bool writesNull, bool resultReadsNull, bool? callbackTakesNull, (string Module, string Location)? documentedNull, ImmutableArray<(string Kind, string Value)> events, bool returnsNonFunction, string? eventAnswer)
+        internal Member(string kind, bool callable, bool hasSignatures, bool returnsPromise, bool optional, bool readsNull, bool writesNull, bool resultReadsNull, bool? callbackTakesNull, (string Module, string Location)? documentedNull, ImmutableArray<(string Kind, string Value)> events, bool returnsNonFunction, string? eventAnswer, bool holdsPromise)
         {
+            HoldsPromise = holdsPromise;
             Kind = kind;
             Callable = callable;
             HasSignatures = hasSignatures;
@@ -56,6 +64,9 @@ internal sealed class VendorContract
             EventAnswer = eventAnswer;
         }
 
+        internal bool HoldsPromise { get; }
+
+        internal Member TakingNull() => new(Kind, Callable, HasSignatures, ReturnsPromise, Optional, ReadsNull, true, ResultReadsNull, CallbackTakesNull, DocumentedNull, Events, ReturnsNonFunction, EventAnswer, HoldsPromise);
         internal ImmutableArray<(string Kind, string Value)> Events { get; }
         internal bool ReturnsNonFunction { get; }
         internal string? EventAnswer { get; }
@@ -129,6 +140,12 @@ internal sealed class VendorContract
 
     internal int Count(string module, string name) => _types.TryGetValue((module, name), out var count) ? count : 0;
 
+    internal static bool IsProbe(string path)
+    {
+        var normal = path.Replace('\\', '/');
+        return normal.EndsWith(".probe.tsv", StringComparison.Ordinal);
+    }
+
     internal static bool IsTable(string path)
     {
         var normal = path.Replace('\\', '/');
@@ -140,9 +157,18 @@ internal sealed class VendorContract
         var types = ImmutableDictionary.CreateBuilder<(string Module, string Name), int>();
         var roots = ImmutableDictionary.CreateBuilder<(string Module, string Name), (Table Table, string Id)>();
         var read = false;
+        var probedTypes = new HashSet<(string Module, string Name)>();
+        var probedMembers = new Dictionary<(string Module, string Name), Dictionary<string, Member>>();
+        var probedNulls = new HashSet<(string Module, string Type, string Name)>();
         foreach (var file in options.AdditionalFiles)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if (IsProbe(file.Path))
+            {
+                ReadProbe(file.GetText(cancellationToken), probedTypes, probedMembers, probedNulls, cancellationToken);
+                continue;
+            }
+
             if (!IsTable(file.Path)) continue;
             var text = file.GetText(cancellationToken);
             if (text is null || text.Lines[0].ToString() != "format\t1") continue;
@@ -156,6 +182,7 @@ internal sealed class VendorContract
             var returnTypes = new Dictionary<string, string>(StringComparer.Ordinal);
             var resultNulls = new Dictionary<string, bool>(StringComparer.Ordinal);
             var defaultNulls = new Dictionary<string, (string Module, string Location)>(StringComparer.Ordinal);
+            var promised = new HashSet<string>(StringComparer.Ordinal);
             foreach (var line in text.Lines)
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -197,6 +224,9 @@ internal sealed class VendorContract
                         resultNulls.TryGetValue(signature, out var takesNull);
                         resultNulls[signature] = takesNull || columns[6] == "null" || columns[6] == "other" && columns[8] is "any" or "unknown";
                         break;
+                    case "holds-promise" when columns.Length == 2:
+                        promised.Add(Unescape(columns[1]));
+                        break;
                     case "default-null" when columns.Length == 7 && columns[5] == "true":
                         defaultNulls[Unescape(columns[1])] = (Unescape(columns[2]), Unescape(columns[3]) + ":" + columns[4]);
                         break;
@@ -227,14 +257,45 @@ internal sealed class VendorContract
                 events.TryGetValue(id, out var memberEvents);
                 var documentedNull = defaultNulls.TryGetValue(id, out var tag) ? tag : ((string Module, string Location)?)null;
                 publicMembers[(Unescape(member[2]), Unescape(member[3]))] = new Member(member[4], member[8] == "true", hasSignatures, returnsPromise,
-                    member[5] == "true", member[6] == "true", member[7] == "true", resultReadsNull, callbackTakesNull, documentedNull, memberEvents?.ToImmutableArray() ?? [], returnsNonFunction, eventAnswer);
+                    member[5] == "true", member[6] == "true", member[7] == "true", resultReadsNull, callbackTakesNull, documentedNull, memberEvents?.ToImmutableArray() ?? [], returnsNonFunction, eventAnswer, promised.Contains(id));
             }
 
             var table = new Table(publicMembers.ToImmutable(), bases.ToImmutableDictionary(pair => pair.Key, pair => pair.Value.Values.ToImmutableArray()));
             foreach (var declaration in declarations) roots[(declaration.Module, declaration.Name)] = (table, declaration.Id);
         }
 
-        return read ? new VendorContract(types.ToImmutable(), roots.ToImmutable()) : null;
+        if (!read) return null;
+        foreach (var probed in probedTypes)
+        {
+            if (!types.ContainsKey(probed)) types[probed] = 1;
+        }
+
+        return new VendorContract(types.ToImmutable(), roots.ToImmutable(), probedMembers.ToImmutableDictionary(pair => pair.Key, pair => pair.Value.ToImmutableDictionary(StringComparer.Ordinal)), probedNulls.ToImmutableHashSet());
+    }
+
+    private static void ReadProbe(SourceText? text, HashSet<(string Module, string Name)> types, Dictionary<(string Module, string Name), Dictionary<string, Member>> members, HashSet<(string Module, string Type, string Name)> takesNull, CancellationToken cancellationToken)
+    {
+        if (text is null || text.Lines.Count == 0 || text.Lines[0].ToString() != "probe\t1") return;
+        foreach (var line in text.Lines)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var columns = line.ToString().Split('\t');
+            switch (columns[0])
+            {
+                case "type" when columns.Length >= 3:
+                    types.Add((Unescape(columns[1]), Unescape(columns[2])));
+                    break;
+                case "takes-null" when columns.Length >= 4:
+                    takesNull.Add((Unescape(columns[1]), Unescape(columns[2]), Unescape(columns[3])));
+                    break;
+                case "member" when columns.Length >= 8 && columns[4] is "property" or "readonly" or "method":
+                    var owner = (Unescape(columns[1]), Unescape(columns[2]));
+                    if (!members.TryGetValue(owner, out var named)) members[owner] = named = new Dictionary<string, Member>(StringComparer.Ordinal);
+                    var readsNull = columns[6] == "true";
+                    named[Unescape(columns[3])] = new Member(columns[4], columns[7] == "true", false, false, columns[5] == "true", readsNull, readsNull, false, null, null, [], false, null, false);
+                    break;
+            }
+        }
     }
 
     private static string Unescape(string text)

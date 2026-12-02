@@ -24,7 +24,7 @@
     void ReadLayout(Pipeline<HandoverReportDesk> pipeline)
     {
         var grid = pipeline.Component<FusionGrid>(gridId);
-        var hidden = grid.GetHiddenColumns().Find(column => column.Visible.Eq(false), column => column.HeaderText).OrNull().IfNull("none");
+        var hidden = grid.GetHiddenColumns().Find(column => column.Visible.Eq(false), column => column.HeaderText).IfNull("none");
         pipeline.Element(detailId).Text.Set(pipeline.Concat("Showing ", grid.GetVisibleColumns().Count(),
             " of ", grid.GetColumns().Count(), " fields. Hidden: ", hidden, "."));
     }
@@ -32,7 +32,7 @@
     void IncludeTransportNote(Pipeline<HandoverReportDesk> pipeline, bool include)
     {
         var grid = pipeline.Component<FusionGrid>(gridId);
-        var uid = grid.GetUidByColumnField(transportNote).IfNull("");
+        var uid = grid.GetUidByColumnField(transportNote);
         grid.GetColumnByUid(uid).Visible.Set(include);
         grid.RefreshColumns();
         ReadLayout(pipeline);
@@ -43,15 +43,15 @@
         .CustomEvent(HandoverReportActions.LocationFirst, pipeline =>
         {
             var grid = pipeline.Component<FusionGrid>(gridId);
-            grid.ReorderColumnByIndex(grid.GetColumnIndexByUid(grid.GetUidByColumnField(room).IfNull("")), 0);
-            var uid = grid.GetUidByColumnField(room).IfNull("");
+            grid.ReorderColumnByIndex(grid.GetColumnIndexByUid(grid.GetUidByColumnField(room)), 0);
+            var uid = grid.GetUidByColumnField(room);
             grid.GetColumnByUid(uid).HeaderText.Set("Location");
             grid.RefreshColumns();
         })
         .CustomEvent(HandoverReportActions.ResidentFirst, pipeline =>
         {
             var grid = pipeline.Component<FusionGrid>(gridId);
-            grid.ReorderColumnByIndex(grid.GetColumnIndexByUid(grid.GetUidByColumnField(resident).IfNull("")), 0);
+            grid.ReorderColumnByIndex(grid.GetColumnIndexByUid(grid.GetUidByColumnField(resident)), 0);
         })
         .CustomEvent(HandoverReportActions.SharedHandover, pipeline => IncludeTransportNote(pipeline, false))
         .CustomEvent(HandoverReportActions.StaffHandover, pipeline => IncludeTransportNote(pipeline, true))

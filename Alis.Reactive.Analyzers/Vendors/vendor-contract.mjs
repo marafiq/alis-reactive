@@ -5,9 +5,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const [configArgument, outputArgument, mode, tableArgument] = process.argv.slice(2);
-if (!configArgument || !outputArgument || (mode !== undefined && mode !== "--inputs")) {
-  throw new Error("usage: node vendor-contract.mjs <tsconfig.json> <output> [--inputs [table]]");
+if (!configArgument || !outputArgument || (mode !== undefined && mode !== "--inputs" && mode !== "--onboarding")) {
+  throw new Error("usage: node vendor-contract.mjs <tsconfig.json> <output> [--inputs [table] | --onboarding]");
 }
+const onboarding = mode === "--onboarding";
 const configPath = path.resolve(configArgument);
 const outputPath = path.resolve(outputArgument);
 const projectDirectory = path.dirname(configPath);
@@ -145,7 +146,7 @@ const containsFree = (type, seen = new Set()) => {
   if (nested.some((part) => containsFree(part, seen))) return true;
   if ((type.flags & ts.TypeFlags.Object) !== 0 && (type.objectFlags & ts.ObjectFlags.Anonymous) !== 0) {
     if (calls([type]).some((signature) => signature.typeParameters === undefined && (containsFree(signature.getReturnType(), seen) || signature.getParameters().some((parameter) => containsFree(checker.getTypeOfSymbolAtLocation(parameter, parameter.valueDeclaration ?? signature.declaration), seen))))) return true;
-    return checker.getPropertiesOfType(type).some((member) => containsFree(checker.getTypeOfSymbolAtLocation(member, member.valueDeclaration ?? member.declarations[0]), seen));
+    return checker.getPropertiesOfType(type).some((member) => containsFree(checker.getTypeOfSymbol(member), seen));
   }
   return false;
 };
@@ -196,6 +197,10 @@ const emitHolds = (ownerKind, ownerId, slot, types, context, addNull = false) =>
   for (const [ordinal, entry] of entries.entries()) write("holds", ownerId + "/" + slot + "/" + ordinal, ownerKind, ownerId, slot, ordinal, ...entry);
   for (const [ordinal, constraint] of constraints) emitHolds("holds", ownerId + "/" + slot + "/" + ordinal, "constraint", parts(constraint), context);
 };
+const isGlobalFunction = (type) => {
+  const symbol = type.getSymbol();
+  return symbol?.getName() === "Function" && (symbol.declarations ?? []).some((declaration) => program.isSourceFileDefaultLibrary(declaration.getSourceFile()));
+};
 const parameterType = (parameter, signature) => checker.getTypeOfSymbolAtLocation(parameter, parameter.valueDeclaration ?? signature.declaration);
 const promiseValue = (type) => {
   const name = type.getSymbol()?.getName();
@@ -223,6 +228,7 @@ const signatureRows = (ownerKind, ownerId, signatures, context, aliasArgument) =
       const value = rest && checker.isArrayType(type) ? checker.getTypeArguments(type)[0] : type;
       const parameterId = id + "/p" + position;
       write("parameter", parameterId, id, position, optional, rest);
+      if (onboarding) write("parameter-name", parameterId, parameter.getName(), declaration?.type === undefined ? "" : declaration.type.getText());
       emitHolds("parameter", parameterId, "value", parts(value).filter((part) => !optional || (part.flags & ts.TypeFlags.Undefined) === 0), context, optional);
     }
   }
@@ -275,12 +281,12 @@ const yields = (memberId, signatures, context) => {
     for (const iterator of parts(signature.getReturnType())) {
       const next = checker.getPropertyOfType(iterator, "next");
       if (next === undefined) continue;
-      for (const call of calls([checker.getTypeOfSymbolAtLocation(next, next.valueDeclaration ?? next.declarations[0])])) {
+      for (const call of calls([checker.getTypeOfSymbol(next)])) {
         for (const result of parts(call.getReturnType())) {
           const done = checker.getPropertyOfType(result, "done");
-          if (done !== undefined && textOf(checker.getTypeOfSymbolAtLocation(done, done.valueDeclaration ?? done.declarations[0])) === "true") continue;
+          if (done !== undefined && textOf(checker.getTypeOfSymbol(done)) === "true") continue;
           const value = checker.getPropertyOfType(result, "value");
-          if (value !== undefined) yielded.push(...parts(checker.getTypeOfSymbolAtLocation(value, value.valueDeclaration ?? value.declarations[0])));
+          if (value !== undefined) yielded.push(...parts(checker.getTypeOfSymbol(value)));
         }
       }
     }
@@ -313,7 +319,12 @@ const emitMember = (symbol, context, resolved) => {
   const addRead = tags.length !== 0 && !method && kind !== "writeonly";
   const addWrite = tags.length !== 0 && !method && kind !== "readonly";
   const signatures = calls(read);
-  write("member", id, context.id, name, kind, (symbol.flags & ts.SymbolFlags.Optional) !== 0, !method && (readsNull(read) || addRead), acceptsNull(writeTypes) || addWrite, signatures.length !== 0);
+  write("member", id, context.id, name, kind, (symbol.flags & ts.SymbolFlags.Optional) !== 0, !method && (readsNull(read) || addRead), acceptsNull(writeTypes) || addWrite, signatures.length !== 0 || read.some(isGlobalFunction));
+  if (!method && read.some((type) => promiseValue(type) !== undefined)) write("holds-promise", id);
+  if (onboarding) {
+    const tags = nodes.flatMap((declaration) => ts.getJSDocTags(declaration)).map((tag) => tag.tagName.text);
+    write("documented", id, ts.displayPartsToString(symbol.getDocumentationComment(checker)), tags.includes("hidden"), tags.includes("deprecated"), node.type === undefined ? "" : node.type.getText());
+  }
   if (!method && kind !== "writeonly") emitHolds("member", id, "read", read, context, addRead);
   if (!method && kind !== "readonly") emitHolds("member", id, "write", writeTypes, context, addWrite);
   const signatureIds = signatureRows("member", id, signatures, context, method ? undefined : phantomArgument(node));
@@ -327,6 +338,10 @@ const emitMember = (symbol, context, resolved) => {
 };
 const emitType = (entry) => {
   write("type", entry.id, entry.module, entry.name, entry.kind, entry.kind === "listed" ? textOf(entry.type) : entry.name);
+  if (onboarding && entry.kind === "enum") {
+    for (const member of entry.node.members) write("enum-member", entry.id, member.name.getText(), String(checker.getConstantValue(member) ?? ""));
+  }
+  if (onboarding && entry.kind !== "listed") write("documented", entry.id, ts.displayPartsToString(entry.symbol.getDocumentationComment(checker)), ts.getJSDocTags(entry.node).some((tag) => tag.tagName.text === "hidden"), false, "");
   let ordinal = 0;
   for (const clause of entry.kind === "listed" ? [] : (entry.symbol.declarations ?? []).flatMap((node) => node.heritageClauses ?? [])) {
     if (clause.token !== ts.SyntaxKind.ExtendsKeyword) continue;

@@ -1,42 +1,93 @@
 ---
 name: onboard-component
-description: Expose a public JavaScript component or plugin member through typed C#. Use for Fusion onboarding, component audits and vendor upgrades.
+description: Generate the typed C# declaration of a Syncfusion EJ2 component in Alis.Reactive.Fusion from EJ2's types and a browser probe, then prove it on a page. Use to onboard a Fusion component, regenerate one after an EJ2 upgrade, find why a member has no door, or mirror a plugin or app object by hand.
 ---
 
-# Onboard a component
+# Onboard a Fusion component
 
-## What will someone do on the page?
+A Fusion slice's declaration is generated, never written by hand. Two sources decide every member: EJ2's
+TypeScript types, read into the vendor contract table, and a browser probe that records what EJ2 passes at run
+time. The generator applies the rules in [references/invariants.md](references/invariants.md), and the analyzers
+ALIS014 to ALIS022 refuse a declaration that disagrees with either source. A rule that writes a wrong door is fixed
+in the scripts with its test, and every onboarded slice is generated again; EJ2's DataManager is shared by every
+component and is onboarded once, on its own.
 
-Start with a care page and its existing test. Name the gesture and the result the user sees or the server receives.
-Find the component in the [pinned Fusion inventory](../../../spec/FusionComponents/audit/README.md). Reuse its rows
-and landed evidence. Generate the component inventory if it is missing or the pin changed.
+## What does a slice hold?
 
-## Which member does the page need?
+| Rating's file | Written by | Holds |
+|---|---|---|
+| `FusionRating.probe.mjs` | you | the EJ2 root, the probe page, options, one gesture per event, the slice's facts |
+| `FusionRating.probe.tsv` | the probe | what EJ2 passed to each event, template and method the probe ran |
+| `FusionRating.cs` | the generator | the declaration: every member's door, nested types, enums, records |
+| `FusionRating.coverage.tsv` | the generator | each member's door, or the rule that gave it none |
+| `FusionRatingHtml.cs` | you | the render helper, unchanged by onboarding |
 
-Read the installed vendor declaration. Match the JavaScript name, access direction, argument order, types,
-nullability and return. For a weak type, check how the vendor constructs or consumes it. If the shape is uncertain
-or the frozen framework lacks a typed operation, record the exact gap in the component spec and move on.
+## How do you onboard one?
 
-Extend the slice's declaration. Use `Property<T>` for a read/write property, `Method` for a void call and
-`MethodAsync` for a Promise. For a new slice, follow a landed render helper on both hosts. Review the signature
-in both Fusion manifests. Build the multi-target project and run the affected slice. For Rating, use the following commands.
+Copy this checklist and tick each step. A step that fails goes back to the step it names; nothing is fixed by
+editing the generated declaration, which the drift test refuses.
+
+- [ ] 1. Write the slice's probe input from the keys below and the landed inputs they name.
+- [ ] 2. Probe. It prints how many events and templates it watched and saw.
+- [ ] 3. Read each unraised line of the probe file. Add a gesture for each event a person can raise on the
+  page, then probe again. An event the bare page cannot raise stays unraised and its coverage line says so.
+- [ ] 4. Generate. It prints the doors, the skips by reason, and enforces the analyzers on the slice by removing it
+  from the unenforced list of `Alis.Reactive.Fusion/.editorconfig`.
+- [ ] 5. Write the public API lines and build both hosts. An ALIS error is a fact of the probe or a rule to fix.
+- [ ] 6. Run the skill's tests; the drift test compares every onboarded slice with what the generator writes.
+- [ ] 7. Build the conformance app. Rename each consuming page's use to the generated door; a page that needs a
+  door no rule gives is a gap to raise with its use case, never a hand edit.
+- [ ] 8. Prove it on the pages, below.
 
 ```bash
-dotnet build Alis.Reactive.Fusion -c Release
+node .claude/skills/onboard-component/scripts/probe.mjs FusionRating
+node .claude/skills/onboard-component/scripts/onboard.mjs FusionRating
+node .claude/skills/onboard-component/scripts/publicapi.mjs FusionRating
+dotnet build Alis.Reactive.Fusion -c Release -p:RestoreLockedMode=true
+node --test ".claude/skills/onboard-component/scripts/*.test.mjs"
+dotnet build tests/Alis.Reactive.Conformance.App -c Release -p:RestoreLockedMode=true
+```
+
+The probe drives Chromium through the Playwright package the browser tests build; `PLAYWRIGHT_PACKAGE` names
+another copy.
+
+## What does the probe input say?
+
+The probe input is a JavaScript module whose default export holds the keys below. `FusionRating.probe.mjs` is the
+smallest; `FusionDropDownList.probe.mjs` adds a generic value, `takesNull` and `construct`; `FusionGrid.probe.mjs`
+adds modules, `returns`, `literals` and `fixed`.
+
+Each key is a fact the types cannot state, and the probe or the build checks it:
+
+| Key | Says | Checked by |
+|---|---|---|
+| `root` | the EJ2 class, its module and its global | the contract table and the probe page |
+| `generic` | `"TValue"` when the component's value has the caller's type | the build |
+| `input` | the member a request sends and the event that commits it | the build |
+| `inject` | EJ2 modules the class needs, as `"grids.Page"` | the probe page |
+| `options` | the probe page's options; rows in `dataSource` let the probe recognize a row | the probe |
+| `gestures` | per event or template name, a real gesture that raises it | the probe |
+| `arguments` | an EJ2 options type mapped to a landed data class, as `FieldSettingsModel` | the build |
+| `takesNull` | members EJ2 resets with null although its types refuse null | the probe writes null |
+| `construct` | an EJ2 class the probe may build to test which methods return their receiver | the probe |
+| `returns` | a method EJ2 types as returning `Object`, with the EJ2 type it answers | the probe calls it |
+| `literals` | a string parameter's closed values, C# name to EJ2 value, and the EJ2 table they come from | the probe reads the table |
+| `fixed` | a trailing parameter the door always sends, as `HideColumns` sends "field" to name a column by its field | the browser tests |
+
+## How is it proved?
+
+Behavior is proved on a page a developer would write, as `.claude/rules/tests.md` states. Run the slice and every
+fixture whose page uses it, plant one compiling mistake in the slice with `scripts/plant-defect.sh` and read the test
+fail, then restore. Land on the Fusion path with ALIS_FUSION_TESTS set to the slice and its consuming fixtures, then
+publish with `scripts/push.sh`; a change to the skill's tools or an analyzer takes the full run. Time the work from
+the probe input to the restored proof against ten minutes.
+
+```bash
 scripts/playwright.sh FusionRating
 ```
 
-## What would the test catch?
+## What about a plugin or an app object?
 
-Use the typed member on the real page. An existing test can prove several members it actually exercises.
-For new behavior, see the assertion fail before wiring the view. Plant one compiling component mistake that
-changes the user's result, read the failed assertion, then restore and run the slice and its consumers. Reuse a
-landed fault result for the same pin, typed path and behavior.
-
-Find other consuming views and the tests that open them. On the usual landing command, set ALIS_FUSION_TESTS
-to the slice name followed by any additional consuming fixture or folder names. After that gate passes, run
-`scripts/push.sh`. CI runs the full suite on the rewrite PR. Shared changes take the full local run.
-In the component spec or existing coverage note, name the pinned signature, tested host, result and defect.
-Measure brief to restored proof against ten minutes and report publication time separately.
-
-For an audit, upgrade, complex payload, plugin or app-owned component, use the [full API reference](references/full-api.md).
+A plugin, a native object or an app service has no EJ2 types to generate from: write its declaration with the same
+doors the invariants name, as `tests/Alis.Reactive.Conformance.App/Care/AdmissionClinical/WardRoundCatalogueController.cs`
+does for `WardRoundQueries`, and let the project's own vendor contract hold it.

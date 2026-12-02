@@ -31,7 +31,7 @@
 <button type="button" @Html.Raises(plan, ChargeCorrectionEvents.Save)>Save corrections</button>
 @{
     Html.On(plan, trigger => trigger.CustomEvent(ChargeCorrectionEvents.Save, pipeline => pipeline
-        .Post<SavedCharges>(ChargeCorrectionEvents.Saved, request => request.Json(body => body.Set(r => r.Changed, pipeline.Component<FusionGrid>("charge-corrections").GetBatchChanges<CorrectedCharge>().ChangedRecords)))
+        .Post<SavedCharges>(ChargeCorrectionEvents.Saved, request => request.Json(body => body.Set(r => r.Changed, pipeline.Component<FusionGrid>("charge-corrections").GetBatchChanges<CorrectedCharge>().Read(changes => changes.ChangedRecords!))))
         .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))));
 }
 @Html.RenderPlan(plan)

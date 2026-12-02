@@ -165,11 +165,11 @@
             var ward = pipeline.Input(m => m.WardSearch).Component<FusionDropDownList<string?>>();
             var strict = ward.IgnoreAccent.Not().And(ward.IgnoreCase.Not());
             var folded = ward.IgnoreAccent.And(ward.IgnoreCase);
-            pipeline.When(strict.And(ward.FilterType.Eq(FusionDropDownListMatchMode.StartsWith)))
+            pipeline.When(strict.And(ward.FilterType.Eq(FusionDropDownListFilterType.StartsWith)))
                 .Then(pipeline => pipeline.Element("name-guidance").Text.Set("Enter the initial letters with the ward’s exact accents and capital letters."))
-                .ElseIf(folded.And(ward.FilterType.Eq(FusionDropDownListMatchMode.Contains)))
+                .ElseIf(folded.And(ward.FilterType.Eq(FusionDropDownListFilterType.Contains)))
                 .Then(pipeline => pipeline.Element("name-guidance").Text.Set("Enter any part of the ward name. Accents and capital letters are optional."))
-                .ElseIf(folded.And(ward.FilterType.Eq(FusionDropDownListMatchMode.EndsWith)))
+                .ElseIf(folded.And(ward.FilterType.Eq(FusionDropDownListFilterType.EndsWith)))
                 .Then(pipeline => pipeline.Element("name-guidance").Text.Set("Enter the final letters of the ward name. Accents and capital letters are optional."));
         })
         .CustomEvent(WardRoundActions.Day, pipeline => {
@@ -192,7 +192,7 @@
         })
         .CustomEvent(WardRoundActions.Print, pipeline => {
             var wards = pipeline.Input(m => m.DirectoryCode).Component<FusionDropDownList<string?>>();
-            var choices = wards.GetItems().Items;
+            var choices = wards.GetItems();
             var rows = wards.DataSource<RoundWard>();
             pipeline.When(choices.Count().Gt(0))
                 .Then(pipeline =>
@@ -218,18 +218,18 @@
             var routes = pipeline.Input(m => m.Route).Component<FusionDropDownList<string?>>();
             var intervals = pipeline.Input(m => m.Interval).Component<FusionDropDownList<double?>>();
             var escort = pipeline.Input(m => m.Escort).Component<FusionDropDownList<bool?>>();
-            var route = routes.GetDataByValue("Lift");
-            var notice = intervals.GetDataByValue(0d);
-            var support = escort.GetDataByValue(false);
+            var route = routes.GetDataByValue<string?>("Lift");
+            var notice = intervals.GetDataByValue<double?>(0d);
+            var support = escort.GetDataByValue<bool?>(false);
             ReadReferral(pipeline, route, notice, support);
         })
         .CustomEvent(WardRoundActions.Alternative, pipeline => {
             var routes = pipeline.Input(m => m.Route).Component<FusionDropDownList<string?>>();
             var intervals = pipeline.Input(m => m.Interval).Component<FusionDropDownList<double?>>();
             var escort = pipeline.Input(m => m.Escort).Component<FusionDropDownList<bool?>>();
-            var route = routes.GetDataByValue("Courtyard");
-            var notice = intervals.GetDataByValue(30d);
-            var support = escort.GetDataByValue(true);
+            var route = routes.GetDataByValue<string?>("Courtyard");
+            var notice = intervals.GetDataByValue<double?>(30d);
+            var support = escort.GetDataByValue<bool?>(true);
             ReadReferral(pipeline, route, notice, support);
         })
         .CustomEvent(WardRoundActions.Missing, pipeline => {
@@ -238,9 +238,9 @@
             var escort = pipeline.Input(m => m.Escort).Component<FusionDropDownList<bool?>>();
             escort.DataSource<bool>().Set(new[] { false });
             escort.DataBind();
-            var route = routes.GetDataByValue("Ramp");
-            var notice = intervals.GetDataByValue(90d);
-            var support = escort.GetDataByValue(true);
+            var route = routes.GetDataByValue<string?>("Ramp");
+            var notice = intervals.GetDataByValue<double?>(90d);
+            var support = escort.GetDataByValue<bool?>(true);
             ReadReferral(pipeline, route, notice, support);
         })
         .CustomEvent(WardRoundActions.AppendRoutes, pipeline => {
@@ -273,21 +273,21 @@
         })
         .CustomEvent(WardRoundActions.Exact, pipeline => {
             var list = pipeline.Input(m => m.WardSearch).Component<FusionDropDownList<string?>>();
-            list.FilterType.Set(FusionDropDownListMatchMode.StartsWith);
+            list.FilterType.Set(FusionDropDownListFilterType.StartsWith);
             list.IgnoreCase.Set(false);
             list.IgnoreAccent.Set(false);
             list.DataBind();
         })
         .CustomEvent(WardRoundActions.Broad, pipeline => {
             var list = pipeline.Input(m => m.WardSearch).Component<FusionDropDownList<string?>>();
-            list.FilterType.Set(FusionDropDownListMatchMode.Contains);
+            list.FilterType.Set(FusionDropDownListFilterType.Contains);
             list.IgnoreCase.Set(true);
             list.IgnoreAccent.Set(true);
             list.DataBind();
         })
         .CustomEvent(WardRoundActions.End, pipeline => {
             var list = pipeline.Input(m => m.WardSearch).Component<FusionDropDownList<string?>>();
-            list.FilterType.Set(FusionDropDownListMatchMode.EndsWith);
+            list.FilterType.Set(FusionDropDownListFilterType.EndsWith);
             list.IgnoreCase.Set(true);
             list.IgnoreAccent.Set(true);
             list.DataBind();

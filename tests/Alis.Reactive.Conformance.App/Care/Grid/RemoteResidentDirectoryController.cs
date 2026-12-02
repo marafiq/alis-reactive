@@ -30,7 +30,7 @@ public sealed class RemoteResidentDirectoryController : Controller
             _ => null,
         };
         if (ordered is null) return BadRequest();
-        return Json(new FusionGrid.DataResult<DirectoryResident>
+        return Json(new FusionGridDataResult<DirectoryResident>
         {
             Result = ordered.Skip(query.Skip).Take(query.Take).ToArray(),
             Count = residents.Length,

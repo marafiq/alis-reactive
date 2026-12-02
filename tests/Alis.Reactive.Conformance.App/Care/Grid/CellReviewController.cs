@@ -49,7 +49,7 @@ public sealed record ResidentVisits(string Name, string Wing, string Early, stri
 
 public sealed class MarkedVisits
 {
-    public required IReadOnlyList<FusionGrid.ISelectedCell> Rows { get; init; }
+    public required IReadOnlyList<FusionGridSelectedCell> Rows { get; init; }
 }
 
 public static class CellReviewEvents
