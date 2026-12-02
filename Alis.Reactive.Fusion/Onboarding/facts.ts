@@ -12,7 +12,7 @@ export interface Probe {
 
 export type Gesture = (page: Page, probe: Probe) => Promise<unknown>;
 
-export interface Scene {
+export interface OwnPage {
   readonly options?: Readonly<Record<string, unknown>>;
   readonly inject?: readonly string[];
   readonly act: Gesture;
@@ -31,7 +31,7 @@ export interface SliceFacts {
   readonly html: string;
   readonly options: Readonly<Record<string, unknown>>;
   readonly inject?: readonly string[];
-  readonly gestures: Readonly<Record<string, Gesture | Scene>>;
+  readonly gestures: Readonly<Record<string, Gesture | OwnPage>>;
   readonly unraisable?: Readonly<Record<string, string>>;
   readonly takesNull?: readonly string[];
   readonly valueTyped?: readonly string[];

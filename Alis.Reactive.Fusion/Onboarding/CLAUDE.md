@@ -33,9 +33,12 @@ a second run changes no file (the owner's correction, 2026-12-02).
 | `publicapi.ts` | write the slices' public API lines on both hosts |
 | `build.ts` | build `Alis.Reactive.Fusion` |
 | `report.ts` | place build errors on slices, the lines a run prints and its exit code |
-| `probe.mjs` | probe a slice in Chromium and write its record |
-| `describe.mjs` | describe one value in the page |
-| `observed.mjs` | read a record |
+| `probe.ts` | run a slice's scenes in Chromium and write its record |
+| `page.ts` | open a probe page: the slice mounted, its events watched, every request but the page's own answered empty or aborted |
+| `scenes.ts` | the pages a probe opens, from the slice script |
+| `checks.ts` | check the slice script's stated facts in the page: nulls, literals, returns, fluent methods |
+| `describe.ts` | describe one value in the page |
+| `record.ts` | the record format both ways: its rows from what the probe saw, in no order of calls or keys, and its rows read back |
 | `table.mjs` | parse and query EJ2's type table |
 | `shapes.mjs`, `rules.mjs`, `records.mjs`, `generate.mjs` | decide each member's door |
 | `render.mjs` | write the declaration and coverage text |
@@ -50,4 +53,5 @@ a second run changes no file (the owner's correction, 2026-12-02).
 | each committed declaration and coverage is what the tool writes from the record | `slices.test.ts` |
 | each rule of `invariants.md` is a test | `generate.test.mjs` |
 | no regular expression in a TypeScript file | `tool.test.ts` |
+| a record does not depend on the order of calls or keys | `tool.test.ts` |
 | the tool imports its own files, and a slice script `slice.ts` and `facts.ts` alone | the lint |

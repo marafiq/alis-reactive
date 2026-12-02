@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import { contractTable } from "./contract.ts";
 import { scriptEnding, sliceOf, type SliceFacts } from "./facts.ts";
 import { generate } from "./generate.mjs";
-import { readProbe } from "./observed.mjs";
+import { readRecord } from "./record.ts";
 import { coverage, render } from "./render.mjs";
 import { components } from "./repository.ts";
 
@@ -23,7 +23,7 @@ for (const folder of folders.filter((name) => existsSync(path.join(components, n
     const slice = sliceOf(script, (loaded as { readonly default: SliceFacts }).default);
     if (slice.kind === "refused") assert.fail(slice.reason);
     const config = { ...slice.facts, slice: slice.name };
-    const result = generate(model, config, readProbe(readFileSync(path.join(slice.folder, slice.name + ".probe.tsv"), "utf8")));
+    const result = generate(model, config, readRecord(readFileSync(path.join(slice.folder, slice.name + ".probe.tsv"), "utf8")));
     assert.equal(render(result, config), readFileSync(path.join(slice.folder, slice.name + ".cs"), "utf8"));
     assert.equal(coverage(result), readFileSync(path.join(slice.folder, slice.name + ".coverage.tsv"), "utf8"));
   });

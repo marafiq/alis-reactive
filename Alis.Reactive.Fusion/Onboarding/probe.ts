@@ -1,0 +1,145 @@
+import { writeFileSync } from "node:fs";
+import path from "node:path";
+import type { Browser, Page } from "playwright-core";
+import { answeredKeys, fluentAnswers, fluentChecks, misstatedLiterals, returnedMembers, returnsProblems, takenNulls } from "./checks.ts";
+import type { Described } from "./describe.ts";
+import type { Probe, SliceConfig } from "./facts.ts";
+import { listened } from "./generate.mjs";
+import { launch, openPage, type PageSetup } from "./page.ts";
+import { recordRows, unraisedProblems, type Call, type Watched } from "./record.ts";
+import { scenesOf, type Scene } from "./scenes.ts";
+import { membersOf, typeId, type ContractTable } from "./table.mjs";
+
+interface WatchEntry extends Watched {
+  readonly template: boolean;
+  readonly alone: boolean;
+}
+
+interface Run {
+  readonly found: readonly Call[];
+  readonly reads: readonly Described[];
+  readonly answers: readonly (readonly [string, readonly string[]])[];
+}
+
+function probeOf(page: Page): Probe {
+  return {
+    seen: (event) => page.waitForFunction((wanted) => !window.probeWatching.includes(wanted) || window.probeSeen.some((call) => call.name === wanted), event),
+    call: async (method, ...values) => {
+      await page.evaluate(
+        async ([name, args]) => {
+          const instance = window.probeInstance;
+          if (instance === undefined) throw new Error("the probe page holds no component");
+          const member = instance[name] as (...values: readonly unknown[]) => unknown;
+          await member.apply(instance, [...args]);
+        },
+        [method, values] as const,
+      );
+    },
+    box: async (locator) => {
+      const box = await locator.boundingBox();
+      if (box === null) throw new Error("a gesture asked the box of an element the page does not show");
+      return box;
+    },
+  };
+}
+
+function setupOf(config: SliceConfig, scene: Pick<Scene, "options" | "inject">, watching: readonly WatchEntry[]): PageSetup {
+  return { html: config.html, global: config.root.global, generic: config.generic, options: scene.options, inject: scene.inject, watching: watching.map((entry) => ({ name: entry.name, template: entry.template })) };
+}
+
+async function run(browser: Browser, config: SliceConfig, errors: string[], watching: readonly WatchEntry[], scene: Scene, stopWhenSeen: boolean, returning: readonly string[]): Promise<Run> {
+  const { page, settle } = await openPage(browser, setupOf(config, scene, watching), errors);
+  const answers = stopWhenSeen ? [] : await answeredKeys(page, returning);
+  const probe = probeOf(page);
+  for (const gesture of scene.acts) {
+    if (stopWhenSeen && (await page.evaluate(() => window.probeSeen.length)) > 0) break;
+    if (stopWhenSeen || scene.empty) {
+      try {
+        await gesture(page, probe);
+      } catch {
+        break;
+      }
+    } else await gesture(page, probe);
+    await settle();
+  }
+  const reads: Described[] = [];
+  const input = config.input?.value ?? "";
+  if (!stopWhenSeen && scene.reads) {
+    if (scene.clear) {
+      await page.evaluate((name) => {
+        const instance = window.probeInstance;
+        if (instance === undefined) throw new Error("the probe page holds no component");
+        instance[name] = null;
+        (instance as { readonly dataBind: () => void }).dataBind();
+      }, input);
+      await settle();
+    }
+    reads.push(await page.evaluate((name) => window.probeRead(name), input));
+  }
+  const found = await page.evaluate(() => window.probeSeen);
+  await page.close();
+  return { found, reads, answers };
+}
+
+export async function probeSlice(config: SliceConfig, folder: string, model: ContractTable): Promise<string> {
+  const { events, templates } = listened(model, config);
+  const watched: readonly WatchEntry[] = [
+    ...events.map((entry) => ({ name: entry.member.name, target: entry.target, template: false, alone: entry.answers })),
+    ...templates.map((entry) => ({ name: entry.member.name, target: entry.target, template: true, alone: true })),
+  ];
+  const checks = fluentChecks(model, config);
+  const returned = returnedMembers(model, config);
+  const answered = new Map([...returned.keys()].map((method) => [method, new Set<string>()]));
+  const input = config.generic === "TValue" ? undefined : config.input;
+  const writesNull = input !== undefined && membersOf(model, typeId(model, config.root.module, config.root.name)).find((member) => member.name === input.value)?.writesNull === true;
+  const scenes = scenesOf(
+    config,
+    watched.map((entry) => entry.name),
+    writesNull,
+  );
+  const errors: string[] = [];
+  const stated: string[] = [];
+  const seen: Call[] = [];
+  const reads: Described[] = [];
+  const browser = await launch();
+  const { nulls, fluent } = await (async () => {
+    try {
+      const { page } = await openPage(browser, setupOf(config, { options: config.options, inject: config.inject ?? [] }, []), errors);
+      const taken = await takenNulls(page, config.takesNull ?? []);
+      stated.push(...(await misstatedLiterals(page, config.literals ?? {})));
+      const answers = await fluentAnswers(page, checks);
+      await page.close();
+      for (const scene of scenes) {
+        const result = await run(browser, config, errors, watched.filter((entry) => !entry.alone), scene, false, [...returned.keys()]);
+        seen.push(...result.found);
+        reads.push(...result.reads);
+        for (const [method, keys] of result.answers) for (const key of keys) answered.get(method)?.add(key);
+      }
+      for (const entry of watched.filter((other) => other.alone)) {
+        for (const scene of scenes) {
+          const result = await run(browser, config, errors, [entry], scene, true, []);
+          seen.push(...result.found);
+          if (result.found.length > 0) break;
+        }
+      }
+      return { nulls: taken, fluent: answers };
+    } finally {
+      await browser.close();
+    }
+  })();
+  stated.push(...returnsProblems(returned, answered));
+  if (errors.length > 0) throw new Error("the page threw: " + errors.join("; "));
+  if (stated.length > 0) throw new Error("the probe input states what EJ2 does not: " + stated.join("; "));
+  const unraisable = unraisedProblems(
+    watched.map((entry) => entry.name),
+    seen.map((call) => call.name),
+    config.unraisable ?? {},
+  );
+  if (unraisable.length > 0) throw new Error("the probe input's unraisable differs from the run: " + unraisable.join("; "));
+  for (const name of config.takesNull ?? []) if (!nulls.includes(name)) throw new Error(config.root.name + "." + name + " did not keep a null the probe wrote; remove it from takesNull");
+  const rows = recordRows({ root: config.root, watched, seen, input: input?.value ?? "", reads, takesNull: config.takesNull ?? [], fluent });
+  writeFileSync(path.join(folder, config.slice + ".probe.tsv"), rows.join("\n") + "\n");
+  const raised = watched.filter((entry) => seen.some((call) => call.name === entry.name)).length;
+  const members = rows.filter((row) => row.startsWith("member")).length;
+  return config.slice + ": " + String(watched.length) + " events and templates watched, " + String(raised) + " seen; " + String(members) + " members observed";
+}

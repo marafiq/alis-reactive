@@ -2,7 +2,7 @@ import { holdsOf, membersOf, parametersOf, signaturesOf, typeId } from "./table.
 import { camel, csName, ELEMENT_MEMBERS, enumMember, EVENT_MEMBERS, FIELDS, identifier, integer, parameter, pascal, PLUMBING, product, RESERVED, ROWS, HIDDEN_LIVE, SHARED_REASON, TWIN, summary, TEMPLATE_ARGUMENTS, xml } from "./rules.mjs";
 import { branches, isTemplate, modulePascal, shape, sharedOnly, untypedFunction, usableValue } from "./shapes.mjs";
 import { recordWriter } from "./records.mjs";
-import { emptyProbe } from "./observed.mjs";
+import { emptyRecord } from "./record.ts";
 
 const smallest = (set) => [...set].sort()[0];
 const FORM_ORDER = ["string", "value", "values", "element", "elements", "object", "objects"];
@@ -26,7 +26,7 @@ function nameUnions(unions, typeEnums, slice) {
   return names;
 }
 
-export function generate(model, config, probe = emptyProbe()) {
+export function generate(model, config, probe = emptyRecord()) {
   const rootId = typeId(model, config.root.module, config.root.name);
   const classes = new Map();
   const enums = new Map();

@@ -6,6 +6,7 @@ import { test } from "node:test";
 import ts from "typescript";
 import { factKeys, scriptEnding, sliceOf, type SliceFacts } from "./facts.ts";
 import { merged, ownerOf, type Owner } from "./publicapi.ts";
+import { recordRows, type Call, type RecordInput } from "./record.ts";
 import { exitCode, lines, placeBuildErrors, type Outcome } from "./report.ts";
 import { components, repository } from "./repository.ts";
 import { withoutSlices } from "./unenforced.ts";
@@ -117,4 +118,35 @@ test("every key of SliceFacts is a row of SKILL.md's keys table, and every row a
     .map((line) => line.split("`")[1] ?? "")
     .filter((cell) => !cell.includes("."));
   assert.deepEqual(rows.toSorted(), factKeys.toSorted());
+});
+
+test("a record does not depend on the order EJ2 raised its events in, nor on the order of a payload's keys", () => {
+  const click = (keys: readonly string[]): Call => ({ name: "clicked", value: { type: "object", members: Object.fromEntries(keys.map((key) => [key, { type: key === "index" ? "number" : "string" }])) }, rest: [] });
+  const input = (seen: readonly Call[]): RecordInput => ({
+    root: { module: "@syncfusion/ej2-inputs", name: "Rating" },
+    watched: [
+      { name: "clicked", target: { module: "@syncfusion/ej2-inputs", mirror: "Rating.clicked", named: false } },
+      { name: "created", target: { module: "@syncfusion/ej2-inputs", mirror: "Rating.created", named: false } },
+    ],
+    seen,
+    input: "",
+    reads: [],
+    takesNull: [],
+    fluent: [],
+  });
+  const created: Call = { name: "created", value: { type: "null" }, rest: [{ type: "event:MouseEvent" }] };
+  const inOrder = recordRows(input([click(["index", "label"]), created, click(["index", "name"])]));
+  assert.deepEqual(recordRows(input([click(["name", "index"]), created, click(["label", "index"])])), inOrder);
+  assert.deepEqual(inOrder, [
+    "probe\t1",
+    "observed\tclicked",
+    "argument\tclicked\t0\tobject\tfalse",
+    "observed\tcreated",
+    "argument\tcreated\t1\tevent:MouseEvent\tfalse",
+    "type\t@syncfusion/ej2-inputs\tRating.clicked",
+    "member\t@syncfusion/ej2-inputs\tRating.clicked\tindex\tproperty\tfalse\tfalse\tfalse\tnumber",
+    "member\t@syncfusion/ej2-inputs\tRating.clicked\tlabel\tproperty\ttrue\tfalse\tfalse\tstring",
+    "member\t@syncfusion/ej2-inputs\tRating.clicked\tname\tproperty\ttrue\tfalse\tfalse\tstring",
+    "type\t@syncfusion/ej2-inputs\tRating.created",
+  ]);
 });

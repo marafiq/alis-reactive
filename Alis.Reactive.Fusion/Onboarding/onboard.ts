@@ -5,8 +5,8 @@ import { contractTable } from "./contract.ts";
 import { writeDeclaration } from "./declaration-file.ts";
 import { sliceOf, type Slice, type SliceConfig, type SliceFacts } from "./facts.ts";
 import { generate } from "./generate.mjs";
-import { readProbe } from "./observed.mjs";
-import { probeSlice } from "./probe.mjs";
+import { readRecord } from "./record.ts";
+import { probeSlice } from "./probe.ts";
 import { publishPublicApi } from "./publicapi.ts";
 import { coverage, render } from "./render.mjs";
 import type { ContractTable } from "./table.mjs";
@@ -32,7 +32,7 @@ async function onboardSlice(slice: Slice, mode: Mode, model: ContractTable): Pro
   try {
     if (mode === "probe") await probeSlice(config, slice.folder, model);
     if (!existsSync(record)) return { kind: "refused", slice: slice.name, reason: "it has no record; run its slice script to probe it" };
-    const result = generate(model, config, readProbe(readFileSync(record, "utf8")));
+    const result = generate(model, config, readRecord(readFileSync(record, "utf8")));
     writeDeclaration(slice, render(result, config), coverage(result));
     const doors = result.coverage.filter((row) => row[2] === "door").length;
     const skipped = result.coverage.filter((row) => row[2] === "skip").length;

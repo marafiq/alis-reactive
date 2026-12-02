@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { describe, licenseNotice } from "./describe.mjs";
+import { describe, licenseNotice } from "./describe.ts";
 import { generate } from "./generate.mjs";
-import { readProbe, unraisedProblems } from "./observed.mjs";
+import { readRecord, unraisedProblems } from "./record.ts";
 import { render } from "./render.mjs";
 import { SHARED_REASON, TWIN, camel, enumMember, integer, summary } from "./rules.mjs";
 import { parseTable } from "./table.mjs";
@@ -28,7 +28,7 @@ function gauge(build, probe = "probe\t1", extra = {}) {
   };
   build(table);
   const model = parseTable(rows.map((row) => row.join("\t")).join("\n"));
-  return generate(model, { slice: "FusionGauge", root: { module: "api", name: "Gauge" }, summary: "A gauge.", generic: null, input: null, ...extra }, readProbe(probe));
+  return generate(model, { slice: "FusionGauge", root: { module: "api", name: "Gauge" }, summary: "A gauge.", generic: null, input: null, ...extra }, readRecord(probe));
 }
 const lines = (result) => [result.root, ...result.classes].flatMap((entry) => entry.members.map((member) => member.line));
 const skipped = (result, name) => result.coverage.find((row) => row[1] === name && row[2] === "skip")?.[3];
@@ -229,7 +229,7 @@ function generic(build, probe) {
   const rows = [["type", "api:Pick", "api", "Pick", "interface", "Pick"], ["type", "api:Range", "api", "Range", "interface", "Range"], ["member", "api:Range.low", "api:Range", "low", "property", false, false, false, false], ["holds", "r/0", "member", "api:Range.low", "read", 0, "other", "", "number"]];
   build((...columns) => rows.push(columns));
   const model = parseTable(rows.map((row) => row.join("\t")).join("\n"));
-  return generate(model, { slice: "FusionPick", root: { module: "api", name: "Pick" }, summary: "A pick.", generic: "TValue", input: { value: "value", committedBy: "change" } }, readProbe(probe));
+  return generate(model, { slice: "FusionPick", root: { module: "api", name: "Pick" }, summary: "A pick.", generic: "TValue", input: { value: "value", committedBy: "change" } }, readRecord(probe));
 }
 
 invariant("A TypeScript enum is an enum named by the slice and the enum.", () => {
