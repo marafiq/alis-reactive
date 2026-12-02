@@ -1,0 +1,42 @@
+probe	1
+observed	beforeClose	3
+argument	beforeClose	0	object	false
+observed	beforeItemRender	9
+argument	beforeItemRender	0	object	false
+observed	beforeOpen	3
+argument	beforeOpen	0	object	false
+observed	close	3
+argument	close	0	object	false
+observed	open	3
+argument	open	0	object	false
+observed	select	1
+argument	select	0	object	false
+observed	itemTemplate	3
+argument	itemTemplate	0	object	false
+argument	itemTemplate	1	object	false
+argument	itemTemplate	2	string	false
+argument	itemTemplate	3	element	false
+member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-splitbuttons	MenuEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-splitbuttons	MenuEventArgs	event	property	true	false	false	event:PointerEvent
+member	@syncfusion/ej2-splitbuttons	MenuEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-splitbuttons	MenuEventArgs.item
+member	@syncfusion/ej2-splitbuttons	MenuEventArgs.item	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-splitbuttons	MenuEventArgs.item	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-splitbuttons	MenuEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-splitbuttons	MenuEventArgs.item	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-splitbuttons	MenuEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-splitbuttons	MenuEventArgs.item	url	property	false	false	false	string
+member	@syncfusion/ej2-splitbuttons	MenuEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-splitbuttons	OpenCloseMenuEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-splitbuttons	OpenCloseMenuEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-splitbuttons	OpenCloseMenuEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-splitbuttons	DropDownButton.itemTemplate
+member	@syncfusion/ej2-splitbuttons	DropDownButton.itemTemplate	iconCss	property	true	false	false	string
+member	@syncfusion/ej2-splitbuttons	DropDownButton.itemTemplate	id	property	false	false	false	string
+member	@syncfusion/ej2-splitbuttons	DropDownButton.itemTemplate	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-splitbuttons	DropDownButton.itemTemplate	text	property	true	false	false	string

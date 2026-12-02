@@ -11,8 +11,8 @@
 <h1>Visits</h1>
 @(Html.FusionSplitButton(plan, "visit-choices", build => build
     .Content("Book a visit")
-    .Items(new List<FusionSplitButton.ItemModel> { new() { Text = "Reschedule a visit" }, new() { Text = "Cancel a visit" } }))
+    .Items(new List<FusionSplitButtonItemModel> { new() { Text = "Reschedule a visit" }, new() { Text = "Cancel a visit" } }))
     .Reactive(button => button.Select, (chosen, pipeline) => pipeline
-        .Element("visit-choice").Text.Set(chosen.Item.Read(item => item.Text))))
+        .Element("visit-choice").Text.Set(chosen.Item.Text)))
 <p>Chosen: <output id="visit-choice">-</output></p>
 @Html.RenderPlan(plan)

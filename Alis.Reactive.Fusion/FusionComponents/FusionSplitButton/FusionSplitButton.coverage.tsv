@@ -1,0 +1,166 @@
+coverage	1
+FusionSplitButton	activeElem	skip	@hidden
+FusionSplitButton	addEventListener	skip	EJ2 base plumbing
+FusionSplitButton	addItems	door	2 overloads
+FusionSplitButton	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSplitButton	animationSettings	door	LiveObject<DropDownMenuAnimationSettingsModel>
+FusionSplitButton	appendTo	skip	EJ2 base plumbing
+FusionSplitButton	beforeClose	door	Event<BeforeOpenCloseMenuEventArgs>
+FusionSplitButton	beforeItemRender	door	Event<MenuEventArgs>
+FusionSplitButton	beforeOpen	door	Event<BeforeOpenCloseMenuEventArgs>
+FusionSplitButton	click	door	Event<ClickEventArgs>
+FusionSplitButton	close	door	Event<OpenCloseMenuEventArgs>
+FusionSplitButton	closeActionEvents	door	Property<string>
+FusionSplitButton	content	door	Property<string>
+FusionSplitButton	createPopupOnClick	door	Property<bool>
+FusionSplitButton	created	skip	EJ2 base plumbing
+FusionSplitButton	cssClass	door	Property<string>
+FusionSplitButton	currentContext	skip	EJ2 base plumbing
+FusionSplitButton	dataBind	door	1 overload
+FusionSplitButton	destroy	door	1 overload
+FusionSplitButton	disabled	door	Property<bool>
+FusionSplitButton	dropDown	skip	@hidden
+FusionSplitButton	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSplitButton	element	door	LiveObject<HTMLButtonElement>
+FusionSplitButton	enableHtmlSanitizer	door	Property<bool>
+FusionSplitButton	enablePersistence	door	Property<bool>
+FusionSplitButton	enableRtl	door	Property<bool>
+FusionSplitButton	focusIn	door	1 overload
+FusionSplitButton	getPersistData	door	1 overload
+FusionSplitButton	getRootElement	door	1 overload
+FusionSplitButton	iconCss	door	Property<string>
+FusionSplitButton	iconPosition	door	Property<FusionSplitButtonSplitButtonIconPosition>
+FusionSplitButton	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSplitButton	isAngular	skip	EJ2 base plumbing
+FusionSplitButton	isDestroyed	door	Property<bool>
+FusionSplitButton	isReact	skip	EJ2 base plumbing
+FusionSplitButton	isServerRendered	skip	EJ2 base plumbing
+FusionSplitButton	isVue	skip	EJ2 base plumbing
+FusionSplitButton	itemTemplate	door	WriteOnly<string>
+FusionSplitButton	itemTemplate as a function	skip	a template the probe never saw called
+FusionSplitButton	items	door	LiveObjects<ItemModel>
+FusionSplitButton	keyBoardHandler	skip	@hidden
+FusionSplitButton	locale	door	Property<string>
+FusionSplitButton	onPropertyChanged	door	1 overload
+FusionSplitButton	open	door	Event<OpenCloseMenuEventArgs>
+FusionSplitButton	popupWidth	door	WriteOnly<double>
+FusionSplitButton	popupWidth	door	WriteOnly<string>
+FusionSplitButton	portals	skip	EJ2 base plumbing
+FusionSplitButton	refresh	door	1 overload
+FusionSplitButton	removeEventListener	skip	EJ2 base plumbing
+FusionSplitButton	removeItems	door	2 overloads
+FusionSplitButton	root	skip	EJ2 base plumbing
+FusionSplitButton	select	door	Event<MenuEventArgs>
+FusionSplitButton	serverDataBind	skip	EJ2 base plumbing
+FusionSplitButton	target	door	Property<string>
+FusionSplitButton	target	door	LiveObject<ElementObject>
+FusionSplitButton	toggle	door	1 overload
+DropDownMenuAnimationSettingsModel	duration	door	Property<double>
+DropDownMenuAnimationSettingsModel	easing	door	Property<string>
+DropDownMenuAnimationSettingsModel	effect	door	Property<FusionSplitButtonDropDownAnimationEffect>
+BeforeOpenCloseMenuEventArgs	cancel	door	Property<bool>
+BeforeOpenCloseMenuEventArgs	element	door	LiveObject<HTEle>
+BeforeOpenCloseMenuEventArgs	event	door	LiveObject<EventObject>
+BeforeOpenCloseMenuEventArgs	items	door	LiveObjects<ItemModel>
+BeforeOpenCloseMenuEventArgs	name	door	Property<string>
+MenuEventArgs	element	door	LiveObject<HTEle>
+MenuEventArgs	event	door	LiveObject<EventObject>
+MenuEventArgs	item	door	LiveObject<ItemModel>
+MenuEventArgs	name	door	Property<string>
+ClickEventArgs	element	door	LiveObject<ElementObject>
+ClickEventArgs	name	door	Property<string>
+OpenCloseMenuEventArgs	element	door	LiveObject<HTEle>
+OpenCloseMenuEventArgs	items	door	LiveObjects<ItemModel>
+OpenCloseMenuEventArgs	name	door	Property<string>
+OpenCloseMenuEventArgs	parentItem	door	LiveObject<ItemModel>
+HTMLButtonElement	blur	door	1 overload
+HTMLButtonElement	className	door	Property<string>
+HTMLButtonElement	click	door	1 overload
+HTMLButtonElement	clientHeight	door	ReadOnly<double>
+HTMLButtonElement	clientWidth	door	ReadOnly<double>
+HTMLButtonElement	focus	door	1 overload
+HTMLButtonElement	getAttribute	door	1 overload
+HTMLButtonElement	hasAttribute	door	1 overload
+HTMLButtonElement	id	door	Property<string>
+HTMLButtonElement	innerText	door	Property<string>
+HTMLButtonElement	offsetHeight	door	ReadOnly<double>
+HTMLButtonElement	offsetLeft	door	ReadOnly<double>
+HTMLButtonElement	offsetTop	door	ReadOnly<double>
+HTMLButtonElement	offsetWidth	door	ReadOnly<double>
+HTMLButtonElement	scrollHeight	door	ReadOnly<double>
+HTMLButtonElement	scrollLeft	door	Property<double>
+HTMLButtonElement	scrollTop	door	Property<double>
+HTMLButtonElement	scrollWidth	door	ReadOnly<double>
+HTMLButtonElement	tagName	door	ReadOnly<string>
+HTMLButtonElement	textContent	door	Property<string>
+HTMLButtonElement	title	door	Property<string>
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+ItemModel	disabled	door	Property<bool>
+ItemModel	iconCss	door	Property<string>
+ItemModel	id	door	Property<string>
+ItemModel	separator	door	Property<bool>
+ItemModel	text	door	Property<string>
+ItemModel	url	door	Property<string>
+SplitButtonModel	animationSettings	door	LiveObject<DropDownMenuAnimationSettingsModel>
+SplitButtonModel	beforeClose	door	Event<BeforeOpenCloseMenuEventArgs>
+SplitButtonModel	beforeItemRender	door	Event<MenuEventArgs>
+SplitButtonModel	beforeOpen	door	Event<BeforeOpenCloseMenuEventArgs>
+SplitButtonModel	click	door	Event<ClickEventArgs>
+SplitButtonModel	close	door	Event<OpenCloseMenuEventArgs>
+SplitButtonModel	closeActionEvents	door	Property<string>
+SplitButtonModel	content	door	Property<string>
+SplitButtonModel	createPopupOnClick	door	Property<bool>
+SplitButtonModel	created	door	Event<EventObject>
+SplitButtonModel	cssClass	door	Property<string>
+SplitButtonModel	disabled	door	Property<bool>
+SplitButtonModel	enableHtmlSanitizer	door	Property<bool>
+SplitButtonModel	enablePersistence	door	Property<bool>
+SplitButtonModel	enableRtl	door	Property<bool>
+SplitButtonModel	iconCss	door	Property<string>
+SplitButtonModel	iconPosition	door	Property<FusionSplitButtonSplitButtonIconPosition>
+SplitButtonModel	itemTemplate	door	WriteOnly<string>
+SplitButtonModel	itemTemplate as a function	skip	a template the probe never saw called
+SplitButtonModel	items	door	LiveObjects<ItemModel>
+SplitButtonModel	locale	door	Property<string>
+SplitButtonModel	open	door	Event<OpenCloseMenuEventArgs>
+SplitButtonModel	popupWidth	door	WriteOnly<double>
+SplitButtonModel	popupWidth	door	WriteOnly<string>
+SplitButtonModel	select	door	Event<MenuEventArgs>
+SplitButtonModel	target	door	Property<string>
+SplitButtonModel	target	door	LiveObject<ElementObject>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
