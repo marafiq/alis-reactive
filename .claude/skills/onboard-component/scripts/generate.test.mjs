@@ -215,6 +215,8 @@ invariant("A null write the types refuse needs the slice to name it and the prob
   const build = (t) => t.holds(t.member("api:Gauge", "noRecordsTemplate"), "read", "other", "", "string");
   assert.equal(lines(gauge(build))[0], "public Property<string> NoRecordsTemplate => Property<string>();");
   assert.equal(lines(gauge(build, "probe\t1\ntakes-null\tapi\tGauge\tnoRecordsTemplate"))[0], "public Property<string?> NoRecordsTemplate => Property<string?>();");
+  const width = (t) => { const id = t.member("api:Gauge", "width"); t.holds(id, "read", "other", "", "string", 0); t.holds(id, "read", "other", "", "number", 1); };
+  assert.deepEqual(lines(gauge(width, "probe\t1\ntakes-null\tapi\tGauge\twidth")), ["public WriteOnly<string?> Width => WriteOnly<string?>();", "public WriteOnly<double?> WidthNumber => WriteOnly<double?>(name: \"width\");"]);
 });
 
 invariant("A summary is the first sentence of EJ2's text, escaped.", () => {
@@ -233,6 +235,94 @@ function generic(build, probe) {
 invariant("A TypeScript enum is an enum named by the slice and the enum.", () => {
   const result = gauge((t) => { t.type("api:Size", "Size", "enum"); t.row("enum-member", "api:Size", "Small", "\"S\""); t.row("enum-member", "api:Size", "Large", "\"L\""); t.holds(t.member("api:Gauge", "size"), "read", "object", "api:Size"); });
   assert.deepEqual([lines(result), result.enums.map((entry) => [entry.name, entry.values.map((value) => value.js)])], [["public Property<FusionGaugeSize> Size => Property<FusionGaugeSize>();"], [["FusionGaugeSize", ["\"S\"", "\"L\""]]]]);
+});
+
+invariant("A member EJ2 types as a union of DOM elements is one mirror of HTMLElement holding the closed list.", () => {
+  const result = gauge((t) => {
+    for (const name of ["HTMLElement", "HTMLInputElement", "HTMLTextAreaElement"]) t.row("type", "lib.dom:" + name, "lib.dom", name, "interface", name);
+    t.holds(t.member("lib.dom:HTMLElement", "id"), "read", "other", "", "string");
+    const id = t.member("api:Gauge", "element");
+    t.holds(id, "read", "object", "lib.dom:HTMLInputElement", "", 0);
+    t.holds(id, "read", "object", "lib.dom:HTMLTextAreaElement", "", 1);
+  });
+  assert.deepEqual(lines(result), ["public HTMLElement Element => LiveObject<HTMLElement>();", "public Property<string> Id => Property<string>();"]);
+});
+
+invariant("A union of DOM event types is one mirror of Event holding the closed list.", () => {
+  const result = gauge((t) => {
+    for (const name of ["Event", "MouseEvent", "KeyboardEvent"]) t.row("type", "lib.dom:" + name, "lib.dom", name, "interface", name);
+    t.holds(t.member("lib.dom:Event", "type", "readonly"), "read", "other", "", "string");
+    t.holds(t.member("lib.dom:Event", "timeStamp", "readonly"), "read", "other", "", "number");
+    const id = t.member("api:Gauge", "event", "readonly");
+    t.holds(id, "read", "object", "lib.dom:MouseEvent", "", 0);
+    t.holds(id, "read", "object", "lib.dom:KeyboardEvent", "", 1);
+  });
+  assert.deepEqual(lines(result), ["public EventObject EventValue => LiveObject<EventObject>(name: \"event\");", "public ReadOnly<string> Type => ReadOnly<string>();"]);
+});
+
+invariant("A union of one enum's members is that enum, and a list of string literals a list of an enum.", () => {
+  const result = gauge((t) => {
+    t.type("api:Swipe", "Swipe", "enum");
+    t.row("enum", "api:Swipe", "Mouse", "\"Mouse\"", 0);
+    t.row("enum", "api:Swipe", "Touch", "\"Touch\"", 1);
+    const mode = t.member("api:Gauge", "swipeMode");
+    t.holds(mode, "read", "other", "", "Swipe.Mouse", 0);
+    t.holds(mode, "read", "other", "", "Swipe.Touch", 1);
+    const handles = t.member("api:Gauge", "resizeHandles");
+    t.holds(handles, "read", "items", "", "\"East\"", 0);
+    t.holds(handles, "read", "items", "", "\"West\"", 1);
+  });
+  assert.deepEqual([lines(result), result.enums.map((entry) => entry.name)], [["public Property<IReadOnlyList<FusionGaugeResizeHandles>> ResizeHandles => Property<IReadOnlyList<FusionGaugeResizeHandles>>();", "public Property<FusionGaugeSwipe> SwipeMode => Property<FusionGaugeSwipe>();"], ["FusionGaugeResizeHandles", "FusionGaugeSwipe"]]);
+});
+
+invariant("A list EJ2 writes as text is a list of its type.", () => {
+  const result = gauge((t) => {
+    t.type("api:Cell", "Cell");
+    t.holds(t.member("api:Cell", "label"), "read", "other", "", "string");
+    t.holds(t.member("api:Gauge", "dates"), "read", "other", "", "Date[]");
+    t.holds(t.member("api:Gauge", "cells"), "read", "other", "", "Cell[]");
+  });
+  assert.deepEqual(lines(result), ["public LiveObjects<Cell> Cells => LiveObjects<Cell>();", "public Property<IReadOnlyList<DateTime>> Dates => Property<IReadOnlyList<DateTime>>();", "public Property<string> Label => Property<string>();"]);
+});
+
+invariant("A union of two forms is a door for each, the second named by its form: Number, Boolean, Date, List, Element, Elements, Object or Objects.", () => {
+  const result = gauge((t) => {
+    t.row("type", "lib.dom:HTMLElement", "lib.dom", "HTMLElement", "interface", "HTMLElement");
+    t.holds(t.member("lib.dom:HTMLElement", "id"), "read", "other", "", "string");
+    t.type("api:Format", "Format");
+    t.holds(t.member("api:Format", "skeleton"), "read", "other", "", "string");
+    const target = t.member("api:Gauge", "target");
+    t.holds(target, "read", "object", "lib.dom:HTMLElement", "", 0);
+    t.holds(target, "read", "other", "", "string", 1);
+    const format = t.member("api:Gauge", "format");
+    t.holds(format, "read", "other", "", "string", 0);
+    t.holds(format, "read", "object", "api:Format", "", 1);
+    const level = t.member("api:Gauge", "level");
+    t.holds(level, "read", "other", "", "number", 0);
+    t.holds(level, "read", "items", "", "number", 1);
+  });
+  assert.deepEqual(lines(result), ["public Property<string> Format => Property<string>();", "public ApiFormat FormatObject => LiveObject<ApiFormat>(name: \"format\");", "public Property<double> Level => Property<double>();", "public Property<IReadOnlyList<double>> LevelList => Property<IReadOnlyList<double>>(name: \"level\");", "public Property<string> Target => Property<string>();", "public HTMLElement TargetElement => LiveObject<HTMLElement>(name: \"target\");", "public Property<string> Skeleton => Property<string>();", "public Property<string> Id => Property<string>();"]);
+});
+
+invariant("A nested object is mirrored at any depth, each type once.", () => {
+  const result = gauge((t) => {
+    t.type("api:Outer", "Outer");
+    t.type("api:Inner", "Inner");
+    t.type("api:Spot", "Spot");
+    t.holds(t.member("api:Spot", "x"), "read", "other", "", "number");
+    t.holds(t.member("api:Spot", "back"), "read", "object", "api:Outer");
+    t.holds(t.member("api:Inner", "spot"), "read", "object", "api:Spot");
+    t.holds(t.member("api:Outer", "inner"), "read", "object", "api:Inner");
+    t.holds(t.member("api:Gauge", "outer"), "read", "object", "api:Outer");
+  });
+  assert.deepEqual(result.classes.map((entry) => entry.name), ["OuterObject", "Inner", "Spot"]);
+});
+
+invariant("A member the slice names under valueTyped holds the component's value type.", () => {
+  const build = (t) => { t.holds(t.member("api:Gauge", "max"), "read", "other", "", "number"); t.holds(t.member("api:Gauge", "value"), "read", "other", "", "number"); };
+  assert.deepEqual(lines(gauge(build, "probe\t1", { generic: "TValue", input: { value: "value", committedBy: "change" }, valueTyped: ["max"] })), ["public Property<TValue> Max => Property<TValue>();", "public Property<TValue> Value => Property<TValue>();"]);
+  assert.throws(() => gauge(build, "probe\t1", { generic: "TValue", input: { value: "value", committedBy: "change" }, valueTyped: ["min"] }), /valueTyped names min, which no member of FusionGauge holds/);
+  assert.throws(() => gauge(build, "probe\t1", { valueTyped: ["max"] }), /FusionGauge has no generic value/);
 });
 
 invariant("A DOM element is a mirror of its DOM type holding only the closed list.", () => {

@@ -1,10 +1,13 @@
 import { holdsOf, membersOf, parametersOf, signaturesOf, typeId } from "./table.mjs";
-import { camel, csName, DEPTH, ELEMENT_MEMBERS, enumMember, EVENT_MEMBERS, FIELDS, identifier, integer, parameter, pascal, PLUMBING, product, RESERVED, ROWS, HIDDEN_LIVE, SHARED_REASON, summary, TEMPLATE_ARGUMENTS, xml } from "./rules.mjs";
+import { camel, csName, ELEMENT_MEMBERS, enumMember, EVENT_MEMBERS, FIELDS, identifier, integer, parameter, pascal, PLUMBING, product, RESERVED, ROWS, HIDDEN_LIVE, SHARED_REASON, summary, TEMPLATE_ARGUMENTS, xml } from "./rules.mjs";
 import { branches, isTemplate, modulePascal, shape, sharedOnly, untypedFunction, usableValue } from "./shapes.mjs";
 import { recordWriter } from "./records.mjs";
 import { emptyProbe } from "./observed.mjs";
 
 const smallest = (set) => [...set].sort()[0];
+const FORM_ORDER = ["string", "value", "values", "element", "elements", "object", "objects"];
+const VALUE_SUFFIX = { double: "Number", int: "Number", bool: "Boolean", DateTime: "Date" };
+const FORM_SUFFIX = { values: "List", element: "Element", elements: "Elements", object: "Object", objects: "Objects" };
 const alias = (text) => /^[A-Z][A-Za-z0-9]*$/.test(text ?? "") ? text : undefined;
 
 function nameUnions(unions, typeEnums, slice) {
@@ -72,7 +75,6 @@ export function generate(model, config, probe = emptyProbe()) {
   const queue = [];
   const nested = (ref, depth, wanted, only) => {
     if (classes.has(ref)) return classes.get(ref).name;
-    if (depth > DEPTH && only === undefined) return null;
     const type = model.types.get(ref);
     const base = wanted ?? type.name.replace(/#[0-9]+$/, "");
     const name = className([base, base + "Object", modulePascal(type.module) + base, modulePascal(type.module) + base + "Object"]);
@@ -102,6 +104,8 @@ export function generate(model, config, probe = emptyProbe()) {
   };
 
   const used = { fixed: new Set(), literals: new Set(), returns: new Set(), arguments: new Set() };
+  if ((config.valueTyped ?? []).length > 0 && config.generic !== "TValue") throw new Error("valueTyped names members of the value's type, and " + config.slice + " has no generic value");
+  const valueTyped = new Set(config.valueTyped ?? []);
   const keyed = (section, key) => { const value = config[section]?.[key]; if (value !== undefined) used[section].add(key); return value; };
   const root = { name: config.slice, ref: rootId, members: [], depth: 0, module: config.root.module, mirror: config.root.name };
   for (const member of rootMembers) root.members.push(...declare(member, root, 1));
@@ -115,6 +119,7 @@ export function generate(model, config, probe = emptyProbe()) {
     for (const member of membersOf(model, entry.ref)) { if (entry.only && !entry.only.includes(member.name)) continue; names.add(member.name); entry.members.push(...declare(member, entry, entry.depth + 1)); }
     if (!entry.only) for (const seen of probe.members.get(entry.module + "|" + entry.mirror) ?? []) if (!names.has(seen.name)) entry.members.push(...declareSeen(seen, entry));
   }
+  for (const name of valueTyped) throw new Error("valueTyped names " + name + ", which no member of " + config.slice + " holds");
   for (const section of Object.keys(used)) for (const key of Object.keys(config[section] ?? {})) if (!used[section].has(key)) throw new Error(section + " names " + key + ", which no " + (section === "arguments" ? "member" : "method") + " of " + config.slice + " takes");
   const named = nameUnions([...unions.values()], new Set(enums.keys()), config.slice);
   for (const union of unions.values()) enums.set(named.get(union.token), { name: named.get(union.token), key: union.key, values: union.values.map((value) => ({ js: value, cs: enumMember(value) })), numeric: false });
@@ -156,15 +161,25 @@ export function generate(model, config, probe = emptyProbe()) {
     if (value.parts.some((p) => p.s === "function")) return callable(member, owner, cs, doc, depth);
     if (untypedFunction(value.parts, member.name)) return skip(member, owner, "a Function EJ2 gives no signature");
     if (isTemplate(value.parts, member.name)) return template(member, owner, cs, doc);
+    if (owner === root && valueTyped.has(member.name)) {
+      valueTyped.delete(member.name);
+      const type = "TValue" + (member.readsNull || model.defaultNull.has(member.id) ? "?" : "");
+      const valueKind = member.kind === "readonly" ? "ReadOnly" : member.kind === "writeonly" ? "WriteOnly" : "Property";
+      return door(member, owner, "public " + valueKind + "<" + type + "> " + cs + " => " + valueKind + "<" + type + ">(" + flags(member).join(", ") + ");", doc);
+    }
     if (config.input && owner === root && member.name === config.input.value && config.generic === "TValue") {
       const type = "TValue" + (member.readsNull || model.defaultNull.has(member.id) ? "?" : "");
       return door(member, owner, "public Property<" + type + "> " + cs + " => Property<" + type + ">(" + flags(member).join(", ") + ");", doc);
     }
-    const found = branches(context, value.parts, member.name, { alias: alias(documented.typeText), owner: owner.mirror });
+    const branched = branches(context, value.parts, member.name, { alias: alias(documented.typeText), owner: owner.mirror });
+    const found = branched.length > 1 && branched.every((branch) => branch.kind === "element") ? [{ kind: "element", ref: typeId(model, "lib.dom", "HTMLElement"), cs: "HTMLElement" }]
+      : branched.length > 1 && branched.every((branch) => branch.kind === "object" && branch.dom === EVENT_MEMBERS) ? [{ kind: "object", ref: typeId(model, "lib.dom", "Event"), cs: "Event", dom: EVENT_MEMBERS }]
+      : branched;
     const seen = (probe.members.get(owner.module + "|" + owner.mirror) ?? []).find((other) => other.name === member.name);
     const confirmsUnion = found.length > 1 && seen?.observed.startsWith("mixed:");
     const rowOrRows = ROWS.has(member.name) && found.length === 2 && found.some((branch) => branch.kind === "row") && found.some((branch) => branch.kind === "rows");
-    if (seen && owner !== root && !rowOrRows && (["row", "rows", "value"].includes(seen.observed) || (found.length !== 1 && !confirmsUnion) || found.every((branch) => branch.kind === "weak" || branch.kind === "row" || branch.kind === "rows"))) return declareSeen({ ...seen, optional: member.optional }, owner);
+    const pair = twoForms(found);
+    if (seen && owner !== root && !rowOrRows && pair === null && (["row", "rows", "value"].includes(seen.observed) || (found.length !== 1 && !confirmsUnion) || found.every((branch) => branch.kind === "weak" || branch.kind === "row" || branch.kind === "rows"))) return declareSeen({ ...seen, optional: member.optional }, owner);
     const kind = member.kind === "readonly" ? "ReadOnly" : member.kind === "writeonly" ? "WriteOnly" : "Property";
     const takesNull = owner === root && probe.takesNull.has(config.root.module + "|" + config.root.name + "|" + member.name);
     const nullable = member.readsNull || model.defaultNull.has(member.id) || takesNull;
@@ -187,10 +202,26 @@ export function generate(model, config, probe = emptyProbe()) {
     }
     if (found.length > 1 && member.kind !== "readonly" && found.every((branch) => branch.kind === "value") && found.some((branch) => branch.cs === "string")) {
       const suffix = { string: "", double: "Number", int: "Number", bool: "Boolean" };
-      return found.filter((branch) => suffix[branch.cs] !== undefined).flatMap((branch) => door({ ...member, cs: cs + suffix[branch.cs] }, owner, "public WriteOnly<" + branch.cs + "> " + cs + suffix[branch.cs] + " => WriteOnly<" + branch.cs + ">(" + flags({ ...member, cs: cs + suffix[branch.cs] }).join(", ") + ");", doc));
+      return found.filter((branch) => suffix[branch.cs] !== undefined).flatMap((branch) => door({ ...member, cs: cs + suffix[branch.cs] }, owner, "public WriteOnly<" + branch.cs + (takesNull ? "?" : "") + "> " + cs + suffix[branch.cs] + " => WriteOnly<" + branch.cs + (takesNull ? "?" : "") + ">(" + flags({ ...member, cs: cs + suffix[branch.cs] }).join(", ") + ");", doc));
+    }
+    if (pair !== null) {
+      const second = cs + pair.suffix;
+      if (owner === root && classNames.has(second)) throw new Error(member.name + ": the door " + second + " and a nested class share a name; add the rule that tells them apart");
+      if (owner === root) taken.add(second);
+      return [...single(member, owner, pair.first, cs, doc, depth, kind, access, nullable), ...single({ ...member, cs: second }, owner, pair.second, second, doc, depth, kind, access, nullable)];
     }
     if (found.length !== 1) return skip(member, owner, found.length === 0 ? "holds no value" : "a union of " + found.map((b) => b.kind + (b.cs ? " " + b.cs : "")).join(", "));
-    const branch = found[0];
+    return single(member, owner, found[0], cs, doc, depth, kind, access, nullable);
+  }
+  function twoForms(found) {
+    if (found.length !== 2 || found.every((branch) => branch.kind === "value")) return null;
+    const rank = (branch) => FORM_ORDER.indexOf(branch.kind === "value" && branch.cs === "string" ? "string" : branch.kind);
+    if (found.some((branch) => rank(branch) === -1)) return null;
+    const [first, second] = found.slice().sort((left, right) => rank(left) - rank(right));
+    const suffix = second.kind === "value" ? VALUE_SUFFIX[second.cs] : FORM_SUFFIX[second.kind];
+    return suffix === undefined || rank(first) === rank(second) ? null : { first, second, suffix };
+  }
+  function single(member, owner, branch, cs, doc, depth, kind, access, nullable) {
     switch (branch.kind) {
       case "value": case "values": {
         const type = branch.cs + (nullable ? "?" : "");
@@ -206,7 +237,6 @@ export function generate(model, config, probe = emptyProbe()) {
         if (member.kind === "writeonly") return skip(member, owner, "a write-only object");
         if (hiddenLive(branch.ref)) return skip(member, owner, HIDDEN_LIVE);
         const name = branch.kind.startsWith("element") ? nested(branch.ref, depth, null, ELEMENT_MEMBERS) : nested(branch.ref, depth, null, branch.dom);
-        if (name === null) return skip(member, owner, "an object deeper than " + DEPTH + " levels");
         const extra = nullable ? ["nullable: true"] : [];
         return branch.kind === "object" || branch.kind === "element"
           ? door(member, owner, "public " + name + " " + cs + " => LiveObject<" + name + ">(" + flags(member, extra).join(", ") + ");", doc)
@@ -338,7 +368,6 @@ export function generate(model, config, probe = emptyProbe()) {
           } else if (["object", "objects", "element", "elements"].includes(returnedBranch.kind)) {
             if (hiddenLive(returnedBranch.ref)) { coverage.push([owner.name, member.name, "skip", "returns " + HIDDEN_LIVE]); continue; }
             const name = returnedBranch.kind.startsWith("element") ? nested(returnedBranch.ref, depth, null, ELEMENT_MEMBERS) : nested(returnedBranch.ref, depth, null, returnedBranch.dom);
-            if (name === null) { coverage.push([owner.name, member.name, "skip", "returns an object deeper than " + DEPTH + " levels"]); continue; }
             const extra = signature.readsNull ? ["nullable: true"] : [];
             if (returnedBranch.kind === "object" && probe.fluent.has(owner.module + "|" + owner.mirror + "|" + member.name)) line = "public MethodResult<" + name + "> " + head + " => Method<" + name + ">(" + [...call, ...flags(member)].join(", ") + ");";
             else line = returnedBranch.kind === "object" || returnedBranch.kind === "element"

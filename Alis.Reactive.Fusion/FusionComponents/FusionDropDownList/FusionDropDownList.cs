@@ -391,14 +391,14 @@ public sealed class FusionDropDownList<TValue> : FusionComponent, IInputComponen
         /// <summary>Illustrates whether the current action needs to be prevented or not.</summary>
         public Property<bool> Cancel => Property<bool>(optional: true);
 
-        /// <summary>Gets e, which EJ2 passes here at run time (seen by the probe).</summary>
-        public FusionDropDownList.PointerEvent E => LiveObject<FusionDropDownList.PointerEvent>();
+        /// <summary>Specifies the original event arguments.</summary>
+        public FusionDropDownList.EventObject E => LiveObject<FusionDropDownList.EventObject>();
 
         /// <summary>Returns the root element of the component.</summary>
         public FusionDropDownList.HTEle Element => LiveObject<FusionDropDownList.HTEle>();
 
-        /// <summary>Gets event, which EJ2 passes here at run time (seen by the probe).</summary>
-        public FusionDropDownList.PointerEvent EventValue => LiveObject<FusionDropDownList.PointerEvent>(name: "event");
+        /// <summary>Specifies the original event arguments.</summary>
+        public FusionDropDownList.EventObject EventValue => LiveObject<FusionDropDownList.EventObject>(name: "event");
 
         /// <summary>If the event is triggered by interaction, it returns true.</summary>
         public Property<bool> IsInteracted => Property<bool>();
@@ -1268,8 +1268,8 @@ public static class FusionDropDownList
         /// <summary>Illustrates whether the current action needs to be prevented or not.</summary>
         public Property<bool> Cancel => Property<bool>(optional: true);
 
-        /// <summary>Gets e, which EJ2 passes here at run time (seen by the probe).</summary>
-        public PointerEvent E => LiveObject<PointerEvent>();
+        /// <summary>Specifies the original event arguments.</summary>
+        public EventObject E => LiveObject<EventObject>();
 
         /// <summary>If the event is triggered by interaction, it returns true.</summary>
         public Property<bool> IsInteracted => Property<bool>();
@@ -1295,39 +1295,12 @@ public static class FusionDropDownList
         public ReadOnly<string> PropName => Argument<string>(2);
     }
 
-    /// <summary>The PointerEvent interface represents the state of a DOM event produced by a pointer such as the geometry of the contact point, the device type that generated the event, the amount of pressure that was applied on the contact surface, etc.</summary>
-    [Mirrors("lib.dom", "PointerEvent")]
-    public sealed class PointerEvent : JsObject
+    /// <summary>The Event interface represents an event which takes place on an EventTarget.</summary>
+    [Mirrors("lib.dom", "Event")]
+    public sealed class EventObject : JsObject
     {
-        /// <summary>The MouseEvent.altKey read-only property is a boolean value that indicates whether the alt key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> AltKey => ReadOnly<bool>();
-
-        /// <summary>The MouseEvent.button read-only property indicates which button was pressed or released on the mouse to trigger the event.</summary>
-        public ReadOnly<double> Button => ReadOnly<double>();
-
-        /// <summary>The clientX read-only property of the MouseEvent interface provides the horizontal coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
-        public ReadOnly<double> ClientX => ReadOnly<double>();
-
-        /// <summary>The clientY read-only property of the MouseEvent interface provides the vertical coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
-        public ReadOnly<double> ClientY => ReadOnly<double>();
-
-        /// <summary>The MouseEvent.ctrlKey read-only property is a boolean value that indicates whether the ctrl key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
-
-        /// <summary>The MouseEvent.metaKey read-only property is a boolean value that indicates whether the meta key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
-
-        /// <summary>The pageX read-only property of the MouseEvent interface returns the X (horizontal) coordinate (in pixels) at which the mouse was clicked, relative to the left edge of the entire document.</summary>
-        public ReadOnly<double> PageX => ReadOnly<double>();
-
-        /// <summary>The pageY read-only property of the MouseEvent interface returns the Y (vertical) coordinate (in pixels) at which the mouse was clicked, relative to the top edge of the entire document.</summary>
-        public ReadOnly<double> PageY => ReadOnly<double>();
-
         /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
         public void PreventDefault() => Method();
-
-        /// <summary>The MouseEvent.shiftKey read-only property is a boolean value that indicates whether the shift key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
 
         /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
         public void StopPropagation() => Method();
@@ -1340,14 +1313,26 @@ public static class FusionDropDownList
     [Mirrors("@syncfusion/ej2-base", "AnimationModel")]
     public sealed class AnimationModel : JsObject
     {
+        /// <summary>Triggers when the animation is started.</summary>
+        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
+
         /// <summary>Specify the delay to start animation.</summary>
         public Property<double> Delay => Property<double>(optional: true);
 
         /// <summary>Specify the duration to animate.</summary>
         public Property<double> Duration => Property<double>(optional: true);
 
+        /// <summary>Triggers when animation is completed.</summary>
+        public Event<AnimationOptions> End => Event<AnimationOptions>();
+
+        /// <summary>Triggers when animation is failed due to any scripts.</summary>
+        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
+
         /// <summary>Specify the type of animation.</summary>
         public Property<FusionDropDownListEffect> Name => Property<FusionDropDownListEffect>(optional: true);
+
+        /// <summary>Triggers when animation is in-progress.</summary>
+        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
 
         /// <summary>Specify the animation timing function.</summary>
         public Property<string> TimingFunction => Property<string>(optional: true);
@@ -1371,6 +1356,15 @@ public static class FusionDropDownList
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
+
+        /// <summary>Specifies the collision handler settings of the component.</summary>
+        public CollisionAxis Collision => LiveObject<CollisionAxis>();
+
+        /// <summary>Specifies the content of the popup element, it can be string or HTMLElement.</summary>
+        public Property<string?> Content => Property<string?>();
+
+        /// <summary>Specifies the content of the popup element, it can be string or HTMLElement.</summary>
+        public HTEle ContentElement => LiveObject<HTEle>(name: "content", nullable: true);
 
         /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
         public void DataBind() => Method();
@@ -1438,6 +1432,9 @@ public static class FusionDropDownList
         /// <summary>specifies the popup element offset-y value, respective to the relative element.</summary>
         public Property<double> OffsetY => Property<double>();
 
+        /// <summary>Specifies the popup element position, respective to the relative element.</summary>
+        public PositionDataModel Position => LiveObject<PositionDataModel>();
+
         /// <summary>Applies all the pending property changes and render the component again.</summary>
         public void Refresh() => Method();
 
@@ -1449,6 +1446,12 @@ public static class FusionDropDownList
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
         public void RefreshPosition() => Method();
+
+        /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
+        public Property<string> RelateTo => Property<string>();
+
+        /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
+        public HTEle RelateToElement => LiveObject<HTEle>(name: "relateTo");
 
         /// <summary>To resolve if any collision occurs.</summary>
         public void ResolveCollision() => Method();
@@ -1842,6 +1845,69 @@ public static class FusionDropDownList
     public sealed class EventTarget : JsObject
     {
     }
+
+    /// <summary>Animation event argument for progress event handler.</summary>
+    [Mirrors("@syncfusion/ej2-base", "AnimationOptions")]
+    public sealed class AnimationOptions : JsObject
+    {
+        /// <summary>Triggers when the animation is started.</summary>
+        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
+
+        /// <summary>Specify the delay to start animation.</summary>
+        public Property<double> Delay => Property<double>(optional: true);
+
+        /// <summary>Specify the duration to animate.</summary>
+        public Property<double> Duration => Property<double>(optional: true);
+
+        /// <summary>Get current animation element in progress EventHandler.</summary>
+        public HTEle Element => LiveObject<HTEle>(optional: true);
+
+        /// <summary>Triggers when animation is completed.</summary>
+        public Event<AnimationOptions> End => Event<AnimationOptions>();
+
+        /// <summary>Triggers when animation is failed due to any scripts.</summary>
+        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
+
+        /// <summary>Specify the type of animation.</summary>
+        public Property<FusionDropDownListEffect> Name => Property<FusionDropDownListEffect>(optional: true);
+
+        /// <summary>Triggers when animation is in-progress.</summary>
+        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
+
+        /// <summary>Get current time-stamp in progress EventHandler.</summary>
+        public Property<double> TimeStamp => Property<double>(optional: true);
+
+        /// <summary>Specify the animation timing function.</summary>
+        public Property<string> TimingFunction => Property<string>(optional: true);
+    }
+
+    /// <summary>Provides information about a CollisionAxis.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "CollisionAxis")]
+    public sealed class CollisionAxis : JsObject
+    {
+        /// <summary>specify the collision handler for a X-Axis.</summary>
+        public Property<FusionDropDownListCollisionType> X => Property<FusionDropDownListCollisionType>(name: "X", optional: true);
+
+        /// <summary>specify the collision handler for a Y-Axis.</summary>
+        public Property<FusionDropDownListCollisionType> Y => Property<FusionDropDownListCollisionType>(name: "Y", optional: true);
+    }
+
+    /// <summary>Interface for a class PositionData.</summary>
+    [Mirrors("@syncfusion/ej2-popups", "PositionDataModel")]
+    public sealed class PositionDataModel : JsObject
+    {
+        /// <summary>specify the offset left value.</summary>
+        public WriteOnly<double> XNumber => WriteOnly<double>(name: "X", optional: true);
+
+        /// <summary>specify the offset left value.</summary>
+        public WriteOnly<string> X => WriteOnly<string>(name: "X", optional: true);
+
+        /// <summary>specify the offset top value.</summary>
+        public WriteOnly<double> YNumber => WriteOnly<double>(name: "Y", optional: true);
+
+        /// <summary>specify the offset top value.</summary>
+        public WriteOnly<string> Y => WriteOnly<string>(name: "Y", optional: true);
+    }
 }
 
 /// <summary>Interface for dateFormatOptions.</summary>
@@ -1949,6 +2015,23 @@ public enum FusionDropDownListActionOnScrollType
     /// <summary>EJ2's reposition.</summary>
     [JsonStringEnumMemberName("reposition")]
     Reposition,
+}
+
+/// <summary>The values EJ2 takes here, written by name.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionDropDownListCollisionType>))]
+public enum FusionDropDownListCollisionType
+{
+    /// <summary>EJ2's fit.</summary>
+    [JsonStringEnumMemberName("fit")]
+    Fit,
+
+    /// <summary>EJ2's flip.</summary>
+    [JsonStringEnumMemberName("flip")]
+    Flip,
+
+    /// <summary>EJ2's none.</summary>
+    [JsonStringEnumMemberName("none")]
+    None,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>

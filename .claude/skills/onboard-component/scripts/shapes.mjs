@@ -18,6 +18,13 @@ export function part(model, hold, rootId) {
       if (text === "true" || text === "false") return { s: "scalar", t: "boolean" };
       if (["any", "unknown", "Object", "object", "{}"].includes(text) || /^\{ \[key: string\]: (Object|any|unknown); \}$/.test(text)) return { s: "weak" };
       if (/^\{ \[key: string\]: (Object|any|unknown); \}\[\]$/.test(text)) return { s: "weak", items: true };
+      const listed = /^([A-Za-z]+)\[\]$/.exec(text);
+      if (listed && listed[1] === "Date") return { s: "scalar", t: "Date", items: true };
+      const named = listed ? namedType(model, listed[1], ["interface", "class", "alias"]) : undefined;
+      if (named !== undefined) { const inner = part(model, { kind: "object", ref: named, text: "" }, rootId); return inner && { ...inner, items: true }; }
+      const enumMember = /^([A-Za-z]+)\.[A-Za-z]+$/.exec(text);
+      const enumType = enumMember ? namedType(model, enumMember[1], ["enum"]) : undefined;
+      if (enumType !== undefined) return { s: "enum", ref: enumType };
       return { s: "other", t: text };
     }
     case "object": case "items": {
@@ -34,7 +41,7 @@ export function part(model, hold, rootId) {
       if (library && DOM.test(name)) return { s: "element", ref: hold.ref, items };
       if (library && DOMEVENT.test(name)) return { s: "domevent", ref: hold.ref, items };
       if (library) return { s: "other", t: name, items };
-      if (name === "{}") return (model.members.get(hold.ref) ?? []).every((member) => member.name === "[index]") ? { s: "weak", items } : { s: "other", t: "an object type EJ2 does not name", items };
+      if (name === "{}") return (model.members.get(hold.ref) ?? []).every((member) => member.name === "[index]") ? { s: "weak", items } : { s: "other", t: "an object type EJ2 does not name, which the vendor contract cannot hold", items };
       if (SHARED.has(type?.module + "|" + name)) return { s: "shared", items };
       if (type?.kind === "enum") return { s: "enum", ref: hold.ref, items };
       if (isElement(model, hold.ref)) return { s: "element", ref: hold.ref, items };
@@ -43,6 +50,11 @@ export function part(model, hold, rootId) {
     }
   }
   return { s: "other", t: hold.kind };
+}
+
+function namedType(model, name, kinds) {
+  const ids = [...model.types.entries()].filter(([, type]) => kinds.includes(type.kind) && type.name.replace(/#[0-9]+$/, "") === name && !type.module.startsWith("lib.")).map(([id]) => id);
+  return ids.length === 1 ? ids[0] : undefined;
 }
 
 export function isElement(model, ref) {
@@ -62,6 +74,9 @@ export function branches(context, parts, name, naming) {
   const strings = parts.some((p) => p.s === "scalar" && p.t === "string" && !p.items);
   if (literals.length > 1 && !strings) add({ kind: "value", cs: context.enumOf(name, literals.map((p) => p.t), naming) });
   else if (literals.length > 0) add({ kind: "value", cs: "string" });
+  const listedLiterals = parts.filter((p) => p.s === "literal" && p.items);
+  if (listedLiterals.length > 1 && !parts.some((p) => p.s === "scalar" && p.t === "string" && p.items)) add({ kind: "values", cs: "IReadOnlyList<" + context.enumOf(name, listedLiterals.map((p) => p.t), naming) + ">" });
+  else if (listedLiterals.length > 0) add({ kind: "values", cs: "IReadOnlyList<string>" });
   for (const p of parts) {
     const list = (cs) => p.items ? "IReadOnlyList<" + cs + ">" : cs;
     switch (p.s) {

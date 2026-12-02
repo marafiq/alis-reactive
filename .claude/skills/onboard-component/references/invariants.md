@@ -31,7 +31,14 @@ when a line here and a test there differ. The lines under the last heading are h
 ## What does an object become?
 
 - An object a component holds is a nested mirror of its type, read as a live object.
+- A union of DOM event types is one mirror of Event holding the closed list.
+- A union of one enum's members is that enum, and a list of string literals a list of an enum.
+- A list EJ2 writes as text is a list of its type.
+- A union of two forms is a door for each, the second named by its form: Number, Boolean, Date, List, Element, Elements, Object or Objects.
+- A nested object is mirrored at any depth, each type once.
+- A member the slice names under valueTyped holds the component's value type.
 - A DOM element is a mirror of its DOM type holding only the closed list.
+- A member EJ2 types as a union of DOM elements is one mirror of HTMLElement holding the closed list.
 - A class name that clashes takes `Object`, then its EJ2 module, never a number.
 - A record name that clashes takes its EJ2 module, never a number.
 - A plain-data argument or return is a record the page builds, and a member of that type stays a live mirror.

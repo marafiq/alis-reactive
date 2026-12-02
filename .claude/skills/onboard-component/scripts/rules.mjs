@@ -2,7 +2,6 @@ export const PLUMBING = new Set(["addEventListener", "allowServerDataBinding", "
 export const ROWS = new Set(["addedRecords", "changedRecords", "data", "dataSource", "deletedRecords", "item", "itemData", "items", "previousRowData", "record", "records", "result", "rowData"]);
 export const FIELDS = new Set(["columnName", "field", "fieldName", "fieldNames", "fieldname", "fromFName", "keys", "toFName"]);
 export const INTEGERS = new Set(["activeStep", "count", "currentPage", "day", "hour", "index", "length", "minute", "month", "page", "pageNo", "pageSize", "second", "skip", "take", "year"]);
-export const DEPTH = 2;
 export const SHARED = new Set(["@syncfusion/ej2-data|DataManager"]);
 export const CONSTRUCT = { "@syncfusion/ej2-data|Query": { global: "data.Query", samples: { where: ["a", "equal", 1] } } };
 export const HIDDEN_LIVE = "a live object of a type EJ2 marks @hidden";

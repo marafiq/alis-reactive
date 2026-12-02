@@ -119,9 +119,9 @@ ActionCompleteEventArgs	result	door	Property<IReadOnlyList<TRow>>
 BeforeOpenEventArgs	cancel	door	Property<bool>
 BeforeOpenEventArgs	name	door	Property<string>
 ChangeEventArgs	cancel	door	Property<bool>
-ChangeEventArgs	e	door	LiveObject<PointerEvent>
+ChangeEventArgs	e	door	LiveObject<EventObject>
 ChangeEventArgs	element	door	LiveObject<HTEle>
-ChangeEventArgs	event	door	LiveObject<PointerEvent>
+ChangeEventArgs	event	door	LiveObject<EventObject>
 ChangeEventArgs	isInteracted	door	Property<bool>
 ChangeEventArgs	item	door	LiveObject<HTMLLIElement>
 ChangeEventArgs	itemData	door	Property<TRow>
@@ -324,39 +324,31 @@ ModuleDeclaration	isProperty	door	Property<bool>
 ModuleDeclaration	member	door	Property<string>
 ModuleDeclaration	name	door	Property<string>
 SelectEventArgs	cancel	door	Property<bool>
-SelectEventArgs	e	door	LiveObject<PointerEvent>
+SelectEventArgs	e	door	LiveObject<EventObject>
 SelectEventArgs	isInteracted	door	Property<bool>
 SelectEventArgs	item	door	LiveObject<HTMLLIElement>
 SelectEventArgs	itemData	door	Property<TRow>
 SelectEventArgs	name	door	Property<string>
-PointerEvent	altKey	door	ReadOnly<bool>
-PointerEvent	button	door	ReadOnly<double>
-PointerEvent	clientX	door	ReadOnly<double>
-PointerEvent	clientY	door	ReadOnly<double>
-PointerEvent	ctrlKey	door	ReadOnly<bool>
-PointerEvent	metaKey	door	ReadOnly<bool>
-PointerEvent	pageX	door	ReadOnly<double>
-PointerEvent	pageY	door	ReadOnly<double>
-PointerEvent	preventDefault	door	1 overload
-PointerEvent	shiftKey	door	ReadOnly<bool>
-PointerEvent	stopPropagation	door	1 overload
-PointerEvent	type	door	ReadOnly<string>
-AnimationModel	begin	skip	its payload has no type and the probe saw none
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+AnimationModel	begin	door	Event<AnimationOptions>
 AnimationModel	delay	door	Property<double>
 AnimationModel	duration	door	Property<double>
-AnimationModel	end	skip	its payload has no type and the probe saw none
-AnimationModel	fail	skip	its payload has no type and the probe saw none
+AnimationModel	end	door	Event<AnimationOptions>
+AnimationModel	fail	door	Event<AnimationOptions>
 AnimationModel	name	door	Property<FusionDropDownListEffect>
-AnimationModel	progress	skip	its payload has no type and the probe saw none
+AnimationModel	progress	door	Event<AnimationOptions>
 AnimationModel	timingFunction	door	Property<string>
 Popup	actionOnScroll	door	Property<FusionDropDownListActionOnScrollType>
 Popup	addEventListener	skip	parameter handler has no usable type
 Popup	allowServerDataBinding	door	Property<bool>
 Popup	appendTo	door	3 overloads
 Popup	close	skip	its payload has no type and the probe saw none
-Popup	collision	skip	an object deeper than 2 levels
-Popup	content	skip	a union of element %40syncfusion%2Fej2-navigations:HTEle@1, value string
-Popup	currentContext	skip	holds other an object type EJ2 does not name
+Popup	collision	door	LiveObject<CollisionAxis>
+Popup	content	door	Property<string?>
+Popup	content	door	LiveObject<HTEle>
+Popup	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Popup	dataBind	door	1 overload
 Popup	destroy	door	1 overload
 Popup	ej2StatePersistenceVersion	door	Property<string>
@@ -380,10 +372,11 @@ Popup	offsetX	door	Property<double>
 Popup	offsetY	door	Property<double>
 Popup	open	skip	its payload has no type and the probe saw none
 Popup	portals	skip	untyped (any or Object), not observed by the probe
-Popup	position	skip	an object deeper than 2 levels
+Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
 Popup	refreshPosition	door	3 overloads
-Popup	relateTo	skip	a union of element %40syncfusion%2Fej2-navigations:HTEle@1, value string
+Popup	relateTo	door	Property<string>
+Popup	relateTo	door	LiveObject<HTEle>
 Popup	removeEventListener	skip	parameter handler has no usable type
 Popup	resolveCollision	door	1 overload
 Popup	root	skip	untyped (any or Object), not observed by the probe
@@ -415,3 +408,19 @@ Predicate	predicates	skip	@hidden
 Predicate	toJson	door	1 overload
 Predicate	validate	door	1 overload
 Predicate	value	skip	@hidden
+AnimationOptions	begin	door	Event<AnimationOptions>
+AnimationOptions	delay	door	Property<double>
+AnimationOptions	duration	door	Property<double>
+AnimationOptions	element	door	LiveObject<HTEle>
+AnimationOptions	end	door	Event<AnimationOptions>
+AnimationOptions	fail	door	Event<AnimationOptions>
+AnimationOptions	name	door	Property<FusionDropDownListEffect>
+AnimationOptions	progress	door	Event<AnimationOptions>
+AnimationOptions	timeStamp	door	Property<double>
+AnimationOptions	timingFunction	door	Property<string>
+CollisionAxis	X	door	Property<FusionDropDownListCollisionType>
+CollisionAxis	Y	door	Property<FusionDropDownListCollisionType>
+PositionDataModel	X	door	WriteOnly<double>
+PositionDataModel	X	door	WriteOnly<string>
+PositionDataModel	Y	door	WriteOnly<double>
+PositionDataModel	Y	door	WriteOnly<string>

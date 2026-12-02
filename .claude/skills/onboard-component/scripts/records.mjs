@@ -1,14 +1,14 @@
-import { DEPTH, ROWS, pascal, summary } from "./rules.mjs";
+import { ROWS, pascal, summary } from "./rules.mjs";
 import { branches, modulePascal, shape } from "./shapes.mjs";
 import { holdsOf, membersOf } from "./table.mjs";
 
-const valueType = (branch, recordOf, depth) => {
+const valueType = (branch, recordOf) => {
   switch (branch.kind) {
     case "value": case "values": return branch.cs;
     case "row": return "TRow";
     case "rows": return "IReadOnlyList<TRow>";
-    case "object": return recordOf(branch.ref, depth + 1);
-    case "objects": { const record = recordOf(branch.ref, depth + 1); return record === null ? null : "IReadOnlyList<" + record + ">"; }
+    case "object": return recordOf(branch.ref);
+    case "objects": { const record = recordOf(branch.ref); return record === null ? null : "IReadOnlyList<" + record + ">"; }
     default: return null;
   }
 };
@@ -16,10 +16,10 @@ const valueType = (branch, recordOf, depth) => {
 export function recordWriter(model, config, context, rootId, alias) {
   const records = new Map();
   const building = new Set();
-  function recordOf(ref, depth = 0) {
+  function recordOf(ref) {
     if (records.has(ref)) { const entry = records.get(ref); return entry === null ? null : entry.name + (entry.generic ? "<TRow>" : ""); }
     const type = model.types.get(ref);
-    if (!["interface", "alias"].includes(type?.kind) || depth > DEPTH || building.has(ref)) return null;
+    if (!["interface", "alias"].includes(type?.kind) || building.has(ref)) return null;
     building.add(ref);
     const members = [];
     let plain = true;
@@ -30,7 +30,7 @@ export function recordWriter(model, config, context, rootId, alias) {
       const parts = shape(model, holdsOf(model, member.id, "read"), rootId).parts;
       const found = branches(context, parts, member.name, { alias: alias(documented.typeText), owner: type.name });
       const rows = ROWS.has(member.name) ? found.find((branch) => branch.kind === "rows" || branch.kind === "row") : undefined;
-      const cs = rows !== undefined ? valueType(rows, recordOf, depth) : found.length === 1 ? valueType(found[0], recordOf, depth) : null;
+      const cs = rows !== undefined ? valueType(rows, recordOf) : found.length === 1 ? valueType(found[0], recordOf) : null;
       if (cs === null && member.optional) continue;
       if (cs === null) { plain = false; break; }
       members.push({ name: member.name, cs: pascal(member.name), type: cs, optional: member.optional || member.readsNull, doc: summary(documented.text, "EJ2's " + member.name + ".") });
