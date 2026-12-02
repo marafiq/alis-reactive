@@ -1,11 +1,11 @@
 probe	1
-observed	blur	2
+observed	blur
 argument	blur	0	object	false
-observed	focus	2
+observed	focus
 argument	focus	0	object	false
-observed	input	4
+observed	input
 argument	input	0	object	false
-observed	valueChanged	1
+observed	valueChanged
 argument	valueChanged	0	object	false
 member	@syncfusion/ej2-inputs	OtpFocusEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-inputs	OtpFocusEventArgs	event	property	false	false	false	event:FocusEvent

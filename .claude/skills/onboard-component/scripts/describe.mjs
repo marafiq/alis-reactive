@@ -26,3 +26,6 @@ export function describe(value, depth, seeded, key = "") {
   return { type: "object", members };
 }
 
+export function licenseNotice(element) {
+  return element.tagName === "DIV" && (element.style.zIndex === "999999999" || (element.attributes.length === 0 && element.firstElementChild?.style.zIndex === "99999"));
+}

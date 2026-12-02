@@ -1,63 +1,61 @@
 probe	1
-observed	actionBegin	3
+observed	actionBegin
 argument	actionBegin	0	object	false
-observed	actionComplete	3
+observed	actionComplete
 argument	actionComplete	0	object	false
-observed	actionFailure	0
 unraised	actionFailure
-observed	beforeOpen	3
+observed	beforeOpen
 argument	beforeOpen	0	object	false
-observed	blur	1
-observed	change	1
+observed	blur
+observed	change
 argument	change	0	object	false
-observed	close	3
+observed	close
 argument	close	0	object	false
-observed	dataBound	3
+observed	dataBound
 argument	dataBound	0	object	false
-observed	destroyed	1
+observed	destroyed
 argument	destroyed	0	object	false
-observed	filtering	2
+observed	filtering
 argument	filtering	0	object	false
-observed	focus	2
+observed	focus
 argument	focus	0	object	false
-observed	open	3
+observed	open
 argument	open	0	object	false
-observed	resizeStart	1
+observed	resizeStart
 argument	resizeStart	0	event:MouseEvent	false
-observed	resizeStop	1
+observed	resizeStop
 argument	resizeStop	0	event:MouseEvent	false
-observed	resizing	4
+observed	resizing
 argument	resizing	0	event:MouseEvent	false
-observed	select	1
+observed	select
 argument	select	0	object	false
-observed	actionFailureTemplate	0
 unraised	actionFailureTemplate
-observed	footerTemplate	1
+observed	footerTemplate
 argument	footerTemplate	0	object	false
 argument	footerTemplate	1	object	false
 argument	footerTemplate	2	string	false
 argument	footerTemplate	3	element	false
-observed	groupTemplate	2
+observed	groupTemplate
 argument	groupTemplate	0	object	false
 argument	groupTemplate	1	object	false
 argument	groupTemplate	2	string	false
 argument	groupTemplate	3	element	false
-observed	headerTemplate	1
+observed	headerTemplate
 argument	headerTemplate	0	object	false
 argument	headerTemplate	1	object	false
 argument	headerTemplate	2	string	false
 argument	headerTemplate	3	element	false
-observed	itemTemplate	3
+observed	itemTemplate
 argument	itemTemplate	0	row	false
 argument	itemTemplate	1	object	false
 argument	itemTemplate	2	string	false
 argument	itemTemplate	3	element	false
-observed	noRecordsTemplate	2
+observed	noRecordsTemplate
 argument	noRecordsTemplate	0	object	false
 argument	noRecordsTemplate	1	object	false
 argument	noRecordsTemplate	2	string	false
 argument	noRecordsTemplate	3	element	false
-observed	valueTemplate	1
+observed	valueTemplate
 argument	valueTemplate	0	row	false
 argument	valueTemplate	1	object	false
 argument	valueTemplate	2	string	false

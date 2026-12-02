@@ -1,17 +1,17 @@
 probe	1
-observed	beforeClose	3
+observed	beforeClose
 argument	beforeClose	0	object	false
-observed	beforeItemRender	9
+observed	beforeItemRender
 argument	beforeItemRender	0	object	false
-observed	beforeOpen	3
+observed	beforeOpen
 argument	beforeOpen	0	object	false
-observed	close	3
+observed	close
 argument	close	0	object	false
-observed	open	3
+observed	open
 argument	open	0	object	false
-observed	select	1
+observed	select
 argument	select	0	object	false
-observed	itemTemplate	3
+observed	itemTemplate
 argument	itemTemplate	0	object	false
 argument	itemTemplate	1	object	false
 argument	itemTemplate	2	string	false

@@ -1,14 +1,14 @@
 probe	1
-observed	beforeItemRender	8
+observed	beforeItemRender
 argument	beforeItemRender	0	object	false
-observed	itemClick	1
+observed	itemClick
 argument	itemClick	0	object	false
-observed	itemTemplate	3
+observed	itemTemplate
 argument	itemTemplate	0	object	false
 argument	itemTemplate	1	object	false
 argument	itemTemplate	2	string	false
 argument	itemTemplate	3	element	false
-observed	separatorTemplate	2
+observed	separatorTemplate
 argument	separatorTemplate	0	object	false
 argument	separatorTemplate	1	object	false
 argument	separatorTemplate	2	string	false

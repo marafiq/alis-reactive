@@ -1,23 +1,23 @@
 probe	1
-observed	added	2
+observed	added
 argument	added	0	object	false
-observed	adding	2
+observed	adding
 argument	adding	0	object	false
-observed	destroyed	4
+observed	destroyed
 argument	destroyed	0	object	true
-observed	dragged	3
+observed	dragged
 argument	dragged	0	object	false
-observed	dragging	33
+observed	dragging
 argument	dragging	0	object	false
-observed	onDragStart	3
+observed	onDragStart
 argument	onDragStart	0	object	false
-observed	removed	2
+observed	removed
 argument	removed	0	object	false
-observed	removing	2
+observed	removing
 argument	removing	0	object	false
-observed	selected	2
+observed	selected
 argument	selected	0	object	false
-observed	selecting	2
+observed	selecting
 argument	selecting	0	object	false
 member	@syncfusion/ej2-navigations	AddEventArgs	addedItems	property	false	false	false	array
 member	@syncfusion/ej2-navigations	AddEventArgs	cancel	property	true	false	false	boolean

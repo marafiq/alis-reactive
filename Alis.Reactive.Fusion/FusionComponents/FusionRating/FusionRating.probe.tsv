@@ -1,23 +1,23 @@
 probe	1
-observed	beforeItemRender	10
+observed	beforeItemRender
 argument	beforeItemRender	0	object	false
-observed	onItemHover	4
+observed	onItemHover
 argument	onItemHover	0	object	false
-observed	valueChanged	2
+observed	valueChanged
 argument	valueChanged	0	object	false
-observed	emptyTemplate	5
+observed	emptyTemplate
 argument	emptyTemplate	0	object	false
 argument	emptyTemplate	1	object	false
 argument	emptyTemplate	2	string	false
-observed	fullTemplate	2
+observed	fullTemplate
 argument	fullTemplate	0	object	false
 argument	fullTemplate	1	object	false
 argument	fullTemplate	2	string	false
-observed	labelTemplate	1
+observed	labelTemplate
 argument	labelTemplate	0	object	false
 argument	labelTemplate	1	object	false
 argument	labelTemplate	2	string	false
-observed	tooltipTemplate	1
+observed	tooltipTemplate
 argument	tooltipTemplate	0	object	false
 argument	tooltipTemplate	1	object	false
 argument	tooltipTemplate	2	string	false

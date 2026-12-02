@@ -1,11 +1,11 @@
 probe	1
-observed	beforeCreate	1
+observed	beforeCreate
 argument	beforeCreate	0	object	false
-observed	clicked	1
+observed	clicked
 argument	clicked	0	object	false
-observed	destroyed	1
+observed	destroyed
 argument	destroyed	0	object	false
-observed	keyDown	1
+observed	keyDown
 argument	keyDown	0	object	false
 member	@syncfusion/ej2-navigations	BeforeCreateArgs	enableCollision	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	BeforeCreateArgs	name	property	false	false	false	string

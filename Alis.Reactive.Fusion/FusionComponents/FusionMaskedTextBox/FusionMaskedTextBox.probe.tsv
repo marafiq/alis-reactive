@@ -1,17 +1,17 @@
 probe	1
-observed	blur	4
+observed	blur
 argument	blur	0	object	false
-observed	change	4
+observed	change
 argument	change	0	object	false
-observed	destroyed	2
+observed	destroyed
 argument	destroyed	0	object	false
-observed	focus	3
+observed	focus
 argument	focus	0	object	false
-observed	appendTemplate	1
+observed	appendTemplate
 argument	appendTemplate	1	object	false
 argument	appendTemplate	2	string	false
 argument	appendTemplate	3	element	false
-observed	prependTemplate	1
+observed	prependTemplate
 argument	prependTemplate	1	object	false
 argument	prependTemplate	2	string	false
 argument	prependTemplate	3	element	false

@@ -1,191 +1,190 @@
 probe	1
-observed	actionBegin	17
+observed	actionBegin
 argument	actionBegin	0	object	false
-observed	actionComplete	12
+observed	actionComplete
 argument	actionComplete	0	object	false
-observed	actionFailure	0
 unraised	actionFailure
-observed	batchAdd	1
+observed	batchAdd
 argument	batchAdd	0	object	false
-observed	batchCancel	1
+observed	batchCancel
 argument	batchCancel	0	object	false
-observed	batchDelete	1
+observed	batchDelete
 argument	batchDelete	0	object	false
-observed	beforeAutoFill	1
+observed	beforeAutoFill
 argument	beforeAutoFill	0	object	false
-observed	beforeBatchAdd	1
+observed	beforeBatchAdd
 argument	beforeBatchAdd	0	object	false
-observed	beforeBatchDelete	1
+observed	beforeBatchDelete
 argument	beforeBatchDelete	0	object	false
-observed	beforeBatchSave	1
+observed	beforeBatchSave
 argument	beforeBatchSave	0	object	false
-observed	beforeCopy	4
+observed	beforeCopy
 argument	beforeCopy	0	object	false
-observed	beforeCustomFilterOpen	1
+observed	beforeCustomFilterOpen
 argument	beforeCustomFilterOpen	0	object	false
-observed	beforeDataBound	26
+observed	beforeDataBound
 argument	beforeDataBound	0	object	false
-observed	beforeDetailTemplateDetach	1
+observed	beforeDetailTemplateDetach
 argument	beforeDetailTemplateDetach	0	array	false
-observed	beforeExcelExport	2
+observed	beforeExcelExport
 argument	beforeExcelExport	0	object	false
-observed	beforeOpenAdaptiveDialog	1
+observed	beforeOpenAdaptiveDialog
 argument	beforeOpenAdaptiveDialog	0	object	false
-observed	beforeOpenColumnChooser	1
+observed	beforeOpenColumnChooser
 argument	beforeOpenColumnChooser	0	object	false
-observed	beforePaste	2
+observed	beforePaste
 argument	beforePaste	0	object	false
-observed	beforePdfExport	1
+observed	beforePdfExport
 argument	beforePdfExport	0	object	false
-observed	beforePrint	1
+observed	beforePrint
 argument	beforePrint	0	object	false
-observed	beginEdit	3
+observed	beginEdit
 argument	beginEdit	0	object	false
-observed	cellDeselected	8
+observed	cellDeselected
 argument	cellDeselected	0	object	false
-observed	cellDeselecting	8
+observed	cellDeselecting
 argument	cellDeselecting	0	object	false
-observed	cellEdit	5
+observed	cellEdit
 argument	cellEdit	0	object	false
-observed	cellSave	3
+observed	cellSave
 argument	cellSave	0	object	false
-observed	cellSaved	4
+observed	cellSaved
 argument	cellSaved	0	object	false
-observed	cellSelected	10
+observed	cellSelected
 argument	cellSelected	0	object	false
-observed	cellSelecting	10
+observed	cellSelecting
 argument	cellSelecting	0	object	false
-observed	checkBoxChange	1
+observed	checkBoxChange
 argument	checkBoxChange	0	object	false
-observed	columnDataStateChange	1
+observed	columnDataStateChange
 argument	columnDataStateChange	0	object	false
-observed	columnDeselected	1
+observed	columnDeselected
 argument	columnDeselected	0	object	false
-observed	columnDeselecting	1
+observed	columnDeselecting
 argument	columnDeselecting	0	object	false
-observed	columnDrag	7
+observed	columnDrag
 argument	columnDrag	0	object	false
-observed	columnDragStart	1
+observed	columnDragStart
 argument	columnDragStart	0	object	false
-observed	columnDrop	1
+observed	columnDrop
 argument	columnDrop	0	object	false
-observed	columnMenuClick	1
+observed	columnMenuClick
 argument	columnMenuClick	0	object	false
-observed	columnMenuClose	1
+observed	columnMenuClose
 argument	columnMenuClose	0	object	false
-observed	columnMenuOpen	1
+observed	columnMenuOpen
 argument	columnMenuOpen	0	object	false
-observed	columnSelected	2
+observed	columnSelected
 argument	columnSelected	0	object	false
-observed	columnSelecting	2
+observed	columnSelecting
 argument	columnSelecting	0	object	false
-observed	commandClick	1
+observed	commandClick
 argument	commandClick	0	object	false
-observed	contextMenuClick	1
+observed	contextMenuClick
 argument	contextMenuClick	0	object	false
-observed	contextMenuClose	1
+observed	contextMenuClose
 argument	contextMenuClose	0	object	false
-observed	contextMenuOpen	1
+observed	contextMenuOpen
 argument	contextMenuOpen	0	object	false
-observed	dataBound	24
+observed	dataBound
 argument	dataBound	0	object	false
-observed	dataSourceChanged	1
+observed	dataSourceChanged
 argument	dataSourceChanged	0	object	false
-observed	dataStateChange	2
+observed	dataStateChange
 argument	dataStateChange	0	object	false
-observed	destroyed	2
+observed	destroyed
 argument	destroyed	0	object	false
-observed	detailCollapse	1
+observed	detailCollapse
 argument	detailCollapse	0	object	false
-observed	detailDataBound	2
+observed	detailDataBound
 argument	detailDataBound	0	object	false
-observed	detailExpand	3
+observed	detailExpand
 argument	detailExpand	0	object	false
-observed	excelAggregateQueryCellInfo	3
+observed	excelAggregateQueryCellInfo
 argument	excelAggregateQueryCellInfo	0	object	false
-observed	excelExportComplete	2
+observed	excelExportComplete
 argument	excelExportComplete	0	object	false
-observed	excelHeaderQueryCellInfo	7
+observed	excelHeaderQueryCellInfo
 argument	excelHeaderQueryCellInfo	0	object	false
-observed	excelQueryCellInfo	21
+observed	excelQueryCellInfo
 argument	excelQueryCellInfo	0	object	false
-observed	exportDetailDataBound	1
+observed	exportDetailDataBound
 argument	exportDetailDataBound	0	object	false
-observed	exportDetailTemplate	2
+observed	exportDetailTemplate
 argument	exportDetailTemplate	0	object	false
-observed	exportGroupCaption	4
+observed	exportGroupCaption
 argument	exportGroupCaption	0	object	false
-observed	headerCellInfo	89
+observed	headerCellInfo
 argument	headerCellInfo	0	object	false
-observed	isRowPinned	3
+observed	isRowPinned
 argument	isRowPinned	0	row	false
-observed	isRowSelectable	3
+observed	isRowSelectable
 argument	isRowSelectable	0	row	false
 argument	isRowSelectable	1	array	false
-observed	keyPressed	21
+observed	keyPressed
 argument	keyPressed	0	event:KeyboardEvent	false
-observed	lazyLoadGroupCollapse	1
+observed	lazyLoadGroupCollapse
 argument	lazyLoadGroupCollapse	0	object	false
-observed	lazyLoadGroupExpand	1
+observed	lazyLoadGroupExpand
 argument	lazyLoadGroupExpand	0	object	false
-observed	load	20
-observed	pdfAggregateQueryCellInfo	1
+observed	load
+observed	pdfAggregateQueryCellInfo
 argument	pdfAggregateQueryCellInfo	0	object	false
-observed	pdfExportComplete	1
+observed	pdfExportComplete
 argument	pdfExportComplete	0	object	false
-observed	pdfHeaderQueryCellInfo	3
+observed	pdfHeaderQueryCellInfo
 argument	pdfHeaderQueryCellInfo	0	object	false
-observed	pdfQueryCellInfo	9
+observed	pdfQueryCellInfo
 argument	pdfQueryCellInfo	0	object	false
-observed	printComplete	1
+observed	printComplete
 argument	printComplete	0	object	false
-observed	queryCellInfo	221
+observed	queryCellInfo
 argument	queryCellInfo	0	object	false
-observed	recordClick	23
+observed	recordClick
 argument	recordClick	0	object	false
-observed	recordDoubleClick	3
+observed	recordDoubleClick
 argument	recordDoubleClick	0	object	false
-observed	resizeStart	1
+observed	resizeStart
 argument	resizeStart	0	object	false
-observed	resizeStop	1
+observed	resizeStop
 argument	resizeStop	0	object	false
-observed	resizing	4
+observed	resizing
 argument	resizing	0	object	false
-observed	rowDataBound	53
+observed	rowDataBound
 argument	rowDataBound	0	object	false
-observed	rowDeselected	18
+observed	rowDeselected
 argument	rowDeselected	0	object	false
-observed	rowDeselecting	18
+observed	rowDeselecting
 argument	rowDeselecting	0	object	false
-observed	rowDrag	9
+observed	rowDrag
 argument	rowDrag	0	object	false
-observed	rowDragStart	1
+observed	rowDragStart
 argument	rowDragStart	0	object	false
-observed	rowDragStartHelper	1
+observed	rowDragStartHelper
 argument	rowDragStartHelper	0	object	false
-observed	rowDrop	1
+observed	rowDrop
 argument	rowDrop	0	object	false
-observed	rowSelected	20
+observed	rowSelected
 argument	rowSelected	0	object	false
-observed	rowSelecting	20
+observed	rowSelecting
 argument	rowSelecting	0	object	false
-observed	toolbarClick	10
+observed	toolbarClick
 argument	toolbarClick	0	object	false
-observed	detailTemplate	1
+observed	detailTemplate
 argument	detailTemplate	0	row	false
 argument	detailTemplate	1	object	false
 argument	detailTemplate	2	string	false
-observed	emptyRecordTemplate	1
+observed	emptyRecordTemplate
 argument	emptyRecordTemplate	0	rows	false
 argument	emptyRecordTemplate	1	object	false
 argument	emptyRecordTemplate	2	string	false
-observed	pagerTemplate	2
+observed	pagerTemplate
 argument	pagerTemplate	0	object	false
-observed	rowTemplate	2
+observed	rowTemplate
 argument	rowTemplate	0	object	false
 argument	rowTemplate	1	object	false
 argument	rowTemplate	2	string	false
-observed	toolbarTemplate	1
+observed	toolbarTemplate
 argument	toolbarTemplate	0	object	false
 argument	toolbarTemplate	1	object	false
 argument	toolbarTemplate	2	string	false

@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { describe } from "./describe.mjs";
+import { describe, licenseNotice } from "./describe.mjs";
 import { generate, listened } from "./generate.mjs";
 import { CONSTRUCT } from "./rules.mjs";
 import { unraisedProblems } from "./observed.mjs";
@@ -66,7 +66,7 @@ async function open(subset, scene) {
     window.probeRead = (name) => describe(window.probeInstance[name], 0, seeded, name);
     window.probeInstance.appendTo("#subject");
   }, { inject: scene.inject, global: config.root.global, generic: config.generic, options: scene.options, watched: subset.map((entry) => ({ name: entry.member.name, template: entry.template })), describeText: describe.toString() });
-  await page.evaluate(() => { for (const banner of document.querySelectorAll("body > div[style*='position: fixed']")) banner.remove(); });
+  await page.evaluate((noticeText) => { const notice = new Function("return " + noticeText)(); for (const child of [...document.body.children]) if (notice(child)) child.remove(); }, licenseNotice.toString());
   const settle = () => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   await settle();
   return { page, settle };
@@ -175,7 +175,7 @@ const targets = new Map();
 for (const entry of watched) {
   const raw = seen.filter((call) => call.name === entry.member.name);
   const calls = raw.map((call) => call.value);
-  rows.push(["observed", entry.member.name, calls.length].join("\t"));
+  if (calls.length > 0) rows.push(["observed", entry.member.name].join("\t"));
   const positions = Math.max(0, ...raw.map((call) => call.rest.length + 1));
   for (let position = 0; position < positions; position++) {
     const types = new Set(raw.map((call) => (position === 0 ? call.value : call.rest[position - 1])?.type ?? "undefined"));

@@ -46,6 +46,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A row that reads null and refuses a null write is read-only, like a value.
 - An EJ2 model object is read by its properties, never by EJ2's plumbing around them.
 - Two members of one class never share a C# name: the generator stops and names both.
+- The probe removes EJ2's license notice alone, never an element EJ2 renders, a fixed one among them.
 - A DOM element is a mirror of its DOM type holding only the closed list.
 - A member EJ2 types as a union of DOM elements is one mirror of HTMLElement holding the closed list.
 - A class name that clashes takes `Object`, then its EJ2 module, never a number.

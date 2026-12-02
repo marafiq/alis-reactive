@@ -1,5 +1,5 @@
 probe	1
-observed	change	2
+observed	change
 argument	change	0	object	false
 member	@syncfusion/ej2-buttons	ChangeEventArgs	checked	property	false	false	false	boolean
 member	@syncfusion/ej2-buttons	ChangeEventArgs	event	property	false	false	false	event:PointerEvent

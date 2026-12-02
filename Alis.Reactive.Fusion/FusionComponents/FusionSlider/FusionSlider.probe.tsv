@@ -1,13 +1,13 @@
 probe	1
-observed	change	2
+observed	change
 argument	change	0	object	false
-observed	changed	2
+observed	changed
 argument	changed	0	object	false
-observed	renderedTicks	1
+observed	renderedTicks
 argument	renderedTicks	0	object	false
-observed	renderingTicks	11
+observed	renderingTicks
 argument	renderingTicks	0	object	false
-observed	tooltipChange	4
+observed	tooltipChange
 argument	tooltipChange	0	object	false
 member	@syncfusion/ej2-inputs	SliderChangeEventArgs	action	property	false	false	false	string
 member	@syncfusion/ej2-inputs	SliderChangeEventArgs	isInteracted	property	false	false	false	boolean

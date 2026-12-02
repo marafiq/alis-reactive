@@ -1,19 +1,19 @@
 probe	1
-observed	beforeClose	4
+observed	beforeClose
 argument	beforeClose	0	object	false
-observed	beforeModeSwitch	4
+observed	beforeModeSwitch
 argument	beforeModeSwitch	0	object	false
-observed	beforeOpen	6
+observed	beforeOpen
 argument	beforeOpen	0	object	false
-observed	beforeTileRender	800
+observed	beforeTileRender
 argument	beforeTileRender	0	object	false
-observed	change	2
+observed	change
 argument	change	0	object	false
-observed	onModeSwitch	4
+observed	onModeSwitch
 argument	onModeSwitch	0	object	false
-observed	open	6
+observed	open
 argument	open	0	object	false
-observed	select	4
+observed	select
 argument	select	0	object	false
 member	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs	element	property	false	false	false	element

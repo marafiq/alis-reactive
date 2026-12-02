@@ -1,7 +1,7 @@
 probe	1
-observed	beforeChange	2
+observed	beforeChange
 argument	beforeChange	0	object	false
-observed	change	2
+observed	change
 argument	change	0	object	false
 member	@syncfusion/ej2-buttons	BeforeChangeEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-buttons	BeforeChangeEventArgs	checked	property	false	false	false	boolean

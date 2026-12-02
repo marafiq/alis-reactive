@@ -1,17 +1,17 @@
 probe	1
-observed	clicked	4
+observed	clicked
 argument	clicked	0	object	false
-observed	destroyed	1
+observed	destroyed
 argument	destroyed	0	object	false
-observed	expanded	4
+observed	expanded
 argument	expanded	0	object	false
-observed	expanding	4
+observed	expanding
 argument	expanding	0	object	false
-observed	headerTemplate	2
+observed	headerTemplate
 argument	headerTemplate	0	object	false
 argument	headerTemplate	1	object	false
 argument	headerTemplate	2	string	false
-observed	itemTemplate	1
+observed	itemTemplate
 argument	itemTemplate	0	row	false
 argument	itemTemplate	1	object	false
 argument	itemTemplate	2	string	false

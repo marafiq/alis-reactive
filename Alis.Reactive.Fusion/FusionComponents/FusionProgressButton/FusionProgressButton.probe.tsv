@@ -1,11 +1,10 @@
 probe	1
-observed	begin	3
+observed	begin
 argument	begin	0	object	false
-observed	end	2
+observed	end
 argument	end	0	object	false
-observed	fail	0
 unraised	fail
-observed	progress	227
+observed	progress
 argument	progress	0	object	false
 member	@syncfusion/ej2-splitbuttons	ProgressEventArgs	currentDuration	property	false	false	false	number
 member	@syncfusion/ej2-splitbuttons	ProgressEventArgs	name	property	false	false	false	string

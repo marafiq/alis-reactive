@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { describe } from "./describe.mjs";
+import { describe, licenseNotice } from "./describe.mjs";
 import { generate } from "./generate.mjs";
 import { readProbe, unraisedProblems } from "./observed.mjs";
 import { render } from "./render.mjs";
@@ -463,6 +463,12 @@ invariant("Two members of one class never share a C# name: the generator stops a
   const probe = (name) => "probe\t1\nargument\titemTemplate\t0\tobject\tfalse\nargument\titemTemplate\t2\tstring\tfalse\ntype\tapi\tGauge.itemTemplate\nmember\tapi\tGauge.itemTemplate\t" + name + "\tproperty\tfalse\tfalse\tfalse\tstring";
   assert.throws(() => gauge(build, probe("propName")), /ItemTemplateArgs would hold two members named PropName: public ReadOnly<string> PropName => Argument<string>\(2\);/);
   assert.deepEqual(lines(gauge(build, probe("label"))).slice(2), ["public ReadOnly<string> PropName => Argument<string>(2);", "public ReadOnly<TRow> Data<TRow>() => Argument<TRow>(0);", "public Property<string> Label => Property<string>();"]);
+});
+
+invariant("The probe removes EJ2's license notice alone, never an element EJ2 renders, a fixed one among them.", () => {
+  const div = (zIndex, attributes, child) => ({ tagName: "DIV", style: { zIndex, position: "fixed" }, attributes: { length: attributes }, firstElementChild: child });
+  assert.deepEqual([licenseNotice(div("999999999", 1, null)), licenseNotice(div("", 0, { style: { zIndex: "99999" } }))], [true, true]);
+  assert.deepEqual([licenseNotice(div("1000000000", 2, null)), licenseNotice(div("", 1, null)), licenseNotice({ ...div("999999999", 1, null), tagName: "SPAN" })], [false, false, false]);
 });
 
 invariant("A DOM element is a mirror of its DOM type holding only the closed list.", () => {
