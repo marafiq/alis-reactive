@@ -1,22 +1,22 @@
 # Handoff
 
-Written at `date`: Wed Dec  2 02:59:08 EST 2026
+Written at `date`: Wed Dec  2 04:19:44 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
-note: open: 49, each in the notes block below
+note: open: 50, each in the notes block below
 note: closed 2026-11-25 | direction | the queue of this file | RowContainers | "1 seems more aligned, but make sure that : its follow-up RowContainers landed
-unit: landed (112): BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NpmAudit, OnboardingDecisions, OnboardingForms, OnboardingJudge, OnboardingRaise, OnboardingTools, EventTrusted, OneDoor, Operators, QueueReach, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDatePickerWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
+unit: landed (113): BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NpmAudit, OnboardingDecisions, OnboardingForms, OnboardingJudge, OnboardingRaise, OnboardingTools, EventTrusted, OneDoor, Operators, QueueReach, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDatePickerWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SkillStable, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
 unit: unbriefed (20): NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, TanStackCharts, TanStackTable
 unit: returned (6): FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: building (3): MoveInOwners, OnboardBatch1, FusionSwitchLunaExperiment
 unit: ready (3): FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-lane: pushed at f2b9fa2cf on feature/rewrite: equal to the remote
+lane: pushed at 55bbb25a4 on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at f2b9fa2cf
+ci: unread at 55bbb25a4
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
@@ -26,19 +26,19 @@ file: over CLAUDE.md: holds 201 lines, its limit 200
   goes to: gone
 file: over .claude/rules/process.md: holds 154 lines, its limit 150
 file: over spec/CLAUDE.md: holds 2171 lines, its limit 150
-file: over HANDOFF.md: holds 169 lines, its limit 150
+file: over HANDOFF.md: holds 170 lines, its limit 150
 file: over tests/Alis.Reactive.Conformance.App/CLAUDE.md: holds 201 lines, its limit 150
 file: over tests/Alis.Reactive.Conformance.PlaywrightTests/CLAUDE.md: holds 237 lines, its limit 150
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: f2b9fa2cf Mirror isTrusted on every DOM event, since four promises tell a person's click from a script's by it
-- Full check: spec check at f2b9fa2cf: 40 of 40 checks pass
-- .work/last-run.txt: 20261202-024151-1636 f2b9fa2cf
+- HEAD: 55bbb25a4 Stabilize the onboarding skill on every family the sweep of all 51 slices found
+- Full check: spec check at 55bbb25a4: 40 of 40 checks pass
+- .work/last-run.txt: 20261202-035845-34566 55bbb25a4
 
 ## Landed since the commit before the last spec: STATE commit
-f2b9fa2cf Mirror isTrusted on every DOM event, since four promises tell a person's click from a script's by it
-c6833e0fc spec: STATE and handoff at 7d9aa9808
+55bbb25a4 Stabilize the onboarding skill on every family the sweep of all 51 slices found
+70b20dae1 spec: STATE and handoff at f2b9fa2cf
 
 ## Open
 open: 9 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
@@ -50,6 +50,7 @@ spec/CLAUDE.md:557: - The owner, 2026-12-01 (verbatim in `spec/NOTES.md`), answe
 
 ## The owner's notes that are open: date | kind | home | follow-up | the owner's words
 <!-- notes -->
+- 2026-12-02 | direction | the queue of this file | queue | "lets not worry about if it pass on isolated run the browsers is tricky"
 - 2026-12-02 | correction | .claude/skills/onboard-component, every family the sweep finds when every page compiles against all 51 generated slices, fixed in one skill unit with a test each | the unit that stabilizes the skill | "i am asking you again, please stablize skill."
 - 2026-12-02 | correction | .claude/skills/onboard-component, each EJ2 type form the framework carries, decided by the census | the unit that closes every EJ2 type form (7d9aa9808, landed) | "yes, why ur skill still got it worng, i need you be inhigh confidence dude, skill is production code, repated it manytimes"
 - 2026-12-02 | correction | .claude/skills/onboard-component, the framework's features mapped onto each EJ2 type form up front | the unit that closes every EJ2 type form (7d9aa9808, landed) | "but you knew framework feature exactly spelled out like after i forced your write clearly."
