@@ -1,22 +1,22 @@
 # Handoff
 
-Written at `date`: Wed Dec  2 13:45:35 EST 2026
+Written at `date`: Wed Dec  2 14:49:08 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
-note: open: 51, each in the notes block below
+note: open: 53, each in the notes block below
 note: closed 2026-11-25 | direction | the queue of this file | RowContainers | "1 seems more aligned, but make sure that : its follow-up RowContainers landed
-unit: landed (120): BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NpmAudit, OnboardBatch1, OnboardBatch2, OnboardBatch3, OnboardBatch4, OnboardBatch5, OnboardingDecisions, OnboardingForms, OnboardingJudge, OnboardingRaise, OnboardingTools, EventTrusted, OneDoor, Operators, QueueReach, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDatePickerWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SkillChildModel, SkillLicenseNotice, SkillStable, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
+unit: landed (121): BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NpmAudit, OnboardBatch1, OnboardBatch2, OnboardBatch3, OnboardBatch4, OnboardBatch5, OnboardingDecisions, OnboardingForms, OnboardingJudge, OnboardingRaise, OnboardingTools, EventTrusted, OneDoor, Operators, QueueReach, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDatePickerWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SkillChildModel, SkillModelInstance, SkillLicenseNotice, SkillStable, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
 unit: unbriefed (20): NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, TanStackCharts, TanStackTable
 unit: returned (6): FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
 unit: ready (3): FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-lane: pushed at 3eb09399c on feature/rewrite: equal to the remote
+lane: pushed at f1a3d9321 on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at 3eb09399c
+ci: unread at f1a3d9321
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
@@ -26,10 +26,10 @@ file: over CLAUDE.md: holds 201 lines, its limit 200
   goes to: gone
 file: over .claude/rules/process.md: holds 154 lines, its limit 150
 file: over spec/CLAUDE.md: holds 2171 lines, its limit 150
-file: over HANDOFF.md: holds 176 lines, its limit 150
+file: over HANDOFF.md: holds 178 lines, its limit 150
 file: over tests/Alis.Reactive.Conformance.App/CLAUDE.md: holds 201 lines, its limit 150
 file: over tests/Alis.Reactive.Conformance.PlaywrightTests/CLAUDE.md: holds 237 lines, its limit 150
-machine: review due : 15 units have landed since .claude/rules/process.md last changed
+machine: review due : 16 units have landed since .claude/rules/process.md last changed
   leaves by: a unit that changes this file, the lead's without waiting for the owner, the framework's quality bar never lowered
   read first: the units sent back, the kinds of mistake that grew, the states no unit met
   exit line: "landed"
@@ -37,13 +37,13 @@ machine: review due : 15 units have landed since .claude/rules/process.md last c
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: 3eb09399c Onboard Menu, ContextMenu, Dialog, Tooltip, Carousel and Stepper fresh from EJ2's types and the probe
-- Full check: spec check at 3eb09399c: 40 of 40 checks pass
-- .work/last-run.txt: 20261202-132846-4977 3eb09399c
+- HEAD: f1a3d9321 Read an EJ2 component instance by its properties in the probe, as C1 states
+- Full check: spec check at f1a3d9321: 40 of 40 checks pass
+- .work/last-run.txt: 20261202-143233-23623 f1a3d9321
 
 ## Landed since the commit before the last spec: STATE commit
-3eb09399c Onboard Menu, ContextMenu, Dialog, Tooltip, Carousel and Stepper fresh from EJ2's types and the probe
-799ef3a88 spec: STATE and handoff at 88f3873e4
+f1a3d9321 Read an EJ2 component instance by its properties in the probe, as C1 states
+0afc48187 spec: STATE and handoff at 3eb09399c
 
 ## Open
 open: 9 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
@@ -55,6 +55,8 @@ spec/CLAUDE.md:557: - The owner, 2026-12-01 (verbatim in `spec/NOTES.md`), answe
 
 ## The owner's notes that are open: date | kind | home | follow-up | the owner's words
 <!-- notes -->
+- 2026-12-02 | correction | .claude/skills/onboard-component, the skill called stable only when one command probes and generates every slice and prints how many of 51 pass, its second run changing no file | the all-slices runner unit | "again, this is emergency response, you have not considered anything when responding. we agreed that we will not repeat past mistakes, and yet here we are"
+- 2026-12-02 | decision | spec/CLAUDE.md, Fusion: a new Syncfusion version regenerates every slice and consumers update, with no previous version supported; a lean skill over one tool, one deliberate script per component | the all-slices runner unit | "If a delibrate script is required per component then we keep skill lean, and write a proper tool that has vertical slice script for each component, and shared determistic way to determine where it needs to be. Then run anytime for all components of fusion, it will onboard. 2nd goal, if ran on diff version of fusion, it will re-generate all vertical slices, and consumers will be forced to udpate, no prvious version support is the decision(mine)."
 - 2026-12-02 | decision | .claude/skills/onboard-component, the probe reads an EJ2 model object by its properties and the generator stops on two members of one class with one C# name | the skill unit ChildModel | "Fix the cause (Recommended)", to the DropDownButton itemTemplate gap batch 3 found
 - 2026-12-02 | direction | the queue of this file | queue | "lets not worry about if it pass on isolated run the browsers is tricky"
 - 2026-12-02 | correction | .claude/skills/onboard-component, every family the sweep finds when every page compiles against all 51 generated slices, fixed in one skill unit with a test each | the unit that stabilizes the skill | "i am asking you again, please stablize skill."
