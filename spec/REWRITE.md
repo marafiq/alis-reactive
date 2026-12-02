@@ -38,7 +38,7 @@ the world contract alone and meets the app only through the browser. A module te
 public surface alone. Inside a project a slice uses only the rows before its own (2.3), and a module's folder has one
 name in every tree (2.2). Section 2.1 is this tree in full.
 
-- **Six packages, one version.** AlisReactive (the core, its analyzers inside), AlisReactive.Native,
+- **Seven packages, one version.** AlisReactive (the core, its analyzers inside), AlisReactive.Native, AlisReactive.NativeWebComponents,
   AlisReactive.Fusion and AlisReactive.OpenTelemetry, the trace sink a page registers (N20.2), ship code;
   AlisReactive.DesignSystem and AlisReactive.NativeTagHelpers ship empty, so their ids stay, and nothing in the tree is
   kept for them. Main's AlisReactive.FluentValidator is not packed: the core's validation carries its doors (M8.F1;
@@ -140,6 +140,7 @@ Alis.Reactive.Assets/                 NoTargets, not packed: the core's browser 
 Alis.Reactive.Analyzers/              netstandard2.0, packed inside AlisReactive
   <Module>/                           the rules that enforce that module's lines, its generators and build files
   Analyzers/                          module 20's own rules, ALIS009 to ALIS013
+Alis.Reactive.NativeWebComponents/    net48;net10.0, typed UI SDK builders and declarations; spec/NativeWebComponents/module.md
 Alis.Reactive.Native/                 net48;net10.0, PackageId AlisReactive.Native, on the core alone
   SliceTree.txt PublicAPI/ native.ts
   NativeComponents/ NativeComponents/<Slice>/ NativeAppLevelObjects/<Slice>/   declaration, render helper, its .ts
@@ -206,7 +207,7 @@ spec/                                         the design source: BRIEF.md, REWRI
 Beside the tree the repository keeps `.claude/settings.json`, `.claude/hooks/protect-generated.mjs`, `.claude/hooks/refuse-known-traps.mjs`,
 `.claude/rules/analyzers.md`, `.claude/rules/csharp.md`, `.claude/rules/docs.md`, `.claude/rules/tests.md`,
 `.claude/rules/views.md`, `.claude/rules/process.md`,
-`.claude/skills/onboard-component`, `.claude/skills/prove-behavior`, `.claude/skills/build-a-screen`, `.claude/skills/delegate`, `.claude/agents/builder.md`,
+`.claude/skills/onboard-component`, `.claude/skills/onboard-native-web-components`, `.claude/skills/prove-behavior`, `.claude/skills/build-a-screen`, `.claude/skills/delegate`, `.claude/agents/builder.md`,
 `.claude/agents/designer.md`, `.claude/agents/page-writer.md` and `.claude/agents/pragmatic-architect.md`, which
 the cut rewrites for the new tree, and `.github/actions`, `.github/dependabot.yml` and `.github/release.yml`. Each project
 holds a CLAUDE.md of its own: its standard, its command and what it refuses.
@@ -490,9 +491,10 @@ actions its tests will observe. A change to an async lane is a spec change first
 | Playwright | Microsoft.Playwright 1.64.1, CI's image `mcr.microsoft.com/playwright/dotnet:v1.64.1-noble` by digest | every browser test and probe |
 | Java, TLC | OpenJDK 27.0.1, tla2tools v1.7.4 (TLC 2.19) by SHA-256 in `spec/tools/tla2tools.lock` | model checking; v1.8.0 is a prerelease |
 | Python | 3.15.2, standard library | `spec/tools/check.py`, and `spec/tools/landings.py`, which prints where the spec lands each test |
+| UI SDK | @ui-sdk/web 0.1.0-beta.23 and @ui-sdk/core 0.1.0-beta.23 | NativeWebComponents contracts and browser registration, restored from the npm lockfile |
 | Syncfusion | 33.1.47: Syncfusion.EJ2.AspNet.Core on net10, Syncfusion.EJ2.MVC5 on net48, @syncfusion/ej2, together | `node scripts/pin-syncfusion.mjs <version>` moves both; the owner's hold (the latest is 35.1.43) |
 | Actions | by SHA with Dependabot's version comment | CI |
-| The framework's own packages | AlisReactive and the five beside it in section 2.9 (AlisReactive.Native, AlisReactive.Fusion, AlisReactive.OpenTelemetry, AlisReactive.DesignSystem and AlisReactive.NativeTagHelpers), at the version the run packs from the source: 0.0.0-playwright.<UTC> under the runner, 0.0.0-delivery.<UTC> under delivery.sh, else PACKAGE_VERSION | what a fresh app restores, from nupkgs/ alone, so it runs the packages the source builds and never a registry's |
+| The framework's own packages | AlisReactive and the six beside it in section 2.9 (AlisReactive.Native, AlisReactive.NativeWebComponents, AlisReactive.Fusion, AlisReactive.OpenTelemetry, AlisReactive.DesignSystem and AlisReactive.NativeTagHelpers), at the version the run packs from the source: 0.0.0-playwright.<UTC> under the runner, 0.0.0-delivery.<UTC> under delivery.sh, else PACKAGE_VERSION | what a fresh app restores, from nupkgs/ alone, so it runs the packages the source builds and never a registry's |
 
 A pin is the latest stable version of its package or tool on the day its unit lands it (the owner, 2026-11-11), looked
 up at its own registry and proven by a restore or an install and a run. A pin below the latest names what holds it in
@@ -559,7 +561,7 @@ below, the result line and the leftover-server check), with `scripts/list-tests.
 and `scripts/playwright-result.mjs`, which list the built tests, select a run's cases and read its result;
 `scripts/playwright-windows.ps1` launches IIS Express for an MVC 5 selection and checks the servers the Windows run started;
 `scripts/test.sh` (both, its browser leg every test or, with `--through`, the tests landed through a unit); `scripts/build.sh`,
-`scripts/run.sh`, `scripts/pack.sh` (the six packages at one version, each read back from its nuspec),
+`scripts/run.sh`, `scripts/pack.sh` (the seven packages at one version, each read back from its nuspec),
 `scripts/delivery.sh` (`scripts/pack.sh` at a version of its own, then WhenAConsumerAppIsBuilt over the small apps its
 cases write on those packs and the fresh net10 app, then the browser tests under consumerNet10 on that app),
 `scripts/doctor.sh` (every pin against what the machine runs: the SDK, Node,
@@ -646,6 +648,7 @@ and `--measure-parallelism` the count of tests a run takes at once (2.8).
 | AlisReactive | net48, net10.0 | the ALIS analyzers and the validator generator, packed from the analyzer project's own output path | `build/net48` and `buildTransitive/net48` copy the browser files; `Vendors/` holds the vendor contract target, opt-in | `alis-reactive.js`; `alis-reactive-hub.js` on net10 | net48: System.Text.Json 10.0.15, Microsoft.Extensions.DependencyInjection.Abstractions 10.0.15, System.Diagnostics.DiagnosticSource 10.0.15 (D20.8), Microsoft.AspNet.Mvc 5.3.0; net10: the framework reference |
 | AlisReactive.Native | net48, net10.0 | none | `build/net48` and `buildTransitive/net48` copy | `alis-reactive-native.js` | AlisReactive at the same version, exactly |
 | AlisReactive.Fusion | net48, net10.0 | none | `build/net48` and `buildTransitive/net48` copy | `alis-reactive-fusion.js`, `alis-reactive-fusion-templates.js` | AlisReactive at the same version, exactly; Syncfusion.EJ2.AspNet.Core [33.1.47] on net10, Syncfusion.EJ2.MVC5 [33.1.47] on net48 |
+| AlisReactive.NativeWebComponents | net48, net10.0 | none | `build/net48` and `buildTransitive/net48` copy | `alis-reactive-native-web-components.js` | AlisReactive at the same version, exactly |
 | AlisReactive.OpenTelemetry | net48, net10.0 | none | `build/net48` and `buildTransitive/net48` copy | `alis-reactive-opentelemetry.js`, its bundle holding 2.7's OpenTelemetry pins | AlisReactive at the same version, exactly |
 | AlisReactive.DesignSystem | `lib/net48/_._`, `lib/net10.0/_._` | none | none | none | none |
 | AlisReactive.NativeTagHelpers | `lib/net10.0/_._` | none | none | none | none |
@@ -1400,7 +1403,7 @@ Features: M9.F1, M9.F2
 ### U22. Rendering and delivery
 Features: M19.F1
 
-The last core row whole, with the six packages packed, the delivery tests green on both fresh apps and the twin
+The last core row whole, with the seven packages packed, the delivery tests green on both fresh apps and the twin
 built. README.md, every package's readme, holds what a fresh app of section 2.9 does on each host, a net48 app's move
 to PackageReference among it; its first code example lands with the architecture test that holds each example to a
 view a browser test runs (`.claude/rules/docs.md`).

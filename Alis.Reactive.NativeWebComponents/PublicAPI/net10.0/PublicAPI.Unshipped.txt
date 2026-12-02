@@ -1,0 +1,101 @@
+#nullable enable
+Alis.Reactive.NativeWebComponents.Components.NativeWebChange<TValue>
+Alis.Reactive.NativeWebComponents.Components.NativeWebChange<TValue>.Detail.get -> Alis.Reactive.NativeWebComponents.Components.NativeWebChangeDetail<TValue>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebChange<TValue>.NativeWebChange() -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebChangeDetail<TValue>
+Alis.Reactive.NativeWebComponents.Components.NativeWebChangeDetail<TValue>.NativeWebChangeDetail() -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebChangeDetail<TValue>.Value.get -> Alis.Reactive.Declarations.ReadOnly<TValue>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebInput
+Alis.Reactive.NativeWebComponents.Components.NativeWebInput.NativeWebInput() -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebInput.Value.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebInput.ValueChange.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.NativeWebComponents.Components.NativeWebChange<string!>!>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebInputBuilder
+Alis.Reactive.NativeWebComponents.Components.NativeWebInputBuilder.Placeholder(string! text) -> Alis.Reactive.NativeWebComponents.Components.NativeWebInputBuilder!
+Alis.Reactive.NativeWebComponents.Components.NativeWebInputHtml
+Alis.Reactive.NativeWebComponents.Components.NativeWebInputRender
+Alis.Reactive.NativeWebComponents.Components.NativeWebPagination
+Alis.Reactive.NativeWebComponents.Components.NativeWebPagination.NativeWebPagination() -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebPagination.Page.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebPagination.PageChange.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.NativeWebComponents.Components.NativeWebChange<int>!>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebPaginationRender
+Alis.Reactive.NativeWebComponents.Components.NativeWebRemoteSelect
+Alis.Reactive.NativeWebComponents.Components.NativeWebRemoteSelect.NativeWebRemoteSelect() -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebRemoteSelect.Value.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebRemoteSelect.ValueChange.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.NativeWebComponents.Components.NativeWebChange<string?>!>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelect
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelect.Disabled.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelect.Items.get -> Alis.Reactive.Declarations.Property<string![]!>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelect.NativeWebSelect() -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelect.Value.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelect.ValueChange.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.NativeWebComponents.Components.NativeWebChange<string?>!>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectBuilder<TModel>
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectBuilder<TModel>.Pages<TQuery>(string! url, System.Linq.Expressions.Expression<System.Func<TQuery, string!>!>! query, System.Linq.Expressions.Expression<System.Func<TQuery, int>!>! offset, string! searchLabel, string! placeholder, string? selectedLabel = null) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.NativeWebComponents.Components.NativeWebRemoteSelect!, TModel>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectBuilder<TModel>.Virtualize(System.Action<Alis.Reactive.NativeWebComponents.Components.NativeWebSelectWindowBuilder!>! configure) -> Alis.Reactive.NativeWebComponents.Components.NativeWebSelectBuilder<TModel>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption.<Clone>$() -> Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption.Deconstruct(out string! Value, out string! Label) -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption.Equals(Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption? other) -> bool
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption.Label.get -> string!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption.Label.init -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption.NativeWebSelectOption(string! Value, string! Label) -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption.Value.get -> string!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption.Value.init -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage.<Clone>$() -> Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage.Deconstruct(out Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption![]! Items, out bool HasMore) -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage.Equals(Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage? other) -> bool
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage.HasMore.get -> bool
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage.HasMore.init -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage.Items.get -> Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption![]!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage.Items.init -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage.NativeWebSelectPage(Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption![]! Items, bool HasMore) -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectRender
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectWindowBuilder
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectWindowBuilder.Overscan(int rows) -> Alis.Reactive.NativeWebComponents.Components.NativeWebSelectWindowBuilder!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectWindowBuilder.RowHeight(int pixels) -> Alis.Reactive.NativeWebComponents.Components.NativeWebSelectWindowBuilder!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSelectWindowBuilder.ViewportRows(int rows) -> Alis.Reactive.NativeWebComponents.Components.NativeWebSelectWindowBuilder!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSwitch
+Alis.Reactive.NativeWebComponents.Components.NativeWebSwitch.Checked.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSwitch.CheckedChange.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.NativeWebComponents.Components.NativeWebChange<bool>!>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebSwitch.NativeWebSwitch() -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebSwitchRender
+Alis.Reactive.NativeWebComponents.Components.NativeWebTextArea
+Alis.Reactive.NativeWebComponents.Components.NativeWebTextArea.NativeWebTextArea() -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebTextArea.Value.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebTextArea.ValueChange.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.NativeWebComponents.Components.NativeWebChange<string!>!>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebTextAreaBuilder
+Alis.Reactive.NativeWebComponents.Components.NativeWebTextAreaBuilder.AutoResize(bool enabled = true) -> Alis.Reactive.NativeWebComponents.Components.NativeWebTextAreaBuilder!
+Alis.Reactive.NativeWebComponents.Components.NativeWebTextAreaBuilder.Placeholder(string! text) -> Alis.Reactive.NativeWebComponents.Components.NativeWebTextAreaBuilder!
+Alis.Reactive.NativeWebComponents.Components.NativeWebTextAreaHtml
+Alis.Reactive.NativeWebComponents.Components.NativeWebTextAreaRender
+Alis.Reactive.NativeWebComponents.Components.NativeWebToggle
+Alis.Reactive.NativeWebComponents.Components.NativeWebToggle.NativeWebToggle() -> void
+Alis.Reactive.NativeWebComponents.Components.NativeWebToggle.Pressed.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebToggle.PressedChange.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.NativeWebComponents.Components.NativeWebChange<bool>!>!
+Alis.Reactive.NativeWebComponents.Components.NativeWebToggleRender
+override Alis.Reactive.NativeWebComponents.Components.NativeWebInput.Vendor.get -> Alis.Reactive.Vendors.ComponentVendor!
+override Alis.Reactive.NativeWebComponents.Components.NativeWebPagination.Vendor.get -> Alis.Reactive.Vendors.ComponentVendor!
+override Alis.Reactive.NativeWebComponents.Components.NativeWebRemoteSelect.Vendor.get -> Alis.Reactive.Vendors.ComponentVendor!
+override Alis.Reactive.NativeWebComponents.Components.NativeWebSelect.Vendor.get -> Alis.Reactive.Vendors.ComponentVendor!
+override Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption.Equals(object? obj) -> bool
+override Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption.GetHashCode() -> int
+override Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption.ToString() -> string!
+override Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage.Equals(object? obj) -> bool
+override Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage.GetHashCode() -> int
+override Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage.ToString() -> string!
+override Alis.Reactive.NativeWebComponents.Components.NativeWebSwitch.Vendor.get -> Alis.Reactive.Vendors.ComponentVendor!
+override Alis.Reactive.NativeWebComponents.Components.NativeWebTextArea.Vendor.get -> Alis.Reactive.Vendors.ComponentVendor!
+override Alis.Reactive.NativeWebComponents.Components.NativeWebToggle.Vendor.get -> Alis.Reactive.Vendors.ComponentVendor!
+static Alis.Reactive.NativeWebComponents.Components.NativeWebInputHtml.NativeWebInput<TModel>(this Alis.Reactive.RenderingAndDelivery.InputField<TModel, string?>! field, string! label, System.Action<Alis.Reactive.NativeWebComponents.Components.NativeWebInputBuilder!>? configure = null) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.NativeWebComponents.Components.NativeWebInput!, TModel>!
+static Alis.Reactive.NativeWebComponents.Components.NativeWebInputRender.NativeWebInputFor<TModel>(this Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, System.Linq.Expressions.Expression<System.Func<TModel, string?>!>! member, string! label, System.Action<Alis.Reactive.NativeWebComponents.Components.NativeWebInputBuilder!>? configure = null) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.NativeWebComponents.Components.NativeWebInput!, TModel>!
+static Alis.Reactive.NativeWebComponents.Components.NativeWebPaginationRender.NativeWebPagination<TModel>(this Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! id, int pageCount, string! label) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.NativeWebComponents.Components.NativeWebPagination!, TModel>!
+static Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption.operator !=(Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption? left, Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption? right) -> bool
+static Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption.operator ==(Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption? left, Alis.Reactive.NativeWebComponents.Components.NativeWebSelectOption? right) -> bool
+static Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage.operator !=(Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage? left, Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage? right) -> bool
+static Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage.operator ==(Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage? left, Alis.Reactive.NativeWebComponents.Components.NativeWebSelectPage? right) -> bool
+static Alis.Reactive.NativeWebComponents.Components.NativeWebSelectRender.NativeWebSelect<TModel>(this Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! id, string! label, string! placeholder, bool disabled = false) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.NativeWebComponents.Components.NativeWebSelect!, TModel>!
+static Alis.Reactive.NativeWebComponents.Components.NativeWebSelectRender.NativeWebSelectFor<TModel>(this Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, System.Linq.Expressions.Expression<System.Func<TModel, string?>!>! member, string! label) -> Alis.Reactive.NativeWebComponents.Components.NativeWebSelectBuilder<TModel>!
+static Alis.Reactive.NativeWebComponents.Components.NativeWebSwitchRender.NativeWebSwitch<TModel>(this Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! id, string! label) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.NativeWebComponents.Components.NativeWebSwitch!, TModel>!
+static Alis.Reactive.NativeWebComponents.Components.NativeWebTextAreaHtml.NativeWebTextArea<TModel>(this Alis.Reactive.RenderingAndDelivery.InputField<TModel, string?>! field, string! label, System.Action<Alis.Reactive.NativeWebComponents.Components.NativeWebTextAreaBuilder!>? configure = null) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.NativeWebComponents.Components.NativeWebTextArea!, TModel>!
+static Alis.Reactive.NativeWebComponents.Components.NativeWebTextAreaRender.NativeWebTextAreaFor<TModel>(this Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, System.Linq.Expressions.Expression<System.Func<TModel, string?>!>! member, string! label, System.Action<Alis.Reactive.NativeWebComponents.Components.NativeWebTextAreaBuilder!>? configure = null) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.NativeWebComponents.Components.NativeWebTextArea!, TModel>!
+static Alis.Reactive.NativeWebComponents.Components.NativeWebToggleRender.NativeWebToggle<TModel>(this Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! id, string! label) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.NativeWebComponents.Components.NativeWebToggle!, TModel>!

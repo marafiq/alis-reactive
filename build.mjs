@@ -52,6 +52,15 @@ await build({
 });
 
 await build({
+  entryPoints: ["Alis.Reactive.NativeWebComponents/components.ts"],
+  outfile: "Alis.Reactive.NativeWebComponents/wwwroot/js/alis-reactive-native-web-components.js",
+  bundle: true,
+  format: "iife",
+  target: "es2022",
+  logLevel: "info",
+});
+
+await build({
   entryPoints: ["Alis.Reactive.Fusion/fusion.ts"],
   outfile: "Alis.Reactive.Fusion/wwwroot/js/alis-reactive-fusion.js",
   bundle: true,

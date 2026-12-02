@@ -11,7 +11,7 @@ public class WhenAPackageShips
     private const string SliceTree = "AlisSliceTree";
     private const string Condition = "Condition";
 
-    private static readonly string[] ShippedPackages = ["Alis.Reactive", "Alis.Reactive.Fusion", "Alis.Reactive.Native", "Alis.Reactive.OpenTelemetry"];
+    private static readonly string[] ShippedPackages = ["Alis.Reactive", "Alis.Reactive.Fusion", "Alis.Reactive.Native", "Alis.Reactive.NativeWebComponents", "Alis.Reactive.OpenTelemetry"];
 
     private static readonly string[] AWard = ["Wards/PublicAPI/net10.0/PublicAPI.Unshipped.txt", "Wards/SliceTree.txt", "Wards/Wards.csproj"];
 

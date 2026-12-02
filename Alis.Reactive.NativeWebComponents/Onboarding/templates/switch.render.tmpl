@@ -1,0 +1,4 @@
+    /// <summary>Renders a switch with an accessible name.</summary>
+    public static Rendered<NativeWebSwitch, TModel> NativeWebSwitch<TModel>(this __HELPER__<TModel> html,
+        ReactivePlan<TModel> plan, string id, string label)
+        => plan.Render<NativeWebSwitch>(id, FieldMarkup.Html($"<ui-switch id=\"{Encode(id)}\" aria-label=\"{Encode(label)}\"><ui-switch-thumb></ui-switch-thumb></ui-switch>"));

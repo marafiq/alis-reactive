@@ -78,6 +78,12 @@ node node_modules/vitest/vitest.mjs run
 step "the onboarding tool's rules and every onboarded Fusion slice"
 node --test Alis.Reactive.Fusion/Onboarding/*.test.ts
 
+step "the NativeWebComponents generator, typed contracts and generated builders"
+node node_modules/typescript/bin/tsc -p Alis.Reactive.NativeWebComponents/Onboarding
+node node_modules/eslint/bin/eslint.js Alis.Reactive.NativeWebComponents --max-warnings 0
+node --test Alis.Reactive.NativeWebComponents/Onboarding/*.test.ts
+node Alis.Reactive.NativeWebComponents/Onboarding/onboard.ts check
+
 step "the browser bundle"
 node build.mjs
 

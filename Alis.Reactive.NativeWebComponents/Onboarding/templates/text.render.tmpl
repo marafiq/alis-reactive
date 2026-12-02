@@ -1,0 +1,4 @@
+    /// <summary>Renders a __NOUN__ for the model member with its accessible label.</summary>
+    public static Rendered<__TYPE__, TModel> __TYPE__For<TModel>(this __HELPER__<TModel> html,
+        ReactivePlan<TModel> plan, Expression<Func<TModel, string?>> member, string label, Action<__TYPE__Builder>? configure = null)
+        => html.InputField(plan, member).__TYPE__(label, configure);

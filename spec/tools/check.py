@@ -2473,7 +2473,10 @@ PACKAGE_COUNT = re.compile(r"\*\*(\w+) packages, one version\.\*\*")
 PACKED_COUNT = re.compile(r"the (\w+) packages packed")
 COUNT_WORDS = {"four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
 PACKAGE_RETIRED = {"Alis.Reactive.FluentValidator": ("CLAUDE.md", "if not needed remove it that is better")}
-PACKAGE_ADDED = {"Alis.Reactive.OpenTelemetry": ("Tracing/module.md", "The default: the package `Alis.Reactive.OpenTelemetry`")}
+PACKAGE_ADDED = {
+    "Alis.Reactive.OpenTelemetry": ("Tracing/module.md", "The default: the package `Alis.Reactive.OpenTelemetry`"),
+    "Alis.Reactive.NativeWebComponents": ("NativeWebComponents/module.md", "This package ships as AlisReactive.NativeWebComponents."),
+}
 DECIDED_REFERENCES = {
     "System.Text.Json": ("CLAUDE.md", "set beside System.Text.Json's 10.0.12"),
     "Microsoft.Extensions.DependencyInjection.Abstractions": ("CLAUDE.md", "the DI abstractions take one exact version per target framework"),

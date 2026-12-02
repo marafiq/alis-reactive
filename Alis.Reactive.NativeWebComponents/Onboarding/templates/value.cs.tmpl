@@ -1,0 +1,15 @@
+using Alis.Reactive.Declarations;
+using Alis.Reactive.Vendors;
+
+namespace Alis.Reactive.NativeWebComponents.Components;
+
+/// <summary>The UI SDK __NOUN__ control.</summary>
+public sealed class __TYPE__ : Component
+{
+    /// <inheritdoc />
+    public override ComponentVendor Vendor => ComponentVendor.Native;
+    /// <summary>Gets the current __PROPERTY__ value.</summary>
+    public Property<__VALUE__> __PROPERTY__ => Property<__VALUE__>();
+    /// <summary>Fires when the __NOUN__ value changes.</summary>
+    public Event<NativeWebChange<__VALUE__>> __PROPERTY__Change => Event<NativeWebChange<__VALUE__>>("__EVENT__");
+}

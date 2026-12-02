@@ -102,6 +102,7 @@ export default defineConfig(
       "Alis.Reactive.Assets/runtime/**/*.ts",
       "Alis.Reactive.OpenTelemetry/**/*.ts",
       "Alis.Reactive.Native/**/*.ts",
+      "Alis.Reactive.NativeWebComponents/**/*.ts",
       "Alis.Reactive.Fusion/**/*.ts",
       "tests/Alis.Reactive.ArchitectureTests/LintCases/**/*.ts",
     ],
@@ -137,6 +138,13 @@ export default defineConfig(
   {
     files: onboardingFiles,
     languageOptions: { parserOptions: { projectService: false, project: "Alis.Reactive.Fusion/Onboarding/tsconfig.json" } },
+    rules: {
+      "@typescript-eslint/no-floating-promises": ["error", { allowForKnownSafeCalls: [{ from: "package", name: ["test"], package: "node:test" }] }],
+    },
+  },
+  {
+    files: ["Alis.Reactive.NativeWebComponents/**/*.ts"],
+    languageOptions: { parserOptions: { projectService: false, project: "Alis.Reactive.NativeWebComponents/Onboarding/tsconfig.json" } },
     rules: {
       "@typescript-eslint/no-floating-promises": ["error", { allowForKnownSafeCalls: [{ from: "package", name: ["test"], package: "node:test" }] }],
     },
