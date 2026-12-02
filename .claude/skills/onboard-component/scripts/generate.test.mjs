@@ -446,6 +446,25 @@ invariant("A row that reads null and refuses a null write is read-only, like a v
   ]);
 });
 
+invariant("An EJ2 model object is read by its properties, never by EJ2's plumbing around them.", () => {
+  class ChildProperty { constructor(properties) { this.parentObj = {}; this.propName = "items"; this.properties = properties; } }
+  globalThis.ej = { base: { ChildProperty } };
+  try {
+    const seeded = { held: [], rows: [] };
+    assert.deepEqual(describe(new ChildProperty({ text: "Edit", id: "edit" }), 0, seeded), { type: "object", members: { text: { type: "string" }, id: { type: "string" } } });
+    assert.deepEqual(describe({ parentObj: {}, propName: "items" }, 0, seeded), { type: "object", members: { parentObj: { type: "object", members: {} }, propName: { type: "string" } } });
+  } finally {
+    delete globalThis.ej;
+  }
+});
+
+invariant("Two members of one class never share a C# name: the generator stops and names both.", () => {
+  const build = (t) => { t.row("type", "lib:Function", "lib.es5", "Function", "interface", "Function"); const id = t.member("api:Gauge", "itemTemplate"); t.holds(id, "read", "other", "", "string", 0); t.holds(id, "read", "object", "lib:Function", "", 1); };
+  const probe = (name) => "probe\t1\nargument\titemTemplate\t0\tobject\tfalse\nargument\titemTemplate\t2\tstring\tfalse\ntype\tapi\tGauge.itemTemplate\nmember\tapi\tGauge.itemTemplate\t" + name + "\tproperty\tfalse\tfalse\tfalse\tstring";
+  assert.throws(() => gauge(build, probe("propName")), /ItemTemplateArgs would hold two members named PropName: public ReadOnly<string> PropName => Argument<string>\(2\);/);
+  assert.deepEqual(lines(gauge(build, probe("label"))).slice(2), ["public ReadOnly<string> PropName => Argument<string>(2);", "public ReadOnly<TRow> Data<TRow>() => Argument<TRow>(0);", "public Property<string> Label => Property<string>();"]);
+});
+
 invariant("A DOM element is a mirror of its DOM type holding only the closed list.", () => {
   const result = gauge((t) => {
     t.row("type", "lib.dom:HTMLElement", "lib.dom", "HTMLElement", "interface", "HTMLElement");

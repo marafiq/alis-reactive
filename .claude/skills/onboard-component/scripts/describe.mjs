@@ -5,6 +5,7 @@ export function describe(value, depth, seeded, key = "") {
   if (value === null) return { type: "null" };
   if (value === undefined) return { type: "undefined" };
   if (typeof value === "function") return { type: "function" };
+  if (typeof ej !== "undefined" && ej.base?.ChildProperty !== undefined && value instanceof ej.base.ChildProperty) return describe(value.properties, depth, seeded, key);
   const held = /value/i.test(key) && seeded.held.some((other) => same(value, other));
   if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") return { type: held ? "value" : typeof value };
   if (value instanceof Date) return { type: "date" };

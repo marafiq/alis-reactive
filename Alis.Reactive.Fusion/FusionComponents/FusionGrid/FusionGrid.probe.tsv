@@ -1518,23 +1518,13 @@ member	@syncfusion/ej2-navigations	MenuEventArgs	element	property	false	false	fa
 member	@syncfusion/ej2-navigations	MenuEventArgs	event	property	false	false	false	event:KeyboardEvent
 member	@syncfusion/ej2-navigations	MenuEventArgs	item	property	false	false	false	object
 type	@syncfusion/ej2-navigations	MenuEventArgs.item
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	callChildDataBind	method	false	false	true	function
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	changedProperties	property	false	false	false	object
-type	@syncfusion/ej2-navigations	MenuEventArgs.item.changedProperties
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	childChangedProperties	property	false	false	false	object
-type	@syncfusion/ej2-navigations	MenuEventArgs.item.childChangedProperties
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	controlParent	property	false	false	false	object
-type	@syncfusion/ej2-navigations	MenuEventArgs.item.controlParent
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	finalUpdate	method	false	false	true	function
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	isComplexArraySetter	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	isParentArray	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	oldProperties	property	false	false	false	object
-type	@syncfusion/ej2-navigations	MenuEventArgs.item.oldProperties
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	parentObj	property	false	false	false	object
-type	@syncfusion/ej2-navigations	MenuEventArgs.item.parentObj
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	propName	property	false	false	false	string
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	properties	property	false	false	false	object
-type	@syncfusion/ej2-navigations	MenuEventArgs.item.properties
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	items	property	false	false	false	array
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	MenuEventArgs.item	url	property	false	false	false	string
 member	@syncfusion/ej2-navigations	MenuEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	column	property	false	false	false	object
@@ -1729,24 +1719,13 @@ member	@syncfusion/ej2-grids	ContextMenuClickEventArgs	element	property	false	fa
 member	@syncfusion/ej2-grids	ContextMenuClickEventArgs	event	property	false	false	false	event:PointerEvent
 member	@syncfusion/ej2-grids	ContextMenuClickEventArgs	item	property	false	false	false	object
 type	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item
-member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	callChildDataBind	method	false	false	true	function
-member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	changedProperties	property	false	false	false	object
-type	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item.changedProperties
-member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	childChangedProperties	property	false	false	false	object
-type	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item.childChangedProperties
-member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	controlParent	property	false	false	false	object
-type	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item.controlParent
-member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	finalUpdate	method	false	false	true	function
-member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	isComplexArraySetter	property	false	false	false	boolean
-member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	isParentArray	property	false	false	false	boolean
-member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	oldProperties	property	false	false	false	object
-type	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item.oldProperties
-member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	parentObj	property	false	false	false	object
-type	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item.parentObj
-member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	propName	property	false	false	false	string
-member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	properties	property	false	false	false	object
-type	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item.properties
-member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	target	property	false	false	false	string
+member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	items	property	false	false	false	array
+member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-grids	ContextMenuClickEventArgs.item	url	property	false	false	false	string
 member	@syncfusion/ej2-grids	ContextMenuClickEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	ContextMenuClickEventArgs	rowInfo	property	false	false	false	object
 type	@syncfusion/ej2-grids	ContextMenuClickEventArgs.rowInfo
@@ -3412,23 +3391,24 @@ member	@syncfusion/ej2-grids	RowSelectingEventArgs	target	property	false	true	fa
 member	@syncfusion/ej2-navigations	ClickEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	ClickEventArgs	item	property	false	false	false	object
 type	@syncfusion/ej2-navigations	ClickEventArgs.item
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	callChildDataBind	method	false	false	true	function
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	changedProperties	property	false	false	false	object
-type	@syncfusion/ej2-navigations	ClickEventArgs.item.changedProperties
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	childChangedProperties	property	false	false	false	object
-type	@syncfusion/ej2-navigations	ClickEventArgs.item.childChangedProperties
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	controlParent	property	false	false	false	object
-type	@syncfusion/ej2-navigations	ClickEventArgs.item.controlParent
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	finalUpdate	method	false	false	true	function
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	isComplexArraySetter	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	isParentArray	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	oldProperties	property	false	false	false	object
-type	@syncfusion/ej2-navigations	ClickEventArgs.item.oldProperties
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	parentObj	property	false	false	false	object
-type	@syncfusion/ej2-navigations	ClickEventArgs.item.parentObj
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	propName	property	false	false	false	string
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	properties	property	false	false	false	object
-type	@syncfusion/ej2-navigations	ClickEventArgs.item.properties
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	align	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	click	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	overflow	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	prefixIcon	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	showAlwaysInPopup	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	showTextOn	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	suffixIcon	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	template	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	tooltipText	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	type	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ClickEventArgs.item	width	property	false	false	false	string
 member	@syncfusion/ej2-navigations	ClickEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-navigations	ClickEventArgs	originalEvent	property	false	false	false	event:PointerEvent
 type	@syncfusion/ej2-grids	Grid.detailTemplate

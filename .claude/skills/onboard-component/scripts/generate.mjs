@@ -133,6 +133,18 @@ export function generate(model, config, probe = emptyProbe()) {
   for (const union of unions.values()) enums.set(named.get(union.token), { name: named.get(union.token), key: union.key, values: union.values.map((value) => ({ js: value, cs: enumMember(value) })), numeric: false });
   const resolve = (text) => text.replace(/@@union[0-9]+@@/g, (token) => named.get(token));
   const resolveAll = (value) => typeof value === "string" ? resolve(value) : Array.isArray(value) ? value.map(resolveAll) : value !== null && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, resolveAll(inner)])) : value;
+  for (const owner of [root, ...classes.values()]) {
+    const named = new Map();
+    for (const { line } of owner.members) {
+      const head = line.split(" => ")[0];
+      const call = head.endsWith(")");
+      const name = (call ? head.slice(0, head.indexOf("(")) : head).split(" ").pop().replace(/<.*$/, "");
+      const key = call ? name + head.slice(head.indexOf("(")) : name;
+      const others = named.get(name) ?? [];
+      if (others.some((other) => !other.call || !call || other.key === key)) throw new Error(owner.name + " would hold two members named " + name + ": " + [...others.map((other) => other.line), line].join(" | "));
+      named.set(name, [...others, { call, key, line }]);
+    }
+  }
   return resolveAll({ root, classes: [...classes.values()], records: writer.records(), enums: [...enums.values()].sort((left, right) => left.name < right.name ? -1 : left.name > right.name ? 1 : 0), coverage });
 
   function skip(member, owner, reason) {
