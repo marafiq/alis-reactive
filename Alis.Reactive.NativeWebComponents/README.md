@@ -21,6 +21,8 @@ Every catalog tag has a NativeWeb helper. Passing the plan and id registers the 
 
 The endpoint returns an array of NativeWebTreeChild values. Each expanded branch gets its own Reactive HTTP request. UI SDK receives a promise immediately and expands the branch after its children arrive. For an event that provides waitUntil, its generated Work helper registers a promise before the event returns. Its Requested handler completes or fails the ticket after its work finishes.
 
+Place Html.NativeWebToastWork inside Html.NativeWebToastRegion to report an operation through the SDK's toaster.promise. Begin takes the loading text and returns the toast id. In the HTTP success or error handler call Complete or Fail with that id and the message to display.
+
 ## Which model-bound and convenience helpers can I use?
 
 | Razor helper | What the application supplies |

@@ -352,6 +352,14 @@ public static class NativeWebTriggerMenuElements
         return plan.Render<NativeWebTriggerMenuStatus>(id, FieldMarkup.Html(element.Markup.Render()));
     }
 
+    /// <summary>Registers a typed callback for ui-trigger-menu.</summary>
+    public static Rendered<NativeWebTriggerMenu.EditorSubscribeListener, TModel> NativeWebTriggerMenuEditorSubscribeListener<TModel>(this HtmlHelper<TModel> html, ReactivePlan<TModel> plan, string id)
+        => plan.Render<NativeWebTriggerMenu.EditorSubscribeListener>(id, FieldMarkup.Html(TextMarkup.Listener(id)));
+
+    /// <summary>Registers a typed callback for ui-trigger-menu.</summary>
+    public static Rendered<NativeWebTriggerMenu.EditorSubmitListener, TModel> NativeWebTriggerMenuEditorSubmitListener<TModel>(this HtmlHelper<TModel> html, ReactivePlan<TModel> plan, string id)
+        => plan.Render<NativeWebTriggerMenu.EditorSubmitListener>(id, FieldMarkup.Html(TextMarkup.Listener(id)));
+
     /// <summary>Registers a promise with itemselect and exposes its typed event to a reactive handler.</summary>
     public static Rendered<NativeWebEventWork<NativeWebTriggerMenu.ItemselectEventArgs>, TModel> NativeWebTriggerMenuItemselectWork<TModel>(this HtmlHelper<TModel> html, ReactivePlan<TModel> plan, string id, string sourceId)
         => plan.Render<NativeWebEventWork<NativeWebTriggerMenu.ItemselectEventArgs>>(id, FieldMarkup.Html(TextMarkup.Work(id, sourceId, "itemselect")));

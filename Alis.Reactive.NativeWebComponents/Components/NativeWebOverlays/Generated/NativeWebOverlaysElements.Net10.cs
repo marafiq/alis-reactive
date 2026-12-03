@@ -36,5 +36,9 @@ public static class NativeWebOverlaysElements
         element.Markup.Set("id", id);
         return plan.Render<NativeWebOverlayHost>(id, FieldMarkup.Html(element.Markup.Render()));
     }
+
+    /// <summary>Registers a typed callback for ui-overlay-host.</summary>
+    public static Rendered<NativeWebOverlayHost.OverlaysSubscribeListener, TModel> NativeWebOverlayHostOverlaysSubscribeListener<TModel>(this IHtmlHelper<TModel> html, ReactivePlan<TModel> plan, string id)
+        => plan.Render<NativeWebOverlayHost.OverlaysSubscribeListener>(id, FieldMarkup.Html(TextMarkup.Listener(id)));
 }
 #endif

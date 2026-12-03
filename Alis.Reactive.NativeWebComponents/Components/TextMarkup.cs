@@ -12,6 +12,9 @@ internal static class TextMarkup
 {
     internal static string Encode(string text) => WebUtility.HtmlEncode(text ?? throw new ArgumentNullException(nameof(text)));
 
+    internal static string Listener(string id)
+        => $"<alis-native-web-listener id=\"{Encode(id)}\" hidden></alis-native-web-listener>";
+
     internal static string Work(string id, string sourceId, string eventName)
         => $"<alis-native-web-event-work id=\"{Encode(id)}\" data-source=\"{Encode(sourceId)}\" data-event=\"{Encode(eventName)}\" hidden></alis-native-web-event-work>";
 

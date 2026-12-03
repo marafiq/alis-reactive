@@ -464,6 +464,14 @@ public sealed partial class NativeWebToastRegion : Component
         public Property<RenderToastToastActionOnActionDetailsSourceChoice> Source => Property<RenderToastToastActionOnActionDetailsSourceChoice>(name: "source");
     }
 
+    /// <summary>Data accepted by RenderToastToastActionOnActionDetails.</summary>
+    public sealed record ActionDetailsData
+    {
+        /// <summary>How it was pressed, like `"mouse"`, `"keyboard"` or `"agent"`. When an</summary>
+        [JsonPropertyName("source")]
+        public required RenderToastToastActionOnActionDetailsSourceChoice Source { get; init; }
+    }
+
     /// <summary>The ToastAction&lt;ToastContent&gt; object.</summary>
     public sealed class ToastActionObject : JsObject
     {
@@ -476,11 +484,44 @@ public sealed partial class NativeWebToastRegion : Component
         /// <summary>The button's text.</summary>
         public Property<NodeObject> LabelNodeObjectReference => Property<NodeObject>(name: "label");
 
+        /// <summary>Runs when it's pressed. A returned Promise marks the action pending, then</summary>
+        public MethodResult<TResult> OnAction<TResult>(TypedSource<EventObject> @event, Arg<ActionDetailsData> @details) => Method<TResult>([(Arg<EventObject>)@event, @details], name: "onAction", optional: true);
+
         /// <summary>Makes the action a link.</summary>
         public Property<string?> Href => Property<string?>(name: "href", optional: true);
 
         /// <summary>Whether pressing it dismisses the toast.</summary>
         public Property<bool?> Dismiss => Property<bool?>(name: "dismiss", optional: true);
+    }
+
+    /// <summary>The (event: Event | undefined, details: ActionDetails) =&gt; void object.</summary>
+    public sealed class RenderToastToastCancelOnCancelFunctionObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke(TypedSource<EventObject> @event, Arg<ActionDetailsData> @details) => CallItself([(Arg<EventObject>)@event, @details]);
+    }
+
+    /// <summary>Arguments supplied to RenderToastToastCancelOnCancel.</summary>
+    public sealed class RenderToastToastCancelOnCancelInvocation : JsObject
+    {
+        /// <summary>event</summary>
+        public EventObject EventValue => LiveObject<EventObject>("0", optional: true);
+
+        /// <summary>details</summary>
+        public ActionDetailsObject Details => LiveObject<ActionDetailsObject>("1");
+    }
+
+    /// <summary>Supplies a JavaScript listener for RenderToastToastCancelOnCancel.</summary>
+    public sealed class RenderToastToastCancelOnCancelListener : Component
+    {
+        /// <inheritdoc />
+        public override ComponentVendor Vendor => NativeWebCallbackListening.Vendor;
+
+        /// <summary>The callback to pass to UI SDK.</summary>
+        public ReadOnly<RenderToastToastCancelOnCancelFunctionObject> Function => ReadOnly<RenderToastToastCancelOnCancelFunctionObject>(name: "listener");
+
+        /// <summary>Fires with the original arguments when UI SDK invokes the callback.</summary>
+        public Event<RenderToastToastCancelOnCancelInvocation> Invoked => Event<RenderToastToastCancelOnCancelInvocation>(name: "invoked");
     }
 
     /// <summary>The ToastCancel&lt;ToastContent&gt; object.</summary>
@@ -494,6 +535,9 @@ public sealed partial class NativeWebToastRegion : Component
 
         /// <summary>The button's text.</summary>
         public Property<NodeObject> LabelNodeObjectReference => Property<NodeObject>(name: "label");
+
+        /// <summary>Runs when it's pressed, before the toast closes. `details.source` says how it was pressed.</summary>
+        public Property<RenderToastToastCancelOnCancelFunctionObject?> OnCancel => Property<RenderToastToastCancelOnCancelFunctionObject?>(name: "onCancel", optional: true);
     }
 
     /// <summary>The values UI SDK accepts for RenderToastToastOnDismissDetailsReason.</summary>
@@ -568,6 +612,26 @@ public sealed partial class NativeWebToastRegion : Component
         public ReadOnly<string> Key => ReadOnly<string>(name: "key", optional: true);
     }
 
+    /// <summary>The () =&gt; void object.</summary>
+    public sealed class RenderToastToastOnDismissDetailsCancelFunctionObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke() => CallItself([]);
+    }
+
+    /// <summary>Supplies a JavaScript listener for RenderToastToastOnDismissDetailsCancel.</summary>
+    public sealed class RenderToastToastOnDismissDetailsCancelListener : Component
+    {
+        /// <inheritdoc />
+        public override ComponentVendor Vendor => NativeWebCallbackListening.Vendor;
+
+        /// <summary>The callback to pass to UI SDK.</summary>
+        public ReadOnly<RenderToastToastOnDismissDetailsCancelFunctionObject> Function => ReadOnly<RenderToastToastOnDismissDetailsCancelFunctionObject>(name: "listener");
+
+        /// <summary>Fires with the original arguments when UI SDK invokes the callback.</summary>
+        public Event Invoked => Event(name: "invoked");
+    }
+
     /// <summary>The ToastDismissDetails object.</summary>
     public sealed class ToastDismissDetailsObject : JsObject
     {
@@ -583,8 +647,47 @@ public sealed partial class NativeWebToastRegion : Component
         /// <summary>How the user caused it: `"mouse"`, `"touch"`, `"pen"`, `"keyboard"`, `"virtual"` (a click with no pointer or key behind it, which may be assistive technology), `"agent"` (an AI agent's call through `@ui-sdk/core/agent`) or `"programmatic"`. For analytics and focus choices, never for behavior.</summary>
         public Property<RenderToastToastActionOnActionDetailsSourceChoice> Source => Property<RenderToastToastActionOnActionDetailsSourceChoice>(name: "source");
 
+        /// <summary>Stops the change. A controlled component ignores it, since the next value comes from you.</summary>
+        public Property<RenderToastToastOnDismissDetailsCancelFunctionObject> Cancel => Property<RenderToastToastOnDismissDetailsCancelFunctionObject>(name: "cancel");
+
         /// <summary>Whether `cancel()` was called.</summary>
         public ReadOnly<bool> Canceled => ReadOnly<bool>(name: "canceled");
+    }
+
+    /// <summary>The values UI SDK accepts for RenderToastToastOnDismissFunctionInvokeDetailsValueReason.</summary>
+    [JsonConverter(typeof(JsonStringEnumConverter<RenderToastToastOnDismissFunctionInvokeDetailsValueReasonChoice>))]
+    public enum RenderToastToastOnDismissFunctionInvokeDetailsValueReasonChoice
+    {
+        /// <summary>imperative</summary>
+        [JsonStringEnumMemberName("imperative")]
+        Imperative,
+    }
+
+    /// <summary>The (details: ToastDismissDetails) =&gt; void object.</summary>
+    public sealed class RenderToastToastOnDismissFunctionObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke(TypedSource<ToastDismissDetailsObject> @details) => CallItself([(Arg<ToastDismissDetailsObject>)@details]);
+    }
+
+    /// <summary>Arguments supplied to RenderToastToastOnDismiss.</summary>
+    public sealed class RenderToastToastOnDismissInvocation : JsObject
+    {
+        /// <summary>details</summary>
+        public ToastDismissDetailsObject Details => LiveObject<ToastDismissDetailsObject>("0");
+    }
+
+    /// <summary>Supplies a JavaScript listener for RenderToastToastOnDismiss.</summary>
+    public sealed class RenderToastToastOnDismissListener : Component
+    {
+        /// <inheritdoc />
+        public override ComponentVendor Vendor => NativeWebCallbackListening.Vendor;
+
+        /// <summary>The callback to pass to UI SDK.</summary>
+        public ReadOnly<RenderToastToastOnDismissFunctionObject> Function => ReadOnly<RenderToastToastOnDismissFunctionObject>(name: "listener");
+
+        /// <summary>Fires with the original arguments when UI SDK invokes the callback.</summary>
+        public Event<RenderToastToastOnDismissInvocation> Invoked => Event<RenderToastToastOnDismissInvocation>(name: "invoked");
     }
 
     /// <summary>The values UI SDK accepts for RenderToastToastType.</summary>
@@ -667,6 +770,9 @@ public sealed partial class NativeWebToastRegion : Component
 
         /// <summary>Anything else, for your own rendering, like an avatar.</summary>
         public Property<TValue> Data<TValue>() => Property<TValue>(name: "data", optional: true);
+
+        /// <summary>Runs when it closes, with why. Calling `details.cancel()` keeps it.</summary>
+        public Property<RenderToastToastOnDismissFunctionObject?> OnDismiss => Property<RenderToastToastOnDismissFunctionObject?>(name: "onDismiss", optional: true);
 
         /// <summary>Unique within its toaster.</summary>
         public Property<string> Id => Property<string>(name: "id");
@@ -791,6 +897,9 @@ public sealed partial class NativeWebToastRegion : Component
 
         /// <summary>Anything else, for your own rendering, like an avatar.</summary>
         public Property<TValue> Data<TValue>() => Property<TValue>(name: "data", optional: true);
+
+        /// <summary>Runs when it closes, with why. Calling `details.cancel()` keeps it.</summary>
+        public Property<RenderToastToastOnDismissFunctionObject?> OnDismiss => Property<RenderToastToastOnDismissFunctionObject?>(name: "onDismiss", optional: true);
     }
 
     /// <summary>The { loading: ToastContent | ToastOptions&lt;ToastContent&gt;; success?: PromiseMessage&lt;ToastContent, Value&gt; | undefined; error?: PromiseMessage&lt;...&gt; | undefined; } object.</summary>
@@ -847,6 +956,26 @@ public sealed partial class NativeWebToastRegion : Component
     {
         /// <summary>Calls the function.</summary>
         public void Invoke() => CallItself([]);
+    }
+
+    /// <summary>The () =&gt; void object.</summary>
+    public sealed class ToasterSubscribeListenerFunctionObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke() => CallItself([]);
+    }
+
+    /// <summary>Supplies a JavaScript listener for ToasterSubscribeListener.</summary>
+    public sealed class ToasterSubscribeListener : Component
+    {
+        /// <inheritdoc />
+        public override ComponentVendor Vendor => NativeWebCallbackListening.Vendor;
+
+        /// <summary>The callback to pass to UI SDK.</summary>
+        public ReadOnly<ToasterSubscribeListenerFunctionObject> Function => ReadOnly<ToasterSubscribeListenerFunctionObject>(name: "listener");
+
+        /// <summary>Fires with the original arguments when UI SDK invokes the callback.</summary>
+        public Event Invoked => Event(name: "invoked");
     }
 
     /// <summary>The Toaster&lt;ToastContent&gt; object.</summary>
@@ -959,6 +1088,9 @@ public sealed partial class NativeWebToastRegion : Component
 
         /// <summary>The toasts in the queue, newest first. The same array until something changes.</summary>
         public LiveObjects<ToastObject> Toasts() => ReturnedObjects<ToastObject>(name: "toasts");
+
+        /// <summary>Calls `listener` whenever a toast is added, updated or closed. Returns a function that stops it.</summary>
+        public ToasterSubscribeResultObject Subscribe(TypedSource<ToasterSubscribeListenerFunctionObject> @listener) => ReturnedObject<ToasterSubscribeResultObject>([(Arg<ToasterSubscribeListenerFunctionObject>)@listener], name: "subscribe");
 
         /// <summary>Calls the function.</summary>
         public MethodResult<string> Invoke(Arg<string> @message) => CallItself<string>([@message]);

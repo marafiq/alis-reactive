@@ -120,5 +120,13 @@ public static class NativeWebTokenInputElements
         element.Markup.Set("id", id);
         return plan.Render<NativeWebTokenInputTokenRemove>(id, FieldMarkup.Html(element.Markup.Render()));
     }
+
+    /// <summary>Registers a typed callback for ui-token-input.</summary>
+    public static Rendered<NativeWebTokenInput.ControllerEditorSubscribeListener, TModel> NativeWebTokenInputControllerEditorSubscribeListener<TModel>(this IHtmlHelper<TModel> html, ReactivePlan<TModel> plan, string id)
+        => plan.Render<NativeWebTokenInput.ControllerEditorSubscribeListener>(id, FieldMarkup.Html(TextMarkup.Listener(id)));
+
+    /// <summary>Registers a typed callback for ui-token-input.</summary>
+    public static Rendered<NativeWebTokenInput.ControllerEditorSubmitListener, TModel> NativeWebTokenInputControllerEditorSubmitListener<TModel>(this IHtmlHelper<TModel> html, ReactivePlan<TModel> plan, string id)
+        => plan.Render<NativeWebTokenInput.ControllerEditorSubmitListener>(id, FieldMarkup.Html(TextMarkup.Listener(id)));
 }
 #endif

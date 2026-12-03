@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { Projection } from "./projection.ts";
+import { sdkTypes } from "./vendor-types.ts";
 import { catalog, object } from "./contract.ts";
 import { composition, childBuilders } from "./composition.ts";
 import { discover, choose, elementName, list, word } from "./catalog.ts";
@@ -57,4 +60,22 @@ test("each installed tag has both Razor hosts and every manifest declaration has
       }
     }
   }
+});
+
+test("a zero-argument subscription has no payload while a value subscription keeps its argument", () => {
+  const signatures = ["(listener: () => void) => () => void", "(listener: (value: string) => void) => () => void"];
+  const contract = new Map([["ui-store", { members: signatures.map(text => ({ kind: "field", type: { text } })) }]]);
+  const sdk = sdkTypes(fileURLToPath(new URL("../../", import.meta.url)), contract);
+  const generated = signatures.map(signature => {
+    const type = sdk.fallback(signature);
+    assert.ok(type !== undefined);
+    const model = new Projection(sdk, "ui-store");
+    const member = model.property("subscribe", type, "ui-store.subscribe", { optional: false, readonly: true, method: true, hint: "Subscribe", summary: "" });
+    assert.match(member, /ReturnedObject</);
+    assert.match(member, /Subscribe\(TypedSource<SubscribeListenerFunctionObject>/);
+    return model.declarations.join("\n");
+  });
+  assert.match(generated[0] ?? "", /public Event Invoked => Event\(name: "invoked"\)/);
+  assert.match(generated[1] ?? "", /public Event<SubscribeListenerInvocation> Invoked/);
+  assert.match(generated[1] ?? "", /ReadOnly<string> Value => ReadOnly<string>\("0"\)/);
 });

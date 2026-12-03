@@ -556,10 +556,171 @@ public sealed partial class NativeWebTriggerMenu : Component
 
     }
 
+    /// <summary>The () =&gt; void object.</summary>
+    public sealed class EditorSubscribeResultObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke() => CallItself([]);
+    }
+
+    /// <summary>The values UI SDK accepts for EditorSubscribeListenerChangeType.</summary>
+    [JsonConverter(typeof(JsonStringEnumConverter<EditorSubscribeListenerChangeTypeChoice>))]
+    public enum EditorSubscribeListenerChangeTypeChoice
+    {
+        /// <summary>compositionend</summary>
+        [JsonStringEnumMemberName("compositionend")]
+        Compositionend,
+
+        /// <summary>compositionstart</summary>
+        [JsonStringEnumMemberName("compositionstart")]
+        Compositionstart,
+
+        /// <summary>input</summary>
+        [JsonStringEnumMemberName("input")]
+        Input,
+
+        /// <summary>selection</summary>
+        [JsonStringEnumMemberName("selection")]
+        Selection,
+    }
+
+    /// <summary>The EditorChange object.</summary>
+    public sealed class EditorChangeObject : JsObject
+    {
+        /// <summary>Accesses type.</summary>
+        public Property<EditorSubscribeListenerChangeTypeChoice> Type => Property<EditorSubscribeListenerChangeTypeChoice>(name: "type");
+
+        /// <summary>The text the edit put in, where `range` was.</summary>
+        public Property<string> Inserted => Property<string>(name: "inserted", optional: true);
+
+        /// <summary>The range the edit replaced, in offsets from before the edit.</summary>
+        public TextRangeObject Range => LiveObject<TextRangeObject>(name: "range", optional: true);
+
+        /// <summary>The range the edit replaced, in offsets from before the edit.</summary>
+        public Property<TextRangeData> RangeData => Property<TextRangeData>(name: "range", optional: true);
+
+        /// <summary>The range the edit replaced, in offsets from before the edit.</summary>
+        public Property<TextRangeObject> RangeReference => Property<TextRangeObject>(name: "range", optional: true);
+
+        /// <summary>Whether a person typed, pasted or dictated it. A collaborator's or a program's edit is `false`, and never opens a menu.</summary>
+        public Property<bool> User => Property<bool>(name: "user", optional: true);
+    }
+
+    /// <summary>The values UI SDK accepts for EditorSubscribeListenerFunctionInvokeChangeValueType.</summary>
+    [JsonConverter(typeof(JsonStringEnumConverter<EditorSubscribeListenerFunctionInvokeChangeValueTypeChoice>))]
+    public enum EditorSubscribeListenerFunctionInvokeChangeValueTypeChoice
+    {
+        /// <summary>input</summary>
+        [JsonStringEnumMemberName("input")]
+        Input,
+    }
+
+    /// <summary>Data accepted by EditorSubscribeListenerFunctionInvokeChangeValue.</summary>
+    public sealed record EditorSubscribeListenerFunctionInvokeChangeValueInputData
+    {
+        /// <summary>type</summary>
+        [JsonPropertyName("type")]
+        public required EditorSubscribeListenerFunctionInvokeChangeValueTypeChoice Type { get; init; }
+
+        /// <summary>The text the edit put in, where `range` was.</summary>
+        [JsonPropertyName("inserted")]
+        public required string Inserted { get; init; }
+
+        /// <summary>The range the edit replaced, in offsets from before the edit.</summary>
+        [JsonPropertyName("range")]
+        public required TextRangeData Range { get; init; }
+
+        /// <summary>Whether a person typed, pasted or dictated it. A collaborator's or a program's edit is `false`, and never opens a menu.</summary>
+        [JsonPropertyName("user")]
+        public required bool User { get; init; }
+    }
+
+    /// <summary>The values UI SDK accepts for EditorSubscribeListenerFunctionInvokeChangeValueType.</summary>
+    [JsonConverter(typeof(JsonStringEnumConverter<EditorSubscribeListenerFunctionInvokeChangeValueTypeChoiceType>))]
+    public enum EditorSubscribeListenerFunctionInvokeChangeValueTypeChoiceType
+    {
+        /// <summary>compositionend</summary>
+        [JsonStringEnumMemberName("compositionend")]
+        Compositionend,
+
+        /// <summary>compositionstart</summary>
+        [JsonStringEnumMemberName("compositionstart")]
+        Compositionstart,
+
+        /// <summary>selection</summary>
+        [JsonStringEnumMemberName("selection")]
+        Selection,
+    }
+
+    /// <summary>Data accepted by EditorSubscribeListenerFunctionInvokeChangeValue.</summary>
+    public sealed record EditorSubscribeListenerFunctionInvokeChangeValueTypeData
+    {
+        /// <summary>type</summary>
+        [JsonPropertyName("type")]
+        public required EditorSubscribeListenerFunctionInvokeChangeValueTypeChoiceType Type { get; init; }
+    }
+
+    /// <summary>The (change: EditorChange) =&gt; void object.</summary>
+    public sealed class EditorSubscribeListenerFunctionObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke(Arg<NativeWebChoice<EditorSubscribeListenerFunctionInvokeChangeValueInputData, EditorSubscribeListenerFunctionInvokeChangeValueTypeData>> @change) => CallItself([@change]);
+    }
+
+    /// <summary>Arguments supplied to EditorSubscribeListener.</summary>
+    public sealed class EditorSubscribeListenerInvocation : JsObject
+    {
+        /// <summary>change</summary>
+        public EditorChangeObject Change => LiveObject<EditorChangeObject>("0");
+    }
+
+    /// <summary>Supplies a JavaScript listener for EditorSubscribeListener.</summary>
+    public sealed class EditorSubscribeListener : Component
+    {
+        /// <inheritdoc />
+        public override ComponentVendor Vendor => NativeWebCallbackListening.Vendor;
+
+        /// <summary>The callback to pass to UI SDK.</summary>
+        public ReadOnly<EditorSubscribeListenerFunctionObject> Function => ReadOnly<EditorSubscribeListenerFunctionObject>(name: "listener");
+
+        /// <summary>Fires with the original arguments when UI SDK invokes the callback.</summary>
+        public Event<EditorSubscribeListenerInvocation> Invoked => Event<EditorSubscribeListenerInvocation>(name: "invoked");
+    }
+
     /// <summary>Arguments passed to composing.</summary>
     public sealed class EditorComposingArguments : JsObject
     {
 
+    }
+
+    /// <summary>The (event?: Event | undefined) =&gt; void object.</summary>
+    public sealed class EditorSubmitFunctionObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke() => CallItself([]);
+
+        /// <summary>Calls the function.</summary>
+        public void Invoke(TypedSource<EventObject> @event) => CallItself([(Arg<EventObject>)@event]);
+    }
+
+    /// <summary>Arguments supplied to EditorSubmit.</summary>
+    public sealed class EditorSubmitInvocation : JsObject
+    {
+        /// <summary>event</summary>
+        public EventObject EventValue => LiveObject<EventObject>("0", optional: true);
+    }
+
+    /// <summary>Supplies a JavaScript listener for EditorSubmit.</summary>
+    public sealed class EditorSubmitListener : Component
+    {
+        /// <inheritdoc />
+        public override ComponentVendor Vendor => NativeWebCallbackListening.Vendor;
+
+        /// <summary>The callback to pass to UI SDK.</summary>
+        public ReadOnly<EditorSubmitFunctionObject> Function => ReadOnly<EditorSubmitFunctionObject>(name: "listener");
+
+        /// <summary>Fires with the original arguments when UI SDK invokes the callback.</summary>
+        public Event<EditorSubmitInvocation> Invoked => Event<EditorSubmitInvocation>(name: "invoked");
     }
 
     /// <summary>The TextEditorAdapter object.</summary>
@@ -580,11 +741,23 @@ public sealed partial class NativeWebTriggerMenu : Component
         /// <summary>The rectangle at a text offset, for anchoring.</summary>
         public Callback<EditorRectAtArguments, TextRectData?> RectAt => Callback<EditorRectAtArguments, TextRectData?>(name: "rectAt");
 
+        /// <summary>Replaces a range with text or a token as one undoable step, and puts the caret after it.</summary>
+        public void Replace<TData>(Arg<TextRangeData> @range, Arg<NativeWebChoice<string, TokenData<TData>>> @content) => Method([@range, @content], name: "replace");
+
+        /// <summary>Replaces a range with text or a token as one undoable step, and puts the caret after it.</summary>
+        public void Replace<TData>(Arg<TextRangeData> @range, Arg<NativeWebChoice<string, TokenData<TData>>> @content, TypedSource<EditorReplaceOptionsObject> @options) => Method([@range, @content, (Arg<EditorReplaceOptionsObject>)@options], name: "replace");
+
+        /// <summary>Calls `listener` for text edits, caret moves and composition. Returns a cleanup.</summary>
+        public EditorSubscribeResultObject Subscribe(TypedSource<EditorSubscribeListenerFunctionObject> @listener) => ReturnedObject<EditorSubscribeResultObject>([(Arg<EditorSubscribeListenerFunctionObject>)@listener], name: "subscribe");
+
         /// <summary>Whether an input method is composing.</summary>
         public Callback<EditorComposingArguments, bool> Composing => Callback<EditorComposingArguments, bool>(name: "composing");
 
         /// <summary>Whether `replace` accepts tokens.</summary>
         public Property<bool?> Tokens => Property<bool?>(name: "tokens", optional: true);
+
+        /// <summary>Sends what's typed, like a form submit, for items that end with `after: "submit"`.</summary>
+        public Property<EditorSubmitFunctionObject?> Submit => Property<EditorSubmitFunctionObject?>(name: "submit", optional: true);
     }
 
     /// <summary>The values UI SDK accepts for Status.</summary>
@@ -774,6 +947,18 @@ public sealed partial class NativeWebTriggerMenu : Component
         public Property<System.Collections.Generic.Dictionary<string, string>> Arguments => Property<System.Collections.Generic.Dictionary<string, string>>(name: "arguments");
     }
 
+    /// <summary>Data accepted by TriggersItemInsertDetails.</summary>
+    public sealed record TriggersItemInsertDetailsMatchArgumentsData
+    {
+        /// <summary>match</summary>
+        [JsonPropertyName("match")]
+        public required TriggerMatchData Match { get; init; }
+
+        /// <summary>arguments</summary>
+        [JsonPropertyName("arguments")]
+        public required System.Collections.Generic.Dictionary<string, string> Arguments { get; init; }
+    }
+
     /// <summary>The TriggerDefinition&lt;string&gt; object.</summary>
     public sealed class TriggerDefinitionObject : JsObject
     {
@@ -806,6 +991,9 @@ public sealed partial class NativeWebTriggerMenu : Component
 
         /// <summary>How typing narrows data items. Loaded items aren't filtered.</summary>
         public Callback<TriggersItemFilterCallbackArguments, NativeWebChoice<double, bool>> FilterCallback => Callback<TriggersItemFilterCallbackArguments, NativeWebChoice<double, bool>>(name: "filter", optional: true);
+
+        /// <summary>What replaces the trigger and query. Defaults to a token where the editor takes tokens, else the trigger, the label and a space.</summary>
+        public MethodResult<NativeWebChoice<string, TokenData<TData>>> Insert<TData>(TypedSource<TriggerMenuDataItemObject> @item, Arg<TriggersItemInsertDetailsMatchArgumentsData> @details) => Method<NativeWebChoice<string, TokenData<TData>>>([(Arg<TriggerMenuDataItemObject>)@item, @details], name: "insert", optional: true);
     }
 
     /// <summary>The values UI SDK accepts for DismissattemptEventDetailReason.</summary>

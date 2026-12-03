@@ -20,7 +20,8 @@ ui-token-input.api.getText(codec).format(token).id	emitted	string | undefined
 ui-token-input.api.getText(codec).format(token).status	emitted	"pending" | "unresolved" | undefined
 ui-token-input.api.getText(codec).format(token).data	emitted	Record<string, unknown> | undefined
 ui-token-input.api.getText(codec).format	emitted	(token: Token) => string
-ui-token-input.api.getText(codec).parse	unresolved	(text: string) => TokenInputValue
+ui-token-input.api.getText(codec).parse [callback assignment]	unresolved	(text: string) => TokenInputValue
+ui-token-input.api.getText(codec).parse	emitted	(text: string) => TokenInputValue
 ui-token-input.api.getText(codec).escape	emitted	((text: string, next: Token | undefined) => string) | undefined
 ui-token-input.api.getText	emitted	(codec?: TokenCodec | undefined) => string
 ui-token-input.api.getLabel	emitted	() => string
@@ -73,11 +74,20 @@ ui-token-input.controller.editor.rectAt().width	emitted	number
 ui-token-input.controller.editor.rectAt().height	emitted	number
 ui-token-input.controller.editor.rectAt	emitted	(offset: number) => TextRect | null
 ui-token-input.controller.editor.replace(options).pending	unresolved	PromiseLike<void | Partial<Token>> | undefined
-ui-token-input.controller.editor.replace	unresolved	(range: TextRange, content: string | Token, options?: EditorReplaceOptions | undefined) => void
-ui-token-input.controller.editor.subscribe	unresolved	(listener: (change: EditorChange) => void) => () => void
+ui-token-input.controller.editor.replace [callback assignment]	unresolved	(range: TextRange, content: string | Token, options?: EditorReplaceOptions | undefined) => void
+ui-token-input.controller.editor.replace	emitted	(range: TextRange, content: string | Token, options?: EditorReplaceOptions | undefined) => void
+ui-token-input.controller.editor.subscribe()()	emitted	() => void
+ui-token-input.controller.editor.subscribe(listener)(change).type	emitted	"input" | "compositionend" | "compositionstart" | "selection"
+ui-token-input.controller.editor.subscribe(listener)(change).inserted	emitted	string
+ui-token-input.controller.editor.subscribe(listener)(change).range	emitted	TextRange
+ui-token-input.controller.editor.subscribe(listener)(change).user	emitted	boolean
+ui-token-input.controller.editor.subscribe(listener) [function]()	emitted	(change: EditorChange) => void
+ui-token-input.controller.editor.subscribe [callback assignment]	unresolved	(listener: (change: EditorChange) => void) => () => void
+ui-token-input.controller.editor.subscribe	emitted	(listener: (change: EditorChange) => void) => () => void
 ui-token-input.controller.editor.composing	emitted	() => boolean
 ui-token-input.controller.editor.tokens	emitted	boolean | undefined
-ui-token-input.controller.editor.submit	unresolved	((event?: Event | undefined) => void) | undefined
+ui-token-input.controller.editor.submit [function]()	emitted	(event?: Event | undefined) => void
+ui-token-input.controller.editor.submit	emitted	((event?: Event | undefined) => void) | undefined
 ui-token-input.controller.editor	emitted	TextEditorAdapter
 ui-token-input.controller	emitted	{ getValue: () => TokenInputValue; setValue: (value: TokenInputValue, options?: TokenInputChangeOptions | undefined) => boolean; ... 11 more ...; editor: TextEditorAdapter; } | undefined
 ui-token-input.copy	emitted	"label" | "codec" | undefined

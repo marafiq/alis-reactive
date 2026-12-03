@@ -12,6 +12,7 @@ import { render } from "./render.ts";
 import { readOnly, symbolType } from "./vendor-types.ts";
 import type { SdkTypes } from "./vendor-types.ts";
 
+interface Listener { tag: string; host: string }
 interface WorkEvent { readonly tag: string; readonly event: string; readonly payload: string }
 
 const ns = "namespace Alis.Reactive.NativeWebComponents.Components;";
@@ -25,7 +26,7 @@ function table(entries: readonly Record<string, unknown>[]) {
   return new Map(entries.map(e => [word(e["name"], "name"), e]));
 }
 
-function body(tag: string, declaration: Record<string, unknown>, sdk: SdkTypes, rows: Row[], runtime: Runtime, family: Family, children: ReadonlySet<string>, work: WorkEvent[]) {
+function body(tag: string, declaration: Record<string, unknown>, sdk: SdkTypes, rows: Row[], runtime: Runtime, family: Family, children: ReadonlySet<string>, work: WorkEvent[], listeners: Listener[]) {
   const cls = elementName(tag);
   const vendor = sdk.elements.getProperty(tag);
   if (vendor === undefined) throw new Error("Missing TypeScript tag declaration: " + tag);
@@ -58,6 +59,7 @@ function body(tag: string, declaration: Record<string, unknown>, sdk: SdkTypes, 
       summary: field?.["description"] ?? (symbol === undefined ? undefined : model.summary(symbol)),
     });
     if (member !== "") members.push(member);
+    if (tag === "ui-toast-region" && name === "toaster") model.record(path + ".promise [reactive work]", "emitted", "NativeWebToastWork.Begin / Complete / Fail using the region toaster");
     if (tag === "ui-tree" && name === "loadChildren") model.record(path + " [reactive HTTP]", "emitted", "Html.NativeWebTreeLoader(...).From<TQuery>(url, key)");
   }
   const events = table(list(declaration["events"] ?? [], tag));
@@ -83,6 +85,7 @@ function body(tag: string, declaration: Record<string, unknown>, sdk: SdkTypes, 
   }
   const extra = implemented[tag] !== undefined;
   if (!extra) members.unshift("    /// <inheritdoc />\n    public override ComponentVendor Vendor => ComponentVendor.Native;");
+  listeners.push(...[...model.listeners.values()].map(listener => ({ tag, host: listener.host })));
   rows.push(...model.rows);
   if (model.effects.length > 0) {
     model.declarations.push("/// <summary>Listens to callbacks invoked by the element.</summary>\npublic sealed class CallbackHandlers : Component\n{\n    /// <inheritdoc />\n    public override ComponentVendor Vendor => NativeWebCallbackListening.Vendor;\n\n" + model.effects.join("\n\n") + "\n}");
@@ -102,7 +105,7 @@ function body(tag: string, declaration: Record<string, unknown>, sdk: SdkTypes, 
   return [binding, builderClass, ...api.enums].join("\n\n");
 }
 
-function hostSource(family: Family, core: boolean, graph: ReadonlyMap<string, ReadonlySet<string>>, work: readonly WorkEvent[]) {
+function hostSource(family: Family, core: boolean, graph: ReadonlyMap<string, ReadonlySet<string>>, work: readonly WorkEvent[], listeners: readonly Listener[]) {
   const helper = core ? "IHtmlHelper" : "HtmlHelper";
   const content = core ? "IHtmlContent" : "IHtmlString";
   const types = family.tags.map(tag => {
@@ -116,6 +119,11 @@ function hostSource(family: Family, core: boolean, graph: ReadonlyMap<string, Re
     const builder = cls + "Markup";
     return "    /// <summary>Builds a " + tag + " for composition inside another element.</summary>\n    public static " + content + " " + cls + "<TModel>(this " + helper + "<TModel> html, Action<" + builder + "> configure)\n    {\n        var element = new " + builder + "();\n        configure(element);\n        return FieldMarkup.Html(element.Markup.Render());\n    }\n\n    /// <summary>Renders a " + tag + " and registers its typed declaration with the reactive plan.</summary>\n    public static Rendered<" + cls + ", TModel> " + cls + "<TModel>(this " + helper + "<TModel> html, ReactivePlan<TModel> plan, string id, Action<" + builder + "> configure)\n    {\n        var element = new " + builder + "();\n        configure(element);\n        element.Markup.Set(\"id\", id);\n        return plan.Render<" + cls + ">(id, FieldMarkup.Html(element.Markup.Render()));\n    }";
   });
+  for (const listener of listeners) {
+    const cls = elementName(listener.tag);
+    const type = cls + "." + listener.host;
+    methods.push("    /// <summary>Registers a typed callback for " + listener.tag + ".</summary>\n    public static Rendered<" + type + ", TModel> " + cls + listener.host + "<TModel>(this " + helper + "<TModel> html, ReactivePlan<TModel> plan, string id)\n        => plan.Render<" + type + ">(id, FieldMarkup.Html(TextMarkup.Listener(id)));");
+  }
   for (const task of work) {
     const factory = elementName(task.tag) + eventName(task.event) + "Work";
     const target = "NativeWebEventWork<" + task.payload + ">";
@@ -134,10 +142,11 @@ export function generate(family: Family, installed: Catalog, sdk: SdkTypes, runt
   }
   const graph = composition(family, installed, targets);
   const work: WorkEvent[] = [];
+  const listeners: Listener[] = [];
   const declarations = family.tags.map(tag => {
     const value = installed.get(tag);
     if (value === undefined) throw new Error("Missing " + tag);
-    return body(tag, value, sdk, rows, runtime, family, graph.get(tag) ?? new Set(), work);
+    return body(tag, value, sdk, rows, runtime, family, graph.get(tag) ?? new Set(), work, listeners);
   });
   const name = elementName("ui-" + family.name) + "Elements";
   const source = declarations.join("\n\n");
@@ -145,7 +154,7 @@ export function generate(family: Family, installed: Catalog, sdk: SdkTypes, runt
     ...(source.includes("Property<") || source.includes("ReadOnly<") || source.includes("MethodResult<") || source.includes(" : JsObject") || source.includes("Callback<") ? ["using Alis.Reactive.Declarations;"] : []),
     ...(source.includes("Arg<") || source.includes("TypedSource<") ? ["using Alis.Reactive.ValuesAndSources;"] : []), ...(source.includes("ComponentVendor") ? ["using Alis.Reactive.Vendors;"] : [])];
   files.set(name + ".cs", imports.join("\n") + "\n\n" + ns + "\n\n" + source + "\n");
-  files.set(name + ".Net10.cs", hostSource(family, true, graph, work));
-  files.set(name + ".Net48.cs", hostSource(family, false, graph, work));
+  files.set(name + ".Net10.cs", hostSource(family, true, graph, work, listeners));
+  files.set(name + ".Net48.cs", hostSource(family, false, graph, work, listeners));
   return { files, rows };
 }

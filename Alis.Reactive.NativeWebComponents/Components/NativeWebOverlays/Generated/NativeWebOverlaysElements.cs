@@ -68,6 +68,26 @@ public sealed partial class NativeWebOverlayHost : Component
     }
 
     /// <summary>The () =&gt; void object.</summary>
+    public sealed class OverlaysSubscribeListenerFunctionObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke() => CallItself([]);
+    }
+
+    /// <summary>Supplies a JavaScript listener for OverlaysSubscribeListener.</summary>
+    public sealed class OverlaysSubscribeListener : Component
+    {
+        /// <inheritdoc />
+        public override ComponentVendor Vendor => NativeWebCallbackListening.Vendor;
+
+        /// <summary>The callback to pass to UI SDK.</summary>
+        public ReadOnly<OverlaysSubscribeListenerFunctionObject> Function => ReadOnly<OverlaysSubscribeListenerFunctionObject>(name: "listener");
+
+        /// <summary>Fires with the original arguments when UI SDK invokes the callback.</summary>
+        public Event Invoked => Event(name: "invoked");
+    }
+
+    /// <summary>The () =&gt; void object.</summary>
     public sealed class OverlaysAttachHostResultObject : JsObject
     {
         /// <summary>Calls the function.</summary>
@@ -88,6 +108,9 @@ public sealed partial class NativeWebOverlayHost : Component
 
         /// <summary>The overlays to render, oldest first. The same array until something changes.</summary>
         public MethodResult<OverlayEntryData<TData>[]> Entries<TData>() => Method<OverlayEntryData<TData>[]>(name: "entries");
+
+        /// <summary>Calls `listener` whenever an overlay is added or removed. Returns a function that stops it.</summary>
+        public OverlaysSubscribeResultObject Subscribe(TypedSource<OverlaysSubscribeListenerFunctionObject> @listener) => ReturnedObject<OverlaysSubscribeResultObject>([(Arg<OverlaysSubscribeListenerFunctionObject>)@listener], name: "subscribe");
 
         /// <summary>Counts a host that renders this registry. Hosts call it while mounted. Returns a release.</summary>
         public OverlaysAttachHostResultObject AttachHost() => ReturnedObject<OverlaysAttachHostResultObject>(name: "attachHost");

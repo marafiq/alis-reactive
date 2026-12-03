@@ -70,9 +70,10 @@ async function run(args: readonly string[]): Promise<void> {
   const mode = command === "write" || command === "onboard" ? "write" : "check";
   if (name === undefined) retireMissingRecipes(mode, components, new Set(families.map(f => elementName("ui-" + f.name))));
   const imports = families.map(f => "import " + JSON.stringify(f.entry) + ";");
-  imports.push('import "./Components/event-work.ts";');
+  imports.push('import "./Components/event-work.ts";', 'import "./Components/listener.ts";');
   if (families.some(f => f.name === "select")) imports.push('import "./Components/NativeWebSelect/option-window.ts";');
   if (families.some(f => f.name === "tree")) imports.push('import "./Components/NativeWebTree/tree-loader.ts";');
+  if (families.some(f => f.name === "toast")) imports.push('import "./Components/NativeWebToast/toast-work.ts";');
   asset(mode, path.join(components, "../components.ts"), [...imports, ""].join("\n"));
   const coverage = new Map<string, string>();
   let unresolved = 0;

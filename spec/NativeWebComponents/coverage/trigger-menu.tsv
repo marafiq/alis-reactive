@@ -55,11 +55,20 @@ ui-trigger-menu.editor.rectAt().width	emitted	number
 ui-trigger-menu.editor.rectAt().height	emitted	number
 ui-trigger-menu.editor.rectAt	emitted	(offset: number) => TextRect | null
 ui-trigger-menu.editor.replace(options).pending	unresolved	PromiseLike<void | Partial<Token>> | undefined
-ui-trigger-menu.editor.replace	unresolved	(range: TextRange, content: string | Token, options?: EditorReplaceOptions | undefined) => void
-ui-trigger-menu.editor.subscribe	unresolved	(listener: (change: EditorChange) => void) => () => void
+ui-trigger-menu.editor.replace [callback assignment]	unresolved	(range: TextRange, content: string | Token, options?: EditorReplaceOptions | undefined) => void
+ui-trigger-menu.editor.replace	emitted	(range: TextRange, content: string | Token, options?: EditorReplaceOptions | undefined) => void
+ui-trigger-menu.editor.subscribe()()	emitted	() => void
+ui-trigger-menu.editor.subscribe(listener)(change).type	emitted	"input" | "compositionend" | "compositionstart" | "selection"
+ui-trigger-menu.editor.subscribe(listener)(change).inserted	emitted	string
+ui-trigger-menu.editor.subscribe(listener)(change).range	emitted	TextRange
+ui-trigger-menu.editor.subscribe(listener)(change).user	emitted	boolean
+ui-trigger-menu.editor.subscribe(listener) [function]()	emitted	(change: EditorChange) => void
+ui-trigger-menu.editor.subscribe [callback assignment]	unresolved	(listener: (change: EditorChange) => void) => () => void
+ui-trigger-menu.editor.subscribe	emitted	(listener: (change: EditorChange) => void) => () => void
 ui-trigger-menu.editor.composing	emitted	() => boolean
 ui-trigger-menu.editor.tokens	emitted	boolean | undefined
-ui-trigger-menu.editor.submit	unresolved	((event?: Event | undefined) => void) | undefined
+ui-trigger-menu.editor.submit [function]()	emitted	(event?: Event | undefined) => void
+ui-trigger-menu.editor.submit	emitted	((event?: Event | undefined) => void) | undefined
 ui-trigger-menu.editor	emitted	TextEditorAdapter | undefined
 ui-trigger-menu.loop	emitted	boolean
 ui-trigger-menu.open	emitted	boolean
@@ -97,7 +106,8 @@ ui-trigger-menu.triggers[].insert(item).arguments[].allowCustomValue	emitted	boo
 ui-trigger-menu.triggers[].insert(item).arguments	emitted	TriggerArgument[] | undefined
 ui-trigger-menu.triggers[].insert(details).match	emitted	TriggerMatch
 ui-trigger-menu.triggers[].insert(details).arguments	emitted	Record<string, string>
-ui-trigger-menu.triggers[].insert	unresolved	((item: TriggerMenuDataItem<string>, details: { match: TriggerMatch; arguments: Record<string, string>; }) => string | Token) | undefined
+ui-trigger-menu.triggers[].insert [callback assignment]	unresolved	(item: TriggerMenuDataItem<string>, details: { match: TriggerMatch; arguments: Record<string, string>; }) => string | Token
+ui-trigger-menu.triggers[].insert	emitted	((item: TriggerMenuDataItem<string>, details: { match: TriggerMatch; arguments: Record<string, string>; }) => string | Token) | undefined
 ui-trigger-menu.triggers	emitted	TriggerDefinition<string>[] | undefined
 ui-trigger-menu.event.dismissattempt.detail.reason	emitted	"outside-press" | "escape-key"
 ui-trigger-menu.event.dismissattempt.detail.event.detail	emitted	number

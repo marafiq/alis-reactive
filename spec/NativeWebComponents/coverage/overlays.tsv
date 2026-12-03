@@ -8,8 +8,8 @@ ui-overlay-host.overlays.entries()[].type	emitted	string
 ui-overlay-host.overlays.entries()[].data	emitted	unknown
 ui-overlay-host.overlays.entries	emitted	() => readonly OverlayEntry[]
 ui-overlay-host.overlays.subscribe()()	emitted	() => void
-ui-overlay-host.overlays.subscribe(listener)	unresolved	() => void
-ui-overlay-host.overlays.subscribe	unresolved	(listener: () => void) => () => void
+ui-overlay-host.overlays.subscribe(listener) [function]()	emitted	() => void
+ui-overlay-host.overlays.subscribe	emitted	(listener: () => void) => () => void
 ui-overlay-host.overlays.attachHost()()	emitted	() => void
 ui-overlay-host.overlays.attachHost	emitted	() => () => void
 ui-overlay-host.overlays.hasHost	emitted	() => boolean

@@ -46,14 +46,16 @@ ui-toast-region.renderToast(toast).action.onAction(event).type	emitted	string
 ui-toast-region.renderToast(toast).action.onAction(event).preventDefault	emitted	() => void
 ui-toast-region.renderToast(toast).action.onAction(event).stopPropagation	emitted	() => void
 ui-toast-region.renderToast(toast).action.onAction(details).source	emitted	ChangeSource
-ui-toast-region.renderToast(toast).action.onAction	unresolved	((event: Event | undefined, details: ActionDetails) => unknown) | undefined
+ui-toast-region.renderToast(toast).action.onAction [callback assignment]	unresolved	(event: Event | undefined, details: ActionDetails) => unknown
+ui-toast-region.renderToast(toast).action.onAction	emitted	((event: Event | undefined, details: ActionDetails) => unknown) | undefined
 ui-toast-region.renderToast(toast).action.href	emitted	string | undefined
 ui-toast-region.renderToast(toast).action.dismiss	emitted	boolean | undefined
 ui-toast-region.renderToast(toast).action	emitted	ToastAction<ToastContent> | undefined
 ui-toast-region.renderToast(toast).description	emitted	ToastContent | undefined
 ui-toast-region.renderToast(toast).title	emitted	ToastContent | undefined
 ui-toast-region.renderToast(toast).cancel.label	emitted	ToastContent
-ui-toast-region.renderToast(toast).cancel.onCancel	unresolved	((event: Event | undefined, details: ActionDetails) => void) | undefined
+ui-toast-region.renderToast(toast).cancel.onCancel [function]()	emitted	(event: Event | undefined, details: ActionDetails) => void
+ui-toast-region.renderToast(toast).cancel.onCancel	emitted	((event: Event | undefined, details: ActionDetails) => void) | undefined
 ui-toast-region.renderToast(toast).cancel	emitted	ToastCancel<ToastContent> | undefined
 ui-toast-region.renderToast(toast).dismissible	emitted	boolean | undefined
 ui-toast-region.renderToast(toast).data	emitted	unknown
@@ -73,9 +75,11 @@ ui-toast-region.renderToast(toast).onDismiss(details).event.detail	emitted	numbe
 ui-toast-region.renderToast(toast).onDismiss(details).event.key	emitted	string
 ui-toast-region.renderToast(toast).onDismiss(details).event	emitted	PointerEvent | MouseEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
 ui-toast-region.renderToast(toast).onDismiss(details).source	emitted	ChangeSource
-ui-toast-region.renderToast(toast).onDismiss(details).cancel	unresolved	() => void
+ui-toast-region.renderToast(toast).onDismiss(details).cancel [function]()	emitted	() => void
+ui-toast-region.renderToast(toast).onDismiss(details).cancel	emitted	() => void
 ui-toast-region.renderToast(toast).onDismiss(details).canceled	emitted	boolean
-ui-toast-region.renderToast(toast).onDismiss	unresolved	((details: ToastDismissDetails) => void) | undefined
+ui-toast-region.renderToast(toast).onDismiss [function]()	emitted	(details: ToastDismissDetails) => void
+ui-toast-region.renderToast(toast).onDismiss	emitted	((details: ToastDismissDetails) => void) | undefined
 ui-toast-region.renderToast(toast).id	emitted	string
 ui-toast-region.renderToast(toast).type	emitted	ToastType
 ui-toast-region.renderToast(toast).duration	emitted	number
@@ -101,7 +105,7 @@ ui-toast-region.toaster.success(message).action	emitted	ToastAction<ToastContent
 ui-toast-region.toaster.success(message).cancel	emitted	ToastCancel<ToastContent> | undefined
 ui-toast-region.toaster.success(message).dismissible	emitted	boolean | undefined
 ui-toast-region.toaster.success(message).data	emitted	unknown
-ui-toast-region.toaster.success(message).onDismiss	unresolved	((details: ToastDismissDetails) => void) | undefined
+ui-toast-region.toaster.success(message).onDismiss	emitted	((details: ToastDismissDetails) => void) | undefined
 ui-toast-region.toaster.success	emitted	(message: ToastContent | ToastOptions<ToastContent>, options?: ToastOptions<ToastContent> | undefined) => string
 ui-toast-region.toaster.error	emitted	(message: ToastContent | ToastOptions<ToastContent>, options?: ToastOptions<ToastContent> | undefined) => string
 ui-toast-region.toaster.info	emitted	(message: ToastContent | ToastOptions<ToastContent>, options?: ToastOptions<ToastContent> | undefined) => string
@@ -119,10 +123,11 @@ ui-toast-region.toaster.update	emitted	(id: string, options: ToastContent | Toas
 ui-toast-region.toaster.dismiss	emitted	(id?: string | undefined) => void
 ui-toast-region.toaster.toasts	emitted	() => readonly Toast<ToastContent>[]
 ui-toast-region.toaster.subscribe()()	emitted	() => void
-ui-toast-region.toaster.subscribe(listener)	unresolved	() => void
-ui-toast-region.toaster.subscribe	unresolved	(listener: () => void) => () => void
+ui-toast-region.toaster.subscribe(listener) [function]()	emitted	() => void
+ui-toast-region.toaster.subscribe	emitted	(listener: () => void) => () => void
 ui-toast-region.toaster()	emitted	Toaster<ToastContent>
 ui-toast-region.toaster	emitted	Toaster<ToastContent> | undefined
+ui-toast-region.toaster.promise [reactive work]	emitted	NativeWebToastWork.Begin / Complete / Fail using the region toaster
 ui-toast-region.attribute.side	emitted	"top" | "bottom"
 ui-toast-region.attribute.align	emitted	"center" | "start" | "end"
 ui-toast-region.attribute.max-visible	emitted	number

@@ -219,6 +219,22 @@ public static class NativeWebToastElements
         return plan.Render<NativeWebToastTitle>(id, FieldMarkup.Html(element.Markup.Render()));
     }
 
+    /// <summary>Registers a typed callback for ui-toast-region.</summary>
+    public static Rendered<NativeWebToastRegion.RenderToastToastCancelOnCancelListener, TModel> NativeWebToastRegionRenderToastToastCancelOnCancelListener<TModel>(this IHtmlHelper<TModel> html, ReactivePlan<TModel> plan, string id)
+        => plan.Render<NativeWebToastRegion.RenderToastToastCancelOnCancelListener>(id, FieldMarkup.Html(TextMarkup.Listener(id)));
+
+    /// <summary>Registers a typed callback for ui-toast-region.</summary>
+    public static Rendered<NativeWebToastRegion.RenderToastToastOnDismissDetailsCancelListener, TModel> NativeWebToastRegionRenderToastToastOnDismissDetailsCancelListener<TModel>(this IHtmlHelper<TModel> html, ReactivePlan<TModel> plan, string id)
+        => plan.Render<NativeWebToastRegion.RenderToastToastOnDismissDetailsCancelListener>(id, FieldMarkup.Html(TextMarkup.Listener(id)));
+
+    /// <summary>Registers a typed callback for ui-toast-region.</summary>
+    public static Rendered<NativeWebToastRegion.RenderToastToastOnDismissListener, TModel> NativeWebToastRegionRenderToastToastOnDismissListener<TModel>(this IHtmlHelper<TModel> html, ReactivePlan<TModel> plan, string id)
+        => plan.Render<NativeWebToastRegion.RenderToastToastOnDismissListener>(id, FieldMarkup.Html(TextMarkup.Listener(id)));
+
+    /// <summary>Registers a typed callback for ui-toast-region.</summary>
+    public static Rendered<NativeWebToastRegion.ToasterSubscribeListener, TModel> NativeWebToastRegionToasterSubscribeListener<TModel>(this IHtmlHelper<TModel> html, ReactivePlan<TModel> plan, string id)
+        => plan.Render<NativeWebToastRegion.ToasterSubscribeListener>(id, FieldMarkup.Html(TextMarkup.Listener(id)));
+
     /// <summary>Registers a promise with action and exposes its typed event to a reactive handler.</summary>
     public static Rendered<NativeWebEventWork<NativeWebToastAction.ActionEventArgs>, TModel> NativeWebToastActionActionWork<TModel>(this IHtmlHelper<TModel> html, ReactivePlan<TModel> plan, string id, string sourceId)
         => plan.Render<NativeWebEventWork<NativeWebToastAction.ActionEventArgs>>(id, FieldMarkup.Html(TextMarkup.Work(id, sourceId, "action")));

@@ -15,6 +15,7 @@ const flag = (type: ts.Type, flags: ts.TypeFlags) => (type.flags & flags) !== 0;
 export class Projection {
   readonly declarations: string[] = [];
   readonly effects: string[] = [];
+  readonly listeners = new Map<ts.Type, { host: string; functionType: string }>();
   readonly rows: Row[] = [];
   readonly sdk: SdkTypes;
   readonly tag: string;
@@ -136,11 +137,43 @@ export class Projection {
     return symbol.declarations?.some(d => ts.isMethodSignature(d) || ts.isMethodDeclaration(d)) === true;
   }
 
+  private listener(type: ts.Type, hint: string, path: string): string | undefined {
+    const known = this.listeners.get(type);
+    if (known !== undefined) return known.functionType;
+    const signatures = type.getCallSignatures();
+    const signature = signatures[0];
+    if (signatures.length !== 1 || signature === undefined || !flag(signature.getReturnType(), ts.TypeFlags.Void)) return undefined;
+    const args: string[] = [];
+    for (const [index, parameter] of signature.getParameters().entries()) {
+      const input = this.form(symbolType(this.sdk.checker, parameter, this.sdk.source), hint + pascal(parameter.name), path + "(" + parameter.name + ")");
+      if (input.kind !== "object" && input.kind !== "value") return undefined;
+      const slot = JSON.stringify(String(index)) + (input.nullable ? ", optional: true" : "");
+      if (input.kind === "object") {
+        args.push("    " + doc(parameter.name, "Callback argument.") + "\n    public " + input.cs + " " + locationName(parameter.name) + " => LiveObject<" + input.cs + ">(" + slot + ");");
+      } else {
+        const property = "ReadOnly<" + this.valueType(input) + ">";
+        args.push("    " + doc(parameter.name, "Callback argument.") + "\n    public " + property + " " + locationName(parameter.name) + " => " + property + "(" + slot + ");");
+      }
+    }
+    const functionType = this.mirror(type, hint + "Function", path + " [function]");
+    const host = this.name(hint.endsWith("Listener") ? hint : hint + "Listener", path + " [listener]");
+    const event = this.name(hint + "Invocation", path + " [arguments]");
+    this.listeners.set(type, { host, functionType });
+    const eventType = args.length === 0 ? "Event" : "Event<" + event + ">";
+    if (args.length > 0) this.declarations.push(doc("Arguments supplied to " + hint + ".", hint) + "\npublic sealed class " + event + " : JsObject\n{\n" + args.join("\n\n") + "\n}");
+    this.declarations.push(doc("Supplies a JavaScript listener for " + hint + ".", hint) + "\npublic sealed class " + host + " : Component\n{\n    /// <inheritdoc />\n    public override ComponentVendor Vendor => NativeWebCallbackListening.Vendor;\n\n    /// <summary>The callback to pass to UI SDK.</summary>\n    public ReadOnly<" + functionType + "> Function => ReadOnly<" + functionType + ">(name: \"listener\");\n\n    /// <summary>Fires with the original arguments when UI SDK invokes the callback.</summary>\n    public " + eventType + " Invoked => " + eventType + "(name: \"invoked\");\n}");
+    return functionType;
+  }
+
   private methods(type: ts.Type, name: string, hint: string, path: string, opt: string, itself = false): string[] {
     const methods = new Map<string, string>();
     for (const signature of type.getCallSignatures()) {
       const result = signature.getReturnType();
-      const awaited = result.getSymbol()?.name === "Promise" ? this.sdk.checker.getAwaitedType(result) : undefined;
+      const awaited = ["Promise", "PromiseLike"].includes(result.getSymbol()?.name ?? "") ? this.sdk.checker.getAwaitedType(result) : undefined;
+      if (itself && awaited !== undefined) {
+        this.record(path + "() [awaited invocation]", "unresolved", this.sdk.checker.typeToString(result));
+        continue;
+      }
       const answer = this.serializable(awaited ?? result, hint + "Result", path + "()");
       const generics: string[] = [];
       let cs = this.valueType(answer);
@@ -189,7 +222,16 @@ export class Projection {
             const typeName = data ? this.valueType(form) : form.cs + (form.kind === "objects" ? "[]" : "");
             const typed = (data ? "Arg<" : "TypedSource<") + typeName + "> " + id;
             choices.push({ declaration: typed, argument: data ? id : "(Arg<" + typeName + ">)" + id, ...(/\bTData\b/.test(typeName) ? { generic: "TData" } : {}) });
-          } else if (form.kind === "callback" && form.type.getCallSignatures().length === 1 && form.type.getCallSignatures()[0]?.getParameters().length === 0) {
+          } else if (form.kind === "callback") {
+            const reference = this.listener(form.type, hint + pascal(parameter.name), location);
+            if (reference !== undefined) {
+              choices.push({ declaration: "TypedSource<" + reference + "> " + id, argument: "(Arg<" + reference + ">)" + id });
+              continue;
+            }
+            if (form.type.getCallSignatures().length !== 1 || form.type.getCallSignatures()[0]?.getParameters().length !== 0) {
+              this.record(location, "unresolved", this.sdk.checker.typeToString(form.type));
+              continue;
+            }
             const callback = form.type.getCallSignatures()[0];
             if (callback === undefined) throw new Error("Missing callback at " + location);
             const value = this.form(callback.getReturnType(), hint + "Answer", location);
@@ -223,6 +265,10 @@ export class Projection {
         const effects = (result.kind === "void" || mayReturnVoid) && path === this.tag + "." + name;
         if ((effects || result.kind === "value" || result.kind === "object" || result.kind === "objects") && args.every(a => a !== undefined) && !/\bTData\b/.test(result.cs)) {
           const parameters = signature.getParameters();
+          if (effects && parameters.length === 0) {
+            this.effects.push("    " + doc("Runs when UI SDK calls " + name + ".", name) + "\n    public Event " + cs + " => Event(" + JSON.stringify(name) + ");");
+            return "effect";
+          }
           const first = parameters[0];
           const firstType = first === undefined ? undefined : this.form(symbolType(this.sdk.checker, first, this.sdk.source), hint + "Input", path + "(input)");
           let cls: string;
@@ -263,6 +309,17 @@ export class Projection {
         return "";
       }
       if (binding !== undefined) written.push(binding);
+      else {
+        const reference = this.listener(clean, options.hint, path);
+        if (reference !== undefined) {
+          const descriptor = (options.readonly ? "ReadOnly" : "Property") + "<" + reference + (clean !== type ? "?" : "") + ">";
+          written.push("public " + descriptor + " " + cs + " => " + descriptor + "(" + call + ");");
+        } else if (path !== this.tag + "." + name) {
+          const invocations = this.methods(clean, name, options.hint, path, optional);
+          written.push(...invocations);
+          if (!options.readonly && invocations.length > 0) this.record(path + " [callback assignment]", "unresolved", this.sdk.checker.typeToString(clean));
+        }
+      }
     } else {
       const raw = this.form(type, options.hint, path);
       const form = raw.kind === "unsupported" ? this.serializable(type, options.hint, path) : raw;

@@ -36,5 +36,13 @@ public static class NativeWebPreferencesElements
         element.Markup.Set("id", id);
         return plan.Render<NativeWebPreferences>(id, FieldMarkup.Html(element.Markup.Render()));
     }
+
+    /// <summary>Registers a typed callback for ui-preferences.</summary>
+    public static Rendered<NativeWebPreferences.PreferencesItemStorageSubscribeListener, TModel> NativeWebPreferencesPreferencesItemStorageSubscribeListener<TModel>(this IHtmlHelper<TModel> html, ReactivePlan<TModel> plan, string id)
+        => plan.Render<NativeWebPreferences.PreferencesItemStorageSubscribeListener>(id, FieldMarkup.Html(TextMarkup.Listener(id)));
+
+    /// <summary>Registers a typed callback for ui-preferences.</summary>
+    public static Rendered<NativeWebPreferences.PreferencesItemSubscribeListener, TModel> NativeWebPreferencesPreferencesItemSubscribeListener<TModel>(this IHtmlHelper<TModel> html, ReactivePlan<TModel> plan, string id)
+        => plan.Render<NativeWebPreferences.PreferencesItemSubscribeListener>(id, FieldMarkup.Html(TextMarkup.Listener(id)));
 }
 #endif

@@ -21,6 +21,8 @@ The tool checks project, lockfile and installed versions for both vendor package
 
 `check` compares generated source, bundle imports, receipts and contract reports. `coverage` performs that check and exits nonzero for unresolved contracts. Read the precise member, argument or return in `spec/NativeWebComponents/coverage/<entry>.tsv`. An absent row records a declaration missing at runtime or a value typed as absent in that alternative. An emitted event row covers subscription. Its payload members have their own rows.
 
+Keep all declarations, builders and vendor adapters inside the consumer package. Use the existing public Alis.Reactive API. Report a signature that cannot be represented there.
+
 For an unfamiliar signature, read its source in the installed declarations and the actual browser implementation. Extend the corresponding type or attribute rule and its test, regenerate the affected entry, run `api`, compile both hosts and exercise the consuming behavior. The public API command uses the two real Roslyn builds and updates only the unshipped surfaces. Check its diff.
 
 For an upgrade, change the two exact npm pins, regenerate the root lock, install it and run the unnamed commands. Review additions, removals, changed signatures and unresolved rows for that version. Use the current package's names in consumers.

@@ -302,6 +302,9 @@ public sealed partial class NativeWebTokenInput : Component
         /// <summary>The text a token is written as.</summary>
         public Callback<TokenObject, string> Format => Callback<TokenObject, string>(name: "format");
 
+        /// <summary>Text back into a value, with tokens wherever their text appears.</summary>
+        public MethodResult<TokenInputValueList<TData>> Parse<TData>(Arg<string> @text) => Method<TokenInputValueList<TData>>([@text], name: "parse");
+
         /// <summary>How plain text is written so `parse` reads it back as text. `next` is the token that follows it, if any. Defaults to the text as is.</summary>
         public Callback<ApiGetTextCodecEscapeArguments, string> Escape => Callback<ApiGetTextCodecEscapeArguments, string>(name: "escape", optional: true);
     }
@@ -581,10 +584,171 @@ public sealed partial class NativeWebTokenInput : Component
 
     }
 
+    /// <summary>The () =&gt; void object.</summary>
+    public sealed class ControllerEditorSubscribeResultObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke() => CallItself([]);
+    }
+
+    /// <summary>The values UI SDK accepts for ControllerEditorSubscribeListenerChangeType.</summary>
+    [JsonConverter(typeof(JsonStringEnumConverter<ControllerEditorSubscribeListenerChangeTypeChoice>))]
+    public enum ControllerEditorSubscribeListenerChangeTypeChoice
+    {
+        /// <summary>compositionend</summary>
+        [JsonStringEnumMemberName("compositionend")]
+        Compositionend,
+
+        /// <summary>compositionstart</summary>
+        [JsonStringEnumMemberName("compositionstart")]
+        Compositionstart,
+
+        /// <summary>input</summary>
+        [JsonStringEnumMemberName("input")]
+        Input,
+
+        /// <summary>selection</summary>
+        [JsonStringEnumMemberName("selection")]
+        Selection,
+    }
+
+    /// <summary>The EditorChange object.</summary>
+    public sealed class EditorChangeObject : JsObject
+    {
+        /// <summary>Accesses type.</summary>
+        public Property<ControllerEditorSubscribeListenerChangeTypeChoice> Type => Property<ControllerEditorSubscribeListenerChangeTypeChoice>(name: "type");
+
+        /// <summary>The text the edit put in, where `range` was.</summary>
+        public Property<string> Inserted => Property<string>(name: "inserted", optional: true);
+
+        /// <summary>The range the edit replaced, in offsets from before the edit.</summary>
+        public TextRangeObject Range => LiveObject<TextRangeObject>(name: "range", optional: true);
+
+        /// <summary>The range the edit replaced, in offsets from before the edit.</summary>
+        public Property<TextRangeData> RangeData => Property<TextRangeData>(name: "range", optional: true);
+
+        /// <summary>The range the edit replaced, in offsets from before the edit.</summary>
+        public Property<TextRangeObject> RangeReference => Property<TextRangeObject>(name: "range", optional: true);
+
+        /// <summary>Whether a person typed, pasted or dictated it. A collaborator's or a program's edit is `false`, and never opens a menu.</summary>
+        public Property<bool> User => Property<bool>(name: "user", optional: true);
+    }
+
+    /// <summary>The values UI SDK accepts for ControllerEditorSubscribeListenerFunctionInvokeChangeValueType.</summary>
+    [JsonConverter(typeof(JsonStringEnumConverter<ControllerEditorSubscribeListenerFunctionInvokeChangeValueTypeChoice>))]
+    public enum ControllerEditorSubscribeListenerFunctionInvokeChangeValueTypeChoice
+    {
+        /// <summary>input</summary>
+        [JsonStringEnumMemberName("input")]
+        Input,
+    }
+
+    /// <summary>Data accepted by ControllerEditorSubscribeListenerFunctionInvokeChangeValue.</summary>
+    public sealed record ControllerEditorSubscribeListenerFunctionInvokeChangeValueInputData
+    {
+        /// <summary>type</summary>
+        [JsonPropertyName("type")]
+        public required ControllerEditorSubscribeListenerFunctionInvokeChangeValueTypeChoice Type { get; init; }
+
+        /// <summary>The text the edit put in, where `range` was.</summary>
+        [JsonPropertyName("inserted")]
+        public required string Inserted { get; init; }
+
+        /// <summary>The range the edit replaced, in offsets from before the edit.</summary>
+        [JsonPropertyName("range")]
+        public required TextRangeData Range { get; init; }
+
+        /// <summary>Whether a person typed, pasted or dictated it. A collaborator's or a program's edit is `false`, and never opens a menu.</summary>
+        [JsonPropertyName("user")]
+        public required bool User { get; init; }
+    }
+
+    /// <summary>The values UI SDK accepts for ControllerEditorSubscribeListenerFunctionInvokeChangeValueType.</summary>
+    [JsonConverter(typeof(JsonStringEnumConverter<ControllerEditorSubscribeListenerFunctionInvokeChangeValueTypeChoiceType>))]
+    public enum ControllerEditorSubscribeListenerFunctionInvokeChangeValueTypeChoiceType
+    {
+        /// <summary>compositionend</summary>
+        [JsonStringEnumMemberName("compositionend")]
+        Compositionend,
+
+        /// <summary>compositionstart</summary>
+        [JsonStringEnumMemberName("compositionstart")]
+        Compositionstart,
+
+        /// <summary>selection</summary>
+        [JsonStringEnumMemberName("selection")]
+        Selection,
+    }
+
+    /// <summary>Data accepted by ControllerEditorSubscribeListenerFunctionInvokeChangeValue.</summary>
+    public sealed record ControllerEditorSubscribeListenerFunctionInvokeChangeValueTypeData
+    {
+        /// <summary>type</summary>
+        [JsonPropertyName("type")]
+        public required ControllerEditorSubscribeListenerFunctionInvokeChangeValueTypeChoiceType Type { get; init; }
+    }
+
+    /// <summary>The (change: EditorChange) =&gt; void object.</summary>
+    public sealed class ControllerEditorSubscribeListenerFunctionObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke(Arg<NativeWebChoice<ControllerEditorSubscribeListenerFunctionInvokeChangeValueInputData, ControllerEditorSubscribeListenerFunctionInvokeChangeValueTypeData>> @change) => CallItself([@change]);
+    }
+
+    /// <summary>Arguments supplied to ControllerEditorSubscribeListener.</summary>
+    public sealed class ControllerEditorSubscribeListenerInvocation : JsObject
+    {
+        /// <summary>change</summary>
+        public EditorChangeObject Change => LiveObject<EditorChangeObject>("0");
+    }
+
+    /// <summary>Supplies a JavaScript listener for ControllerEditorSubscribeListener.</summary>
+    public sealed class ControllerEditorSubscribeListener : Component
+    {
+        /// <inheritdoc />
+        public override ComponentVendor Vendor => NativeWebCallbackListening.Vendor;
+
+        /// <summary>The callback to pass to UI SDK.</summary>
+        public ReadOnly<ControllerEditorSubscribeListenerFunctionObject> Function => ReadOnly<ControllerEditorSubscribeListenerFunctionObject>(name: "listener");
+
+        /// <summary>Fires with the original arguments when UI SDK invokes the callback.</summary>
+        public Event<ControllerEditorSubscribeListenerInvocation> Invoked => Event<ControllerEditorSubscribeListenerInvocation>(name: "invoked");
+    }
+
     /// <summary>Arguments passed to composing.</summary>
     public sealed class ControllerEditorComposingArguments : JsObject
     {
 
+    }
+
+    /// <summary>The (event?: Event | undefined) =&gt; void object.</summary>
+    public sealed class ControllerEditorSubmitFunctionObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke() => CallItself([]);
+
+        /// <summary>Calls the function.</summary>
+        public void Invoke(TypedSource<EventObject> @event) => CallItself([(Arg<EventObject>)@event]);
+    }
+
+    /// <summary>Arguments supplied to ControllerEditorSubmit.</summary>
+    public sealed class ControllerEditorSubmitInvocation : JsObject
+    {
+        /// <summary>event</summary>
+        public EventObject EventValue => LiveObject<EventObject>("0", optional: true);
+    }
+
+    /// <summary>Supplies a JavaScript listener for ControllerEditorSubmit.</summary>
+    public sealed class ControllerEditorSubmitListener : Component
+    {
+        /// <inheritdoc />
+        public override ComponentVendor Vendor => NativeWebCallbackListening.Vendor;
+
+        /// <summary>The callback to pass to UI SDK.</summary>
+        public ReadOnly<ControllerEditorSubmitFunctionObject> Function => ReadOnly<ControllerEditorSubmitFunctionObject>(name: "listener");
+
+        /// <summary>Fires with the original arguments when UI SDK invokes the callback.</summary>
+        public Event<ControllerEditorSubmitInvocation> Invoked => Event<ControllerEditorSubmitInvocation>(name: "invoked");
     }
 
     /// <summary>The TextEditorAdapter object.</summary>
@@ -605,11 +769,23 @@ public sealed partial class NativeWebTokenInput : Component
         /// <summary>The rectangle at a text offset, for anchoring.</summary>
         public Callback<ControllerEditorRectAtArguments, TextRectData?> RectAt => Callback<ControllerEditorRectAtArguments, TextRectData?>(name: "rectAt");
 
+        /// <summary>Replaces a range with text or a token as one undoable step, and puts the caret after it.</summary>
+        public void Replace<TData>(Arg<TextRangeData> @range, Arg<NativeWebChoice<string, TokenData<TData>>> @content) => Method([@range, @content], name: "replace");
+
+        /// <summary>Replaces a range with text or a token as one undoable step, and puts the caret after it.</summary>
+        public void Replace<TData>(Arg<TextRangeData> @range, Arg<NativeWebChoice<string, TokenData<TData>>> @content, TypedSource<EditorReplaceOptionsObject> @options) => Method([@range, @content, (Arg<EditorReplaceOptionsObject>)@options], name: "replace");
+
+        /// <summary>Calls `listener` for text edits, caret moves and composition. Returns a cleanup.</summary>
+        public ControllerEditorSubscribeResultObject Subscribe(TypedSource<ControllerEditorSubscribeListenerFunctionObject> @listener) => ReturnedObject<ControllerEditorSubscribeResultObject>([(Arg<ControllerEditorSubscribeListenerFunctionObject>)@listener], name: "subscribe");
+
         /// <summary>Whether an input method is composing.</summary>
         public Callback<ControllerEditorComposingArguments, bool> Composing => Callback<ControllerEditorComposingArguments, bool>(name: "composing");
 
         /// <summary>Whether `replace` accepts tokens.</summary>
         public Property<bool?> Tokens => Property<bool?>(name: "tokens", optional: true);
+
+        /// <summary>Sends what's typed, like a form submit, for items that end with `after: "submit"`.</summary>
+        public Property<ControllerEditorSubmitFunctionObject?> Submit => Property<ControllerEditorSubmitFunctionObject?>(name: "submit", optional: true);
     }
 
     /// <summary>The { getValue: () =&gt; TokenInputValue; setValue: (value: TokenInputValue, options?: TokenInputChangeOptions | undefined) =&gt; boolean; ... 11 more ...; editor: TextEditorAdapter; } object.</summary>

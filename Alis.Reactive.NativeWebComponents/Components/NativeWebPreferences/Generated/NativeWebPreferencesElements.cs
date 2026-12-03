@@ -64,6 +64,33 @@ public sealed partial class NativeWebPreferences : Component
         public void Invoke() => CallItself([]);
     }
 
+    /// <summary>The (value: string | null) =&gt; void object.</summary>
+    public sealed class PreferencesItemStorageSubscribeListenerFunctionObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke(Arg<string?> @value) => CallItself([@value]);
+    }
+
+    /// <summary>Arguments supplied to PreferencesItemStorageSubscribeListener.</summary>
+    public sealed class PreferencesItemStorageSubscribeListenerInvocation : JsObject
+    {
+        /// <summary>value</summary>
+        public ReadOnly<string?> Value => ReadOnly<string?>("0", optional: true);
+    }
+
+    /// <summary>Supplies a JavaScript listener for PreferencesItemStorageSubscribeListener.</summary>
+    public sealed class PreferencesItemStorageSubscribeListener : Component
+    {
+        /// <inheritdoc />
+        public override ComponentVendor Vendor => NativeWebCallbackListening.Vendor;
+
+        /// <summary>The callback to pass to UI SDK.</summary>
+        public ReadOnly<PreferencesItemStorageSubscribeListenerFunctionObject> Function => ReadOnly<PreferencesItemStorageSubscribeListenerFunctionObject>(name: "listener");
+
+        /// <summary>Fires with the original arguments when UI SDK invokes the callback.</summary>
+        public Event<PreferencesItemStorageSubscribeListenerInvocation> Invoked => Event<PreferencesItemStorageSubscribeListenerInvocation>(name: "invoked");
+    }
+
     /// <summary>The { id: string; kind: Kind; readsOnServer: boolean; script: (options: StorageScriptOptions) =&gt; string | undefined; available: () =&gt; boolean; get: () =&gt; string | null; set: (value: string) =&gt; boolean; remove: () =&gt; boolean; subscribe(listener: (value: string | null) =&gt; void): () =&gt; void; } object.</summary>
     public sealed class PreferencesItemStorageObject : JsObject
     {
@@ -90,6 +117,9 @@ public sealed partial class NativeWebPreferences : Component
 
         /// <summary>Removes the value. Returns false when writing is unavailable or the</summary>
         public MethodResult<bool> Remove() => Method<bool>(name: "remove");
+
+        /// <summary>Hears the value change, through another storage with the same ID on the</summary>
+        public PreferencesItemStorageSubscribeResultObject Subscribe(TypedSource<PreferencesItemStorageSubscribeListenerFunctionObject> @listener) => ReturnedObject<PreferencesItemStorageSubscribeResultObject>([(Arg<PreferencesItemStorageSubscribeListenerFunctionObject>)@listener], name: "subscribe");
     }
 
     /// <summary>The { value: string; } object.</summary>
@@ -128,6 +158,33 @@ public sealed partial class NativeWebPreferences : Component
 
     }
 
+    /// <summary>The () =&gt; void object.</summary>
+    public sealed class PreferencesItemSubscribeResultObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke() => CallItself([]);
+    }
+
+    /// <summary>The () =&gt; void object.</summary>
+    public sealed class PreferencesItemSubscribeListenerFunctionObject : JsObject
+    {
+        /// <summary>Calls the function.</summary>
+        public void Invoke() => CallItself([]);
+    }
+
+    /// <summary>Supplies a JavaScript listener for PreferencesItemSubscribeListener.</summary>
+    public sealed class PreferencesItemSubscribeListener : Component
+    {
+        /// <inheritdoc />
+        public override ComponentVendor Vendor => NativeWebCallbackListening.Vendor;
+
+        /// <summary>The callback to pass to UI SDK.</summary>
+        public ReadOnly<PreferencesItemSubscribeListenerFunctionObject> Function => ReadOnly<PreferencesItemSubscribeListenerFunctionObject>(name: "listener");
+
+        /// <summary>Fires with the original arguments when UI SDK invokes the callback.</summary>
+        public Event Invoked => Event(name: "invoked");
+    }
+
     /// <summary>The PreferenceLike object.</summary>
     public sealed class PreferenceLikeObject : JsObject
     {
@@ -160,6 +217,9 @@ public sealed partial class NativeWebPreferences : Component
 
         /// <summary>The current state.</summary>
         public Callback<PreferencesItemGetArguments, PreferencesItemGetAnswerValueData> Get => Callback<PreferencesItemGetArguments, PreferencesItemGetAnswerValueData>(name: "get");
+
+        /// <summary>Hears every change. Returns the function that stops it.</summary>
+        public PreferencesItemSubscribeResultObject Subscribe(TypedSource<PreferencesItemSubscribeListenerFunctionObject> @listener) => ReturnedObject<PreferencesItemSubscribeResultObject>([(Arg<PreferencesItemSubscribeListenerFunctionObject>)@listener], name: "subscribe");
     }
 }
 
