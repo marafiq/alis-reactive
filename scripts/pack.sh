@@ -16,7 +16,7 @@ Builds delivery artifacts in order:
      build/packages.<id>.lock.json
   2. the browser bundle, node build.mjs, which each package carries
   3. run dotnet build --configuration Release
-  4. pack the four packages that ship code into ./nupkgs
+  4. pack the five packages that ship code into ./nupkgs
   5. read each package's nuspec back: its id and version, its frameworks, and for
      AlisReactive.Native, AlisReactive.Fusion and AlisReactive.OpenTelemetry the
      dependency on AlisReactive at exactly this version, [<version>], excluding no
@@ -25,7 +25,7 @@ Builds delivery artifacts in order:
 The script clears old .nupkg/.snupkg files from ./nupkgs first so the output
 list only contains packages from this run. dotnet pack never runs npm.
 Exit 1 when a lock file disagrees with its project, or a package reads back other
-than the six ids ship.
+than the seven ids ship.
 USAGE
 }
 
@@ -53,6 +53,7 @@ OUTPUT_DIR="nupkgs"
 PACKAGES=(
   Alis.Reactive
   Alis.Reactive.Native
+  Alis.Reactive.NativeWebComponents
   Alis.Reactive.Fusion
   Alis.Reactive.OpenTelemetry
 )
@@ -95,6 +96,7 @@ exactly = f"[{version}]"
 shipped = {
     "AlisReactive": (code, None),
     "AlisReactive.Native": (code, exactly),
+    "AlisReactive.NativeWebComponents": (code, exactly),
     "AlisReactive.Fusion": (code, exactly),
     "AlisReactive.OpenTelemetry": (code, exactly),
     "AlisReactive.DesignSystem": (code, None),
@@ -105,7 +107,7 @@ problems = []
 packed = sorted(path.name for path in folder.glob("*.nupkg"))
 expected = sorted(f"{package}.{version}.nupkg" for package in shipped)
 for name in sorted(set(packed) - set(expected)):
-    problems.append(f"{folder}/{name} is packed and is none of the six ids at {version}")
+    problems.append(f"{folder}/{name} is packed and is none of the seven ids at {version}")
 
 for package, (frameworks, dependency) in shipped.items():
     path = folder / f"{package}.{version}.nupkg"

@@ -1,0 +1,104 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-date-input.api.getValue	emitted	() => string | null
+ui-date-input.api.setValue(options).reason	emitted	DateInputValueChangeReason | undefined
+ui-date-input.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-date-input.api.setValue(options).event.type	emitted	string
+ui-date-input.api.setValue(options).event.preventDefault	emitted	() => void
+ui-date-input.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-date-input.api.setValue(options).event	emitted	Event | undefined
+ui-date-input.api.setValue	emitted	(value: string | null, options?: DateInputChangeOptions | undefined) => boolean
+ui-date-input.api.clear	emitted	(options?: DateInputChangeOptions | undefined) => boolean
+ui-date-input.api.focus	emitted	(segment?: string | undefined) => void
+ui-date-input.api	emitted	{ getValue: () => string | null; setValue: (value: string | null, options?: DateInputChangeOptions | undefined) => boolean; clear: (options?: DateInputChangeOptions | undefined) => boolean; focus: (segment?: string | undefined) => void; }
+ui-date-input.checkValidity	emitted	() => boolean
+ui-date-input.controller	emitted	{ getValue: () => string | null; setValue: (value: string | null, options?: DateInputChangeOptions | undefined) => boolean; clear: (options?: DateInputChangeOptions | undefined) => boolean; focus: (segment?: string | undefined) => void; } | undefined
+ui-date-input.debug	emitted	boolean
+ui-date-input.defaultValue	emitted	string | null | undefined
+ui-date-input.disabled	emitted	boolean
+ui-date-input.form.length	emitted	number
+ui-date-input.form.name	emitted	string
+ui-date-input.form.checkValidity	emitted	() => boolean
+ui-date-input.form.reportValidity	emitted	() => boolean
+ui-date-input.form.requestSubmit(submitter).id	emitted	string
+ui-date-input.form.requestSubmit(submitter).tagName	emitted	string
+ui-date-input.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-date-input.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-date-input.form.requestSubmit(submitter).textContent	emitted	string
+ui-date-input.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-date-input.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-date-input.form.id	emitted	string
+ui-date-input.form.tagName	emitted	string
+ui-date-input.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-date-input.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-date-input.form.textContent	emitted	string
+ui-date-input.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-date-input.form	emitted	HTMLFormElement | null
+ui-date-input.granularity	emitted	DateInputGranularity | undefined
+ui-date-input.hourCycle	emitted	HourCycle | undefined
+ui-date-input.labels.length	emitted	number
+ui-date-input.labels.item().textContent	emitted	string | null
+ui-date-input.labels.item	emitted	(index: number) => Node | null
+ui-date-input.labels	emitted	NodeList
+ui-date-input.locale	emitted	string | undefined
+ui-date-input.max	emitted	string | undefined
+ui-date-input.min	emitted	string | undefined
+ui-date-input.name	emitted	string
+ui-date-input.readOnly	emitted	boolean
+ui-date-input.reportValidity	emitted	() => boolean
+ui-date-input.required	emitted	boolean
+ui-date-input.setCustomValidity	emitted	(message: string) => void
+ui-date-input.unavailable [{ from: string; to: string; }].from	emitted	string
+ui-date-input.unavailable [{ from: string; to: string; }].to	emitted	string
+ui-date-input.unavailable [{ weekday: readonly number[]; }].weekday	emitted	readonly number[]
+ui-date-input.unavailable [{ before: string; }].before	emitted	string
+ui-date-input.unavailable [{ after: string; }].after	emitted	string
+ui-date-input.unavailable [unsupported]	unresolved	readonly DateMatcher[]
+ui-date-input.unavailable	emitted	DateMatchers | undefined
+ui-date-input.validationMessage	emitted	string
+ui-date-input.validity.badInput	emitted	boolean
+ui-date-input.validity.customError	emitted	boolean
+ui-date-input.validity.patternMismatch	emitted	boolean
+ui-date-input.validity.rangeOverflow	emitted	boolean
+ui-date-input.validity.rangeUnderflow	emitted	boolean
+ui-date-input.validity.stepMismatch	emitted	boolean
+ui-date-input.validity.tooLong	emitted	boolean
+ui-date-input.validity.tooShort	emitted	boolean
+ui-date-input.validity.typeMismatch	emitted	boolean
+ui-date-input.validity.valid	emitted	boolean
+ui-date-input.validity.valueMissing	emitted	boolean
+ui-date-input.validity	emitted	ValidityState
+ui-date-input.value	emitted	string | null
+ui-date-input.willValidate	emitted	boolean
+ui-date-input.event.valuechange.detail.reason	emitted	"imperative" | "input-change" | "reset" | "paste" | "restore" | "step-key"
+ui-date-input.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-date-input.event.valuechange.detail.event.type	emitted	string
+ui-date-input.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-date-input.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-date-input.event.valuechange.detail.event.key	emitted	string
+ui-date-input.event.valuechange.detail.event.detail	emitted	number
+ui-date-input.event.valuechange.detail.event	emitted	Event | ClipboardEvent | KeyboardEvent | undefined
+ui-date-input.event.valuechange.detail.source	emitted	ChangeSource
+ui-date-input.event.valuechange.detail.value	emitted	string | null
+ui-date-input.event.valuechange.detail	emitted	UiChangeDetail<string | null, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "input-change"; event?: Event | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; } | { ...; }>
+ui-date-input.event.valuechange.defaultPrevented	emitted	boolean
+ui-date-input.event.valuechange.type	emitted	string
+ui-date-input.event.valuechange.preventDefault	emitted	() => void
+ui-date-input.event.valuechange.stopPropagation	emitted	() => void
+ui-date-input.event.valuechange	emitted	UiChangeEvent<string | null, DateInputValueChangeReason>
+ui-date-input.attribute.value	emitted	string
+ui-date-input.attribute.default-value	emitted	string
+ui-date-input.attribute.granularity	emitted	"day" | "hour" | "minute" | "second"
+ui-date-input.attribute.hour-cycle	emitted	number
+ui-date-input.attribute.min	emitted	string
+ui-date-input.attribute.max	emitted	string
+ui-date-input.attribute.unavailable	emitted	string
+ui-date-input.attribute.locale	emitted	string
+ui-date-input.attribute.disabled	emitted	boolean
+ui-date-input.attribute.read-only	emitted	boolean
+ui-date-input.attribute.required	emitted	boolean
+ui-date-input.attribute.name	emitted	string
+ui-date-input.attribute.form	emitted	string
+ui-date-input.attribute.debug	emitted	boolean
+ui-date-input-segment.segment	emitted	string | undefined
+ui-date-input-segment.attribute.for	emitted	string

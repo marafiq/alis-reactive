@@ -1,0 +1,192 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-checkbox.api.toggle(details).reason	emitted	CheckboxCheckedChangeReason | undefined
+ui-checkbox.api.toggle(details).event.defaultPrevented	emitted	boolean
+ui-checkbox.api.toggle(details).event.type	emitted	string
+ui-checkbox.api.toggle(details).event.preventDefault	emitted	() => void
+ui-checkbox.api.toggle(details).event.stopPropagation	emitted	() => void
+ui-checkbox.api.toggle(details).event	emitted	Event | undefined
+ui-checkbox.api.toggle	emitted	(details?: CheckboxChangeOptions | undefined) => boolean
+ui-checkbox.api.getChecked	emitted	() => CheckedState
+ui-checkbox.api.setChecked	emitted	(checked: CheckedState, details?: CheckboxChangeOptions | undefined) => boolean
+ui-checkbox.api.focus	emitted	() => void
+ui-checkbox.api	emitted	{ toggle: (details?: CheckboxChangeOptions | undefined) => boolean; getChecked: () => CheckedState; setChecked: (checked: CheckedState, details?: CheckboxChangeOptions | undefined) => boolean; focus: () => void; }
+ui-checkbox.checkValidity	emitted	() => boolean
+ui-checkbox.checked	emitted	boolean | "indeterminate"
+ui-checkbox.controller.toggle	emitted	(details?: any) => boolean
+ui-checkbox.controller.getChecked	emitted	() => CheckedState
+ui-checkbox.controller.setChecked	emitted	(checked: CheckedState, details?: any) => boolean
+ui-checkbox.controller.focus	emitted	() => void
+ui-checkbox.controller	emitted	AlisCatalogType36
+ui-checkbox.debug	emitted	boolean
+ui-checkbox.defaultChecked	emitted	CheckedState | undefined
+ui-checkbox.disabled	emitted	boolean
+ui-checkbox.form.length	emitted	number
+ui-checkbox.form.name	emitted	string
+ui-checkbox.form.checkValidity	emitted	() => boolean
+ui-checkbox.form.reportValidity	emitted	() => boolean
+ui-checkbox.form.requestSubmit(submitter).id	emitted	string
+ui-checkbox.form.requestSubmit(submitter).tagName	emitted	string
+ui-checkbox.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-checkbox.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-checkbox.form.requestSubmit(submitter).textContent	emitted	string
+ui-checkbox.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-checkbox.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-checkbox.form.id	emitted	string
+ui-checkbox.form.tagName	emitted	string
+ui-checkbox.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-checkbox.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-checkbox.form.textContent	emitted	string
+ui-checkbox.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-checkbox.form	emitted	HTMLFormElement | null
+ui-checkbox.labels.length	emitted	number
+ui-checkbox.labels.item().textContent	emitted	string | null
+ui-checkbox.labels.item	emitted	(index: number) => Node | null
+ui-checkbox.labels	emitted	NodeList
+ui-checkbox.name	emitted	string
+ui-checkbox.parent	emitted	boolean
+ui-checkbox.readOnly	emitted	boolean
+ui-checkbox.reportValidity	emitted	() => boolean
+ui-checkbox.required	emitted	boolean
+ui-checkbox.setCustomValidity	emitted	(message: string) => void
+ui-checkbox.validationMessage	emitted	string
+ui-checkbox.validity.badInput	emitted	boolean
+ui-checkbox.validity.customError	emitted	boolean
+ui-checkbox.validity.patternMismatch	emitted	boolean
+ui-checkbox.validity.rangeOverflow	emitted	boolean
+ui-checkbox.validity.rangeUnderflow	emitted	boolean
+ui-checkbox.validity.stepMismatch	emitted	boolean
+ui-checkbox.validity.tooLong	emitted	boolean
+ui-checkbox.validity.tooShort	emitted	boolean
+ui-checkbox.validity.typeMismatch	emitted	boolean
+ui-checkbox.validity.valid	emitted	boolean
+ui-checkbox.validity.valueMissing	emitted	boolean
+ui-checkbox.validity	emitted	ValidityState
+ui-checkbox.value	emitted	string | undefined
+ui-checkbox.willValidate	emitted	boolean
+ui-checkbox.event.checkedchange.detail.reason	emitted	"imperative" | "reset" | "press" | "restore"
+ui-checkbox.event.checkedchange.detail.event.detail	emitted	number
+ui-checkbox.event.checkedchange.detail.event.defaultPrevented	emitted	boolean
+ui-checkbox.event.checkedchange.detail.event.type	emitted	string
+ui-checkbox.event.checkedchange.detail.event.preventDefault	emitted	() => void
+ui-checkbox.event.checkedchange.detail.event.stopPropagation	emitted	() => void
+ui-checkbox.event.checkedchange.detail.event.button	emitted	number
+ui-checkbox.event.checkedchange.detail.event.clientX	emitted	number
+ui-checkbox.event.checkedchange.detail.event.clientY	emitted	number
+ui-checkbox.event.checkedchange.detail.event.x	emitted	number
+ui-checkbox.event.checkedchange.detail.event.y	emitted	number
+ui-checkbox.event.checkedchange.detail.event.key	emitted	string
+ui-checkbox.event.checkedchange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-checkbox.event.checkedchange.detail.source	emitted	ChangeSource
+ui-checkbox.event.checkedchange.detail.value	emitted	boolean | "indeterminate"
+ui-checkbox.event.checkedchange.detail	emitted	UiChangeDetail<boolean | "indeterminate", { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "reset"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; }>
+ui-checkbox.event.checkedchange.defaultPrevented	emitted	boolean
+ui-checkbox.event.checkedchange.type	emitted	string
+ui-checkbox.event.checkedchange.preventDefault	emitted	() => void
+ui-checkbox.event.checkedchange.stopPropagation	emitted	() => void
+ui-checkbox.event.checkedchange	emitted	UiChangeEvent<boolean | "indeterminate", CheckboxCheckedChangeReason>
+ui-checkbox.attribute.checked	emitted	boolean | "indeterminate"
+ui-checkbox.attribute.default-checked	emitted	boolean | "indeterminate"
+ui-checkbox.attribute.disabled	emitted	boolean
+ui-checkbox.attribute.read-only	emitted	boolean
+ui-checkbox.attribute.required	emitted	boolean
+ui-checkbox.attribute.name	emitted	string
+ui-checkbox.attribute.value	emitted	string
+ui-checkbox.attribute.form	emitted	string
+ui-checkbox.attribute.parent	emitted	boolean
+ui-checkbox.attribute.debug	emitted	boolean
+ui-checkbox-group.allValues	emitted	string[] | undefined
+ui-checkbox-group.api.getValue	emitted	() => string[]
+ui-checkbox-group.api.setValue(details).reason	emitted	CheckboxGroupValueChangeReason | undefined
+ui-checkbox-group.api.setValue(details).event.defaultPrevented	emitted	boolean
+ui-checkbox-group.api.setValue(details).event.type	emitted	string
+ui-checkbox-group.api.setValue(details).event.preventDefault	emitted	() => void
+ui-checkbox-group.api.setValue(details).event.stopPropagation	emitted	() => void
+ui-checkbox-group.api.setValue(details).event	emitted	Event | undefined
+ui-checkbox-group.api.setValue	emitted	(value: string[], details?: CheckboxGroupChangeOptions | undefined) => boolean
+ui-checkbox-group.api.focus	emitted	() => void
+ui-checkbox-group.api	emitted	CheckboxGroupController
+ui-checkbox-group.checkValidity	emitted	() => boolean
+ui-checkbox-group.controller.getValue	emitted	() => string[]
+ui-checkbox-group.controller.setValue	emitted	(value: string[], details?: any) => boolean
+ui-checkbox-group.controller.focus	emitted	() => void
+ui-checkbox-group.controller	emitted	AlisCatalogType41
+ui-checkbox-group.debug	emitted	boolean
+ui-checkbox-group.defaultValue	emitted	string[] | undefined
+ui-checkbox-group.disabled	emitted	boolean
+ui-checkbox-group.form.length	emitted	number
+ui-checkbox-group.form.name	emitted	string
+ui-checkbox-group.form.checkValidity	emitted	() => boolean
+ui-checkbox-group.form.reportValidity	emitted	() => boolean
+ui-checkbox-group.form.requestSubmit(submitter).id	emitted	string
+ui-checkbox-group.form.requestSubmit(submitter).tagName	emitted	string
+ui-checkbox-group.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-checkbox-group.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-checkbox-group.form.requestSubmit(submitter).textContent	emitted	string
+ui-checkbox-group.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-checkbox-group.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-checkbox-group.form.id	emitted	string
+ui-checkbox-group.form.tagName	emitted	string
+ui-checkbox-group.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-checkbox-group.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-checkbox-group.form.textContent	emitted	string
+ui-checkbox-group.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-checkbox-group.form	emitted	HTMLFormElement | null
+ui-checkbox-group.labels.length	emitted	number
+ui-checkbox-group.labels.item().textContent	emitted	string | null
+ui-checkbox-group.labels.item	emitted	(index: number) => Node | null
+ui-checkbox-group.labels	emitted	NodeList
+ui-checkbox-group.name	emitted	string
+ui-checkbox-group.readOnly	emitted	boolean
+ui-checkbox-group.reportValidity	emitted	() => boolean
+ui-checkbox-group.required	emitted	boolean
+ui-checkbox-group.setCustomValidity	emitted	(message: string) => void
+ui-checkbox-group.validationMessage	emitted	string
+ui-checkbox-group.validity.badInput	emitted	boolean
+ui-checkbox-group.validity.customError	emitted	boolean
+ui-checkbox-group.validity.patternMismatch	emitted	boolean
+ui-checkbox-group.validity.rangeOverflow	emitted	boolean
+ui-checkbox-group.validity.rangeUnderflow	emitted	boolean
+ui-checkbox-group.validity.stepMismatch	emitted	boolean
+ui-checkbox-group.validity.tooLong	emitted	boolean
+ui-checkbox-group.validity.tooShort	emitted	boolean
+ui-checkbox-group.validity.typeMismatch	emitted	boolean
+ui-checkbox-group.validity.valid	emitted	boolean
+ui-checkbox-group.validity.valueMissing	emitted	boolean
+ui-checkbox-group.validity	emitted	ValidityState
+ui-checkbox-group.value	emitted	string[]
+ui-checkbox-group.willValidate	emitted	boolean
+ui-checkbox-group.event.valuechange.detail.reason	emitted	"imperative" | "item-press" | "reset" | "restore"
+ui-checkbox-group.event.valuechange.detail.event.detail	emitted	number
+ui-checkbox-group.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-checkbox-group.event.valuechange.detail.event.type	emitted	string
+ui-checkbox-group.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-checkbox-group.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-checkbox-group.event.valuechange.detail.event.button	emitted	number
+ui-checkbox-group.event.valuechange.detail.event.clientX	emitted	number
+ui-checkbox-group.event.valuechange.detail.event.clientY	emitted	number
+ui-checkbox-group.event.valuechange.detail.event.x	emitted	number
+ui-checkbox-group.event.valuechange.detail.event.y	emitted	number
+ui-checkbox-group.event.valuechange.detail.event.key	emitted	string
+ui-checkbox-group.event.valuechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-checkbox-group.event.valuechange.detail.source	emitted	ChangeSource
+ui-checkbox-group.event.valuechange.detail.value	emitted	string[]
+ui-checkbox-group.event.valuechange.detail	emitted	UiChangeDetail<string[], { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; }>
+ui-checkbox-group.event.valuechange.defaultPrevented	emitted	boolean
+ui-checkbox-group.event.valuechange.type	emitted	string
+ui-checkbox-group.event.valuechange.preventDefault	emitted	() => void
+ui-checkbox-group.event.valuechange.stopPropagation	emitted	() => void
+ui-checkbox-group.event.valuechange	emitted	UiChangeEvent<string[], CheckboxGroupValueChangeReason>
+ui-checkbox-group.attribute.value	emitted	string
+ui-checkbox-group.attribute.default-value	emitted	string
+ui-checkbox-group.attribute.all-values	emitted	string
+ui-checkbox-group.attribute.disabled	emitted	boolean
+ui-checkbox-group.attribute.read-only	emitted	boolean
+ui-checkbox-group.attribute.required	emitted	boolean
+ui-checkbox-group.attribute.name	emitted	string
+ui-checkbox-group.attribute.form	emitted	string
+ui-checkbox-group.attribute.debug	emitted	boolean
+ui-checkbox-indicator.keepMounted	emitted	boolean
+ui-checkbox-indicator.attribute.keep-mounted	emitted	boolean
+ui-checkbox-indicator.attribute.for	emitted	string
+ui-checkbox-indicator.attribute.as-child	emitted	boolean

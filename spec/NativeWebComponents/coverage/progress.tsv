@@ -1,0 +1,26 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-progress.debug	emitted	boolean
+ui-progress.format	emitted	NumberFormat | undefined
+ui-progress.getValueLabel(details).formatted	emitted	string
+ui-progress.getValueLabel(details).percent	emitted	number | null
+ui-progress.getValueLabel(details).min	emitted	number
+ui-progress.getValueLabel(details).max	emitted	number
+ui-progress.getValueLabel	emitted	((value: number | null, details: GaugeLabelDetails<number | null>) => string) | undefined
+ui-progress.locale	emitted	string | undefined
+ui-progress.max	emitted	number | undefined
+ui-progress.min	emitted	number | undefined
+ui-progress.value	emitted	number | null | undefined
+ui-progress.attribute.min	emitted	number
+ui-progress.attribute.max	emitted	number
+ui-progress.attribute.locale	emitted	string
+ui-progress.attribute.value	emitted	number
+ui-progress.attribute.debug	emitted	boolean
+ui-progress-indicator.attribute.for	emitted	string
+ui-progress-indicator.attribute.as-child	emitted	boolean
+ui-progress-label.attribute.for	emitted	string
+ui-progress-label.attribute.as-child	emitted	boolean
+ui-progress-track.attribute.for	emitted	string
+ui-progress-track.attribute.as-child	emitted	boolean
+ui-progress-value.attribute.for	emitted	string
+ui-progress-value.attribute.as-child	emitted	boolean

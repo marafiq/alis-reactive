@@ -1,0 +1,126 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-accordion.api.getValue	emitted	() => string[]
+ui-accordion.api.setValue(options).reason	emitted	AccordionValueChangeReason | undefined
+ui-accordion.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-accordion.api.setValue(options).event.type	emitted	string
+ui-accordion.api.setValue(options).event.preventDefault	emitted	() => void
+ui-accordion.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-accordion.api.setValue(options).event	emitted	Event | undefined
+ui-accordion.api.setValue	emitted	(value: string[], options?: AccordionChangeOptions | undefined) => boolean
+ui-accordion.api.isOpen	emitted	(value: string) => boolean
+ui-accordion.api.open	emitted	(value: string, options?: AccordionChangeOptions | undefined) => boolean
+ui-accordion.api.close	emitted	(value: string, options?: AccordionChangeOptions | undefined) => boolean
+ui-accordion.api.toggle	emitted	(value: string, options?: AccordionChangeOptions | undefined) => boolean
+ui-accordion.api.openAll	emitted	(options?: AccordionChangeOptions | undefined) => boolean
+ui-accordion.api.closeAll	emitted	(options?: AccordionChangeOptions | undefined) => boolean
+ui-accordion.api.focus	emitted	(value?: string | undefined) => void
+ui-accordion.api	emitted	AccordionController
+ui-accordion.collapsible	emitted	boolean
+ui-accordion.controller.getValue	emitted	() => string[]
+ui-accordion.controller.setValue	emitted	(value: string[], options?: any) => boolean
+ui-accordion.controller.isOpen	emitted	(value: string) => boolean
+ui-accordion.controller.open	emitted	(value: string, options?: any) => boolean
+ui-accordion.controller.close	emitted	(value: string, options?: any) => boolean
+ui-accordion.controller.toggle	emitted	(value: string, options?: any) => boolean
+ui-accordion.controller.openAll	emitted	(options?: any) => boolean
+ui-accordion.controller.closeAll	emitted	(options?: any) => boolean
+ui-accordion.controller.focus	emitted	(value?: string | undefined) => void
+ui-accordion.controller	emitted	AlisCatalogType1
+ui-accordion.debug	emitted	boolean
+ui-accordion.defaultValue	emitted	string[] | undefined
+ui-accordion.disabled	emitted	boolean
+ui-accordion.hiddenUntilFound	emitted	boolean
+ui-accordion.keepMounted	emitted	boolean
+ui-accordion.multiple	emitted	boolean
+ui-accordion.value	emitted	string[]
+ui-accordion.event.openchange.detail.reason	emitted	"trigger-press" | "imperative" | "find-in-page"
+ui-accordion.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-accordion.event.openchange.detail.event.type	emitted	string
+ui-accordion.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-accordion.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-accordion.event.openchange.detail.event.button	emitted	number
+ui-accordion.event.openchange.detail.event.clientX	emitted	number
+ui-accordion.event.openchange.detail.event.clientY	emitted	number
+ui-accordion.event.openchange.detail.event.x	emitted	number
+ui-accordion.event.openchange.detail.event.y	emitted	number
+ui-accordion.event.openchange.detail.event.detail	emitted	number
+ui-accordion.event.openchange.detail.event.key	emitted	string
+ui-accordion.event.openchange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-accordion.event.openchange.detail.source	emitted	ChangeSource
+ui-accordion.event.openchange.detail.value	emitted	boolean
+ui-accordion.event.openchange.detail	emitted	UiChangeDetail<boolean, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; }>
+ui-accordion.event.openchange.defaultPrevented	emitted	boolean
+ui-accordion.event.openchange.type	emitted	string
+ui-accordion.event.openchange.preventDefault	emitted	() => void
+ui-accordion.event.openchange.stopPropagation	emitted	() => void
+ui-accordion.event.openchange	emitted	UiChangeEvent<boolean, AccordionValueChangeReason>
+ui-accordion.event.openchangecomplete.detail.value	emitted	boolean
+ui-accordion.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-accordion.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-accordion.event.openchangecomplete.type	emitted	string
+ui-accordion.event.openchangecomplete.preventDefault	emitted	() => void
+ui-accordion.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-accordion.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-accordion.event.valuechange.detail.reason	emitted	"trigger-press" | "imperative" | "find-in-page"
+ui-accordion.event.valuechange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-accordion.event.valuechange.detail.source	emitted	ChangeSource
+ui-accordion.event.valuechange.detail.value	emitted	string[]
+ui-accordion.event.valuechange.detail	emitted	UiChangeDetail<string[], { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; }>
+ui-accordion.event.valuechange.defaultPrevented	emitted	boolean
+ui-accordion.event.valuechange.type	emitted	string
+ui-accordion.event.valuechange.preventDefault	emitted	() => void
+ui-accordion.event.valuechange.stopPropagation	emitted	() => void
+ui-accordion.event.valuechange	emitted	UiChangeEvent<string[], AccordionValueChangeReason>
+ui-accordion.attribute.value	emitted	string
+ui-accordion.attribute.default-value	emitted	string
+ui-accordion.attribute.multiple	emitted	boolean
+ui-accordion.attribute.collapsible	emitted	boolean
+ui-accordion.attribute.disabled	emitted	boolean
+ui-accordion.attribute.keep-mounted	emitted	boolean
+ui-accordion.attribute.hidden-until-found	emitted	boolean
+ui-accordion.attribute.debug	emitted	boolean
+ui-accordion-header.attribute.for	emitted	string
+ui-accordion-item.disabled	emitted	boolean
+ui-accordion-item.value	emitted	string | undefined
+ui-accordion-item.event.openchange.detail.reason	emitted	"trigger-press" | "imperative" | "find-in-page"
+ui-accordion-item.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-accordion-item.event.openchange.detail.event.type	emitted	string
+ui-accordion-item.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-accordion-item.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-accordion-item.event.openchange.detail.event.button	emitted	number
+ui-accordion-item.event.openchange.detail.event.clientX	emitted	number
+ui-accordion-item.event.openchange.detail.event.clientY	emitted	number
+ui-accordion-item.event.openchange.detail.event.x	emitted	number
+ui-accordion-item.event.openchange.detail.event.y	emitted	number
+ui-accordion-item.event.openchange.detail.event.detail	emitted	number
+ui-accordion-item.event.openchange.detail.event.key	emitted	string
+ui-accordion-item.event.openchange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-accordion-item.event.openchange.detail.source	emitted	ChangeSource
+ui-accordion-item.event.openchange.detail.value	emitted	boolean
+ui-accordion-item.event.openchange.detail	emitted	UiChangeDetail<boolean, ChangeDetails<AccordionValueChangeReason>>
+ui-accordion-item.event.openchange.defaultPrevented	emitted	boolean
+ui-accordion-item.event.openchange.type	emitted	string
+ui-accordion-item.event.openchange.preventDefault	emitted	() => void
+ui-accordion-item.event.openchange.stopPropagation	emitted	() => void
+ui-accordion-item.event.openchange	emitted	CustomEvent<UiChangeDetail<boolean, ChangeDetails<AccordionValueChangeReason>>>
+ui-accordion-item.event.openchangecomplete.detail.value	emitted	boolean
+ui-accordion-item.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-accordion-item.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-accordion-item.event.openchangecomplete.type	emitted	string
+ui-accordion-item.event.openchangecomplete.preventDefault	emitted	() => void
+ui-accordion-item.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-accordion-item.event.openchangecomplete	emitted	CustomEvent<{ value: boolean; }>
+ui-accordion-item.attribute.value	emitted	string
+ui-accordion-item.attribute.disabled	emitted	boolean
+ui-accordion-item.attribute.for	emitted	string
+ui-accordion-item.attribute.as-child	emitted	boolean
+ui-accordion-panel.hiddenUntilFound	emitted	boolean
+ui-accordion-panel.keepMounted	emitted	boolean
+ui-accordion-panel.attribute.keep-mounted	emitted	boolean
+ui-accordion-panel.attribute.hidden-until-found	emitted	boolean
+ui-accordion-panel.attribute.for	emitted	string
+ui-accordion-panel.attribute.as-child	emitted	boolean
+ui-accordion-trigger.disabled	emitted	boolean
+ui-accordion-trigger.attribute.disabled	emitted	boolean
+ui-accordion-trigger.attribute.for	emitted	string

@@ -1,0 +1,48 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-input.api.getValue	emitted	() => string
+ui-input.api.setValue(options).reason	emitted	InputValueChangeReason | undefined
+ui-input.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-input.api.setValue(options).event.type	emitted	string
+ui-input.api.setValue(options).event.preventDefault	emitted	() => void
+ui-input.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-input.api.setValue(options).event	emitted	Event | undefined
+ui-input.api.setValue	emitted	(value: string, options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean
+ui-input.api.clear	emitted	(options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean
+ui-input.api.focus	emitted	() => void
+ui-input.api	emitted	{ getValue: () => string; setValue: (value: string, options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; clear: (options?: ChangeOptions<...> | undefined) => boolean; focus: () => void; }
+ui-input.controller.getValue	emitted	() => string
+ui-input.controller.setValue	emitted	(value: string, options?: any) => boolean
+ui-input.controller.clear	emitted	(options?: any) => boolean
+ui-input.controller.focus	emitted	() => void
+ui-input.controller	emitted	AlisCatalogType106
+ui-input.debug	emitted	boolean
+ui-input.defaultValue	emitted	string | undefined
+ui-input.value	emitted	model-bound or specialized NativeWebInput
+ui-input.event.valuechange.detail.reason	emitted	"imperative" | "input-change" | "reset" | "clear-press"
+ui-input.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-input.event.valuechange.detail.event.type	emitted	string
+ui-input.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-input.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-input.event.valuechange.detail.event.button	emitted	number
+ui-input.event.valuechange.detail.event.clientX	emitted	number
+ui-input.event.valuechange.detail.event.clientY	emitted	number
+ui-input.event.valuechange.detail.event.x	emitted	number
+ui-input.event.valuechange.detail.event.y	emitted	number
+ui-input.event.valuechange.detail.event.detail	emitted	number
+ui-input.event.valuechange.detail.event.key	emitted	string
+ui-input.event.valuechange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | undefined
+ui-input.event.valuechange.detail.source	emitted	ChangeSource
+ui-input.event.valuechange.detail.value	emitted	string
+ui-input.event.valuechange.detail	emitted	UiChangeDetail<string, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "input-change"; event?: Event | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; }>
+ui-input.event.valuechange.defaultPrevented	emitted	boolean
+ui-input.event.valuechange.type	emitted	string
+ui-input.event.valuechange.preventDefault	emitted	() => void
+ui-input.event.valuechange.stopPropagation	emitted	() => void
+ui-input.event.valuechange	emitted	UiChangeEvent<string, InputValueChangeReason>
+ui-input.attribute.value	emitted	string
+ui-input.attribute.default-value	emitted	string
+ui-input.attribute.debug	emitted	boolean
+ui-input-clear.attribute.for	emitted	string
+ui-input-group.debug	emitted	boolean
+ui-input-group.attribute.debug	emitted	boolean

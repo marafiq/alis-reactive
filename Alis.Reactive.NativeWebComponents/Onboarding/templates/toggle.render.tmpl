@@ -1,0 +1,4 @@
+    /// <summary>Renders a toggle button with its visible text.</summary>
+    public static Rendered<NativeWebToggle, TModel> NativeWebToggle<TModel>(this __HELPER__<TModel> html,
+        ReactivePlan<TModel> plan, string id, string label)
+        => plan.Render<NativeWebToggle>(id, FieldMarkup.Html($"<ui-toggle id=\"{Encode(id)}\"><button type=\"button\">{Encode(label)}</button></ui-toggle>"));

@@ -1,0 +1,553 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-menu.api.isOpen	emitted	() => boolean
+ui-menu.api.setOpen(options).reason	emitted	MenuOpenChangeReason | undefined
+ui-menu.api.setOpen(options).event.defaultPrevented	emitted	boolean
+ui-menu.api.setOpen(options).event.type	emitted	string
+ui-menu.api.setOpen(options).event.preventDefault	emitted	() => void
+ui-menu.api.setOpen(options).event.stopPropagation	emitted	() => void
+ui-menu.api.setOpen(options).event	emitted	Event | undefined
+ui-menu.api.setOpen	emitted	(open: boolean, options?: PopupChangeOptions<MenuOpenChangeReason> | undefined) => boolean
+ui-menu.api.open().reason	emitted	MenuOpenChangeReason | "unmount"
+ui-menu.api.open().source	emitted	ChangeSource
+ui-menu.api.open().returnValue	emitted	string | undefined
+ui-menu.api.open(options).reason	emitted	MenuPayloadChangeReason | undefined
+ui-menu.api.open(options).event	emitted	Event | undefined
+ui-menu.api.open(options).payload	emitted	unknown
+ui-menu.api.open(options).anchor [HTMLElement].id	emitted	string
+ui-menu.api.open(options).anchor [HTMLElement].tagName	emitted	string
+ui-menu.api.open(options).anchor [HTMLElement].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-menu.api.open(options).anchor [HTMLElement].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-menu.api.open(options).anchor [HTMLElement].textContent	emitted	string
+ui-menu.api.open(options).anchor [HTMLElement].focus	emitted	(options?: FocusOptions | undefined) => void
+ui-menu.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().x	emitted	number
+ui-menu.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().y	emitted	number
+ui-menu.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().width	emitted	number
+ui-menu.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().height	emitted	number
+ui-menu.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect	emitted	() => { x: number; y: number; width: number; height: number; }
+ui-menu.api.open(options).anchor [{ x: number; y: number; }].x	emitted	number
+ui-menu.api.open(options).anchor [{ x: number; y: number; }].y	emitted	number
+ui-menu.api.open(options).anchor	emitted	Anchor | undefined
+ui-menu.api.open(options).signal	emitted	AbortSignal | undefined
+ui-menu.api.open(options).focus	emitted	Focus | undefined
+ui-menu.api.open	emitted	(options?: (PopupChangeOptions<MenuPayloadChangeReason> & { payload?: unknown; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; } & MenuOpenOptions) | undefined) => Promise<...>
+ui-menu.api.close(options).reason	emitted	MenuOpenChangeReason | undefined
+ui-menu.api.close(options).event	emitted	Event | undefined
+ui-menu.api.close(options).returnValue	emitted	string | undefined
+ui-menu.api.close	emitted	(options?: (PopupChangeOptions<MenuOpenChangeReason> & { returnValue?: string | undefined; }) | undefined) => boolean
+ui-menu.api.toggle	emitted	(options?: PopupChangeOptions<MenuOpenChangeReason> | undefined) => boolean
+ui-menu.api.getPayload	emitted	() => unknown
+ui-menu.api.focus	emitted	() => void
+ui-menu.api	emitted	MenuController<unknown>
+ui-menu.container.textContent	emitted	string
+ui-menu.container.id	emitted	string
+ui-menu.container.tagName	emitted	string
+ui-menu.container.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-menu.container.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-menu.container	emitted	AlisCatalogType7
+ui-menu.controller.isOpen	emitted	() => boolean
+ui-menu.controller.setOpen	emitted	(open: boolean, options?: PopupChangeOptions<MenuOpenChangeReason> | undefined) => boolean
+ui-menu.controller.open(options).reason	emitted	MenuPayloadChangeReason | undefined
+ui-menu.controller.open(options).event	emitted	Event | undefined
+ui-menu.controller.open(options).payload	emitted	any
+ui-menu.controller.open(options).anchor	emitted	Anchor | undefined
+ui-menu.controller.open(options).signal	emitted	AbortSignal | undefined
+ui-menu.controller.open(options).focus	emitted	Focus | undefined
+ui-menu.controller.open	emitted	(options?: (PopupChangeOptions<MenuPayloadChangeReason> & { payload?: any; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; } & MenuOpenOptions) | undefined) => Promise<...>
+ui-menu.controller.close	emitted	(options?: (PopupChangeOptions<MenuOpenChangeReason> & { returnValue?: string | undefined; }) | undefined) => boolean
+ui-menu.controller.toggle	emitted	(options?: PopupChangeOptions<MenuOpenChangeReason> | undefined) => boolean
+ui-menu.controller.getPayload	emitted	() => any
+ui-menu.controller.focus	emitted	() => void
+ui-menu.controller	emitted	MenuController<any> | undefined
+ui-menu.debug	emitted	boolean
+ui-menu.defaultOpen	emitted	boolean
+ui-menu.delay	emitted	number | undefined
+ui-menu.dismissible	emitted	boolean
+ui-menu.itemShortcuts	emitted	boolean
+ui-menu.items	emitted	MenuData | undefined
+ui-menu.loop	emitted	boolean
+ui-menu.modal	emitted	boolean | "pointer" | undefined
+ui-menu.open	emitted	boolean
+ui-menu.pendingAnnouncement	emitted	string | undefined
+ui-menu.presentation	emitted	PresentationSetting<"popover"> | undefined
+ui-menu.event.action.detail.value	emitted	string
+ui-menu.event.action.detail.event	emitted	Event | undefined
+ui-menu.event.action.detail.waitUntil(promise)	unresolved	Promise<unknown>
+ui-menu.event.action.detail.waitUntil	unresolved	(promise: Promise<unknown>) => void
+ui-menu.event.action.detail	emitted	{ value: string; event?: Event | undefined; waitUntil: (promise: Promise<unknown>) => void; }
+ui-menu.event.action.defaultPrevented	emitted	boolean
+ui-menu.event.action.type	emitted	string
+ui-menu.event.action.preventDefault	emitted	() => void
+ui-menu.event.action.stopPropagation	emitted	() => void
+ui-menu.event.action	emitted	CustomEvent<{ value: string; event?: Event | undefined; waitUntil: (promise: Promise<unknown>) => void; }>
+ui-menu.event.action.waitUntil [reactive handler]	emitted	NativeWebMenuActionWork
+ui-menu.event.checkedchange.detail	emitted	never
+ui-menu.event.checkedchange.defaultPrevented	emitted	boolean
+ui-menu.event.checkedchange.type	emitted	string
+ui-menu.event.checkedchange.preventDefault	emitted	() => void
+ui-menu.event.checkedchange.stopPropagation	emitted	() => void
+ui-menu.event.checkedchange	emitted	UiDetailedChangeEvent<boolean, MenuCheckedChangeDetails>
+ui-menu.event.dismissattempt.detail.reason	emitted	"outside-press" | "escape-key" | "back" | "swipe"
+ui-menu.event.dismissattempt.detail.event.defaultPrevented	emitted	boolean
+ui-menu.event.dismissattempt.detail.event.type	emitted	string
+ui-menu.event.dismissattempt.detail.event.preventDefault	emitted	() => void
+ui-menu.event.dismissattempt.detail.event.stopPropagation	emitted	() => void
+ui-menu.event.dismissattempt.detail.event.height	emitted	number
+ui-menu.event.dismissattempt.detail.event.width	emitted	number
+ui-menu.event.dismissattempt.detail.event.button	emitted	number
+ui-menu.event.dismissattempt.detail.event.clientX	emitted	number
+ui-menu.event.dismissattempt.detail.event.clientY	emitted	number
+ui-menu.event.dismissattempt.detail.event.x	emitted	number
+ui-menu.event.dismissattempt.detail.event.y	emitted	number
+ui-menu.event.dismissattempt.detail.event.detail	emitted	number
+ui-menu.event.dismissattempt.detail.event.key	emitted	string
+ui-menu.event.dismissattempt.detail.event	emitted	Event | PointerEvent | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-menu.event.dismissattempt.detail	emitted	{ reason: "outside-press"; event?: MouseEvent | undefined; } | { reason: "escape-key"; event?: KeyboardEvent | undefined; } | { reason: "back"; event?: Event | undefined; } | { ...; }
+ui-menu.event.dismissattempt.defaultPrevented	emitted	boolean
+ui-menu.event.dismissattempt.type	emitted	string
+ui-menu.event.dismissattempt.preventDefault	emitted	() => void
+ui-menu.event.dismissattempt.stopPropagation	emitted	() => void
+ui-menu.event.dismissattempt	emitted	UiDismissAttemptEvent<MenuDismissReason>
+ui-menu.event.openchange.detail.reason	emitted	"trigger-press" | "close-press" | "outside-press" | "escape-key" | "parent-close" | "back" | "shortcut" | "swipe" | "imperative" | "item-press" | "focus-out" | "window-blur" | "anchor-hidden" | "trigger-hover" | "submenu-switch" | "trigger-release"
+ui-menu.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-menu.event.openchange.detail.event.type	emitted	string
+ui-menu.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-menu.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-menu.event.openchange.detail.event.height	emitted	number
+ui-menu.event.openchange.detail.event.width	emitted	number
+ui-menu.event.openchange.detail.event.button	emitted	number
+ui-menu.event.openchange.detail.event.clientX	emitted	number
+ui-menu.event.openchange.detail.event.clientY	emitted	number
+ui-menu.event.openchange.detail.event.x	emitted	number
+ui-menu.event.openchange.detail.event.y	emitted	number
+ui-menu.event.openchange.detail.event.detail	emitted	number
+ui-menu.event.openchange.detail.event.key	emitted	string
+ui-menu.event.openchange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-menu.event.openchange.detail.source	emitted	ChangeSource
+ui-menu.event.openchange.detail.value	emitted	boolean
+ui-menu.event.openchange.detail	emitted	UiChangeDetail<boolean, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 14 more ... | { ...; }>
+ui-menu.event.openchange.defaultPrevented	emitted	boolean
+ui-menu.event.openchange.type	emitted	string
+ui-menu.event.openchange.preventDefault	emitted	() => void
+ui-menu.event.openchange.stopPropagation	emitted	() => void
+ui-menu.event.openchange	emitted	UiChangeEvent<boolean, MenuOpenChangeReason>
+ui-menu.event.openchangecomplete.detail.value	emitted	boolean
+ui-menu.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-menu.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-menu.event.openchangecomplete.type	emitted	string
+ui-menu.event.openchangecomplete.preventDefault	emitted	() => void
+ui-menu.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-menu.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-menu.event.payloadchange.detail.reason	emitted	"trigger-press" | "shortcut" | "imperative" | "trigger-hover"
+ui-menu.event.payloadchange.detail.event.detail	emitted	number
+ui-menu.event.payloadchange.detail.event.defaultPrevented	emitted	boolean
+ui-menu.event.payloadchange.detail.event.type	emitted	string
+ui-menu.event.payloadchange.detail.event.preventDefault	emitted	() => void
+ui-menu.event.payloadchange.detail.event.stopPropagation	emitted	() => void
+ui-menu.event.payloadchange.detail.event.height	emitted	number
+ui-menu.event.payloadchange.detail.event.width	emitted	number
+ui-menu.event.payloadchange.detail.event.button	emitted	number
+ui-menu.event.payloadchange.detail.event.clientX	emitted	number
+ui-menu.event.payloadchange.detail.event.clientY	emitted	number
+ui-menu.event.payloadchange.detail.event.x	emitted	number
+ui-menu.event.payloadchange.detail.event.y	emitted	number
+ui-menu.event.payloadchange.detail.event.key	emitted	string
+ui-menu.event.payloadchange.detail.event	emitted	PointerEvent | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-menu.event.payloadchange.detail.source	emitted	ChangeSource
+ui-menu.event.payloadchange.detail.value	emitted	unknown
+ui-menu.event.payloadchange.detail	emitted	UiChangeDetail<unknown, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; }>
+ui-menu.event.payloadchange.defaultPrevented	emitted	boolean
+ui-menu.event.payloadchange.type	emitted	string
+ui-menu.event.payloadchange.preventDefault	emitted	() => void
+ui-menu.event.payloadchange.stopPropagation	emitted	() => void
+ui-menu.event.payloadchange	emitted	UiChangeEvent<unknown, MenuPayloadChangeReason>
+ui-menu.event.valuechange.detail.group	emitted	string
+ui-menu.event.valuechange.detail.reason	emitted	"imperative" | "item-press"
+ui-menu.event.valuechange.detail.event.detail	emitted	number
+ui-menu.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-menu.event.valuechange.detail.event.type	emitted	string
+ui-menu.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-menu.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-menu.event.valuechange.detail.event.button	emitted	number
+ui-menu.event.valuechange.detail.event.clientX	emitted	number
+ui-menu.event.valuechange.detail.event.clientY	emitted	number
+ui-menu.event.valuechange.detail.event.x	emitted	number
+ui-menu.event.valuechange.detail.event.y	emitted	number
+ui-menu.event.valuechange.detail.event.key	emitted	string
+ui-menu.event.valuechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-menu.event.valuechange.detail.source	emitted	ChangeSource
+ui-menu.event.valuechange.detail.value	emitted	string
+ui-menu.event.valuechange.detail	emitted	UiChangeDetail<string, MenuValueChangeDetails>
+ui-menu.event.valuechange.defaultPrevented	emitted	boolean
+ui-menu.event.valuechange.type	emitted	string
+ui-menu.event.valuechange.preventDefault	emitted	() => void
+ui-menu.event.valuechange.stopPropagation	emitted	() => void
+ui-menu.event.valuechange	emitted	UiDetailedChangeEvent<string, MenuValueChangeDetails>
+ui-menu.attribute.container	emitted	string
+ui-menu.attribute.open	emitted	boolean
+ui-menu.attribute.default-open	emitted	boolean
+ui-menu.attribute.pending-announcement	emitted	string
+ui-menu.attribute.item-shortcuts	emitted	boolean
+ui-menu.attribute.loop	emitted	boolean
+ui-menu.attribute.delay	emitted	number
+ui-menu.attribute.presentation	emitted	"popover" | "sheet" | "auto"
+ui-menu.attribute.modal	emitted	boolean | "pointer"
+ui-menu.attribute.dismissible	emitted	boolean
+ui-menu.attribute.debug	emitted	boolean
+ui-menu-checkbox-item.checked	emitted	boolean
+ui-menu-checkbox-item.closeOnSelect	emitted	boolean
+ui-menu-checkbox-item.defaultChecked	emitted	boolean
+ui-menu-checkbox-item.disabled	emitted	boolean
+ui-menu-checkbox-item.label	emitted	string | undefined
+ui-menu-checkbox-item.value	emitted	string | undefined
+ui-menu-checkbox-item.event.checkedchange.detail.reason	emitted	"imperative" | "item-press"
+ui-menu-checkbox-item.event.checkedchange.detail.event.detail	emitted	number
+ui-menu-checkbox-item.event.checkedchange.detail.event.defaultPrevented	emitted	boolean
+ui-menu-checkbox-item.event.checkedchange.detail.event.type	emitted	string
+ui-menu-checkbox-item.event.checkedchange.detail.event.preventDefault	emitted	() => void
+ui-menu-checkbox-item.event.checkedchange.detail.event.stopPropagation	emitted	() => void
+ui-menu-checkbox-item.event.checkedchange.detail.event.button	emitted	number
+ui-menu-checkbox-item.event.checkedchange.detail.event.clientX	emitted	number
+ui-menu-checkbox-item.event.checkedchange.detail.event.clientY	emitted	number
+ui-menu-checkbox-item.event.checkedchange.detail.event.x	emitted	number
+ui-menu-checkbox-item.event.checkedchange.detail.event.y	emitted	number
+ui-menu-checkbox-item.event.checkedchange.detail.event.key	emitted	string
+ui-menu-checkbox-item.event.checkedchange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-menu-checkbox-item.event.checkedchange.detail.source	emitted	ChangeSource
+ui-menu-checkbox-item.event.checkedchange.detail.value	emitted	boolean
+ui-menu-checkbox-item.event.checkedchange.detail	emitted	UiChangeDetail<boolean, ChangeDetails<MenuCheckedChangeReason>>
+ui-menu-checkbox-item.event.checkedchange.defaultPrevented	emitted	boolean
+ui-menu-checkbox-item.event.checkedchange.type	emitted	string
+ui-menu-checkbox-item.event.checkedchange.preventDefault	emitted	() => void
+ui-menu-checkbox-item.event.checkedchange.stopPropagation	emitted	() => void
+ui-menu-checkbox-item.event.checkedchange	emitted	CustomEvent<UiChangeDetail<boolean, ChangeDetails<MenuCheckedChangeReason>>>
+ui-menu-checkbox-item.attribute.value	emitted	string
+ui-menu-checkbox-item.attribute.label	emitted	string
+ui-menu-checkbox-item.attribute.disabled	emitted	boolean
+ui-menu-checkbox-item.attribute.checked	emitted	boolean
+ui-menu-checkbox-item.attribute.default-checked	emitted	boolean
+ui-menu-checkbox-item.attribute.close-on-select	emitted	boolean
+ui-menu-checkbox-item.attribute.for	emitted	string
+ui-menu-checkbox-item.attribute.as-child	emitted	boolean
+ui-menu-content.align	emitted	Align | undefined
+ui-menu-content.alignOffset	emitted	number | undefined
+ui-menu-content.anchor	emitted	string | undefined
+ui-menu-content.arrowPadding	emitted	number | undefined
+ui-menu-content.collisionPadding	emitted	number | undefined
+ui-menu-content.container	emitted	string | undefined
+ui-menu-content.finalFocus [HTMLElement].id	emitted	string
+ui-menu-content.finalFocus [HTMLElement].tagName	emitted	string
+ui-menu-content.finalFocus [HTMLElement].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-menu-content.finalFocus [HTMLElement].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-menu-content.finalFocus [HTMLElement].textContent	emitted	string
+ui-menu-content.finalFocus [HTMLElement].focus	emitted	(options?: FocusOptions | undefined) => void
+ui-menu-content.finalFocus	emitted	PopupFocusTarget | undefined
+ui-menu-content.keepMounted	emitted	boolean
+ui-menu-content.side	emitted	Side | undefined
+ui-menu-content.sideOffset	emitted	number | undefined
+ui-menu-content.attribute.side	emitted	"top" | "bottom" | "left" | "right" | "start" | "end"
+ui-menu-content.attribute.align	emitted	"center" | "start" | "end"
+ui-menu-content.attribute.side-offset	emitted	number
+ui-menu-content.attribute.align-offset	emitted	number
+ui-menu-content.attribute.collision-padding	emitted	number
+ui-menu-content.attribute.arrow-padding	emitted	number
+ui-menu-content.attribute.container	emitted	string
+ui-menu-content.attribute.anchor	emitted	string
+ui-menu-content.attribute.final-focus	emitted	"none" | string | "trigger"
+ui-menu-content.attribute.keep-mounted	emitted	boolean
+ui-menu-content.attribute.for	emitted	string
+ui-menu-content.attribute.as-child	emitted	boolean
+ui-menu-context-trigger.disabled	emitted	boolean
+ui-menu-context-trigger.payload	emitted	unknown
+ui-menu-context-trigger.attribute.disabled	emitted	boolean
+ui-menu-context-trigger.attribute.for	emitted	string
+ui-menu-context-trigger.attribute.as-child	emitted	boolean
+ui-menu-group.attribute.for	emitted	string
+ui-menu-group.attribute.as-child	emitted	boolean
+ui-menu-group-label.attribute.for	emitted	string
+ui-menu-group-label.attribute.as-child	emitted	boolean
+ui-menu-item.closeOnSelect	emitted	boolean
+ui-menu-item.destructive	emitted	boolean
+ui-menu-item.disabled	emitted	boolean
+ui-menu-item.label	emitted	string | undefined
+ui-menu-item.shortcut	emitted	string | undefined
+ui-menu-item.value	emitted	string | undefined
+ui-menu-item.event.select.detail.value.defaultPrevented	emitted	boolean
+ui-menu-item.event.select.detail.value.type	emitted	string
+ui-menu-item.event.select.detail.value.preventDefault	emitted	() => void
+ui-menu-item.event.select.detail.value.stopPropagation	emitted	() => void
+ui-menu-item.event.select.detail.value	emitted	Event
+ui-menu-item.event.select.detail.waitUntil(promise)	unresolved	Promise<unknown>
+ui-menu-item.event.select.detail.waitUntil	unresolved	(promise: Promise<unknown>) => void
+ui-menu-item.event.select.detail	emitted	{ value: Event; } & Pick<UiActionDetail, "waitUntil">
+ui-menu-item.event.select.defaultPrevented	emitted	boolean
+ui-menu-item.event.select.type	emitted	string
+ui-menu-item.event.select.preventDefault	emitted	() => void
+ui-menu-item.event.select.stopPropagation	emitted	() => void
+ui-menu-item.event.select	emitted	CustomEvent<{ value: Event; } & Pick<UiActionDetail, "waitUntil">>
+ui-menu-item.event.select.waitUntil [reactive handler]	emitted	NativeWebMenuItemSelectWork
+ui-menu-item.attribute.value	emitted	string
+ui-menu-item.attribute.label	emitted	string
+ui-menu-item.attribute.disabled	emitted	boolean
+ui-menu-item.attribute.destructive	emitted	boolean
+ui-menu-item.attribute.shortcut	emitted	string
+ui-menu-item.attribute.close-on-select	emitted	boolean
+ui-menu-item.attribute.for	emitted	string
+ui-menu-item.attribute.as-child	emitted	boolean
+ui-menu-item-icon.mirror	emitted	boolean
+ui-menu-item-icon.attribute.mirror	emitted	boolean
+ui-menu-item-icon.attribute.for	emitted	string
+ui-menu-item-icon.attribute.as-child	emitted	boolean
+ui-menu-item-indicator.keepMounted	emitted	boolean
+ui-menu-item-indicator.attribute.keep-mounted	emitted	boolean
+ui-menu-item-indicator.attribute.for	emitted	string
+ui-menu-item-indicator.attribute.as-child	emitted	boolean
+ui-menu-radio-group.defaultValue	emitted	string | undefined
+ui-menu-radio-group.value	emitted	string | undefined
+ui-menu-radio-group.event.valuechange.detail.reason	emitted	"imperative" | "item-press"
+ui-menu-radio-group.event.valuechange.detail.event.detail	emitted	number
+ui-menu-radio-group.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-menu-radio-group.event.valuechange.detail.event.type	emitted	string
+ui-menu-radio-group.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-menu-radio-group.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-menu-radio-group.event.valuechange.detail.event.button	emitted	number
+ui-menu-radio-group.event.valuechange.detail.event.clientX	emitted	number
+ui-menu-radio-group.event.valuechange.detail.event.clientY	emitted	number
+ui-menu-radio-group.event.valuechange.detail.event.x	emitted	number
+ui-menu-radio-group.event.valuechange.detail.event.y	emitted	number
+ui-menu-radio-group.event.valuechange.detail.event.key	emitted	string
+ui-menu-radio-group.event.valuechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-menu-radio-group.event.valuechange.detail.source	emitted	ChangeSource
+ui-menu-radio-group.event.valuechange.detail.value	emitted	string
+ui-menu-radio-group.event.valuechange.detail	emitted	UiChangeDetail<string, ChangeDetails<MenuValueChangeReason>>
+ui-menu-radio-group.event.valuechange.defaultPrevented	emitted	boolean
+ui-menu-radio-group.event.valuechange.type	emitted	string
+ui-menu-radio-group.event.valuechange.preventDefault	emitted	() => void
+ui-menu-radio-group.event.valuechange.stopPropagation	emitted	() => void
+ui-menu-radio-group.event.valuechange	emitted	CustomEvent<UiChangeDetail<string, ChangeDetails<MenuValueChangeReason>>>
+ui-menu-radio-group.attribute.value	emitted	string
+ui-menu-radio-group.attribute.default-value	emitted	string
+ui-menu-radio-group.attribute.for	emitted	string
+ui-menu-radio-group.attribute.as-child	emitted	boolean
+ui-menu-radio-item.closeOnSelect	emitted	boolean
+ui-menu-radio-item.disabled	emitted	boolean
+ui-menu-radio-item.label	emitted	string | undefined
+ui-menu-radio-item.value	emitted	string | undefined
+ui-menu-radio-item.attribute.value	emitted	string
+ui-menu-radio-item.attribute.label	emitted	string
+ui-menu-radio-item.attribute.disabled	emitted	boolean
+ui-menu-radio-item.attribute.close-on-select	emitted	boolean
+ui-menu-radio-item.attribute.for	emitted	string
+ui-menu-radio-item.attribute.as-child	emitted	boolean
+ui-menu-separator.attribute.for	emitted	string
+ui-menu-separator.attribute.as-child	emitted	boolean
+ui-menu-shortcut.attribute.for	emitted	string
+ui-menu-shortcut.attribute.as-child	emitted	boolean
+ui-menu-sub.api.isOpen	emitted	() => boolean
+ui-menu-sub.api.setOpen(options).reason	emitted	MenuOpenChangeReason | undefined
+ui-menu-sub.api.setOpen(options).event.defaultPrevented	emitted	boolean
+ui-menu-sub.api.setOpen(options).event.type	emitted	string
+ui-menu-sub.api.setOpen(options).event.preventDefault	emitted	() => void
+ui-menu-sub.api.setOpen(options).event.stopPropagation	emitted	() => void
+ui-menu-sub.api.setOpen(options).event	emitted	Event | undefined
+ui-menu-sub.api.setOpen	emitted	(open: boolean, options?: PopupChangeOptions<MenuOpenChangeReason> | undefined) => boolean
+ui-menu-sub.api.open().reason	emitted	MenuOpenChangeReason | "unmount"
+ui-menu-sub.api.open().source	emitted	ChangeSource
+ui-menu-sub.api.open().returnValue	emitted	string | undefined
+ui-menu-sub.api.open(options).reason	emitted	MenuPayloadChangeReason | undefined
+ui-menu-sub.api.open(options).event	emitted	Event | undefined
+ui-menu-sub.api.open(options).payload	emitted	unknown
+ui-menu-sub.api.open(options).anchor [HTMLElement].id	emitted	string
+ui-menu-sub.api.open(options).anchor [HTMLElement].tagName	emitted	string
+ui-menu-sub.api.open(options).anchor [HTMLElement].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-menu-sub.api.open(options).anchor [HTMLElement].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-menu-sub.api.open(options).anchor [HTMLElement].textContent	emitted	string
+ui-menu-sub.api.open(options).anchor [HTMLElement].focus	emitted	(options?: FocusOptions | undefined) => void
+ui-menu-sub.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().x	emitted	number
+ui-menu-sub.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().y	emitted	number
+ui-menu-sub.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().width	emitted	number
+ui-menu-sub.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().height	emitted	number
+ui-menu-sub.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect	emitted	() => { x: number; y: number; width: number; height: number; }
+ui-menu-sub.api.open(options).anchor [{ x: number; y: number; }].x	emitted	number
+ui-menu-sub.api.open(options).anchor [{ x: number; y: number; }].y	emitted	number
+ui-menu-sub.api.open(options).anchor	emitted	Anchor | undefined
+ui-menu-sub.api.open(options).signal	emitted	AbortSignal | undefined
+ui-menu-sub.api.open(options).focus	emitted	Focus | undefined
+ui-menu-sub.api.open	emitted	(options?: (PopupChangeOptions<MenuPayloadChangeReason> & { payload?: unknown; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; } & MenuOpenOptions) | undefined) => Promise<...>
+ui-menu-sub.api.close(options).reason	emitted	MenuOpenChangeReason | undefined
+ui-menu-sub.api.close(options).event	emitted	Event | undefined
+ui-menu-sub.api.close(options).returnValue	emitted	string | undefined
+ui-menu-sub.api.close	emitted	(options?: (PopupChangeOptions<MenuOpenChangeReason> & { returnValue?: string | undefined; }) | undefined) => boolean
+ui-menu-sub.api.toggle	emitted	(options?: PopupChangeOptions<MenuOpenChangeReason> | undefined) => boolean
+ui-menu-sub.api.getPayload	emitted	() => unknown
+ui-menu-sub.api.focus	emitted	() => void
+ui-menu-sub.api	emitted	MenuController
+ui-menu-sub.debug	emitted	boolean
+ui-menu-sub.defaultOpen	emitted	boolean
+ui-menu-sub.delay	emitted	number | undefined
+ui-menu-sub.itemShortcuts	absent	declared in TypeScript; absent from the registered element
+ui-menu-sub.loop	emitted	boolean
+ui-menu-sub.open	emitted	boolean
+ui-menu-sub.pendingAnnouncement	emitted	string | undefined
+ui-menu-sub.event.action.detail.value	emitted	string
+ui-menu-sub.event.action.detail.event	emitted	Event | undefined
+ui-menu-sub.event.action.detail.waitUntil(promise)	unresolved	Promise<unknown>
+ui-menu-sub.event.action.detail.waitUntil	unresolved	(promise: Promise<unknown>) => void
+ui-menu-sub.event.action.detail	emitted	{ value: string; event?: Event | undefined; waitUntil: (promise: Promise<unknown>) => void; }
+ui-menu-sub.event.action.defaultPrevented	emitted	boolean
+ui-menu-sub.event.action.type	emitted	string
+ui-menu-sub.event.action.preventDefault	emitted	() => void
+ui-menu-sub.event.action.stopPropagation	emitted	() => void
+ui-menu-sub.event.action	emitted	CustomEvent<{ value: string; event?: Event | undefined; waitUntil: (promise: Promise<unknown>) => void; }>
+ui-menu-sub.event.action.waitUntil [reactive handler]	emitted	NativeWebMenuSubActionWork
+ui-menu-sub.event.checkedchange.detail	emitted	never
+ui-menu-sub.event.checkedchange.defaultPrevented	emitted	boolean
+ui-menu-sub.event.checkedchange.type	emitted	string
+ui-menu-sub.event.checkedchange.preventDefault	emitted	() => void
+ui-menu-sub.event.checkedchange.stopPropagation	emitted	() => void
+ui-menu-sub.event.checkedchange	emitted	UiDetailedChangeEvent<boolean, MenuCheckedChangeDetails>
+ui-menu-sub.event.dismissattempt.detail.reason	emitted	"outside-press" | "escape-key" | "back" | "swipe"
+ui-menu-sub.event.dismissattempt.detail.event.defaultPrevented	emitted	boolean
+ui-menu-sub.event.dismissattempt.detail.event.type	emitted	string
+ui-menu-sub.event.dismissattempt.detail.event.preventDefault	emitted	() => void
+ui-menu-sub.event.dismissattempt.detail.event.stopPropagation	emitted	() => void
+ui-menu-sub.event.dismissattempt.detail.event.height	emitted	number
+ui-menu-sub.event.dismissattempt.detail.event.width	emitted	number
+ui-menu-sub.event.dismissattempt.detail.event.button	emitted	number
+ui-menu-sub.event.dismissattempt.detail.event.clientX	emitted	number
+ui-menu-sub.event.dismissattempt.detail.event.clientY	emitted	number
+ui-menu-sub.event.dismissattempt.detail.event.x	emitted	number
+ui-menu-sub.event.dismissattempt.detail.event.y	emitted	number
+ui-menu-sub.event.dismissattempt.detail.event.detail	emitted	number
+ui-menu-sub.event.dismissattempt.detail.event.key	emitted	string
+ui-menu-sub.event.dismissattempt.detail.event	emitted	Event | PointerEvent | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-menu-sub.event.dismissattempt.detail	emitted	{ reason: "outside-press"; event?: MouseEvent | undefined; } | { reason: "escape-key"; event?: KeyboardEvent | undefined; } | { reason: "back"; event?: Event | undefined; } | { ...; }
+ui-menu-sub.event.dismissattempt.defaultPrevented	emitted	boolean
+ui-menu-sub.event.dismissattempt.type	emitted	string
+ui-menu-sub.event.dismissattempt.preventDefault	emitted	() => void
+ui-menu-sub.event.dismissattempt.stopPropagation	emitted	() => void
+ui-menu-sub.event.dismissattempt	emitted	UiDismissAttemptEvent<MenuDismissReason>
+ui-menu-sub.event.openchange.detail.reason	emitted	"trigger-press" | "close-press" | "outside-press" | "escape-key" | "parent-close" | "back" | "shortcut" | "swipe" | "imperative" | "item-press" | "focus-out" | "window-blur" | "anchor-hidden" | "trigger-hover" | "submenu-switch" | "trigger-release"
+ui-menu-sub.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-menu-sub.event.openchange.detail.event.type	emitted	string
+ui-menu-sub.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-menu-sub.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-menu-sub.event.openchange.detail.event.height	emitted	number
+ui-menu-sub.event.openchange.detail.event.width	emitted	number
+ui-menu-sub.event.openchange.detail.event.button	emitted	number
+ui-menu-sub.event.openchange.detail.event.clientX	emitted	number
+ui-menu-sub.event.openchange.detail.event.clientY	emitted	number
+ui-menu-sub.event.openchange.detail.event.x	emitted	number
+ui-menu-sub.event.openchange.detail.event.y	emitted	number
+ui-menu-sub.event.openchange.detail.event.detail	emitted	number
+ui-menu-sub.event.openchange.detail.event.key	emitted	string
+ui-menu-sub.event.openchange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-menu-sub.event.openchange.detail.source	emitted	ChangeSource
+ui-menu-sub.event.openchange.detail.value	emitted	boolean
+ui-menu-sub.event.openchange.detail	emitted	UiChangeDetail<boolean, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 14 more ... | { ...; }>
+ui-menu-sub.event.openchange.defaultPrevented	emitted	boolean
+ui-menu-sub.event.openchange.type	emitted	string
+ui-menu-sub.event.openchange.preventDefault	emitted	() => void
+ui-menu-sub.event.openchange.stopPropagation	emitted	() => void
+ui-menu-sub.event.openchange	emitted	UiChangeEvent<boolean, MenuOpenChangeReason>
+ui-menu-sub.event.openchangecomplete.detail.value	emitted	boolean
+ui-menu-sub.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-menu-sub.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-menu-sub.event.openchangecomplete.type	emitted	string
+ui-menu-sub.event.openchangecomplete.preventDefault	emitted	() => void
+ui-menu-sub.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-menu-sub.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-menu-sub.event.payloadchange.detail.reason	emitted	"trigger-press" | "shortcut" | "imperative" | "trigger-hover"
+ui-menu-sub.event.payloadchange.detail.event.detail	emitted	number
+ui-menu-sub.event.payloadchange.detail.event.defaultPrevented	emitted	boolean
+ui-menu-sub.event.payloadchange.detail.event.type	emitted	string
+ui-menu-sub.event.payloadchange.detail.event.preventDefault	emitted	() => void
+ui-menu-sub.event.payloadchange.detail.event.stopPropagation	emitted	() => void
+ui-menu-sub.event.payloadchange.detail.event.height	emitted	number
+ui-menu-sub.event.payloadchange.detail.event.width	emitted	number
+ui-menu-sub.event.payloadchange.detail.event.button	emitted	number
+ui-menu-sub.event.payloadchange.detail.event.clientX	emitted	number
+ui-menu-sub.event.payloadchange.detail.event.clientY	emitted	number
+ui-menu-sub.event.payloadchange.detail.event.x	emitted	number
+ui-menu-sub.event.payloadchange.detail.event.y	emitted	number
+ui-menu-sub.event.payloadchange.detail.event.key	emitted	string
+ui-menu-sub.event.payloadchange.detail.event	emitted	PointerEvent | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-menu-sub.event.payloadchange.detail.source	emitted	ChangeSource
+ui-menu-sub.event.payloadchange.detail.value	emitted	unknown
+ui-menu-sub.event.payloadchange.detail	emitted	UiChangeDetail<unknown, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; }>
+ui-menu-sub.event.payloadchange.defaultPrevented	emitted	boolean
+ui-menu-sub.event.payloadchange.type	emitted	string
+ui-menu-sub.event.payloadchange.preventDefault	emitted	() => void
+ui-menu-sub.event.payloadchange.stopPropagation	emitted	() => void
+ui-menu-sub.event.payloadchange	emitted	UiChangeEvent<unknown, MenuPayloadChangeReason>
+ui-menu-sub.event.valuechange.detail.group	emitted	string
+ui-menu-sub.event.valuechange.detail.reason	emitted	"imperative" | "item-press"
+ui-menu-sub.event.valuechange.detail.event.detail	emitted	number
+ui-menu-sub.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-menu-sub.event.valuechange.detail.event.type	emitted	string
+ui-menu-sub.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-menu-sub.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-menu-sub.event.valuechange.detail.event.button	emitted	number
+ui-menu-sub.event.valuechange.detail.event.clientX	emitted	number
+ui-menu-sub.event.valuechange.detail.event.clientY	emitted	number
+ui-menu-sub.event.valuechange.detail.event.x	emitted	number
+ui-menu-sub.event.valuechange.detail.event.y	emitted	number
+ui-menu-sub.event.valuechange.detail.event.key	emitted	string
+ui-menu-sub.event.valuechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-menu-sub.event.valuechange.detail.source	emitted	ChangeSource
+ui-menu-sub.event.valuechange.detail.value	emitted	string
+ui-menu-sub.event.valuechange.detail	emitted	UiChangeDetail<string, MenuValueChangeDetails>
+ui-menu-sub.event.valuechange.defaultPrevented	emitted	boolean
+ui-menu-sub.event.valuechange.type	emitted	string
+ui-menu-sub.event.valuechange.preventDefault	emitted	() => void
+ui-menu-sub.event.valuechange.stopPropagation	emitted	() => void
+ui-menu-sub.event.valuechange	emitted	UiDetailedChangeEvent<string, MenuValueChangeDetails>
+ui-menu-sub.attribute.open	emitted	boolean
+ui-menu-sub.attribute.default-open	emitted	boolean
+ui-menu-sub.attribute.pending-announcement	emitted	string
+ui-menu-sub.attribute.loop	emitted	boolean
+ui-menu-sub.attribute.delay	emitted	number
+ui-menu-sub.attribute.debug	emitted	boolean
+ui-menu-sub-content.align	emitted	Align | undefined
+ui-menu-sub-content.alignOffset	emitted	number | undefined
+ui-menu-sub-content.anchor	emitted	string | undefined
+ui-menu-sub-content.arrowPadding	emitted	number | undefined
+ui-menu-sub-content.collisionPadding	emitted	number | undefined
+ui-menu-sub-content.finalFocus [HTMLElement].id	emitted	string
+ui-menu-sub-content.finalFocus [HTMLElement].tagName	emitted	string
+ui-menu-sub-content.finalFocus [HTMLElement].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-menu-sub-content.finalFocus [HTMLElement].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-menu-sub-content.finalFocus [HTMLElement].textContent	emitted	string
+ui-menu-sub-content.finalFocus [HTMLElement].focus	emitted	(options?: FocusOptions | undefined) => void
+ui-menu-sub-content.finalFocus	emitted	AlisCatalogType11
+ui-menu-sub-content.keepMounted	emitted	boolean
+ui-menu-sub-content.side	emitted	Side | undefined
+ui-menu-sub-content.sideOffset	emitted	number | undefined
+ui-menu-sub-content.attribute.side	emitted	"top" | "bottom" | "left" | "right" | "start" | "end"
+ui-menu-sub-content.attribute.align	emitted	"center" | "start" | "end"
+ui-menu-sub-content.attribute.side-offset	emitted	number
+ui-menu-sub-content.attribute.align-offset	emitted	number
+ui-menu-sub-content.attribute.collision-padding	emitted	number
+ui-menu-sub-content.attribute.arrow-padding	emitted	number
+ui-menu-sub-content.attribute.anchor	emitted	string
+ui-menu-sub-content.attribute.final-focus	emitted	"none" | string | "trigger"
+ui-menu-sub-content.attribute.keep-mounted	emitted	boolean
+ui-menu-sub-content.attribute.for	emitted	string
+ui-menu-sub-content.attribute.as-child	emitted	boolean
+ui-menu-sub-trigger.disabled	emitted	boolean
+ui-menu-sub-trigger.focusableWhenDisabled	emitted	boolean
+ui-menu-sub-trigger.payload	emitted	unknown
+ui-menu-sub-trigger.shortcut	emitted	string | undefined
+ui-menu-sub-trigger.attribute.disabled	emitted	boolean
+ui-menu-sub-trigger.attribute.focusable-when-disabled	emitted	boolean
+ui-menu-sub-trigger.attribute.shortcut	emitted	string
+ui-menu-sub-trigger.attribute.for	emitted	string
+ui-menu-sub-trigger.attribute.as-child	emitted	boolean
+ui-menu-trigger.disabled	emitted	boolean
+ui-menu-trigger.focusableWhenDisabled	emitted	boolean
+ui-menu-trigger.payload	emitted	unknown
+ui-menu-trigger.shortcut	emitted	string | undefined
+ui-menu-trigger.attribute.disabled	emitted	boolean
+ui-menu-trigger.attribute.focusable-when-disabled	emitted	boolean
+ui-menu-trigger.attribute.shortcut	emitted	string
+ui-menu-trigger.attribute.for	emitted	string

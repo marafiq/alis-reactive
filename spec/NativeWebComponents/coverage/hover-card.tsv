@@ -1,0 +1,149 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-hover-card.api.isOpen	emitted	() => boolean
+ui-hover-card.api.setOpen(options).reason	emitted	HoverCardOpenChangeReason | undefined
+ui-hover-card.api.setOpen(options).event.defaultPrevented	emitted	boolean
+ui-hover-card.api.setOpen(options).event.type	emitted	string
+ui-hover-card.api.setOpen(options).event.preventDefault	emitted	() => void
+ui-hover-card.api.setOpen(options).event.stopPropagation	emitted	() => void
+ui-hover-card.api.setOpen(options).event	emitted	Event | undefined
+ui-hover-card.api.setOpen	emitted	(open: boolean, options?: PopupChangeOptions<HoverCardOpenChangeReason> | undefined) => boolean
+ui-hover-card.api.open().reason	emitted	HoverCardOpenChangeReason | "unmount"
+ui-hover-card.api.open().source	emitted	ChangeSource
+ui-hover-card.api.open().returnValue	emitted	string | undefined
+ui-hover-card.api.open(options).reason	emitted	HoverCardPayloadChangeReason | undefined
+ui-hover-card.api.open(options).event	emitted	Event | undefined
+ui-hover-card.api.open(options).payload	emitted	unknown
+ui-hover-card.api.open(options).anchor [HTMLElement].id	emitted	string
+ui-hover-card.api.open(options).anchor [HTMLElement].tagName	emitted	string
+ui-hover-card.api.open(options).anchor [HTMLElement].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-hover-card.api.open(options).anchor [HTMLElement].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-hover-card.api.open(options).anchor [HTMLElement].textContent	emitted	string
+ui-hover-card.api.open(options).anchor [HTMLElement].focus	emitted	(options?: FocusOptions | undefined) => void
+ui-hover-card.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().x	emitted	number
+ui-hover-card.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().y	emitted	number
+ui-hover-card.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().width	emitted	number
+ui-hover-card.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().height	emitted	number
+ui-hover-card.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect	emitted	() => { x: number; y: number; width: number; height: number; }
+ui-hover-card.api.open(options).anchor [{ x: number; y: number; }].x	emitted	number
+ui-hover-card.api.open(options).anchor [{ x: number; y: number; }].y	emitted	number
+ui-hover-card.api.open(options).anchor	emitted	Anchor | undefined
+ui-hover-card.api.open(options).signal	emitted	AbortSignal | undefined
+ui-hover-card.api.open	emitted	(options?: (PopupChangeOptions<HoverCardPayloadChangeReason> & { payload?: unknown; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-hover-card.api.close(options).reason	emitted	HoverCardOpenChangeReason | undefined
+ui-hover-card.api.close(options).event	emitted	Event | undefined
+ui-hover-card.api.close(options).returnValue	emitted	string | undefined
+ui-hover-card.api.close	emitted	(options?: (PopupChangeOptions<HoverCardOpenChangeReason> & { returnValue?: string | undefined; }) | undefined) => boolean
+ui-hover-card.api.toggle	emitted	(options?: PopupChangeOptions<HoverCardOpenChangeReason> | undefined) => boolean
+ui-hover-card.api.getPayload	emitted	() => unknown
+ui-hover-card.api.focus	emitted	() => void
+ui-hover-card.api	emitted	HoverCardController<unknown>
+ui-hover-card.closeDelay	emitted	number | undefined
+ui-hover-card.container.textContent	emitted	string
+ui-hover-card.container.id	emitted	string
+ui-hover-card.container.tagName	emitted	string
+ui-hover-card.container.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-hover-card.container.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-hover-card.container	emitted	AlisCatalogType7
+ui-hover-card.controller.isOpen	emitted	() => boolean
+ui-hover-card.controller.setOpen	emitted	(open: boolean, options?: PopupChangeOptions<HoverCardOpenChangeReason> | undefined) => boolean
+ui-hover-card.controller.open(options).reason	emitted	HoverCardPayloadChangeReason | undefined
+ui-hover-card.controller.open(options).event	emitted	Event | undefined
+ui-hover-card.controller.open(options).payload	emitted	any
+ui-hover-card.controller.open(options).anchor	emitted	Anchor | undefined
+ui-hover-card.controller.open(options).signal	emitted	AbortSignal | undefined
+ui-hover-card.controller.open	emitted	(options?: (PopupChangeOptions<HoverCardPayloadChangeReason> & { payload?: any; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-hover-card.controller.close	emitted	(options?: (PopupChangeOptions<HoverCardOpenChangeReason> & { returnValue?: string | undefined; }) | undefined) => boolean
+ui-hover-card.controller.toggle	emitted	(options?: PopupChangeOptions<HoverCardOpenChangeReason> | undefined) => boolean
+ui-hover-card.controller.getPayload	emitted	() => any
+ui-hover-card.controller.focus	emitted	() => void
+ui-hover-card.controller	emitted	HoverCardController<any> | undefined
+ui-hover-card.debug	emitted	boolean
+ui-hover-card.defaultOpen	emitted	boolean
+ui-hover-card.delay	emitted	number | undefined
+ui-hover-card.disabled	emitted	boolean
+ui-hover-card.open	emitted	boolean
+ui-hover-card.event.openchange.detail.reason	emitted	"trigger-press" | "close-press" | "outside-press" | "escape-key" | "back" | "imperative" | "focus-out" | "window-blur" | "anchor-hidden" | "trigger-hover" | "trigger-focus"
+ui-hover-card.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-hover-card.event.openchange.detail.event.type	emitted	string
+ui-hover-card.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-hover-card.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-hover-card.event.openchange.detail.event.height	emitted	number
+ui-hover-card.event.openchange.detail.event.width	emitted	number
+ui-hover-card.event.openchange.detail.event.button	emitted	number
+ui-hover-card.event.openchange.detail.event.clientX	emitted	number
+ui-hover-card.event.openchange.detail.event.clientY	emitted	number
+ui-hover-card.event.openchange.detail.event.x	emitted	number
+ui-hover-card.event.openchange.detail.event.y	emitted	number
+ui-hover-card.event.openchange.detail.event.detail	emitted	number
+ui-hover-card.event.openchange.detail.event.key	emitted	string
+ui-hover-card.event.openchange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-hover-card.event.openchange.detail.source	emitted	ChangeSource
+ui-hover-card.event.openchange.detail.value	emitted	boolean
+ui-hover-card.event.openchange.detail	emitted	UiChangeDetail<boolean, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 9 more ... | { ...; }>
+ui-hover-card.event.openchange.defaultPrevented	emitted	boolean
+ui-hover-card.event.openchange.type	emitted	string
+ui-hover-card.event.openchange.preventDefault	emitted	() => void
+ui-hover-card.event.openchange.stopPropagation	emitted	() => void
+ui-hover-card.event.openchange	emitted	UiChangeEvent<boolean, HoverCardOpenChangeReason>
+ui-hover-card.event.openchangecomplete.detail.value	emitted	boolean
+ui-hover-card.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-hover-card.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-hover-card.event.openchangecomplete.type	emitted	string
+ui-hover-card.event.openchangecomplete.preventDefault	emitted	() => void
+ui-hover-card.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-hover-card.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-hover-card.event.payloadchange.detail.reason	emitted	"trigger-press" | "imperative" | "trigger-hover" | "trigger-focus"
+ui-hover-card.event.payloadchange.detail.event.detail	emitted	number
+ui-hover-card.event.payloadchange.detail.event.defaultPrevented	emitted	boolean
+ui-hover-card.event.payloadchange.detail.event.type	emitted	string
+ui-hover-card.event.payloadchange.detail.event.preventDefault	emitted	() => void
+ui-hover-card.event.payloadchange.detail.event.stopPropagation	emitted	() => void
+ui-hover-card.event.payloadchange.detail.event.height	emitted	number
+ui-hover-card.event.payloadchange.detail.event.width	emitted	number
+ui-hover-card.event.payloadchange.detail.event.button	emitted	number
+ui-hover-card.event.payloadchange.detail.event.clientX	emitted	number
+ui-hover-card.event.payloadchange.detail.event.clientY	emitted	number
+ui-hover-card.event.payloadchange.detail.event.x	emitted	number
+ui-hover-card.event.payloadchange.detail.event.y	emitted	number
+ui-hover-card.event.payloadchange.detail.event.key	emitted	string
+ui-hover-card.event.payloadchange.detail.event	emitted	PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | TouchEvent | undefined
+ui-hover-card.event.payloadchange.detail.source	emitted	ChangeSource
+ui-hover-card.event.payloadchange.detail.value	emitted	unknown
+ui-hover-card.event.payloadchange.detail	emitted	UiChangeDetail<unknown, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; }>
+ui-hover-card.event.payloadchange.defaultPrevented	emitted	boolean
+ui-hover-card.event.payloadchange.type	emitted	string
+ui-hover-card.event.payloadchange.preventDefault	emitted	() => void
+ui-hover-card.event.payloadchange.stopPropagation	emitted	() => void
+ui-hover-card.event.payloadchange	emitted	UiChangeEvent<unknown, HoverCardPayloadChangeReason>
+ui-hover-card.attribute.container	emitted	string
+ui-hover-card.attribute.open	emitted	boolean
+ui-hover-card.attribute.default-open	emitted	boolean
+ui-hover-card.attribute.delay	emitted	number
+ui-hover-card.attribute.close-delay	emitted	number
+ui-hover-card.attribute.disabled	emitted	boolean
+ui-hover-card.attribute.debug	emitted	boolean
+ui-hover-card-arrow.attribute.for	emitted	string
+ui-hover-card-arrow.attribute.as-child	emitted	boolean
+ui-hover-card-content.align	emitted	Align | undefined
+ui-hover-card-content.alignOffset	emitted	number | undefined
+ui-hover-card-content.anchor	emitted	string | undefined
+ui-hover-card-content.arrowPadding	emitted	number | undefined
+ui-hover-card-content.collisionPadding	emitted	number | undefined
+ui-hover-card-content.container	emitted	string | undefined
+ui-hover-card-content.keepMounted	emitted	boolean
+ui-hover-card-content.side	emitted	Side | undefined
+ui-hover-card-content.sideOffset	emitted	number | undefined
+ui-hover-card-content.attribute.side	emitted	"top" | "bottom" | "left" | "right" | "start" | "end"
+ui-hover-card-content.attribute.align	emitted	"center" | "start" | "end"
+ui-hover-card-content.attribute.side-offset	emitted	number
+ui-hover-card-content.attribute.align-offset	emitted	number
+ui-hover-card-content.attribute.collision-padding	emitted	number
+ui-hover-card-content.attribute.container	emitted	string
+ui-hover-card-content.attribute.arrow-padding	emitted	number
+ui-hover-card-content.attribute.anchor	emitted	string
+ui-hover-card-content.attribute.keep-mounted	emitted	boolean
+ui-hover-card-content.attribute.for	emitted	string
+ui-hover-card-content.attribute.as-child	emitted	boolean
+ui-hover-card-trigger.payload	emitted	unknown
+ui-hover-card-trigger.attribute.for	emitted	string

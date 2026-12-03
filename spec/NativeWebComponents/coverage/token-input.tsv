@@ -1,0 +1,184 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-token-input.api.focus(options).at	emitted	"start" | "end" | undefined
+ui-token-input.api.focus	emitted	(options?: { at?: "start" | "end" | undefined; } | undefined) => void
+ui-token-input.api.clear(options).reason	emitted	TokenInputValueChangeReason | undefined
+ui-token-input.api.clear(options).event.defaultPrevented	emitted	boolean
+ui-token-input.api.clear(options).event.type	emitted	string
+ui-token-input.api.clear(options).event.preventDefault	emitted	() => void
+ui-token-input.api.clear(options).event.stopPropagation	emitted	() => void
+ui-token-input.api.clear(options).event	emitted	Event | undefined
+ui-token-input.api.clear	emitted	(options?: TokenInputChangeOptions | undefined) => boolean
+ui-token-input.api.undo	emitted	() => boolean
+ui-token-input.api.redo	emitted	() => boolean
+ui-token-input.api.getValue	emitted	() => TokenInputValue
+ui-token-input.api.setValue	emitted	(value: TokenInputValue, options?: TokenInputChangeOptions | undefined) => boolean
+ui-token-input.api.getText(codec).format(token).type	emitted	string
+ui-token-input.api.getText(codec).format(token).value	emitted	string
+ui-token-input.api.getText(codec).format(token).label	emitted	string
+ui-token-input.api.getText(codec).format(token).id	emitted	string | undefined
+ui-token-input.api.getText(codec).format(token).status	emitted	"pending" | "unresolved" | undefined
+ui-token-input.api.getText(codec).format(token).data	emitted	Record<string, unknown> | undefined
+ui-token-input.api.getText(codec).format	emitted	(token: Token) => string
+ui-token-input.api.getText(codec).parse [callback assignment]	unresolved	(text: string) => TokenInputValue
+ui-token-input.api.getText(codec).parse	emitted	(text: string) => TokenInputValue
+ui-token-input.api.getText(codec).escape	emitted	((text: string, next: Token | undefined) => string) | undefined
+ui-token-input.api.getText	emitted	(codec?: TokenCodec | undefined) => string
+ui-token-input.api.getLabel	emitted	() => string
+ui-token-input.api.insert(options).reason	emitted	TokenInputValueChangeReason | undefined
+ui-token-input.api.insert(options).event	emitted	Event | undefined
+ui-token-input.api.insert(options).at	emitted	"end" | "caret" | TextRange | undefined
+ui-token-input.api.insert(options).resolve	unresolved	PromiseLike<void | Partial<Token>> | undefined
+ui-token-input.api.insert	emitted	(content: string | TokenInputValue | Token, options?: (TokenInputChangeOptions & { at?: "end" | "caret" | TextRange | undefined; resolve?: PromiseLike<...> | undefined; }) | undefined) => boolean
+ui-token-input.api.updateToken(patch).label	emitted	string | undefined
+ui-token-input.api.updateToken(patch).value	emitted	string | undefined
+ui-token-input.api.updateToken(patch).status	emitted	"pending" | "unresolved" | undefined
+ui-token-input.api.updateToken(patch).type	emitted	string | undefined
+ui-token-input.api.updateToken(patch).data	emitted	Record<string, unknown> | undefined
+ui-token-input.api.updateToken	emitted	(id: string, patch: Partial<Omit<Token, "id">>) => boolean
+ui-token-input.api.removeToken	emitted	(id: string, options?: TokenInputChangeOptions | undefined) => boolean
+ui-token-input.api.canUndo	emitted	() => boolean
+ui-token-input.api.canRedo	emitted	() => boolean
+ui-token-input.api	emitted	Omit<{ getValue: () => TokenInputValue; setValue: (value: TokenInputValue, options?: TokenInputChangeOptions | undefined) => boolean; ... 11 more ...; editor: TextEditorAdapter; }, "editor">
+ui-token-input.checkValidity	emitted	() => boolean
+ui-token-input.codec	emitted	TokenCodec | undefined
+ui-token-input.controller.getValue	emitted	() => TokenInputValue
+ui-token-input.controller.setValue	emitted	(value: TokenInputValue, options?: TokenInputChangeOptions | undefined) => boolean
+ui-token-input.controller.getText	emitted	(codec?: TokenCodec | undefined) => string
+ui-token-input.controller.getLabel	emitted	() => string
+ui-token-input.controller.insert	emitted	(content: string | TokenInputValue | Token, options?: (TokenInputChangeOptions & { at?: "end" | "caret" | TextRange | undefined; resolve?: PromiseLike<...> | undefined; }) | undefined) => boolean
+ui-token-input.controller.updateToken	emitted	(id: string, patch: Partial<Omit<Token, "id">>) => boolean
+ui-token-input.controller.removeToken	emitted	(id: string, options?: TokenInputChangeOptions | undefined) => boolean
+ui-token-input.controller.undo	emitted	() => boolean
+ui-token-input.controller.redo	emitted	() => boolean
+ui-token-input.controller.canUndo	emitted	() => boolean
+ui-token-input.controller.canRedo	emitted	() => boolean
+ui-token-input.controller.clear	emitted	(options?: TokenInputChangeOptions | undefined) => boolean
+ui-token-input.controller.focus	emitted	(options?: { at?: "start" | "end" | undefined; } | undefined) => void
+ui-token-input.controller.editor.element.id	emitted	string
+ui-token-input.controller.editor.element.tagName	emitted	string
+ui-token-input.controller.editor.element.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-token-input.controller.editor.element.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-token-input.controller.editor.element.textContent	emitted	string
+ui-token-input.controller.editor.element.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-token-input.controller.editor.element	emitted	HTMLElement | undefined
+ui-token-input.controller.editor.textBefore().text	emitted	string
+ui-token-input.controller.editor.textBefore().offset	emitted	number
+ui-token-input.controller.editor.textBefore	emitted	(length: number) => { text: string; offset: number; } | null
+ui-token-input.controller.editor.selection().start	emitted	number
+ui-token-input.controller.editor.selection().end	emitted	number
+ui-token-input.controller.editor.selection	emitted	() => TextRange | null
+ui-token-input.controller.editor.rectAt().x	emitted	number
+ui-token-input.controller.editor.rectAt().y	emitted	number
+ui-token-input.controller.editor.rectAt().width	emitted	number
+ui-token-input.controller.editor.rectAt().height	emitted	number
+ui-token-input.controller.editor.rectAt	emitted	(offset: number) => TextRect | null
+ui-token-input.controller.editor.replace(options).pending	unresolved	PromiseLike<void | Partial<Token>> | undefined
+ui-token-input.controller.editor.replace [callback assignment]	unresolved	(range: TextRange, content: string | Token, options?: EditorReplaceOptions | undefined) => void
+ui-token-input.controller.editor.replace	emitted	(range: TextRange, content: string | Token, options?: EditorReplaceOptions | undefined) => void
+ui-token-input.controller.editor.subscribe()()	emitted	() => void
+ui-token-input.controller.editor.subscribe(listener)(change).type	emitted	"input" | "compositionend" | "compositionstart" | "selection"
+ui-token-input.controller.editor.subscribe(listener)(change).inserted	emitted	string
+ui-token-input.controller.editor.subscribe(listener)(change).range	emitted	TextRange
+ui-token-input.controller.editor.subscribe(listener)(change).user	emitted	boolean
+ui-token-input.controller.editor.subscribe(listener) [function]()	emitted	(change: EditorChange) => void
+ui-token-input.controller.editor.subscribe [callback assignment]	unresolved	(listener: (change: EditorChange) => void) => () => void
+ui-token-input.controller.editor.subscribe	emitted	(listener: (change: EditorChange) => void) => () => void
+ui-token-input.controller.editor.composing	emitted	() => boolean
+ui-token-input.controller.editor.tokens	emitted	boolean | undefined
+ui-token-input.controller.editor.submit [function]()	emitted	(event?: Event | undefined) => void
+ui-token-input.controller.editor.submit	emitted	((event?: Event | undefined) => void) | undefined
+ui-token-input.controller.editor	emitted	TextEditorAdapter
+ui-token-input.controller	emitted	{ getValue: () => TokenInputValue; setValue: (value: TokenInputValue, options?: TokenInputChangeOptions | undefined) => boolean; ... 11 more ...; editor: TextEditorAdapter; } | undefined
+ui-token-input.copy	emitted	"label" | "codec" | undefined
+ui-token-input.debug	emitted	boolean
+ui-token-input.defaultValue	emitted	TokenInputValue | undefined
+ui-token-input.disabled	emitted	boolean
+ui-token-input.form.length	emitted	number
+ui-token-input.form.name	emitted	string
+ui-token-input.form.checkValidity	emitted	() => boolean
+ui-token-input.form.reportValidity	emitted	() => boolean
+ui-token-input.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-token-input.form.id	emitted	string
+ui-token-input.form.tagName	emitted	string
+ui-token-input.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-token-input.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-token-input.form.textContent	emitted	string
+ui-token-input.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-token-input.form	emitted	HTMLFormElement | null
+ui-token-input.getTokenDescription	emitted	((token: Token) => string) | undefined
+ui-token-input.history.limit	emitted	number | undefined
+ui-token-input.history.groupDelay	emitted	number | undefined
+ui-token-input.history	emitted	UndoStackOptions | undefined
+ui-token-input.labels.length	emitted	number
+ui-token-input.labels.item().textContent	emitted	string | null
+ui-token-input.labels.item	emitted	(index: number) => Node | null
+ui-token-input.labels	emitted	NodeList
+ui-token-input.name	emitted	string
+ui-token-input.readOnly	emitted	boolean
+ui-token-input.renderToken	emitted	CallbackHandlers.RenderToken via callback-property listening
+ui-token-input.reportValidity	emitted	() => boolean
+ui-token-input.required	emitted	boolean
+ui-token-input.setCustomValidity	emitted	(message: string) => void
+ui-token-input.submitShortcut	emitted	"enter" | "mod+enter" | undefined
+ui-token-input.tokenDeletion	emitted	TokenDeletion | undefined
+ui-token-input.validationMessage	emitted	string
+ui-token-input.validity.badInput	emitted	boolean
+ui-token-input.validity.customError	emitted	boolean
+ui-token-input.validity.patternMismatch	emitted	boolean
+ui-token-input.validity.rangeOverflow	emitted	boolean
+ui-token-input.validity.rangeUnderflow	emitted	boolean
+ui-token-input.validity.stepMismatch	emitted	boolean
+ui-token-input.validity.tooLong	emitted	boolean
+ui-token-input.validity.tooShort	emitted	boolean
+ui-token-input.validity.typeMismatch	emitted	boolean
+ui-token-input.validity.valid	emitted	boolean
+ui-token-input.validity.valueMissing	emitted	boolean
+ui-token-input.validity	emitted	ValidityState
+ui-token-input.value	emitted	TokenInputValue
+ui-token-input.willValidate	emitted	boolean
+ui-token-input.event.valuechange.detail.reason	emitted	"imperative" | "input-change" | "item-press" | "reset" | "paste" | "drop" | "cut" | "remove-press" | "restore" | "undo" | "redo"
+ui-token-input.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-token-input.event.valuechange.detail.event.type	emitted	string
+ui-token-input.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-token-input.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-token-input.event.valuechange.detail.event.button	emitted	number
+ui-token-input.event.valuechange.detail.event.clientX	emitted	number
+ui-token-input.event.valuechange.detail.event.clientY	emitted	number
+ui-token-input.event.valuechange.detail.event.x	emitted	number
+ui-token-input.event.valuechange.detail.event.y	emitted	number
+ui-token-input.event.valuechange.detail.event.detail	emitted	number
+ui-token-input.event.valuechange.detail.event.key	emitted	string
+ui-token-input.event.valuechange.detail.event	emitted	Event | MouseEvent | InputEvent | ClipboardEvent | DragEvent | KeyboardEvent | undefined
+ui-token-input.event.valuechange.detail.source	emitted	ChangeSource
+ui-token-input.event.valuechange.detail.removed	emitted	Token[]
+ui-token-input.event.valuechange.detail.inputType	emitted	string | undefined
+ui-token-input.event.valuechange.detail.value	emitted	TokenInputValue
+ui-token-input.event.valuechange.detail	emitted	UiChangeDetail<TokenInputValue, TokenInputValueChangeDetails>
+ui-token-input.event.valuechange.defaultPrevented	emitted	boolean
+ui-token-input.event.valuechange.type	emitted	string
+ui-token-input.event.valuechange.preventDefault	emitted	() => void
+ui-token-input.event.valuechange.stopPropagation	emitted	() => void
+ui-token-input.event.valuechange	emitted	UiDetailedChangeEvent<TokenInputValue, TokenInputValueChangeDetails>
+ui-token-input.attribute.value	emitted	string
+ui-token-input.attribute.submit-shortcut	emitted	"enter" | "mod+enter"
+ui-token-input.attribute.token-deletion	emitted	"select" | "whole" | "revert"
+ui-token-input.attribute.copy	emitted	"label" | "codec"
+ui-token-input.attribute.disabled	emitted	boolean
+ui-token-input.attribute.read-only	emitted	boolean
+ui-token-input.attribute.required	emitted	boolean
+ui-token-input.attribute.name	emitted	string
+ui-token-input.attribute.form	emitted	string
+ui-token-input.attribute.debug	emitted	boolean
+ui-token-input-editor.placeholder	emitted	string | undefined
+ui-token-input-editor.attribute.placeholder	emitted	string
+ui-token-input-editor.attribute.for	emitted	string
+ui-token-input-editor.attribute.as-child	emitted	boolean
+ui-token-input-token.token	emitted	string | undefined
+ui-token-input-token.attribute.token	emitted	string
+ui-token-input-token.attribute.for	emitted	string
+ui-token-input-token.attribute.as-child	emitted	boolean
+ui-token-input-token-remove.token	emitted	string | undefined
+ui-token-input-token-remove.attribute.token	emitted	string
+ui-token-input-token-remove.attribute.for	emitted	string
+ui-token-input-token-remove.attribute.as-child	emitted	boolean

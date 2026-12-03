@@ -1,0 +1,144 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-segmented-control.api.getValue	emitted	() => string | null
+ui-segmented-control.api.setValue(details).reason	emitted	SegmentedControlValueChangeReason | undefined
+ui-segmented-control.api.setValue(details).event.defaultPrevented	emitted	boolean
+ui-segmented-control.api.setValue(details).event.type	emitted	string
+ui-segmented-control.api.setValue(details).event.preventDefault	emitted	() => void
+ui-segmented-control.api.setValue(details).event.stopPropagation	emitted	() => void
+ui-segmented-control.api.setValue(details).event	emitted	Event | undefined
+ui-segmented-control.api.setValue	emitted	(value: string | null, details?: SegmentedControlChangeOptions | undefined) => boolean
+ui-segmented-control.api.focus	emitted	() => void
+ui-segmented-control.api	emitted	SegmentedControlController
+ui-segmented-control.checkValidity	emitted	() => boolean
+ui-segmented-control.controller.getValue	emitted	() => string | null
+ui-segmented-control.controller.setValue	emitted	(value: string | null, details?: any) => boolean
+ui-segmented-control.controller.focus	emitted	() => void
+ui-segmented-control.controller	emitted	AlisCatalogType153
+ui-segmented-control.debug	emitted	boolean
+ui-segmented-control.defaultValue	emitted	string | null | undefined
+ui-segmented-control.disabled	emitted	boolean
+ui-segmented-control.form.length	emitted	number
+ui-segmented-control.form.name	emitted	string
+ui-segmented-control.form.checkValidity	emitted	() => boolean
+ui-segmented-control.form.reportValidity	emitted	() => boolean
+ui-segmented-control.form.requestSubmit(submitter).id	emitted	string
+ui-segmented-control.form.requestSubmit(submitter).tagName	emitted	string
+ui-segmented-control.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-segmented-control.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-segmented-control.form.requestSubmit(submitter).textContent	emitted	string
+ui-segmented-control.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-segmented-control.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-segmented-control.form.id	emitted	string
+ui-segmented-control.form.tagName	emitted	string
+ui-segmented-control.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-segmented-control.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-segmented-control.form.textContent	emitted	string
+ui-segmented-control.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-segmented-control.form	emitted	HTMLFormElement | null
+ui-segmented-control.labels.length	emitted	number
+ui-segmented-control.labels.item().textContent	emitted	string | null
+ui-segmented-control.labels.item	emitted	(index: number) => Node | null
+ui-segmented-control.labels	emitted	NodeList
+ui-segmented-control.loop	emitted	boolean
+ui-segmented-control.name	emitted	string
+ui-segmented-control.orientation	emitted	SegmentedControlOrientation | undefined
+ui-segmented-control.readOnly	emitted	boolean
+ui-segmented-control.reportValidity	emitted	() => boolean
+ui-segmented-control.required	emitted	boolean
+ui-segmented-control.setCustomValidity	emitted	(message: string) => void
+ui-segmented-control.validationMessage	emitted	string
+ui-segmented-control.validity.badInput	emitted	boolean
+ui-segmented-control.validity.customError	emitted	boolean
+ui-segmented-control.validity.patternMismatch	emitted	boolean
+ui-segmented-control.validity.rangeOverflow	emitted	boolean
+ui-segmented-control.validity.rangeUnderflow	emitted	boolean
+ui-segmented-control.validity.stepMismatch	emitted	boolean
+ui-segmented-control.validity.tooLong	emitted	boolean
+ui-segmented-control.validity.tooShort	emitted	boolean
+ui-segmented-control.validity.typeMismatch	emitted	boolean
+ui-segmented-control.validity.valid	emitted	boolean
+ui-segmented-control.validity.valueMissing	emitted	boolean
+ui-segmented-control.validity	emitted	ValidityState
+ui-segmented-control.value	emitted	string | null
+ui-segmented-control.willValidate	emitted	boolean
+ui-segmented-control.event.valuechange.detail.reason	emitted	"imperative" | "item-press" | "reset" | "list-navigation" | "restore"
+ui-segmented-control.event.valuechange.detail.event.detail	emitted	number
+ui-segmented-control.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-segmented-control.event.valuechange.detail.event.type	emitted	string
+ui-segmented-control.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-segmented-control.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-segmented-control.event.valuechange.detail.event.button	emitted	number
+ui-segmented-control.event.valuechange.detail.event.clientX	emitted	number
+ui-segmented-control.event.valuechange.detail.event.clientY	emitted	number
+ui-segmented-control.event.valuechange.detail.event.x	emitted	number
+ui-segmented-control.event.valuechange.detail.event.y	emitted	number
+ui-segmented-control.event.valuechange.detail.event.key	emitted	string
+ui-segmented-control.event.valuechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-segmented-control.event.valuechange.detail.source	emitted	ChangeSource
+ui-segmented-control.event.valuechange.detail.value	emitted	string | null
+ui-segmented-control.event.valuechange.detail	emitted	UiChangeDetail<string | null, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...
+ui-segmented-control.event.valuechange.defaultPrevented	emitted	boolean
+ui-segmented-control.event.valuechange.type	emitted	string
+ui-segmented-control.event.valuechange.preventDefault	emitted	() => void
+ui-segmented-control.event.valuechange.stopPropagation	emitted	() => void
+ui-segmented-control.event.valuechange	emitted	UiChangeEvent<string | null, SegmentedControlValueChangeReason>
+ui-segmented-control.attribute.value	emitted	string
+ui-segmented-control.attribute.default-value	emitted	string
+ui-segmented-control.attribute.disabled	emitted	boolean
+ui-segmented-control.attribute.read-only	emitted	boolean
+ui-segmented-control.attribute.required	emitted	boolean
+ui-segmented-control.attribute.name	emitted	string
+ui-segmented-control.attribute.form	emitted	string
+ui-segmented-control.attribute.loop	emitted	boolean
+ui-segmented-control.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-segmented-control.attribute.debug	emitted	boolean
+ui-segmented-control-indicator.followHover	emitted	boolean
+ui-segmented-control-indicator.attribute.follow-hover	emitted	boolean
+ui-segmented-control-indicator.attribute.for	emitted	string
+ui-segmented-control-indicator.attribute.as-child	emitted	boolean
+ui-segmented-control-item.checkValidity	emitted	() => boolean
+ui-segmented-control-item.disabled	emitted	boolean
+ui-segmented-control-item.form.length	emitted	number
+ui-segmented-control-item.form.name	emitted	string
+ui-segmented-control-item.form.checkValidity	emitted	() => boolean
+ui-segmented-control-item.form.reportValidity	emitted	() => boolean
+ui-segmented-control-item.form.requestSubmit(submitter).id	emitted	string
+ui-segmented-control-item.form.requestSubmit(submitter).tagName	emitted	string
+ui-segmented-control-item.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-segmented-control-item.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-segmented-control-item.form.requestSubmit(submitter).textContent	emitted	string
+ui-segmented-control-item.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-segmented-control-item.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-segmented-control-item.form.id	emitted	string
+ui-segmented-control-item.form.tagName	emitted	string
+ui-segmented-control-item.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-segmented-control-item.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-segmented-control-item.form.textContent	emitted	string
+ui-segmented-control-item.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-segmented-control-item.form	emitted	HTMLFormElement | null
+ui-segmented-control-item.labels.length	emitted	number
+ui-segmented-control-item.labels.item().textContent	emitted	string | null
+ui-segmented-control-item.labels.item	emitted	(index: number) => Node | null
+ui-segmented-control-item.labels	emitted	NodeList
+ui-segmented-control-item.reportValidity	emitted	() => boolean
+ui-segmented-control-item.setCustomValidity	emitted	(message: string) => void
+ui-segmented-control-item.validationMessage	emitted	string
+ui-segmented-control-item.validity.badInput	emitted	boolean
+ui-segmented-control-item.validity.customError	emitted	boolean
+ui-segmented-control-item.validity.patternMismatch	emitted	boolean
+ui-segmented-control-item.validity.rangeOverflow	emitted	boolean
+ui-segmented-control-item.validity.rangeUnderflow	emitted	boolean
+ui-segmented-control-item.validity.stepMismatch	emitted	boolean
+ui-segmented-control-item.validity.tooLong	emitted	boolean
+ui-segmented-control-item.validity.tooShort	emitted	boolean
+ui-segmented-control-item.validity.typeMismatch	emitted	boolean
+ui-segmented-control-item.validity.valid	emitted	boolean
+ui-segmented-control-item.validity.valueMissing	emitted	boolean
+ui-segmented-control-item.validity	emitted	ValidityState
+ui-segmented-control-item.value	emitted	string | undefined
+ui-segmented-control-item.willValidate	emitted	boolean
+ui-segmented-control-item.attribute.value	emitted	string
+ui-segmented-control-item.attribute.disabled	emitted	boolean
+ui-segmented-control-item.attribute.for	emitted	string
+ui-segmented-control-item.attribute.as-child	emitted	boolean

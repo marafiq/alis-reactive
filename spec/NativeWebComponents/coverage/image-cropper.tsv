@@ -1,0 +1,100 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-image-cropper.api.getCrop().x	emitted	number
+ui-image-cropper.api.getCrop().y	emitted	number
+ui-image-cropper.api.getCrop().width	emitted	number
+ui-image-cropper.api.getCrop().height	emitted	number
+ui-image-cropper.api.getCrop().rotation	emitted	ImageRotation
+ui-image-cropper.api.getCrop().flipX	emitted	boolean
+ui-image-cropper.api.getCrop().flipY	emitted	boolean
+ui-image-cropper.api.getCrop	emitted	() => Required<ImageCrop> | null
+ui-image-cropper.api.setCrop(crop).x	emitted	number
+ui-image-cropper.api.setCrop(crop).y	emitted	number
+ui-image-cropper.api.setCrop(crop).width	emitted	number
+ui-image-cropper.api.setCrop(crop).height	emitted	number
+ui-image-cropper.api.setCrop(crop).rotation	emitted	ImageRotation | undefined
+ui-image-cropper.api.setCrop(crop).flipX	emitted	boolean | undefined
+ui-image-cropper.api.setCrop(crop).flipY	emitted	boolean | undefined
+ui-image-cropper.api.setCrop(options).reason	emitted	ImageCropperCropChangeReason | undefined
+ui-image-cropper.api.setCrop(options).event.defaultPrevented	emitted	boolean
+ui-image-cropper.api.setCrop(options).event.type	emitted	string
+ui-image-cropper.api.setCrop(options).event.preventDefault	emitted	() => void
+ui-image-cropper.api.setCrop(options).event.stopPropagation	emitted	() => void
+ui-image-cropper.api.setCrop(options).event	emitted	Event | undefined
+ui-image-cropper.api.setCrop	emitted	(crop: ImageCrop, options?: ImageCropperChangeOptions | undefined) => boolean
+ui-image-cropper.api.rotate	emitted	(direction?: 1 | -1 | undefined, options?: ImageCropperChangeOptions | undefined) => boolean
+ui-image-cropper.api.flip	emitted	(direction?: ImageCropperFlipDirection | undefined, options?: ImageCropperChangeOptions | undefined) => boolean
+ui-image-cropper.api.getZoom	emitted	() => number
+ui-image-cropper.api.setZoom	emitted	(zoom: number, options?: ImageCropperChangeOptions | undefined) => boolean
+ui-image-cropper.api.focus	emitted	() => void
+ui-image-cropper.api	emitted	{ getCrop: () => Required<ImageCrop> | null; setCrop: (crop: ImageCrop, options?: ImageCropperChangeOptions | undefined) => boolean; ... 4 more ...; focus: () => void; }
+ui-image-cropper.aspectRatio	emitted	number | undefined
+ui-image-cropper.controller	emitted	{ getCrop: () => Required<ImageCrop> | null; setCrop: (crop: ImageCrop, options?: ImageCropperChangeOptions | undefined) => boolean; ... 4 more ...; focus: () => void; } | undefined
+ui-image-cropper.crop	emitted	Required<ImageCrop> | null
+ui-image-cropper.debug	emitted	boolean
+ui-image-cropper.defaultCrop	emitted	ImageCrop | undefined
+ui-image-cropper.disabled	emitted	boolean
+ui-image-cropper.maxZoom	emitted	number | undefined
+ui-image-cropper.minHeight	emitted	number | undefined
+ui-image-cropper.minWidth	emitted	number | undefined
+ui-image-cropper.mode	emitted	ImageCropperMode | undefined
+ui-image-cropper.shape	emitted	ImageCropperShape | undefined
+ui-image-cropper.src	emitted	string | undefined
+ui-image-cropper.event.cropchange.detail.reason	emitted	"imperative" | "wheel" | "drag" | "step-key" | "image-load" | "pinch" | "zoom-key" | "zoom-input" | "rotate-key" | "rotate-press" | "flip-press" | "aspect-ratio-change"
+ui-image-cropper.event.cropchange.detail.event.defaultPrevented	emitted	boolean
+ui-image-cropper.event.cropchange.detail.event.type	emitted	string
+ui-image-cropper.event.cropchange.detail.event.preventDefault	emitted	() => void
+ui-image-cropper.event.cropchange.detail.event.stopPropagation	emitted	() => void
+ui-image-cropper.event.cropchange.detail.event.height	emitted	number
+ui-image-cropper.event.cropchange.detail.event.width	emitted	number
+ui-image-cropper.event.cropchange.detail.event.button	emitted	number
+ui-image-cropper.event.cropchange.detail.event.clientX	emitted	number
+ui-image-cropper.event.cropchange.detail.event.clientY	emitted	number
+ui-image-cropper.event.cropchange.detail.event.x	emitted	number
+ui-image-cropper.event.cropchange.detail.event.y	emitted	number
+ui-image-cropper.event.cropchange.detail.event.detail	emitted	number
+ui-image-cropper.event.cropchange.detail.event.key	emitted	string
+ui-image-cropper.event.cropchange.detail.event	emitted	Event | PointerEvent | KeyboardEvent | WheelEvent | undefined
+ui-image-cropper.event.cropchange.detail.source	emitted	ChangeSource
+ui-image-cropper.event.cropchange.detail.value	emitted	Required<ImageCrop>
+ui-image-cropper.event.cropchange.detail	emitted	UiChangeDetail<Required<ImageCrop>, ImageCropperCropChangeDetails>
+ui-image-cropper.event.cropchange.defaultPrevented	emitted	boolean
+ui-image-cropper.event.cropchange.type	emitted	string
+ui-image-cropper.event.cropchange.preventDefault	emitted	() => void
+ui-image-cropper.event.cropchange.stopPropagation	emitted	() => void
+ui-image-cropper.event.cropchange	emitted	UiDetailedChangeEvent<Required<ImageCrop>, ImageCropperCropChangeDetails>
+ui-image-cropper.event.cropcommit.detail.reason	emitted	"imperative" | "wheel" | "drag" | "step-key" | "image-load" | "pinch" | "zoom-key" | "zoom-input" | "rotate-key" | "rotate-press" | "flip-press" | "aspect-ratio-change"
+ui-image-cropper.event.cropcommit.detail.event	emitted	Event | PointerEvent | KeyboardEvent | WheelEvent | undefined
+ui-image-cropper.event.cropcommit.detail.source	emitted	ChangeSource
+ui-image-cropper.event.cropcommit.detail.value	emitted	Required<ImageCrop>
+ui-image-cropper.event.cropcommit.detail	emitted	UiChangeDetail<Required<ImageCrop>, ImageCropperCropCommitDetails>
+ui-image-cropper.event.cropcommit.defaultPrevented	emitted	boolean
+ui-image-cropper.event.cropcommit.type	emitted	string
+ui-image-cropper.event.cropcommit.preventDefault	emitted	() => void
+ui-image-cropper.event.cropcommit.stopPropagation	emitted	() => void
+ui-image-cropper.event.cropcommit	emitted	UiDetailedChangeEvent<Required<ImageCrop>, ImageCropperCropCommitDetails>
+ui-image-cropper.attribute.src	emitted	string
+ui-image-cropper.attribute.mode	emitted	"frame" | "box"
+ui-image-cropper.attribute.aspect-ratio	emitted	number
+ui-image-cropper.attribute.shape	emitted	"circle" | "rectangle"
+ui-image-cropper.attribute.min-width	emitted	number
+ui-image-cropper.attribute.min-height	emitted	number
+ui-image-cropper.attribute.max-zoom	emitted	number
+ui-image-cropper.attribute.disabled	emitted	boolean
+ui-image-cropper.attribute.debug	emitted	boolean
+ui-image-cropper-flip.direction	emitted	ImageCropperFlipDirection | undefined
+ui-image-cropper-flip.attribute.direction	emitted	"horizontal" | "vertical"
+ui-image-cropper-flip.attribute.for	emitted	string
+ui-image-cropper-grid.attribute.for	emitted	string
+ui-image-cropper-grid.attribute.as-child	emitted	boolean
+ui-image-cropper-handle.position	emitted	ImageCropperHandlePosition | undefined
+ui-image-cropper-handle.attribute.position	emitted	"s" | "e" | "n" | "w" | "ne" | "nw" | "se" | "sw"
+ui-image-cropper-handle.attribute.for	emitted	string
+ui-image-cropper-handle.attribute.as-child	emitted	boolean
+ui-image-cropper-image.attribute.for	emitted	string
+ui-image-cropper-rotate.attribute.for	emitted	string
+ui-image-cropper-selection.attribute.for	emitted	string
+ui-image-cropper-selection.attribute.as-child	emitted	boolean
+ui-image-cropper-viewport.attribute.for	emitted	string
+ui-image-cropper-viewport.attribute.as-child	emitted	boolean
+ui-image-cropper-zoom.attribute.for	emitted	string

@@ -1,0 +1,23 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-avatar.debug	emitted	boolean
+ui-avatar.fallbackDelay	absent	declared in TypeScript; absent from the registered element
+ui-avatar.event.loadingstatuschange.detail.reason	emitted	"image-load" | "image-error" | "src-change"
+ui-avatar.event.loadingstatuschange.detail.event.defaultPrevented	emitted	boolean
+ui-avatar.event.loadingstatuschange.detail.event.type	emitted	string
+ui-avatar.event.loadingstatuschange.detail.event.preventDefault	emitted	() => void
+ui-avatar.event.loadingstatuschange.detail.event.stopPropagation	emitted	() => void
+ui-avatar.event.loadingstatuschange.detail.event	emitted	Event | undefined
+ui-avatar.event.loadingstatuschange.detail.source	emitted	ChangeSource
+ui-avatar.event.loadingstatuschange.detail.value	emitted	AvatarLoadingStatus
+ui-avatar.event.loadingstatuschange.detail	emitted	UiChangeDetail<AvatarLoadingStatus, { reason: "image-load"; event?: Event | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; }>
+ui-avatar.event.loadingstatuschange.defaultPrevented	emitted	boolean
+ui-avatar.event.loadingstatuschange.type	emitted	string
+ui-avatar.event.loadingstatuschange.preventDefault	emitted	() => void
+ui-avatar.event.loadingstatuschange.stopPropagation	emitted	() => void
+ui-avatar.event.loadingstatuschange	emitted	UiChangeEvent<AvatarLoadingStatus, AvatarLoadingStatusChangeReason>
+ui-avatar.attribute.debug	emitted	boolean
+ui-avatar-fallback.delay	emitted	number | undefined
+ui-avatar-fallback.attribute.delay	emitted	number
+ui-avatar-fallback.attribute.for	emitted	string
+ui-avatar-fallback.attribute.as-child	emitted	boolean

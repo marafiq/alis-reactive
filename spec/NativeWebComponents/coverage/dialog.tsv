@@ -1,0 +1,212 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-dialog.api.isOpen	emitted	() => boolean
+ui-dialog.api.setOpen(options).reason	emitted	DialogOpenChangeReason | undefined
+ui-dialog.api.setOpen(options).event.defaultPrevented	emitted	boolean
+ui-dialog.api.setOpen(options).event.type	emitted	string
+ui-dialog.api.setOpen(options).event.preventDefault	emitted	() => void
+ui-dialog.api.setOpen(options).event.stopPropagation	emitted	() => void
+ui-dialog.api.setOpen(options).event	emitted	Event | undefined
+ui-dialog.api.setOpen	emitted	(open: boolean, options?: PopupChangeOptions<DialogOpenChangeReason> | undefined) => boolean
+ui-dialog.api.open().reason	emitted	DialogOpenChangeReason | "unmount"
+ui-dialog.api.open().source	emitted	ChangeSource
+ui-dialog.api.open().returnValue	emitted	string | undefined
+ui-dialog.api.open(options).reason	emitted	DialogPayloadChangeReason | undefined
+ui-dialog.api.open(options).event	emitted	Event | undefined
+ui-dialog.api.open(options).payload	emitted	unknown
+ui-dialog.api.open(options).anchor [HTMLElement].id	emitted	string
+ui-dialog.api.open(options).anchor [HTMLElement].tagName	emitted	string
+ui-dialog.api.open(options).anchor [HTMLElement].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-dialog.api.open(options).anchor [HTMLElement].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-dialog.api.open(options).anchor [HTMLElement].textContent	emitted	string
+ui-dialog.api.open(options).anchor [HTMLElement].focus	emitted	(options?: FocusOptions | undefined) => void
+ui-dialog.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().x	emitted	number
+ui-dialog.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().y	emitted	number
+ui-dialog.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().width	emitted	number
+ui-dialog.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().height	emitted	number
+ui-dialog.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect	emitted	() => { x: number; y: number; width: number; height: number; }
+ui-dialog.api.open(options).anchor [{ x: number; y: number; }].x	emitted	number
+ui-dialog.api.open(options).anchor [{ x: number; y: number; }].y	emitted	number
+ui-dialog.api.open(options).anchor	emitted	Anchor | undefined
+ui-dialog.api.open(options).signal	emitted	AbortSignal | undefined
+ui-dialog.api.open	emitted	(options?: (PopupChangeOptions<DialogPayloadChangeReason> & { payload?: unknown; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-dialog.api.close(options).reason	emitted	DialogOpenChangeReason | undefined
+ui-dialog.api.close(options).event	emitted	Event | undefined
+ui-dialog.api.close(options).returnValue	emitted	string | undefined
+ui-dialog.api.close	emitted	(options?: (PopupChangeOptions<DialogOpenChangeReason> & { returnValue?: string | undefined; }) | undefined) => boolean
+ui-dialog.api.toggle	emitted	(options?: PopupChangeOptions<DialogOpenChangeReason> | undefined) => boolean
+ui-dialog.api.getPayload	emitted	() => unknown
+ui-dialog.api.focus	emitted	() => void
+ui-dialog.api	emitted	DialogController<unknown>
+ui-dialog.closeOnOutsidePress	emitted	boolean
+ui-dialog.container.textContent	emitted	string
+ui-dialog.container.id	emitted	string
+ui-dialog.container.tagName	emitted	string
+ui-dialog.container.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-dialog.container.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-dialog.container	emitted	AlisCatalogType7
+ui-dialog.controller.isOpen	emitted	() => boolean
+ui-dialog.controller.setOpen	emitted	(open: boolean, options?: PopupChangeOptions<DialogOpenChangeReason> | undefined) => boolean
+ui-dialog.controller.open().reason	emitted	DialogOpenChangeReason | "unmount"
+ui-dialog.controller.open().source	emitted	ChangeSource
+ui-dialog.controller.open().returnValue	emitted	any
+ui-dialog.controller.open(options).reason	emitted	DialogPayloadChangeReason | undefined
+ui-dialog.controller.open(options).event	emitted	Event | undefined
+ui-dialog.controller.open(options).payload	emitted	any
+ui-dialog.controller.open(options).anchor	emitted	Anchor | undefined
+ui-dialog.controller.open(options).signal	emitted	AbortSignal | undefined
+ui-dialog.controller.open	emitted	(options?: (PopupChangeOptions<DialogPayloadChangeReason> & { payload?: any; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-dialog.controller.close(options).reason	emitted	DialogOpenChangeReason | undefined
+ui-dialog.controller.close(options).event	emitted	Event | undefined
+ui-dialog.controller.close(options).returnValue	emitted	any
+ui-dialog.controller.close	emitted	(options?: (PopupChangeOptions<DialogOpenChangeReason> & { returnValue?: any; }) | undefined) => boolean
+ui-dialog.controller.toggle	emitted	(options?: PopupChangeOptions<DialogOpenChangeReason> | undefined) => boolean
+ui-dialog.controller.getPayload	emitted	() => any
+ui-dialog.controller.focus	emitted	() => void
+ui-dialog.controller	emitted	DialogController<any, any> | undefined
+ui-dialog.debug	emitted	boolean
+ui-dialog.defaultOpen	emitted	boolean
+ui-dialog.dismissible	emitted	boolean
+ui-dialog.modal	emitted	boolean | "trap-focus" | undefined
+ui-dialog.open	emitted	boolean
+ui-dialog.pendingAnnouncement	emitted	string | undefined
+ui-dialog.persistentElements [unsupported]	unresolved	(string | Element)[]
+ui-dialog.persistentElements [callback]()[].id	emitted	string
+ui-dialog.persistentElements [callback]()[].tagName	emitted	string
+ui-dialog.persistentElements [callback]()[].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-dialog.persistentElements [callback]()[].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-dialog.persistentElements [callback]()[].textContent	emitted	string
+ui-dialog.persistentElements	emitted	AlisCatalogType6
+ui-dialog.presentation	emitted	PresentationSetting<"dialog"> | undefined
+ui-dialog.event.dismissattempt.detail.reason	emitted	"outside-press" | "escape-key" | "back" | "swipe"
+ui-dialog.event.dismissattempt.detail.event.defaultPrevented	emitted	boolean
+ui-dialog.event.dismissattempt.detail.event.type	emitted	string
+ui-dialog.event.dismissattempt.detail.event.preventDefault	emitted	() => void
+ui-dialog.event.dismissattempt.detail.event.stopPropagation	emitted	() => void
+ui-dialog.event.dismissattempt.detail.event.height	emitted	number
+ui-dialog.event.dismissattempt.detail.event.width	emitted	number
+ui-dialog.event.dismissattempt.detail.event.button	emitted	number
+ui-dialog.event.dismissattempt.detail.event.clientX	emitted	number
+ui-dialog.event.dismissattempt.detail.event.clientY	emitted	number
+ui-dialog.event.dismissattempt.detail.event.x	emitted	number
+ui-dialog.event.dismissattempt.detail.event.y	emitted	number
+ui-dialog.event.dismissattempt.detail.event.detail	emitted	number
+ui-dialog.event.dismissattempt.detail.event.key	emitted	string
+ui-dialog.event.dismissattempt.detail.event	emitted	Event | PointerEvent | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-dialog.event.dismissattempt.detail	emitted	DialogDismissAttemptDetails
+ui-dialog.event.dismissattempt.defaultPrevented	emitted	boolean
+ui-dialog.event.dismissattempt.type	emitted	string
+ui-dialog.event.dismissattempt.preventDefault	emitted	() => void
+ui-dialog.event.dismissattempt.stopPropagation	emitted	() => void
+ui-dialog.event.dismissattempt	emitted	CustomEvent<DialogDismissAttemptDetails>
+ui-dialog.event.openchange.detail.reason	emitted	"trigger-press" | "close-press" | "outside-press" | "escape-key" | "parent-close" | "back" | "action" | "shortcut" | "swipe" | "imperative"
+ui-dialog.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-dialog.event.openchange.detail.event.type	emitted	string
+ui-dialog.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-dialog.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-dialog.event.openchange.detail.event.height	emitted	number
+ui-dialog.event.openchange.detail.event.width	emitted	number
+ui-dialog.event.openchange.detail.event.button	emitted	number
+ui-dialog.event.openchange.detail.event.clientX	emitted	number
+ui-dialog.event.openchange.detail.event.clientY	emitted	number
+ui-dialog.event.openchange.detail.event.x	emitted	number
+ui-dialog.event.openchange.detail.event.y	emitted	number
+ui-dialog.event.openchange.detail.event.detail	emitted	number
+ui-dialog.event.openchange.detail.event.key	emitted	string
+ui-dialog.event.openchange.detail.event	emitted	Event | PointerEvent | MouseEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-dialog.event.openchange.detail.source	emitted	ChangeSource
+ui-dialog.event.openchange.detail.returnValue	emitted	string | undefined
+ui-dialog.event.openchange.detail.value	emitted	boolean
+ui-dialog.event.openchange.detail	emitted	UiChangeDetail<boolean, DialogOpenChangeDetails>
+ui-dialog.event.openchange.defaultPrevented	emitted	boolean
+ui-dialog.event.openchange.type	emitted	string
+ui-dialog.event.openchange.preventDefault	emitted	() => void
+ui-dialog.event.openchange.stopPropagation	emitted	() => void
+ui-dialog.event.openchange	emitted	UiDetailedChangeEvent<boolean, DialogOpenChangeDetails>
+ui-dialog.event.openchangecomplete.detail.value	emitted	boolean
+ui-dialog.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-dialog.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-dialog.event.openchangecomplete.type	emitted	string
+ui-dialog.event.openchangecomplete.preventDefault	emitted	() => void
+ui-dialog.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-dialog.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-dialog.event.payloadchange.detail.reason	emitted	"trigger-press" | "shortcut" | "imperative"
+ui-dialog.event.payloadchange.detail.event.detail	emitted	number
+ui-dialog.event.payloadchange.detail.event.defaultPrevented	emitted	boolean
+ui-dialog.event.payloadchange.detail.event.type	emitted	string
+ui-dialog.event.payloadchange.detail.event.preventDefault	emitted	() => void
+ui-dialog.event.payloadchange.detail.event.stopPropagation	emitted	() => void
+ui-dialog.event.payloadchange.detail.event.button	emitted	number
+ui-dialog.event.payloadchange.detail.event.clientX	emitted	number
+ui-dialog.event.payloadchange.detail.event.clientY	emitted	number
+ui-dialog.event.payloadchange.detail.event.x	emitted	number
+ui-dialog.event.payloadchange.detail.event.y	emitted	number
+ui-dialog.event.payloadchange.detail.event.key	emitted	string
+ui-dialog.event.payloadchange.detail.event	emitted	MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-dialog.event.payloadchange.detail.source	emitted	ChangeSource
+ui-dialog.event.payloadchange.detail.value	emitted	unknown
+ui-dialog.event.payloadchange.detail	emitted	UiChangeDetail<unknown, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; }>
+ui-dialog.event.payloadchange.defaultPrevented	emitted	boolean
+ui-dialog.event.payloadchange.type	emitted	string
+ui-dialog.event.payloadchange.preventDefault	emitted	() => void
+ui-dialog.event.payloadchange.stopPropagation	emitted	() => void
+ui-dialog.event.payloadchange	emitted	UiChangeEvent<unknown, DialogPayloadChangeReason>
+ui-dialog.attribute.container	emitted	string
+ui-dialog.attribute.open	emitted	boolean
+ui-dialog.attribute.default-open	emitted	boolean
+ui-dialog.attribute.dismissible	emitted	boolean
+ui-dialog.attribute.persistent-elements	emitted	string
+ui-dialog.attribute.pending-announcement	emitted	string
+ui-dialog.attribute.modal	emitted	boolean | "trap-focus"
+ui-dialog.attribute.close-on-outside-press	emitted	boolean
+ui-dialog.attribute.presentation	emitted	"dialog" | "sheet" | "auto"
+ui-dialog.attribute.debug	emitted	boolean
+ui-dialog-backdrop.attribute.for	emitted	string
+ui-dialog-backdrop.attribute.as-child	emitted	boolean
+ui-dialog-close.value	emitted	string | undefined
+ui-dialog-close.event.action.detail.source	emitted	ChangeSource
+ui-dialog-close.event.action.detail.waitUntil(promise)	unresolved	Promise<unknown>
+ui-dialog-close.event.action.detail.waitUntil	unresolved	(promise: Promise<unknown>) => void
+ui-dialog-close.event.action.detail	emitted	UiActionDetail
+ui-dialog-close.event.action.defaultPrevented	emitted	boolean
+ui-dialog-close.event.action.type	emitted	string
+ui-dialog-close.event.action.preventDefault	emitted	() => void
+ui-dialog-close.event.action.stopPropagation	emitted	() => void
+ui-dialog-close.event.action	emitted	CustomEvent<UiActionDetail>
+ui-dialog-close.event.action.waitUntil [reactive handler]	emitted	NativeWebDialogCloseActionWork
+ui-dialog-close.attribute.value	emitted	string
+ui-dialog-close.attribute.for	emitted	string
+ui-dialog-content.container	emitted	string | undefined
+ui-dialog-content.finalFocus [HTMLElement].id	emitted	string
+ui-dialog-content.finalFocus [HTMLElement].tagName	emitted	string
+ui-dialog-content.finalFocus [HTMLElement].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-dialog-content.finalFocus [HTMLElement].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-dialog-content.finalFocus [HTMLElement].textContent	emitted	string
+ui-dialog-content.finalFocus [HTMLElement].focus	emitted	(options?: FocusOptions | undefined) => void
+ui-dialog-content.finalFocus	emitted	PopupFocusTarget | undefined
+ui-dialog-content.initialFocus	emitted	DialogInitialFocus | undefined
+ui-dialog-content.inline	emitted	boolean
+ui-dialog-content.keepMounted	emitted	boolean
+ui-dialog-content.attribute.container	emitted	string
+ui-dialog-content.attribute.initial-focus	emitted	"none" | string | "auto" | "content"
+ui-dialog-content.attribute.final-focus	emitted	"none" | string | "trigger"
+ui-dialog-content.attribute.keep-mounted	emitted	boolean
+ui-dialog-content.attribute.inline	emitted	boolean
+ui-dialog-content.attribute.for	emitted	string
+ui-dialog-content.attribute.as-child	emitted	boolean
+ui-dialog-description.attribute.for	emitted	string
+ui-dialog-description.attribute.as-child	emitted	boolean
+ui-dialog-shortcut.shortcut	emitted	string | undefined
+ui-dialog-shortcut.attribute.shortcut	emitted	string
+ui-dialog-shortcut.attribute.for	emitted	string
+ui-dialog-shortcut.attribute.as-child	emitted	boolean
+ui-dialog-title.attribute.for	emitted	string
+ui-dialog-title.attribute.as-child	emitted	boolean
+ui-dialog-trigger.disabled	emitted	boolean
+ui-dialog-trigger.focusableWhenDisabled	emitted	boolean
+ui-dialog-trigger.payload	emitted	unknown
+ui-dialog-trigger.shortcut	emitted	string | undefined
+ui-dialog-trigger.attribute.disabled	emitted	boolean
+ui-dialog-trigger.attribute.focusable-when-disabled	emitted	boolean
+ui-dialog-trigger.attribute.shortcut	emitted	string
+ui-dialog-trigger.attribute.for	emitted	string

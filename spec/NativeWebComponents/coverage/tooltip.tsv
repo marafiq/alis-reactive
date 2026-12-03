@@ -1,0 +1,159 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-tooltip.api.isOpen	emitted	() => boolean
+ui-tooltip.api.setOpen(options).reason	emitted	TooltipOpenChangeReason | undefined
+ui-tooltip.api.setOpen(options).event.defaultPrevented	emitted	boolean
+ui-tooltip.api.setOpen(options).event.type	emitted	string
+ui-tooltip.api.setOpen(options).event.preventDefault	emitted	() => void
+ui-tooltip.api.setOpen(options).event.stopPropagation	emitted	() => void
+ui-tooltip.api.setOpen(options).event	emitted	Event | undefined
+ui-tooltip.api.setOpen	emitted	(open: boolean, options?: PopupChangeOptions<TooltipOpenChangeReason> | undefined) => boolean
+ui-tooltip.api.open().reason	emitted	TooltipOpenChangeReason | "unmount"
+ui-tooltip.api.open().source	emitted	ChangeSource
+ui-tooltip.api.open().returnValue	emitted	string | undefined
+ui-tooltip.api.open(options).reason	emitted	TooltipPayloadChangeReason | undefined
+ui-tooltip.api.open(options).event	emitted	Event | undefined
+ui-tooltip.api.open(options).payload	emitted	unknown
+ui-tooltip.api.open(options).anchor [HTMLElement].id	emitted	string
+ui-tooltip.api.open(options).anchor [HTMLElement].tagName	emitted	string
+ui-tooltip.api.open(options).anchor [HTMLElement].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-tooltip.api.open(options).anchor [HTMLElement].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-tooltip.api.open(options).anchor [HTMLElement].textContent	emitted	string
+ui-tooltip.api.open(options).anchor [HTMLElement].focus	emitted	(options?: FocusOptions | undefined) => void
+ui-tooltip.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().x	emitted	number
+ui-tooltip.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().y	emitted	number
+ui-tooltip.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().width	emitted	number
+ui-tooltip.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().height	emitted	number
+ui-tooltip.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect	emitted	() => { x: number; y: number; width: number; height: number; }
+ui-tooltip.api.open(options).anchor [{ x: number; y: number; }].x	emitted	number
+ui-tooltip.api.open(options).anchor [{ x: number; y: number; }].y	emitted	number
+ui-tooltip.api.open(options).anchor	emitted	Anchor | undefined
+ui-tooltip.api.open(options).signal	emitted	AbortSignal | undefined
+ui-tooltip.api.open	emitted	(options?: (PopupChangeOptions<TooltipPayloadChangeReason> & { payload?: unknown; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-tooltip.api.close(options).reason	emitted	TooltipOpenChangeReason | undefined
+ui-tooltip.api.close(options).event	emitted	Event | undefined
+ui-tooltip.api.close(options).returnValue	emitted	string | undefined
+ui-tooltip.api.close	emitted	(options?: (PopupChangeOptions<TooltipOpenChangeReason> & { returnValue?: string | undefined; }) | undefined) => boolean
+ui-tooltip.api.toggle	emitted	(options?: PopupChangeOptions<TooltipOpenChangeReason> | undefined) => boolean
+ui-tooltip.api.getPayload	emitted	() => unknown
+ui-tooltip.api.focus	emitted	() => void
+ui-tooltip.api	emitted	TooltipController<unknown>
+ui-tooltip.closeDelay	emitted	number | undefined
+ui-tooltip.closeOnPress	emitted	boolean
+ui-tooltip.container.textContent	emitted	string
+ui-tooltip.container.id	emitted	string
+ui-tooltip.container.tagName	emitted	string
+ui-tooltip.container.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-tooltip.container.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-tooltip.container	emitted	AlisCatalogType7
+ui-tooltip.controller.isOpen	emitted	() => boolean
+ui-tooltip.controller.setOpen	emitted	(open: boolean, options?: PopupChangeOptions<TooltipOpenChangeReason> | undefined) => boolean
+ui-tooltip.controller.open(options).reason	emitted	TooltipPayloadChangeReason | undefined
+ui-tooltip.controller.open(options).event	emitted	Event | undefined
+ui-tooltip.controller.open(options).payload	emitted	any
+ui-tooltip.controller.open(options).anchor	emitted	Anchor | undefined
+ui-tooltip.controller.open(options).signal	emitted	AbortSignal | undefined
+ui-tooltip.controller.open	emitted	(options?: (PopupChangeOptions<TooltipPayloadChangeReason> & { payload?: any; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-tooltip.controller.close	emitted	(options?: (PopupChangeOptions<TooltipOpenChangeReason> & { returnValue?: string | undefined; }) | undefined) => boolean
+ui-tooltip.controller.toggle	emitted	(options?: PopupChangeOptions<TooltipOpenChangeReason> | undefined) => boolean
+ui-tooltip.controller.getPayload	emitted	() => any
+ui-tooltip.controller.focus	emitted	() => void
+ui-tooltip.controller	emitted	TooltipController<any> | undefined
+ui-tooltip.debug	emitted	boolean
+ui-tooltip.defaultOpen	emitted	boolean
+ui-tooltip.delay	emitted	number | undefined
+ui-tooltip.disabled	emitted	boolean
+ui-tooltip.open	emitted	boolean
+ui-tooltip.shortcut	emitted	string | undefined
+ui-tooltip.toggleable	emitted	boolean
+ui-tooltip.type	emitted	"label" | "description" | undefined
+ui-tooltip.event.openchange.detail.reason	emitted	"trigger-press" | "close-press" | "outside-press" | "escape-key" | "back" | "imperative" | "focus-out" | "window-blur" | "anchor-hidden" | "trigger-hover" | "trigger-focus"
+ui-tooltip.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-tooltip.event.openchange.detail.event.type	emitted	string
+ui-tooltip.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-tooltip.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-tooltip.event.openchange.detail.event.height	emitted	number
+ui-tooltip.event.openchange.detail.event.width	emitted	number
+ui-tooltip.event.openchange.detail.event.button	emitted	number
+ui-tooltip.event.openchange.detail.event.clientX	emitted	number
+ui-tooltip.event.openchange.detail.event.clientY	emitted	number
+ui-tooltip.event.openchange.detail.event.x	emitted	number
+ui-tooltip.event.openchange.detail.event.y	emitted	number
+ui-tooltip.event.openchange.detail.event.detail	emitted	number
+ui-tooltip.event.openchange.detail.event.key	emitted	string
+ui-tooltip.event.openchange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-tooltip.event.openchange.detail.source	emitted	ChangeSource
+ui-tooltip.event.openchange.detail.value	emitted	boolean
+ui-tooltip.event.openchange.detail	emitted	UiChangeDetail<boolean, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 9 more ... | { ...; }>
+ui-tooltip.event.openchange.defaultPrevented	emitted	boolean
+ui-tooltip.event.openchange.type	emitted	string
+ui-tooltip.event.openchange.preventDefault	emitted	() => void
+ui-tooltip.event.openchange.stopPropagation	emitted	() => void
+ui-tooltip.event.openchange	emitted	UiChangeEvent<boolean, TooltipOpenChangeReason>
+ui-tooltip.event.openchangecomplete.detail.value	emitted	boolean
+ui-tooltip.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-tooltip.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-tooltip.event.openchangecomplete.type	emitted	string
+ui-tooltip.event.openchangecomplete.preventDefault	emitted	() => void
+ui-tooltip.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-tooltip.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-tooltip.event.payloadchange.detail.reason	emitted	"trigger-press" | "imperative" | "trigger-hover" | "trigger-focus"
+ui-tooltip.event.payloadchange.detail.event.detail	emitted	number
+ui-tooltip.event.payloadchange.detail.event.defaultPrevented	emitted	boolean
+ui-tooltip.event.payloadchange.detail.event.type	emitted	string
+ui-tooltip.event.payloadchange.detail.event.preventDefault	emitted	() => void
+ui-tooltip.event.payloadchange.detail.event.stopPropagation	emitted	() => void
+ui-tooltip.event.payloadchange.detail.event.height	emitted	number
+ui-tooltip.event.payloadchange.detail.event.width	emitted	number
+ui-tooltip.event.payloadchange.detail.event.button	emitted	number
+ui-tooltip.event.payloadchange.detail.event.clientX	emitted	number
+ui-tooltip.event.payloadchange.detail.event.clientY	emitted	number
+ui-tooltip.event.payloadchange.detail.event.x	emitted	number
+ui-tooltip.event.payloadchange.detail.event.y	emitted	number
+ui-tooltip.event.payloadchange.detail.event.key	emitted	string
+ui-tooltip.event.payloadchange.detail.event	emitted	PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | TouchEvent | undefined
+ui-tooltip.event.payloadchange.detail.source	emitted	ChangeSource
+ui-tooltip.event.payloadchange.detail.value	emitted	unknown
+ui-tooltip.event.payloadchange.detail	emitted	UiChangeDetail<unknown, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; }>
+ui-tooltip.event.payloadchange.defaultPrevented	emitted	boolean
+ui-tooltip.event.payloadchange.type	emitted	string
+ui-tooltip.event.payloadchange.preventDefault	emitted	() => void
+ui-tooltip.event.payloadchange.stopPropagation	emitted	() => void
+ui-tooltip.event.payloadchange	emitted	UiChangeEvent<unknown, TooltipPayloadChangeReason>
+ui-tooltip.attribute.container	emitted	string
+ui-tooltip.attribute.open	emitted	boolean
+ui-tooltip.attribute.default-open	emitted	boolean
+ui-tooltip.attribute.delay	emitted	number
+ui-tooltip.attribute.close-delay	emitted	number
+ui-tooltip.attribute.disabled	emitted	boolean
+ui-tooltip.attribute.toggleable	emitted	boolean
+ui-tooltip.attribute.close-on-press	emitted	boolean
+ui-tooltip.attribute.type	emitted	"label" | "description"
+ui-tooltip.attribute.shortcut	emitted	string
+ui-tooltip.attribute.debug	emitted	boolean
+ui-tooltip-arrow.attribute.for	emitted	string
+ui-tooltip-arrow.attribute.as-child	emitted	boolean
+ui-tooltip-content.align	emitted	Align | undefined
+ui-tooltip-content.alignOffset	emitted	number | undefined
+ui-tooltip-content.anchor	emitted	string | undefined
+ui-tooltip-content.arrowPadding	emitted	number | undefined
+ui-tooltip-content.collisionPadding	emitted	number | undefined
+ui-tooltip-content.container	emitted	string | undefined
+ui-tooltip-content.side	emitted	Side | undefined
+ui-tooltip-content.sideOffset	emitted	number | undefined
+ui-tooltip-content.attribute.side	emitted	"top" | "bottom" | "left" | "right" | "start" | "end"
+ui-tooltip-content.attribute.align	emitted	"center" | "start" | "end"
+ui-tooltip-content.attribute.side-offset	emitted	number
+ui-tooltip-content.attribute.align-offset	emitted	number
+ui-tooltip-content.attribute.collision-padding	emitted	number
+ui-tooltip-content.attribute.container	emitted	string
+ui-tooltip-content.attribute.arrow-padding	emitted	number
+ui-tooltip-content.attribute.anchor	emitted	string
+ui-tooltip-content.attribute.for	emitted	string
+ui-tooltip-content.attribute.as-child	emitted	boolean
+ui-tooltip-shortcut.shortcut	emitted	string | undefined
+ui-tooltip-shortcut.attribute.shortcut	emitted	string
+ui-tooltip-shortcut.attribute.for	emitted	string
+ui-tooltip-shortcut.attribute.as-child	emitted	boolean
+ui-tooltip-trigger.payload	emitted	unknown
+ui-tooltip-trigger.attribute.for	emitted	string

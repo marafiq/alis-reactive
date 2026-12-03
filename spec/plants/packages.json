@@ -26,7 +26,7 @@
   "edits": [
    {
     "file": "spec/REWRITE.md",
-    "old": "**Six packages, one version.**",
+    "old": "**Seven packages, one version.**",
     "new": "**Five packages, one version.**"
    }
   ],
@@ -37,7 +37,7 @@
   "edits": [
    {
     "file": "spec/REWRITE.md",
-    "old": "the six packages packed",
+    "old": "the seven packages packed",
     "new": "the five packages packed"
    }
   ],
@@ -180,8 +180,8 @@
   "edits": [
    {
     "file": "spec/REWRITE.md",
-    "old": "with the six packages packed, the delivery tests green",
-    "new": "and the six packages packed, with the delivery tests green"
+    "old": "with the seven packages packed, the delivery tests green",
+    "new": "and the seven packages packed, with the delivery tests green"
    }
   ],
   "expect": null

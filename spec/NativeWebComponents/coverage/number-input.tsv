@@ -1,0 +1,141 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-number-input.api.getValue	emitted	() => number | null
+ui-number-input.api.setValue(options).reason	emitted	NumberInputValueChangeReason | undefined
+ui-number-input.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-number-input.api.setValue(options).event.type	emitted	string
+ui-number-input.api.setValue(options).event.preventDefault	emitted	() => void
+ui-number-input.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-number-input.api.setValue(options).event	emitted	Event | undefined
+ui-number-input.api.setValue	emitted	(value: number | null, options?: NumberInputChangeOptions | undefined) => boolean
+ui-number-input.api.increment(options).reason	emitted	NumberInputValueChangeReason | undefined
+ui-number-input.api.increment(options).event	emitted	Event | undefined
+ui-number-input.api.increment(options).large	emitted	boolean | undefined
+ui-number-input.api.increment	emitted	(options?: (NumberInputChangeOptions & { large?: boolean | undefined; }) | undefined) => boolean
+ui-number-input.api.decrement(options).reason	emitted	NumberInputValueChangeReason | undefined
+ui-number-input.api.decrement(options).event	emitted	Event | undefined
+ui-number-input.api.decrement(options).large	emitted	boolean | undefined
+ui-number-input.api.decrement	emitted	(options?: (NumberInputChangeOptions & { large?: boolean | undefined; }) | undefined) => boolean
+ui-number-input.api.focus	emitted	() => void
+ui-number-input.api	emitted	{ getValue: () => number | null; setValue: (value: number | null, options?: NumberInputChangeOptions | undefined) => boolean; increment: (options?: (NumberInputChangeOptions & { ...; }) | undefined) => boolean; decrement: (options?: (NumberInputChangeOptions & { ...; }) | undefined) => boolean; focus: () => void; }
+ui-number-input.checkValidity	emitted	() => boolean
+ui-number-input.controlId	absent	declared in TypeScript; absent from the registered element
+ui-number-input.controller	emitted	{ getValue: () => number | null; setValue: (value: number | null, options?: NumberInputChangeOptions | undefined) => boolean; increment: (options?: (NumberInputChangeOptions & { ...; }) | undefined) => boolean; decrement: (options?: (NumberInputChangeOptions & { ...; }) | undefined) => boolean; focus: () => void; } ...
+ui-number-input.debug	emitted	boolean
+ui-number-input.defaultValue	emitted	number | null | undefined
+ui-number-input.disabled	emitted	boolean
+ui-number-input.form.length	emitted	number
+ui-number-input.form.name	emitted	string
+ui-number-input.form.checkValidity	emitted	() => boolean
+ui-number-input.form.reportValidity	emitted	() => boolean
+ui-number-input.form.requestSubmit(submitter).id	emitted	string
+ui-number-input.form.requestSubmit(submitter).tagName	emitted	string
+ui-number-input.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-number-input.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-number-input.form.requestSubmit(submitter).textContent	emitted	string
+ui-number-input.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-number-input.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-number-input.form.id	emitted	string
+ui-number-input.form.tagName	emitted	string
+ui-number-input.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-number-input.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-number-input.form.textContent	emitted	string
+ui-number-input.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-number-input.form	emitted	HTMLFormElement | null
+ui-number-input.format	emitted	NumberFormatOptions | undefined
+ui-number-input.labels.length	emitted	number
+ui-number-input.labels.item().textContent	emitted	string | null
+ui-number-input.labels.item	emitted	(index: number) => Node | null
+ui-number-input.labels	emitted	NodeList
+ui-number-input.largeStep	emitted	number | undefined
+ui-number-input.locale	emitted	string | undefined
+ui-number-input.max	emitted	number | undefined
+ui-number-input.min	emitted	number | undefined
+ui-number-input.name	emitted	string
+ui-number-input.readOnly	emitted	boolean
+ui-number-input.reportValidity	emitted	() => boolean
+ui-number-input.required	emitted	boolean
+ui-number-input.setCustomValidity	emitted	(message: string) => void
+ui-number-input.smallStep	emitted	number | undefined
+ui-number-input.step	emitted	number | undefined
+ui-number-input.validationMessage	emitted	string
+ui-number-input.validity.badInput	emitted	boolean
+ui-number-input.validity.customError	emitted	boolean
+ui-number-input.validity.patternMismatch	emitted	boolean
+ui-number-input.validity.rangeOverflow	emitted	boolean
+ui-number-input.validity.rangeUnderflow	emitted	boolean
+ui-number-input.validity.stepMismatch	emitted	boolean
+ui-number-input.validity.tooLong	emitted	boolean
+ui-number-input.validity.tooShort	emitted	boolean
+ui-number-input.validity.typeMismatch	emitted	boolean
+ui-number-input.validity.valid	emitted	boolean
+ui-number-input.validity.valueMissing	emitted	boolean
+ui-number-input.validity	emitted	ValidityState
+ui-number-input.value	emitted	number | null
+ui-number-input.wheel	emitted	boolean
+ui-number-input.willValidate	emitted	boolean
+ui-number-input.event.valuechange.detail.reason	emitted	"imperative" | "input-change" | "wheel" | "reset" | "input-commit" | "restore" | "step-key" | "increment-press" | "decrement-press" | "scrub"
+ui-number-input.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-number-input.event.valuechange.detail.event.type	emitted	string
+ui-number-input.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-number-input.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-number-input.event.valuechange.detail.event.height	emitted	number
+ui-number-input.event.valuechange.detail.event.width	emitted	number
+ui-number-input.event.valuechange.detail.event.button	emitted	number
+ui-number-input.event.valuechange.detail.event.clientX	emitted	number
+ui-number-input.event.valuechange.detail.event.clientY	emitted	number
+ui-number-input.event.valuechange.detail.event.x	emitted	number
+ui-number-input.event.valuechange.detail.event.y	emitted	number
+ui-number-input.event.valuechange.detail.event.detail	emitted	number
+ui-number-input.event.valuechange.detail.event.key	emitted	string
+ui-number-input.event.valuechange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | WheelEvent | undefined
+ui-number-input.event.valuechange.detail.source	emitted	ChangeSource
+ui-number-input.event.valuechange.detail.value	emitted	number | null
+ui-number-input.event.valuechange.detail	emitted	UiChangeDetail<number | null, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "input-change"; event?: Event | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 7 more ... | { ...; }>
+ui-number-input.event.valuechange.defaultPrevented	emitted	boolean
+ui-number-input.event.valuechange.type	emitted	string
+ui-number-input.event.valuechange.preventDefault	emitted	() => void
+ui-number-input.event.valuechange.stopPropagation	emitted	() => void
+ui-number-input.event.valuechange	emitted	UiChangeEvent<number | null, NumberInputValueChangeReason>
+ui-number-input.event.valuecommit.detail.reason	emitted	"imperative" | "input-change" | "wheel" | "reset" | "input-commit" | "restore" | "step-key" | "increment-press" | "decrement-press" | "scrub"
+ui-number-input.event.valuecommit.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | WheelEvent | undefined
+ui-number-input.event.valuecommit.detail.source	emitted	ChangeSource
+ui-number-input.event.valuecommit.detail.value	emitted	number | null
+ui-number-input.event.valuecommit.detail	emitted	UiChangeDetail<number | null, CommitDetails<NumberInputValueChangeReason>>
+ui-number-input.event.valuecommit.defaultPrevented	emitted	boolean
+ui-number-input.event.valuecommit.type	emitted	string
+ui-number-input.event.valuecommit.preventDefault	emitted	() => void
+ui-number-input.event.valuecommit.stopPropagation	emitted	() => void
+ui-number-input.event.valuecommit	emitted	UiDetailedChangeEvent<number | null, CommitDetails<NumberInputValueChangeReason>>
+ui-number-input.attribute.value	emitted	number
+ui-number-input.attribute.default-value	emitted	number
+ui-number-input.attribute.min	emitted	number
+ui-number-input.attribute.max	emitted	number
+ui-number-input.attribute.step	emitted	number
+ui-number-input.attribute.large-step	emitted	number
+ui-number-input.attribute.small-step	emitted	number
+ui-number-input.attribute.locale	emitted	string
+ui-number-input.attribute.wheel	emitted	boolean
+ui-number-input.attribute.disabled	emitted	boolean
+ui-number-input.attribute.read-only	emitted	boolean
+ui-number-input.attribute.required	emitted	boolean
+ui-number-input.attribute.name	emitted	string
+ui-number-input.attribute.form	emitted	string
+ui-number-input.attribute.debug	emitted	boolean
+ui-number-input-control.attribute.for	emitted	string
+ui-number-input-decrement.disabled	emitted	boolean
+ui-number-input-decrement.attribute.disabled	emitted	boolean
+ui-number-input-decrement.attribute.for	emitted	string
+ui-number-input-group.attribute.for	emitted	string
+ui-number-input-group.attribute.as-child	emitted	boolean
+ui-number-input-increment.disabled	emitted	boolean
+ui-number-input-increment.attribute.disabled	emitted	boolean
+ui-number-input-increment.attribute.for	emitted	string
+ui-number-input-scrub-area.orientation	emitted	"horizontal" | "vertical" | undefined
+ui-number-input-scrub-area.pixelsPerStep	emitted	number | undefined
+ui-number-input-scrub-area.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-number-input-scrub-area.attribute.pixels-per-step	emitted	number
+ui-number-input-scrub-area.attribute.for	emitted	string
+ui-number-input-scrub-area.attribute.as-child	emitted	boolean
+ui-number-input-scrub-area-cursor.attribute.for	emitted	string
+ui-number-input-scrub-area-cursor.attribute.as-child	emitted	boolean

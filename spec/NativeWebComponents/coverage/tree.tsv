@@ -1,0 +1,173 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-tree.activation	emitted	"automatic" | "manual" | undefined
+ui-tree.announcement(change).type	emitted	"loading" | "expanded" | "collapsed" | "load-failed"
+ui-tree.announcement(change).value	emitted	string
+ui-tree.announcement(change).label	emitted	string
+ui-tree.announcement	emitted	((change: TreeAnnouncement) => string | null | undefined) | undefined
+ui-tree.api.getExpanded	emitted	() => string[]
+ui-tree.api.setExpanded(options).reason	emitted	TreeExpandedChangeReason | undefined
+ui-tree.api.setExpanded(options).event.defaultPrevented	emitted	boolean
+ui-tree.api.setExpanded(options).event.type	emitted	string
+ui-tree.api.setExpanded(options).event.preventDefault	emitted	() => void
+ui-tree.api.setExpanded(options).event.stopPropagation	emitted	() => void
+ui-tree.api.setExpanded(options).event	emitted	Event | undefined
+ui-tree.api.setExpanded	emitted	(expanded: string[], options?: TreeChangeOptions<TreeExpandedChangeReason> | undefined) => boolean
+ui-tree.api.isExpanded	emitted	(value: string) => boolean
+ui-tree.api.expand	emitted	(value: string, options?: TreeChangeOptions<TreeExpandedChangeReason> | undefined) => boolean
+ui-tree.api.collapse	emitted	(value: string, options?: TreeChangeOptions<TreeExpandedChangeReason> | undefined) => boolean
+ui-tree.api.toggle	emitted	(value: string, options?: TreeChangeOptions<TreeExpandedChangeReason> | undefined) => boolean
+ui-tree.api.expandAll	emitted	(options?: TreeChangeOptions<TreeExpandedChangeReason> | undefined) => boolean
+ui-tree.api.collapseAll	emitted	(options?: TreeChangeOptions<TreeExpandedChangeReason> | undefined) => boolean
+ui-tree.api.getValue	emitted	() => string | string[] | null
+ui-tree.api.setValue(options).reason	emitted	TreeValueChangeReason | undefined
+ui-tree.api.setValue(options).event	emitted	Event | undefined
+ui-tree.api.setValue	emitted	(value: string | string[] | null, options?: TreeChangeOptions<TreeValueChangeReason> | undefined) => boolean
+ui-tree.api.getChecked	emitted	() => string[]
+ui-tree.api.setChecked(options).reason	emitted	TreeCheckedChangeReason | undefined
+ui-tree.api.setChecked(options).event	emitted	Event | undefined
+ui-tree.api.setChecked	emitted	(checked: string[], options?: TreeChangeOptions<TreeCheckedChangeReason> | undefined) => boolean
+ui-tree.api.checkedState	emitted	(value: string) => TreeCheckedState
+ui-tree.api.reveal	emitted	(value: string) => void
+ui-tree.api.focus	emitted	(value?: string | undefined) => void
+ui-tree.api	emitted	{ getExpanded: () => string[]; setExpanded: (expanded: string[], options?: TreeChangeOptions<TreeExpandedChangeReason> | undefined) => boolean; ... 12 more ...; focus: (value?: string | undefined) => void; }
+ui-tree.checkStrategy	emitted	TreeCheckStrategy | undefined
+ui-tree.checkable	emitted	boolean
+ui-tree.checked	emitted	string[]
+ui-tree.controller	emitted	{ getExpanded: () => string[]; setExpanded: (expanded: string[], options?: TreeChangeOptions<TreeExpandedChangeReason> | undefined) => boolean; ... 12 more ...; focus: (value?: string | undefined) => void; } | undefined
+ui-tree.current	emitted	string | null | undefined
+ui-tree.debug	emitted	boolean
+ui-tree.defaultChecked	emitted	string[] | undefined
+ui-tree.defaultExpanded	emitted	string[] | undefined
+ui-tree.defaultValue	emitted	string | string[] | null | undefined
+ui-tree.disabled	emitted	boolean
+ui-tree.expandOnPress	emitted	boolean
+ui-tree.expanded	emitted	string[]
+ui-tree.focusableWhenDisabled	emitted	boolean
+ui-tree.hiddenUntilFound	emitted	boolean
+ui-tree.items[].value	emitted	string
+ui-tree.items[].label	emitted	string
+ui-tree.items[].children	emitted	TreeItemData[] | undefined
+ui-tree.items[].disabled	emitted	boolean | undefined
+ui-tree.items[].href	emitted	string | undefined
+ui-tree.items	emitted	TreeItemData[] | undefined
+ui-tree.keepMounted	emitted	boolean
+ui-tree.loadChildren(details).signal	emitted	AbortSignal
+ui-tree.loadChildren	emitted	CallbackHandlers.LoadChildren via callback-property listening
+ui-tree.loadChildren [reactive HTTP]	emitted	Html.NativeWebTreeLoader(...).From<TQuery>(url, key)
+ui-tree.mode	emitted	TreeMode | undefined
+ui-tree.paths	emitted	readonly string[] | undefined
+ui-tree.pendingAnnouncement	emitted	string | undefined
+ui-tree.value	emitted	string | string[] | null
+ui-tree.event.action.detail.value	emitted	string
+ui-tree.event.action.detail.event	emitted	Event | undefined
+ui-tree.event.action.detail.waitUntil(promise)	unresolved	Promise<unknown>
+ui-tree.event.action.detail.waitUntil	unresolved	(promise: Promise<unknown>) => void
+ui-tree.event.action.detail	emitted	{ value: string; event?: Event | undefined; waitUntil: (promise: Promise<unknown>) => void; }
+ui-tree.event.action.defaultPrevented	emitted	boolean
+ui-tree.event.action.type	emitted	string
+ui-tree.event.action.preventDefault	emitted	() => void
+ui-tree.event.action.stopPropagation	emitted	() => void
+ui-tree.event.action	emitted	CustomEvent<{ value: string; event?: Event | undefined; waitUntil: (promise: Promise<unknown>) => void; }>
+ui-tree.event.action.waitUntil [reactive handler]	emitted	NativeWebTreeActionWork
+ui-tree.event.checkedchange.detail.reason	emitted	"imperative" | "item-press"
+ui-tree.event.checkedchange.detail.event.detail	emitted	number
+ui-tree.event.checkedchange.detail.event.defaultPrevented	emitted	boolean
+ui-tree.event.checkedchange.detail.event.type	emitted	string
+ui-tree.event.checkedchange.detail.event.preventDefault	emitted	() => void
+ui-tree.event.checkedchange.detail.event.stopPropagation	emitted	() => void
+ui-tree.event.checkedchange.detail.event.button	emitted	number
+ui-tree.event.checkedchange.detail.event.clientX	emitted	number
+ui-tree.event.checkedchange.detail.event.clientY	emitted	number
+ui-tree.event.checkedchange.detail.event.x	emitted	number
+ui-tree.event.checkedchange.detail.event.y	emitted	number
+ui-tree.event.checkedchange.detail.event.key	emitted	string
+ui-tree.event.checkedchange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-tree.event.checkedchange.detail.source	emitted	ChangeSource
+ui-tree.event.checkedchange.detail.value	emitted	string[]
+ui-tree.event.checkedchange.detail	emitted	UiChangeDetail<string[], { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; }>
+ui-tree.event.checkedchange.defaultPrevented	emitted	boolean
+ui-tree.event.checkedchange.type	emitted	string
+ui-tree.event.checkedchange.preventDefault	emitted	() => void
+ui-tree.event.checkedchange.stopPropagation	emitted	() => void
+ui-tree.event.checkedchange	emitted	UiChangeEvent<string[], TreeCheckedChangeReason>
+ui-tree.event.expandedchange.detail.reason	emitted	"trigger-press" | "imperative" | "item-press" | "find-in-page" | "list-navigation"
+ui-tree.event.expandedchange.detail.event.defaultPrevented	emitted	boolean
+ui-tree.event.expandedchange.detail.event.type	emitted	string
+ui-tree.event.expandedchange.detail.event.preventDefault	emitted	() => void
+ui-tree.event.expandedchange.detail.event.stopPropagation	emitted	() => void
+ui-tree.event.expandedchange.detail.event.button	emitted	number
+ui-tree.event.expandedchange.detail.event.clientX	emitted	number
+ui-tree.event.expandedchange.detail.event.clientY	emitted	number
+ui-tree.event.expandedchange.detail.event.x	emitted	number
+ui-tree.event.expandedchange.detail.event.y	emitted	number
+ui-tree.event.expandedchange.detail.event.detail	emitted	number
+ui-tree.event.expandedchange.detail.event.key	emitted	string
+ui-tree.event.expandedchange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-tree.event.expandedchange.detail.source	emitted	ChangeSource
+ui-tree.event.expandedchange.detail.value	emitted	string[]
+ui-tree.event.expandedchange.detail	emitted	UiChangeDetail<string[], { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; } | { ...; }>
+ui-tree.event.expandedchange.defaultPrevented	emitted	boolean
+ui-tree.event.expandedchange.type	emitted	string
+ui-tree.event.expandedchange.preventDefault	emitted	() => void
+ui-tree.event.expandedchange.stopPropagation	emitted	() => void
+ui-tree.event.expandedchange	emitted	UiChangeEvent<string[], TreeExpandedChangeReason>
+ui-tree.event.highlight.detail.value	emitted	string
+ui-tree.event.highlight.detail.index	emitted	number
+ui-tree.event.highlight.detail.event	emitted	Event | undefined
+ui-tree.event.highlight.detail	emitted	{ value: string; index: number; event?: Event | undefined; }
+ui-tree.event.highlight.defaultPrevented	emitted	boolean
+ui-tree.event.highlight.type	emitted	string
+ui-tree.event.highlight.preventDefault	emitted	() => void
+ui-tree.event.highlight.stopPropagation	emitted	() => void
+ui-tree.event.highlight	emitted	CustomEvent<{ value: string; index: number; event?: Event | undefined; }>
+ui-tree.event.valuechange.detail.reason	emitted	"imperative" | "item-press" | "list-navigation"
+ui-tree.event.valuechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-tree.event.valuechange.detail.source	emitted	ChangeSource
+ui-tree.event.valuechange.detail.value	emitted	string | string[] | null
+ui-tree.event.valuechange.detail	emitted	UiChangeDetail<string | string[] | null, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | ... 1 more ... | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; }>
+ui-tree.event.valuechange.defaultPrevented	emitted	boolean
+ui-tree.event.valuechange.type	emitted	string
+ui-tree.event.valuechange.preventDefault	emitted	() => void
+ui-tree.event.valuechange.stopPropagation	emitted	() => void
+ui-tree.event.valuechange	emitted	UiChangeEvent<string | string[] | null, TreeValueChangeReason>
+ui-tree.attribute.mode	emitted	"multiple" | "none" | "single"
+ui-tree.attribute.value	emitted	string
+ui-tree.attribute.default-value	emitted	string
+ui-tree.attribute.activation	emitted	"automatic" | "manual"
+ui-tree.attribute.expanded	emitted	string
+ui-tree.attribute.default-expanded	emitted	string
+ui-tree.attribute.expand-on-press	emitted	boolean
+ui-tree.attribute.checkable	emitted	boolean
+ui-tree.attribute.checked	emitted	string
+ui-tree.attribute.default-checked	emitted	string
+ui-tree.attribute.check-strategy	emitted	"branch" | "leaf" | "trunk" | "independent"
+ui-tree.attribute.pending-announcement	emitted	string
+ui-tree.attribute.current	emitted	string
+ui-tree.attribute.disabled	emitted	boolean
+ui-tree.attribute.focusable-when-disabled	emitted	boolean
+ui-tree.attribute.keep-mounted	emitted	boolean
+ui-tree.attribute.hidden-until-found	emitted	boolean
+ui-tree.attribute.debug	emitted	boolean
+ui-tree-group.hiddenUntilFound	emitted	boolean
+ui-tree-group.keepMounted	emitted	boolean
+ui-tree-group.attribute.keep-mounted	emitted	boolean
+ui-tree-group.attribute.hidden-until-found	emitted	boolean
+ui-tree-group.attribute.for	emitted	string
+ui-tree-group.attribute.as-child	emitted	boolean
+ui-tree-item.branch	emitted	boolean
+ui-tree-item.disabled	emitted	boolean
+ui-tree-item.label	emitted	string | undefined
+ui-tree-item.value	emitted	string | undefined
+ui-tree-item.attribute.value	emitted	string
+ui-tree-item.attribute.branch	emitted	boolean
+ui-tree-item.attribute.disabled	emitted	boolean
+ui-tree-item.attribute.label	emitted	string
+ui-tree-item.attribute.for	emitted	string
+ui-tree-item.attribute.as-child	emitted	boolean
+ui-tree-item-checkbox.attribute.for	emitted	string
+ui-tree-item-checkbox.attribute.as-child	emitted	boolean
+ui-tree-item-indicator.attribute.for	emitted	string
+ui-tree-item-indicator.attribute.as-child	emitted	boolean
+ui-tree-item-label.attribute.for	emitted	string
+ui-tree-item-label.attribute.as-child	emitted	boolean

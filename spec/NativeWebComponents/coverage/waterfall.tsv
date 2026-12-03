@@ -1,0 +1,127 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-waterfall.api.getValue	emitted	() => string | null
+ui-waterfall.api.setValue(options).reason	emitted	WaterfallValueChangeReason | undefined
+ui-waterfall.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-waterfall.api.setValue(options).event.type	emitted	string
+ui-waterfall.api.setValue(options).event.preventDefault	emitted	() => void
+ui-waterfall.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-waterfall.api.setValue(options).event	emitted	Event | undefined
+ui-waterfall.api.setValue	emitted	(value: string | null, options?: WaterfallChangeOptions<WaterfallValueChangeReason> | undefined) => boolean
+ui-waterfall.api.getExpanded	emitted	() => string[]
+ui-waterfall.api.setExpanded(options).reason	emitted	WaterfallExpandedChangeReason | undefined
+ui-waterfall.api.setExpanded(options).event	emitted	Event | undefined
+ui-waterfall.api.setExpanded	emitted	(expanded: string[], options?: WaterfallChangeOptions<WaterfallExpandedChangeReason> | undefined) => boolean
+ui-waterfall.api.isExpanded	emitted	(value: string) => boolean
+ui-waterfall.api.expand	emitted	(value: string, options?: WaterfallChangeOptions<WaterfallExpandedChangeReason> | undefined) => boolean
+ui-waterfall.api.collapse	emitted	(value: string, options?: WaterfallChangeOptions<WaterfallExpandedChangeReason> | undefined) => boolean
+ui-waterfall.api.toggle	emitted	(value: string, options?: WaterfallChangeOptions<WaterfallExpandedChangeReason> | undefined) => boolean
+ui-waterfall.api.expandAll	emitted	(options?: WaterfallChangeOptions<WaterfallExpandedChangeReason> | undefined) => boolean
+ui-waterfall.api.collapseAll	emitted	(options?: WaterfallChangeOptions<WaterfallExpandedChangeReason> | undefined) => boolean
+ui-waterfall.api.reveal	emitted	(value: string) => void
+ui-waterfall.api.focus	emitted	(value?: string | undefined) => void
+ui-waterfall.api	emitted	{ getValue: () => string | null; setValue: (value: string | null, options?: WaterfallChangeOptions<WaterfallValueChangeReason> | undefined) => boolean; ... 9 more ...; focus: (value?: string | undefined) => void; }
+ui-waterfall.controller	emitted	{ getValue: () => string | null; setValue: (value: string | null, options?: WaterfallChangeOptions<WaterfallValueChangeReason> | undefined) => boolean; ... 9 more ...; focus: (value?: string | undefined) => void; } | undefined
+ui-waterfall.debug	emitted	boolean
+ui-waterfall.defaultExpanded	emitted	string[] | undefined
+ui-waterfall.defaultValue	emitted	string | null | undefined
+ui-waterfall.expanded	emitted	string[]
+ui-waterfall.format	emitted	NumberFormatOptions | ((value: number) => string) | undefined
+ui-waterfall.getBarLabel(item).value	emitted	string
+ui-waterfall.getBarLabel(item).label	emitted	string
+ui-waterfall.getBarLabel(item).start	emitted	number
+ui-waterfall.getBarLabel(item).duration	emitted	number
+ui-waterfall.getBarLabel(item).children	emitted	WaterfallDataItem[] | undefined
+ui-waterfall.getBarLabel(details).start	emitted	string
+ui-waterfall.getBarLabel(details).duration	emitted	string
+ui-waterfall.getBarLabel	emitted	((item: WaterfallDataItem, details: { start: string; duration: string; }) => string) | undefined
+ui-waterfall.items	emitted	WaterfallDataItem[]
+ui-waterfall.locale	emitted	string | undefined
+ui-waterfall.range.length	emitted	2
+ui-waterfall.range	emitted	[number, number] | undefined
+ui-waterfall.value	emitted	string | null
+ui-waterfall.event.expandedchange.detail.reason	emitted	"trigger-press" | "imperative" | "list-navigation"
+ui-waterfall.event.expandedchange.detail.event.detail	emitted	number
+ui-waterfall.event.expandedchange.detail.event.defaultPrevented	emitted	boolean
+ui-waterfall.event.expandedchange.detail.event.type	emitted	string
+ui-waterfall.event.expandedchange.detail.event.preventDefault	emitted	() => void
+ui-waterfall.event.expandedchange.detail.event.stopPropagation	emitted	() => void
+ui-waterfall.event.expandedchange.detail.event.button	emitted	number
+ui-waterfall.event.expandedchange.detail.event.clientX	emitted	number
+ui-waterfall.event.expandedchange.detail.event.clientY	emitted	number
+ui-waterfall.event.expandedchange.detail.event.x	emitted	number
+ui-waterfall.event.expandedchange.detail.event.y	emitted	number
+ui-waterfall.event.expandedchange.detail.event.key	emitted	string
+ui-waterfall.event.expandedchange.detail.event	emitted	MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-waterfall.event.expandedchange.detail.source	emitted	ChangeSource
+ui-waterfall.event.expandedchange.detail.value	emitted	string[]
+ui-waterfall.event.expandedchange.detail	emitted	UiChangeDetail<string[], { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; }>
+ui-waterfall.event.expandedchange.defaultPrevented	emitted	boolean
+ui-waterfall.event.expandedchange.type	emitted	string
+ui-waterfall.event.expandedchange.preventDefault	emitted	() => void
+ui-waterfall.event.expandedchange.stopPropagation	emitted	() => void
+ui-waterfall.event.expandedchange	emitted	UiChangeEvent<string[], WaterfallExpandedChangeReason>
+ui-waterfall.event.highlight.detail.value	emitted	string
+ui-waterfall.event.highlight.detail.index	emitted	number
+ui-waterfall.event.highlight.detail.event	emitted	Event | undefined
+ui-waterfall.event.highlight.detail	emitted	{ value: string; index: number; event?: Event | undefined; }
+ui-waterfall.event.highlight.defaultPrevented	emitted	boolean
+ui-waterfall.event.highlight.type	emitted	string
+ui-waterfall.event.highlight.preventDefault	emitted	() => void
+ui-waterfall.event.highlight.stopPropagation	emitted	() => void
+ui-waterfall.event.highlight	emitted	CustomEvent<{ value: string; index: number; event?: Event | undefined; }>
+ui-waterfall.event.valuechange.detail.reason	emitted	"imperative" | "item-press"
+ui-waterfall.event.valuechange.detail.event.detail	emitted	number
+ui-waterfall.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-waterfall.event.valuechange.detail.event.type	emitted	string
+ui-waterfall.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-waterfall.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-waterfall.event.valuechange.detail.event.button	emitted	number
+ui-waterfall.event.valuechange.detail.event.clientX	emitted	number
+ui-waterfall.event.valuechange.detail.event.clientY	emitted	number
+ui-waterfall.event.valuechange.detail.event.x	emitted	number
+ui-waterfall.event.valuechange.detail.event.y	emitted	number
+ui-waterfall.event.valuechange.detail.event.key	emitted	string
+ui-waterfall.event.valuechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-waterfall.event.valuechange.detail.source	emitted	ChangeSource
+ui-waterfall.event.valuechange.detail.value	emitted	string | null
+ui-waterfall.event.valuechange.detail	emitted	UiChangeDetail<string | null, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; }>
+ui-waterfall.event.valuechange.defaultPrevented	emitted	boolean
+ui-waterfall.event.valuechange.type	emitted	string
+ui-waterfall.event.valuechange.preventDefault	emitted	() => void
+ui-waterfall.event.valuechange.stopPropagation	emitted	() => void
+ui-waterfall.event.valuechange	emitted	UiChangeEvent<string | null, WaterfallValueChangeReason>
+ui-waterfall.attribute.value	emitted	string
+ui-waterfall.attribute.default-value	emitted	string
+ui-waterfall.attribute.expanded	emitted	string
+ui-waterfall.attribute.default-expanded	emitted	string
+ui-waterfall.attribute.locale	emitted	string
+ui-waterfall.attribute.debug	emitted	boolean
+ui-waterfall-axis.maxTicks	emitted	number | undefined
+ui-waterfall-axis.attribute.max-ticks	emitted	number
+ui-waterfall-axis.attribute.for	emitted	string
+ui-waterfall-axis.attribute.as-child	emitted	boolean
+ui-waterfall-bar.attribute.for	emitted	string
+ui-waterfall-bar.attribute.as-child	emitted	boolean
+ui-waterfall-cell.attribute.for	emitted	string
+ui-waterfall-cell.attribute.as-child	emitted	boolean
+ui-waterfall-column-header.attribute.for	emitted	string
+ui-waterfall-column-header.attribute.as-child	emitted	boolean
+ui-waterfall-header-row.attribute.for	emitted	string
+ui-waterfall-header-row.attribute.as-child	emitted	boolean
+ui-waterfall-indicator.attribute.for	emitted	string
+ui-waterfall-indicator.attribute.as-child	emitted	boolean
+ui-waterfall-mark.time	emitted	number | undefined
+ui-waterfall-mark.attribute.time	emitted	number
+ui-waterfall-mark.attribute.for	emitted	string
+ui-waterfall-mark.attribute.as-child	emitted	boolean
+ui-waterfall-row.value	emitted	string | undefined
+ui-waterfall-row.attribute.value	emitted	string
+ui-waterfall-row.attribute.for	emitted	string
+ui-waterfall-row.attribute.as-child	emitted	boolean
+ui-waterfall-row-header.attribute.for	emitted	string
+ui-waterfall-row-header.attribute.as-child	emitted	boolean
+ui-waterfall-tick.time	emitted	number | undefined
+ui-waterfall-tick.attribute.time	emitted	number
+ui-waterfall-tick.attribute.for	emitted	string
+ui-waterfall-tick.attribute.as-child	emitted	boolean

@@ -1,0 +1,97 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-switch.api.toggle(details).reason	emitted	CheckboxCheckedChangeReason | undefined
+ui-switch.api.toggle(details).event.defaultPrevented	emitted	boolean
+ui-switch.api.toggle(details).event.type	emitted	string
+ui-switch.api.toggle(details).event.preventDefault	emitted	() => void
+ui-switch.api.toggle(details).event.stopPropagation	emitted	() => void
+ui-switch.api.toggle(details).event	emitted	Event | undefined
+ui-switch.api.toggle	emitted	(details?: CheckboxChangeOptions | undefined) => boolean
+ui-switch.api.getChecked	emitted	() => boolean
+ui-switch.api.setChecked	emitted	(checked: boolean, details?: CheckboxChangeOptions | undefined) => boolean
+ui-switch.api.focus	emitted	() => void
+ui-switch.api	emitted	{ toggle: (details?: CheckboxChangeOptions | undefined) => boolean; getChecked: () => boolean; setChecked: (checked: boolean, details?: CheckboxChangeOptions | undefined) => boolean; focus: () => void; }
+ui-switch.checkValidity	emitted	() => boolean
+ui-switch.checked	emitted	model-bound or specialized NativeWebSwitch
+ui-switch.controller.toggle	emitted	(details?: any) => boolean
+ui-switch.controller.getChecked	emitted	() => boolean
+ui-switch.controller.setChecked	emitted	(checked: boolean, details?: any) => boolean
+ui-switch.controller.focus	emitted	() => void
+ui-switch.controller	emitted	AlisCatalogType161
+ui-switch.debug	emitted	boolean
+ui-switch.defaultChecked	emitted	boolean
+ui-switch.disabled	emitted	boolean
+ui-switch.form.length	emitted	number
+ui-switch.form.name	emitted	string
+ui-switch.form.checkValidity	emitted	() => boolean
+ui-switch.form.reportValidity	emitted	() => boolean
+ui-switch.form.requestSubmit(submitter).id	emitted	string
+ui-switch.form.requestSubmit(submitter).tagName	emitted	string
+ui-switch.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-switch.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-switch.form.requestSubmit(submitter).textContent	emitted	string
+ui-switch.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-switch.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-switch.form.id	emitted	string
+ui-switch.form.tagName	emitted	string
+ui-switch.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-switch.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-switch.form.textContent	emitted	string
+ui-switch.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-switch.form	emitted	HTMLFormElement | null
+ui-switch.labels.length	emitted	number
+ui-switch.labels.item().textContent	emitted	string | null
+ui-switch.labels.item	emitted	(index: number) => Node | null
+ui-switch.labels	emitted	NodeList
+ui-switch.name	emitted	string
+ui-switch.readOnly	emitted	boolean
+ui-switch.reportValidity	emitted	() => boolean
+ui-switch.required	emitted	boolean
+ui-switch.setCustomValidity	emitted	(message: string) => void
+ui-switch.validationMessage	emitted	string
+ui-switch.validity.badInput	emitted	boolean
+ui-switch.validity.customError	emitted	boolean
+ui-switch.validity.patternMismatch	emitted	boolean
+ui-switch.validity.rangeOverflow	emitted	boolean
+ui-switch.validity.rangeUnderflow	emitted	boolean
+ui-switch.validity.stepMismatch	emitted	boolean
+ui-switch.validity.tooLong	emitted	boolean
+ui-switch.validity.tooShort	emitted	boolean
+ui-switch.validity.typeMismatch	emitted	boolean
+ui-switch.validity.valid	emitted	boolean
+ui-switch.validity.valueMissing	emitted	boolean
+ui-switch.validity	emitted	ValidityState
+ui-switch.value	emitted	string | undefined
+ui-switch.willValidate	emitted	boolean
+ui-switch.event.checkedchange.detail.reason	emitted	"imperative" | "reset" | "press" | "restore"
+ui-switch.event.checkedchange.detail.event.detail	emitted	number
+ui-switch.event.checkedchange.detail.event.defaultPrevented	emitted	boolean
+ui-switch.event.checkedchange.detail.event.type	emitted	string
+ui-switch.event.checkedchange.detail.event.preventDefault	emitted	() => void
+ui-switch.event.checkedchange.detail.event.stopPropagation	emitted	() => void
+ui-switch.event.checkedchange.detail.event.button	emitted	number
+ui-switch.event.checkedchange.detail.event.clientX	emitted	number
+ui-switch.event.checkedchange.detail.event.clientY	emitted	number
+ui-switch.event.checkedchange.detail.event.x	emitted	number
+ui-switch.event.checkedchange.detail.event.y	emitted	number
+ui-switch.event.checkedchange.detail.event.key	emitted	string
+ui-switch.event.checkedchange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-switch.event.checkedchange.detail.source	emitted	ChangeSource
+ui-switch.event.checkedchange.detail.value	emitted	boolean
+ui-switch.event.checkedchange.detail	emitted	UiChangeDetail<boolean, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "reset"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; }>
+ui-switch.event.checkedchange.defaultPrevented	emitted	boolean
+ui-switch.event.checkedchange.type	emitted	string
+ui-switch.event.checkedchange.preventDefault	emitted	() => void
+ui-switch.event.checkedchange.stopPropagation	emitted	() => void
+ui-switch.event.checkedchange	emitted	UiChangeEvent<boolean, CheckboxCheckedChangeReason>
+ui-switch.attribute.checked	emitted	boolean
+ui-switch.attribute.default-checked	emitted	boolean
+ui-switch.attribute.disabled	emitted	boolean
+ui-switch.attribute.read-only	emitted	boolean
+ui-switch.attribute.required	emitted	boolean
+ui-switch.attribute.name	emitted	string
+ui-switch.attribute.value	emitted	string
+ui-switch.attribute.form	emitted	string
+ui-switch.attribute.debug	emitted	boolean
+ui-switch-thumb.attribute.for	emitted	string
+ui-switch-thumb.attribute.as-child	emitted	boolean

@@ -1,0 +1,26 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-field.debug	emitted	boolean
+ui-field.disabled	emitted	boolean
+ui-field.invalid	emitted	boolean | undefined
+ui-field.name	emitted	string | undefined
+ui-field.attribute.name	emitted	string
+ui-field.attribute.disabled	emitted	boolean
+ui-field.attribute.invalid	emitted	boolean
+ui-field.attribute.debug	emitted	boolean
+ui-field-description.attribute.for	emitted	string
+ui-field-description.attribute.as-child	emitted	boolean
+ui-field-error.match	emitted	boolean | ValidityKey | undefined
+ui-field-error.attribute.match	emitted	boolean | "valueMissing" | "rangeUnderflow" | "rangeOverflow" | "badInput" | "customError" | "typeMismatch" | "patternMismatch" | "tooLong" | "tooShort" | "stepMismatch"
+ui-field-error.attribute.for	emitted	string
+ui-field-error.attribute.as-child	emitted	boolean
+ui-field-group.debug	emitted	boolean
+ui-field-group.attribute.debug	emitted	boolean
+ui-field-label.attribute.for	emitted	string
+ui-field-label.attribute.as-child	emitted	boolean
+ui-field-legend.attribute.for	emitted	string
+ui-field-legend.attribute.as-child	emitted	boolean
+ui-field-set.debug	emitted	boolean
+ui-field-set.disabled	emitted	boolean
+ui-field-set.attribute.disabled	emitted	boolean
+ui-field-set.attribute.debug	emitted	boolean

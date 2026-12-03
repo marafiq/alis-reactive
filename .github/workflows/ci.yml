@@ -38,7 +38,9 @@ jobs:
         with:
           ref: ${{ env.CI_REVISION }}
       - uses: ./.github/actions/setup-toolchain
-      - name: Every check that needs no browser, but the spec's
+      - name: Install the pinned Chromium shell for NativeWeb catalog inspection
+        run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
+      - name: Repository checks and NativeWeb catalog drift
         run: scripts/check.sh --no-spec
 
   spec:
@@ -99,11 +101,11 @@ jobs:
         with:
           ref: ${{ env.CI_REVISION }}
       - uses: ./.github/actions/setup-toolchain
-      - name: The six packages at one version
+      - name: The seven packages at one version
         run: scripts/pack.sh "$PACKAGE_VERSION"
-      - name: Each of the six ids is packed, and nothing else
+      - name: Each of the seven ids is packed, and nothing else
         run: |
-          expected=(AlisReactive AlisReactive.Native AlisReactive.Fusion AlisReactive.OpenTelemetry AlisReactive.DesignSystem AlisReactive.NativeTagHelpers)
+          expected=(AlisReactive AlisReactive.Native AlisReactive.NativeWebComponents AlisReactive.Fusion AlisReactive.OpenTelemetry AlisReactive.DesignSystem AlisReactive.NativeTagHelpers)
           for id in "${expected[@]}"; do
             [ -f "nupkgs/$id.$PACKAGE_VERSION.nupkg" ] || { echo "::error::nupkgs/$id.$PACKAGE_VERSION.nupkg is not packed"; exit 1; }
           done

@@ -1,0 +1,153 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-file-input.accept	emitted	string | readonly string[] | undefined
+ui-file-input.announcement(change).reason	emitted	FileInputValueChangeReason
+ui-file-input.announcement(change).added[].lastModified	emitted	number
+ui-file-input.announcement(change).added[].name	emitted	string
+ui-file-input.announcement(change).added[].size	emitted	number
+ui-file-input.announcement(change).added[].type	emitted	string
+ui-file-input.announcement(change).added	emitted	File[]
+ui-file-input.announcement(change).removed	emitted	File[]
+ui-file-input.announcement(change).rejected[].file	emitted	File
+ui-file-input.announcement(change).rejected[].reasons	emitted	((string & {}) | FileRejectionReason)[]
+ui-file-input.announcement(change).rejected	emitted	FileRejection[]
+ui-file-input.announcement	emitted	((change: FileInputChange) => string | null | undefined) | undefined
+ui-file-input.api.getValue	emitted	() => readonly File[]
+ui-file-input.api.setValue(options).reason	emitted	FileInputValueChangeReason | undefined
+ui-file-input.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-file-input.api.setValue(options).event.type	emitted	string
+ui-file-input.api.setValue(options).event.preventDefault	emitted	() => void
+ui-file-input.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-file-input.api.setValue(options).event	emitted	Event | undefined
+ui-file-input.api.setValue	emitted	(files: readonly File[], options?: FileInputChangeOptions | undefined) => boolean
+ui-file-input.api.addFiles(files).length	emitted	number
+ui-file-input.api.addFiles(files).item	emitted	(index: number) => File | null
+ui-file-input.api.addFiles	emitted	(files: readonly File[] | FileList, options?: FileInputChangeOptions | undefined) => boolean
+ui-file-input.api.removeFile	emitted	(file: File, options?: FileInputChangeOptions | undefined) => boolean
+ui-file-input.api.clear	emitted	(options?: FileInputChangeOptions | undefined) => boolean
+ui-file-input.api.open	emitted	() => boolean
+ui-file-input.api.focus	emitted	() => void
+ui-file-input.api.isDragging	emitted	() => boolean
+ui-file-input.api	emitted	{ getValue: () => readonly File[]; setValue: (files: readonly File[], options?: FileInputChangeOptions | undefined) => boolean; addFiles: (files: readonly File[] | FileList, options?: FileInputChangeOptions | undefined) => boolean; ... 4 more ...; isDragging: () => boolean; }
+ui-file-input.capture	emitted	boolean | "user" | "environment" | undefined
+ui-file-input.checkValidity	emitted	() => boolean
+ui-file-input.controller	emitted	{ getValue: () => readonly File[]; setValue: (files: readonly File[], options?: FileInputChangeOptions | undefined) => boolean; addFiles: (files: readonly File[] | FileList, options?: FileInputChangeOptions | undefined) => boolean; ... 4 more ...; isDragging: () => boolean; } | undefined
+ui-file-input.debug	emitted	boolean
+ui-file-input.defaultValue	emitted	File[] | undefined
+ui-file-input.directory	emitted	boolean
+ui-file-input.disabled	emitted	boolean
+ui-file-input.form.length	emitted	number
+ui-file-input.form.name	emitted	string
+ui-file-input.form.checkValidity	emitted	() => boolean
+ui-file-input.form.reportValidity	emitted	() => boolean
+ui-file-input.form.requestSubmit(submitter).id	emitted	string
+ui-file-input.form.requestSubmit(submitter).tagName	emitted	string
+ui-file-input.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-file-input.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-file-input.form.requestSubmit(submitter).textContent	emitted	string
+ui-file-input.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-file-input.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-file-input.form.id	emitted	string
+ui-file-input.form.tagName	emitted	string
+ui-file-input.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-file-input.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-file-input.form.textContent	emitted	string
+ui-file-input.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-file-input.form	emitted	HTMLFormElement | null
+ui-file-input.labels.length	emitted	number
+ui-file-input.labels.item().textContent	emitted	string | null
+ui-file-input.labels.item	emitted	(index: number) => Node | null
+ui-file-input.labels	emitted	NodeList
+ui-file-input.maxFiles	emitted	number | undefined
+ui-file-input.maxSize	emitted	number | undefined
+ui-file-input.minSize	emitted	number | undefined
+ui-file-input.multiple	emitted	boolean
+ui-file-input.name	emitted	string
+ui-file-input.reportValidity	emitted	() => boolean
+ui-file-input.required	emitted	boolean
+ui-file-input.setCustomValidity	emitted	(message: string) => void
+ui-file-input.validate(batch).accepted	emitted	readonly File[]
+ui-file-input.validate	emitted	CallbackHandlers.Validate via callback-property listening
+ui-file-input.validationMessage	emitted	string
+ui-file-input.validity.badInput	emitted	boolean
+ui-file-input.validity.customError	emitted	boolean
+ui-file-input.validity.patternMismatch	emitted	boolean
+ui-file-input.validity.rangeOverflow	emitted	boolean
+ui-file-input.validity.rangeUnderflow	emitted	boolean
+ui-file-input.validity.stepMismatch	emitted	boolean
+ui-file-input.validity.tooLong	emitted	boolean
+ui-file-input.validity.tooShort	emitted	boolean
+ui-file-input.validity.typeMismatch	emitted	boolean
+ui-file-input.validity.valid	emitted	boolean
+ui-file-input.validity.valueMissing	emitted	boolean
+ui-file-input.validity	emitted	ValidityState
+ui-file-input.value	emitted	readonly File[]
+ui-file-input.willValidate	emitted	boolean
+ui-file-input.event.reject.detail.reason	emitted	"imperative" | "reset" | "paste" | "drop" | "remove-press" | "picker"
+ui-file-input.event.reject.detail.event.defaultPrevented	emitted	boolean
+ui-file-input.event.reject.detail.event.type	emitted	string
+ui-file-input.event.reject.detail.event.preventDefault	emitted	() => void
+ui-file-input.event.reject.detail.event.stopPropagation	emitted	() => void
+ui-file-input.event.reject.detail.event.button	emitted	number
+ui-file-input.event.reject.detail.event.clientX	emitted	number
+ui-file-input.event.reject.detail.event.clientY	emitted	number
+ui-file-input.event.reject.detail.event.x	emitted	number
+ui-file-input.event.reject.detail.event.y	emitted	number
+ui-file-input.event.reject.detail.event.detail	emitted	number
+ui-file-input.event.reject.detail.event.key	emitted	string
+ui-file-input.event.reject.detail.event	emitted	Event | MouseEvent | ClipboardEvent | DragEvent | KeyboardEvent | undefined
+ui-file-input.event.reject.detail.source	emitted	ChangeSource
+ui-file-input.event.reject.detail.value	emitted	FileRejection[]
+ui-file-input.event.reject.detail	emitted	UiChangeDetail<FileRejection[], CommitDetails<FileInputValueChangeReason>>
+ui-file-input.event.reject.defaultPrevented	emitted	boolean
+ui-file-input.event.reject.type	emitted	string
+ui-file-input.event.reject.preventDefault	emitted	() => void
+ui-file-input.event.reject.stopPropagation	emitted	() => void
+ui-file-input.event.reject	emitted	UiDetailedChangeEvent<FileRejection[], CommitDetails<FileInputValueChangeReason>>
+ui-file-input.event.valuechange.detail.reason	emitted	"imperative" | "reset" | "paste" | "drop" | "remove-press" | "picker"
+ui-file-input.event.valuechange.detail.event	emitted	Event | MouseEvent | ClipboardEvent | DragEvent | KeyboardEvent | undefined
+ui-file-input.event.valuechange.detail.source	emitted	ChangeSource
+ui-file-input.event.valuechange.detail.removed	emitted	File[]
+ui-file-input.event.valuechange.detail.added	emitted	File[]
+ui-file-input.event.valuechange.detail.rejected	emitted	FileRejection[]
+ui-file-input.event.valuechange.detail.value	emitted	File[]
+ui-file-input.event.valuechange.detail	emitted	UiChangeDetail<File[], FileInputValueChangeDetails>
+ui-file-input.event.valuechange.defaultPrevented	emitted	boolean
+ui-file-input.event.valuechange.type	emitted	string
+ui-file-input.event.valuechange.preventDefault	emitted	() => void
+ui-file-input.event.valuechange.stopPropagation	emitted	() => void
+ui-file-input.event.valuechange	emitted	UiDetailedChangeEvent<File[], FileInputValueChangeDetails>
+ui-file-input.attribute.accept	emitted	string
+ui-file-input.attribute.max-files	emitted	number
+ui-file-input.attribute.max-size	emitted	number
+ui-file-input.attribute.min-size	emitted	number
+ui-file-input.attribute.multiple	emitted	boolean
+ui-file-input.attribute.directory	emitted	boolean
+ui-file-input.attribute.capture	emitted	boolean | "user" | "environment"
+ui-file-input.attribute.name	emitted	string
+ui-file-input.attribute.form	emitted	string
+ui-file-input.attribute.required	emitted	boolean
+ui-file-input.attribute.disabled	emitted	boolean
+ui-file-input.attribute.debug	emitted	boolean
+ui-file-input-dropzone.pasteTarget [Element].id	emitted	string
+ui-file-input-dropzone.pasteTarget [Element].tagName	emitted	string
+ui-file-input-dropzone.pasteTarget [Element].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-file-input-dropzone.pasteTarget [Element].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-file-input-dropzone.pasteTarget [Element].textContent	emitted	string
+ui-file-input-dropzone.pasteTarget	emitted	FileInputPasteTarget | undefined
+ui-file-input-dropzone.target	emitted	FileInputDropzoneTarget | undefined
+ui-file-input-dropzone.attribute.target	emitted	"document" | "element"
+ui-file-input-dropzone.attribute.paste-target	emitted	string
+ui-file-input-dropzone.attribute.for	emitted	string
+ui-file-input-dropzone.attribute.as-child	emitted	boolean
+ui-file-input-item.file.lastModified	emitted	number
+ui-file-input-item.file.name	emitted	string
+ui-file-input-item.file.size	emitted	number
+ui-file-input-item.file.type	emitted	string
+ui-file-input-item.file	emitted	File | undefined
+ui-file-input-item.attribute.for	emitted	string
+ui-file-input-item.attribute.as-child	emitted	boolean
+ui-file-input-item-remove.attribute.for	emitted	string
+ui-file-input-list.attribute.for	emitted	string
+ui-file-input-list.attribute.as-child	emitted	boolean
+ui-file-input-trigger.attribute.for	emitted	string

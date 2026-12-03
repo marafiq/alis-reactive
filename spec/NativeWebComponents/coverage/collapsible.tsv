@@ -1,0 +1,65 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-collapsible.api.isOpen	emitted	() => boolean
+ui-collapsible.api.setOpen(options).reason	emitted	CollapsibleOpenChangeReason | undefined
+ui-collapsible.api.setOpen(options).event.defaultPrevented	emitted	boolean
+ui-collapsible.api.setOpen(options).event.type	emitted	string
+ui-collapsible.api.setOpen(options).event.preventDefault	emitted	() => void
+ui-collapsible.api.setOpen(options).event.stopPropagation	emitted	() => void
+ui-collapsible.api.setOpen(options).event	emitted	Event | undefined
+ui-collapsible.api.setOpen	emitted	(open: boolean, options?: CollapsibleChangeOptions | undefined) => boolean
+ui-collapsible.api.open	emitted	(options?: CollapsibleChangeOptions | undefined) => boolean
+ui-collapsible.api.close	emitted	(options?: CollapsibleChangeOptions | undefined) => boolean
+ui-collapsible.api.toggle	emitted	(options?: CollapsibleChangeOptions | undefined) => boolean
+ui-collapsible.api.focus	emitted	() => void
+ui-collapsible.api	emitted	{ isOpen: () => boolean; setOpen: (open: boolean, options?: CollapsibleChangeOptions | undefined) => boolean; open: (options?: CollapsibleChangeOptions | undefined) => boolean; close: (options?: CollapsibleChangeOptions | undefined) => boolean; toggle: (options?: CollapsibleChangeOptions | undefined) => boolean; foc...
+ui-collapsible.controller.isOpen	emitted	() => boolean
+ui-collapsible.controller.setOpen	emitted	(open: boolean, options?: any) => boolean
+ui-collapsible.controller.open	emitted	(options?: any) => boolean
+ui-collapsible.controller.close	emitted	(options?: any) => boolean
+ui-collapsible.controller.toggle	emitted	(options?: any) => boolean
+ui-collapsible.controller.focus	emitted	() => void
+ui-collapsible.controller	emitted	AlisCatalogType43
+ui-collapsible.debug	emitted	boolean
+ui-collapsible.defaultOpen	emitted	boolean
+ui-collapsible.disabled	emitted	boolean
+ui-collapsible.open	emitted	boolean
+ui-collapsible.event.openchange.detail.reason	emitted	"trigger-press" | "imperative" | "find-in-page"
+ui-collapsible.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-collapsible.event.openchange.detail.event.type	emitted	string
+ui-collapsible.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-collapsible.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-collapsible.event.openchange.detail.event.button	emitted	number
+ui-collapsible.event.openchange.detail.event.clientX	emitted	number
+ui-collapsible.event.openchange.detail.event.clientY	emitted	number
+ui-collapsible.event.openchange.detail.event.x	emitted	number
+ui-collapsible.event.openchange.detail.event.y	emitted	number
+ui-collapsible.event.openchange.detail.event.detail	emitted	number
+ui-collapsible.event.openchange.detail.event.key	emitted	string
+ui-collapsible.event.openchange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-collapsible.event.openchange.detail.source	emitted	ChangeSource
+ui-collapsible.event.openchange.detail.value	emitted	boolean
+ui-collapsible.event.openchange.detail	emitted	UiChangeDetail<boolean, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; }>
+ui-collapsible.event.openchange.defaultPrevented	emitted	boolean
+ui-collapsible.event.openchange.type	emitted	string
+ui-collapsible.event.openchange.preventDefault	emitted	() => void
+ui-collapsible.event.openchange.stopPropagation	emitted	() => void
+ui-collapsible.event.openchange	emitted	UiChangeEvent<boolean, CollapsibleOpenChangeReason>
+ui-collapsible.event.openchangecomplete.detail.value	emitted	boolean
+ui-collapsible.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-collapsible.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-collapsible.event.openchangecomplete.type	emitted	string
+ui-collapsible.event.openchangecomplete.preventDefault	emitted	() => void
+ui-collapsible.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-collapsible.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-collapsible.attribute.open	emitted	boolean
+ui-collapsible.attribute.default-open	emitted	boolean
+ui-collapsible.attribute.disabled	emitted	boolean
+ui-collapsible.attribute.debug	emitted	boolean
+ui-collapsible-panel.hiddenUntilFound	emitted	boolean
+ui-collapsible-panel.keepMounted	emitted	boolean
+ui-collapsible-panel.attribute.keep-mounted	emitted	boolean
+ui-collapsible-panel.attribute.hidden-until-found	emitted	boolean
+ui-collapsible-panel.attribute.for	emitted	string
+ui-collapsible-panel.attribute.as-child	emitted	boolean
+ui-collapsible-trigger.attribute.for	emitted	string
