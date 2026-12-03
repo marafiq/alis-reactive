@@ -35,8 +35,12 @@ public sealed class WhenARefreshIsReplacedWhileItsRoutesRequestIsInFlight(string
         var armedOnce = await overlapped.Arm(LanesGate.Respond, CareEndpoints.RosterShifts);
         await overlapped.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Refresh", Exact = true }).ClickAsync();
         var heldOnce = await armedOnce.Held();
+        var armedAgain = await overlapped.Arm(LanesGate.Respond, CareEndpoints.RosterShifts);
         await overlapped.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Refresh", Exact = true }).ClickAsync();
         await heldOnce.Release();
+        var heldAgain = await armedAgain.Held();
+        await Expect(overlapped.Page.Locator("#request-log")).ToHaveTextAsync("inner finally defaults finally outer finally defaults finally");
+        await heldAgain.Release();
 
         await Expect(overlapped.Page.Locator("#roster-status")).ToHaveTextAsync("shifts shown shifts shown");
         await Expect(overlapped.Page.Locator("#request-log")).ToHaveTextAsync(
