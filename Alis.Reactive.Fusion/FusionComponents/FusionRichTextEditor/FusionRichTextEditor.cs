@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using Alis.Reactive.Declarations;
 using Alis.Reactive.InputsAndIds;
+using Alis.Reactive.RequestsAndResponses;
 using Alis.Reactive.ValuesAndSources;
 
 namespace Alis.Reactive.Fusion.FusionComponents;
@@ -340,7 +341,7 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
     public HTEle GetRootElement() => ReturnedObject<HTEle>();
 
     /// <summary>Retrieves the HTML representation of the selected content as a string.</summary>
-    public MethodResult<string> GetSelectedHtml() => Method<string>();
+    public MethodResult<string?> GetSelectedHtml() => Method<string?>();
 
     /// <summary>Retrieves the HTML markup from the currently selected content in RichTextEditor.</summary>
     public MethodResult<string> GetSelection() => Method<string>();
@@ -349,7 +350,7 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
     public MethodResult<string> GetText() => Method<string>();
 
     /// <summary>Retrieves XHTML validated HTML content from the Rich Text Editor when the enableXhtml property is set to true.</summary>
-    public MethodResult<string> GetXhtml() => Method<string>();
+    public MethodResult<string?> GetXhtml() => Method<string?>();
 
     /// <summary>Specifies the height of the Rich Text Editor component.</summary>
     public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height");
@@ -3714,7 +3715,7 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public Property<string> Name => Property<string>();
 
         /// <summary>Gets rawFile, which EJ2 passes here at run time (seen by the probe).</summary>
-        public FileUploadFailedEventArgsFileRawFile RawFile => LiveObject<FileUploadFailedEventArgsFileRawFile>();
+        public BrowserFile RawFile => LiveObject<BrowserFile>();
 
         /// <summary>Gets size, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<double> Size => Property<double>();
@@ -3763,7 +3764,7 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public Property<string> Name => Property<string>();
 
         /// <summary>Gets rawFile, which EJ2 passes here at run time (seen by the probe).</summary>
-        public FileUploadSuccessEventArgsFileRawFile RawFile => LiveObject<FileUploadSuccessEventArgsFileRawFile>();
+        public BrowserFile RawFile => LiveObject<BrowserFile>();
 
         /// <summary>Gets size, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<double> Size => Property<double>();
@@ -4686,21 +4687,9 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
     {
     }
 
-    /// <summary>What EJ2 passes or holds as RichTextEditor.fileUploadFailed.file.rawFile.</summary>
-    [Mirrors("@syncfusion/ej2-richtexteditor", "RichTextEditor.fileUploadFailed.file.rawFile")]
-    public sealed class FileUploadFailedEventArgsFileRawFile : JsObject
-    {
-    }
-
     /// <summary>What EJ2 passes or holds as RichTextEditor.fileUploadFailed.file.validationMessages.</summary>
     [Mirrors("@syncfusion/ej2-richtexteditor", "RichTextEditor.fileUploadFailed.file.validationMessages")]
     public sealed class FileUploadFailedEventArgsFileValidationMessages : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as RichTextEditor.fileUploadSuccess.file.rawFile.</summary>
-    [Mirrors("@syncfusion/ej2-richtexteditor", "RichTextEditor.fileUploadSuccess.file.rawFile")]
-    public sealed class FileUploadSuccessEventArgsFileRawFile : JsObject
     {
     }
 

@@ -283,6 +283,7 @@ test("a record does not depend on the order EJ2 raised its events in, nor on the
     reads: [],
     takesNull: [],
     fluent: [],
+    answersNull: [],
   });
   const created: Call = { name: "created", value: { type: "null" }, rest: [{ type: "event:MouseEvent" }] };
   const inOrder = recordRows(input([click(["index", "label"]), created, click(["index", "name"])]));
@@ -315,6 +316,7 @@ test("a type only the probe describes is named under its slice's EJ2 class, once
     reads: [],
     takesNull: [],
     fluent: [],
+    answersNull: [],
   });
   assert.deepEqual(rows, [
     "probe\t1",

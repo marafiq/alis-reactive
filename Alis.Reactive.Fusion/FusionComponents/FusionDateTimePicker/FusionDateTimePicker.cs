@@ -44,7 +44,7 @@ public sealed class FusionDateTimePicker<TValue> : FusionComponent, IInputCompon
     public Property<string?> CssClass => Property<string?>();
 
     /// <summary>Gets the current view of the DatePicker.</summary>
-    public MethodResult<string> CurrentView() => Method<string>();
+    public MethodResult<string?> CurrentView() => Method<string?>();
 
     /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
     public void DataBind() => Method();

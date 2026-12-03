@@ -245,14 +245,12 @@ Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventA
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFile.AttachmentRemovedEventArgsFile() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFile.Id.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFile.Name.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFile.RawFile.get -> Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFileRawFile!
+Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFile.RawFile.get -> Alis.Reactive.RequestsAndResponses.BrowserFile!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFile.Size.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFile.Status.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFile.StatusCode.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFile.Type.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFile.ValidationMessages.get -> Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFileValidationMessages!
-Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFileRawFile
-Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFileRawFile.AttachmentRemovedEventArgsFileRawFile() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFileValidationMessages
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsFileValidationMessages.AttachmentRemovedEventArgsFileValidationMessages() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentRemovedEventArgsResponse
@@ -284,14 +282,12 @@ Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailure
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFile.AttachmentUploadFailureEventArgsFile() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFile.Id.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFile.Name.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFile.RawFile.get -> Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFileRawFile!
+Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFile.RawFile.get -> Alis.Reactive.RequestsAndResponses.BrowserFile!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFile.Size.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFile.Status.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFile.StatusCode.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFile.Type.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFile.ValidationMessages.get -> Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFileValidationMessages!
-Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFileRawFile
-Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFileRawFile.AttachmentUploadFailureEventArgsFileRawFile() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFileValidationMessages
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsFileValidationMessages.AttachmentUploadFailureEventArgsFileValidationMessages() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadFailureEventArgsResponse
@@ -314,14 +310,12 @@ Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccess
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFile.AttachmentUploadSuccessEventArgsFile() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFile.Id.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFile.Name.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFile.RawFile.get -> Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFileRawFile!
+Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFile.RawFile.get -> Alis.Reactive.RequestsAndResponses.BrowserFile!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFile.Size.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFile.Status.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFile.StatusCode.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFile.Type.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFile.ValidationMessages.get -> Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFileValidationMessages!
-Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFileRawFile
-Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFileRawFile.AttachmentUploadSuccessEventArgsFileRawFile() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFileValidationMessages
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsFileValidationMessages.AttachmentUploadSuccessEventArgsFileValidationMessages() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.AttachmentUploadSuccessEventArgsResponse
@@ -347,14 +341,12 @@ Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFi
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileData.BeforeUploadEventArgsFileData() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileData.Id.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileData.Name.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileData.RawFile.get -> Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileDataRawFile!
+Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileData.RawFile.get -> Alis.Reactive.RequestsAndResponses.BrowserFile!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileData.Size.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileData.Status.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileData.StatusCode.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileData.Type.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileData.ValidationMessages.get -> Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileDataValidationMessages!
-Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileDataRawFile
-Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileDataRawFile.BeforeUploadEventArgsFileDataRawFile() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileDataValidationMessages
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.BeforeUploadEventArgsFileDataValidationMessages.BeforeUploadEventArgsFileDataValidationMessages() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionAIAssistView.ButtonSettingsModel
@@ -4095,7 +4087,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionDatePicker<TValue>.Cleared.get -> Al
 Alis.Reactive.Fusion.FusionComponents.FusionDatePicker<TValue>.Close.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDatePicker.CloseEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionDatePicker<TValue>.CreateContent() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDatePicker<TValue>.CssClass.get -> Alis.Reactive.Declarations.Property<string?>!
-Alis.Reactive.Fusion.FusionComponents.FusionDatePicker<TValue>.CurrentView() -> Alis.Reactive.Declarations.MethodResult<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDatePicker<TValue>.CurrentView() -> Alis.Reactive.Declarations.MethodResult<string?>!
 Alis.Reactive.Fusion.FusionComponents.FusionDatePicker<TValue>.DataBind() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDatePicker<TValue>.DayHeaderFormat.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionDatePickerDayHeaderFormats>!
 Alis.Reactive.Fusion.FusionComponents.FusionDatePicker<TValue>.Depth.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionDatePickerCalendarView>!
@@ -5037,7 +5029,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionDateTimePicker<TValue>.Cleared.get -
 Alis.Reactive.Fusion.FusionComponents.FusionDateTimePicker<TValue>.Close.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionDateTimePicker.CloseEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionDateTimePicker<TValue>.CreateContent() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDateTimePicker<TValue>.CssClass.get -> Alis.Reactive.Declarations.Property<string?>!
-Alis.Reactive.Fusion.FusionComponents.FusionDateTimePicker<TValue>.CurrentView() -> Alis.Reactive.Declarations.MethodResult<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionDateTimePicker<TValue>.CurrentView() -> Alis.Reactive.Declarations.MethodResult<string?>!
 Alis.Reactive.Fusion.FusionComponents.FusionDateTimePicker<TValue>.DataBind() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionDateTimePicker<TValue>.DayHeaderFormat.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionDateTimePickerDayHeaderFormats>!
 Alis.Reactive.Fusion.FusionComponents.FusionDateTimePicker<TValue>.Depth.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionDateTimePickerCalendarView>!
@@ -27913,14 +27905,12 @@ Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEvent
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFile.FileUploadFailedEventArgsFile() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFile.Id.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFile.Name.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFile.RawFile.get -> Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFileRawFile!
+Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFile.RawFile.get -> Alis.Reactive.RequestsAndResponses.BrowserFile!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFile.Size.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFile.Status.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFile.StatusCode.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFile.Type.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFile.ValidationMessages.get -> Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFileValidationMessages!
-Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFileRawFile
-Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFileRawFile.FileUploadFailedEventArgsFileRawFile() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFileValidationMessages
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsFileValidationMessages.FileUploadFailedEventArgsFileValidationMessages() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadFailedEventArgsResponse
@@ -27944,14 +27934,12 @@ Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEven
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFile.FileUploadSuccessEventArgsFile() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFile.Id.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFile.Name.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFile.RawFile.get -> Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFileRawFile!
+Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFile.RawFile.get -> Alis.Reactive.RequestsAndResponses.BrowserFile!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFile.Size.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFile.Status.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFile.StatusCode.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFile.Type.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFile.ValidationMessages.get -> Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFileValidationMessages!
-Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFileRawFile
-Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFileRawFile.FileUploadSuccessEventArgsFileRawFile() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFileValidationMessages
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsFileValidationMessages.FileUploadSuccessEventArgsFileValidationMessages() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.FileUploadSuccessEventArgsResponse
@@ -28020,10 +28008,10 @@ Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.GetContent() -> Alis.
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.GetHtml() -> Alis.Reactive.Declarations.MethodResult<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.GetRange() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.GetRootElement() -> Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.HTEle!
-Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.GetSelectedHtml() -> Alis.Reactive.Declarations.MethodResult<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.GetSelectedHtml() -> Alis.Reactive.Declarations.MethodResult<string?>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.GetSelection() -> Alis.Reactive.Declarations.MethodResult<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.GetText() -> Alis.Reactive.Declarations.MethodResult<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.GetXhtml() -> Alis.Reactive.Declarations.MethodResult<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.GetXhtml() -> Alis.Reactive.Declarations.MethodResult<string?>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.Height.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.HeightNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionRichTextEditor.HideAIAssistantPopup() -> void

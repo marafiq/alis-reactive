@@ -25,6 +25,7 @@ export interface RecordInput {
   readonly reads: readonly Described[];
   readonly takesNull: readonly string[];
   readonly fluent: readonly (readonly string[])[];
+  readonly answersNull: readonly string[];
 }
 
 interface RecordMember {
@@ -50,6 +51,7 @@ export interface ProbeRecord {
   readonly takesNull: Set<string>;
   readonly fluent: Set<string>;
   readonly threw: Set<string>;
+  readonly answersNull: Set<string>;
 }
 
 const opening = "probe\t1";
@@ -138,11 +140,12 @@ export function recordRows(input: RecordInput): readonly string[] {
   if (input.reads.length > 0) memberRows(input.root.module, input.root.name, input.reads.map((value) => ({ type: "object", members: { [input.input]: value } })), false);
   for (const name of input.takesNull) rows.push(["takes-null", input.root.module, input.root.name, name].join("\t"));
   for (const check of input.fluent) rows.push(["fluent", ...check].join("\t"));
+  for (const name of [...new Set(input.answersNull)].sort()) rows.push(["answers-null", input.root.module, input.root.name, name].join("\t"));
   return rows;
 }
 
 export function emptyRecord(): ProbeRecord {
-  return { types: new Set(), members: new Map(), unraised: new Set(), arguments: new Map(), takesNull: new Set(), fluent: new Set(), threw: new Set() };
+  return { types: new Set(), members: new Map(), unraised: new Set(), arguments: new Map(), takesNull: new Set(), fluent: new Set(), threw: new Set(), answersNull: new Set() };
 }
 
 export function readRecord(text: string): ProbeRecord {
@@ -161,6 +164,7 @@ export function readRecord(text: string): ProbeRecord {
     }
     if (kind === "unraised") record.unraised.add(first);
     if (kind === "takes-null") record.takesNull.add(first + "|" + second + "|" + third);
+    if (kind === "answers-null") record.answersNull.add(first + "|" + second + "|" + third);
     if (kind === "fluent" && fourth === "true") record.fluent.add(first + "|" + second + "|" + third);
     if (kind === "fluent" && fourth === "threw") record.threw.add(first + "|" + second + "|" + third);
     if (kind === "argument") {

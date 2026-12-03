@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { scalarCalls } from "./checks.ts";
 import { describe, licenseNotice } from "./describe.ts";
 import { summary } from "./docs.ts";
 import { TWIN } from "./ej2.ts";
@@ -10,7 +11,7 @@ import { generate } from "./generate.ts";
 import type { SliceModel } from "./ir.ts";
 import { camel, enumMember } from "./names.ts";
 import { skipTexts } from "./reasons.ts";
-import { filesProblems, readRecord, unraisedProblems } from "./record.ts";
+import { filesProblems, readRecord, recordRows, unraisedProblems } from "./record.ts";
 import { integer } from "./shapes.ts";
 import { parseTable } from "./table.ts";
 
@@ -1388,6 +1389,39 @@ invariant("The probe records a value that is the browser's File as a file, and a
 invariant("A member the slice names under files needs the probe to see it hold a File, and a name it saw hold none is refused.", () => {
   const rows = ["member\tapi\tSelectArgs\trawFile\tproperty\tfalse\tfalse\tfalse\tfile", "member\tapi\tSelectArgs\tname\tproperty\tfalse\tfalse\tfalse\tstring"];
   assert.deepEqual(filesProblems(rows, ["rawFile", "name", "upload"]), ["name held no File the probe saw, so files cannot name it", "upload held no File the probe saw, so files cannot name it"]);
+});
+
+invariant("A method the probe saw answer null or undefined returns its scalar's nullable form.", () => {
+  const result = gauge(
+    (t) => {
+      for (const name of ["currentView", "getText"]) t.holds(t.signature(t.member("api:Gauge", name, "method", { callable: true })), "returns", "other", "", "string");
+    },
+    "probe\t1\nanswers-null\tapi\tGauge\tcurrentView",
+  );
+  assert.deepEqual(lines(result), ["public MethodResult<string?> CurrentView() => Method<string?>();", "public MethodResult<string> GetText() => Method<string>();"]);
+});
+
+invariant("The probe calls each method the generator declares on the root as a zero-argument MethodResult of a scalar, and no other.", () => {
+  const result = gauge((t) => {
+    t.holds(t.signature(t.member("api:Gauge", "currentView", "method", { callable: true })), "returns", "other", "", "string");
+    t.holds(t.signature(t.member("api:Gauge", "isRendered", "method", { callable: true })), "returns", "other", "", "boolean");
+    const text = t.signature(t.member("api:Gauge", "getText", "method", { callable: true }));
+    t.holds(text, "returns", "other", "", "string");
+    t.holds(t.parameter(text, "trim", 0, true), "value", "other", "", "boolean");
+    const label = t.signature(t.member("api:Gauge", "getLabel", "method", { callable: true }));
+    t.holds(label, "returns", "other", "", "string");
+    t.holds(t.parameter(label, "index", 0), "value", "other", "", "number");
+    t.holds(t.signature(t.member("api:Gauge", "refresh", "method", { callable: true })), "returns", "other", "", "void");
+    t.type("api:Entry", "Entry");
+    t.holds(t.member("api:Entry", "label"), "read", "other", "", "string");
+    t.holds(t.signature(t.member("api:Gauge", "getEntry", "method", { callable: true })), "returns", "object", "api:Entry");
+  });
+  assert.deepEqual(scalarCalls(result), ["currentView", "getText", "isRendered"]);
+});
+
+invariant("The probe records each method that answered null or undefined once, in the order of its name, as an answers-null row.", () => {
+  const rows = recordRows({ root: { module: "api", name: "Gauge" }, watched: [], seen: [], input: "", reads: [], takesNull: [], fluent: [], answersNull: ["getText", "currentView", "getText"] });
+  assert.deepEqual(rows, ["probe\t1", "answers-null\tapi\tGauge\tcurrentView", "answers-null\tapi\tGauge\tgetText"]);
 });
 
 test("every line of invariants.md is a test here, and every test a line", () => {

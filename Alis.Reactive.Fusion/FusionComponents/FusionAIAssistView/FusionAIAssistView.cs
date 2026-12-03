@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using Alis.Reactive.Declarations;
+using Alis.Reactive.RequestsAndResponses;
 using Alis.Reactive.ValuesAndSources;
 
 namespace Alis.Reactive.Fusion.FusionComponents;
@@ -645,7 +646,7 @@ public sealed class FusionAIAssistView : FusionComponent
         public Property<string> Name => Property<string>();
 
         /// <summary>Gets rawFile, which EJ2 passes here at run time (seen by the probe).</summary>
-        public AttachmentRemovedEventArgsFileRawFile RawFile => LiveObject<AttachmentRemovedEventArgsFileRawFile>();
+        public BrowserFile RawFile => LiveObject<BrowserFile>();
 
         /// <summary>Gets size, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<double> Size => Property<double>();
@@ -708,7 +709,7 @@ public sealed class FusionAIAssistView : FusionComponent
         public Property<string> Name => Property<string>();
 
         /// <summary>Gets rawFile, which EJ2 passes here at run time (seen by the probe).</summary>
-        public AttachmentUploadFailureEventArgsFileRawFile RawFile => LiveObject<AttachmentUploadFailureEventArgsFileRawFile>();
+        public BrowserFile RawFile => LiveObject<BrowserFile>();
 
         /// <summary>Gets size, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<double> Size => Property<double>();
@@ -757,7 +758,7 @@ public sealed class FusionAIAssistView : FusionComponent
         public Property<string> Name => Property<string>();
 
         /// <summary>Gets rawFile, which EJ2 passes here at run time (seen by the probe).</summary>
-        public AttachmentUploadSuccessEventArgsFileRawFile RawFile => LiveObject<AttachmentUploadSuccessEventArgsFileRawFile>();
+        public BrowserFile RawFile => LiveObject<BrowserFile>();
 
         /// <summary>Gets size, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<double> Size => Property<double>();
@@ -806,7 +807,7 @@ public sealed class FusionAIAssistView : FusionComponent
         public Property<string> Name => Property<string>();
 
         /// <summary>Gets rawFile, which EJ2 passes here at run time (seen by the probe).</summary>
-        public BeforeUploadEventArgsFileDataRawFile RawFile => LiveObject<BeforeUploadEventArgsFileDataRawFile>();
+        public BrowserFile RawFile => LiveObject<BrowserFile>();
 
         /// <summary>Gets size, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<double> Size => Property<double>();
@@ -1039,21 +1040,9 @@ public sealed class FusionAIAssistView : FusionComponent
         public Property<string> Transcript => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as AIAssistView.attachmentRemoved.file.rawFile.</summary>
-    [Mirrors("@syncfusion/ej2-interactive-chat", "AIAssistView.attachmentRemoved.file.rawFile")]
-    public sealed class AttachmentRemovedEventArgsFileRawFile : JsObject
-    {
-    }
-
     /// <summary>What EJ2 passes or holds as AIAssistView.attachmentRemoved.file.validationMessages.</summary>
     [Mirrors("@syncfusion/ej2-interactive-chat", "AIAssistView.attachmentRemoved.file.validationMessages")]
     public sealed class AttachmentRemovedEventArgsFileValidationMessages : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as AIAssistView.attachmentUploadFailure.file.rawFile.</summary>
-    [Mirrors("@syncfusion/ej2-interactive-chat", "AIAssistView.attachmentUploadFailure.file.rawFile")]
-    public sealed class AttachmentUploadFailureEventArgsFileRawFile : JsObject
     {
     }
 
@@ -1063,21 +1052,9 @@ public sealed class FusionAIAssistView : FusionComponent
     {
     }
 
-    /// <summary>What EJ2 passes or holds as AIAssistView.attachmentUploadSuccess.file.rawFile.</summary>
-    [Mirrors("@syncfusion/ej2-interactive-chat", "AIAssistView.attachmentUploadSuccess.file.rawFile")]
-    public sealed class AttachmentUploadSuccessEventArgsFileRawFile : JsObject
-    {
-    }
-
     /// <summary>What EJ2 passes or holds as AIAssistView.attachmentUploadSuccess.file.validationMessages.</summary>
     [Mirrors("@syncfusion/ej2-interactive-chat", "AIAssistView.attachmentUploadSuccess.file.validationMessages")]
     public sealed class AttachmentUploadSuccessEventArgsFileValidationMessages : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as AIAssistView.BeforeUploadEventArgs.fileData.rawFile.</summary>
-    [Mirrors("@syncfusion/ej2-inputs", "AIAssistView.BeforeUploadEventArgs.fileData.rawFile")]
-    public sealed class BeforeUploadEventArgsFileDataRawFile : JsObject
     {
     }
 

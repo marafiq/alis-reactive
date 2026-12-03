@@ -34,8 +34,7 @@ member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved	file	prop
 type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	id	property	false	false	false	string
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	name	property	false	false	false	string
-member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	rawFile	property	false	false	false	object
-type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file.rawFile
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	rawFile	property	false	false	false	file
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	size	property	false	false	false	number
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	status	property	false	false	false	string
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	statusCode	property	false	false	false	string
@@ -57,8 +56,7 @@ member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure	fil
 type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	id	property	false	false	false	string
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	name	property	false	false	false	string
-member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	rawFile	property	false	false	false	object
-type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file.rawFile
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	rawFile	property	false	false	false	file
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	size	property	false	false	false	number
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	status	property	false	false	false	string
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	statusCode	property	false	false	false	string
@@ -81,8 +79,7 @@ member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess	fil
 type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	id	property	false	false	false	string
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	name	property	false	false	false	string
-member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	rawFile	property	false	false	false	object
-type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file.rawFile
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	rawFile	property	false	false	false	file
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	size	property	false	false	false	number
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	status	property	false	false	false	string
 member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	statusCode	property	false	false	false	string
@@ -107,8 +104,7 @@ member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	fileData	property	false	fals
 type	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData
 member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	id	property	false	false	false	string
 member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	name	property	false	false	false	string
-member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	rawFile	property	false	false	false	object
-type	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData.rawFile
+member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	rawFile	property	false	false	false	file
 member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	size	property	false	false	false	number
 member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	status	property	false	false	false	string
 member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	statusCode	property	false	false	false	string

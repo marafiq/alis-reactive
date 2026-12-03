@@ -79,6 +79,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - The slice names an untyped or a union return's EJ2 type under `returns`.
 - The slice states an enum for a string parameter under `literals`, from EJ2's own table.
 - The slice pins a trailing parameter under `fixed`, and the door no longer takes it.
+- A method the probe saw answer null or undefined returns its scalar's nullable form.
 
 ## What do events, callbacks and templates become?
 
@@ -97,6 +98,8 @@ when a line here and a test there differ. The lines under the last heading are h
 - A value whose key holds value and equals a value the component held is `TValue`.
 - An event or template the probe saw no call of needs its reason under `unraisable`, and a reason for one it saw is refused.
 - An object deeper than two levels is recorded as an object with no members.
+- The probe calls each method the generator declares on the root as a zero-argument MethodResult of a scalar, and no other.
+- The probe records each method that answered null or undefined once, in the order of its name, as an answers-null row.
 - The probe records a value that is the browser's File as a file, and a member it saw hold one reads as the core's BrowserFile.
 - A member the slice names under `files` needs the probe to see it hold a File, and a name it saw hold none is refused.
 
@@ -109,3 +112,4 @@ when a line here and a test there differ. The lines under the last heading are h
 - A recorded template answers one empty element, the shape EJ2's compile returns.
 - The probe refuses a stated literal EJ2's table lacks, and a stated return that answers no member on any page it opens or a member its type does not hold.
 - A member in `takesNull` is declared nullable only when the probe saw EJ2 keep the null it wrote.
+- The probe calls each of those methods with no argument on its first page, which holds no listener, before it writes a null there, and on each shared page before its gestures and after each one; a call that throws answers nothing.

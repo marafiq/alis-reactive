@@ -1144,7 +1144,7 @@ ProgressEvent	stopPropagation	door	1 overload
 ProgressEvent	type	door	ReadOnly<string>
 FileUploadFailedEventArgsFile	id	door	Property<string>
 FileUploadFailedEventArgsFile	name	door	Property<string>
-FileUploadFailedEventArgsFile	rawFile	door	LiveObject<FileUploadFailedEventArgsFileRawFile>
+FileUploadFailedEventArgsFile	rawFile	door	LiveObject<BrowserFile>
 FileUploadFailedEventArgsFile	size	door	Property<double>
 FileUploadFailedEventArgsFile	status	door	Property<string>
 FileUploadFailedEventArgsFile	statusCode	door	Property<string>
@@ -1157,7 +1157,7 @@ FileUploadFailedEventArgsResponse	statusText	door	Property<string>
 FileUploadFailedEventArgsResponse	withCredentials	door	Property<bool>
 FileUploadSuccessEventArgsFile	id	door	Property<string>
 FileUploadSuccessEventArgsFile	name	door	Property<string>
-FileUploadSuccessEventArgsFile	rawFile	door	LiveObject<FileUploadSuccessEventArgsFileRawFile>
+FileUploadSuccessEventArgsFile	rawFile	door	LiveObject<BrowserFile>
 FileUploadSuccessEventArgsFile	size	door	Property<double>
 FileUploadSuccessEventArgsFile	status	door	Property<string>
 FileUploadSuccessEventArgsFile	statusCode	door	Property<string>

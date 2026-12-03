@@ -191,7 +191,7 @@ ProgressEvent	stopPropagation	door	1 overload
 ProgressEvent	type	door	ReadOnly<string>
 AttachmentRemovedEventArgsFile	id	door	Property<string>
 AttachmentRemovedEventArgsFile	name	door	Property<string>
-AttachmentRemovedEventArgsFile	rawFile	door	LiveObject<AttachmentRemovedEventArgsFileRawFile>
+AttachmentRemovedEventArgsFile	rawFile	door	LiveObject<BrowserFile>
 AttachmentRemovedEventArgsFile	size	door	Property<double>
 AttachmentRemovedEventArgsFile	status	door	Property<string>
 AttachmentRemovedEventArgsFile	statusCode	door	Property<string>
@@ -207,7 +207,7 @@ AttachmentClickEventArgs	file	door	LiveObject<FileInfo>
 AttachmentClickEventArgs	name	door	Property<string>
 AttachmentUploadFailureEventArgsFile	id	door	Property<string>
 AttachmentUploadFailureEventArgsFile	name	door	Property<string>
-AttachmentUploadFailureEventArgsFile	rawFile	door	LiveObject<AttachmentUploadFailureEventArgsFileRawFile>
+AttachmentUploadFailureEventArgsFile	rawFile	door	LiveObject<BrowserFile>
 AttachmentUploadFailureEventArgsFile	size	door	Property<double>
 AttachmentUploadFailureEventArgsFile	status	door	Property<string>
 AttachmentUploadFailureEventArgsFile	statusCode	door	Property<string>
@@ -220,7 +220,7 @@ AttachmentUploadFailureEventArgsResponse	statusText	door	Property<string>
 AttachmentUploadFailureEventArgsResponse	withCredentials	door	Property<bool>
 AttachmentUploadSuccessEventArgsFile	id	door	Property<string>
 AttachmentUploadSuccessEventArgsFile	name	door	Property<string>
-AttachmentUploadSuccessEventArgsFile	rawFile	door	LiveObject<AttachmentUploadSuccessEventArgsFileRawFile>
+AttachmentUploadSuccessEventArgsFile	rawFile	door	LiveObject<BrowserFile>
 AttachmentUploadSuccessEventArgsFile	size	door	Property<double>
 AttachmentUploadSuccessEventArgsFile	status	door	Property<string>
 AttachmentUploadSuccessEventArgsFile	statusCode	door	Property<string>
@@ -233,7 +233,7 @@ AttachmentUploadSuccessEventArgsResponse	statusText	door	Property<string>
 AttachmentUploadSuccessEventArgsResponse	withCredentials	door	Property<bool>
 BeforeUploadEventArgsFileData	id	door	Property<string>
 BeforeUploadEventArgsFileData	name	door	Property<string>
-BeforeUploadEventArgsFileData	rawFile	door	LiveObject<BeforeUploadEventArgsFileDataRawFile>
+BeforeUploadEventArgsFileData	rawFile	door	LiveObject<BrowserFile>
 BeforeUploadEventArgsFileData	size	door	Property<double>
 BeforeUploadEventArgsFileData	status	door	Property<string>
 BeforeUploadEventArgsFileData	statusCode	door	Property<string>

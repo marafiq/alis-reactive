@@ -1,9 +1,10 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Browser, Page } from "playwright-core";
-import { answeredKeys, fluentAnswers, fluentChecks, misstatedLiterals, returnedMembers, returnsProblems, takenNulls } from "./checks.ts";
+import { answeredKeys, answeredNulls, fluentAnswers, fluentChecks, misstatedLiterals, returnedMembers, returnsProblems, scalarCalls, takenNulls } from "./checks.ts";
 import type { Described } from "./describe.ts";
 import type { Probe, SliceConfig } from "./facts.ts";
+import { generate } from "./generate.ts";
 import { launch, openPage, type PageSetup } from "./page.ts";
 import { filesProblems, recordRows, unraisedProblems, type Call, type Watched } from "./record.ts";
 import { listened, scenesOf, type Scene } from "./scenes.ts";
@@ -18,6 +19,7 @@ interface Run {
   readonly found: readonly Call[];
   readonly reads: readonly Described[];
   readonly answers: readonly (readonly [string, readonly string[]])[];
+  readonly answersNull: readonly string[];
 }
 
 function probeOf(page: Page): Probe {
@@ -46,9 +48,10 @@ function setupOf(config: SliceConfig, scene: Pick<Scene, "options" | "inject">, 
   return { html: config.html, global: config.root.global, generic: config.generic, options: scene.options, inject: scene.inject, watching: watching.map((entry) => ({ name: entry.name, template: entry.template })) };
 }
 
-async function run(browser: Browser, config: SliceConfig, errors: string[], watching: readonly WatchEntry[], scene: Scene, stopWhenSeen: boolean, returning: readonly string[]): Promise<Run> {
+async function run(browser: Browser, config: SliceConfig, errors: string[], watching: readonly WatchEntry[], scene: Scene, stopWhenSeen: boolean, returning: readonly string[], scalars: readonly string[]): Promise<Run> {
   const { page, settle } = await openPage(browser, setupOf(config, scene, watching), errors);
   const answers = stopWhenSeen ? [] : await answeredKeys(page, returning);
+  const answersNull = stopWhenSeen ? [] : [...(await answeredNulls(page, scalars))];
   const probe = probeOf(page);
   for (const gesture of scene.acts) {
     if (stopWhenSeen && (await page.evaluate(() => window.probeSeen.length)) > 0) break;
@@ -60,6 +63,7 @@ async function run(browser: Browser, config: SliceConfig, errors: string[], watc
       }
     } else await gesture(page, probe);
     await settle();
+    if (!stopWhenSeen) answersNull.push(...(await answeredNulls(page, scalars)));
   }
   const reads: Described[] = [];
   const input = config.input?.value ?? "";
@@ -77,7 +81,7 @@ async function run(browser: Browser, config: SliceConfig, errors: string[], watc
   }
   const found = await page.evaluate(() => window.probeSeen);
   await page.close();
-  return { found, reads, answers };
+  return { found, reads, answers, answersNull };
 }
 
 export async function probeSlice(config: SliceConfig, folder: string, model: ContractTable): Promise<string> {
@@ -88,6 +92,8 @@ export async function probeSlice(config: SliceConfig, folder: string, model: Con
   ];
   const checks = fluentChecks(model, config);
   const returned = returnedMembers(model, config);
+  const scalars = scalarCalls(generate(model, { ...config, input: null }));
+  const answersNull = new Set<string>();
   const answered = new Map([...returned.keys()].map((method) => [method, new Set<string>()]));
   const input = config.generic === "TValue" ? undefined : config.input;
   const writesNull = input !== undefined && membersOf(model, typeId(model, config.root.module, config.root.name)).find((member) => member.name === input.value)?.writesNull === true;
@@ -104,19 +110,21 @@ export async function probeSlice(config: SliceConfig, folder: string, model: Con
   const { nulls, fluent } = await (async () => {
     try {
       const { page } = await openPage(browser, setupOf(config, { options: config.options, inject: config.inject ?? [] }, []), errors);
+      for (const name of await answeredNulls(page, scalars)) answersNull.add(name);
       const taken = await takenNulls(page, config.takesNull ?? []);
       stated.push(...(await misstatedLiterals(page, config.literals ?? {})));
       const answers = await fluentAnswers(page, checks);
       await page.close();
       for (const scene of scenes) {
-        const result = await run(browser, config, errors, watched.filter((entry) => !entry.alone), scene, false, [...returned.keys()]);
+        const result = await run(browser, config, errors, watched.filter((entry) => !entry.alone), scene, false, [...returned.keys()], scalars);
         seen.push(...result.found);
+        for (const name of result.answersNull) answersNull.add(name);
         reads.push(...result.reads);
         for (const [method, keys] of result.answers) for (const key of keys) answered.get(method)?.add(key);
       }
       for (const entry of watched.filter((other) => other.alone)) {
         for (const scene of scenes) {
-          const result = await run(browser, config, errors, [entry], scene, true, []);
+          const result = await run(browser, config, errors, [entry], scene, true, [], []);
           seen.push(...result.found);
           if (result.found.length > 0) break;
         }
@@ -136,7 +144,7 @@ export async function probeSlice(config: SliceConfig, folder: string, model: Con
   );
   if (unraisable.length > 0) throw new Error("the probe input's unraisable differs from the run: " + unraisable.join("; "));
   for (const name of config.takesNull ?? []) if (!nulls.includes(name)) throw new Error(config.root.name + "." + name + " did not keep a null the probe wrote; remove it from takesNull");
-  const rows = recordRows({ root: config.root, watched, seen, input: input?.value ?? "", reads, takesNull: config.takesNull ?? [], fluent });
+  const rows = recordRows({ root: config.root, watched, seen, input: input?.value ?? "", reads, takesNull: config.takesNull ?? [], fluent, answersNull: [...answersNull] });
   const files = filesProblems(rows, config.files ?? []);
   if (files.length > 0) throw new Error("the probe input's files differs from the run: " + files.join("; "));
   writeFileSync(path.join(folder, config.slice + ".probe.tsv"), rows.join("\n") + "\n");

@@ -2,6 +2,7 @@ import type { Page } from "playwright-core";
 import type { Literal, SliceConfig } from "./facts.ts";
 import { CONSTRUCT } from "./ej2.ts";
 import { generate } from "./generate.ts";
+import type { SliceModel } from "./ir.ts";
 import { holdsOf, membersOf, parametersOf, signaturesOf, typeId, type ContractTable, type TableHold } from "./table.ts";
 
 interface FluentCheck {
@@ -33,6 +34,29 @@ export function fluentChecks(model: ContractTable, config: SliceConfig): readonl
           return samples.includes(undefined) ? [] : [{ global: entry.global, samples, method: [module, name, member.name] }];
         });
     });
+}
+
+const scalars: readonly string[] = ["string", "int", "double", "bool"];
+
+export function scalarCalls(result: SliceModel): readonly string[] {
+  return [...new Set(result.root.doors.flatMap((door) => (door.kind === "MethodResult" && door.parameters.length === 0 && door.type.kind === "named" && scalars.includes(door.type.name) ? [door.js] : [])))];
+}
+
+export async function answeredNulls(page: Page, methods: readonly string[]): Promise<readonly string[]> {
+  return page.evaluate(
+    (names) =>
+      names.filter((name) => {
+        const instance = window.probeInstance;
+        if (instance === undefined) throw new Error("the probe page holds no component");
+        try {
+          const answer: unknown = (instance[name] as () => unknown).call(instance);
+          return answer === null || answer === undefined;
+        } catch {
+          return false;
+        }
+      }),
+    methods,
+  );
 }
 
 export function returnedMembers(model: ContractTable, config: SliceConfig): ReadonlyMap<string, readonly string[]> {

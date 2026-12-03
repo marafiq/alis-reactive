@@ -168,3 +168,4 @@ member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	element	property	false	f
 member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	isDisabled	property	false	false	false	boolean
 member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	isOutOfRange	property	false	false	false	boolean
 member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	name	property	false	false	false	string
+answers-null	@syncfusion/ej2-calendars	DateTimePicker	currentView

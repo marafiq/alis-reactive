@@ -357,8 +357,7 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed	file	prope
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file	id	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file	name	property	false	false	false	string
-member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file	rawFile	property	false	false	false	object
-type	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file.rawFile
+member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file	rawFile	property	false	false	false	file
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file	size	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file	status	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file	statusCode	property	false	false	false	string
@@ -381,8 +380,7 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess	file	prop
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file	id	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file	name	property	false	false	false	string
-member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file	rawFile	property	false	false	false	object
-type	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file.rawFile
+member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file	rawFile	property	false	false	false	file
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file	size	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file	status	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file	statusCode	property	false	false	false	string
@@ -407,8 +405,7 @@ member	@syncfusion/ej2-inputs	UploadingEventArgs	fileData	property	false	false	f
 type	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData
 member	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData	id	property	false	false	false	string
 member	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData	name	property	false	false	false	string
-member	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData	rawFile	property	false	false	false	object
-type	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData.rawFile
+member	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData	rawFile	property	false	false	false	file
 member	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData	size	property	false	false	false	number
 member	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData	status	property	false	false	false	string
 member	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData	statusCode	property	false	false	false	string
@@ -425,8 +422,7 @@ member	@syncfusion/ej2-richtexteditor	ImageFailedEventArgs	file	property	false	f
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file	id	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file	name	property	false	false	false	string
-member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file	rawFile	property	false	false	false	object
-type	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file.rawFile
+member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file	rawFile	property	false	false	false	file
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file	size	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file	status	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file	statusCode	property	false	false	false	string
@@ -449,8 +445,7 @@ member	@syncfusion/ej2-richtexteditor	ImageSuccessEventArgs	file	property	false	
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file	id	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file	name	property	false	false	false	string
-member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file	rawFile	property	false	false	false	object
-type	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file.rawFile
+member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file	rawFile	property	false	false	false	file
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file	size	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file	status	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file	statusCode	property	false	false	false	string
@@ -588,3 +583,5 @@ member	@syncfusion/ej2-richtexteditor	ToolbarStatusEventArgs	redo	property	false
 member	@syncfusion/ej2-richtexteditor	ToolbarStatusEventArgs	undo	property	false	false	false	boolean
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.valueTemplate
 member	@syncfusion/ej2-richtexteditor	RichTextEditor	value	property	false	true	false	string
+answers-null	@syncfusion/ej2-richtexteditor	RichTextEditor	getSelectedHtml
+answers-null	@syncfusion/ej2-richtexteditor	RichTextEditor	getXhtml

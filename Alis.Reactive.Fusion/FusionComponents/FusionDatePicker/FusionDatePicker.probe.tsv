@@ -165,3 +165,4 @@ takes-null	@syncfusion/ej2-calendars	DatePicker	keyConfigs
 takes-null	@syncfusion/ej2-calendars	DatePicker	width
 takes-null	@syncfusion/ej2-calendars	DatePicker	placeholder
 takes-null	@syncfusion/ej2-calendars	DatePicker	firstDayOfWeek
+answers-null	@syncfusion/ej2-calendars	DatePicker	currentView

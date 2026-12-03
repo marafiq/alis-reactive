@@ -168,7 +168,7 @@ export function method(context: Context, member: TableMember, owner: ClassEntry,
           case "values":
           case "row":
           case "rows":
-            doors.push({ kind: async ? "MethodResultAsync" : "MethodResult", ...call, type: orNull(returnedBranch.type, signature.readsNull || (untyped && returnedBranch.kind === "row")) });
+            doors.push({ kind: async ? "MethodResultAsync" : "MethodResult", ...call, type: orNull(returnedBranch.type, signature.readsNull || probe.answersNull.has(owner.module + "|" + owner.mirror + "|" + member.name) || (untyped && returnedBranch.kind === "row")) });
             continue;
           case "object":
           case "objects":
