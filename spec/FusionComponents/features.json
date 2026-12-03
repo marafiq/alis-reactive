@@ -5054,15 +5054,6 @@
       "M21.N13",
       "N5.4"
      ]
-    },
-    {
-     "line": "proposed",
-     "text": "A box's nullable live Query declares Execute<TRow>() for the configured DataManager's row result. The method awaits EJ2's native Promise and exposes its result rows to Read (D5.3, D5.11, D17.5).",
-     "doors": [
-      "M21.N13",
-      "N5.4",
-      "N17.1"
-     ]
     }
    ],
    "nodes": [
@@ -5218,16 +5209,6 @@
      "id": "M21.X1212",
      "rung": "behavior",
      "defect": "Choosing family transport closes the list but leaves the previously selected provider in the form. Saving still books that provider."
-    },
-    {
-     "id": "M21.X1213",
-     "rung": "behavior",
-     "defect": "Declaring Query.execute as a synchronous method leaves the desk checking stock after the vendor Promise settles. Reading another row's dispatch instruction shows the wrong collection point."
-    },
-    {
-     "id": "M21.X1217",
-     "rung": "behavior",
-     "defect": "A query for Harbor while Northbank is selected displays Harbor's delivery window. Reading executeQuery synchronously leaves the desk checking after the manager's Promise settles."
     }
    ],
    "promises": [
@@ -5350,24 +5331,6 @@
      "outcome": "The form confirms Family will arrange transport.",
      "opposite": "Before family transport was chosen, the same form confirmed Transport booked with Northside Transit.",
      "defect": "The family transport button hides the popup instead of calling Clear, so the provider code is submitted again."
-    },
-    {
-     "for": "M21.X1213",
-     "page": "An equipment availability desk offers a Wheelchair and a Walking frame in its own ComboBox. Its live Query uses the stock endpoint's DataManager. The wheelchair stock includes a chair being cleaned before the one ready for collection.",
-     "gesture": "Choose Wheelchair and hold the stock answer at Run.tla:Settle.",
-     "outcome": "The desk shows Checking stock while the request is held, then Collect chair W-14 from North stores after release.",
-     "opposite": "Choosing Walking frame shows Collect frame F-08 from South stores.",
-     "defect": "Declaring execute with Method leaves Checking stock in place after release.",
-     "observes": "Run.tla:Settle"
-    },
-    {
-     "for": "M21.X1217",
-     "page": "A delivery desk chooses a supplier in a remote ComboBox. The box's DataManager supplies the catalogue. A separate availability Query requests the selected supplier's open dispatch windows.",
-     "gesture": "Choose Northbank Medical and click Check delivery. Hold the supplier answer at Run.tla:Settle.",
-     "outcome": "While the answer is held the desk shows Checking delivery windows. After release it shows Northbank delivers Monday at 09:30.",
-     "opposite": "Choose Harbor Mobility and click Check delivery. The desk shows Harbor delivers Tuesday at 14:00.",
-     "defect": "A query for Harbor displays its Tuesday window for Northbank. A synchronous call leaves Checking delivery windows after release.",
-     "observes": "Run.tla:Settle"
     }
    ],
    "verdicts": [

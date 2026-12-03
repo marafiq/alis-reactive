@@ -840,16 +840,6 @@
           "id": "transportProvider",
           "kind": "fusion",
           "role": "the transport provider and weekend service catalogue, FusionComboBox"
-        },
-        {
-          "id": "equipment",
-          "kind": "fusion",
-          "role": "the transport aid choice, FusionComboBox"
-        },
-        {
-          "id": "supplier",
-          "kind": "fusion",
-          "role": "the supplier catalogue, a DataManager-backed FusionComboBox"
         }
       ]
     },
@@ -16964,54 +16954,6 @@
       ],
       "harness": [
         "seed"
-      ]
-    },
-    {
-      "feature": "M21.F13",
-      "for": "M21.X1213",
-      "index": 0,
-      "screen": "admission-clinical",
-      "hosts": [
-        "net10"
-      ],
-      "parts": [
-        "equipment",
-        "clinicalEndpoint"
-      ],
-      "harness": [
-        "seed",
-        "gate"
-      ],
-      "held": [
-        {
-          "verb": "gate",
-          "action": "Run.tla:Settle",
-          "on": "the stock DataManager's endpoint"
-        }
-      ]
-    },
-    {
-      "feature": "M21.F13",
-      "for": "M21.X1217",
-      "index": 0,
-      "screen": "admission-clinical",
-      "hosts": [
-        "net10"
-      ],
-      "parts": [
-        "supplier",
-        "clinicalEndpoint"
-      ],
-      "harness": [
-        "seed",
-        "gate"
-      ],
-      "held": [
-        {
-          "verb": "gate",
-          "action": "Run.tla:Settle",
-          "on": "the selected supplier's delivery lookup"
-        }
       ]
     },
     {

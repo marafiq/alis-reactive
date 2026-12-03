@@ -12,6 +12,7 @@ public class WhenALandingRetiresATest
     private const string Retired = "Rounds.WhenARoundIsPosted(\"net10\").its_paper_form_holds_every_control";
     private const string Carrier = "Rounds.WhenARoundIsSent(\"net10\").its_container_sends_its_inputs";
     private const string RetiredLine = Retired + " | M1_F1.X1_1_0 | " + Carrier + "\n";
+    private const string DroppedLine = Retired + " | M1_F1.X1_1_0 | dropped by the owner, 2026-12-01\n";
 
     [AcceptedCase]
     public void a_gone_test_its_line_retires_lands_when_its_carrier_is_new_and_passes()
@@ -24,6 +25,22 @@ public class WhenALandingRetiresATest
         {
             $"retired: {Retired}, its promise carried by {Carrier}",
             $"1 passed at {Sha}; 1 pass now that did not",
+            $"no test that passed at {Sha} fails or is gone",
+        }));
+        Assert.That(read.ExitCode, Is.Zero);
+    }
+
+    [AcceptedCase]
+    public void a_gone_test_whose_line_names_the_owners_drop_lands_when_it_passed_before()
+    {
+        using var written = new WrittenFolder();
+
+        var read = Read(written, [(Kept, "Passed"), (Retired, "Passed")], [(Kept, "Passed")], DroppedLine);
+
+        Assert.That(read.Said, Is.EqualTo(new[]
+        {
+            $"retired: {Retired}, its promise dropped by the owner, 2026-12-01",
+            $"1 passed at {Sha}; 0 pass now that did not",
             $"no test that passed at {Sha} fails or is gone",
         }));
         Assert.That(read.ExitCode, Is.Zero);
@@ -56,6 +73,22 @@ public class WhenALandingRetiresATest
         {
             $"retired and still run: {Retired}",
             $"2 passed at {Sha}; 1 pass now that did not",
+            $"0 that passed at {Sha} fail now, 0 are gone and 1 retired lines are refused",
+        }));
+        Assert.That(read.ExitCode, Is.EqualTo(1));
+    }
+
+    [RefusedCase]
+    public void a_test_whose_line_names_the_owners_drop_and_that_still_runs_is_refused()
+    {
+        using var written = new WrittenFolder();
+
+        var read = Read(written, [(Kept, "Passed"), (Retired, "Passed")], [(Kept, "Passed"), (Retired, "Passed")], DroppedLine);
+
+        Assert.That(read.Said, Is.EqualTo(new[]
+        {
+            $"retired and still run: {Retired}",
+            $"2 passed at {Sha}; 0 pass now that did not",
             $"0 that passed at {Sha} fail now, 0 are gone and 1 retired lines are refused",
         }));
         Assert.That(read.ExitCode, Is.EqualTo(1));
@@ -103,7 +136,7 @@ public class WhenALandingRetiresATest
         var read = Read(written, [(Kept, "Passed"), (Retired, "Passed")], [(Kept, "Passed"), (Carrier, "Passed")], Retired + " | M1_F1.X1_1_0\n");
 
         Assert.That(read.Said, Is.Empty);
-        Assert.That(read.Errors, Does.EndWith($"is not '<class.method> | <promise constant> | <class.method that now carries it>': {Retired} | M1_F1.X1_1_0\n"));
+        Assert.That(read.Errors, Does.EndWith($"is not '<class.method> | <promise constant> | <class.method that now carries it>' or '<class.method> | <promise constant> | dropped by the owner, <yyyy-mm-dd>': {Retired} | M1_F1.X1_1_0\n"));
         Assert.That(read.ExitCode, Is.EqualTo(1));
     }
 

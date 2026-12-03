@@ -909,10 +909,6 @@ public static class Promises
         public const string M21_X1210_0 = "M21.F13 M21.X1210 0";
         public const string M21_X1211_0 = "M21.F13 M21.X1211 0";
         public const string M21_X1212_0 = "M21.F13 M21.X1212 0";
-        [Holds(RunGate.Settle)]
-        public const string M21_X1213_0 = "M21.F13 M21.X1213 0";
-        [Holds(RunGate.Settle)]
-        public const string M21_X1217_0 = "M21.F13 M21.X1217 0";
     }
 
     public static class M21_F14

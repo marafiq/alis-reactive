@@ -201,15 +201,6 @@ Each name is gate 2's; each door is the capability it carries.
   The optional `Text` and `GroupBy` properties name the item members whose JSON holds the list's labels and
   group headings (`@syncfusion/ej2-dropdowns/src/drop-down-base/drop-down-base-model.d.ts:15`, `:36`).
   M21.X1210–M21.X1212 exercise changing catalogues, grouping the services and clearing a provider before saving.
-  The box's `Query` is a nullable live EJ2 Query. With a DataManager selected by the query's `using` and an
-  adaptor that answers rows, `Query.Execute<TRow>()` waits for EJ2's Promise and reads its `result` as those rows
-  (M21.X1213, D5.3, D5.11, D17.5). The [pinned query probe](../probes/ej2-combo-box-query.mjs) records the
-  [settled row envelope](../probes/ej2-combo-box-query.json) from the remote UrlAdaptor.
-  A ComboBox configured with an EJ2 DataManager exposes that member through `ManagedDataSource` (M21.X1217).
-  Its `ExecuteQuery<TRow>(query)` accepts a typed source of a live EJ2 Query and waits for the manager's Promise.
-  The UrlAdaptor lane reads the returned array through `QueryResult<TRow>.Result`. The manager's callback form,
-  trailing callbacks, mutations, persistence and other adaptors have no typed ComboBox door in this lane.
-  The pinned [manager probe](../probes/ej2-combo-box-manager.mjs) records the [argument and settled result](../probes/ej2-combo-box-manager.json).
 - `M21.N14` kept: `FusionContextMenu`: `Open(top, left)` and `Close`; `BeforeItemRender`, `BeforeOpen`, `OnOpen`,
   `BeforeClose`, `OnClose` and `Select` and their payloads, `FusionContextMenu.BeforeOpenCloseMenuEventArgs` with
   `IsFocused` (optional, `isFocused`), which beforeClose holds (M21.X405); and the render helper

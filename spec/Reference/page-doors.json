@@ -1471,25 +1471,11 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
-  "M21.F13 M21.X1213 0": {
-    "modules": [],
-    "views": [
-      "/Care/AdmissionClinical/EquipmentAvailability.cshtml",
-      "/Care/AdmissionClinical/_EquipmentLayout.cshtml"
-    ]
-  },
   "M21.F13 M21.X1216 0": {
     "modules": [],
     "views": [
       "/Care/AdmissionClinical/CommunicationPreferences.cshtml",
       "/Shared/_FusionLayout.cshtml"
-    ]
-  },
-  "M21.F13 M21.X1217 0": {
-    "modules": [],
-    "views": [
-      "/Care/AdmissionClinical/SupplierDelivery.cshtml",
-      "/Care/AdmissionClinical/_SupplierLayout.cshtml"
     ]
   },
   "M21.F13 M21.X505 0": {

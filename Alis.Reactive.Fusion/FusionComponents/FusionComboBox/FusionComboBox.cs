@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Text.Json.Serialization;
 using Alis.Reactive.Declarations;
 using Alis.Reactive.InputsAndIds;
 using Alis.Reactive.ValuesAndSources;
@@ -34,13 +33,6 @@ public sealed class FusionComboBox<TValue> : FusionComponent, IInputComponent
 
     /// <summary>Gets the item field settings for the box.</summary>
     public FieldSettings Fields => LiveObject<FieldSettings>();
-
-    /// <summary>Gets the DataManager configured as this box's data source.</summary>
-    /// <remarks>Use this member on a box bound to a DataManager.</remarks>
-    public DataManager ManagedDataSource => LiveObject<DataManager>(name: "dataSource");
-
-    /// <summary>Gets the box's live query, which holds null until a query is configured.</summary>
-    public DataQuery Query => LiveObject<DataQuery>(nullable: true);
 
     /// <summary>Applies the changes written to the box's properties now.</summary>
     public void DataBind() => Method();
@@ -91,37 +83,6 @@ public sealed class FusionComboBox<TValue> : FusionComponent, IInputComponent
 
         /// <summary>Gets the name of the member the box groups its options by.</summary>
         public Property<string?> GroupBy => Property<string?>(optional: true);
-    }
-
-    /// <summary>The EJ2 DataManager that supplies this box's rows.</summary>
-    [Mirrors("@syncfusion/ej2-data", "DataManager")]
-    public sealed class DataManager : JsObject
-    {
-        /// <summary>Runs a live EJ2 Query against this manager and waits for its rows.</summary>
-        /// <param name="query">A source of the EJ2 Query to execute.</param>
-        /// <typeparam name="TRow">The type of each row returned by the query's adaptor.</typeparam>
-        /// <returns>The settled response for an adaptor that returns an array of rows.</returns>
-        public MethodResult<QueryResult<TRow>> ExecuteQuery<TRow>(TypedSource<DataQuery> query)
-            => MethodAsync<QueryResult<TRow>>([(Arg<DataQuery>)query]);
-    }
-
-    /// <summary>The EJ2 Query configured on this box.</summary>
-    [Mirrors("@syncfusion/ej2-data", "Query")]
-    public sealed class DataQuery : JsObject
-    {
-        /// <summary>Executes the query against its configured DataManager and waits for its rows.</summary>
-        /// <typeparam name="TRow">The type of each row returned by the query's adaptor.</typeparam>
-        /// <returns>The settled response for an adaptor that returns an array of rows.</returns>
-        public MethodResult<QueryResult<TRow>> Execute<TRow>() => MethodAsync<QueryResult<TRow>>();
-    }
-
-    /// <summary>The result of a configured query whose adaptor returns an array of rows.</summary>
-    /// <typeparam name="TRow">The type of each row.</typeparam>
-    public sealed class QueryResult<TRow>
-    {
-        /// <summary>Gets or sets the rows the query returned.</summary>
-        [JsonPropertyName("result")]
-        public required IReadOnlyList<TRow> Result { get; set; }
     }
 
     /// <summary>

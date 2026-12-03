@@ -56,19 +56,5 @@ elif case == "catalogue":
     for name in ("text", "groupBy"):
         assert vendor("class.FieldSettings", name)["optional"]
         declaration(root + ".FieldSettings", name, "Property", "optional: true")
-elif case == "promise":
-    assert vendor("$", "query")["defaultNull"]
-    declaration(root, "query", "LiveObject", "nullable: true")
-    assert vendor("class.DataQuery", "execute")["signatures"][0]["result"]["type"].startswith("Promise<")
-    declaration(root + ".DataQuery", "execute", "MethodAsync", "QueryResult<TRow>")
-    declaration(root + ".QueryResult<TRow>", "result", "JSON", "IReadOnlyList<TRow>")
-elif case == "manager":
-    assert "DataManager" in vendor("$", "dataSource")["value"]["type"]
-    declaration(root, "dataSource", "LiveObject", 'LiveObject<DataManager>(name: "dataSource")')
-    sig, = vendor("class.DataManager", "executeQuery")["signatures"]
-    assert sig["result"]["type"] == "Promise<Response>"
-    assert sig["parameters"][0]["name"] == "query"
-    assert not sig["parameters"][0]["optional"]
-    declaration(root + ".DataManager", "executeQuery", "MethodAsync", "TypedSource<DataQuery>")
 else:
     raise ValueError(f"Unknown calibration case: {case}")

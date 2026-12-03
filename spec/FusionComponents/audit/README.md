@@ -116,7 +116,7 @@ declarations used by the ComboBox examples. The source comparison checks the exp
 manifests. The browser suite exercises the examples on the rendered component.
 
 ```bash
-for example in payload search catalogue promise manager; do
+for example in payload search catalogue; do
   python3 spec/FusionComponents/audit/check-combo-box-onboarding.py .landing/FusionAudit/catalog.json "$example"
 done
 scripts/playwright.sh FusionComboBox
