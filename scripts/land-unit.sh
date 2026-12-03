@@ -25,7 +25,7 @@ for d in "${folders[@]}"; do
   [ -f "$d/paths.txt" ] && [ -f "$d/message.txt" ] || { echo "[$batch] $slice: no paths.txt or message.txt"; exit 1; }
   [ "$d" = "$P/.landing/$slice" ] || { echo "[$batch] $slice: a landing folder lives under its worktree's .landing"; exit 1; }
   python3 -I -B scripts/state.py --unit "$P" "$slice" || { echo "[$batch] $slice: not ready, as scripts/state.py reads it"; exit 1; }
-  while IFS= read -r path; do
+  while IFS= read -r path || [ -n "$path" ]; do
     [ -n "$path" ] || continue
     case "$path" in tests/Alis.Reactive.Conformance.World/Promises.g.cs|tests/Alis.Reactive.Conformance.World/Gates.g.cs) continue;; esac
     if [ ! -e "$P/$path" ]; then git rm -q -- "$path" || exit 1; continue; fi
