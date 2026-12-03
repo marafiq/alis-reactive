@@ -14,6 +14,7 @@ export interface ClassEntry {
   readonly doc: string;
   readonly probed: boolean;
   readonly only: readonly string[] | null;
+  readonly declaredBy: readonly string[];
   readonly doors: Door[];
 }
 
@@ -70,7 +71,7 @@ export function createContext(table: ContractTable, config: GenerateConfig, prob
     config,
     probe,
     rootId,
-    root: { name: config.slice, key: rootId, module: config.root.module, mirror: config.root.name, bare: config.root.name, doc: "", probed: false, only: null, doors: [] },
+    root: { name: config.slice, key: rootId, module: config.root.module, mirror: config.root.name, bare: config.root.name, doc: "", probed: false, only: null, declaredBy: [], doors: [] },
     classes: new Map(),
     queue: [],
     verdicts: [],
@@ -131,6 +132,7 @@ export function nested(context: Context, ref: string, only: readonly string[] | 
     doc: documentedOf(context.table, ref).text,
     probed: false,
     only,
+    declaredBy: [],
     doors: [],
   };
   context.classes.set(ref, entry);
@@ -138,11 +140,11 @@ export function nested(context: Context, ref: string, only: readonly string[] | 
   return entry.name;
 }
 
-export function synthetic(context: Context, mirror: string, candidates: readonly string[], module: string): string {
+export function synthetic(context: Context, mirror: string, candidates: readonly string[], module: string, declaredBy: readonly string[]): string {
   const key = module + "|" + mirror;
   const known = context.classes.get(key);
   if (known !== undefined) return known.name;
-  const entry: ClassEntry = { name: className(context, candidates), key, module, mirror, bare: mirror, doc: "", probed: true, only: null, doors: [] };
+  const entry: ClassEntry = { name: className(context, candidates), key, module, mirror, bare: mirror, doc: "", probed: true, only: null, declaredBy, doors: [] };
   context.classes.set(key, entry);
   context.queue.push(entry);
   return entry.name;

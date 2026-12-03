@@ -171,6 +171,31 @@ invariant("A payload member EJ2 types as a union keeps a door per branch when th
   );
 });
 
+invariant("A member the probe saw in a payload EJ2 types as a union of objects takes the object type a branch declares for it.", () => {
+  const result = gauge(
+    (t) => {
+      t.type("api:Preventable", "Preventable");
+      t.holds(t.member("api:Preventable", "cancel"), "read", "other", "", "boolean");
+      t.type("api:PopupArgs", "PopupArgs");
+      t.holds(t.member("api:PopupArgs", "popup", "property", { optional: true }), "read", "object", "api:Popup", "");
+      t.type("api:Popup", "Popup", "class");
+      t.holds(t.member("api:Popup", "zIndex"), "read", "other", "", "number");
+      const id = t.member("api:Gauge", "open", "property", { callable: true });
+      t.holds(id, "read", "function", "api:Fn");
+      const signature = t.signature(id);
+      t.holds(signature, "returns", "other", "", "void");
+      const args = t.parameter(signature, "args", 0);
+      t.holds(args, "value", "object", "api:Preventable", "", 0);
+      t.holds(args, "value", "object", "api:PopupArgs", "", 1);
+    },
+    "probe\t1\nobserved\topen\ntype\tapi\tGauge.open\nmember\tapi\tGauge.open\tpopup\tproperty\tfalse\tfalse\tfalse\tobject\ntype\tapi\tGauge.open.popup\nmember\tapi\tGauge.open.popup\tzIndex\tproperty\tfalse\tfalse\tfalse\tnumber",
+  );
+  assert.deepEqual(
+    lines(result).filter((line) => line.includes("Popup") || line.includes("ZIndex")),
+    ["public Popup Popup => LiveObject<Popup>();", "public Property<int> ZIndex => Property<int>();"],
+  );
+});
+
 invariant("A union of scalars with a string is written once per branch.", () => {
   const result = gauge((t) => {
     const id = t.member("api:Gauge", "width");

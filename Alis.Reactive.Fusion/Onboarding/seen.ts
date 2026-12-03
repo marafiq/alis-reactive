@@ -4,8 +4,8 @@ import { ELEMENT_MEMBERS, EVENT_MEMBERS } from "./ej2.ts";
 import { named, type CsType, type Door } from "./ir.ts";
 import { csName, identifier } from "./names.ts";
 import { nestedMirror } from "./record.ts";
-import { integer } from "./shapes.ts";
-import { typeId } from "./table.ts";
+import { integer, shape } from "./shapes.ts";
+import { holdsOf, membersOf, typeId } from "./table.ts";
 
 interface SeenMember {
   readonly name: string;
@@ -26,6 +26,17 @@ export function domEventMirror(context: Context, observed: string): string | nul
   const ids = context.table.names.get("lib.dom|" + event) ?? [];
   const [only] = ids;
   return nested(context, ids.length === 1 && only !== undefined ? only : typeId(context.table, "lib.dom", "Event"), EVENT_MEMBERS);
+}
+
+function declaredObject(context: Context, owner: ClassEntry, name: string): string | null {
+  for (const ref of owner.declaredBy) {
+    const member = membersOf(context.table, ref).find((candidate) => candidate.name === name);
+    if (member === undefined) continue;
+    const parts = shape(context.table, holdsOf(context.table, member.id, "read"), context.rootId).parts;
+    const [only] = parts;
+    if (parts.length === 1 && only?.kind === "object" && !only.items) return nested(context, only.ref, null);
+  }
+  return null;
 }
 
 export function declareSeen(context: Context, seen: SeenMember, owner: ClassEntry): readonly Door[] {
@@ -54,9 +65,11 @@ export function declareSeen(context: Context, seen: SeenMember, owner: ClassEntr
     case "elements":
       return live("LiveObjects", nested(context, typeId(context.table, "lib.dom", "HTMLElement"), ELEMENT_MEMBERS));
     case "object": {
+      const declared = declaredObject(context, owner, seen.name);
+      if (declared !== null) return live("LiveObject", declared);
       const mirror = nestedMirror(context.root.mirror, owner.mirror, seen.name);
       if (!context.probe.types.has(owner.module + "|" + mirror)) return skip(context, { kind: "skip", owner: owner.name, js: seen.name, reason: "undescribed" });
-      return live("LiveObject", synthetic(context, mirror, [owner.name + member.cs], owner.module));
+      return live("LiveObject", synthetic(context, mirror, [owner.name + member.cs], owner.module, []));
     }
   }
   const event = domEventMirror(context, seen.observed);

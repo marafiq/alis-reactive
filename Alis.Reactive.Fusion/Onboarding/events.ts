@@ -30,7 +30,8 @@ function payload(context: Context, holds: readonly TableHold[], mirror: string, 
   const [only] = found;
   if (found.length === 1 && only?.kind === "object") return nested(context, only.ref, null);
   const module = context.config.root.module;
-  return context.probe.types.has(module + "|" + mirror) ? synthetic(context, mirror, [wanted, wanted + "Object"], module) : null;
+  const declaredBy = found.flatMap((branch) => (branch.kind === "object" ? [branch.ref] : []));
+  return context.probe.types.has(module + "|" + mirror) ? synthetic(context, mirror, [wanted, wanted + "Object"], module, declaredBy) : null;
 }
 
 function positional(context: Context, member: TableMember, wanted: string, template: boolean): string | null {
@@ -45,7 +46,7 @@ function positional(context: Context, member: TableMember, wanted: string, templ
   const mirror = root.name + "." + member.name;
   const key = root.module + "|" + mirror;
   const known = context.classes.has(key);
-  const name = synthetic(context, mirror, [wanted, wanted + "Object"], root.module);
+  const name = synthetic(context, mirror, [wanted, wanted + "Object"], root.module, []);
   const entry = context.classes.get(key);
   if (known || entry === undefined) return name;
   for (const argument of kept) {
@@ -99,7 +100,7 @@ export function template(context: Context, member: TableMember, owner: ClassEntr
   const takesNull = context.probe.takesNull.has(root.module + "|" + root.name + "|" + member.name);
   const text = door(context, { kind: "WriteOnly", owner: owner.name, js: member.name, cs, doc, type: named("string", [], takesNull), rowGeneric: false, optional: member.optional });
   const args =
-    positional(context, member, cs + "Args", true) ?? (context.probe.types.has(root.module + "|" + mirror) ? synthetic(context, mirror, [cs + "Args", cs + "ArgsObject"], root.module) : null);
+    positional(context, member, cs + "Args", true) ?? (context.probe.types.has(root.module + "|" + mirror) ? synthetic(context, mirror, [cs + "Args", cs + "ArgsObject"], root.module, []) : null);
   if (args === null) return [...text, ...skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "neverCalled" })];
   return [...text, ...door(context, { kind: "Callback", owner: owner.name, js: member.name, cs: cs + "Callback", doc, payload: args, answer: named("string"), optional: member.optional })];
 }

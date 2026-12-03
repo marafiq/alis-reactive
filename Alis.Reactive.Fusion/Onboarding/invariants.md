@@ -36,6 +36,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A list EJ2 writes as text is a list of its type.
 - A union of two forms is a door for each, the second named by its form: Number, Boolean, Date, List, Element, Elements, Object or Objects.
 - A nested object is mirrored at any depth, each type once.
+- A member the probe saw in a payload EJ2 types as a union of objects takes the object type a branch declares for it.
 - A member the slice names under valueTyped holds the component's value type.
 - A record member whose EJ2 name is no C# identifier is left out, and a required one leaves its type no record.
 - A class takes its EJ2 type's name in PascalCase, and its Mirrors keeps EJ2's.
