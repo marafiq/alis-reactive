@@ -38,7 +38,9 @@ jobs:
         with:
           ref: ${{ env.CI_REVISION }}
       - uses: ./.github/actions/setup-toolchain
-      - name: Every check that needs no browser, but the spec's
+      - name: Install the pinned Chromium shell for NativeWeb catalog inspection
+        run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
+      - name: Repository checks and NativeWeb catalog drift
         run: scripts/check.sh --no-spec
 
   spec:

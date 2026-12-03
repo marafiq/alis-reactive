@@ -201,7 +201,7 @@ tests/
                                               its two case marks, and WrittenFolder holds the files a case writes
 spec/                                         the design source: BRIEF.md, REWRITE.md (this file), CLAUDE.md,
                                               NOTES.md, MISTAKES.md, STATE.json, history.tsv, Core/, Fluent/, api/, inventory/,
-                                              plants/, probes/, Reference/, tools/, one folder per module
+                                              plants/, probes/, Reference/, tools/, NativeWebComponents/, one folder per module
 ```
 
 Beside the tree the repository keeps `.claude/settings.json`, `.claude/hooks/protect-generated.mjs`, `.claude/hooks/refuse-known-traps.mjs`,
