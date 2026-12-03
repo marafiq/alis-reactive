@@ -1,21 +1,21 @@
 # Handoff
 
-Written at `date`: Thu Dec  3 02:57:51 EST 2026
+Written at `date`: Thu Dec  3 04:03:00 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 57, each in the notes block below
 note: closed 2026-11-25 | direction | the queue of this file | RowContainers | "1 seems more aligned, but make sure that : its follow-up RowContainers landed
-unit: landed (127): OnboardIR, DataManagerLeaves, BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NpmAudit, OnboardBatch1, OnboardBatch2, OnboardBatch3, OnboardBatch4, OnboardBatch5, OnboardingDecisions, OnboardSlices, OnboardingForms, OnboardingJudge, OnboardOwners, OnboardProbe, OnboardingRaise, OnboardTool, OnboardingTools, EventTrusted, OnboardUnion, OneDoor, Operators, QueueReach, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SkillChildModel, SkillModelInstance, SkillLicenseNotice, SkillStable, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
+unit: landed (128): OnboardIR, DataManagerLeaves, BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NpmAudit, OnboardBatch1, OnboardBatch2, OnboardBatch3, OnboardBatch4, OnboardBatch5, OnboardingDecisions, OnboardSlices, OnboardingForms, OnboardingJudge, OnboardOwners, OnboardProbe, OnboardingRaise, OnboardTool, OnboardingTools, EventTrusted, OnboardUnion, OnboardUploader, OneDoor, Operators, QueueReach, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SkillChildModel, SkillModelInstance, SkillLicenseNotice, SkillStable, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
 unit: unbriefed (23): SlicesViews, SlicesInputs, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
 unit: returned (6): FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
-unit: building (3): MoveInOwners, OnboardSlices, FusionSwitchLunaExperiment
+unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
 unit: ready (4): FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-lane: pushing at 1f261afcd on feature/rewrite
+lane: pushing at 6d281df37 on feature/rewrite
   leaves by: the last line `scripts/push.sh` prints
   exit line: "remote equals HEAD"
   goes to: lane: pushed
-ci: unread at 1f261afcd
+ci: unread at 6d281df37
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
@@ -25,19 +25,19 @@ file: over CLAUDE.md: holds 201 lines, its limit 200
   goes to: gone
 file: over .claude/rules/process.md: holds 154 lines, its limit 150
 file: over spec/CLAUDE.md: holds 2181 lines, its limit 150
-file: over HANDOFF.md: holds 165 lines, its limit 150
+file: over HANDOFF.md: holds 164 lines, its limit 150
 file: over tests/Alis.Reactive.Conformance.App/CLAUDE.md: holds 201 lines, its limit 150
 file: over tests/Alis.Reactive.Conformance.PlaywrightTests/CLAUDE.md: holds 237 lines, its limit 150
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: 1f261afcd Onboard the 23 Fusion slices that had no slice script: 50 of 51 generated
-- Full check: spec check at 1f261afcd: 40 of 40 checks pass
-- .work/last-run.txt: 20261203-024026-41986 1f261afcd
+- HEAD: 6d281df37 Onboard FusionUploader from its slice script: 51 of 51 Fusion slices generated
+- Full check: spec check at 6d281df37: 40 of 40 checks pass
+- .work/last-run.txt: 20261203-033910-73019 6d281df37
 
 ## Landed since the commit before the last spec: STATE commit
-1f261afcd Onboard the 23 Fusion slices that had no slice script: 50 of 51 generated
-55ffb1eef spec: STATE and handoff at 4d83a62e8
+6d281df37 Onboard FusionUploader from its slice script: 51 of 51 Fusion slices generated
+f3472e6c2 spec: STATE and handoff at 1f261afcd
 
 ## Open
 open: 9 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
@@ -143,21 +143,20 @@ and oldest-first dismissal. M23.X2 and X3 prove the confirmation text and locali
 
 ### Full Fusion onboarding
 
-Every Fusion slice but FusionUploader is generated by its slice script and the tool, `onboard-all.ts` under
-`Alis.Reactive.Fusion/Onboarding`: "50 of 51 slices onboarded, 1 without a slice script, 0 refused" at 1f261afcd, a
-second run changing no file, its landing 1164/1164 and the spec 40/40. A slice changes by its script and the tool,
+Every Fusion slice is generated by its slice script and the tool, `onboard-all.ts` under
+`Alis.Reactive.Fusion/Onboarding`: "51 of 51 slices onboarded, 0 without a slice script, 0 refused" at 6d281df37, a
+second run changing no file, its landing 1164/1164 and the spec 40/40. FusionUploader's one hand part,
+`FusionUploader.Input.cs`, holds the owner's exception of 2026-11-17 alone. A slice changes by its script and the tool,
 never by hand (the owner, 2026-12-02: "i want the skill to be the default").
 
 Open, in order:
-1. OnboardUploader: FusionUploader's input composes getFilesData with an event its own script raises (the owner's
-   exception of 2026-11-17); the held work is `.work/onboard-hold/uploader-hold`.
-2. OnboardMethodNulls: the probe calls each method EJ2 types as returning a scalar and reads a null it answers. The
+1. OnboardMethodNulls: the probe calls each method EJ2 types as returning a scalar and reads a null it answers. The
    DatePicker's currentView() answers undefined before its calendar renders, which its hand door typed string?.
-3. The gaps 1f261afcd names: Position's X and Y (string | number, no closed set), keyConfigs' keys, and
+2. The gaps 1f261afcd names: Position's X and Y (string | number, no closed set), keyConfigs' keys, and
    ModuleDeclaration's args (Object[] holding the component itself).
-4. WhenARefreshIsReplacedWhileItsRoutesRequestIsInFlight ("defaultHooks") failed once in a land's full run against
+3. WhenARefreshIsReplacedWhileItsRoutesRequestIsInFlight ("defaultHooks") failed once in a land's full run against
    5c344fdf3 and has passed in every full run since; its cause is unread.
-5. HANDOFF.md, CLAUDE.md and four more files are over their line limits, as `python3 scripts/state.py` lists them.
+4. HANDOFF.md, CLAUDE.md and four more files are over their line limits, as `python3 scripts/state.py` lists them.
 
 **5. Gaps named, not built:** an object held as a dictionary's value in a JSON body on MVC 5 (no probe of MVC 5's
 dictionary binding); `Console` false has no browser promise; the fresh MVC 5 app's net48 consumer fixture fails on this
