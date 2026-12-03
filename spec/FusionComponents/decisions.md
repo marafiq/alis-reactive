@@ -4,6 +4,10 @@ Module 21 of `spec/CLAUDE.md`, which names every decisions file. A new entry is 
 2026-12-02 or before stands word for word as `spec/CLAUDE.md` held it at 261fe87bc, in the order it had there; where
 one says "above", "below", "here", "this file" or "this section", it means that file as it stood then.
 
+- The owner, 2026-12-03 (verbatim in `spec/NOTES.md`): a member EJ2 types with no closed set keeps the door the
+  onboarding tool generates, and no enum is written for it by hand. Position's X and Y stay a string door and a number
+  door, since EJ2 types them string or number and lists no value; keyConfigs' keys stay strings, since EJ2's one list
+  of them is a protected member; ModuleDeclaration's args, an Object[] that holds the component itself, gets no door.
 - The owner, 2026-11-27 (verbatim in `spec/NOTES.md`), on the ward Grid: the unconditional Beds rule is checked when
   staff edit the cell. Zero shows the validator's message under Beds and a positive count saves (M21.X211).
 - The owner, 2026-11-09: "the synfusion TS is loose ... for event payload, hook up in the code with javascript in
