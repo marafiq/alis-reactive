@@ -4,7 +4,7 @@ export interface Refused {
   readonly reason: string;
 }
 
-export interface Onboarded {
+interface Onboarded {
   readonly kind: "onboarded";
   readonly slice: string;
   readonly summary: string;

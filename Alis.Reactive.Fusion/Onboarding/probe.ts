@@ -4,11 +4,10 @@ import type { Browser, Page } from "playwright-core";
 import { answeredKeys, fluentAnswers, fluentChecks, misstatedLiterals, returnedMembers, returnsProblems, takenNulls } from "./checks.ts";
 import type { Described } from "./describe.ts";
 import type { Probe, SliceConfig } from "./facts.ts";
-import { listened } from "./generate.mjs";
 import { launch, openPage, type PageSetup } from "./page.ts";
 import { recordRows, unraisedProblems, type Call, type Watched } from "./record.ts";
-import { scenesOf, type Scene } from "./scenes.ts";
-import { membersOf, typeId, type ContractTable } from "./table.mjs";
+import { listened, scenesOf, type Scene } from "./scenes.ts";
+import { membersOf, typeId, type ContractTable } from "./table.ts";
 
 interface WatchEntry extends Watched {
   readonly template: boolean;

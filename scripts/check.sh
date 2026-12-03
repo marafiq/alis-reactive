@@ -76,7 +76,7 @@ step "vitest over the runtime's and the adapter's pure tests"
 node node_modules/vitest/vitest.mjs run
 
 step "the onboarding tool's rules and every onboarded Fusion slice"
-node --test Alis.Reactive.Fusion/Onboarding/*.test.ts Alis.Reactive.Fusion/Onboarding/*.test.mjs
+node --test Alis.Reactive.Fusion/Onboarding/*.test.ts
 
 step "the browser bundle"
 node build.mjs

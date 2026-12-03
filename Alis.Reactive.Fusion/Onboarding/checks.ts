@@ -1,10 +1,10 @@
 import type { Page } from "playwright-core";
 import type { Literal, SliceConfig } from "./facts.ts";
-import { generate } from "./generate.mjs";
-import { CONSTRUCT } from "./rules.mjs";
-import { holdsOf, membersOf, parametersOf, signaturesOf, typeId, type ContractTable, type TableHold } from "./table.mjs";
+import { CONSTRUCT } from "./ej2.ts";
+import { generate } from "./generate.ts";
+import { holdsOf, membersOf, parametersOf, signaturesOf, typeId, type ContractTable, type TableHold } from "./table.ts";
 
-export interface FluentCheck {
+interface FluentCheck {
   readonly global: string;
   readonly samples: readonly unknown[];
   readonly method: readonly string[];

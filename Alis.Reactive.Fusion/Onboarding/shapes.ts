@@ -1,0 +1,229 @@
+import type { Context } from "./context.ts";
+import { INTEGERS, ROWS, SHARED } from "./ej2.ts";
+import { enumOf, enumOfType, type Naming } from "./enums.ts";
+import { named, sameType, type Branch, type CsType } from "./ir.ts";
+import { membersOf, type ContractTable, type TableHold } from "./table.ts";
+
+export type Part =
+  | { readonly kind: "self" | "weak" | "promise" | "template" | "shared"; readonly items: boolean }
+  | { readonly kind: "function" | "enum" | "element" | "domevent" | "object"; readonly ref: string; readonly items: boolean }
+  | { readonly kind: "scalar"; readonly text: "string" | "number" | "boolean" | "Date"; readonly items: boolean }
+  | { readonly kind: "literal" | "other"; readonly text: string; readonly items: boolean };
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const digits = "0123456789";
+const domTypes: ReadonlySet<string> = new Set(["Element", "SVGElement", "Node", "EventTarget", "ShadowRoot", "DocumentFragment"]);
+const weakTexts: ReadonlySet<string> = new Set(["any", "unknown", "Object", "object", "{}", "{ [key: string]: Object; }", "{ [key: string]: any; }", "{ [key: string]: unknown; }"]);
+const weakLists: ReadonlySet<string> = new Set(["{ [key: string]: Object; }[]", "{ [key: string]: any; }[]", "{ [key: string]: unknown; }[]"]);
+const integerWords = ["Index", "Indexes", "Count"];
+const listEnding = "[]";
+const templateEnding = "Template";
+
+function lettersOnly(text: string): boolean {
+  return text.length > 0 && Array.from(text).every((character) => letters.includes(character));
+}
+
+function isDom(name: string): boolean {
+  const html = name.startsWith("HTML") && name.endsWith("Element") && name.length >= "HTMLElement".length && Array.from(name.slice(4, -7)).every((character) => letters.includes(character));
+  return html || domTypes.has(name);
+}
+
+function isDomEvent(name: string): boolean {
+  return name === "DataTransfer" || (lettersOnly(name) && (name.endsWith("Event") || name.startsWith("Touch")));
+}
+
+function quoted(text: string): boolean {
+  const first = text.charAt(0);
+  return text.length >= 2 && (first === "\"" || first === "'") && text.endsWith(first);
+}
+
+function numberText(text: string): boolean {
+  const first = text.charAt(text.startsWith("-") ? 1 : 0);
+  return first.length === 1 && digits.includes(first);
+}
+
+function namedType(table: ContractTable, name: string, kinds: readonly string[]): string | undefined {
+  const ids = [...table.types.values()].filter((type) => kinds.includes(type.kind) && type.bare === name && !type.module.startsWith("lib.")).map((type) => type.id);
+  const [only] = ids;
+  return ids.length === 1 ? only : undefined;
+}
+
+function isElement(table: ContractTable, ref: string): boolean {
+  const names = new Set(membersOf(table, ref).map((member) => member.name));
+  return names.has("tagName") && names.has("getAttribute");
+}
+
+function listed(part: Part | null, items: boolean): Part | null {
+  return part === null ? null : { ...part, items };
+}
+
+function written(table: ContractTable, text: string, rootId: string): Part | null {
+  if (text === "void") return null;
+  if (text === "string" || text === "number" || text === "boolean") return { kind: "scalar", text, items: false };
+  if (quoted(text)) return { kind: "literal", text: text.slice(1, -1), items: false };
+  if (numberText(text)) return { kind: "scalar", text: "number", items: false };
+  if (text === "true" || text === "false") return { kind: "scalar", text: "boolean", items: false };
+  if (weakTexts.has(text)) return { kind: "weak", items: false };
+  if (weakLists.has(text)) return { kind: "weak", items: true };
+  const item = text.endsWith(listEnding) ? text.slice(0, -listEnding.length) : "";
+  const isList = lettersOnly(item);
+  if (isList && item === "Date") return { kind: "scalar", text: "Date", items: true };
+  const listedType = isList ? namedType(table, item, ["interface", "class", "alias"]) : undefined;
+  if (listedType !== undefined) return listed(part(table, { kind: "object", ref: listedType, text: "" }, rootId), true);
+  const [enumName = "", memberName = "", ...rest] = text.split(".");
+  const enumType = rest.length === 0 && lettersOnly(enumName) && lettersOnly(memberName) ? namedType(table, enumName, ["enum"]) : undefined;
+  if (enumType !== undefined) return { kind: "enum", ref: enumType, items: false };
+  return { kind: "other", text, items: false };
+}
+
+function declared(table: ContractTable, hold: TableHold, rootId: string): Part | null {
+  const items = hold.kind === "items";
+  if (hold.ref.length === 0) return listed(written(table, hold.text, rootId), items);
+  if (hold.ref === rootId) return { kind: "self", items };
+  const type = table.types.get(hold.ref);
+  const name = type?.bare ?? "";
+  const module = type?.module ?? "";
+  if (module.startsWith("lib.")) {
+    if (name === "Date") return { kind: "scalar", text: "Date", items };
+    if (name === "Promise" || name === "PromiseLike") return { kind: "promise", items };
+    if (name === "Object" || name === "{}") return { kind: "weak", items };
+    if (name === "Function") return { kind: "template", items };
+    if (isDom(name)) return { kind: "element", ref: hold.ref, items };
+    if (isDomEvent(name)) return { kind: "domevent", ref: hold.ref, items };
+    return { kind: "other", text: name, items };
+  }
+  if (name === "{}") {
+    const indexOnly = (table.members.get(hold.ref) ?? []).every((member) => member.name === "[index]");
+    return indexOnly ? { kind: "weak", items } : { kind: "other", text: "an object type EJ2 does not name, which the vendor contract cannot hold", items };
+  }
+  if (type !== undefined && SHARED.has(type.module + "|" + name)) return { kind: "shared", items };
+  if (type?.kind === "enum") return { kind: "enum", ref: hold.ref, items };
+  if (isElement(table, hold.ref)) return { kind: "element", ref: hold.ref, items };
+  if (type?.kind === "listed") return { kind: "other", text: type.text, items };
+  return { kind: "object", ref: hold.ref, items };
+}
+
+function part(table: ContractTable, hold: TableHold, rootId: string): Part | null {
+  switch (hold.kind) {
+    case "null":
+    case "undefined":
+      return null;
+    case "self":
+      return { kind: "self", items: false };
+    case "function":
+      return { kind: "function", ref: hold.ref, items: false };
+    case "other":
+      return written(table, hold.text, rootId);
+    case "object":
+    case "items":
+      return declared(table, hold, rootId);
+  }
+  return { kind: "other", text: hold.kind, items: false };
+}
+
+export function shape(table: ContractTable, holds: readonly TableHold[], rootId: string): { readonly nullable: boolean; readonly parts: readonly Part[] } {
+  const parts = holds.map((hold) => part(table, hold, rootId)).filter((value) => value !== null);
+  return { nullable: holds.some((hold) => hold.kind === "null" || hold.kind === "undefined"), parts };
+}
+
+export function integer(name: string): boolean {
+  if (INTEGERS.has(name)) return true;
+  return integerWords.some((word) => {
+    for (let at = name.indexOf(word); at >= 0; at = name.indexOf(word, at + 1)) {
+      const next = name.charAt(at + word.length);
+      if (next.length === 0 || upper.includes(next)) return true;
+    }
+    return false;
+  });
+}
+
+function sameBranch(left: Branch, right: Branch): boolean {
+  switch (left.kind) {
+    case "value":
+    case "values":
+    case "row":
+    case "rows":
+      return right.kind === left.kind && sameType(left.type, right.type);
+    case "object":
+    case "objects":
+    case "element":
+    case "elements":
+      return right.kind === left.kind && left.ref === right.ref;
+    case "other":
+      return right.kind === "other" && left.text === right.text;
+    case "weak":
+    case "self":
+    case "function":
+    case "promise":
+    case "template":
+      return right.kind === left.kind;
+  }
+}
+
+export function branches(context: Context, parts: readonly Part[], name: string, naming: Naming): readonly Branch[] {
+  const found: Branch[] = [];
+  const add = (branch: Branch): void => {
+    if (!found.some((other) => sameBranch(other, branch))) found.push(branch);
+  };
+  const list = (type: CsType, items: boolean): CsType => (items ? named("IReadOnlyList", [type]) : type);
+  const literals = parts.flatMap((p) => (p.kind === "literal" && !p.items ? [p.text] : []));
+  const strings = parts.some((p) => p.kind === "scalar" && p.text === "string" && !p.items);
+  if (literals.length > 1 && !strings) add({ kind: "value", type: enumOf(context, name, literals, naming) });
+  else if (literals.length > 0) add({ kind: "value", type: named("string") });
+  const listedLiterals = parts.flatMap((p) => (p.kind === "literal" && p.items ? [p.text] : []));
+  if (listedLiterals.length > 1 && !parts.some((p) => p.kind === "scalar" && p.text === "string" && p.items)) add({ kind: "values", type: list(enumOf(context, name, listedLiterals, naming), true) });
+  else if (listedLiterals.length > 0) add({ kind: "values", type: list(named("string"), true) });
+  for (const p of parts) {
+    switch (p.kind) {
+      case "literal":
+      case "shared":
+        break;
+      case "scalar": {
+        const scalar = p.text === "string" ? "string" : p.text === "boolean" ? "bool" : p.text === "Date" ? "DateTime" : integer(name) ? "int" : "double";
+        add({ kind: p.items ? "values" : "value", type: list(named(scalar), p.items) });
+        break;
+      }
+      case "enum":
+        add({ kind: p.items ? "values" : "value", type: list(enumOfType(context, p.ref), p.items) });
+        break;
+      case "object":
+        add({ kind: p.items ? "objects" : "object", ref: p.ref, domEvent: false });
+        break;
+      case "element":
+        add({ kind: p.items ? "elements" : "element", ref: p.ref });
+        break;
+      case "domevent":
+        add({ kind: p.items ? "objects" : "object", ref: p.ref, domEvent: true });
+        break;
+      case "weak":
+        if (ROWS.has(name)) {
+          const rows = p.items || name === "records" || name === "dataSource";
+          add(rows ? { kind: "rows", type: list(named("TRow"), true) } : { kind: "row", type: named("TRow") });
+        } else add({ kind: "weak" });
+        break;
+      case "other":
+        add({ kind: "other", text: p.text });
+        break;
+      case "self":
+      case "function":
+      case "promise":
+      case "template":
+        add({ kind: p.kind });
+        break;
+    }
+  }
+  return found;
+}
+
+export function isTemplate(parts: readonly Part[], name: string): boolean {
+  return parts.some((p) => p.kind === "template") && (name.endsWith(templateEnding) || parts.some((p) => p.kind === "scalar" && p.text === "string"));
+}
+
+export function untypedFunction(parts: readonly Part[], name: string): boolean {
+  return parts.some((p) => p.kind === "template") && !isTemplate(parts, name);
+}
+
+export function sharedOnly(parts: readonly Part[]): boolean {
+  return parts.length > 0 && parts.every((p) => p.kind === "shared");
+}

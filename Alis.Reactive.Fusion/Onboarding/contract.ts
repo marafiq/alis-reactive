@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fusion, repository, work } from "./repository.ts";
-import { parseTable, type ContractTable } from "./table.mjs";
+import { parseTable, type ContractTable } from "./table.ts";
 
 const script = path.join(repository, "Alis.Reactive.Analyzers", "Vendors", "vendor-contract.mjs");
 const tsconfig = path.join(fusion, "vendor-contract.tsconfig.json");

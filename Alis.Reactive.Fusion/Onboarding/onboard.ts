@@ -3,17 +3,17 @@ import path from "node:path";
 import { buildFusion } from "./build.ts";
 import { contractTable } from "./contract.ts";
 import { writeDeclaration } from "./declaration-file.ts";
-import { sliceOf, type Slice, type SliceConfig, type SliceFacts } from "./facts.ts";
-import { generate } from "./generate.mjs";
+import { coverage, declaration } from "./emit.ts";
+import { sliceOf, type Slice, type SliceFacts } from "./facts.ts";
+import { generate } from "./generate.ts";
 import { readRecord } from "./record.ts";
 import { probeSlice } from "./probe.ts";
 import { publishPublicApi } from "./publicapi.ts";
-import { coverage, render } from "./render.mjs";
-import type { ContractTable } from "./table.mjs";
 import { exitCode, lines, placeBuildErrors, type Census, type Outcome, type Placed } from "./report.ts";
+import type { ContractTable } from "./table.ts";
 import { takeOffUnenforced } from "./unenforced.ts";
 
-export type Mode = "probe" | "records";
+type Mode = "probe" | "records";
 
 export interface Script {
   readonly script: string;
@@ -27,15 +27,15 @@ export function modeOf(args: readonly string[]): Mode {
 }
 
 async function onboardSlice(slice: Slice, mode: Mode, model: ContractTable): Promise<Outcome> {
-  const config: SliceConfig = { ...slice.facts, slice: slice.name };
+  const config = slice.config;
   const record = path.join(slice.folder, slice.name + ".probe.tsv");
   try {
     if (mode === "probe") await probeSlice(config, slice.folder, model);
     if (!existsSync(record)) return { kind: "refused", slice: slice.name, reason: "it has no record; run its slice script to probe it" };
     const result = generate(model, config, readRecord(readFileSync(record, "utf8")));
-    writeDeclaration(slice, render(result, config), coverage(result));
-    const doors = result.coverage.filter((row) => row[2] === "door").length;
-    const skipped = result.coverage.filter((row) => row[2] === "skip").length;
+    writeDeclaration(slice, declaration(result), coverage(result));
+    const doors = result.verdicts.filter((verdict) => verdict.kind !== "skip").length;
+    const skipped = result.verdicts.filter((verdict) => verdict.kind === "skip").length;
     return {
       kind: "onboarded",
       slice: slice.name,

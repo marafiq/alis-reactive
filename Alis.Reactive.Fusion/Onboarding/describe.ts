@@ -8,7 +8,7 @@ export interface Described {
   readonly members?: Readonly<Record<string, Described>>;
 }
 
-export interface Notice {
+interface Notice {
   readonly tagName: string;
   readonly style: { readonly zIndex: string };
   readonly attributes: { readonly length: number };

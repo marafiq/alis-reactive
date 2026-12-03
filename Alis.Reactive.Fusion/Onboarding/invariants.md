@@ -1,6 +1,6 @@
 # The onboarding invariants
 
-Each line below the title is the name of the test in `scripts/generate.test.mjs` that holds it, and that file's last test fails
+Each line below the title is the name of the test in `generate.test.ts` that holds it, and that file's last test fails
 when a line here and a test there differ. The lines under the last heading are held by a run, named beside them.
 
 ## Which members get a door?
@@ -87,7 +87,7 @@ when a line here and a test there differ. The lines under the last heading are h
 
 ## What does a probe run hold?
 
-- Every onboarded slice is what the generator writes from its committed probe: `scripts/slices.test.mjs`.
+- Every onboarded slice is what the generator writes from its committed probe: `slices.test.ts`.
 - Two runs of the probe write the same file: probe the slice twice and compare the files.
 - Void events share one page, and a gesture with its own options or modules runs on a page of its own; a template, or a callback that answers a value, is probed alone, page by page, until it is called.
 - The seeded rows are the page's `dataSource`, or its `result` where the page binds one page of rows.

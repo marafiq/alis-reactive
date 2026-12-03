@@ -19,7 +19,7 @@ function withoutModifiers(line: string): string {
   return modifier === undefined ? line : withoutModifiers(line.slice(modifier.length));
 }
 
-export function typeOfLine(line: string): string {
+function typeOfLine(line: string): string {
   const symbol = withoutModifiers(line);
   if (!symbol.startsWith(namespace)) return "";
   const tail = symbol.slice(namespace.length);

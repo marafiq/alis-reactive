@@ -1,4 +1,8 @@
+import { PLUMBING } from "./ej2.ts";
 import type { Gesture, SliceConfig } from "./facts.ts";
+import type { Target } from "./record.ts";
+import { isTemplate, shape } from "./shapes.ts";
+import { documentedOf, holdsOf, membersOf, parametersOf, signaturesOf, typeId, type ContractTable, type TableMember } from "./table.ts";
 
 export interface Scene {
   readonly options: Readonly<Record<string, unknown>>;
@@ -7,6 +11,38 @@ export interface Scene {
   readonly reads: boolean;
   readonly empty: boolean;
   readonly clear: boolean;
+}
+
+interface Listened {
+  readonly member: TableMember;
+  readonly target: Target;
+}
+
+function payloadTarget(table: ContractTable, config: SliceConfig, member: TableMember, rootId: string): Target {
+  const [signature] = signaturesOf(table, member.id);
+  const [first] = signature === undefined ? [] : parametersOf(table, signature.id);
+  const parts = first === undefined ? [] : shape(table, holdsOf(table, first.id, "value"), rootId).parts;
+  const [only] = parts;
+  const object = parts.length === 1 && only?.kind === "object" && !only.items ? table.types.get(only.ref) : undefined;
+  return object === undefined ? { module: config.root.module, mirror: config.root.name + "." + member.name, named: false } : { module: object.module, mirror: object.name, named: true };
+}
+
+function answers(table: ContractTable, member: TableMember): boolean {
+  const [signature] = signaturesOf(table, member.id);
+  return signature !== undefined && holdsOf(table, signature.id, "returns").some((hold) => hold.text !== "void" && hold.text !== "undefined");
+}
+
+export function listened(table: ContractTable, config: SliceConfig): { readonly events: readonly (Listened & { readonly answers: boolean })[]; readonly templates: readonly Listened[] } {
+  const rootId = typeId(table, config.root.module, config.root.name);
+  const events: (Listened & { readonly answers: boolean })[] = [];
+  const templates: Listened[] = [];
+  for (const member of membersOf(table, rootId)) {
+    if (member.kind === "method" || PLUMBING.has(member.name) || documentedOf(table, member.id).hidden) continue;
+    const parts = shape(table, holdsOf(table, member.id, member.kind === "writeonly" ? "write" : "read"), rootId).parts;
+    if (isTemplate(parts, member.name)) templates.push({ member, target: { module: config.root.module, mirror: config.root.name + "." + member.name, named: false } });
+    else if (parts.some((p) => p.kind === "function")) events.push({ member, target: payloadTarget(table, config, member, rootId), answers: answers(table, member) });
+  }
+  return { events, templates };
 }
 
 export function scenesOf(config: SliceConfig, watched: readonly string[], inputWritesNull: boolean): readonly Scene[] {

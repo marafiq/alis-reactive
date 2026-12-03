@@ -16,7 +16,7 @@ declare global {
   }
 }
 
-export interface Watching {
+interface Watching {
   readonly name: string;
   readonly template: boolean;
 }
@@ -30,7 +30,7 @@ export interface PageSetup {
   readonly watching: readonly Watching[];
 }
 
-export interface ProbePage {
+interface ProbePage {
   readonly page: Page;
   readonly settle: () => Promise<void>;
 }

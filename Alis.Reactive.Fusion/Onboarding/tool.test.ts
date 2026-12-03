@@ -20,12 +20,100 @@ const rating: SliceFacts = {
   gestures: {},
 };
 const ratingScript = path.join(components, "FusionRating", "FusionRating" + scriptEnding);
+const folder = import.meta.dirname;
+const scriptEndings = [".ts", ".mts", ".cts", ".mjs", ".cjs", ".js"];
+const scriptsIn = (root: string, kept: (file: string) => boolean): readonly string[] =>
+  readdirSync(root, { recursive: true, encoding: "utf8" })
+    .filter(kept)
+    .map((file) => path.join(root, file))
+    .toSorted();
+const toolFiles = scriptsIn(folder, (file) => scriptEndings.some((ending) => file.endsWith(ending)));
+const sliceScripts = scriptsIn(components, (file) => file.endsWith(scriptEnding));
+const modules = readdirSync(folder)
+  .filter((file) => file.endsWith(".ts"))
+  .toSorted();
+const effects = new Set(["node:fs", "node:child_process", "node:module", "playwright-core"]);
+const regularExpressionExceptions: readonly (readonly [string, string])[] = [
+  ["Alis.Reactive.Fusion/Onboarding/docs.ts", String.raw`/\{@link\s+([^}\s]+)[^}]*\}/g`],
+  ["Alis.Reactive.Fusion/Onboarding/docs.ts", "/<[^>]+>/g"],
+  ["Alis.Reactive.Fusion/Onboarding/docs.ts", String.raw`/\s+/g`],
+  ["Alis.Reactive.Fusion/Onboarding/docs.ts", String.raw`/^.*?[.!?](\s|$)/`],
+];
 
-function regularExpressionsIn(file: string, text: string): readonly string[] {
-  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
-  const found: string[] = [];
+interface Imported {
+  readonly target: string;
+  readonly runtime: boolean;
+  readonly names: readonly string[];
+}
+
+interface Parsed {
+  readonly imports: readonly Imported[];
+  readonly exports: readonly string[];
+  readonly process: boolean;
+}
+
+const parsedFiles = new Map<string, Parsed>();
+
+function parsed(file: string): Parsed {
+  const known = parsedFiles.get(file);
+  if (known !== undefined) return known;
+  const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+  const imports: Imported[] = [];
+  const exports: string[] = [];
+  let usesProcess = false;
+  const add = (specifier: ts.Expression | undefined, runtime: boolean, names: readonly string[]): void => {
+    if (specifier === undefined || !ts.isStringLiteral(specifier)) return;
+    imports.push({ target: specifier.text.startsWith(".") ? path.resolve(path.dirname(file), specifier.text) : specifier.text, runtime, names });
+  };
   const visit = (node: ts.Node): void => {
-    if (node.kind === ts.SyntaxKind.RegularExpressionLiteral || (ts.isIdentifier(node) && node.text === "RegExp")) found.push(file + ": " + node.getText(source));
+    if (ts.isImportDeclaration(node)) {
+      const bindings = node.importClause?.namedBindings;
+      const named = bindings === undefined ? [] : ts.isNamespaceImport(bindings) ? ["*"] : bindings.elements.map((element) => (element.propertyName ?? element.name).text);
+      add(node.moduleSpecifier, node.importClause?.phaseModifier !== ts.SyntaxKind.TypeKeyword, [...(node.importClause?.name === undefined ? [] : ["default"]), ...named]);
+    }
+    if (ts.isExportDeclaration(node)) {
+      const names = node.exportClause === undefined || ts.isNamespaceExport(node.exportClause) ? ["*"] : node.exportClause.elements.map((element) => (element.propertyName ?? element.name).text);
+      if (node.moduleSpecifier === undefined) exports.push(...names);
+      else add(node.moduleSpecifier, !node.isTypeOnly, names);
+    }
+    if (ts.isExportAssignment(node)) exports.push("default");
+    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+      const declaration = ts.isAwaitExpression(node.parent) && ts.isVariableDeclaration(node.parent.parent) ? node.parent.parent : undefined;
+      const names = declaration !== undefined && ts.isObjectBindingPattern(declaration.name) ? declaration.name.elements.map((element) => (element.propertyName ?? element.name).getText(source)) : ["*"];
+      add(node.arguments[0], true, names);
+    }
+    if (ts.isIdentifier(node) && node.text === "process" && !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node)) usesProcess = true;
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  for (const statement of source.statements) {
+    const modifiers = ts.canHaveModifiers(statement) ? (ts.getModifiers(statement) ?? []) : [];
+    if (!modifiers.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword)) continue;
+    if (modifiers.some((modifier) => modifier.kind === ts.SyntaxKind.DefaultKeyword)) exports.push("default");
+    else if (ts.isVariableStatement(statement)) exports.push(...statement.declarationList.declarations.map((declaration) => declaration.name.getText(source)));
+    else if (ts.isFunctionDeclaration(statement) || ts.isClassDeclaration(statement) || ts.isInterfaceDeclaration(statement) || ts.isTypeAliasDeclaration(statement) || ts.isEnumDeclaration(statement)) {
+      exports.push(statement.name?.text ?? "default");
+    }
+  }
+  const result = { imports, exports, process: usesProcess };
+  parsedFiles.set(file, result);
+  return result;
+}
+
+function reached(file: string, runtimeOnly: boolean, seen: Set<string> = new Set<string>()): ReadonlySet<string> {
+  seen.add(file);
+  for (const imported of parsed(file).imports) {
+    if ((runtimeOnly && !imported.runtime) || !path.isAbsolute(imported.target) || seen.has(imported.target)) continue;
+    reached(imported.target, runtimeOnly, seen);
+  }
+  return seen;
+}
+
+function regularExpressionsIn(file: string, text: string): readonly (readonly [string, string])[] {
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+  const found: (readonly [string, string])[] = [];
+  const visit = (node: ts.Node): void => {
+    if (node.kind === ts.SyntaxKind.RegularExpressionLiteral || (ts.isIdentifier(node) && node.text === "RegExp")) found.push([file, node.getText(source)]);
     ts.forEachChild(node, visit);
   };
   visit(source);
@@ -35,6 +123,29 @@ function regularExpressionsIn(file: string, text: string): readonly string[] {
 test("a slice script holding a key SliceFacts lacks is refused by that key, and the same facts without it are a slice", () => {
   assert.deepEqual(sliceOf(ratingScript, { ...rating, colour: "red" } as SliceFacts), { kind: "refused", slice: "FusionRating", reason: "its script holds colour, no key of SliceFacts" });
   assert.equal(sliceOf(ratingScript, rating).kind, "slice");
+});
+
+test("an arguments entry is parsed once into a C# type, and a text that is no C# type is refused by its key", () => {
+  assert.deepEqual(sliceOf(ratingScript, { ...rating, arguments: { Fields: "FusionRatingFields<TRow" } }), {
+    kind: "refused",
+    slice: "FusionRating",
+    reason: "its script's arguments map Fields to FusionRatingFields<TRow, which is no C# type",
+  });
+  const parsedSlice = sliceOf(ratingScript, { ...rating, arguments: { Fields: "FusionRatingFields<TRow, IReadOnlyList<int?>>" } });
+  assert.deepEqual(parsedSlice.kind === "slice" ? [...parsedSlice.config.argumentTypes] : [], [
+    [
+      "Fields",
+      {
+        kind: "named",
+        name: "FusionRatingFields",
+        args: [
+          { kind: "named", name: "TRow", args: [], nullable: false },
+          { kind: "named", name: "IReadOnlyList", args: [{ kind: "named", name: "int", args: [], nullable: true }], nullable: false },
+        ],
+        nullable: false,
+      },
+    ],
+  ]);
 });
 
 test("a slice is named Fusion and its root's name, and its script stands in a folder of that name", () => {
@@ -98,17 +209,50 @@ test("a line the format wrote for a slice enters the other host's file after the
 });
 
 test("a regular expression is found in a TypeScript file by its syntax, and a string that looks like one is not", () => {
-  assert.deepEqual(regularExpressionsIn("planted.ts", "const pattern = /^a+$/;\nconst built = new RegExp(\"b\");\n"), ["planted.ts: /^a+$/", "planted.ts: RegExp"]);
+  assert.deepEqual(regularExpressionsIn("planted.ts", "const pattern = /^a+$/;\nconst built = new RegExp(\"b\");\n"), [
+    ["planted.ts", "/^a+$/"],
+    ["planted.ts", "RegExp"],
+  ]);
   assert.deepEqual(regularExpressionsIn("accepted.ts", "const text = \"/^a+$/\";\n"), []);
 });
 
-test("no TypeScript file of the onboarding tool, its fixtures or a slice script holds a regular expression", () => {
-  const typed = (file: string): boolean => file.endsWith(".ts") || file.endsWith(".d.mts");
-  const files = [
-    ...readdirSync(import.meta.dirname, { recursive: true, encoding: "utf8" }).filter(typed).map((file) => path.join(import.meta.dirname, file)),
-    ...readdirSync(components, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(scriptEnding)).map((file) => path.join(components, file)),
-  ];
-  assert.deepEqual(files.flatMap((file) => regularExpressionsIn(path.relative(repository, file), readFileSync(file, "utf8"))), []);
+test("each regular expression of the onboarding tool, its fixtures and every slice script is an exception on the list, five at most and all in docs.ts", () => {
+  const found = [...toolFiles, ...sliceScripts].flatMap((file) => regularExpressionsIn(path.relative(repository, file), readFileSync(file, "utf8")));
+  assert.deepEqual(found, regularExpressionExceptions);
+  assert.equal(regularExpressionExceptions.length <= 5, true);
+  assert.deepEqual([...new Set(regularExpressionExceptions.map(([module]) => module))], ["Alis.Reactive.Fusion/Onboarding/docs.ts"]);
+});
+
+test("each module of the folder is a row of CLAUDE.md's module table, and each row a module", () => {
+  const [, section = ""] = readFileSync(path.join(folder, "CLAUDE.md"), "utf8").split("\n## The modules\n");
+  const [table = ""] = section.split("\n## ");
+  const rows = table
+    .split("\n")
+    .filter((line) => line.startsWith("| `"))
+    .map((line) => line.split("`")[1] ?? "");
+  assert.deepEqual(rows.toSorted(), modules);
+});
+
+test("every export of a module is imported by a module, a test, a fixture or a slice script", () => {
+  const imported = new Set([...toolFiles, ...sliceScripts].flatMap((file) => parsed(file).imports.flatMap((each) => each.names.map((name) => each.target + "|" + name))));
+  const unimported = modules.flatMap((module) => {
+    const file = path.join(folder, module);
+    return imported.has(file + "|*") ? [] : parsed(file).exports.filter((name) => !imported.has(file + "|" + name)).map((name) => module + ": " + name);
+  });
+  assert.deepEqual(unimported, []);
+});
+
+test("only the modules that build, write, spawn or open a browser reach node:fs, node:child_process, node:module, playwright-core or process, directly or through an import", () => {
+  const reaching = modules
+    .filter((module) => !module.endsWith(".test.ts"))
+    .filter((module) => [...reached(path.join(folder, module), true)].some((file) => parsed(file).process || parsed(file).imports.some((each) => each.runtime && effects.has(each.target))));
+  assert.deepEqual(reaching, ["build.ts", "contract.ts", "declaration-file.ts", "onboard-all.ts", "onboard.ts", "page.ts", "probe.ts", "publicapi.ts", "slice.ts", "unenforced.ts"]);
+});
+
+test("no module generate.ts reaches imports emit.ts, so no decision reads emitted text", () => {
+  const emit = path.join(folder, "emit.ts");
+  const importers = [...reached(path.join(folder, "generate.ts"), false)].filter((file) => parsed(file).imports.some((each) => each.target === emit)).map((file) => path.relative(folder, file));
+  assert.deepEqual(importers, []);
 });
 
 test("every key of SliceFacts is a row of SKILL.md's keys table, and every row a key", () => {

@@ -27,7 +27,7 @@ export interface RecordInput {
   readonly fluent: readonly (readonly string[])[];
 }
 
-export interface RecordMember {
+interface RecordMember {
   readonly name: string;
   readonly kind: string;
   readonly optional: boolean;
@@ -36,7 +36,7 @@ export interface RecordMember {
   readonly observed: string;
 }
 
-export interface RecordArgument {
+interface RecordArgument {
   readonly position: number;
   readonly observed: string;
   readonly readsNull: boolean;
