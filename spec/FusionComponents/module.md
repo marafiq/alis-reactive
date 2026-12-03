@@ -300,7 +300,7 @@ Each name is gate 2's; each door is the capability it carries.
   `:931`, `:964`, `:978`).
 - `M21.N22` kept: `FusionUploader`, Fusion and EJ2's class name
   (`@syncfusion/ej2-inputs/src/uploader/uploader.d.ts:483`), which both lines' `FusionFileUpload` is renamed to (the
-  owner, 2026-11-09): `GetFilesData` in place of the private `filesData` (M21.X707), `Files` (M21.D701), `ClearAll`,
+  owner, 2026-11-09): `GetFilesData` in place of the private `filesData` (M21.X707), `ChosenFiles` (M21.D701), `ClearAll`,
   `Selected` and the framework's `FilesChanged`, with `IInputComponent.Input` committed by `FilesChanged` (M7.N3); the
   payloads `FusionUploader.SelectedEventArgs` (`FilesData`, `Cancel`, `probe:ej2-payload-uploader-selected`) and
   `FusionUploader.FilesChangedEventArgs` (`FilesData`), with no `FilesCount` or `IsInteracted` (M21.X708); the item

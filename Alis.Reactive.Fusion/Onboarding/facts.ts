@@ -41,6 +41,8 @@ export interface SliceFacts {
   readonly returns?: Readonly<Record<string, string>>;
   readonly fixed?: Readonly<Record<string, string>>;
   readonly literals?: Readonly<Record<string, Literal>>;
+  readonly files?: readonly string[];
+  readonly handPart?: string;
 }
 
 export type SliceConfig = SliceFacts & { readonly slice: string; readonly argumentTypes: ReadonlyMap<string, CsType> };
@@ -56,6 +58,8 @@ export interface GenerateConfig {
   readonly returns?: Readonly<Record<string, string>>;
   readonly fixed?: Readonly<Record<string, string>>;
   readonly literals?: Readonly<Record<string, Literal>>;
+  readonly files?: readonly string[];
+  readonly handPart?: string;
 }
 
 export interface Slice {
@@ -82,6 +86,8 @@ const keys: { readonly [Key in keyof SliceFacts]-?: true } = {
   returns: true,
   fixed: true,
   literals: true,
+  files: true,
+  handPart: true,
 };
 
 export const factKeys: readonly string[] = Object.keys(keys);

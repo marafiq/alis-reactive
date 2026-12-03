@@ -1,6 +1,6 @@
 import { door, nested, skip, synthetic, type ClassEntry, type Context } from "./context.ts";
 import { xml } from "./docs.ts";
-import { ELEMENT_MEMBERS, EVENT_MEMBERS } from "./ej2.ts";
+import { BROWSER_FILE, ELEMENT_MEMBERS, EVENT_MEMBERS } from "./ej2.ts";
 import { named, type CsType, type Door } from "./ir.ts";
 import { csName, identifier } from "./names.ts";
 import { nestedMirror } from "./record.ts";
@@ -64,6 +64,8 @@ export function declareSeen(context: Context, seen: SeenMember, owner: ClassEntr
       return live("LiveObject", nested(context, typeId(context.table, "lib.dom", "HTMLElement"), ELEMENT_MEMBERS));
     case "elements":
       return live("LiveObjects", nested(context, typeId(context.table, "lib.dom", "HTMLElement"), ELEMENT_MEMBERS));
+    case "file":
+      return live("LiveObject", BROWSER_FILE);
     case "object": {
       const declared = declaredObject(context, owner, seen.name);
       if (declared !== null) return live("LiveObject", declared);

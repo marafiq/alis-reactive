@@ -172,6 +172,11 @@ export function readRecord(text: string): ProbeRecord {
   return record;
 }
 
+export function filesProblems(rows: readonly string[], files: readonly string[]): readonly string[] {
+  const held = rows.map((row) => row.split("\t")).flatMap((cells) => (cells[0] === "member" && cells[8] === "file" ? [cells[3]] : []));
+  return files.filter((name) => !held.includes(name)).map((name) => name + " held no File the probe saw, so files cannot name it");
+}
+
 export function unraisedProblems(watched: readonly string[], seen: readonly string[], reasons: Readonly<Record<string, string>>): readonly string[] {
   const unraised = watched.filter((name) => !seen.includes(name));
   return [

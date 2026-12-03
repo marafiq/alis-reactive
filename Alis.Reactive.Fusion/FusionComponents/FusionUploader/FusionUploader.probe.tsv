@@ -1,0 +1,230 @@
+probe	1
+observed	actionComplete
+argument	actionComplete	0	object	false
+observed	beforeRemove
+argument	beforeRemove	0	object	false
+observed	beforeUpload
+argument	beforeUpload	0	object	false
+unraised	canceling
+observed	change
+argument	change	0	object	false
+observed	chunkFailure
+argument	chunkFailure	0	object	false
+observed	chunkSuccess
+argument	chunkSuccess	0	object	false
+observed	chunkUploading
+argument	chunkUploading	0	object	false
+observed	clearing
+argument	clearing	0	object	false
+observed	failure
+argument	failure	0	object	false
+observed	fileListRendering
+argument	fileListRendering	0	object	false
+unraised	pausing
+unraised	progress
+observed	removing
+argument	removing	0	object	false
+observed	rendering
+argument	rendering	0	object	false
+unraised	resuming
+observed	selected
+argument	selected	0	object	false
+observed	success
+argument	success	0	object	false
+observed	uploading
+argument	uploading	0	object	false
+observed	template
+argument	template	0	object	false
+argument	template	1	object	false
+argument	template	2	string	false
+argument	template	3	element	false
+member	@syncfusion/ej2-inputs	ActionCompleteEventArgs	fileData	property	false	false	false	array
+member	@syncfusion/ej2-inputs	ActionCompleteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	BeforeRemoveEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	BeforeRemoveEventArgs	currentRequest	property	false	true	false	null
+member	@syncfusion/ej2-inputs	BeforeRemoveEventArgs	customFormData	property	false	false	false	array
+member	@syncfusion/ej2-inputs	BeforeRemoveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	currentRequest	property	false	true	false	null
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	customFormData	property	false	false	false	array
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-inputs	Uploader.change
+member	@syncfusion/ej2-inputs	Uploader.change	file	property	true	false	false	array
+member	@syncfusion/ej2-inputs	Uploader.change	files	property	true	false	false	array
+member	@syncfusion/ej2-inputs	Uploader.change	name	property	false	false	false	string
+type	@syncfusion/ej2-inputs	Uploader.chunkFailure
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure	chunkIndex	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure	chunkSize	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure	event	property	false	false	false	event:ProgressEvent
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure	file	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.chunkFailure.file
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure.file	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure.file	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure.file	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure.file	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure.file	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure.file	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure.file	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure.file	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.chunkFailure.file.validationMessages
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure	response	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.chunkFailure.response
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure.response	headers	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure.response	readyState	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure.response	statusCode	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure.response	statusText	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure.response	withCredentials	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	Uploader.chunkFailure	totalChunk	property	false	false	false	number
+type	@syncfusion/ej2-inputs	Uploader.chunkSuccess
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess	chunkIndex	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess	chunkSize	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess	event	property	false	false	false	event:ProgressEvent
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess	file	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.chunkSuccess.file
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess.file	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess.file	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess.file	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess.file	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess.file	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess.file	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess.file	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess.file	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.chunkSuccess.file.validationMessages
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess	response	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.chunkSuccess.response
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess.response	headers	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess.response	readyState	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess.response	statusCode	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess.response	statusText	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess.response	withCredentials	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	Uploader.chunkSuccess	totalChunk	property	false	false	false	number
+member	@syncfusion/ej2-inputs	UploadingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	UploadingEventArgs	chunkSize	property	true	false	false	number
+member	@syncfusion/ej2-inputs	UploadingEventArgs	currentChunkIndex	property	true	false	false	number
+member	@syncfusion/ej2-inputs	UploadingEventArgs	currentRequest	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.UploadingEventArgs.currentRequest
+member	@syncfusion/ej2-inputs	UploadingEventArgs	customFormData	property	false	false	false	array
+member	@syncfusion/ej2-inputs	UploadingEventArgs	fileData	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.UploadingEventArgs.fileData
+member	@syncfusion/ej2-inputs	Uploader.UploadingEventArgs.fileData	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.UploadingEventArgs.fileData	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.UploadingEventArgs.fileData	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	Uploader.UploadingEventArgs.fileData	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.UploadingEventArgs.fileData	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.UploadingEventArgs.fileData	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.UploadingEventArgs.fileData	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.UploadingEventArgs.fileData	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.UploadingEventArgs.fileData.validationMessages
+member	@syncfusion/ej2-inputs	UploadingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ClearingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	ClearingEventArgs	filesData	property	false	false	false	array
+member	@syncfusion/ej2-inputs	ClearingEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-inputs	Uploader.failure
+member	@syncfusion/ej2-inputs	Uploader.failure	e	property	false	false	false	event:ProgressEvent
+member	@syncfusion/ej2-inputs	Uploader.failure	file	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.failure.file
+member	@syncfusion/ej2-inputs	Uploader.failure.file	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.failure.file	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.failure.file	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	Uploader.failure.file	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.failure.file	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.failure.file	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.failure.file	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.failure.file	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.failure.file.validationMessages
+member	@syncfusion/ej2-inputs	Uploader.failure	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.failure	operation	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.failure	response	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.failure.response
+member	@syncfusion/ej2-inputs	Uploader.failure.response	headers	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.failure.response	readyState	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.failure.response	statusCode	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.failure.response	statusText	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.failure.response	withCredentials	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	Uploader.failure	statusText	property	false	false	false	string
+member	@syncfusion/ej2-inputs	FileListRenderingEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-inputs	FileListRenderingEventArgs	fileInfo	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.FileListRenderingEventArgs.fileInfo
+member	@syncfusion/ej2-inputs	Uploader.FileListRenderingEventArgs.fileInfo	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.FileListRenderingEventArgs.fileInfo	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.FileListRenderingEventArgs.fileInfo	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	Uploader.FileListRenderingEventArgs.fileInfo	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.FileListRenderingEventArgs.fileInfo	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.FileListRenderingEventArgs.fileInfo	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.FileListRenderingEventArgs.fileInfo	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.FileListRenderingEventArgs.fileInfo	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.FileListRenderingEventArgs.fileInfo.validationMessages
+member	@syncfusion/ej2-inputs	FileListRenderingEventArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-inputs	FileListRenderingEventArgs	isPreload	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	FileListRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	RemovingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	RemovingEventArgs	currentRequest	property	false	true	false	object
+type	@syncfusion/ej2-inputs	Uploader.RemovingEventArgs.currentRequest
+member	@syncfusion/ej2-inputs	RemovingEventArgs	customFormData	property	false	false	false	array
+member	@syncfusion/ej2-inputs	RemovingEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-inputs	RemovingEventArgs	filesData	property	false	false	false	array
+member	@syncfusion/ej2-inputs	RemovingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	RemovingEventArgs	postRawFile	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	RenderingEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-inputs	RenderingEventArgs	fileInfo	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.RenderingEventArgs.fileInfo
+member	@syncfusion/ej2-inputs	Uploader.RenderingEventArgs.fileInfo	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.RenderingEventArgs.fileInfo	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.RenderingEventArgs.fileInfo	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	Uploader.RenderingEventArgs.fileInfo	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.RenderingEventArgs.fileInfo	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.RenderingEventArgs.fileInfo	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.RenderingEventArgs.fileInfo	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.RenderingEventArgs.fileInfo	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.RenderingEventArgs.fileInfo.validationMessages
+member	@syncfusion/ej2-inputs	RenderingEventArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-inputs	RenderingEventArgs	isPreload	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	RenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SelectedEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	SelectedEventArgs	currentRequest	property	false	true	false	null
+member	@syncfusion/ej2-inputs	SelectedEventArgs	customFormData	property	false	true	false	null
+member	@syncfusion/ej2-inputs	SelectedEventArgs	event	property	false	false	false	event:Event
+member	@syncfusion/ej2-inputs	SelectedEventArgs	filesData	property	false	false	false	array
+member	@syncfusion/ej2-inputs	SelectedEventArgs	isCanceled	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	SelectedEventArgs	isModified	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	SelectedEventArgs	modifiedFilesData	property	false	false	false	array
+member	@syncfusion/ej2-inputs	SelectedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	SelectedEventArgs	progressInterval	property	false	false	false	string
+type	@syncfusion/ej2-inputs	Uploader.success
+member	@syncfusion/ej2-inputs	Uploader.success	e	property	false	false	false	event:ProgressEvent
+member	@syncfusion/ej2-inputs	Uploader.success	file	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.success.file
+member	@syncfusion/ej2-inputs	Uploader.success.file	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.success.file	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.success.file	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	Uploader.success.file	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.success.file	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.success.file	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.success.file	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.success.file	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.success.file.validationMessages
+member	@syncfusion/ej2-inputs	Uploader.success	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.success	operation	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.success	response	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.success.response
+member	@syncfusion/ej2-inputs	Uploader.success.response	headers	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.success.response	readyState	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.success.response	statusCode	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.success.response	statusText	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.success.response	withCredentials	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	Uploader.success	statusText	property	true	false	false	string
+type	@syncfusion/ej2-inputs	Uploader.template
+member	@syncfusion/ej2-inputs	Uploader.template	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.template	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.template	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	Uploader.template	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.template	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.template	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.template	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.template	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.template.validationMessages
+member	@syncfusion/ej2-inputs	Uploader.template.validationMessages	maxSize	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.template.validationMessages	minSize	property	false	false	false	string

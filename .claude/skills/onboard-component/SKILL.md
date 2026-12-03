@@ -45,6 +45,8 @@ public method of the component, `probe.box` reads an element's box, and `probe.s
 An event a public method also raises is raised by that method in its gesture as well as by a person: EJ2 passes no
 browser event then, and a payload member the probe only saw filled is declared non-null. `FusionDatePicker.onboard.ts`
 opens, closes and navigates by mouse, by keyboard and by `probe.call` with show, hide and navigateTo.
+`FusionUploader.onboard.ts` adds `files` and `handPart`: its hand part, `FusionUploader.Input.cs`, holds the owner's
+exception of 2026-11-17 alone, and `Alis.Reactive.Fusion/.editorconfig` exempts that file from ALIS020 alone.
 
 | Key | Says | Checked by |
 |---|---|---|
@@ -63,6 +65,8 @@ opens, closes and navigates by mouse, by keyboard and by `probe.call` with show,
 | `returns` | a method EJ2 types as returning `Object` or a union, with the EJ2 type it answers | the probe calls it on every page it opens |
 | `literals` | a string parameter's closed values, C# name to EJ2 value, and the EJ2 table they come from | the probe reads the table |
 | `fixed` | a trailing parameter the door always sends, as `HideColumns` sends "field" to name a column by its field | the build |
+| `files` | members EJ2 types Blob or File that hold the browser's File, each read as the core's `BrowserFile` | the probe sees each hold a File, and the tool refuses one EJ2 types neither Blob nor File |
+| `handPart` | the file of the slice's folder that declares an owner's exception beside the generated class, which is then written partial | the tool refuses a file the folder lacks, and the build |
 
 ## What does a refusal mean?
 

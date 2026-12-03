@@ -1,6 +1,6 @@
 import { door, nested, skip, stated, type ClassEntry, type Context } from "./context.ts";
 import { summary } from "./docs.ts";
-import { ELEMENT_MEMBERS, EVENT_MEMBERS, PLUMBING, ROWS } from "./ej2.ts";
+import { BROWSER_FILE, ELEMENT_MEMBERS, EVENT_MEMBERS, FILE_TYPES, PLUMBING, ROWS } from "./ej2.ts";
 import { callable, template } from "./events.ts";
 import { mentions, named, orNull, sameType, type Branch, type CsType, type Door } from "./ir.ts";
 import { method } from "./methods.ts";
@@ -8,7 +8,7 @@ import { alias, csName, identifier } from "./names.ts";
 import { refusal } from "./reasons.ts";
 import { recordOf } from "./records.ts";
 import { declareSeen } from "./seen.ts";
-import { branches, isTemplate, shape, sharedOnly, untypedFunction, widened } from "./shapes.ts";
+import { branches, isTemplate, shape, sharedOnly, untypedFunction, widened, type Part } from "./shapes.ts";
 import { documentedOf, hiddenWithBehavior, holdsOf, typeId, type TableMember } from "./table.ts";
 
 type Access = "Property" | "ReadOnly" | "WriteOnly";
@@ -116,6 +116,12 @@ export function declare(context: Context, member: TableMember, owner: ClassEntry
   if (value.parts.some((p) => p.kind === "function")) return callable(context, member, owner, cs, doc);
   if (untypedFunction(value.parts, member.name)) return skipped("untypedFunction");
   if (isTemplate(value.parts, member.name)) return template(context, member, owner, cs, doc);
+  if ((config.files ?? []).includes(member.name)) {
+    const fileTyped = (part: Part): boolean => (part.kind === "other" && FILE_TYPES.includes(part.text)) || (part.kind === "object" && FILE_TYPES.includes(table.types.get(part.ref)?.name ?? ""));
+    if (!value.parts.some(fileTyped)) throw new Error(owner.name + "." + member.name + " is no Blob or File EJ2 declares; remove it from files");
+    const seenFile = (probe.members.get(owner.module + "|" + owner.mirror) ?? []).find((other) => other.name === member.name);
+    return door(context, { kind: "LiveObject", owner: owner.name, js: member.name, cs, doc, mirror: BROWSER_FILE, optional: member.optional, nullable: value.parts.some((part) => !fileTyped(part)) || member.readsNull || seenFile?.readsNull === true });
+  }
   const declaredKind: Access = member.kind === "readonly" ? "ReadOnly" : member.kind === "writeonly" ? "WriteOnly" : "Property";
   const heldNull = member.readsNull || table.defaultNull.has(member.id);
   if (owner === root && context.valueTyped.has(member.name)) {

@@ -35643,26 +35643,446 @@ Alis.Reactive.Fusion.FusionComponents.FusionTooltipTooltipAnimationSettings.Effe
 Alis.Reactive.Fusion.FusionComponents.FusionTooltipTooltipAnimationSettings.Effect.init -> void
 Alis.Reactive.Fusion.FusionComponents.FusionTooltipTooltipAnimationSettings.FusionTooltipTooltipAnimationSettings() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionUploader
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ActionComplete.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.ActionCompleteEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ActionCompleteEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ActionCompleteEventArgs.ActionCompleteEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ActionCompleteEventArgs.FileData.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ActionCompleteEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.AllowedExtensions.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.AsyncSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.AsyncSettingsModel!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.AsyncSettingsModel
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.AsyncSettingsModel.AsyncSettingsModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.AsyncSettingsModel.ChunkSize.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.AsyncSettingsModel.RemoveUrl.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.AsyncSettingsModel.RetryAfterDelay.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.AsyncSettingsModel.RetryCount.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.AsyncSettingsModel.SaveUrl.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.AutoUpload.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeRemove.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeRemoveEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeRemoveEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeRemoveEventArgs.BeforeRemoveEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeRemoveEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeRemoveEventArgs.CurrentRequest.get -> Alis.Reactive.Declarations.ReadOnly<System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>?>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeRemoveEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeUpload.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeUploadEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeUploadEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeUploadEventArgs.BeforeUploadEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeUploadEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeUploadEventArgs.CurrentRequest.get -> Alis.Reactive.Declarations.ReadOnly<System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>?>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.BeforeUploadEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Buttons.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.ButtonsPropsModel!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ButtonsPropsModel
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ButtonsPropsModel.Browse.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ButtonsPropsModel.BrowseElement.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ButtonsPropsModel.ButtonsPropsModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ButtonsPropsModel.Clear.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ButtonsPropsModel.ClearElement.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ButtonsPropsModel.Upload.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ButtonsPropsModel.UploadElement.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.BytesToSize(Alis.Reactive.ValuesAndSources.Arg<double>! bytes) -> Alis.Reactive.Declarations.MethodResult<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Cancel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.CancelEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.CancelEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.CancelEventArgs.CancelEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.CancelEventArgs.CurrentRequest.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.CancelEventArgs.FileData.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.CancelEventArgs.FileDataSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Canceling.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.CancelEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Change.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChangeEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChangeEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChangeEventArgs.ChangeEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChangeEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChosenFiles.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.RequestsAndResponses.BrowserFile!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailure.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgs.ChunkFailureEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgs.ChunkIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgs.ChunkSize.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.ProgressEvent!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgs.File.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFile!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgs.Response.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsResponse!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgs.TotalChunk.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFile
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFile.ChunkFailureEventArgsFile() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFile.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFile.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFile.RawFile.get -> Alis.Reactive.RequestsAndResponses.BrowserFile!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFile.Size.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFile.Status.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFile.StatusCode.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFile.Type.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFile.ValidationMessages.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFileValidationMessages!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFileValidationMessages
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsFileValidationMessages.ChunkFailureEventArgsFileValidationMessages() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsResponse
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsResponse.ChunkFailureEventArgsResponse() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsResponse.Headers.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsResponse.ReadyState.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsResponse.StatusCode.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsResponse.StatusText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkFailureEventArgsResponse.WithCredentials.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccess.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgs.ChunkIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgs.ChunkSize.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgs.ChunkSuccessEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.ProgressEvent!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgs.File.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFile!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgs.Response.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsResponse!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgs.TotalChunk.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFile
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFile.ChunkSuccessEventArgsFile() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFile.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFile.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFile.RawFile.get -> Alis.Reactive.RequestsAndResponses.BrowserFile!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFile.Size.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFile.Status.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFile.StatusCode.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFile.Type.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFile.ValidationMessages.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFileValidationMessages!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFileValidationMessages
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsFileValidationMessages.ChunkSuccessEventArgsFileValidationMessages() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsResponse
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsResponse.ChunkSuccessEventArgsResponse() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsResponse.Headers.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsResponse.ReadyState.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsResponse.StatusCode.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsResponse.StatusText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkSuccessEventArgsResponse.WithCredentials.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ChunkUploading.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.UploadingEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.ClearAll() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Clearing.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.ClearingEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ClearingEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ClearingEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ClearingEventArgs.ClearingEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ClearingEventArgs.FilesData.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ClearingEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.CssClass.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.DataBind() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Destroy() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.DirectoryUpload.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.DropArea.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.DropAreaElement.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.DropEffect.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionUploaderDropEffect>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Enabled.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.EnableHtmlSanitizer.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.EnablePersistence.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.EnableRtl.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject.EventObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject.PreventDefault() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject.StopPropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventTarget
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventTarget.EventTarget() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Failure.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgs.E.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.ProgressEvent!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgs.FailureEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgs.File.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFile!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgs.Operation.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgs.Response.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsResponse!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgs.StatusText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFile
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFile.FailureEventArgsFile() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFile.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFile.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFile.RawFile.get -> Alis.Reactive.RequestsAndResponses.BrowserFile!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFile.Size.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFile.Status.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFile.StatusCode.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFile.Type.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFile.ValidationMessages.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFileValidationMessages!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFileValidationMessages
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsFileValidationMessages.FailureEventArgsFileValidationMessages() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsResponse
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsResponse.FailureEventArgsResponse() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsResponse.Headers.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsResponse.ReadyState.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsResponse.StatusCode.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsResponse.StatusText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FailureEventArgsResponse.WithCredentials.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.FileInfo() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.Name.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.FileSource.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.InputValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.List.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.RawFile.get -> Alis.Reactive.RequestsAndResponses.BrowserFile!
-Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.Size.get -> Alis.Reactive.Declarations.ReadOnly<long>!
-Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.Status.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionUploader.Files.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.RequestsAndResponses.BrowserFile!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.Size.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.Status.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.StatusCode.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.Type.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo.ValidationMessages.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.ValidationMessages!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileListRendering.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileListRenderingEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileListRenderingEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileListRenderingEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileListRenderingEventArgs.FileInfo.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileListRenderingEventArgs.FileInfoSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileListRenderingEventArgs.FileListRenderingEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileListRenderingEventArgs.Index.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileListRenderingEventArgs.IsPreload.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileListRenderingEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Files.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FilesPropModel!>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.FilesChanged.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FilesChangedEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.FilesChangedEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.FilesChangedEventArgs.FilesChangedEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.FilesChangedEventArgs.FilesData.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FilesPropModel
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FilesPropModel.FilesPropModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FilesPropModel.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FilesPropModel.Size.get -> Alis.Reactive.Declarations.Property<double?>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.FilesPropModel.Type.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.FusionUploader() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.GetFilesData() -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.GetFilesData(Alis.Reactive.ValuesAndSources.Arg<int>! index) -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.GetModuleName() -> Alis.Reactive.Declarations.MethodResult<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.GetRootElement() -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.Blur() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.Focus() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.HTEle() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.InnerText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.NodeName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.NodeType.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.OffsetHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.OffsetLeft.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.OffsetTop.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.OffsetWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HtmlAttributes.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.Blur() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.Focus() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.HTMLInputElement() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.InnerText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.NodeName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.NodeType.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.OffsetHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.OffsetLeft.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.OffsetTop.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.OffsetWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTMLInputElement.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.IsDestroyed.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.Action.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.AltKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.Bubbles.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.Cancelable.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.Code.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.Composed.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.ComposedPath() -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventTarget!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.CtrlKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.CurrentTarget.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventTarget!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.DefaultPrevented.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.Detail.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.EventPhase.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.GetModifierState(Alis.Reactive.ValuesAndSources.Arg<string!>! keyArg) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.IsComposing.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.Key.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.KeyboardEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.Location.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.MetaKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.NONE.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.PreventDefault() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.Repeat.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.ShiftKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.StopImmediatePropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.StopPropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.Target.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventTarget!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.TimeStamp.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Locale.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.MaxFileSize.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.MinFileSize.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Multiple.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Pause() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Pause(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! fileData) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Pause(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! fileData, Alis.Reactive.ValuesAndSources.Arg<bool>! custom) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.ChunkCount.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.ChunkIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.ChunkSize.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.EventValueSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.File.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.FileSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.PauseResumeEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Pausing.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.AltKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.Button.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.ClientX.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.ClientY.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.CtrlKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.MetaKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.PageX.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.PageY.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.PointerEvent() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.PreventDefault() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.ShiftKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.StopPropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ProgressEvent
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ProgressEvent.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ProgressEvent.PreventDefault() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ProgressEvent.ProgressEvent() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ProgressEvent.StopPropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ProgressEvent.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Refresh() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Remove() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Remove(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! fileData) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Remove(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! fileData, Alis.Reactive.ValuesAndSources.Arg<bool>! customTemplate) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Remove(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! fileData, Alis.Reactive.ValuesAndSources.Arg<bool>! customTemplate, Alis.Reactive.ValuesAndSources.Arg<bool>! removeDirectly) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Remove(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! fileData, Alis.Reactive.ValuesAndSources.Arg<bool>! customTemplate, Alis.Reactive.ValuesAndSources.Arg<bool>! removeDirectly, Alis.Reactive.ValuesAndSources.Arg<bool>! postRawFile) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Remove(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! fileData, Alis.Reactive.ValuesAndSources.Arg<bool>! customTemplate, Alis.Reactive.ValuesAndSources.Arg<bool>! removeDirectly, Alis.Reactive.ValuesAndSources.Arg<bool>! postRawFile, Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject?>! args) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Remove(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! fileData, Alis.Reactive.ValuesAndSources.Arg<bool>! customTemplate, Alis.Reactive.ValuesAndSources.Arg<bool>! removeDirectly, Alis.Reactive.ValuesAndSources.Arg<bool>! postRawFile, Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.KeyboardEventArgs?>! args) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Removing.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.RemovingEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RemovingEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RemovingEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RemovingEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RemovingEventArgs.FilesData.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RemovingEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RemovingEventArgs.PostRawFile.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RemovingEventArgs.RemovingEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Rendering.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.RenderingEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RenderingEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RenderingEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.HTEle!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RenderingEventArgs.FileInfo.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RenderingEventArgs.FileInfoSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RenderingEventArgs.Index.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RenderingEventArgs.IsPreload.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RenderingEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.RenderingEventArgs.RenderingEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Resume() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Resume(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! fileData) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Resume(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! fileData, Alis.Reactive.ValuesAndSources.Arg<bool>! custom) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Resuming.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Retry() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Retry(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! fileData) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Retry(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! fileData, Alis.Reactive.ValuesAndSources.Arg<bool>! fromcanceledStage) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Retry(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! fileData, Alis.Reactive.ValuesAndSources.Arg<bool>! fromcanceledStage, Alis.Reactive.ValuesAndSources.Arg<bool>! custom) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.Selected.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.SelectedEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.SelectedEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.SelectedEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SelectedEventArgs.CurrentRequest.get -> Alis.Reactive.Declarations.ReadOnly<System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>?>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SelectedEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SelectedEventArgs.EventValueSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject!>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.SelectedEventArgs.FilesData.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SelectedEventArgs.IsCanceled.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SelectedEventArgs.IsModified.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SelectedEventArgs.ModifiedFilesData.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SelectedEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SelectedEventArgs.ProgressInterval.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.SelectedEventArgs.SelectedEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SequentialUpload.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ShowFileList.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SortFileList() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Success.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgs.E.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.ProgressEvent!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgs.File.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFile!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgs.Operation.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgs.Response.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsResponse!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgs.StatusText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgs.SuccessEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFile
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFile.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFile.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFile.RawFile.get -> Alis.Reactive.RequestsAndResponses.BrowserFile!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFile.Size.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFile.Status.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFile.StatusCode.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFile.SuccessEventArgsFile() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFile.Type.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFile.ValidationMessages.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFileValidationMessages!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFileValidationMessages
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsFileValidationMessages.SuccessEventArgsFileValidationMessages() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsResponse
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsResponse.Headers.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsResponse.ReadyState.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsResponse.StatusCode.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsResponse.StatusText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsResponse.SuccessEventArgsResponse() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.SuccessEventArgsResponse.WithCredentials.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Template.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgs.Data<TRow>() -> Alis.Reactive.Declarations.ReadOnly<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgs.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgs.RawFile.get -> Alis.Reactive.RequestsAndResponses.BrowserFile!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgs.Size.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgs.Status.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgs.StatusCode.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgs.TemplateArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgs.Type.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgs.ValidationMessages.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgsValidationMessages!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgsValidationMessages
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgsValidationMessages.MaxSize.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgsValidationMessages.MinSize.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgsValidationMessages.TemplateArgsValidationMessages() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionUploader.TemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TraverseFileTree<TRow>(Alis.Reactive.ValuesAndSources.Arg<TRow>! item) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.TraverseFileTree<TRow>(Alis.Reactive.ValuesAndSources.Arg<TRow>! item, Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject?>! event) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Upload() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Upload(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! files) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Upload(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo?>! files, Alis.Reactive.ValuesAndSources.Arg<bool>! custom) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.Uploading.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.UploadingEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.UploadingEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.UploadingEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.UploadingEventArgs.ChunkSize.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.UploadingEventArgs.CurrentChunkIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.UploadingEventArgs.FileData.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.UploadingEventArgs.FileDataSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.UploadingEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.UploadingEventArgs.UploadingEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ValidationMessages
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ValidationMessages.MaxSize.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ValidationMessages.MinSize.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.ValidationMessages.ValidationMessages() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionUploaderDropEffect
+Alis.Reactive.Fusion.FusionComponents.FusionUploaderDropEffect.Copy = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionUploaderDropEffect
+Alis.Reactive.Fusion.FusionComponents.FusionUploaderDropEffect.Default = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionUploaderDropEffect
+Alis.Reactive.Fusion.FusionComponents.FusionUploaderDropEffect.Link = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionUploaderDropEffect
+Alis.Reactive.Fusion.FusionComponents.FusionUploaderDropEffect.Move = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionUploaderDropEffect
+Alis.Reactive.Fusion.FusionComponents.FusionUploaderDropEffect.None = 4 -> Alis.Reactive.Fusion.FusionComponents.FusionUploaderDropEffect
 Alis.Reactive.Fusion.FusionComponents.FusionUploaderHtml
 Alis.Reactive.Fusion.FusionTemplates.FusionConditionalBuilder<TModel>
 Alis.Reactive.Fusion.FusionTemplates.FusionConditionalBuilder<TModel>.Badge(string! text, string! css = "e-badge") -> Alis.Reactive.Fusion.FusionTemplates.FusionConditionalBuilder<TModel>!

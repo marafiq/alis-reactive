@@ -56,5 +56,5 @@ export function generate(table: ContractTable, config: GenerateConfig, probe: Pr
     (entry): Owner => ({ name: entry.name, module: entry.module, mirror: entry.mirror, doc: summary(entry.doc, "What EJ2 passes or holds as " + entry.mirror + "."), valueBound: bound.has(entry.name), doors: entry.doors }),
   );
   for (const owner of [root, ...classes]) refuseClashes(owner);
-  return { slice: config.slice, generic, input, root, classes, records: recordList(context), enums, unions, verdicts: context.verdicts };
+  return { slice: config.slice, generic, partial: config.handPart !== undefined, input, root, classes, records: recordList(context), enums, unions, verdicts: context.verdicts };
 }

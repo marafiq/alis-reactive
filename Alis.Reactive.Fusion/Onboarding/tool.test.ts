@@ -167,6 +167,12 @@ test("a run whose slice is refused prints the refusal, ends on the count line an
   assert.equal(run.status, 1);
 });
 
+test("a run whose slice names a hand part its folder lacks refuses it before its probe and exits 1", () => {
+  const run = spawnSync(process.execPath, [path.join(import.meta.dirname, "fixtures", "FusionHanded", "FusionHanded" + scriptEnding), "--from-records"], { encoding: "utf8" });
+  assert.equal(run.stdout, "FusionHanded refused: its hand part FusionHanded.Input.cs is no file of its folder\n0 of 1 slices onboarded, 0 without a slice script, 1 refused\n");
+  assert.equal(run.status, 1);
+});
+
 test("the count line comes last, and a run exits 1 while a slice is refused or a build error stands outside every slice", () => {
   const outcomes: readonly Outcome[] = [
     { kind: "onboarded", slice: "FusionRating", summary: "FusionRating: 87 doors" },

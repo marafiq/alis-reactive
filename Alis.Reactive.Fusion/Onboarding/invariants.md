@@ -9,6 +9,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A name that clashes with a declaration door takes the suffix `Value` and writes its JavaScript name.
 - A JavaScript name is written when camel case of the C# name differs from it.
 - The shared DataManager gets no door on a component.
+- A slice that names a hand part has its class written partial, so a hand part beside it declares what EJ2 does not.
 
 ## What type does a value take?
 
@@ -27,6 +28,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A null write the types refuse needs the slice to name it and the probe to see it kept.
 - A summary is the first sentence of EJ2's text, escaped.
 - A name that is no C# identifier gets no door.
+- A member the slice names under `files` that EJ2 types Blob or File reads as the core's BrowserFile, nullable where EJ2 declares another branch beside it, and one EJ2 types neither is refused.
 
 ## What does an object become?
 
@@ -95,6 +97,8 @@ when a line here and a test there differ. The lines under the last heading are h
 - A value whose key holds value and equals a value the component held is `TValue`.
 - An event or template the probe saw no call of needs its reason under `unraisable`, and a reason for one it saw is refused.
 - An object deeper than two levels is recorded as an object with no members.
+- The probe records a value that is the browser's File as a file, and a member it saw hold one reads as the core's BrowserFile.
+- A member the slice names under `files` needs the probe to see it hold a File, and a name it saw hold none is refused.
 
 ## What does a probe run hold?
 

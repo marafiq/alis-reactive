@@ -8,15 +8,8 @@ dotnet_diagnostic.ALIS019.severity = none
 dotnet_diagnostic.ALIS020.severity = none
 dotnet_diagnostic.ALIS022.severity = none
 
-[FusionComponents/FusionUploader/**.cs]
-dotnet_diagnostic.ALIS014.severity = none
-dotnet_diagnostic.ALIS015.severity = none
-dotnet_diagnostic.ALIS016.severity = none
-dotnet_diagnostic.ALIS017.severity = none
-dotnet_diagnostic.ALIS018.severity = none
-dotnet_diagnostic.ALIS019.severity = none
+[FusionComponents/FusionUploader/FusionUploader.Input.cs]
 dotnet_diagnostic.ALIS020.severity = none
-dotnet_diagnostic.ALIS022.severity = none
 
 [FusionComponents/FusionComponent.cs]
 dotnet_diagnostic.ALIS014.severity = none

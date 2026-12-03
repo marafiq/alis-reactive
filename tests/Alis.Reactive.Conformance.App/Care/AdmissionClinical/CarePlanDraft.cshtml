@@ -14,7 +14,7 @@
     <legend>Care plan</legend>
     @(Html.InputField(plan, m => m.CarePlan, options => options.Label("Care plan"))
         .FusionUploader()
-        .Reactive(uploader => uploader.FilesChanged, (_, pipeline) => pipeline.Element("chosen").Text.Set(pipeline.Input(m => m.CarePlan).Component<FusionUploader>().Files.Count())))
+        .Reactive(uploader => uploader.FilesChanged, (_, pipeline) => pipeline.Element("chosen").Text.Set(pipeline.Input(m => m.CarePlan).Component<FusionUploader>().ChosenFiles.Count())))
 </fieldset>
 <p>Files chosen: <output id="chosen">0</output></p>
 @Html.RenderPlan(plan)

@@ -1,5 +1,6 @@
 import { xml } from "./docs.ts";
-import { doorParameters, mentions, typesOf, type Branch, type CsType, type Door, type Owner, type SliceModel, type Skip } from "./ir.ts";
+import { BROWSER_FILE } from "./ej2.ts";
+import { doorParameters, mentions, mirrorsOf, typesOf, type Branch, type CsType, type Door, type Owner, type SliceModel, type Skip } from "./ir.ts";
 import { camel, parameter } from "./names.ts";
 import { composedSkipTexts, skipTexts } from "./reasons.ts";
 
@@ -148,6 +149,7 @@ export function declaration(model: SliceModel): string {
     [model.enums.some((entry) => !entry.numeric) || model.records.length > 0, "System.Text.Json.Serialization"],
     [true, "Alis.Reactive.Declarations"],
     [model.input !== null, "Alis.Reactive.InputsAndIds"],
+    [[model.root, ...model.classes].some((owner) => owner.doors.some((door) => mirrorsOf(door).includes(BROWSER_FILE))), "Alis.Reactive.RequestsAndResponses"],
     [takesArguments, "Alis.Reactive.ValuesAndSources"],
   ];
   for (const [used, name] of usings) if (used) out.push("using " + name + ";");
@@ -156,7 +158,7 @@ export function declaration(model: SliceModel): string {
   write(0, "/// " + model.root.doc);
   write(0, "/// </summary>");
   write(0, "[Mirrors(\"" + model.root.module + "\", \"" + model.root.mirror + "\")]");
-  write(0, "public sealed class " + model.slice + (model.generic ? "<TValue>" : "") + " : FusionComponent" + (model.input === null ? "" : ", IInputComponent"));
+  write(0, "public sealed " + (model.partial ? "partial " : "") + "class " + model.slice + (model.generic ? "<TValue>" : "") + " : FusionComponent" + (model.input === null ? "" : ", IInputComponent"));
   write(0, "{");
   members(model.root, 1);
   if (model.input !== null) {

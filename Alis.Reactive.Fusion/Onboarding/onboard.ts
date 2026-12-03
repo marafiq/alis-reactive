@@ -29,6 +29,7 @@ export function modeOf(args: readonly string[]): Mode {
 async function onboardSlice(slice: Slice, mode: Mode, model: ContractTable): Promise<Outcome> {
   const config = slice.config;
   const record = path.join(slice.folder, slice.name + ".probe.tsv");
+  if (config.handPart !== undefined && !existsSync(path.join(slice.folder, config.handPart))) return { kind: "refused", slice: slice.name, reason: "its hand part " + config.handPart + " is no file of its folder" };
   try {
     if (mode === "probe") await probeSlice(config, slice.folder, model);
     if (!existsSync(record)) return { kind: "refused", slice: slice.name, reason: "it has no record; run its slice script to probe it" };

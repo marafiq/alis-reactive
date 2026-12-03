@@ -46,6 +46,8 @@ export function describe(value: unknown, depth: number, seeded: Seeded, key = ""
   if (element !== undefined && value instanceof element) return { type: "element" };
   const event = (globalThis as { readonly Event?: abstract new (...args: never[]) => unknown }).Event;
   if (event !== undefined && value instanceof event) return { type: "event:" + (value as { readonly constructor: { readonly name: string } }).constructor.name };
+  const browserFile = (globalThis as { readonly File?: abstract new (...args: never[]) => unknown }).File;
+  if (browserFile !== undefined && value instanceof browserFile) return { type: "file" };
   if (typeof (value as { readonly then?: unknown }).then === "function") return { type: "promise" };
   if (Array.isArray(value)) {
     const items: readonly unknown[] = value;

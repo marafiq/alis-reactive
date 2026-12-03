@@ -10,7 +10,7 @@ import { generate } from "./generate.ts";
 import type { SliceModel } from "./ir.ts";
 import { camel, enumMember } from "./names.ts";
 import { skipTexts } from "./reasons.ts";
-import { readRecord, unraisedProblems } from "./record.ts";
+import { filesProblems, readRecord, unraisedProblems } from "./record.ts";
 import { integer } from "./shapes.ts";
 import { parseTable } from "./table.ts";
 
@@ -1346,6 +1346,48 @@ invariant("An event or template the probe saw no call of needs its reason under 
 
 invariant("An object deeper than two levels is recorded as an object with no members.", () => {
   assert.deepEqual(describe({ a: { b: { c: 1 } } }, 0, { held: [], rows: [] }), { type: "object", members: { a: { type: "object", members: { b: { type: "object" } } } } });
+});
+
+invariant("A slice that names a hand part has its class written partial, so a hand part beside it declares what EJ2 does not.", () => {
+  const written = [gauge(() => undefined), gauge(() => undefined, "probe\t1", { handPart: "FusionGauge.Input.cs" })].map((result) => declaration(result).split("\n").find((line) => line.includes(" class FusionGauge")));
+  assert.deepEqual(written, ["public sealed class FusionGauge : FusionComponent", "public sealed partial class FusionGauge : FusionComponent"]);
+});
+
+invariant("A member the slice names under files that EJ2 types Blob or File reads as the core's BrowserFile, nullable where EJ2 declares another branch beside it, and one EJ2 types neither is refused.", () => {
+  const result = gauge(
+    (t) => {
+      const raw = t.member("api:Gauge", "rawFile");
+      t.holds(raw, "read", "other", "", "string", 0);
+      t.holds(raw, "read", "other", "", "Blob", 1);
+      t.holds(t.member("api:Gauge", "upload"), "read", "other", "", "File");
+    },
+    "probe\t1",
+    { files: ["rawFile", "upload"] },
+  );
+  assert.deepEqual(lines(result), ["public BrowserFile RawFile => LiveObject<BrowserFile>(nullable: true);", "public BrowserFile Upload => LiveObject<BrowserFile>();"]);
+  assert.throws(() => gauge((t) => t.holds(t.member("api:Gauge", "label"), "read", "other", "", "string"), "probe\t1", { files: ["label"] }), { message: "FusionGauge.label is no Blob or File EJ2 declares; remove it from files" });
+});
+
+invariant("The probe records a value that is the browser's File as a file, and a member it saw hold one reads as the core's BrowserFile.", () => {
+  assert.deepEqual(describe(new File(["Care plan"], "care-plan.txt"), 0, { held: [], rows: [] }), { type: "file" });
+  const result = gauge(
+    (t) => {
+      t.type("api:SelectArgs", "SelectArgs");
+      t.holds(t.member("api:SelectArgs", "name"), "read", "other", "", "string");
+      const id = t.member("api:Gauge", "select", "property", { callable: true });
+      t.holds(id, "read", "function", "api:Fn");
+      const signature = t.signature(id);
+      t.holds(signature, "returns", "other", "", "void");
+      t.holds(t.parameter(signature, "args", 0), "value", "object", "api:SelectArgs");
+    },
+    "probe\t1\nmember\tapi\tSelectArgs\trawFile\tproperty\tfalse\tfalse\tfalse\tfile",
+  );
+  assert.deepEqual(lines(result), ["public Event<SelectArgs> Select => Event<SelectArgs>();", "public Property<string> Name => Property<string>();", "public BrowserFile RawFile => LiveObject<BrowserFile>();"]);
+});
+
+invariant("A member the slice names under files needs the probe to see it hold a File, and a name it saw hold none is refused.", () => {
+  const rows = ["member\tapi\tSelectArgs\trawFile\tproperty\tfalse\tfalse\tfalse\tfile", "member\tapi\tSelectArgs\tname\tproperty\tfalse\tfalse\tfalse\tstring"];
+  assert.deepEqual(filesProblems(rows, ["rawFile", "name", "upload"]), ["name held no File the probe saw, so files cannot name it", "upload held no File the probe saw, so files cannot name it"]);
 });
 
 test("every line of invariants.md is a test here, and every test a line", () => {

@@ -40,6 +40,10 @@ export const ROWS: ReadonlySet<string> = new Set([
 
 export const FIELDS: ReadonlySet<string> = new Set(["columnName", "field", "fieldName", "fieldNames", "fieldname", "fromFName", "keys", "toFName"]);
 
+export const BROWSER_FILE = "BrowserFile";
+
+export const FILE_TYPES: readonly string[] = ["Blob", "File"];
+
 export const ROW_OPTIONS: readonly string[] = ["dataSource", "eventSettings.dataSource"];
 
 export const FIELD_MODELS: ReadonlySet<string> = new Set(["@syncfusion/ej2-dropdowns|FieldSettingsModel", "@syncfusion/ej2-lists|Fields"]);

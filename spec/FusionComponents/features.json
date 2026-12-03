@@ -10442,7 +10442,7 @@
     },
     {
      "line": "proposed",
-     "text": "A FusionUploader bound to a file member, IFormFile or a list of it on net10 and MVC 5's posted-file base or a list of it on net48 (D10.23), is an input: its Files, committed by FilesChanged, is what a form-data request sends, a file going in form data alone (D9.16), and a check reads it (M21.X710).",
+     "text": "A FusionUploader bound to a file member, IFormFile or a list of it on net10 and MVC 5's posted-file base or a list of it on net48 (D10.23), is an input: its ChosenFiles, committed by FilesChanged, is what a form-data request sends, a file going in form data alone (D9.16), and a check reads it (M21.X710).",
      "doors": [
       "M21.N22",
       "M7.N3",
@@ -10539,7 +10539,7 @@
    "meanings": [
     {
      "id": "M21.D701",
-     "meaning": "An Uploader's files are what its public getFilesData() lists (@syncfusion/ej2-inputs/src/uploader/uploader.d.ts:1177): each item's rawFile is the browser's File for a file the user chose (probe:ej2-uploader-getfilesdata-selected) and text for one the app lists through the builder's files (probe:ej2-uploader-getfilesdata-preloaded), where EJ2's TypeScript types rawFile string | Blob (@syncfusion/ej2-inputs/src/uploader/uploader.d.ts:97). FileInfo.RawFile is declared BrowserFile?, and text read as a file reads nothing (D3.3), so Files, and the form-data request that sends it, holds the files the user chose alone. FilesChanged is the framework's: its component code raises it after EJ2's selected, removing and clearing, the last the uploader's Clear button and clearAll() raise (@syncfusion/ej2-inputs/src/uploader/uploader.d.ts:806), once the list holds the change, since EJ2's change fires after a server upload or removal alone (@syncfusion/ej2-inputs/src/uploader/uploader.js:1130, :2249), and its payload's FilesData is getFilesData()'s list."
+     "meaning": "An Uploader's files are what its public getFilesData() lists (@syncfusion/ej2-inputs/src/uploader/uploader.d.ts:1177): each item's rawFile is the browser's File for a file the user chose (probe:ej2-uploader-getfilesdata-selected) and text for one the app lists through the builder's files (probe:ej2-uploader-getfilesdata-preloaded), where EJ2's TypeScript types rawFile string | Blob (@syncfusion/ej2-inputs/src/uploader/uploader.d.ts:97). FileInfo.RawFile is declared BrowserFile?, and text read as a file reads nothing (D3.3), so ChosenFiles, and the form-data request that sends it, holds the files the user chose alone; Files is the door of EJ2's files option, the list the app preloads. FilesChanged is the framework's: its component code raises it after EJ2's selected, removing and clearing, the last the uploader's Clear button and clearAll() raise (@syncfusion/ej2-inputs/src/uploader/uploader.d.ts:806), once the list holds the change, since EJ2's change fires after a server upload or removal alone (@syncfusion/ej2-inputs/src/uploader/uploader.js:1130, :2249), and its payload's FilesData is getFilesData()'s list."
     }
    ],
    "oracle": "Syncfusion EJ2 33.1.47's Uploader as its TypeScript declares it (@syncfusion/ej2-inputs/src/uploader/uploader.d.ts, SelectedEventArgs and FileInfo there), its selected payload and file items as the browser hands them (probe:ej2-payload-uploader-selected, probe:ej2-uploader-getfilesdata-selected, probe:ej2-uploader-getfilesdata-preloaded), and as its source raises change (@syncfusion/ej2-inputs/src/uploader/uploader.js), each JavaScript name read there by hand, scratchpad m21/tools/dts.py's flags taken as leads; and the browser, by the facts named and the promises where a defect has them.",
@@ -10586,7 +10586,7 @@
    ],
    "promises": [
     {
-     "page": "An admission's care plan document, rendered by field.FusionUploader() for a model whose CarePlan is an IFormFile, whose FilesChanged handler sets the element chosen's text to the count of the uploader's Files, and whose Save button sends its container as form data to an endpoint that echoes the file name of the CarePlan it bound; chosen starts as 0.",
+     "page": "An admission's care plan document, rendered by field.FusionUploader() for a model whose CarePlan is an IFormFile, whose FilesChanged handler sets the element chosen's text to the count of the uploader's ChosenFiles, and whose Save button sends its container as form data to an endpoint that echoes the file name of the CarePlan it bound; chosen starts as 0.",
      "gesture": "Choose care-plan.pdf in the uploader, then click Save.",
      "outcome": "chosen reads 1 at once, the network log holds no request until Save, and the echo reads care-plan.pdf.",
      "opposite": "Clicking Save with no file chosen, the echo reads no file.",
@@ -10594,7 +10594,7 @@
      "for": "M21.X1014"
     },
     {
-     "page": "An admission's care plan draft, rendered by field.FusionUploader() outside a native form, so EJ2 shows its Clear button once a file is listed, for a model whose CarePlan is an IFormFile, whose FilesChanged handler sets the element chosen's text to the count of the uploader's Files; chosen starts as 0.",
+     "page": "An admission's care plan draft, rendered by field.FusionUploader() outside a native form, so EJ2 shows its Clear button once a file is listed, for a model whose CarePlan is an IFormFile, whose FilesChanged handler sets the element chosen's text to the count of the uploader's ChosenFiles; chosen starts as 0.",
      "gesture": "Choose care-plan.pdf in the uploader, then click the uploader's Clear.",
      "outcome": "chosen reads 1 once the file is listed and 0 once Clear empties the list.",
      "opposite": "Before Clear, with care-plan.pdf listed, chosen reads 1.",

@@ -176,6 +176,7 @@ interface Input {
 export interface SliceModel {
   readonly slice: string;
   readonly generic: boolean;
+  readonly partial: boolean;
   readonly input: Input | null;
   readonly root: Owner;
   readonly classes: readonly Owner[];

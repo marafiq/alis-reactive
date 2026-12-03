@@ -5,7 +5,7 @@ import { answeredKeys, fluentAnswers, fluentChecks, misstatedLiterals, returnedM
 import type { Described } from "./describe.ts";
 import type { Probe, SliceConfig } from "./facts.ts";
 import { launch, openPage, type PageSetup } from "./page.ts";
-import { recordRows, unraisedProblems, type Call, type Watched } from "./record.ts";
+import { filesProblems, recordRows, unraisedProblems, type Call, type Watched } from "./record.ts";
 import { listened, scenesOf, type Scene } from "./scenes.ts";
 import { membersOf, typeId, type ContractTable } from "./table.ts";
 
@@ -137,6 +137,8 @@ export async function probeSlice(config: SliceConfig, folder: string, model: Con
   if (unraisable.length > 0) throw new Error("the probe input's unraisable differs from the run: " + unraisable.join("; "));
   for (const name of config.takesNull ?? []) if (!nulls.includes(name)) throw new Error(config.root.name + "." + name + " did not keep a null the probe wrote; remove it from takesNull");
   const rows = recordRows({ root: config.root, watched, seen, input: input?.value ?? "", reads, takesNull: config.takesNull ?? [], fluent });
+  const files = filesProblems(rows, config.files ?? []);
+  if (files.length > 0) throw new Error("the probe input's files differs from the run: " + files.join("; "));
   writeFileSync(path.join(folder, config.slice + ".probe.tsv"), rows.join("\n") + "\n");
   const raised = watched.filter((entry) => seen.some((call) => call.name === entry.name)).length;
   const members = rows.filter((row) => row.startsWith("member")).length;
