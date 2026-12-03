@@ -1,8 +1,7 @@
 # The process
 
-The first matching guard selects the state. `scripts/state.py` reads these tables and refuses a missing or extra guard.
-Each row gives the hand-off. The builder owns the work inside the state. An open process fix lands this session
-(the owner, 2026-11-23). The queue in `HANDOFF.md` names landed cases proved by a run and open items seen at the source.
+The first matching guard selects the state; `scripts/state.py` reads these tables and refuses a missing or extra guard. Each row gives the hand-off, and the builder owns the work inside the state.
+An open process fix lands this session (the owner, 2026-11-23). The queue in `HANDOFF.md` names landed cases proved by a run and open items seen at the source.
 
 ## Track: a note of the owner's
 
@@ -26,9 +25,8 @@ Each row gives the hand-off. The builder owns the work inside the state. An open
 | unit: briefed | not built | the brief; each file its "Rules" names; the kinds of `spec/MISTAKES.md` | its builder starts: the lead, or the agent handed the brief | none | unit: building | none |
 | unit: ready | always | nothing | `scripts/land-unit.sh {worktree} {base} "{title}" ".landing/{name}"`, while the lane is pushed; a unit whose every staged path ends in .md takes the Markdown path of `scripts/land.sh`, the checks that read Markdown and no browser run (the owner, 2026-11-24: "for md file changes u do not need whole flow to run") | "landed", with the browser run's result line, or for Markdown alone the gate's `"[gate] the Markdown path: every check passed."` | unit: landed | unit: building |
 
-For an isolated Fusion component, set ALIS_FUSION_TESTS to its slice and consuming fixtures. Review the staged care views, spec and manifests. The gate builds both hosts and runs those selections.
-`scripts/push.sh` publishes the component and handoff together. Shared changes take the full local path. Only a full run advances its comparison baseline.
-Before merging the rewrite, require the printed commit below. Make "proof" mandatory on main at cutover (the owner, 2026-11-28).
+For an isolated Fusion component, set ALIS_FUSION_TESTS to its slice and consuming fixtures and review the staged care views, spec and manifests; the gate builds both hosts and runs those selections.
+Only a full run advances the comparison baseline. Before merging the rewrite, require the printed commit below, and make "proof" mandatory on main at cutover (the owner, 2026-11-28).
 
 ```bash
 python3 scripts/ci.py --require-proof
@@ -104,7 +102,7 @@ python3 scripts/ci.py --require-proof
 
 ## The files of a unit
 
-Each unit has its own worktree and ".landing/<Name>/" folder.
+Each unit has its own worktree and ".landing/<Name>/" folder. A consult reads and changes nothing: its brief and answer are files of the landing folder of the unit that asked.
 
 | File | Written by | In state | What it holds |
 |---|---|---|---|
@@ -112,8 +110,6 @@ Each unit has its own worktree and ".landing/<Name>/" folder.
 | "paths.txt", "message.txt", "spec.py", "retired.txt" | the builder | unit: building | the paths outside `spec/`, the commit's message with each proof line, the spec's edits with each match counted; a test the owner's reversal retires, a line each of its test, its promise constant and the test that carries the promise now, parted by bars, which `scripts/regressions.py` lands only where the carrier passes and is new, or, for a promise the owner dropped, "dropped by the owner, <yyyy-mm-dd>" in the carrier's place, landed only where the test passed before and is not run now |
 | "reply.md" | an agent | unit: building | the rule lines it applied, by file and line; each line of "Done" as its command printed it; what did not run |
 | "read.md" | the lead | unit: returned | what it read, in order: the reply's rule lines at their source; the change against its base, never the reply's account; each line of "Done" against the line the reply quotes; each fault held against the brief first, the lead's where the brief gave no instruction; then one line, "verdict: land", "verdict: back: " or "verdict: drop: ", a round's line rewritten in words once the next round's verdict is written, since the script reads the first line that opens one (the lead's mistake, 2026-11-26) |
-
-A consult reads and changes nothing: its brief and answer are files of the landing folder of the unit that asked.
 
 ## The kinds of note
 

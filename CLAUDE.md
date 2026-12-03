@@ -97,8 +97,7 @@ keeps (section 10); the modules and the owner's decisions are `spec/CLAUDE.md`'s
      on its planted defect (`scripts/plant-defect.sh`); a rule by a refused case it reports by name and an accepted case
      one fact away, both kept; a pin by a restore and a run. A failure goes back to 4 twice at most, then research.
   6. Land through the lane of `.claude/rules/process.md`, behind the gate's `"[check] every check passed."`, or for Markdown alone its `"[gate] the Markdown path: every check passed."`.
-  7. The commit says what changed, its proof lines and what did not run; a unit's last commit rewrites where the
-     rewrite stands (`spec/REWRITE.md`, section 4).
+  7. The commit says what changed, its proof lines and what did not run; a unit's last commit rewrites where the rewrite stands (`spec/REWRITE.md`, section 4).
 - `spec/tools/check.py` and `spec/plants` change in two cases: a check reports wrongly on correct content, or it passes
   a defect met in content. A new check waits for the owner's yes.
 
