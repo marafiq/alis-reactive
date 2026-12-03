@@ -1,55 +1,51 @@
 # Handoff
 
-Written at `date`: Thu Dec  3 12:57:52 EST 2026
+Written at `date`: Thu Dec  3 14:32:01 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 57, each in the notes block below
-note: closed 2026-11-25 | direction | the queue of this file | RowContainers | "1 seems more aligned, but make sure that : its follow-up RowContainers landed
-unit: landed (131): OnboardIR, DataManagerLeaves, BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FilesUnderLimits, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NpmAudit, OnboardBatch1, OnboardBatch2, OnboardBatch3, OnboardBatch4, OnboardBatch5, OnboardingDecisions, OnboardSlices, OnboardingForms, OnboardingJudge, OnboardMethodNulls, OnboardOwners, OnboardProbe, OnboardingRaise, OnboardTool, OnboardingTools, EventTrusted, OnboardUnion, OnboardUploader, OneDoor, Operators, QueueReach, RefreshOverlapHeld, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SkillChildModel, SkillModelInstance, SkillLicenseNotice, SkillStable, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
+unit: landed (132): OnboardIR, DataManagerLeaves, BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DecisionsByModule, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FilesUnderLimits, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NpmAudit, OnboardBatch1, OnboardBatch2, OnboardBatch3, OnboardBatch4, OnboardBatch5, OnboardingDecisions, OnboardSlices, OnboardingForms, OnboardingJudge, OnboardMethodNulls, OnboardOwners, OnboardProbe, OnboardingRaise, OnboardTool, OnboardingTools, EventTrusted, OnboardUnion, OnboardUploader, OneDoor, Operators, QueueReach, RefreshOverlapHeld, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SkillChildModel, SkillModelInstance, SkillLicenseNotice, SkillStable, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
 unit: unbriefed (23): SlicesViews, SlicesInputs, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
 unit: returned (6): FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
 unit: ready (4): FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-lane: pushing at df18cb233 on feature/rewrite
+lane: pushing at b6aa594d8 on feature/rewrite
   leaves by: the last line `scripts/push.sh` prints
   exit line: "remote equals HEAD"
   goes to: lane: pushed
-ci: unread at df18cb233
+ci: unread at b6aa594d8
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
-file: over spec/CLAUDE.md: holds 2181 lines, its limit 150
-  leaves by: a unit that splits or cuts it; the mistakes are condensed, kinds merged, each line short enough to follow
-  exit line: "landed"
-  goes to: gone
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: df18cb233 Bring four rule files under their line limits: each folder's paragraphs move to a CLAUDE.md beside its files
-- Full check: spec check at df18cb233: 40 of 40 checks pass
-- .work/last-run.txt: 20261203-122348-4131 58919e9a1
+- HEAD: b6aa594d8 Keep each decision with what it decides: spec/CLAUDE.md's 305 entries move to 30 decisions files
+- Full check: spec check at b6aa594d8: 40 of 40 checks pass
+- .work/last-run.txt: 20261203-140752-34083 b6aa594d8
 
 ## Landed since the commit before the last spec: STATE commit
-df18cb233 Bring four rule files under their line limits: each folder's paragraphs move to a CLAUDE.md beside its files
-2b3ddcf1d spec: STATE and handoff at 58919e9a1
+b6aa594d8 Keep each decision with what it decides: spec/CLAUDE.md's 305 entries move to 30 decisions files
+261fe87bc spec: STATE and handoff at df18cb233
 
 ## Open
 open: 9 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
 Each, by file and line: `python3 scripts/open.py`.
 
 ## The owner's latest decisions
-spec/CLAUDE.md:563: - The owner, 2026-12-02 (verbatim in `spec/NOTES.md`), on onboarding: each Fusion slice is onboarded by its slice
-spec/CLAUDE.md:569: - The owner, 2026-12-02 (verbatim in `spec/NOTES.md`): a Fusion slice is proved by its primitives, the analyzers
+spec/FusionComponents/decisions.md:28: - The owner, 2026-12-02 (verbatim in `spec/NOTES.md`), on onboarding: each Fusion slice is onboarded by its slice
+spec/FusionComponents/decisions.md:34: - The owner, 2026-12-02 (verbatim in `spec/NOTES.md`): a Fusion slice is proved by its primitives, the analyzers
 
 ## The owner's notes that are open: date | kind | home | follow-up | the owner's words
 <!-- notes -->
-- 2026-12-02 | decision | spec/CLAUDE.md, Fusion: the onboarding engine is TypeScript checked by tsc, and an analyzer unit for value types, Argument doors and probe-only members follows the tool | the onboarding tool units, then the analyzer unit | "what produces better ourcomes choose that"
+- 2026-12-03 | decision | spec/FusionComponents/decisions.md: a member EJ2 types with no closed set keeps the door the tool generates: Position's X and Y a string and a number, keyConfigs' keys a string, ModuleDeclaration's args none | NoClosedSet | "ok follow what fusion code tells you"
+- 2026-12-02 | decision | spec/FusionComponents/decisions.md: the onboarding engine is TypeScript checked by tsc, and an analyzer unit for value types, Argument doors and probe-only members follows the tool | the onboarding tool units, then the analyzer unit | "what produces better ourcomes choose that"
 - 2026-12-02 | quality rule | Alis.Reactive.Fusion/Onboarding, a regular expression is an exception on a list a test holds, and no helper: each function in the module whose one job uses it | the onboarding tool units | "i would encourage one qualty rules, use of regular expression is an exception, never use helper like things. it just means u do not understand what you doing"
 - 2026-12-02 | quality rule | Alis.Reactive.Fusion/Onboarding, compiler-level code: one responsibility per module, an intermediate representation between deciding and emitting, judged by a Fable designer before it is built | the onboarding tool units | "its implementing modular concept, and S in solid where things are well designed, this is the highest level of risk to mitigate for framework success, so treat it such. consule with fable judge, once you have exact implemenation sketchd out not in theory"
 - 2026-12-02 | correction | .claude/skills/onboard-component, the skill called stable only when one command probes and generates every slice and prints how many of 51 pass, its second run changing no file | the all-slices runner unit | "again, this is emergency response, you have not considered anything when responding. we agreed that we will not repeat past mistakes, and yet here we are"
-- 2026-12-02 | decision | spec/CLAUDE.md, Fusion: a slice is proved by its primitives, the analyzers, the probe's record, the drift test and the tool's invariants, never by a page test of its own; the pages that use it keep passing | the all-slices runner unit | "for consuemers i do not care about their own tests, because as long you can gurantee correct reactive permtives are used, we already know frameowrk works"
-- 2026-12-02 | decision | spec/CLAUDE.md, Fusion: a new Syncfusion version regenerates every slice and consumers update, with no previous version supported; a lean skill over one tool, one deliberate script per component | the all-slices runner unit | "If a delibrate script is required per component then we keep skill lean, and write a proper tool that has vertical slice script for each component, and shared determistic way to determine where it needs to be. Then run anytime for all components of fusion, it will onboard. 2nd goal, if ran on diff version of fusion, it will re-generate all vertical slices, and consumers will be forced to udpate, no prvious version support is the decision(mine)."
+- 2026-12-02 | decision | spec/FusionComponents/decisions.md: a slice is proved by its primitives, the analyzers, the probe's record, the drift test and the tool's invariants, never by a page test of its own; the pages that use it keep passing | the all-slices runner unit | "for consuemers i do not care about their own tests, because as long you can gurantee correct reactive permtives are used, we already know frameowrk works"
+- 2026-12-02 | decision | spec/FusionComponents/decisions.md: a new Syncfusion version regenerates every slice and consumers update, with no previous version supported; a lean skill over one tool, one deliberate script per component | the all-slices runner unit | "If a delibrate script is required per component then we keep skill lean, and write a proper tool that has vertical slice script for each component, and shared determistic way to determine where it needs to be. Then run anytime for all components of fusion, it will onboard. 2nd goal, if ran on diff version of fusion, it will re-generate all vertical slices, and consumers will be forced to udpate, no prvious version support is the decision(mine)."
 - 2026-12-02 | decision | .claude/skills/onboard-component, the probe reads an EJ2 model object by its properties and the generator stops on two members of one class with one C# name | the skill unit ChildModel | "Fix the cause (Recommended)", to the DropDownButton itemTemplate gap batch 3 found
 - 2026-12-02 | direction | the queue of this file | queue | "lets not worry about if it pass on isolated run the browsers is tricky"
 - 2026-12-02 | correction | .claude/skills/onboard-component, every family the sweep finds when every page compiles against all 51 generated slices, fixed in one skill unit with a test each | the unit that stabilizes the skill | "i am asking you again, please stablize skill."
@@ -64,13 +60,12 @@ spec/CLAUDE.md:569: - The owner, 2026-12-02 (verbatim in `spec/NOTES.md`): a Fus
 - 2026-11-26 | direction | the queue of this file | queue | "lets hold on tracing, finish every other framework, and then leave handoff codex will take over"
 - 2026-11-18 | direction | the queue of this file | queue | "Think of real domain, which has all these complexities. Get rid of this desk thinking. Keep other pages, other browser tasks, but write this complex app from ground up with full scale complexity. This framework has features to handle it."
 - 2026-11-18 | direction | the queue of this file | queue | "I want you to build a skill out of that TLA plus and schema, which will be used by every consumer as well." "This skill you are building should be a guiding principle for any developer to write any complex app by simple decisions, because it has a map, right? It has clear names, right?"
-- 2026-11-18 | decision | spec/CLAUDE.md, the conformance app's decisions | MoveInSpec | "This should not be in the skill. This is for you to use the skill to write the app, but you have to first list down every feature the app will have ... The specs of the apps are a separate thing, but you should get help from the specs and the TLA plus that how that app should be written." "Why you need to do inventory again? You have TLA+, you have schema."
-- 2026-11-18 | decision | spec/CLAUDE.md, the conformance app's decisions | MoveInSpec | "The framework is not getting new code except the current module in progress. You gotta build the features of the app, and you are already building a skill that will help you write quickly. What decision you are talking about?"
-- 2026-11-18 | decision | spec/CLAUDE.md, the conformance app's decisions | MoveInSpec | "Yeah, I'm fine with the native packages." "Are you going to write components from scratch? That is what the TypeScript component was written for, right? So we can exercise the framework with conformance app, so it stay faster."
+- 2026-11-18 | decision | spec/Reference/decisions.md, the conformance app's decisions | MoveInSpec | "This should not be in the skill. This is for you to use the skill to write the app, but you have to first list down every feature the app will have ... The specs of the apps are a separate thing, but you should get help from the specs and the TLA plus that how that app should be written." "Why you need to do inventory again? You have TLA+, you have schema."
+- 2026-11-18 | decision | spec/Reference/decisions.md, the conformance app's decisions | MoveInSpec | "The framework is not getting new code except the current module in progress. You gotta build the features of the app, and you are already building a skill that will help you write quickly. What decision you are talking about?"
+- 2026-11-18 | decision | spec/Reference/decisions.md, the conformance app's decisions | MoveInSpec | "Yeah, I'm fine with the native packages." "Are you going to write components from scratch? That is what the TypeScript component was written for, right? So we can exercise the framework with conformance app, so it stay faster."
 - 2026-11-18 | quality rule | spec/Reference/native.json and tests/Alis.Reactive.Conformance.App/CLAUDE.md | ConformanceMembers | "Does it have a property returning a complex object, method, multiple parameters? You know, all those combinations have been repeated like 100 times by me." "does conformance has promise. So you can test the lanes of sync and async."
 - 2026-11-18 | quality rule | tests/Alis.Reactive.Conformance.App/CLAUDE.md | MoveInSpec | "Build an app which has all possible combinations." "Where is chain request? Where is parallel request? Where is complex conditions within each module? Where is header? Where is query string? Where is hidden fields? Where is getting value from other component?"
 - 2026-11-17 | process rule | .claude/rules/process.md | queue | "your whole goal is to get the tooling, the process, the quality rules, how to engage agents, how to scope their work, how to explicitly state what done means, and even for yourself, handoff before compaction notes, keeping it live, how to update status, the whole harness has to be reviewed." Left of it: a planted-defect line for each promise read by the landing script; the conformance app's coverage of the core's doors as a number; the independent inspection of the runtime and the core.
-- 2026-11-18 | decision | spec/CLAUDE.md | DecisionsByModule | "where you're gonna keep the decisions. So it cannot be one bulky file."
 - 2026-11-18 | quality rule | .claude/rules/views.md, and an analyzer of Alis.Reactive.Analyzers that refuses a plan opened over dynamic or object | TypedDoors | "Dude, why would you use dynamic? The whole point of the framework is tight, and you end up using dynamic. What a pity."
 - 2026-11-18 | quality rule | tests/Alis.Reactive.Conformance.App/CLAUDE.md | MoveInSlice1 | "For the app, you need to build fake data ... Sending request isn't enough. It has to send the correct payload so you can observe what is being returned, what is being changed ... you gotta build the domain model of the apps in memory so that you can observe real behavior rather than just assume, oh, I sent the request."
 - 2026-11-18 | direction | the queue of this file | queue | "I don't need acceptance numbers, sir. I need that complex app behavior asserted and proved. I am done with hearing excuses or fake numbers."
@@ -87,7 +82,6 @@ spec/CLAUDE.md:569: - The owner, 2026-12-02 (verbatim in `spec/NOTES.md`): a Fus
 - 2026-11-23 | direction | the queue of this file | queue | "keep worktree around"
 - 2026-11-23 | direction | the queue of this file | queue | "nah splitting inputbinidng now is such a huge change, explain in more detail, that could set us back to zero", then "yes, on input i will not approve that change in isolation, must have thought through design so prepare that, adhoc recommondations are forbidden"
 - 2026-11-24 | direction | the queue of this file | queue | "never lower the quality - just reminder"
-- 2026-11-25 | direction | the queue of this file | RowContainers | "1 seems more aligned, but make sure that all use cases are satified, including where bulk edit say row gets validated. I would like to see each use case form here before you action it." "Its very critical to get this right with high quality code and keep grammer and dev experience." "Bulk Edit is not about checking one row alone, it has two use cases, if action is in row, then row validate, if its applying to all rows then all validate." "write these use cases a md document, take this to fable xhigh designer, ask it to deliver on correctness, grammer consistency, quality, typed and your document must contain small but complete use examples. so design from fable is expected to be complete, then it gets tla+ and then it lands without loosing quality"
 - 2026-12-01 | direction | the queue of this file | queue | "Framework is complete in current shape. The onboarding has been stalled because of the onboarding skill for fusion components has been performing poorly in scoping what to onboard with high confidence ... We onboard public members, and do target browser verification for features where confidence is low to get high. Access the situation, where onboarding of one component is done within 5 mins, and stable 1.0 can be shipped. I expect a clear headed plan with exact defination of done. Know that its green field project." Then "what if we do not test the fusion components because framework behavior is already tested. The only gap is how accurate the skill onboards, and some parts for sure can be determistic."
 - 2026-12-01 | correction | .claude/skills/onboard-component/SKILL.md, a line that the framework freeze of 2026-11-26 leaves the onboarding skill and its tools open | the unit that switches the vendor contract on for Fusion | "how the build tooling is frozen, framework itself is frozen but onboarding skill and its tools are wide open sir"
 - 2026-12-01 | direction | the queue of this file | queue | "Find the optimal path to 1.0 that proves high quality, correctness and determistic onboarding (where applicable) with high confidence"
@@ -130,16 +124,17 @@ and selected Native slices from `feature/rewrite`; worktrees are kept.
 
 Every slice is generated by its slice script and `onboard-all.ts`: "51 of 51 slices onboarded, 0 without a slice
 script, 0 refused", a second run changing no file. A slice changes by its script and the tool, never by hand (the
-owner, 2026-12-02). The gaps 1f261afcd named keep the tool's verdicts, the lead's decision of 2026-12-03 from root
-CLAUDE.md, which keeps a string for a JavaScript name at the vendor boundary, and the owner's of 2026-12-01, which takes
-an enum from an EJ2 table `literals` reads: Position's X and Y stay a string and a number, keyConfigs' keys a string
-(EJ2's one list of them, defaultKeyConfigs, is protected), and ModuleDeclaration's args no door.
+owner, 2026-12-02). The gaps 1f261afcd named keep the tool's verdicts (the owner, 2026-12-03: "ok follow what fusion code tells you"):
+Position's X and Y stay a string and a number, keyConfigs' keys a string (EJ2's one list of them, defaultKeyConfigs, is
+protected), and ModuleDeclaration's args no door.
 
 ### Open, in order
 
-1. spec/CLAUDE.md, 2181 of 150 lines: the decisions split by module (the owner's note of 2026-11-18), with the reads
-   of it in check.py and handoff.py.
-2. Gaps named, not built: an object held as a dictionary's value in a JSON body on MVC 5; `Console` false has no
+1. scripts/land-unit.sh reads paths.txt with a loop that skips a last line with no newline, so a path goes unlanded
+   with no word (the lead's mistake, 2026-12-03: DecisionsByModule's first land missed its test file); it reads that line.
+2. NoClosedSet: the owner's decision of 2026-12-03 at the top of spec/FusionComponents/decisions.md, its words in
+   spec/NOTES.md.
+3. Gaps named, not built: an object held as a dictionary's value in a JSON body on MVC 5; `Console` false has no
    browser promise; the fresh MVC 5 app's net48 consumer fixture fails on this Mac for "-tl:off" (CI's Windows job
    runs it); the net48 `OpenTelemetryExporter` belongs to the held tracing work.
 <!-- /next -->

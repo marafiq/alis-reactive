@@ -1543,7 +1543,7 @@
     },
     "hedges": {
       "counts": {
-        "files": 127,
+        "files": 156,
         "hedges": 0
       },
       "detail": "no hedge word in the spec's prose",
@@ -1637,10 +1637,10 @@
         "modules": 26,
         "problems": 0,
         "slice_rows": 16,
-        "spec_entries": 41,
+        "spec_entries": 42,
         "tla": 17
       },
-      "detail": "each of the module table's 20 core modules is a folder of section 2.1's Alis.Reactive/ and in one of 16 SliceTree rows, each of its 26 modules a folder of section 2.1's projects and spec/<Module>/module.md; each of 17 TLA+ specs in section 2.6 sits at spec/<Owner>/ and TLC runs it; each of spec/'s 41 entries is a module folder or named by section 2.1's spec line",
+      "detail": "each of the module table's 20 core modules is a folder of section 2.1's Alis.Reactive/ and in one of 16 SliceTree rows, each of its 26 modules a folder of section 2.1's projects and spec/<Module>/module.md; each of 17 TLA+ specs in section 2.6 sits at spec/<Owner>/ and TLC runs it; each of spec/'s 42 entries is a module folder or named by section 2.1's spec line",
       "pass": true
     },
     "native_behaviors": {
@@ -1670,10 +1670,10 @@
     },
     "paths": {
       "counts": {
-        "paths": 217,
+        "paths": 218,
         "problems": 0
       },
-      "detail": "each of 217 paths of the staged tree and main's tip, down to tests, tools, build, examples, scripts, .github and .claude's folders, is kept by section 2 or retired by section 3, never both",
+      "detail": "each of 218 paths of the staged tree and main's tip, down to tests, tools, build, examples, scripts, .github and .claude's folders, is kept by section 2 or retired by section 3, never both",
       "pass": true
     },
     "plants": {
@@ -1687,7 +1687,7 @@
         "unrefused": 0
       },
       "detail": "276 refused plants caught and 89 accepted plants kept green; 39 of 39 checks proven both ways",
-      "digest": "09b25c6fdfd8af13684826d2ca8854c4098f1cec5336a522cc3e40a13d70545e",
+      "digest": "f42b3fcff12631c804c76ee6f4e10efb4e4715985276b424fa7a9f042de97b40",
       "pass": true
     },
     "probes": {
@@ -4755,7 +4755,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "df18cb23315fd63897c6bff962bac936f0571e78",
+  "read_at_head": "b6aa594d822ef143a082b0284817a5f7bbdf899e",
   "step": {
     "failing": [],
     "name": "End of session",
