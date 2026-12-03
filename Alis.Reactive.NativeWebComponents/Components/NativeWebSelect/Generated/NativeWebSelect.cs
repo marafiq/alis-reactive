@@ -12,7 +12,7 @@ using static Alis.Reactive.NativeWebComponents.Components.TextMarkup;
 namespace Alis.Reactive.NativeWebComponents.Components;
 
 /// <summary>A single-selection control whose options are strings.</summary>
-public sealed class NativeWebSelect : Component
+public sealed partial class NativeWebSelect : Component
 {
     /// <inheritdoc />
     public override ComponentVendor Vendor => ComponentVendor.Native;

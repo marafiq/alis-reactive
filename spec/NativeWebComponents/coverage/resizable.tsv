@@ -1,0 +1,86 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-resizable.api.getLayout	emitted	() => number[]
+ui-resizable.api.setLayout(options).reason	emitted	ResizableLayoutChangeReason | undefined
+ui-resizable.api.setLayout(options).event.defaultPrevented	emitted	boolean
+ui-resizable.api.setLayout(options).event.type	emitted	string
+ui-resizable.api.setLayout(options).event.preventDefault	emitted	() => void
+ui-resizable.api.setLayout(options).event.stopPropagation	emitted	() => void
+ui-resizable.api.setLayout(options).event	emitted	Event | undefined
+ui-resizable.api.setLayout	emitted	(layout: number[], options?: ResizableChangeOptions | undefined) => boolean
+ui-resizable.api.collapse	emitted	(panel: string | number, options?: ResizableChangeOptions | undefined) => boolean
+ui-resizable.api.expand	emitted	(panel: string | number, options?: ResizableChangeOptions | undefined) => boolean
+ui-resizable.api.resize	emitted	(panel: string | number, size: ResizableSize, options?: ResizableChangeOptions | undefined) => boolean
+ui-resizable.api.isCollapsed	emitted	(panel: string | number) => boolean
+ui-resizable.api	emitted	{ getLayout: () => number[]; setLayout: (layout: number[], options?: ResizableChangeOptions | undefined) => boolean; collapse: (panel: string | number, options?: ResizableChangeOptions | undefined) => boolean; expand: (panel: string | number, options?: ResizableChangeOptions | undefined) => boolean; resize: (panel: ...
+ui-resizable.autoSaveId	emitted	string | undefined
+ui-resizable.controller	emitted	{ getLayout: () => number[]; setLayout: (layout: number[], options?: ResizableChangeOptions | undefined) => boolean; collapse: (panel: string | number, options?: ResizableChangeOptions | undefined) => boolean; expand: (panel: string | number, options?: ResizableChangeOptions | undefined) => boolean; resize: (panel: ...
+ui-resizable.debug	emitted	boolean
+ui-resizable.defaultLayout	emitted	AlisCatalogType145
+ui-resizable.disabled	emitted	boolean
+ui-resizable.largeStep	emitted	number | undefined
+ui-resizable.layout	emitted	number[]
+ui-resizable.orientation	emitted	"horizontal" | "vertical" | undefined
+ui-resizable.step	emitted	number | undefined
+ui-resizable.storage.getItem	emitted	(key: string) => string | null
+ui-resizable.storage.setItem	emitted	(key: string, value: string) => void
+ui-resizable.storage	emitted	ResizableStorage | undefined
+ui-resizable.event.layoutchange.detail.reason	emitted	"imperative" | "resize" | "drag" | "step-key" | "collapse"
+ui-resizable.event.layoutchange.detail.event.detail	emitted	number
+ui-resizable.event.layoutchange.detail.event.defaultPrevented	emitted	boolean
+ui-resizable.event.layoutchange.detail.event.type	emitted	string
+ui-resizable.event.layoutchange.detail.event.preventDefault	emitted	() => void
+ui-resizable.event.layoutchange.detail.event.stopPropagation	emitted	() => void
+ui-resizable.event.layoutchange.detail.event.height	emitted	number
+ui-resizable.event.layoutchange.detail.event.width	emitted	number
+ui-resizable.event.layoutchange.detail.event.button	emitted	number
+ui-resizable.event.layoutchange.detail.event.clientX	emitted	number
+ui-resizable.event.layoutchange.detail.event.clientY	emitted	number
+ui-resizable.event.layoutchange.detail.event.x	emitted	number
+ui-resizable.event.layoutchange.detail.event.y	emitted	number
+ui-resizable.event.layoutchange.detail.event.key	emitted	string
+ui-resizable.event.layoutchange.detail.event	emitted	PointerEvent | MouseEvent | KeyboardEvent | undefined
+ui-resizable.event.layoutchange.detail.source	emitted	ChangeSource
+ui-resizable.event.layoutchange.detail.value	emitted	number[]
+ui-resizable.event.layoutchange.detail	emitted	UiChangeDetail<number[], { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "drag"; event?: PointerEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; }>
+ui-resizable.event.layoutchange.defaultPrevented	emitted	boolean
+ui-resizable.event.layoutchange.type	emitted	string
+ui-resizable.event.layoutchange.preventDefault	emitted	() => void
+ui-resizable.event.layoutchange.stopPropagation	emitted	() => void
+ui-resizable.event.layoutchange	emitted	UiChangeEvent<number[], ResizableLayoutChangeReason>
+ui-resizable.event.layoutcommit.detail.reason	emitted	"imperative" | "resize" | "drag" | "step-key" | "collapse"
+ui-resizable.event.layoutcommit.detail.event	emitted	PointerEvent | MouseEvent | KeyboardEvent | undefined
+ui-resizable.event.layoutcommit.detail.source	emitted	ChangeSource
+ui-resizable.event.layoutcommit.detail.value	emitted	number[]
+ui-resizable.event.layoutcommit.detail	emitted	UiChangeDetail<number[], CommitDetails<ResizableLayoutChangeReason>>
+ui-resizable.event.layoutcommit.defaultPrevented	emitted	boolean
+ui-resizable.event.layoutcommit.type	emitted	string
+ui-resizable.event.layoutcommit.preventDefault	emitted	() => void
+ui-resizable.event.layoutcommit.stopPropagation	emitted	() => void
+ui-resizable.event.layoutcommit	emitted	UiDetailedChangeEvent<number[], CommitDetails<ResizableLayoutChangeReason>>
+ui-resizable.attribute.layout	emitted	string
+ui-resizable.attribute.default-layout	emitted	string
+ui-resizable.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-resizable.attribute.disabled	emitted	boolean
+ui-resizable.attribute.step	emitted	number
+ui-resizable.attribute.large-step	emitted	number
+ui-resizable.attribute.auto-save-id	emitted	string
+ui-resizable.attribute.debug	emitted	boolean
+ui-resizable-handle.disabled	emitted	boolean
+ui-resizable-handle.attribute.disabled	emitted	boolean
+ui-resizable-handle.attribute.for	emitted	string
+ui-resizable-handle.attribute.as-child	emitted	boolean
+ui-resizable-panel.collapsedSize	emitted	ResizableSize | undefined
+ui-resizable-panel.collapsible	emitted	boolean
+ui-resizable-panel.defaultSize	emitted	ResizableSize | undefined
+ui-resizable-panel.id	emitted	string
+ui-resizable-panel.maxSize	emitted	ResizableSize | undefined
+ui-resizable-panel.minSize	emitted	ResizableSize | undefined
+ui-resizable-panel.attribute.id	emitted	string
+ui-resizable-panel.attribute.default-size	emitted	number | `${number}px` | `${number}rem` | `${number}%`
+ui-resizable-panel.attribute.min-size	emitted	number | `${number}px` | `${number}rem` | `${number}%`
+ui-resizable-panel.attribute.max-size	emitted	number | `${number}px` | `${number}rem` | `${number}%`
+ui-resizable-panel.attribute.collapsible	emitted	boolean
+ui-resizable-panel.attribute.collapsed-size	emitted	number | `${number}px` | `${number}rem` | `${number}%`
+ui-resizable-panel.attribute.for	emitted	string
+ui-resizable-panel.attribute.as-child	emitted	boolean

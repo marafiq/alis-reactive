@@ -1,0 +1,134 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-toast.attribute.for	emitted	string
+ui-toast.attribute.as-child	emitted	boolean
+ui-toast-action.dismiss	emitted	boolean
+ui-toast-action.event.action.detail.source	emitted	ChangeSource
+ui-toast-action.event.action.detail.waitUntil(promise)	unresolved	Promise<unknown>
+ui-toast-action.event.action.detail.waitUntil	unresolved	(promise: Promise<unknown>) => void
+ui-toast-action.event.action.detail	emitted	UiActionDetail
+ui-toast-action.event.action.defaultPrevented	emitted	boolean
+ui-toast-action.event.action.type	emitted	string
+ui-toast-action.event.action.preventDefault	emitted	() => void
+ui-toast-action.event.action.stopPropagation	emitted	() => void
+ui-toast-action.event.action	emitted	CustomEvent<UiActionDetail>
+ui-toast-action.event.action.waitUntil [reactive handler]	emitted	NativeWebToastActionActionWork
+ui-toast-action.attribute.dismiss	emitted	boolean
+ui-toast-action.attribute.for	emitted	string
+ui-toast-close.event.action.detail.source	emitted	ChangeSource
+ui-toast-close.event.action.detail.waitUntil(promise)	unresolved	Promise<unknown>
+ui-toast-close.event.action.detail.waitUntil	unresolved	(promise: Promise<unknown>) => void
+ui-toast-close.event.action.detail	emitted	UiActionDetail
+ui-toast-close.event.action.defaultPrevented	emitted	boolean
+ui-toast-close.event.action.type	emitted	string
+ui-toast-close.event.action.preventDefault	emitted	() => void
+ui-toast-close.event.action.stopPropagation	emitted	() => void
+ui-toast-close.event.action	emitted	CustomEvent<UiActionDetail>
+ui-toast-close.event.action.waitUntil [reactive handler]	emitted	NativeWebToastCloseActionWork
+ui-toast-close.attribute.for	emitted	string
+ui-toast-description.attribute.for	emitted	string
+ui-toast-description.attribute.as-child	emitted	boolean
+ui-toast-region.align	emitted	"start" | "end" | "center" | undefined
+ui-toast-region.api.focus	emitted	() => boolean
+ui-toast-region.api.pause	emitted	(reason: ToastPauseReason) => void
+ui-toast-region.api.resume	emitted	(reason: ToastPauseReason) => void
+ui-toast-region.api	emitted	Pick<ToastRegionApi, "focus" | "pause" | "resume">
+ui-toast-region.debug	emitted	boolean
+ui-toast-region.expanded	emitted	boolean
+ui-toast-region.label	absent	declared in TypeScript; absent from the registered element
+ui-toast-region.maxVisible	emitted	number | undefined
+ui-toast-region.pendingAnnouncement	emitted	string | undefined
+ui-toast-region.placed	absent	declared in TypeScript; absent from the registered element
+ui-toast-region.renderToast(toast).action.label [Node].textContent	emitted	string | null
+ui-toast-region.renderToast(toast).action.label	emitted	ToastContent
+ui-toast-region.renderToast(toast).action.onAction(event).defaultPrevented	emitted	boolean
+ui-toast-region.renderToast(toast).action.onAction(event).type	emitted	string
+ui-toast-region.renderToast(toast).action.onAction(event).preventDefault	emitted	() => void
+ui-toast-region.renderToast(toast).action.onAction(event).stopPropagation	emitted	() => void
+ui-toast-region.renderToast(toast).action.onAction(details).source	emitted	ChangeSource
+ui-toast-region.renderToast(toast).action.onAction	unresolved	((event: Event | undefined, details: ActionDetails) => unknown) | undefined
+ui-toast-region.renderToast(toast).action.href	emitted	string | undefined
+ui-toast-region.renderToast(toast).action.dismiss	emitted	boolean | undefined
+ui-toast-region.renderToast(toast).action	emitted	ToastAction<ToastContent> | undefined
+ui-toast-region.renderToast(toast).description	emitted	ToastContent | undefined
+ui-toast-region.renderToast(toast).title	emitted	ToastContent | undefined
+ui-toast-region.renderToast(toast).cancel.label	emitted	ToastContent
+ui-toast-region.renderToast(toast).cancel.onCancel	unresolved	((event: Event | undefined, details: ActionDetails) => void) | undefined
+ui-toast-region.renderToast(toast).cancel	emitted	ToastCancel<ToastContent> | undefined
+ui-toast-region.renderToast(toast).dismissible	emitted	boolean | undefined
+ui-toast-region.renderToast(toast).data	emitted	unknown
+ui-toast-region.renderToast(toast).onDismiss(details).reason	emitted	"close-press" | "escape-key" | "action" | "swipe" | "imperative" | "timeout"
+ui-toast-region.renderToast(toast).onDismiss(details).event.defaultPrevented	emitted	boolean
+ui-toast-region.renderToast(toast).onDismiss(details).event.type	emitted	string
+ui-toast-region.renderToast(toast).onDismiss(details).event.preventDefault	emitted	() => void
+ui-toast-region.renderToast(toast).onDismiss(details).event.stopPropagation	emitted	() => void
+ui-toast-region.renderToast(toast).onDismiss(details).event.height	emitted	number
+ui-toast-region.renderToast(toast).onDismiss(details).event.width	emitted	number
+ui-toast-region.renderToast(toast).onDismiss(details).event.button	emitted	number
+ui-toast-region.renderToast(toast).onDismiss(details).event.clientX	emitted	number
+ui-toast-region.renderToast(toast).onDismiss(details).event.clientY	emitted	number
+ui-toast-region.renderToast(toast).onDismiss(details).event.x	emitted	number
+ui-toast-region.renderToast(toast).onDismiss(details).event.y	emitted	number
+ui-toast-region.renderToast(toast).onDismiss(details).event.detail	emitted	number
+ui-toast-region.renderToast(toast).onDismiss(details).event.key	emitted	string
+ui-toast-region.renderToast(toast).onDismiss(details).event	emitted	PointerEvent | MouseEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-toast-region.renderToast(toast).onDismiss(details).source	emitted	ChangeSource
+ui-toast-region.renderToast(toast).onDismiss(details).cancel	unresolved	() => void
+ui-toast-region.renderToast(toast).onDismiss(details).canceled	emitted	boolean
+ui-toast-region.renderToast(toast).onDismiss	unresolved	((details: ToastDismissDetails) => void) | undefined
+ui-toast-region.renderToast(toast).id	emitted	string
+ui-toast-region.renderToast(toast).type	emitted	ToastType
+ui-toast-region.renderToast(toast).duration	emitted	number
+ui-toast-region.renderToast(toast).priority	emitted	"polite" | "assertive"
+ui-toast-region.renderToast(toast).version	emitted	number
+ui-toast-region.renderToast(toast).order	emitted	number
+ui-toast-region.renderToast(el).id	emitted	string
+ui-toast-region.renderToast(el).tagName	emitted	string
+ui-toast-region.renderToast(el).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-toast-region.renderToast(el).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-toast-region.renderToast(el).textContent	emitted	string
+ui-toast-region.renderToast(el).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-toast-region.renderToast	emitted	CallbackHandlers.RenderToast via callback-property listening
+ui-toast-region.shortcut	emitted	string | null | undefined
+ui-toast-region.side	emitted	"top" | "bottom" | undefined
+ui-toast-region.toaster.success(message).id	emitted	string | undefined
+ui-toast-region.toaster.success(message).title	emitted	ToastContent | undefined
+ui-toast-region.toaster.success(message).description	emitted	ToastContent | undefined
+ui-toast-region.toaster.success(message).type	emitted	ToastType | undefined
+ui-toast-region.toaster.success(message).duration	emitted	number | undefined
+ui-toast-region.toaster.success(message).priority	emitted	"polite" | "assertive" | undefined
+ui-toast-region.toaster.success(message).action	emitted	ToastAction<ToastContent> | undefined
+ui-toast-region.toaster.success(message).cancel	emitted	ToastCancel<ToastContent> | undefined
+ui-toast-region.toaster.success(message).dismissible	emitted	boolean | undefined
+ui-toast-region.toaster.success(message).data	emitted	unknown
+ui-toast-region.toaster.success(message).onDismiss	unresolved	((details: ToastDismissDetails) => void) | undefined
+ui-toast-region.toaster.success	emitted	(message: ToastContent | ToastOptions<ToastContent>, options?: ToastOptions<ToastContent> | undefined) => string
+ui-toast-region.toaster.error	emitted	(message: ToastContent | ToastOptions<ToastContent>, options?: ToastOptions<ToastContent> | undefined) => string
+ui-toast-region.toaster.info	emitted	(message: ToastContent | ToastOptions<ToastContent>, options?: ToastOptions<ToastContent> | undefined) => string
+ui-toast-region.toaster.warning	emitted	(message: ToastContent | ToastOptions<ToastContent>, options?: ToastOptions<ToastContent> | undefined) => string
+ui-toast-region.toaster.loading	emitted	(message: ToastContent | ToastOptions<ToastContent>, options?: ToastOptions<ToastContent> | undefined) => string
+ui-toast-region.toaster.promise(promise)	unresolved	Promise<Value>
+ui-toast-region.toaster.promise(promise)	unresolved	() => Promise<Value>
+ui-toast-region.toaster.promise(messages).loading	emitted	ToastContent | ToastOptions<ToastContent>
+ui-toast-region.toaster.promise(messages).success [callback]	unresolved	(value: Value) => ToastContent | ToastOptions<ToastContent>
+ui-toast-region.toaster.promise(messages).success	emitted	PromiseMessage<ToastContent, Value> | undefined
+ui-toast-region.toaster.promise(messages).error [callback]	unresolved	(value: unknown) => ToastContent | ToastOptions<ToastContent>
+ui-toast-region.toaster.promise(messages).error	emitted	PromiseMessage<ToastContent, unknown> | undefined
+ui-toast-region.toaster.promise	unresolved	<Value>(promise: Promise<Value> | (() => Promise<Value>), messages: { loading: ToastContent | ToastOptions<ToastContent>; success?: PromiseMessage<...> | undefined; error?: PromiseMessage<...> | undefined; }, options?: ToastOptions<...> | undefined) => string
+ui-toast-region.toaster.update	emitted	(id: string, options: ToastContent | ToastOptions<ToastContent>) => boolean
+ui-toast-region.toaster.dismiss	emitted	(id?: string | undefined) => void
+ui-toast-region.toaster.toasts	emitted	() => readonly Toast<ToastContent>[]
+ui-toast-region.toaster.subscribe()()	emitted	() => void
+ui-toast-region.toaster.subscribe(listener)	unresolved	() => void
+ui-toast-region.toaster.subscribe	unresolved	(listener: () => void) => () => void
+ui-toast-region.toaster()	emitted	Toaster<ToastContent>
+ui-toast-region.toaster	emitted	Toaster<ToastContent> | undefined
+ui-toast-region.attribute.side	emitted	"top" | "bottom"
+ui-toast-region.attribute.align	emitted	"center" | "start" | "end"
+ui-toast-region.attribute.max-visible	emitted	number
+ui-toast-region.attribute.expanded	emitted	boolean
+ui-toast-region.attribute.shortcut	emitted	string
+ui-toast-region.attribute.pending-announcement	emitted	string
+ui-toast-region.attribute.debug	emitted	boolean
+ui-toast-title.attribute.for	emitted	string
+ui-toast-title.attribute.as-child	emitted	boolean

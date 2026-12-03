@@ -1,0 +1,30 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-timeline.api.focus	emitted	(value?: string | undefined) => void
+ui-timeline.api	emitted	{ focus: (value?: string | undefined) => void; }
+ui-timeline.busy	emitted	boolean
+ui-timeline.controller	emitted	{ focus: (value?: string | undefined) => void; } | undefined
+ui-timeline.debug	emitted	boolean
+ui-timeline.feed	emitted	boolean
+ui-timeline.loop	emitted	boolean
+ui-timeline.orientation	emitted	TimelineOrientation | undefined
+ui-timeline.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-timeline.attribute.loop	emitted	boolean
+ui-timeline.attribute.feed	emitted	boolean
+ui-timeline.attribute.busy	emitted	boolean
+ui-timeline.attribute.debug	emitted	boolean
+ui-timeline-connector.attribute.for	emitted	string
+ui-timeline-connector.attribute.as-child	emitted	boolean
+ui-timeline-description.attribute.for	emitted	string
+ui-timeline-description.attribute.as-child	emitted	boolean
+ui-timeline-item.status	emitted	TimelineStatus | undefined
+ui-timeline-item.value	emitted	string | undefined
+ui-timeline-item.attribute.value	emitted	string
+ui-timeline-item.attribute.status	emitted	"complete" | "current" | "upcoming"
+ui-timeline-item.attribute.for	emitted	string
+ui-timeline-item.attribute.as-child	emitted	boolean
+ui-timeline-marker.attribute.for	emitted	string
+ui-timeline-marker.attribute.as-child	emitted	boolean
+ui-timeline-time.attribute.for	emitted	string
+ui-timeline-title.attribute.for	emitted	string
+ui-timeline-title.attribute.as-child	emitted	boolean

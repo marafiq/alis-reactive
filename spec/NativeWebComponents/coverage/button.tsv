@@ -1,0 +1,21 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-button.debug	emitted	boolean
+ui-button.disabled	emitted	boolean
+ui-button.focusableWhenDisabled	emitted	boolean
+ui-button.pendingAnnouncement	emitted	string | undefined
+ui-button.type	absent	declared in TypeScript; absent from the registered element
+ui-button.event.action.detail.source	emitted	ChangeSource
+ui-button.event.action.detail.waitUntil(promise)	unresolved	Promise<unknown>
+ui-button.event.action.detail.waitUntil	unresolved	(promise: Promise<unknown>) => void
+ui-button.event.action.detail	emitted	UiActionDetail
+ui-button.event.action.defaultPrevented	emitted	boolean
+ui-button.event.action.type	emitted	string
+ui-button.event.action.preventDefault	emitted	() => void
+ui-button.event.action.stopPropagation	emitted	() => void
+ui-button.event.action	emitted	CustomEvent<UiActionDetail>
+ui-button.event.action.waitUntil [reactive handler]	emitted	NativeWebButtonActionWork
+ui-button.attribute.disabled	emitted	boolean
+ui-button.attribute.focusable-when-disabled	emitted	boolean
+ui-button.attribute.pending-announcement	emitted	string
+ui-button.attribute.debug	emitted	boolean

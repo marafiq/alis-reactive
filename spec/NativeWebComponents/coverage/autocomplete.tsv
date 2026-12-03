@@ -1,0 +1,245 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-autocomplete.announcement(change).type	emitted	"results" | "removed"
+ui-autocomplete.announcement(change).count	emitted	number
+ui-autocomplete.announcement(change).query	emitted	string
+ui-autocomplete.announcement(change).loading	emitted	boolean
+ui-autocomplete.announcement(change).label	emitted	string
+ui-autocomplete.announcement	emitted	((change: ListAnnouncement) => string | null | undefined) | undefined
+ui-autocomplete.api.isOpen	emitted	() => boolean
+ui-autocomplete.api.setOpen(options).reason	emitted	AutocompleteOpenChangeReason | undefined
+ui-autocomplete.api.setOpen(options).event.defaultPrevented	emitted	boolean
+ui-autocomplete.api.setOpen(options).event.type	emitted	string
+ui-autocomplete.api.setOpen(options).event.preventDefault	emitted	() => void
+ui-autocomplete.api.setOpen(options).event.stopPropagation	emitted	() => void
+ui-autocomplete.api.setOpen(options).event	emitted	Event | undefined
+ui-autocomplete.api.setOpen	emitted	(open: boolean, options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean
+ui-autocomplete.api.open().reason	emitted	AutocompleteOpenChangeReason | "unmount"
+ui-autocomplete.api.open().source	emitted	ChangeSource
+ui-autocomplete.api.open().returnValue	absent	undefined
+ui-autocomplete.api.open(options).reason	emitted	AutocompleteOpenChangeReason | undefined
+ui-autocomplete.api.open(options).event	emitted	Event | undefined
+ui-autocomplete.api.open(options).signal	emitted	AbortSignal | undefined
+ui-autocomplete.api.open	emitted	(options?: (AutocompleteChangeOptions<AutocompleteOpenChangeReason> & { signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-autocomplete.api.close	emitted	(options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean
+ui-autocomplete.api.toggle	emitted	(options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean
+ui-autocomplete.api.getValue	emitted	() => string
+ui-autocomplete.api.setValue(options).reason	emitted	AutocompleteValueChangeReason | undefined
+ui-autocomplete.api.setValue(options).event	emitted	Event | undefined
+ui-autocomplete.api.setValue	emitted	(value: string, options?: AutocompleteChangeOptions<AutocompleteValueChangeReason> | undefined) => boolean
+ui-autocomplete.api.clear	emitted	(options?: AutocompleteChangeOptions<AutocompleteValueChangeReason> | undefined) => boolean
+ui-autocomplete.api.getHighlighted	emitted	() => string | null
+ui-autocomplete.api.highlight	emitted	(value: string | null) => boolean
+ui-autocomplete.api.focus	emitted	() => void
+ui-autocomplete.api	emitted	{ isOpen: () => boolean; setOpen: (open: boolean, options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; ... 8 more ...; focus: () => void; }
+ui-autocomplete.autoHighlight	emitted	boolean
+ui-autocomplete.container.textContent	emitted	string
+ui-autocomplete.container.id	emitted	string
+ui-autocomplete.container.tagName	emitted	string
+ui-autocomplete.container.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-autocomplete.container.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-autocomplete.container	emitted	AlisCatalogType7
+ui-autocomplete.controller	emitted	{ isOpen: () => boolean; setOpen: (open: boolean, options?: AutocompleteChangeOptions<AutocompleteOpenChangeReason> | undefined) => boolean; ... 8 more ...; focus: () => void; } | undefined
+ui-autocomplete.debug	emitted	boolean
+ui-autocomplete.defaultOpen	emitted	boolean
+ui-autocomplete.defaultValue	emitted	string | undefined
+ui-autocomplete.disabled	emitted	boolean
+ui-autocomplete.dismissible	emitted	boolean
+ui-autocomplete.emptyItems	emitted	ListData<string> | undefined
+ui-autocomplete.filter [callback](item).value	emitted	string
+ui-autocomplete.filter [callback](item).label	emitted	string
+ui-autocomplete.filter [callback](item).keywords	emitted	string[] | undefined
+ui-autocomplete.filter [callback](item).disabled	emitted	boolean | undefined
+ui-autocomplete.filter	emitted	SearchFilter<string> | undefined
+ui-autocomplete.form	emitted	string | undefined
+ui-autocomplete.inlineComplete	emitted	boolean
+ui-autocomplete.items	emitted	ListData<string> | undefined
+ui-autocomplete.loop	emitted	boolean
+ui-autocomplete.modal	emitted	boolean | "pointer" | undefined
+ui-autocomplete.name	emitted	string | undefined
+ui-autocomplete.open	emitted	boolean
+ui-autocomplete.openOnFocus	emitted	boolean
+ui-autocomplete.presentation	emitted	PresentationSetting<"popover"> | undefined
+ui-autocomplete.readOnly	emitted	boolean
+ui-autocomplete.required	emitted	boolean
+ui-autocomplete.status	emitted	AsyncOptionsStatus | undefined
+ui-autocomplete.submitOnSelect	emitted	boolean
+ui-autocomplete.value	emitted	string
+ui-autocomplete.event.dismissattempt.detail.reason	emitted	"outside-press" | "escape-key" | "back" | "swipe"
+ui-autocomplete.event.dismissattempt.detail.event.defaultPrevented	emitted	boolean
+ui-autocomplete.event.dismissattempt.detail.event.type	emitted	string
+ui-autocomplete.event.dismissattempt.detail.event.preventDefault	emitted	() => void
+ui-autocomplete.event.dismissattempt.detail.event.stopPropagation	emitted	() => void
+ui-autocomplete.event.dismissattempt.detail.event.height	emitted	number
+ui-autocomplete.event.dismissattempt.detail.event.width	emitted	number
+ui-autocomplete.event.dismissattempt.detail.event.button	emitted	number
+ui-autocomplete.event.dismissattempt.detail.event.clientX	emitted	number
+ui-autocomplete.event.dismissattempt.detail.event.clientY	emitted	number
+ui-autocomplete.event.dismissattempt.detail.event.x	emitted	number
+ui-autocomplete.event.dismissattempt.detail.event.y	emitted	number
+ui-autocomplete.event.dismissattempt.detail.event.detail	emitted	number
+ui-autocomplete.event.dismissattempt.detail.event.key	emitted	string
+ui-autocomplete.event.dismissattempt.detail.event	emitted	Event | PointerEvent | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-autocomplete.event.dismissattempt.detail	emitted	{ reason: "outside-press"; event?: MouseEvent | undefined; } | { reason: "escape-key"; event?: KeyboardEvent | undefined; } | { reason: "back"; event?: Event | undefined; } | { ...; }
+ui-autocomplete.event.dismissattempt.defaultPrevented	emitted	boolean
+ui-autocomplete.event.dismissattempt.type	emitted	string
+ui-autocomplete.event.dismissattempt.preventDefault	emitted	() => void
+ui-autocomplete.event.dismissattempt.stopPropagation	emitted	() => void
+ui-autocomplete.event.dismissattempt	emitted	UiDismissAttemptEvent<AutocompleteDismissReason>
+ui-autocomplete.event.highlight.detail.index	emitted	number
+ui-autocomplete.event.highlight.detail.event	emitted	Event | undefined
+ui-autocomplete.event.highlight.detail.value	emitted	unknown
+ui-autocomplete.event.highlight.detail	emitted	ListHighlightDetails & { value: unknown; }
+ui-autocomplete.event.highlight.defaultPrevented	emitted	boolean
+ui-autocomplete.event.highlight.type	emitted	string
+ui-autocomplete.event.highlight.preventDefault	emitted	() => void
+ui-autocomplete.event.highlight.stopPropagation	emitted	() => void
+ui-autocomplete.event.highlight	emitted	UiHighlightEvent
+ui-autocomplete.event.loadmore.detail	emitted	{}
+ui-autocomplete.event.loadmore.defaultPrevented	emitted	boolean
+ui-autocomplete.event.loadmore.type	emitted	string
+ui-autocomplete.event.loadmore.preventDefault	emitted	() => void
+ui-autocomplete.event.loadmore.stopPropagation	emitted	() => void
+ui-autocomplete.event.loadmore	emitted	UiLoadMoreEvent
+ui-autocomplete.event.openchange.detail.reason	emitted	"trigger-press" | "close-press" | "outside-press" | "escape-key" | "back" | "swipe" | "imperative" | "input-change" | "item-press" | "focus-out" | "window-blur" | "anchor-hidden" | "trigger-focus" | "input-commit"
+ui-autocomplete.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-autocomplete.event.openchange.detail.event.type	emitted	string
+ui-autocomplete.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-autocomplete.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-autocomplete.event.openchange.detail.event.height	emitted	number
+ui-autocomplete.event.openchange.detail.event.width	emitted	number
+ui-autocomplete.event.openchange.detail.event.button	emitted	number
+ui-autocomplete.event.openchange.detail.event.clientX	emitted	number
+ui-autocomplete.event.openchange.detail.event.clientY	emitted	number
+ui-autocomplete.event.openchange.detail.event.x	emitted	number
+ui-autocomplete.event.openchange.detail.event.y	emitted	number
+ui-autocomplete.event.openchange.detail.event.detail	emitted	number
+ui-autocomplete.event.openchange.detail.event.key	emitted	string
+ui-autocomplete.event.openchange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-autocomplete.event.openchange.detail.source	emitted	ChangeSource
+ui-autocomplete.event.openchange.detail.value	emitted	boolean
+ui-autocomplete.event.openchange.detail	emitted	UiChangeDetail<boolean, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 12 more ... | { ...; }>
+ui-autocomplete.event.openchange.defaultPrevented	emitted	boolean
+ui-autocomplete.event.openchange.type	emitted	string
+ui-autocomplete.event.openchange.preventDefault	emitted	() => void
+ui-autocomplete.event.openchange.stopPropagation	emitted	() => void
+ui-autocomplete.event.openchange	emitted	UiChangeEvent<boolean, AutocompleteOpenChangeReason>
+ui-autocomplete.event.openchangecomplete.detail.value	emitted	boolean
+ui-autocomplete.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-autocomplete.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-autocomplete.event.openchangecomplete.type	emitted	string
+ui-autocomplete.event.openchangecomplete.preventDefault	emitted	() => void
+ui-autocomplete.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-autocomplete.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-autocomplete.event.submit.detail.value	emitted	string
+ui-autocomplete.event.submit.detail	emitted	{ value: string; }
+ui-autocomplete.event.submit.defaultPrevented	emitted	boolean
+ui-autocomplete.event.submit.type	emitted	string
+ui-autocomplete.event.submit.preventDefault	emitted	() => void
+ui-autocomplete.event.submit.stopPropagation	emitted	() => void
+ui-autocomplete.event.submit	emitted	CustomEvent<{ value: string; }>
+ui-autocomplete.event.valuechange.detail.item.value	emitted	string
+ui-autocomplete.event.valuechange.detail.item.label	emitted	string
+ui-autocomplete.event.valuechange.detail.item	emitted	{ value: string; label: string; } | undefined
+ui-autocomplete.event.valuechange.detail.reason	emitted	"escape-key" | "imperative" | "input-change" | "item-press" | "reset" | "list-navigation" | "clear-press"
+ui-autocomplete.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-autocomplete.event.valuechange.detail.event.type	emitted	string
+ui-autocomplete.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-autocomplete.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-autocomplete.event.valuechange.detail.event.button	emitted	number
+ui-autocomplete.event.valuechange.detail.event.clientX	emitted	number
+ui-autocomplete.event.valuechange.detail.event.clientY	emitted	number
+ui-autocomplete.event.valuechange.detail.event.x	emitted	number
+ui-autocomplete.event.valuechange.detail.event.y	emitted	number
+ui-autocomplete.event.valuechange.detail.event.detail	emitted	number
+ui-autocomplete.event.valuechange.detail.event.key	emitted	string
+ui-autocomplete.event.valuechange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | undefined
+ui-autocomplete.event.valuechange.detail.source	emitted	ChangeSource
+ui-autocomplete.event.valuechange.detail.composing	emitted	boolean
+ui-autocomplete.event.valuechange.detail.value	emitted	string
+ui-autocomplete.event.valuechange.detail	emitted	UiChangeDetail<string, AutocompleteValueChangeDetails>
+ui-autocomplete.event.valuechange.defaultPrevented	emitted	boolean
+ui-autocomplete.event.valuechange.type	emitted	string
+ui-autocomplete.event.valuechange.preventDefault	emitted	() => void
+ui-autocomplete.event.valuechange.stopPropagation	emitted	() => void
+ui-autocomplete.event.valuechange	emitted	UiDetailedChangeEvent<string, AutocompleteValueChangeDetails>
+ui-autocomplete.attribute.container	emitted	string
+ui-autocomplete.attribute.value	emitted	string
+ui-autocomplete.attribute.default-value	emitted	string
+ui-autocomplete.attribute.open	emitted	boolean
+ui-autocomplete.attribute.default-open	emitted	boolean
+ui-autocomplete.attribute.filter	emitted	false | "startsWith" | "contains" | "fuzzy"
+ui-autocomplete.attribute.inline-complete	emitted	boolean
+ui-autocomplete.attribute.auto-highlight	emitted	boolean
+ui-autocomplete.attribute.open-on-focus	emitted	boolean
+ui-autocomplete.attribute.submit-on-select	emitted	boolean
+ui-autocomplete.attribute.status	emitted	"error" | "idle" | "loading"
+ui-autocomplete.attribute.loop	emitted	boolean
+ui-autocomplete.attribute.modal	emitted	boolean | "pointer"
+ui-autocomplete.attribute.presentation	emitted	"popover" | "sheet" | "auto"
+ui-autocomplete.attribute.disabled	emitted	boolean
+ui-autocomplete.attribute.read-only	emitted	boolean
+ui-autocomplete.attribute.required	emitted	boolean
+ui-autocomplete.attribute.name	emitted	string
+ui-autocomplete.attribute.form	emitted	string
+ui-autocomplete.attribute.dismissible	emitted	boolean
+ui-autocomplete.attribute.debug	emitted	boolean
+ui-autocomplete-arrow.attribute.for	emitted	string
+ui-autocomplete-arrow.attribute.as-child	emitted	boolean
+ui-autocomplete-clear.keepMounted	emitted	boolean
+ui-autocomplete-clear.attribute.keep-mounted	emitted	boolean
+ui-autocomplete-clear.attribute.for	emitted	string
+ui-autocomplete-content.align	emitted	Align | undefined
+ui-autocomplete-content.alignOffset	emitted	number | undefined
+ui-autocomplete-content.anchor	emitted	string | undefined
+ui-autocomplete-content.arrowPadding	emitted	number | undefined
+ui-autocomplete-content.collisionPadding	emitted	number | undefined
+ui-autocomplete-content.container	emitted	string | undefined
+ui-autocomplete-content.keepMounted	emitted	boolean
+ui-autocomplete-content.side	emitted	Side | undefined
+ui-autocomplete-content.sideOffset	emitted	number | undefined
+ui-autocomplete-content.attribute.side	emitted	"top" | "bottom" | "left" | "right" | "start" | "end"
+ui-autocomplete-content.attribute.align	emitted	"center" | "start" | "end"
+ui-autocomplete-content.attribute.side-offset	emitted	number
+ui-autocomplete-content.attribute.align-offset	emitted	number
+ui-autocomplete-content.attribute.collision-padding	emitted	number
+ui-autocomplete-content.attribute.arrow-padding	emitted	number
+ui-autocomplete-content.attribute.container	emitted	string
+ui-autocomplete-content.attribute.anchor	emitted	string
+ui-autocomplete-content.attribute.keep-mounted	emitted	boolean
+ui-autocomplete-content.attribute.for	emitted	string
+ui-autocomplete-content.attribute.as-child	emitted	boolean
+ui-autocomplete-empty.attribute.for	emitted	string
+ui-autocomplete-empty.attribute.as-child	emitted	boolean
+ui-autocomplete-group.attribute.for	emitted	string
+ui-autocomplete-group.attribute.as-child	emitted	boolean
+ui-autocomplete-group-label.attribute.for	emitted	string
+ui-autocomplete-group-label.attribute.as-child	emitted	boolean
+ui-autocomplete-input.attribute.for	emitted	string
+ui-autocomplete-item.disabled	emitted	boolean
+ui-autocomplete-item.index	emitted	number | undefined
+ui-autocomplete-item.keywords	emitted	string[] | undefined
+ui-autocomplete-item.label	emitted	string | undefined
+ui-autocomplete-item.value	emitted	string | undefined
+ui-autocomplete-item.attribute.value	emitted	string
+ui-autocomplete-item.attribute.label	emitted	string
+ui-autocomplete-item.attribute.keywords	emitted	string
+ui-autocomplete-item.attribute.disabled	emitted	boolean
+ui-autocomplete-item.attribute.index	emitted	number
+ui-autocomplete-item.attribute.for	emitted	string
+ui-autocomplete-item.attribute.as-child	emitted	boolean
+ui-autocomplete-item-icon.mirror	emitted	boolean
+ui-autocomplete-item-icon.attribute.mirror	emitted	boolean
+ui-autocomplete-item-icon.attribute.for	emitted	string
+ui-autocomplete-item-icon.attribute.as-child	emitted	boolean
+ui-autocomplete-item-text.attribute.for	emitted	string
+ui-autocomplete-item-text.attribute.as-child	emitted	boolean
+ui-autocomplete-label.attribute.for	emitted	string
+ui-autocomplete-label.attribute.as-child	emitted	boolean
+ui-autocomplete-list.attribute.for	emitted	string
+ui-autocomplete-list.attribute.as-child	emitted	boolean
+ui-autocomplete-separator.attribute.for	emitted	string
+ui-autocomplete-separator.attribute.as-child	emitted	boolean
+ui-autocomplete-status.attribute.for	emitted	string
+ui-autocomplete-status.attribute.as-child	emitted	boolean
+ui-autocomplete-trigger.attribute.for	emitted	string

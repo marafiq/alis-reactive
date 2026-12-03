@@ -1,0 +1,142 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-radio.checkValidity	emitted	() => boolean
+ui-radio.disabled	emitted	boolean
+ui-radio.form.length	emitted	number
+ui-radio.form.name	emitted	string
+ui-radio.form.checkValidity	emitted	() => boolean
+ui-radio.form.reportValidity	emitted	() => boolean
+ui-radio.form.requestSubmit(submitter).id	emitted	string
+ui-radio.form.requestSubmit(submitter).tagName	emitted	string
+ui-radio.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-radio.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-radio.form.requestSubmit(submitter).textContent	emitted	string
+ui-radio.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-radio.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-radio.form.id	emitted	string
+ui-radio.form.tagName	emitted	string
+ui-radio.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-radio.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-radio.form.textContent	emitted	string
+ui-radio.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-radio.form	emitted	HTMLFormElement | null
+ui-radio.labels.length	emitted	number
+ui-radio.labels.item().textContent	emitted	string | null
+ui-radio.labels.item	emitted	(index: number) => Node | null
+ui-radio.labels	emitted	NodeList
+ui-radio.reportValidity	emitted	() => boolean
+ui-radio.setCustomValidity	emitted	(message: string) => void
+ui-radio.validationMessage	emitted	string
+ui-radio.validity.badInput	emitted	boolean
+ui-radio.validity.customError	emitted	boolean
+ui-radio.validity.patternMismatch	emitted	boolean
+ui-radio.validity.rangeOverflow	emitted	boolean
+ui-radio.validity.rangeUnderflow	emitted	boolean
+ui-radio.validity.stepMismatch	emitted	boolean
+ui-radio.validity.tooLong	emitted	boolean
+ui-radio.validity.tooShort	emitted	boolean
+ui-radio.validity.typeMismatch	emitted	boolean
+ui-radio.validity.valid	emitted	boolean
+ui-radio.validity.valueMissing	emitted	boolean
+ui-radio.validity	emitted	ValidityState
+ui-radio.value	emitted	string | undefined
+ui-radio.willValidate	emitted	boolean
+ui-radio.attribute.value	emitted	string
+ui-radio.attribute.disabled	emitted	boolean
+ui-radio.attribute.for	emitted	string
+ui-radio.attribute.as-child	emitted	boolean
+ui-radio-group.api.getValue	emitted	() => string | null
+ui-radio-group.api.setValue(details).reason	emitted	RadioGroupValueChangeReason | undefined
+ui-radio-group.api.setValue(details).event.defaultPrevented	emitted	boolean
+ui-radio-group.api.setValue(details).event.type	emitted	string
+ui-radio-group.api.setValue(details).event.preventDefault	emitted	() => void
+ui-radio-group.api.setValue(details).event.stopPropagation	emitted	() => void
+ui-radio-group.api.setValue(details).event	emitted	Event | undefined
+ui-radio-group.api.setValue	emitted	(value: string | null, details?: RadioGroupChangeOptions | undefined) => boolean
+ui-radio-group.api.focus	emitted	() => void
+ui-radio-group.api	emitted	RadioGroupController
+ui-radio-group.checkValidity	emitted	() => boolean
+ui-radio-group.controller.getValue	emitted	() => string | null
+ui-radio-group.controller.setValue	emitted	(value: string | null, details?: any) => boolean
+ui-radio-group.controller.focus	emitted	() => void
+ui-radio-group.controller	emitted	AlisCatalogType140
+ui-radio-group.debug	emitted	boolean
+ui-radio-group.defaultValue	emitted	string | null | undefined
+ui-radio-group.disabled	emitted	boolean
+ui-radio-group.form.length	emitted	number
+ui-radio-group.form.name	emitted	string
+ui-radio-group.form.checkValidity	emitted	() => boolean
+ui-radio-group.form.reportValidity	emitted	() => boolean
+ui-radio-group.form.requestSubmit(submitter).id	emitted	string
+ui-radio-group.form.requestSubmit(submitter).tagName	emitted	string
+ui-radio-group.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-radio-group.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-radio-group.form.requestSubmit(submitter).textContent	emitted	string
+ui-radio-group.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-radio-group.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-radio-group.form.id	emitted	string
+ui-radio-group.form.tagName	emitted	string
+ui-radio-group.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-radio-group.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-radio-group.form.textContent	emitted	string
+ui-radio-group.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-radio-group.form	emitted	HTMLFormElement | null
+ui-radio-group.labels.length	emitted	number
+ui-radio-group.labels.item().textContent	emitted	string | null
+ui-radio-group.labels.item	emitted	(index: number) => Node | null
+ui-radio-group.labels	emitted	NodeList
+ui-radio-group.loop	emitted	boolean
+ui-radio-group.name	emitted	string
+ui-radio-group.readOnly	emitted	boolean
+ui-radio-group.reportValidity	emitted	() => boolean
+ui-radio-group.required	emitted	boolean
+ui-radio-group.setCustomValidity	emitted	(message: string) => void
+ui-radio-group.validationMessage	emitted	string
+ui-radio-group.validity.badInput	emitted	boolean
+ui-radio-group.validity.customError	emitted	boolean
+ui-radio-group.validity.patternMismatch	emitted	boolean
+ui-radio-group.validity.rangeOverflow	emitted	boolean
+ui-radio-group.validity.rangeUnderflow	emitted	boolean
+ui-radio-group.validity.stepMismatch	emitted	boolean
+ui-radio-group.validity.tooLong	emitted	boolean
+ui-radio-group.validity.tooShort	emitted	boolean
+ui-radio-group.validity.typeMismatch	emitted	boolean
+ui-radio-group.validity.valid	emitted	boolean
+ui-radio-group.validity.valueMissing	emitted	boolean
+ui-radio-group.validity	emitted	ValidityState
+ui-radio-group.value	emitted	string | null
+ui-radio-group.willValidate	emitted	boolean
+ui-radio-group.event.valuechange.detail.reason	emitted	"imperative" | "item-press" | "reset" | "list-navigation" | "restore"
+ui-radio-group.event.valuechange.detail.event.detail	emitted	number
+ui-radio-group.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-radio-group.event.valuechange.detail.event.type	emitted	string
+ui-radio-group.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-radio-group.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-radio-group.event.valuechange.detail.event.button	emitted	number
+ui-radio-group.event.valuechange.detail.event.clientX	emitted	number
+ui-radio-group.event.valuechange.detail.event.clientY	emitted	number
+ui-radio-group.event.valuechange.detail.event.x	emitted	number
+ui-radio-group.event.valuechange.detail.event.y	emitted	number
+ui-radio-group.event.valuechange.detail.event.key	emitted	string
+ui-radio-group.event.valuechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-radio-group.event.valuechange.detail.source	emitted	ChangeSource
+ui-radio-group.event.valuechange.detail.value	emitted	string | null
+ui-radio-group.event.valuechange.detail	emitted	UiChangeDetail<string | null, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...
+ui-radio-group.event.valuechange.defaultPrevented	emitted	boolean
+ui-radio-group.event.valuechange.type	emitted	string
+ui-radio-group.event.valuechange.preventDefault	emitted	() => void
+ui-radio-group.event.valuechange.stopPropagation	emitted	() => void
+ui-radio-group.event.valuechange	emitted	UiChangeEvent<string | null, RadioGroupValueChangeReason>
+ui-radio-group.attribute.value	emitted	string
+ui-radio-group.attribute.default-value	emitted	string
+ui-radio-group.attribute.disabled	emitted	boolean
+ui-radio-group.attribute.read-only	emitted	boolean
+ui-radio-group.attribute.required	emitted	boolean
+ui-radio-group.attribute.name	emitted	string
+ui-radio-group.attribute.form	emitted	string
+ui-radio-group.attribute.loop	emitted	boolean
+ui-radio-group.attribute.debug	emitted	boolean
+ui-radio-indicator.keepMounted	emitted	boolean
+ui-radio-indicator.attribute.keep-mounted	emitted	boolean
+ui-radio-indicator.attribute.for	emitted	string
+ui-radio-indicator.attribute.as-child	emitted	boolean

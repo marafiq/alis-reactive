@@ -1,0 +1,119 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-carousel.align	emitted	CarouselAlign | undefined
+ui-carousel.api.getPage	emitted	() => number
+ui-carousel.api.getPageCount	emitted	() => number | null
+ui-carousel.api.setPage(options).reason	emitted	CarouselPageChangeReason | undefined
+ui-carousel.api.setPage(options).event.defaultPrevented	emitted	boolean
+ui-carousel.api.setPage(options).event.type	emitted	string
+ui-carousel.api.setPage(options).event.preventDefault	emitted	() => void
+ui-carousel.api.setPage(options).event.stopPropagation	emitted	() => void
+ui-carousel.api.setPage(options).event	emitted	Event | undefined
+ui-carousel.api.setPage	emitted	(page: number, options?: CarouselPageOptions | undefined) => boolean
+ui-carousel.api.next	emitted	(options?: CarouselPageOptions | undefined) => boolean
+ui-carousel.api.previous	emitted	(options?: CarouselPageOptions | undefined) => boolean
+ui-carousel.api.canNext	emitted	() => boolean
+ui-carousel.api.canPrevious	emitted	() => boolean
+ui-carousel.api.getProgress	emitted	() => number
+ui-carousel.api.isPlaying	emitted	() => boolean
+ui-carousel.api.setPlaying(options).reason	emitted	CarouselPlayingChangeReason | undefined
+ui-carousel.api.setPlaying(options).event	emitted	Event | undefined
+ui-carousel.api.setPlaying	emitted	(playing: boolean, options?: CarouselPlayingOptions | undefined) => boolean
+ui-carousel.api.play	emitted	(options?: CarouselPlayingOptions | undefined) => boolean
+ui-carousel.api.pause	emitted	(options?: CarouselPlayingOptions | undefined) => boolean
+ui-carousel.api	emitted	{ getPage: () => number; getPageCount: () => number | null; setPage: (page: number, options?: CarouselPageOptions | undefined) => boolean; next: (options?: CarouselPageOptions | undefined) => boolean; ... 7 more ...; pause: (options?: CarouselPlayingOptions | undefined) => boolean; }
+ui-carousel.controller	emitted	{ getPage: () => number; getPageCount: () => number | null; setPage: (page: number, options?: CarouselPageOptions | undefined) => boolean; next: (options?: CarouselPageOptions | undefined) => boolean; ... 7 more ...; pause: (options?: CarouselPlayingOptions | undefined) => boolean; } | undefined
+ui-carousel.debug	emitted	boolean
+ui-carousel.defaultPage	emitted	number | undefined
+ui-carousel.defaultPlaying	emitted	boolean
+ui-carousel.disabled	emitted	boolean
+ui-carousel.drag	emitted	boolean
+ui-carousel.dragFree	emitted	boolean
+ui-carousel.interval	emitted	number | undefined
+ui-carousel.loop	emitted	boolean
+ui-carousel.orientation	emitted	CarouselOrientation | undefined
+ui-carousel.page	emitted	number
+ui-carousel.playing	emitted	boolean
+ui-carousel.skipSnaps	emitted	boolean
+ui-carousel.slidesPerPage	emitted	CarouselSlidesPerPage | undefined
+ui-carousel.event.pagechange.detail.reason	emitted	"swipe" | "imperative" | "item-press" | "content-resize" | "scroll" | "previous-press" | "next-press" | "list-navigation" | "timeout"
+ui-carousel.event.pagechange.detail.event.defaultPrevented	emitted	boolean
+ui-carousel.event.pagechange.detail.event.type	emitted	string
+ui-carousel.event.pagechange.detail.event.preventDefault	emitted	() => void
+ui-carousel.event.pagechange.detail.event.stopPropagation	emitted	() => void
+ui-carousel.event.pagechange.detail.event.height	emitted	number
+ui-carousel.event.pagechange.detail.event.width	emitted	number
+ui-carousel.event.pagechange.detail.event.button	emitted	number
+ui-carousel.event.pagechange.detail.event.clientX	emitted	number
+ui-carousel.event.pagechange.detail.event.clientY	emitted	number
+ui-carousel.event.pagechange.detail.event.x	emitted	number
+ui-carousel.event.pagechange.detail.event.y	emitted	number
+ui-carousel.event.pagechange.detail.event.detail	emitted	number
+ui-carousel.event.pagechange.detail.event.key	emitted	string
+ui-carousel.event.pagechange.detail.event	emitted	Event | PointerEvent | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-carousel.event.pagechange.detail.source	emitted	ChangeSource
+ui-carousel.event.pagechange.detail.value	emitted	number
+ui-carousel.event.pagechange.detail	emitted	UiChangeDetail<number, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "swipe"; event?: PointerEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 6 more ... | { ...; }>
+ui-carousel.event.pagechange.defaultPrevented	emitted	boolean
+ui-carousel.event.pagechange.type	emitted	string
+ui-carousel.event.pagechange.preventDefault	emitted	() => void
+ui-carousel.event.pagechange.stopPropagation	emitted	() => void
+ui-carousel.event.pagechange	emitted	UiChangeEvent<number, CarouselPageChangeReason>
+ui-carousel.event.pagechangecomplete.detail.value	emitted	number
+ui-carousel.event.pagechangecomplete.detail	emitted	{ value: number; }
+ui-carousel.event.pagechangecomplete.defaultPrevented	emitted	boolean
+ui-carousel.event.pagechangecomplete.type	emitted	string
+ui-carousel.event.pagechangecomplete.preventDefault	emitted	() => void
+ui-carousel.event.pagechangecomplete.stopPropagation	emitted	() => void
+ui-carousel.event.pagechangecomplete	emitted	CustomEvent<{ value: number; }>
+ui-carousel.event.playingchange.detail.reason	emitted	"swipe" | "imperative" | "item-press" | "scroll" | "previous-press" | "next-press" | "list-navigation" | "focus-in" | "toggle-press"
+ui-carousel.event.playingchange.detail.event.defaultPrevented	emitted	boolean
+ui-carousel.event.playingchange.detail.event.type	emitted	string
+ui-carousel.event.playingchange.detail.event.preventDefault	emitted	() => void
+ui-carousel.event.playingchange.detail.event.stopPropagation	emitted	() => void
+ui-carousel.event.playingchange.detail.event.height	emitted	number
+ui-carousel.event.playingchange.detail.event.width	emitted	number
+ui-carousel.event.playingchange.detail.event.button	emitted	number
+ui-carousel.event.playingchange.detail.event.clientX	emitted	number
+ui-carousel.event.playingchange.detail.event.clientY	emitted	number
+ui-carousel.event.playingchange.detail.event.x	emitted	number
+ui-carousel.event.playingchange.detail.event.y	emitted	number
+ui-carousel.event.playingchange.detail.event.detail	emitted	number
+ui-carousel.event.playingchange.detail.event.key	emitted	string
+ui-carousel.event.playingchange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | TouchEvent | undefined
+ui-carousel.event.playingchange.detail.source	emitted	ChangeSource
+ui-carousel.event.playingchange.detail.value	emitted	boolean
+ui-carousel.event.playingchange.detail	emitted	UiChangeDetail<boolean, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "swipe"; event?: PointerEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 6 more ... | { ...; }>
+ui-carousel.event.playingchange.defaultPrevented	emitted	boolean
+ui-carousel.event.playingchange.type	emitted	string
+ui-carousel.event.playingchange.preventDefault	emitted	() => void
+ui-carousel.event.playingchange.stopPropagation	emitted	() => void
+ui-carousel.event.playingchange	emitted	UiChangeEvent<boolean, CarouselPlayingChangeReason>
+ui-carousel.attribute.page	emitted	number
+ui-carousel.attribute.default-page	emitted	number
+ui-carousel.attribute.playing	emitted	boolean
+ui-carousel.attribute.default-playing	emitted	boolean
+ui-carousel.attribute.interval	emitted	number
+ui-carousel.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-carousel.attribute.align	emitted	"center" | "start" | "end"
+ui-carousel.attribute.slides-per-page	emitted	number | "auto"
+ui-carousel.attribute.loop	emitted	boolean
+ui-carousel.attribute.skip-snaps	emitted	boolean
+ui-carousel.attribute.drag-free	emitted	boolean
+ui-carousel.attribute.drag	emitted	boolean
+ui-carousel.attribute.disabled	emitted	boolean
+ui-carousel.attribute.debug	emitted	boolean
+ui-carousel-content.attribute.for	emitted	string
+ui-carousel-content.attribute.as-child	emitted	boolean
+ui-carousel-indicator.page	emitted	number | undefined
+ui-carousel-indicator.attribute.page	emitted	number
+ui-carousel-indicator.attribute.for	emitted	string
+ui-carousel-indicator-group.attribute.for	emitted	string
+ui-carousel-indicator-group.attribute.as-child	emitted	boolean
+ui-carousel-item.attribute.for	emitted	string
+ui-carousel-item.attribute.as-child	emitted	boolean
+ui-carousel-next.attribute.for	emitted	string
+ui-carousel-play-toggle.attribute.for	emitted	string
+ui-carousel-previous.attribute.for	emitted	string
+ui-carousel-viewport.attribute.for	emitted	string
+ui-carousel-viewport.attribute.as-child	emitted	boolean

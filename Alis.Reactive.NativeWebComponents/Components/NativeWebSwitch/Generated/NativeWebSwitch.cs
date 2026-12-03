@@ -4,7 +4,7 @@ using Alis.Reactive.Vendors;
 namespace Alis.Reactive.NativeWebComponents.Components;
 
 /// <summary>The UI SDK switch control.</summary>
-public sealed class NativeWebSwitch : Component
+public sealed partial class NativeWebSwitch : Component
 {
     /// <inheritdoc />
     public override ComponentVendor Vendor => ComponentVendor.Native;

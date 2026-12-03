@@ -1,0 +1,169 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-calendar.allowUnavailable	emitted	boolean
+ui-calendar.api.getValue	emitted	() => CalendarValue
+ui-calendar.api.setValue(options).reason	emitted	CalendarValueChangeReason | undefined
+ui-calendar.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-calendar.api.setValue(options).event.type	emitted	string
+ui-calendar.api.setValue(options).event.preventDefault	emitted	() => void
+ui-calendar.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-calendar.api.setValue(options).event	emitted	Event | undefined
+ui-calendar.api.setValue	emitted	(value: CalendarValue, options?: CalendarChangeOptions<CalendarValueChangeReason> | undefined) => boolean
+ui-calendar.api.getMonth	emitted	() => string
+ui-calendar.api.setMonth(options).reason	emitted	CalendarMonthChangeReason | undefined
+ui-calendar.api.setMonth(options).event	emitted	Event | undefined
+ui-calendar.api.setMonth	emitted	(month: string, options?: CalendarChangeOptions<CalendarMonthChangeReason> | undefined) => boolean
+ui-calendar.api.previous	emitted	(options?: CalendarChangeOptions<CalendarMonthChangeReason> | undefined) => boolean
+ui-calendar.api.next	emitted	(options?: CalendarChangeOptions<CalendarMonthChangeReason> | undefined) => boolean
+ui-calendar.api.focus	emitted	(date?: string | undefined) => void
+ui-calendar.api	emitted	{ getValue: () => CalendarValue; setValue: (value: CalendarValue, options?: CalendarChangeOptions<CalendarValueChangeReason> | undefined) => boolean; ... 4 more ...; focus: (date?: string | undefined) => void; }
+ui-calendar.controller	emitted	{ getValue: () => CalendarValue; setValue: (value: CalendarValue, options?: CalendarChangeOptions<CalendarValueChangeReason> | undefined) => boolean; ... 4 more ...; focus: (date?: string | undefined) => void; } | undefined
+ui-calendar.debug	emitted	boolean
+ui-calendar.defaultMonth	emitted	string | undefined
+ui-calendar.defaultValue	emitted	CalendarValue | undefined
+ui-calendar.deselectable	emitted	boolean
+ui-calendar.disabled	emitted	boolean
+ui-calendar.fixedWeeks	emitted	boolean
+ui-calendar.locale	emitted	string | undefined
+ui-calendar.max	emitted	string | undefined
+ui-calendar.maxDays	emitted	number | undefined
+ui-calendar.min	emitted	string | undefined
+ui-calendar.minDays	emitted	number | undefined
+ui-calendar.mode	emitted	CalendarMode | undefined
+ui-calendar.month	emitted	string
+ui-calendar.monthFormat	emitted	"narrow" | "short" | "long" | undefined
+ui-calendar.months	emitted	number | undefined
+ui-calendar.pageBy	emitted	"month" | "page" | undefined
+ui-calendar.readOnly	emitted	boolean
+ui-calendar.showOutsideDays	emitted	boolean
+ui-calendar.timeZone	emitted	string | undefined
+ui-calendar.today	emitted	string | undefined
+ui-calendar.unavailable [{ from: string; to: string; }].from	emitted	string
+ui-calendar.unavailable [{ from: string; to: string; }].to	emitted	string
+ui-calendar.unavailable [{ weekday: readonly number[]; }].weekday	emitted	readonly number[]
+ui-calendar.unavailable [{ before: string; }].before	emitted	string
+ui-calendar.unavailable [{ after: string; }].after	emitted	string
+ui-calendar.unavailable [unsupported]	unresolved	readonly DateMatcher[]
+ui-calendar.unavailable	emitted	DateMatchers | undefined
+ui-calendar.value	emitted	CalendarValue
+ui-calendar.weekStartsOn	emitted	number | undefined
+ui-calendar.weekdayFormat	emitted	"narrow" | "short" | "long" | undefined
+ui-calendar.event.anchorchange.detail.reason	emitted	"escape-key" | "item-press"
+ui-calendar.event.anchorchange.detail.event.detail	emitted	number
+ui-calendar.event.anchorchange.detail.event.defaultPrevented	emitted	boolean
+ui-calendar.event.anchorchange.detail.event.type	emitted	string
+ui-calendar.event.anchorchange.detail.event.preventDefault	emitted	() => void
+ui-calendar.event.anchorchange.detail.event.stopPropagation	emitted	() => void
+ui-calendar.event.anchorchange.detail.event.button	emitted	number
+ui-calendar.event.anchorchange.detail.event.clientX	emitted	number
+ui-calendar.event.anchorchange.detail.event.clientY	emitted	number
+ui-calendar.event.anchorchange.detail.event.x	emitted	number
+ui-calendar.event.anchorchange.detail.event.y	emitted	number
+ui-calendar.event.anchorchange.detail.event.key	emitted	string
+ui-calendar.event.anchorchange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-calendar.event.anchorchange.detail.source	emitted	ChangeSource
+ui-calendar.event.anchorchange.detail.value	emitted	string | null
+ui-calendar.event.anchorchange.detail	emitted	UiChangeDetail<string | null, { reason: "escape-key"; event?: KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; }>
+ui-calendar.event.anchorchange.defaultPrevented	emitted	boolean
+ui-calendar.event.anchorchange.type	emitted	string
+ui-calendar.event.anchorchange.preventDefault	emitted	() => void
+ui-calendar.event.anchorchange.stopPropagation	emitted	() => void
+ui-calendar.event.anchorchange	emitted	UiChangeEvent<string | null, CalendarAnchorChangeReason>
+ui-calendar.event.focusedchange.detail.reason	emitted	"imperative" | "item-press" | "list-navigation" | "focus-in"
+ui-calendar.event.focusedchange.detail.event.detail	emitted	number
+ui-calendar.event.focusedchange.detail.event.defaultPrevented	emitted	boolean
+ui-calendar.event.focusedchange.detail.event.type	emitted	string
+ui-calendar.event.focusedchange.detail.event.preventDefault	emitted	() => void
+ui-calendar.event.focusedchange.detail.event.stopPropagation	emitted	() => void
+ui-calendar.event.focusedchange.detail.event.button	emitted	number
+ui-calendar.event.focusedchange.detail.event.clientX	emitted	number
+ui-calendar.event.focusedchange.detail.event.clientY	emitted	number
+ui-calendar.event.focusedchange.detail.event.x	emitted	number
+ui-calendar.event.focusedchange.detail.event.y	emitted	number
+ui-calendar.event.focusedchange.detail.event.key	emitted	string
+ui-calendar.event.focusedchange.detail.event	emitted	MouseEvent | FocusEvent | KeyboardEvent | undefined
+ui-calendar.event.focusedchange.detail.source	emitted	ChangeSource
+ui-calendar.event.focusedchange.detail.value	emitted	string
+ui-calendar.event.focusedchange.detail	emitted	UiChangeDetail<string, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; }>
+ui-calendar.event.focusedchange.defaultPrevented	emitted	boolean
+ui-calendar.event.focusedchange.type	emitted	string
+ui-calendar.event.focusedchange.preventDefault	emitted	() => void
+ui-calendar.event.focusedchange.stopPropagation	emitted	() => void
+ui-calendar.event.focusedchange	emitted	UiChangeEvent<string, CalendarFocusedChangeReason>
+ui-calendar.event.monthchange.detail.reason	emitted	"imperative" | "item-press" | "previous-press" | "next-press" | "list-navigation" | "select-change"
+ui-calendar.event.monthchange.detail.event.defaultPrevented	emitted	boolean
+ui-calendar.event.monthchange.detail.event.type	emitted	string
+ui-calendar.event.monthchange.detail.event.preventDefault	emitted	() => void
+ui-calendar.event.monthchange.detail.event.stopPropagation	emitted	() => void
+ui-calendar.event.monthchange.detail.event.button	emitted	number
+ui-calendar.event.monthchange.detail.event.clientX	emitted	number
+ui-calendar.event.monthchange.detail.event.clientY	emitted	number
+ui-calendar.event.monthchange.detail.event.x	emitted	number
+ui-calendar.event.monthchange.detail.event.y	emitted	number
+ui-calendar.event.monthchange.detail.event.detail	emitted	number
+ui-calendar.event.monthchange.detail.event.key	emitted	string
+ui-calendar.event.monthchange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | undefined
+ui-calendar.event.monthchange.detail.source	emitted	ChangeSource
+ui-calendar.event.monthchange.detail.value	emitted	string
+ui-calendar.event.monthchange.detail	emitted	UiChangeDetail<string, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; } ...
+ui-calendar.event.monthchange.defaultPrevented	emitted	boolean
+ui-calendar.event.monthchange.type	emitted	string
+ui-calendar.event.monthchange.preventDefault	emitted	() => void
+ui-calendar.event.monthchange.stopPropagation	emitted	() => void
+ui-calendar.event.monthchange	emitted	UiChangeEvent<string, CalendarMonthChangeReason>
+ui-calendar.event.valuechange.detail.reason	emitted	"imperative" | "item-press"
+ui-calendar.event.valuechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-calendar.event.valuechange.detail.source	emitted	ChangeSource
+ui-calendar.event.valuechange.detail.value	emitted	CalendarValue
+ui-calendar.event.valuechange.detail	emitted	UiChangeDetail<CalendarValue, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | ... 1 more ... | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; }>
+ui-calendar.event.valuechange.defaultPrevented	emitted	boolean
+ui-calendar.event.valuechange.type	emitted	string
+ui-calendar.event.valuechange.preventDefault	emitted	() => void
+ui-calendar.event.valuechange.stopPropagation	emitted	() => void
+ui-calendar.event.valuechange	emitted	UiChangeEvent<CalendarValue, CalendarValueChangeReason>
+ui-calendar.attribute.mode	emitted	"multiple" | "single" | "range"
+ui-calendar.attribute.value	emitted	string
+ui-calendar.attribute.default-value	emitted	string
+ui-calendar.attribute.month	emitted	string
+ui-calendar.attribute.default-month	emitted	string
+ui-calendar.attribute.min	emitted	string
+ui-calendar.attribute.max	emitted	string
+ui-calendar.attribute.unavailable	emitted	string
+ui-calendar.attribute.disabled	emitted	boolean
+ui-calendar.attribute.read-only	emitted	boolean
+ui-calendar.attribute.deselectable	emitted	boolean
+ui-calendar.attribute.months	emitted	number
+ui-calendar.attribute.page-by	emitted	"month" | "page"
+ui-calendar.attribute.locale	emitted	string
+ui-calendar.attribute.week-starts-on	emitted	number
+ui-calendar.attribute.weekday-format	emitted	"narrow" | "short" | "long"
+ui-calendar.attribute.month-format	emitted	"narrow" | "short" | "long"
+ui-calendar.attribute.fixed-weeks	emitted	boolean
+ui-calendar.attribute.show-outside-days	emitted	boolean
+ui-calendar.attribute.today	emitted	string
+ui-calendar.attribute.time-zone	emitted	string
+ui-calendar.attribute.min-days	emitted	number
+ui-calendar.attribute.max-days	emitted	number
+ui-calendar.attribute.allow-unavailable	emitted	boolean
+ui-calendar.attribute.debug	emitted	boolean
+ui-calendar-day.value	emitted	string | undefined
+ui-calendar-day.attribute.value	emitted	string
+ui-calendar-day.attribute.for	emitted	string
+ui-calendar-day.attribute.as-child	emitted	boolean
+ui-calendar-grid.offset	emitted	number | undefined
+ui-calendar-grid.attribute.offset	emitted	number
+ui-calendar-grid.attribute.for	emitted	string
+ui-calendar-grid.attribute.as-child	emitted	boolean
+ui-calendar-heading.attribute.for	emitted	string
+ui-calendar-heading.attribute.as-child	emitted	boolean
+ui-calendar-month-select.attribute.for	emitted	string
+ui-calendar-next.attribute.for	emitted	string
+ui-calendar-previous.attribute.for	emitted	string
+ui-calendar-week.attribute.for	emitted	string
+ui-calendar-week.attribute.as-child	emitted	boolean
+ui-calendar-weekday.index	emitted	number | undefined
+ui-calendar-weekday.attribute.index	emitted	number
+ui-calendar-weekday.attribute.for	emitted	string
+ui-calendar-weekday.attribute.as-child	emitted	boolean
+ui-calendar-weekdays.attribute.for	emitted	string
+ui-calendar-year-select.attribute.for	emitted	string

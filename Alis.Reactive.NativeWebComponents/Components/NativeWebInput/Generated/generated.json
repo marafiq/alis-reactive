@@ -1,5 +1,8 @@
 {
-  "NativeWebInput.cs": "1504ba4500c4ad474ef897f4f2b5b99c06d424b4cef8f17c85a97d143485bc88",
+  "NativeWebInput.cs": "98883e4a74e3df48d567d75f3f9afc6dfed2b170d36ec52a9fcb2ad347320972",
   "NativeWebInputRender.Net10.cs": "b55f37a1bd130d4b09af52fa91ac645484a6528b3d28036b4e00458916a2370a",
-  "NativeWebInputRender.Net48.cs": "f5e0427831dc492b7a93db0a8d8512c96e1708e9d5dea0afc4f48e308e3f737f"
+  "NativeWebInputRender.Net48.cs": "f5e0427831dc492b7a93db0a8d8512c96e1708e9d5dea0afc4f48e308e3f737f",
+  "NativeWebInputElements.cs": "e1393541f52a2790a6367201c77ab7ac9fba23ce551bcd3358f3bba803757f7a",
+  "NativeWebInputElements.Net10.cs": "d287fe4b2218c9dbb2ee6638dfd887cb4f86687704b40123c7cc69eb3c2c6c99",
+  "NativeWebInputElements.Net48.cs": "36d260a556e737b1607a5e4b73b70303a0e07bca1cf3461799814096858f9b6a"
 }

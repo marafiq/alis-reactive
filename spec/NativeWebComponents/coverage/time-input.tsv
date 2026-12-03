@@ -1,0 +1,96 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-time-input.api.getValue	emitted	() => string | null
+ui-time-input.api.setValue(options).reason	emitted	DateInputValueChangeReason | undefined
+ui-time-input.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-time-input.api.setValue(options).event.type	emitted	string
+ui-time-input.api.setValue(options).event.preventDefault	emitted	() => void
+ui-time-input.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-time-input.api.setValue(options).event	emitted	Event | undefined
+ui-time-input.api.setValue	emitted	(value: string | null, options?: DateInputChangeOptions | undefined) => boolean
+ui-time-input.api.clear	emitted	(options?: DateInputChangeOptions | undefined) => boolean
+ui-time-input.api.focus	emitted	(segment?: string | undefined) => void
+ui-time-input.api	emitted	{ getValue: () => string | null; setValue: (value: string | null, options?: DateInputChangeOptions | undefined) => boolean; clear: (options?: DateInputChangeOptions | undefined) => boolean; focus: (segment?: string | undefined) => void; }
+ui-time-input.checkValidity	emitted	() => boolean
+ui-time-input.controller	emitted	{ getValue: () => string | null; setValue: (value: string | null, options?: DateInputChangeOptions | undefined) => boolean; clear: (options?: DateInputChangeOptions | undefined) => boolean; focus: (segment?: string | undefined) => void; } | undefined
+ui-time-input.debug	emitted	boolean
+ui-time-input.defaultValue	emitted	string | null | undefined
+ui-time-input.disabled	emitted	boolean
+ui-time-input.form.length	emitted	number
+ui-time-input.form.name	emitted	string
+ui-time-input.form.checkValidity	emitted	() => boolean
+ui-time-input.form.reportValidity	emitted	() => boolean
+ui-time-input.form.requestSubmit(submitter).id	emitted	string
+ui-time-input.form.requestSubmit(submitter).tagName	emitted	string
+ui-time-input.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-time-input.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-time-input.form.requestSubmit(submitter).textContent	emitted	string
+ui-time-input.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-time-input.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-time-input.form.id	emitted	string
+ui-time-input.form.tagName	emitted	string
+ui-time-input.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-time-input.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-time-input.form.textContent	emitted	string
+ui-time-input.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-time-input.form	emitted	HTMLFormElement | null
+ui-time-input.granularity	emitted	TimeInputGranularity | undefined
+ui-time-input.hourCycle	emitted	HourCycle | undefined
+ui-time-input.labels.length	emitted	number
+ui-time-input.labels.item().textContent	emitted	string | null
+ui-time-input.labels.item	emitted	(index: number) => Node | null
+ui-time-input.labels	emitted	NodeList
+ui-time-input.locale	emitted	string | undefined
+ui-time-input.max	emitted	string | undefined
+ui-time-input.min	emitted	string | undefined
+ui-time-input.name	emitted	string
+ui-time-input.readOnly	emitted	boolean
+ui-time-input.reportValidity	emitted	() => boolean
+ui-time-input.required	emitted	boolean
+ui-time-input.setCustomValidity	emitted	(message: string) => void
+ui-time-input.validationMessage	emitted	string
+ui-time-input.validity.badInput	emitted	boolean
+ui-time-input.validity.customError	emitted	boolean
+ui-time-input.validity.patternMismatch	emitted	boolean
+ui-time-input.validity.rangeOverflow	emitted	boolean
+ui-time-input.validity.rangeUnderflow	emitted	boolean
+ui-time-input.validity.stepMismatch	emitted	boolean
+ui-time-input.validity.tooLong	emitted	boolean
+ui-time-input.validity.tooShort	emitted	boolean
+ui-time-input.validity.typeMismatch	emitted	boolean
+ui-time-input.validity.valid	emitted	boolean
+ui-time-input.validity.valueMissing	emitted	boolean
+ui-time-input.validity	emitted	ValidityState
+ui-time-input.value	emitted	string | null
+ui-time-input.willValidate	emitted	boolean
+ui-time-input.event.valuechange.detail.reason	emitted	"imperative" | "input-change" | "reset" | "paste" | "restore" | "step-key"
+ui-time-input.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-time-input.event.valuechange.detail.event.type	emitted	string
+ui-time-input.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-time-input.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-time-input.event.valuechange.detail.event.key	emitted	string
+ui-time-input.event.valuechange.detail.event.detail	emitted	number
+ui-time-input.event.valuechange.detail.event	emitted	Event | ClipboardEvent | KeyboardEvent | undefined
+ui-time-input.event.valuechange.detail.source	emitted	ChangeSource
+ui-time-input.event.valuechange.detail.value	emitted	string | null
+ui-time-input.event.valuechange.detail	emitted	UiChangeDetail<string | null, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "input-change"; event?: Event | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; } | { ...; }>
+ui-time-input.event.valuechange.defaultPrevented	emitted	boolean
+ui-time-input.event.valuechange.type	emitted	string
+ui-time-input.event.valuechange.preventDefault	emitted	() => void
+ui-time-input.event.valuechange.stopPropagation	emitted	() => void
+ui-time-input.event.valuechange	emitted	UiChangeEvent<string | null, DateInputValueChangeReason>
+ui-time-input.attribute.value	emitted	string
+ui-time-input.attribute.default-value	emitted	string
+ui-time-input.attribute.granularity	emitted	"day" | "hour" | "minute" | "second"
+ui-time-input.attribute.hour-cycle	emitted	number
+ui-time-input.attribute.min	emitted	string
+ui-time-input.attribute.max	emitted	string
+ui-time-input.attribute.locale	emitted	string
+ui-time-input.attribute.disabled	emitted	boolean
+ui-time-input.attribute.read-only	emitted	boolean
+ui-time-input.attribute.required	emitted	boolean
+ui-time-input.attribute.name	emitted	string
+ui-time-input.attribute.form	emitted	string
+ui-time-input.attribute.debug	emitted	boolean
+ui-time-input-segment.segment	emitted	string | undefined
+ui-time-input-segment.attribute.for	emitted	string

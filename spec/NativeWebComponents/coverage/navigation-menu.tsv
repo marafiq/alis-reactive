@@ -1,0 +1,126 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-navigation-menu.api.getValue	emitted	() => string | null
+ui-navigation-menu.api.setValue(options).reason	emitted	NavigationMenuValueChangeReason | undefined
+ui-navigation-menu.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-navigation-menu.api.setValue(options).event.type	emitted	string
+ui-navigation-menu.api.setValue(options).event.preventDefault	emitted	() => void
+ui-navigation-menu.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-navigation-menu.api.setValue(options).event	emitted	Event | undefined
+ui-navigation-menu.api.setValue	emitted	(value: string | null, options?: NavigationMenuChangeOptions | undefined) => boolean
+ui-navigation-menu.api.isOpen	emitted	() => boolean
+ui-navigation-menu.api.close	emitted	(options?: NavigationMenuChangeOptions | undefined) => boolean
+ui-navigation-menu.api.focus	emitted	(value?: string | undefined) => void
+ui-navigation-menu.api	emitted	NavigationMenuController
+ui-navigation-menu.closeDelay	emitted	number | undefined
+ui-navigation-menu.closeOnSelect	emitted	boolean
+ui-navigation-menu.container.textContent	emitted	string
+ui-navigation-menu.container.id	emitted	string
+ui-navigation-menu.container.tagName	emitted	string
+ui-navigation-menu.container.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-navigation-menu.container.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-navigation-menu.container	emitted	AlisCatalogType7
+ui-navigation-menu.controller	emitted	NavigationMenuController | undefined
+ui-navigation-menu.debug	emitted	boolean
+ui-navigation-menu.defaultValue	emitted	string | null | undefined
+ui-navigation-menu.delay	emitted	number | undefined
+ui-navigation-menu.openOnHover	emitted	boolean
+ui-navigation-menu.orientation	emitted	NavigationMenuOrientation | undefined
+ui-navigation-menu.value	emitted	string | null
+ui-navigation-menu.event.openchangecomplete.detail.value	emitted	boolean
+ui-navigation-menu.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-navigation-menu.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-navigation-menu.event.openchangecomplete.type	emitted	string
+ui-navigation-menu.event.openchangecomplete.preventDefault	emitted	() => void
+ui-navigation-menu.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-navigation-menu.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-navigation-menu.event.valuechange.detail.reason	emitted	"trigger-press" | "close-press" | "outside-press" | "escape-key" | "parent-close" | "imperative" | "focus-out" | "trigger-hover" | "find-in-page" | "link-press"
+ui-navigation-menu.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-navigation-menu.event.valuechange.detail.event.type	emitted	string
+ui-navigation-menu.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-navigation-menu.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-navigation-menu.event.valuechange.detail.event.height	emitted	number
+ui-navigation-menu.event.valuechange.detail.event.width	emitted	number
+ui-navigation-menu.event.valuechange.detail.event.button	emitted	number
+ui-navigation-menu.event.valuechange.detail.event.clientX	emitted	number
+ui-navigation-menu.event.valuechange.detail.event.clientY	emitted	number
+ui-navigation-menu.event.valuechange.detail.event.x	emitted	number
+ui-navigation-menu.event.valuechange.detail.event.y	emitted	number
+ui-navigation-menu.event.valuechange.detail.event.detail	emitted	number
+ui-navigation-menu.event.valuechange.detail.event.key	emitted	string
+ui-navigation-menu.event.valuechange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-navigation-menu.event.valuechange.detail.source	emitted	ChangeSource
+ui-navigation-menu.event.valuechange.detail.value	emitted	string | null
+ui-navigation-menu.event.valuechange.detail	emitted	UiChangeDetail<string | null, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 8 more ... | { ...; }>
+ui-navigation-menu.event.valuechange.defaultPrevented	emitted	boolean
+ui-navigation-menu.event.valuechange.type	emitted	string
+ui-navigation-menu.event.valuechange.preventDefault	emitted	() => void
+ui-navigation-menu.event.valuechange.stopPropagation	emitted	() => void
+ui-navigation-menu.event.valuechange	emitted	UiChangeEvent<string | null, NavigationMenuValueChangeReason>
+ui-navigation-menu.attribute.container	emitted	string
+ui-navigation-menu.attribute.value	emitted	string
+ui-navigation-menu.attribute.default-value	emitted	string
+ui-navigation-menu.attribute.delay	emitted	number
+ui-navigation-menu.attribute.close-delay	emitted	number
+ui-navigation-menu.attribute.open-on-hover	emitted	boolean
+ui-navigation-menu.attribute.close-on-select	emitted	boolean
+ui-navigation-menu.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-navigation-menu.attribute.debug	emitted	boolean
+ui-navigation-menu-content.align	emitted	Align | undefined
+ui-navigation-menu-content.alignOffset	emitted	number | undefined
+ui-navigation-menu-content.anchor	emitted	string | undefined
+ui-navigation-menu-content.arrowPadding	emitted	number | undefined
+ui-navigation-menu-content.collisionPadding	emitted	number | undefined
+ui-navigation-menu-content.hiddenUntilFound	emitted	boolean
+ui-navigation-menu-content.keepMounted	emitted	boolean
+ui-navigation-menu-content.side	emitted	Side | undefined
+ui-navigation-menu-content.sideOffset	emitted	number | undefined
+ui-navigation-menu-content.attribute.side	emitted	"top" | "bottom" | "left" | "right" | "start" | "end"
+ui-navigation-menu-content.attribute.align	emitted	"center" | "start" | "end"
+ui-navigation-menu-content.attribute.side-offset	emitted	number
+ui-navigation-menu-content.attribute.align-offset	emitted	number
+ui-navigation-menu-content.attribute.collision-padding	emitted	number
+ui-navigation-menu-content.attribute.arrow-padding	emitted	number
+ui-navigation-menu-content.attribute.anchor	emitted	string
+ui-navigation-menu-content.attribute.keep-mounted	emitted	boolean
+ui-navigation-menu-content.attribute.hidden-until-found	emitted	boolean
+ui-navigation-menu-content.attribute.for	emitted	string
+ui-navigation-menu-content.attribute.as-child	emitted	boolean
+ui-navigation-menu-indicator.followHover	emitted	boolean
+ui-navigation-menu-indicator.attribute.follow-hover	emitted	boolean
+ui-navigation-menu-indicator.attribute.for	emitted	string
+ui-navigation-menu-indicator.attribute.as-child	emitted	boolean
+ui-navigation-menu-item.value	emitted	string | undefined
+ui-navigation-menu-item.attribute.value	emitted	string
+ui-navigation-menu-item.attribute.for	emitted	string
+ui-navigation-menu-item.attribute.as-child	emitted	boolean
+ui-navigation-menu-link.closeOnSelect	emitted	boolean
+ui-navigation-menu-link.current	emitted	boolean
+ui-navigation-menu-link.attribute.current	emitted	boolean
+ui-navigation-menu-link.attribute.close-on-select	emitted	boolean
+ui-navigation-menu-link.attribute.for	emitted	string
+ui-navigation-menu-link-icon.mirror	emitted	boolean
+ui-navigation-menu-link-icon.attribute.mirror	emitted	boolean
+ui-navigation-menu-link-icon.attribute.for	emitted	string
+ui-navigation-menu-link-icon.attribute.as-child	emitted	boolean
+ui-navigation-menu-list.attribute.for	emitted	string
+ui-navigation-menu-list.attribute.as-child	emitted	boolean
+ui-navigation-menu-trigger.disabled	emitted	boolean
+ui-navigation-menu-trigger.attribute.disabled	emitted	boolean
+ui-navigation-menu-trigger.attribute.for	emitted	string
+ui-navigation-menu-viewport.align	emitted	Align | undefined
+ui-navigation-menu-viewport.alignOffset	emitted	number | undefined
+ui-navigation-menu-viewport.anchor	emitted	string | undefined
+ui-navigation-menu-viewport.arrowPadding	emitted	number | undefined
+ui-navigation-menu-viewport.collisionPadding	emitted	number | undefined
+ui-navigation-menu-viewport.side	emitted	Side | undefined
+ui-navigation-menu-viewport.sideOffset	emitted	number | undefined
+ui-navigation-menu-viewport.attribute.side	emitted	"top" | "bottom" | "left" | "right" | "start" | "end"
+ui-navigation-menu-viewport.attribute.align	emitted	"center" | "start" | "end"
+ui-navigation-menu-viewport.attribute.side-offset	emitted	number
+ui-navigation-menu-viewport.attribute.align-offset	emitted	number
+ui-navigation-menu-viewport.attribute.collision-padding	emitted	number
+ui-navigation-menu-viewport.attribute.arrow-padding	emitted	number
+ui-navigation-menu-viewport.attribute.anchor	emitted	string
+ui-navigation-menu-viewport.attribute.for	emitted	string
+ui-navigation-menu-viewport.attribute.as-child	emitted	boolean

@@ -7,7 +7,7 @@ using Alis.Reactive.Vendors;
 namespace Alis.Reactive.NativeWebComponents.Components;
 
 /// <summary>A UI SDK textarea bound to a text field.</summary>
-public sealed class NativeWebTextArea : Component, IInputComponent
+public sealed partial class NativeWebTextArea : Component, IInputComponent
 {
     /// <inheritdoc />
     public override ComponentVendor Vendor => ComponentVendor.Native;

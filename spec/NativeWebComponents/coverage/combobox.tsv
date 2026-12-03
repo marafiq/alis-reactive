@@ -1,0 +1,342 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-combobox.allowCustomValue	emitted	boolean
+ui-combobox.announcement(change).type	emitted	"results" | "removed"
+ui-combobox.announcement(change).count	emitted	number
+ui-combobox.announcement(change).query	emitted	string
+ui-combobox.announcement(change).loading	emitted	boolean
+ui-combobox.announcement(change).label	emitted	string
+ui-combobox.announcement	emitted	((change: ListAnnouncement) => string | null | undefined) | undefined
+ui-combobox.api.isOpen	emitted	() => boolean
+ui-combobox.api.setOpen(options).reason	emitted	ComboboxOpenChangeReason | undefined
+ui-combobox.api.setOpen(options).event.defaultPrevented	emitted	boolean
+ui-combobox.api.setOpen(options).event.type	emitted	string
+ui-combobox.api.setOpen(options).event.preventDefault	emitted	() => void
+ui-combobox.api.setOpen(options).event.stopPropagation	emitted	() => void
+ui-combobox.api.setOpen(options).event	emitted	Event | undefined
+ui-combobox.api.setOpen	emitted	(open: boolean, options?: ComboboxChangeOptions<ComboboxOpenChangeReason> | undefined) => boolean
+ui-combobox.api.open().reason	emitted	ComboboxOpenChangeReason | "unmount"
+ui-combobox.api.open().source	emitted	ChangeSource
+ui-combobox.api.open().returnValue	absent	undefined
+ui-combobox.api.open(options).reason	emitted	ComboboxOpenChangeReason | undefined
+ui-combobox.api.open(options).event	emitted	Event | undefined
+ui-combobox.api.open(options).signal	emitted	AbortSignal | undefined
+ui-combobox.api.open	emitted	(options?: (ComboboxChangeOptions<ComboboxOpenChangeReason> & { signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-combobox.api.close	emitted	(options?: ComboboxChangeOptions<ComboboxOpenChangeReason> | undefined) => boolean
+ui-combobox.api.toggle	emitted	(options?: ComboboxChangeOptions<ComboboxOpenChangeReason> | undefined) => boolean
+ui-combobox.api.getValue	emitted	() => unknown
+ui-combobox.api.setValue(options).reason	emitted	ComboboxValueChangeReason | undefined
+ui-combobox.api.setValue(options).event	emitted	Event | undefined
+ui-combobox.api.setValue	emitted	(value: unknown, options?: ComboboxChangeOptions<ComboboxValueChangeReason> | undefined) => boolean
+ui-combobox.api.clear	emitted	(options?: ComboboxChangeOptions<ComboboxValueChangeReason> | undefined) => boolean
+ui-combobox.api.getQuery	emitted	() => string
+ui-combobox.api.setQuery(options).reason	emitted	ComboboxQueryChangeReason | undefined
+ui-combobox.api.setQuery(options).event	emitted	Event | undefined
+ui-combobox.api.setQuery	emitted	(query: string, options?: ComboboxChangeOptions<ComboboxQueryChangeReason> | undefined) => boolean
+ui-combobox.api.getHighlighted	emitted	() => unknown
+ui-combobox.api.highlight	emitted	(value: unknown) => boolean
+ui-combobox.api.focus	emitted	() => void
+ui-combobox.api	emitted	ComboboxController<unknown, boolean>
+ui-combobox.autoHighlight	emitted	boolean | "always" | "selected" | undefined
+ui-combobox.checkValidity	emitted	() => boolean
+ui-combobox.container.textContent	emitted	string
+ui-combobox.container.id	emitted	string
+ui-combobox.container.tagName	emitted	string
+ui-combobox.container.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-combobox.container.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-combobox.container	emitted	AlisCatalogType7
+ui-combobox.controller.isOpen	emitted	() => boolean
+ui-combobox.controller.setOpen	emitted	(open: boolean, options?: ComboboxChangeOptions<ComboboxOpenChangeReason> | undefined) => boolean
+ui-combobox.controller.open	emitted	(options?: (ComboboxChangeOptions<ComboboxOpenChangeReason> & { signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-combobox.controller.close	emitted	(options?: ComboboxChangeOptions<ComboboxOpenChangeReason> | undefined) => boolean
+ui-combobox.controller.toggle	emitted	(options?: ComboboxChangeOptions<ComboboxOpenChangeReason> | undefined) => boolean
+ui-combobox.controller.getValue	emitted	() => any
+ui-combobox.controller.setValue	emitted	(value: any, options?: ComboboxChangeOptions<ComboboxValueChangeReason> | undefined) => boolean
+ui-combobox.controller.clear	emitted	(options?: ComboboxChangeOptions<ComboboxValueChangeReason> | undefined) => boolean
+ui-combobox.controller.getQuery	emitted	() => string
+ui-combobox.controller.setQuery	emitted	(query: string, options?: ComboboxChangeOptions<ComboboxQueryChangeReason> | undefined) => boolean
+ui-combobox.controller.getHighlighted	emitted	() => any
+ui-combobox.controller.highlight	emitted	(value: any) => boolean
+ui-combobox.controller.focus	emitted	() => void
+ui-combobox.controller	emitted	ComboboxController<any, any> | undefined
+ui-combobox.debug	emitted	boolean
+ui-combobox.defaultOpen	emitted	boolean
+ui-combobox.defaultQuery	emitted	string | undefined
+ui-combobox.defaultValue	emitted	any
+ui-combobox.disabled	emitted	boolean
+ui-combobox.dismissible	emitted	boolean
+ui-combobox.emptyItems	emitted	ListData<unknown> | undefined
+ui-combobox.filter [callback](item).value	emitted	unknown
+ui-combobox.filter [callback](item).label	emitted	string
+ui-combobox.filter [callback](item).keywords	emitted	string[] | undefined
+ui-combobox.filter [callback](item).disabled	emitted	boolean | undefined
+ui-combobox.filter	emitted	ListFilter<unknown> | undefined
+ui-combobox.form.length	emitted	number
+ui-combobox.form.name	emitted	string
+ui-combobox.form.checkValidity	emitted	() => boolean
+ui-combobox.form.reportValidity	emitted	() => boolean
+ui-combobox.form.requestSubmit(submitter).id	emitted	string
+ui-combobox.form.requestSubmit(submitter).tagName	emitted	string
+ui-combobox.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-combobox.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-combobox.form.requestSubmit(submitter).textContent	emitted	string
+ui-combobox.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-combobox.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-combobox.form.id	emitted	string
+ui-combobox.form.tagName	emitted	string
+ui-combobox.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-combobox.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-combobox.form.textContent	emitted	string
+ui-combobox.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-combobox.form	emitted	HTMLFormElement | null
+ui-combobox.isItemEqualToValue	emitted	((itemValue: unknown, value: unknown) => boolean) | undefined
+ui-combobox.itemToLabel	emitted	((value: unknown) => string) | undefined
+ui-combobox.itemToValue	emitted	((value: unknown) => string) | undefined
+ui-combobox.items	emitted	ListData<unknown> | undefined
+ui-combobox.keepQuery	emitted	boolean
+ui-combobox.labels.length	emitted	number
+ui-combobox.labels.item().textContent	emitted	string | null
+ui-combobox.labels.item	emitted	(index: number) => Node | null
+ui-combobox.labels	emitted	NodeList
+ui-combobox.loop	emitted	boolean
+ui-combobox.maxSelected	emitted	number | undefined
+ui-combobox.modal	emitted	boolean | "pointer" | undefined
+ui-combobox.multiple	emitted	boolean
+ui-combobox.name	emitted	string
+ui-combobox.open	emitted	boolean
+ui-combobox.pendingAnnouncement	emitted	string | undefined
+ui-combobox.presentation	emitted	PresentationSetting<"popover"> | undefined
+ui-combobox.query	emitted	string
+ui-combobox.readOnly	emitted	boolean
+ui-combobox.reportValidity	emitted	() => boolean
+ui-combobox.required	emitted	boolean
+ui-combobox.setCustomValidity	emitted	(message: string) => void
+ui-combobox.status	emitted	AsyncOptionsStatus | undefined
+ui-combobox.validationMessage	emitted	string
+ui-combobox.validity.badInput	emitted	boolean
+ui-combobox.validity.customError	emitted	boolean
+ui-combobox.validity.patternMismatch	emitted	boolean
+ui-combobox.validity.rangeOverflow	emitted	boolean
+ui-combobox.validity.rangeUnderflow	emitted	boolean
+ui-combobox.validity.stepMismatch	emitted	boolean
+ui-combobox.validity.tooLong	emitted	boolean
+ui-combobox.validity.tooShort	emitted	boolean
+ui-combobox.validity.typeMismatch	emitted	boolean
+ui-combobox.validity.valid	emitted	boolean
+ui-combobox.validity.valueMissing	emitted	boolean
+ui-combobox.validity	emitted	ValidityState
+ui-combobox.value	emitted	unknown
+ui-combobox.willValidate	emitted	boolean
+ui-combobox.event.create.detail.value	emitted	string
+ui-combobox.event.create.detail.waitUntil(promise)	unresolved	Promise<unknown>
+ui-combobox.event.create.detail.waitUntil	unresolved	(promise: Promise<unknown>) => void
+ui-combobox.event.create.detail	emitted	{ value: string; waitUntil: (promise: Promise<unknown>) => void; }
+ui-combobox.event.create.defaultPrevented	emitted	boolean
+ui-combobox.event.create.type	emitted	string
+ui-combobox.event.create.preventDefault	emitted	() => void
+ui-combobox.event.create.stopPropagation	emitted	() => void
+ui-combobox.event.create	emitted	CustomEvent<{ value: string; waitUntil: (promise: Promise<unknown>) => void; }>
+ui-combobox.event.create.waitUntil [reactive handler]	emitted	NativeWebComboboxCreateWork
+ui-combobox.event.dismissattempt.detail.reason	emitted	"outside-press" | "escape-key" | "back" | "swipe"
+ui-combobox.event.dismissattempt.detail.event.defaultPrevented	emitted	boolean
+ui-combobox.event.dismissattempt.detail.event.type	emitted	string
+ui-combobox.event.dismissattempt.detail.event.preventDefault	emitted	() => void
+ui-combobox.event.dismissattempt.detail.event.stopPropagation	emitted	() => void
+ui-combobox.event.dismissattempt.detail.event.height	emitted	number
+ui-combobox.event.dismissattempt.detail.event.width	emitted	number
+ui-combobox.event.dismissattempt.detail.event.button	emitted	number
+ui-combobox.event.dismissattempt.detail.event.clientX	emitted	number
+ui-combobox.event.dismissattempt.detail.event.clientY	emitted	number
+ui-combobox.event.dismissattempt.detail.event.x	emitted	number
+ui-combobox.event.dismissattempt.detail.event.y	emitted	number
+ui-combobox.event.dismissattempt.detail.event.detail	emitted	number
+ui-combobox.event.dismissattempt.detail.event.key	emitted	string
+ui-combobox.event.dismissattempt.detail.event	emitted	Event | PointerEvent | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-combobox.event.dismissattempt.detail	emitted	{ reason: "outside-press"; event?: MouseEvent | undefined; } | { reason: "escape-key"; event?: KeyboardEvent | undefined; } | { reason: "back"; event?: Event | undefined; } | { ...; }
+ui-combobox.event.dismissattempt.defaultPrevented	emitted	boolean
+ui-combobox.event.dismissattempt.type	emitted	string
+ui-combobox.event.dismissattempt.preventDefault	emitted	() => void
+ui-combobox.event.dismissattempt.stopPropagation	emitted	() => void
+ui-combobox.event.dismissattempt	emitted	UiDismissAttemptEvent<ComboboxDismissReason>
+ui-combobox.event.highlight.detail.index	emitted	number
+ui-combobox.event.highlight.detail.event	emitted	Event | undefined
+ui-combobox.event.highlight.detail.value	emitted	unknown
+ui-combobox.event.highlight.detail	emitted	ListHighlightDetails & { value: unknown; }
+ui-combobox.event.highlight.defaultPrevented	emitted	boolean
+ui-combobox.event.highlight.type	emitted	string
+ui-combobox.event.highlight.preventDefault	emitted	() => void
+ui-combobox.event.highlight.stopPropagation	emitted	() => void
+ui-combobox.event.highlight	emitted	UiHighlightEvent
+ui-combobox.event.loadmore.detail	emitted	{}
+ui-combobox.event.loadmore.defaultPrevented	emitted	boolean
+ui-combobox.event.loadmore.type	emitted	string
+ui-combobox.event.loadmore.preventDefault	emitted	() => void
+ui-combobox.event.loadmore.stopPropagation	emitted	() => void
+ui-combobox.event.loadmore	emitted	UiLoadMoreEvent
+ui-combobox.event.openchange.detail.reason	emitted	"trigger-press" | "close-press" | "outside-press" | "escape-key" | "back" | "swipe" | "imperative" | "input-change" | "item-press" | "focus-out" | "window-blur" | "anchor-hidden"
+ui-combobox.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-combobox.event.openchange.detail.event.type	emitted	string
+ui-combobox.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-combobox.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-combobox.event.openchange.detail.event.height	emitted	number
+ui-combobox.event.openchange.detail.event.width	emitted	number
+ui-combobox.event.openchange.detail.event.button	emitted	number
+ui-combobox.event.openchange.detail.event.clientX	emitted	number
+ui-combobox.event.openchange.detail.event.clientY	emitted	number
+ui-combobox.event.openchange.detail.event.x	emitted	number
+ui-combobox.event.openchange.detail.event.y	emitted	number
+ui-combobox.event.openchange.detail.event.detail	emitted	number
+ui-combobox.event.openchange.detail.event.key	emitted	string
+ui-combobox.event.openchange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-combobox.event.openchange.detail.source	emitted	ChangeSource
+ui-combobox.event.openchange.detail.value	emitted	boolean
+ui-combobox.event.openchange.detail	emitted	UiChangeDetail<boolean, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 10 more ... | { ...; }>
+ui-combobox.event.openchange.defaultPrevented	emitted	boolean
+ui-combobox.event.openchange.type	emitted	string
+ui-combobox.event.openchange.preventDefault	emitted	() => void
+ui-combobox.event.openchange.stopPropagation	emitted	() => void
+ui-combobox.event.openchange	emitted	UiChangeEvent<boolean, ComboboxOpenChangeReason>
+ui-combobox.event.openchangecomplete.detail.value	emitted	boolean
+ui-combobox.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-combobox.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-combobox.event.openchangecomplete.type	emitted	string
+ui-combobox.event.openchangecomplete.preventDefault	emitted	() => void
+ui-combobox.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-combobox.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-combobox.event.querychange.detail.reason	emitted	"trigger-press" | "close-press" | "outside-press" | "escape-key" | "back" | "swipe" | "imperative" | "input-change" | "item-press" | "focus-out" | "window-blur" | "anchor-hidden" | "reset" | "clear-press"
+ui-combobox.event.querychange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-combobox.event.querychange.detail.source	emitted	ChangeSource
+ui-combobox.event.querychange.detail.composing	emitted	boolean
+ui-combobox.event.querychange.detail.value	emitted	string
+ui-combobox.event.querychange.detail	emitted	UiChangeDetail<string, TextChangeDetails<ComboboxQueryChangeReason>>
+ui-combobox.event.querychange.defaultPrevented	emitted	boolean
+ui-combobox.event.querychange.type	emitted	string
+ui-combobox.event.querychange.preventDefault	emitted	() => void
+ui-combobox.event.querychange.stopPropagation	emitted	() => void
+ui-combobox.event.querychange	emitted	UiDetailedChangeEvent<string, TextChangeDetails<ComboboxQueryChangeReason>>
+ui-combobox.event.valuechange.detail.reason	emitted	"escape-key" | "imperative" | "input-change" | "item-press" | "reset" | "clear-press" | "remove-press" | "restore"
+ui-combobox.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-combobox.event.valuechange.detail.event.type	emitted	string
+ui-combobox.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-combobox.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-combobox.event.valuechange.detail.event.button	emitted	number
+ui-combobox.event.valuechange.detail.event.clientX	emitted	number
+ui-combobox.event.valuechange.detail.event.clientY	emitted	number
+ui-combobox.event.valuechange.detail.event.x	emitted	number
+ui-combobox.event.valuechange.detail.event.y	emitted	number
+ui-combobox.event.valuechange.detail.event.detail	emitted	number
+ui-combobox.event.valuechange.detail.event.key	emitted	string
+ui-combobox.event.valuechange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | undefined
+ui-combobox.event.valuechange.detail.source	emitted	ChangeSource
+ui-combobox.event.valuechange.detail.value	emitted	unknown
+ui-combobox.event.valuechange.detail	emitted	UiChangeDetail<unknown, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "escape-key"; event?: KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 5 more ... | { ...; }>
+ui-combobox.event.valuechange.defaultPrevented	emitted	boolean
+ui-combobox.event.valuechange.type	emitted	string
+ui-combobox.event.valuechange.preventDefault	emitted	() => void
+ui-combobox.event.valuechange.stopPropagation	emitted	() => void
+ui-combobox.event.valuechange	emitted	UiChangeEvent<unknown, ComboboxValueChangeReason>
+ui-combobox.attribute.container	emitted	string
+ui-combobox.attribute.value	emitted	string
+ui-combobox.attribute.default-value	emitted	string
+ui-combobox.attribute.query	emitted	string
+ui-combobox.attribute.default-query	emitted	string
+ui-combobox.attribute.open	emitted	boolean
+ui-combobox.attribute.default-open	emitted	boolean
+ui-combobox.attribute.multiple	emitted	boolean
+ui-combobox.attribute.max-selected	emitted	number
+ui-combobox.attribute.pending-announcement	emitted	string
+ui-combobox.attribute.filter	emitted	false | "startsWith" | "contains"
+ui-combobox.attribute.auto-highlight	emitted	boolean | "always" | "selected"
+ui-combobox.attribute.keep-query	emitted	boolean
+ui-combobox.attribute.allow-custom-value	emitted	boolean
+ui-combobox.attribute.status	emitted	"error" | "idle" | "loading"
+ui-combobox.attribute.loop	emitted	boolean
+ui-combobox.attribute.modal	emitted	boolean | "pointer"
+ui-combobox.attribute.presentation	emitted	"popover" | "sheet" | "auto"
+ui-combobox.attribute.disabled	emitted	boolean
+ui-combobox.attribute.read-only	emitted	boolean
+ui-combobox.attribute.required	emitted	boolean
+ui-combobox.attribute.name	emitted	string
+ui-combobox.attribute.form	emitted	string
+ui-combobox.attribute.dismissible	emitted	boolean
+ui-combobox.attribute.debug	emitted	boolean
+ui-combobox-arrow.attribute.for	emitted	string
+ui-combobox-arrow.attribute.as-child	emitted	boolean
+ui-combobox-chip.value	emitted	string | undefined
+ui-combobox-chip.attribute.value	emitted	string
+ui-combobox-chip.attribute.for	emitted	string
+ui-combobox-chip.attribute.as-child	emitted	boolean
+ui-combobox-chip-remove.attribute.for	emitted	string
+ui-combobox-chips.attribute.for	emitted	string
+ui-combobox-chips.attribute.as-child	emitted	boolean
+ui-combobox-chips-overflow.attribute.for	emitted	string
+ui-combobox-chips-overflow.attribute.as-child	emitted	boolean
+ui-combobox-clear.keepMounted	emitted	boolean
+ui-combobox-clear.attribute.keep-mounted	emitted	boolean
+ui-combobox-clear.attribute.for	emitted	string
+ui-combobox-content.align	emitted	Align | undefined
+ui-combobox-content.alignOffset	emitted	number | undefined
+ui-combobox-content.anchor	emitted	string | undefined
+ui-combobox-content.arrowPadding	emitted	number | undefined
+ui-combobox-content.collisionPadding	emitted	number | undefined
+ui-combobox-content.container	emitted	string | undefined
+ui-combobox-content.keepMounted	emitted	boolean
+ui-combobox-content.side	emitted	Side | undefined
+ui-combobox-content.sideOffset	emitted	number | undefined
+ui-combobox-content.attribute.side	emitted	"top" | "bottom" | "left" | "right" | "start" | "end"
+ui-combobox-content.attribute.align	emitted	"center" | "start" | "end"
+ui-combobox-content.attribute.side-offset	emitted	number
+ui-combobox-content.attribute.align-offset	emitted	number
+ui-combobox-content.attribute.collision-padding	emitted	number
+ui-combobox-content.attribute.arrow-padding	emitted	number
+ui-combobox-content.attribute.container	emitted	string
+ui-combobox-content.attribute.anchor	emitted	string
+ui-combobox-content.attribute.keep-mounted	emitted	boolean
+ui-combobox-content.attribute.for	emitted	string
+ui-combobox-content.attribute.as-child	emitted	boolean
+ui-combobox-create.minLength	emitted	number | undefined
+ui-combobox-create.attribute.min-length	emitted	number
+ui-combobox-create.attribute.for	emitted	string
+ui-combobox-create.attribute.as-child	emitted	boolean
+ui-combobox-empty.attribute.for	emitted	string
+ui-combobox-empty.attribute.as-child	emitted	boolean
+ui-combobox-group.attribute.for	emitted	string
+ui-combobox-group.attribute.as-child	emitted	boolean
+ui-combobox-group-label.attribute.for	emitted	string
+ui-combobox-group-label.attribute.as-child	emitted	boolean
+ui-combobox-input.attribute.for	emitted	string
+ui-combobox-item.disabled	emitted	boolean
+ui-combobox-item.index	emitted	number | undefined
+ui-combobox-item.keywords	emitted	string[] | undefined
+ui-combobox-item.label	emitted	string | undefined
+ui-combobox-item.value	emitted	unknown
+ui-combobox-item.attribute.label	emitted	string
+ui-combobox-item.attribute.keywords	emitted	string
+ui-combobox-item.attribute.disabled	emitted	boolean
+ui-combobox-item.attribute.index	emitted	number
+ui-combobox-item.attribute.value	emitted	string
+ui-combobox-item.attribute.for	emitted	string
+ui-combobox-item.attribute.as-child	emitted	boolean
+ui-combobox-item-icon.mirror	emitted	boolean
+ui-combobox-item-icon.attribute.mirror	emitted	boolean
+ui-combobox-item-icon.attribute.for	emitted	string
+ui-combobox-item-icon.attribute.as-child	emitted	boolean
+ui-combobox-item-indicator.keepMounted	emitted	boolean
+ui-combobox-item-indicator.attribute.keep-mounted	emitted	boolean
+ui-combobox-item-indicator.attribute.for	emitted	string
+ui-combobox-item-indicator.attribute.as-child	emitted	boolean
+ui-combobox-item-text.attribute.for	emitted	string
+ui-combobox-item-text.attribute.as-child	emitted	boolean
+ui-combobox-label.attribute.for	emitted	string
+ui-combobox-label.attribute.as-child	emitted	boolean
+ui-combobox-list.attribute.for	emitted	string
+ui-combobox-list.attribute.as-child	emitted	boolean
+ui-combobox-select-all.attribute.for	emitted	string
+ui-combobox-select-all.attribute.as-child	emitted	boolean
+ui-combobox-separator.attribute.for	emitted	string
+ui-combobox-separator.attribute.as-child	emitted	boolean
+ui-combobox-status.attribute.for	emitted	string
+ui-combobox-status.attribute.as-child	emitted	boolean
+ui-combobox-trigger.attribute.for	emitted	string
+ui-combobox-value-icon.attribute.for	emitted	string
+ui-combobox-value-icon.attribute.as-child	emitted	boolean

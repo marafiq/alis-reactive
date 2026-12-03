@@ -4,7 +4,7 @@ using Alis.Reactive.Vendors;
 namespace Alis.Reactive.NativeWebComponents.Components;
 
 /// <summary>The UI SDK pagination control.</summary>
-public sealed class NativeWebPagination : Component
+public sealed partial class NativeWebPagination : Component
 {
     /// <inheritdoc />
     public override ComponentVendor Vendor => ComponentVendor.Native;

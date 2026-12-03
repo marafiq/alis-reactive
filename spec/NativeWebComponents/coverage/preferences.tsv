@@ -1,0 +1,26 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-preferences.preferences[].attribute	emitted	`data-${string}`
+ui-preferences.preferences[].global	emitted	boolean
+ui-preferences.preferences[].values	emitted	readonly string[]
+ui-preferences.preferences[].defaultValue	emitted	string
+ui-preferences.preferences[].storage.id	emitted	string
+ui-preferences.preferences[].storage.kind	emitted	Kind
+ui-preferences.preferences[].storage.readsOnServer	emitted	boolean
+ui-preferences.preferences[].storage.script(options).attribute	emitted	`data-${string}`
+ui-preferences.preferences[].storage.script(options).values	emitted	readonly string[]
+ui-preferences.preferences[].storage.script	emitted	(options: StorageScriptOptions) => string | undefined
+ui-preferences.preferences[].storage.available	emitted	() => boolean
+ui-preferences.preferences[].storage.get	emitted	() => string | null
+ui-preferences.preferences[].storage.set	emitted	(value: string) => boolean
+ui-preferences.preferences[].storage.remove	emitted	() => boolean
+ui-preferences.preferences[].storage.subscribe()()	emitted	() => void
+ui-preferences.preferences[].storage.subscribe(listener)	unresolved	(value: string | null) => void
+ui-preferences.preferences[].storage.subscribe	unresolved	(listener: (value: string | null) => void) => () => void
+ui-preferences.preferences[].storage	emitted	{ id: string; kind: Kind; readsOnServer: boolean; script: (options: StorageScriptOptions) => string | undefined; available: () => boolean; get: () => string | null; set: (value: string) => boolean; remove: () => boolean; subscribe(listener: (value: string | null) => void): () => void; } | undefined
+ui-preferences.preferences[].initialState.value	emitted	string
+ui-preferences.preferences[].initialState	emitted	{ value: string; }
+ui-preferences.preferences[].get().value	emitted	string
+ui-preferences.preferences[].get	emitted	() => { value: string; }
+ui-preferences.preferences[].subscribe	unresolved	(listener: () => void) => () => void
+ui-preferences.preferences	emitted	readonly PreferenceLike[]

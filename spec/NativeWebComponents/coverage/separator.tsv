@@ -1,0 +1,8 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-separator.debug	emitted	boolean
+ui-separator.decorative	emitted	boolean
+ui-separator.orientation	emitted	SeparatorOrientation | undefined
+ui-separator.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-separator.attribute.decorative	emitted	boolean
+ui-separator.attribute.debug	emitted	boolean

@@ -1,0 +1,76 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-tabs.activation	emitted	"automatic" | "manual" | undefined
+ui-tabs.api.getValue	emitted	() => string | null
+ui-tabs.api.setValue(options).reason	emitted	TabsValueChangeReason | undefined
+ui-tabs.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-tabs.api.setValue(options).event.type	emitted	string
+ui-tabs.api.setValue(options).event.preventDefault	emitted	() => void
+ui-tabs.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-tabs.api.setValue(options).event	emitted	Event | undefined
+ui-tabs.api.setValue	emitted	(value: string | null, options?: TabsChangeOptions | undefined) => boolean
+ui-tabs.api.select	emitted	(value: string, options?: TabsChangeOptions | undefined) => boolean
+ui-tabs.api.focus	emitted	() => void
+ui-tabs.api	emitted	TabsController
+ui-tabs.controller.getValue	emitted	() => string | null
+ui-tabs.controller.setValue	emitted	(value: string | null, options?: any) => boolean
+ui-tabs.controller.select	emitted	(value: string, options?: any) => boolean
+ui-tabs.controller.focus	emitted	() => void
+ui-tabs.controller	emitted	AlisCatalogType163
+ui-tabs.debug	emitted	boolean
+ui-tabs.defaultValue	emitted	string | null | undefined
+ui-tabs.hiddenUntilFound	emitted	boolean
+ui-tabs.loop	emitted	boolean
+ui-tabs.orientation	emitted	TabsOrientation | undefined
+ui-tabs.value	emitted	string | null
+ui-tabs.event.valuechange.detail.reason	emitted	"imperative" | "item-press" | "find-in-page" | "list-navigation" | "item-removed"
+ui-tabs.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-tabs.event.valuechange.detail.event.type	emitted	string
+ui-tabs.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-tabs.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-tabs.event.valuechange.detail.event.button	emitted	number
+ui-tabs.event.valuechange.detail.event.clientX	emitted	number
+ui-tabs.event.valuechange.detail.event.clientY	emitted	number
+ui-tabs.event.valuechange.detail.event.x	emitted	number
+ui-tabs.event.valuechange.detail.event.y	emitted	number
+ui-tabs.event.valuechange.detail.event.detail	emitted	number
+ui-tabs.event.valuechange.detail.event.key	emitted	string
+ui-tabs.event.valuechange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | undefined
+ui-tabs.event.valuechange.detail.source	emitted	ChangeSource
+ui-tabs.event.valuechange.detail.value	emitted	string | null
+ui-tabs.event.valuechange.detail	emitted	UiChangeDetail<string | null, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "find-in-page"; event?: Event | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; }>
+ui-tabs.event.valuechange.defaultPrevented	emitted	boolean
+ui-tabs.event.valuechange.type	emitted	string
+ui-tabs.event.valuechange.preventDefault	emitted	() => void
+ui-tabs.event.valuechange.stopPropagation	emitted	() => void
+ui-tabs.event.valuechange	emitted	UiChangeEvent<string | null, TabsValueChangeReason>
+ui-tabs.attribute.value	emitted	string
+ui-tabs.attribute.default-value	emitted	string
+ui-tabs.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-tabs.attribute.activation	emitted	"automatic" | "manual"
+ui-tabs.attribute.loop	emitted	boolean
+ui-tabs.attribute.hidden-until-found	emitted	boolean
+ui-tabs.attribute.debug	emitted	boolean
+ui-tabs-indicator.followHover	emitted	boolean
+ui-tabs-indicator.attribute.follow-hover	emitted	boolean
+ui-tabs-indicator.attribute.for	emitted	string
+ui-tabs-indicator.attribute.as-child	emitted	boolean
+ui-tabs-list.attribute.for	emitted	string
+ui-tabs-list.attribute.as-child	emitted	boolean
+ui-tabs-panel.hiddenUntilFound	emitted	boolean
+ui-tabs-panel.keepMounted	emitted	boolean
+ui-tabs-panel.value	emitted	string | undefined
+ui-tabs-panel.attribute.value	emitted	string
+ui-tabs-panel.attribute.keep-mounted	emitted	boolean
+ui-tabs-panel.attribute.hidden-until-found	emitted	boolean
+ui-tabs-panel.attribute.for	emitted	string
+ui-tabs-panel.attribute.as-child	emitted	boolean
+ui-tabs-tab.disabled	emitted	boolean
+ui-tabs-tab.value	emitted	string | undefined
+ui-tabs-tab.attribute.value	emitted	string
+ui-tabs-tab.attribute.disabled	emitted	boolean
+ui-tabs-tab.attribute.for	emitted	string
+ui-tabs-tab-icon.mirror	emitted	boolean
+ui-tabs-tab-icon.attribute.mirror	emitted	boolean
+ui-tabs-tab-icon.attribute.for	emitted	string
+ui-tabs-tab-icon.attribute.as-child	emitted	boolean

@@ -1,0 +1,320 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-select.announcement(change).type	emitted	"results" | "removed"
+ui-select.announcement(change).count	emitted	number
+ui-select.announcement(change).query	emitted	string
+ui-select.announcement(change).loading	emitted	boolean
+ui-select.announcement(change).label	emitted	string
+ui-select.announcement	emitted	((change: ListAnnouncement) => string | null | undefined) | undefined
+ui-select.api.isOpen	emitted	() => boolean
+ui-select.api.setOpen(options).reason	emitted	SelectOpenChangeReason | undefined
+ui-select.api.setOpen(options).event.defaultPrevented	emitted	boolean
+ui-select.api.setOpen(options).event.type	emitted	string
+ui-select.api.setOpen(options).event.preventDefault	emitted	() => void
+ui-select.api.setOpen(options).event.stopPropagation	emitted	() => void
+ui-select.api.setOpen(options).event	emitted	Event | undefined
+ui-select.api.setOpen	emitted	(open: boolean, options?: SelectChangeOptions<SelectOpenChangeReason> | undefined) => boolean
+ui-select.api.open().reason	emitted	SelectOpenChangeReason | "unmount"
+ui-select.api.open().source	emitted	ChangeSource
+ui-select.api.open().returnValue	absent	undefined
+ui-select.api.open(options).reason	emitted	SelectOpenChangeReason | undefined
+ui-select.api.open(options).event	emitted	Event | undefined
+ui-select.api.open(options).signal	emitted	AbortSignal | undefined
+ui-select.api.open	emitted	(options?: (SelectChangeOptions<SelectOpenChangeReason> & { signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-select.api.close	emitted	(options?: SelectChangeOptions<SelectOpenChangeReason> | undefined) => boolean
+ui-select.api.toggle	emitted	(options?: SelectChangeOptions<SelectOpenChangeReason> | undefined) => boolean
+ui-select.api.getValue	emitted	() => unknown
+ui-select.api.setValue(options).reason	emitted	SelectValueChangeReason | undefined
+ui-select.api.setValue(options).event	emitted	Event | undefined
+ui-select.api.setValue	emitted	(value: unknown, options?: SelectChangeOptions<SelectValueChangeReason> | undefined) => boolean
+ui-select.api.clear	emitted	(options?: SelectChangeOptions<SelectValueChangeReason> | undefined) => boolean
+ui-select.api.getQuery	emitted	() => string
+ui-select.api.setQuery(options).reason	emitted	SelectQueryChangeReason | undefined
+ui-select.api.setQuery(options).event	emitted	Event | undefined
+ui-select.api.setQuery	emitted	(query: string, options?: SelectChangeOptions<SelectQueryChangeReason> | undefined) => boolean
+ui-select.api.focus	emitted	() => void
+ui-select.api	emitted	SelectController<unknown, boolean>
+ui-select.autoComplete	emitted	string | undefined
+ui-select.checkValidity	emitted	() => boolean
+ui-select.container.textContent	emitted	string
+ui-select.container.id	emitted	string
+ui-select.container.tagName	emitted	string
+ui-select.container.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-select.container.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-select.container	emitted	AlisCatalogType7
+ui-select.controller.isOpen	emitted	() => boolean
+ui-select.controller.setOpen	emitted	(open: boolean, options?: SelectChangeOptions<SelectOpenChangeReason> | undefined) => boolean
+ui-select.controller.open	emitted	(options?: (SelectChangeOptions<SelectOpenChangeReason> & { signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-select.controller.close	emitted	(options?: SelectChangeOptions<SelectOpenChangeReason> | undefined) => boolean
+ui-select.controller.toggle	emitted	(options?: SelectChangeOptions<SelectOpenChangeReason> | undefined) => boolean
+ui-select.controller.getValue	emitted	() => any
+ui-select.controller.setValue	emitted	(value: any, options?: SelectChangeOptions<SelectValueChangeReason> | undefined) => boolean
+ui-select.controller.clear	emitted	(options?: SelectChangeOptions<SelectValueChangeReason> | undefined) => boolean
+ui-select.controller.getQuery	emitted	() => string
+ui-select.controller.setQuery	emitted	(query: string, options?: SelectChangeOptions<SelectQueryChangeReason> | undefined) => boolean
+ui-select.controller.focus	emitted	() => void
+ui-select.controller	emitted	SelectController<any, any> | undefined
+ui-select.debug	emitted	boolean
+ui-select.defaultOpen	emitted	boolean
+ui-select.defaultQuery	emitted	string | undefined
+ui-select.defaultValue	emitted	any
+ui-select.disabled	emitted	model-bound or specialized NativeWebSelect
+ui-select.dismissible	emitted	boolean
+ui-select.emptyItems	emitted	ListData<unknown> | undefined
+ui-select.filter [callback](item).value	emitted	unknown
+ui-select.filter [callback](item).label	emitted	string
+ui-select.filter [callback](item).keywords	emitted	string[] | undefined
+ui-select.filter [callback](item).disabled	emitted	boolean | undefined
+ui-select.filter	emitted	ListFilter<unknown> | undefined
+ui-select.form.length	emitted	number
+ui-select.form.name	emitted	string
+ui-select.form.checkValidity	emitted	() => boolean
+ui-select.form.reportValidity	emitted	() => boolean
+ui-select.form.requestSubmit(submitter).id	emitted	string
+ui-select.form.requestSubmit(submitter).tagName	emitted	string
+ui-select.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-select.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-select.form.requestSubmit(submitter).textContent	emitted	string
+ui-select.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-select.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-select.form.id	emitted	string
+ui-select.form.tagName	emitted	string
+ui-select.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-select.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-select.form.textContent	emitted	string
+ui-select.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-select.form	emitted	HTMLFormElement | null
+ui-select.isItemEqualToValue	emitted	((itemValue: unknown, value: unknown) => boolean) | undefined
+ui-select.itemToLabel	emitted	((value: unknown) => string) | undefined
+ui-select.itemToValue	emitted	((value: unknown) => string) | undefined
+ui-select.items	emitted	ListData<unknown> | undefined
+ui-select.labels.length	emitted	number
+ui-select.labels.item().textContent	emitted	string | null
+ui-select.labels.item	emitted	(index: number) => Node | null
+ui-select.labels	emitted	NodeList
+ui-select.loop	emitted	boolean
+ui-select.modal	emitted	boolean | "pointer" | undefined
+ui-select.multiple	emitted	boolean
+ui-select.name	emitted	string
+ui-select.open	emitted	boolean
+ui-select.placeholder	emitted	string | undefined
+ui-select.presentation	emitted	PresentationSetting<"popover"> | undefined
+ui-select.query	emitted	string
+ui-select.readOnly	emitted	boolean
+ui-select.reportValidity	emitted	() => boolean
+ui-select.required	emitted	boolean
+ui-select.setCustomValidity	emitted	(message: string) => void
+ui-select.status	emitted	AsyncOptionsStatus | undefined
+ui-select.validationMessage	emitted	string
+ui-select.validity.badInput	emitted	boolean
+ui-select.validity.customError	emitted	boolean
+ui-select.validity.patternMismatch	emitted	boolean
+ui-select.validity.rangeOverflow	emitted	boolean
+ui-select.validity.rangeUnderflow	emitted	boolean
+ui-select.validity.stepMismatch	emitted	boolean
+ui-select.validity.tooLong	emitted	boolean
+ui-select.validity.tooShort	emitted	boolean
+ui-select.validity.typeMismatch	emitted	boolean
+ui-select.validity.valid	emitted	boolean
+ui-select.validity.valueMissing	emitted	boolean
+ui-select.validity	emitted	ValidityState
+ui-select.value	emitted	unknown
+ui-select.virtualFocus	emitted	boolean
+ui-select.willValidate	emitted	boolean
+ui-select.event.dismissattempt.detail.reason	emitted	"outside-press" | "escape-key" | "back" | "swipe"
+ui-select.event.dismissattempt.detail.event.defaultPrevented	emitted	boolean
+ui-select.event.dismissattempt.detail.event.type	emitted	string
+ui-select.event.dismissattempt.detail.event.preventDefault	emitted	() => void
+ui-select.event.dismissattempt.detail.event.stopPropagation	emitted	() => void
+ui-select.event.dismissattempt.detail.event.height	emitted	number
+ui-select.event.dismissattempt.detail.event.width	emitted	number
+ui-select.event.dismissattempt.detail.event.button	emitted	number
+ui-select.event.dismissattempt.detail.event.clientX	emitted	number
+ui-select.event.dismissattempt.detail.event.clientY	emitted	number
+ui-select.event.dismissattempt.detail.event.x	emitted	number
+ui-select.event.dismissattempt.detail.event.y	emitted	number
+ui-select.event.dismissattempt.detail.event.detail	emitted	number
+ui-select.event.dismissattempt.detail.event.key	emitted	string
+ui-select.event.dismissattempt.detail.event	emitted	Event | PointerEvent | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-select.event.dismissattempt.detail	emitted	{ reason: "outside-press"; event?: MouseEvent | undefined; } | { reason: "escape-key"; event?: KeyboardEvent | undefined; } | { reason: "back"; event?: Event | undefined; } | { ...; }
+ui-select.event.dismissattempt.defaultPrevented	emitted	boolean
+ui-select.event.dismissattempt.type	emitted	string
+ui-select.event.dismissattempt.preventDefault	emitted	() => void
+ui-select.event.dismissattempt.stopPropagation	emitted	() => void
+ui-select.event.dismissattempt	emitted	UiDismissAttemptEvent<SelectDismissReason>
+ui-select.event.highlight.detail.index	emitted	number
+ui-select.event.highlight.detail.event	emitted	Event | undefined
+ui-select.event.highlight.detail.value	emitted	unknown
+ui-select.event.highlight.detail	emitted	ListHighlightDetails & { value: unknown; }
+ui-select.event.highlight.defaultPrevented	emitted	boolean
+ui-select.event.highlight.type	emitted	string
+ui-select.event.highlight.preventDefault	emitted	() => void
+ui-select.event.highlight.stopPropagation	emitted	() => void
+ui-select.event.highlight	emitted	UiHighlightEvent
+ui-select.event.loadmore.detail	emitted	{}
+ui-select.event.loadmore.defaultPrevented	emitted	boolean
+ui-select.event.loadmore.type	emitted	string
+ui-select.event.loadmore.preventDefault	emitted	() => void
+ui-select.event.loadmore.stopPropagation	emitted	() => void
+ui-select.event.loadmore	emitted	UiLoadMoreEvent
+ui-select.event.openchange.detail.reason	emitted	"trigger-press" | "close-press" | "outside-press" | "escape-key" | "back" | "swipe" | "imperative" | "item-press" | "focus-out" | "window-blur" | "anchor-hidden"
+ui-select.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-select.event.openchange.detail.event.type	emitted	string
+ui-select.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-select.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-select.event.openchange.detail.event.height	emitted	number
+ui-select.event.openchange.detail.event.width	emitted	number
+ui-select.event.openchange.detail.event.button	emitted	number
+ui-select.event.openchange.detail.event.clientX	emitted	number
+ui-select.event.openchange.detail.event.clientY	emitted	number
+ui-select.event.openchange.detail.event.x	emitted	number
+ui-select.event.openchange.detail.event.y	emitted	number
+ui-select.event.openchange.detail.event.detail	emitted	number
+ui-select.event.openchange.detail.event.key	emitted	string
+ui-select.event.openchange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-select.event.openchange.detail.source	emitted	ChangeSource
+ui-select.event.openchange.detail.value	emitted	boolean
+ui-select.event.openchange.detail	emitted	UiChangeDetail<boolean, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 9 more ... | { ...; }>
+ui-select.event.openchange.defaultPrevented	emitted	boolean
+ui-select.event.openchange.type	emitted	string
+ui-select.event.openchange.preventDefault	emitted	() => void
+ui-select.event.openchange.stopPropagation	emitted	() => void
+ui-select.event.openchange	emitted	UiChangeEvent<boolean, SelectOpenChangeReason>
+ui-select.event.openchangecomplete.detail.value	emitted	boolean
+ui-select.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-select.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-select.event.openchangecomplete.type	emitted	string
+ui-select.event.openchangecomplete.preventDefault	emitted	() => void
+ui-select.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-select.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-select.event.querychange.detail.reason	emitted	"trigger-press" | "close-press" | "outside-press" | "escape-key" | "back" | "swipe" | "imperative" | "input-change" | "item-press" | "focus-out" | "window-blur"
+ui-select.event.querychange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-select.event.querychange.detail.source	emitted	ChangeSource
+ui-select.event.querychange.detail.composing	emitted	boolean
+ui-select.event.querychange.detail.value	emitted	string
+ui-select.event.querychange.detail	emitted	UiChangeDetail<string, TextChangeDetails<SelectQueryChangeReason>>
+ui-select.event.querychange.defaultPrevented	emitted	boolean
+ui-select.event.querychange.type	emitted	string
+ui-select.event.querychange.preventDefault	emitted	() => void
+ui-select.event.querychange.stopPropagation	emitted	() => void
+ui-select.event.querychange	emitted	UiDetailedChangeEvent<string, TextChangeDetails<SelectQueryChangeReason>>
+ui-select.event.valuechange.detail.reason	emitted	"imperative" | "item-press" | "reset" | "list-navigation" | "clear-press" | "restore"
+ui-select.event.valuechange.detail.event.detail	emitted	number
+ui-select.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-select.event.valuechange.detail.event.type	emitted	string
+ui-select.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-select.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-select.event.valuechange.detail.event.button	emitted	number
+ui-select.event.valuechange.detail.event.clientX	emitted	number
+ui-select.event.valuechange.detail.event.clientY	emitted	number
+ui-select.event.valuechange.detail.event.x	emitted	number
+ui-select.event.valuechange.detail.event.y	emitted	number
+ui-select.event.valuechange.detail.event.key	emitted	string
+ui-select.event.valuechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-select.event.valuechange.detail.source	emitted	ChangeSource
+ui-select.event.valuechange.detail.value	emitted	unknown
+ui-select.event.valuechange.detail	emitted	UiChangeDetail<unknown, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; }...
+ui-select.event.valuechange.defaultPrevented	emitted	boolean
+ui-select.event.valuechange.type	emitted	string
+ui-select.event.valuechange.preventDefault	emitted	() => void
+ui-select.event.valuechange.stopPropagation	emitted	() => void
+ui-select.event.valuechange	emitted	UiChangeEvent<unknown, SelectValueChangeReason>
+ui-select.attribute.container	emitted	string
+ui-select.attribute.value	emitted	string
+ui-select.attribute.default-value	emitted	string
+ui-select.attribute.open	emitted	boolean
+ui-select.attribute.default-open	emitted	boolean
+ui-select.attribute.multiple	emitted	boolean
+ui-select.attribute.query	emitted	string
+ui-select.attribute.default-query	emitted	string
+ui-select.attribute.filter	emitted	false | "startsWith" | "contains"
+ui-select.attribute.status	emitted	"error" | "idle" | "loading"
+ui-select.attribute.placeholder	emitted	string
+ui-select.attribute.loop	emitted	boolean
+ui-select.attribute.virtual-focus	emitted	boolean
+ui-select.attribute.modal	emitted	boolean | "pointer"
+ui-select.attribute.presentation	emitted	"popover" | "sheet" | "auto"
+ui-select.attribute.disabled	emitted	boolean
+ui-select.attribute.read-only	emitted	boolean
+ui-select.attribute.required	emitted	boolean
+ui-select.attribute.name	emitted	string
+ui-select.attribute.form	emitted	string
+ui-select.attribute.auto-complete	emitted	string
+ui-select.attribute.dismissible	emitted	boolean
+ui-select.attribute.debug	emitted	boolean
+ui-select-arrow.attribute.for	emitted	string
+ui-select-arrow.attribute.as-child	emitted	boolean
+ui-select-clear.keepMounted	emitted	boolean
+ui-select-clear.attribute.keep-mounted	emitted	boolean
+ui-select-clear.attribute.for	emitted	string
+ui-select-content.align	emitted	Align | undefined
+ui-select-content.alignItemWithTrigger	emitted	boolean
+ui-select-content.alignOffset	emitted	number | undefined
+ui-select-content.anchor	emitted	string | undefined
+ui-select-content.arrowPadding	emitted	number | undefined
+ui-select-content.collisionPadding	emitted	number | undefined
+ui-select-content.container	emitted	string | undefined
+ui-select-content.keepMounted	emitted	boolean
+ui-select-content.side	emitted	Side | undefined
+ui-select-content.sideOffset	emitted	number | undefined
+ui-select-content.attribute.side	emitted	"top" | "bottom" | "left" | "right" | "start" | "end"
+ui-select-content.attribute.align	emitted	"center" | "start" | "end"
+ui-select-content.attribute.side-offset	emitted	number
+ui-select-content.attribute.align-offset	emitted	number
+ui-select-content.attribute.collision-padding	emitted	number
+ui-select-content.attribute.arrow-padding	emitted	number
+ui-select-content.attribute.container	emitted	string
+ui-select-content.attribute.anchor	emitted	string
+ui-select-content.attribute.align-item-with-trigger	emitted	boolean
+ui-select-content.attribute.keep-mounted	emitted	boolean
+ui-select-content.attribute.for	emitted	string
+ui-select-content.attribute.as-child	emitted	boolean
+ui-select-empty.attribute.for	emitted	string
+ui-select-empty.attribute.as-child	emitted	boolean
+ui-select-group.attribute.for	emitted	string
+ui-select-group.attribute.as-child	emitted	boolean
+ui-select-group-label.attribute.for	emitted	string
+ui-select-group-label.attribute.as-child	emitted	boolean
+ui-select-input.attribute.for	emitted	string
+ui-select-item.disabled	emitted	boolean
+ui-select-item.index	emitted	number | undefined
+ui-select-item.label	emitted	string | undefined
+ui-select-item.value	emitted	unknown
+ui-select-item.attribute.label	emitted	string
+ui-select-item.attribute.disabled	emitted	boolean
+ui-select-item.attribute.index	emitted	number
+ui-select-item.attribute.value	emitted	string
+ui-select-item.attribute.for	emitted	string
+ui-select-item.attribute.as-child	emitted	boolean
+ui-select-item-icon.mirror	emitted	boolean
+ui-select-item-icon.attribute.mirror	emitted	boolean
+ui-select-item-icon.attribute.for	emitted	string
+ui-select-item-icon.attribute.as-child	emitted	boolean
+ui-select-item-indicator.keepMounted	emitted	boolean
+ui-select-item-indicator.attribute.keep-mounted	emitted	boolean
+ui-select-item-indicator.attribute.for	emitted	string
+ui-select-item-indicator.attribute.as-child	emitted	boolean
+ui-select-item-text.attribute.for	emitted	string
+ui-select-item-text.attribute.as-child	emitted	boolean
+ui-select-label.attribute.for	emitted	string
+ui-select-label.attribute.as-child	emitted	boolean
+ui-select-list.attribute.for	emitted	string
+ui-select-list.attribute.as-child	emitted	boolean
+ui-select-select-all.attribute.for	emitted	string
+ui-select-select-all.attribute.as-child	emitted	boolean
+ui-select-separator.attribute.for	emitted	string
+ui-select-separator.attribute.as-child	emitted	boolean
+ui-select-status.attribute.for	emitted	string
+ui-select-status.attribute.as-child	emitted	boolean
+ui-select-trigger.disabled	emitted	boolean
+ui-select-trigger.attribute.disabled	emitted	boolean
+ui-select-trigger.attribute.for	emitted	string
+ui-select-value.getMoreLabel	emitted	((count: number) => string) | undefined
+ui-select-value.maxLabels	emitted	number | undefined
+ui-select-value.placeholder	emitted	string | undefined
+ui-select-value.attribute.placeholder	emitted	string
+ui-select-value.attribute.max-labels	emitted	number
+ui-select-value.attribute.for	emitted	string
+ui-select-value.attribute.as-child	emitted	boolean
+ui-select-value-icon.attribute.for	emitted	string
+ui-select-value-icon.attribute.as-child	emitted	boolean

@@ -1,0 +1,249 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-trigger-menu.api.isOpen	emitted	() => boolean
+ui-trigger-menu.api.setOpen(options).reason	emitted	TriggerMenuOpenChangeReason | undefined
+ui-trigger-menu.api.setOpen(options).event.defaultPrevented	emitted	boolean
+ui-trigger-menu.api.setOpen(options).event.type	emitted	string
+ui-trigger-menu.api.setOpen(options).event.preventDefault	emitted	() => void
+ui-trigger-menu.api.setOpen(options).event.stopPropagation	emitted	() => void
+ui-trigger-menu.api.setOpen(options).event	emitted	Event | undefined
+ui-trigger-menu.api.setOpen	emitted	(open: boolean, options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean
+ui-trigger-menu.api.open().reason	emitted	TriggerMenuOpenChangeReason | "unmount"
+ui-trigger-menu.api.open().source	emitted	ChangeSource
+ui-trigger-menu.api.open().returnValue	absent	undefined
+ui-trigger-menu.api.open(options).reason	emitted	TriggerMenuOpenChangeReason | undefined
+ui-trigger-menu.api.open(options).event	emitted	Event | undefined
+ui-trigger-menu.api.open(options).trigger	emitted	string | undefined
+ui-trigger-menu.api.open(options).signal	emitted	AbortSignal | undefined
+ui-trigger-menu.api.open	emitted	(options?: (TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> & { trigger?: string | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-trigger-menu.api.close	emitted	(options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean
+ui-trigger-menu.api.getQuery	emitted	() => string
+ui-trigger-menu.api.getMatch().trigger	emitted	string
+ui-trigger-menu.api.getMatch().start	emitted	number
+ui-trigger-menu.api.getMatch().end	emitted	number
+ui-trigger-menu.api.getMatch().query	emitted	string
+ui-trigger-menu.api.getMatch	emitted	() => TriggerMatch | null
+ui-trigger-menu.api.insert	emitted	(content: string | Token) => void
+ui-trigger-menu.api.focus	emitted	() => void
+ui-trigger-menu.api	emitted	{ isOpen: () => boolean; setOpen: (open: boolean, options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean; ... 5 more ...; focus: () => void; }
+ui-trigger-menu.autoHighlight	emitted	boolean
+ui-trigger-menu.container.textContent	emitted	string
+ui-trigger-menu.container.id	emitted	string
+ui-trigger-menu.container.tagName	emitted	string
+ui-trigger-menu.container.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-trigger-menu.container.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-trigger-menu.container	emitted	AlisCatalogType7
+ui-trigger-menu.controller	emitted	{ isOpen: () => boolean; setOpen: (open: boolean, options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean; ... 5 more ...; focus: () => void; } | undefined
+ui-trigger-menu.debug	emitted	boolean
+ui-trigger-menu.dismissible	emitted	boolean
+ui-trigger-menu.editor.element.id	emitted	string
+ui-trigger-menu.editor.element.tagName	emitted	string
+ui-trigger-menu.editor.element.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-trigger-menu.editor.element.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-trigger-menu.editor.element.textContent	emitted	string
+ui-trigger-menu.editor.element.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-trigger-menu.editor.element	emitted	HTMLElement | undefined
+ui-trigger-menu.editor.textBefore().text	emitted	string
+ui-trigger-menu.editor.textBefore().offset	emitted	number
+ui-trigger-menu.editor.textBefore	emitted	(length: number) => { text: string; offset: number; } | null
+ui-trigger-menu.editor.selection().start	emitted	number
+ui-trigger-menu.editor.selection().end	emitted	number
+ui-trigger-menu.editor.selection	emitted	() => TextRange | null
+ui-trigger-menu.editor.rectAt().x	emitted	number
+ui-trigger-menu.editor.rectAt().y	emitted	number
+ui-trigger-menu.editor.rectAt().width	emitted	number
+ui-trigger-menu.editor.rectAt().height	emitted	number
+ui-trigger-menu.editor.rectAt	emitted	(offset: number) => TextRect | null
+ui-trigger-menu.editor.replace(options).pending	unresolved	PromiseLike<void | Partial<Token>> | undefined
+ui-trigger-menu.editor.replace	unresolved	(range: TextRange, content: string | Token, options?: EditorReplaceOptions | undefined) => void
+ui-trigger-menu.editor.subscribe	unresolved	(listener: (change: EditorChange) => void) => () => void
+ui-trigger-menu.editor.composing	emitted	() => boolean
+ui-trigger-menu.editor.tokens	emitted	boolean | undefined
+ui-trigger-menu.editor.submit	unresolved	((event?: Event | undefined) => void) | undefined
+ui-trigger-menu.editor	emitted	TextEditorAdapter | undefined
+ui-trigger-menu.loop	emitted	boolean
+ui-trigger-menu.open	emitted	boolean
+ui-trigger-menu.pendingAnnouncement	emitted	string | undefined
+ui-trigger-menu.shortcut	emitted	string | undefined
+ui-trigger-menu.status	emitted	AsyncOptionsStatus | undefined
+ui-trigger-menu.triggers[].char	emitted	string
+ui-trigger-menu.triggers[].boundary	emitted	TriggerBoundary | undefined
+ui-trigger-menu.triggers[].spaces	emitted	number | boolean | undefined
+ui-trigger-menu.triggers[].pattern	emitted	RegExp | undefined
+ui-trigger-menu.triggers[].maxLength	emitted	number | undefined
+ui-trigger-menu.triggers[].type	emitted	string | undefined
+ui-trigger-menu.triggers[].items [unsupported]	unresolved	TriggerMenuData<string>
+ui-trigger-menu.triggers[].items [callback](context).signal	emitted	AbortSignal
+ui-trigger-menu.triggers[].items [callback](context).page	emitted	number
+ui-trigger-menu.triggers[].items [callback]	unresolved	TriggerItemsLoader<string>
+ui-trigger-menu.triggers[].items	unresolved	TriggerMenuData<string> | TriggerItemsLoader<string> | undefined
+ui-trigger-menu.triggers[].filter [callback](item).value	emitted	string
+ui-trigger-menu.triggers[].filter [callback](item).label	emitted	string
+ui-trigger-menu.triggers[].filter [callback](item).keywords	emitted	string[] | undefined
+ui-trigger-menu.triggers[].filter [callback](item).disabled	emitted	boolean | undefined
+ui-trigger-menu.triggers[].filter	emitted	ListFilter<string> | undefined
+ui-trigger-menu.triggers[].insert(item).value	emitted	string
+ui-trigger-menu.triggers[].insert(item).label	emitted	string
+ui-trigger-menu.triggers[].insert(item).keywords	emitted	string[] | undefined
+ui-trigger-menu.triggers[].insert(item).disabled	emitted	boolean | undefined
+ui-trigger-menu.triggers[].insert(item).after	emitted	TriggerAfter | undefined
+ui-trigger-menu.triggers[].insert(item).arguments[].name	emitted	string
+ui-trigger-menu.triggers[].insert(item).arguments[].hint	emitted	string | undefined
+ui-trigger-menu.triggers[].insert(item).arguments[].required	emitted	boolean | undefined
+ui-trigger-menu.triggers[].insert(item).arguments[].items [unsupported]	unresolved	TriggerMenuData<string>
+ui-trigger-menu.triggers[].insert(item).arguments[].items [callback]	unresolved	TriggerItemsLoader<string>
+ui-trigger-menu.triggers[].insert(item).arguments[].items	unresolved	TriggerMenuData<string> | TriggerItemsLoader<string> | undefined
+ui-trigger-menu.triggers[].insert(item).arguments[].allowCustomValue	emitted	boolean | undefined
+ui-trigger-menu.triggers[].insert(item).arguments	emitted	TriggerArgument[] | undefined
+ui-trigger-menu.triggers[].insert(details).match	emitted	TriggerMatch
+ui-trigger-menu.triggers[].insert(details).arguments	emitted	Record<string, string>
+ui-trigger-menu.triggers[].insert	unresolved	((item: TriggerMenuDataItem<string>, details: { match: TriggerMatch; arguments: Record<string, string>; }) => string | Token) | undefined
+ui-trigger-menu.triggers	emitted	TriggerDefinition<string>[] | undefined
+ui-trigger-menu.event.dismissattempt.detail.reason	emitted	"outside-press" | "escape-key"
+ui-trigger-menu.event.dismissattempt.detail.event.detail	emitted	number
+ui-trigger-menu.event.dismissattempt.detail.event.defaultPrevented	emitted	boolean
+ui-trigger-menu.event.dismissattempt.detail.event.type	emitted	string
+ui-trigger-menu.event.dismissattempt.detail.event.preventDefault	emitted	() => void
+ui-trigger-menu.event.dismissattempt.detail.event.stopPropagation	emitted	() => void
+ui-trigger-menu.event.dismissattempt.detail.event.button	emitted	number
+ui-trigger-menu.event.dismissattempt.detail.event.clientX	emitted	number
+ui-trigger-menu.event.dismissattempt.detail.event.clientY	emitted	number
+ui-trigger-menu.event.dismissattempt.detail.event.x	emitted	number
+ui-trigger-menu.event.dismissattempt.detail.event.y	emitted	number
+ui-trigger-menu.event.dismissattempt.detail.event.key	emitted	string
+ui-trigger-menu.event.dismissattempt.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-trigger-menu.event.dismissattempt.detail	emitted	{ reason: "outside-press"; event?: MouseEvent | undefined; } | { reason: "escape-key"; event?: KeyboardEvent | undefined; }
+ui-trigger-menu.event.dismissattempt.defaultPrevented	emitted	boolean
+ui-trigger-menu.event.dismissattempt.type	emitted	string
+ui-trigger-menu.event.dismissattempt.preventDefault	emitted	() => void
+ui-trigger-menu.event.dismissattempt.stopPropagation	emitted	() => void
+ui-trigger-menu.event.dismissattempt	emitted	UiDismissAttemptEvent<TriggerMenuDismissReason>
+ui-trigger-menu.event.itemselect.detail.trigger	emitted	string
+ui-trigger-menu.event.itemselect.detail.match	emitted	TriggerMatch
+ui-trigger-menu.event.itemselect.detail.item	emitted	TriggerMenuDataItem<string>
+ui-trigger-menu.event.itemselect.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-trigger-menu.event.itemselect.detail.source	emitted	ChangeSource
+ui-trigger-menu.event.itemselect.detail.waitUntil(promise)	unresolved	PromiseLike<void | Partial<Token>>
+ui-trigger-menu.event.itemselect.detail.waitUntil	unresolved	(promise: PromiseLike<void | Partial<Token>>) => void
+ui-trigger-menu.event.itemselect.detail.insert	emitted	(content: string | Token) => void
+ui-trigger-menu.event.itemselect.detail.arguments	emitted	Record<string, string>
+ui-trigger-menu.event.itemselect.detail.value	emitted	string
+ui-trigger-menu.event.itemselect.detail	emitted	Omit<TriggerMenuSelectDetails<string>, "preventDefault" | "defaultPrevented"> & { value: string; }
+ui-trigger-menu.event.itemselect.defaultPrevented	emitted	boolean
+ui-trigger-menu.event.itemselect.type	emitted	string
+ui-trigger-menu.event.itemselect.preventDefault	emitted	() => void
+ui-trigger-menu.event.itemselect.stopPropagation	emitted	() => void
+ui-trigger-menu.event.itemselect	emitted	CustomEvent<Omit<TriggerMenuSelectDetails<string>, "preventDefault" | "defaultPrevented"> & { value: string; }>
+ui-trigger-menu.event.itemselect.waitUntil [reactive handler]	emitted	NativeWebTriggerMenuItemselectWork
+ui-trigger-menu.event.openchange.detail.trigger	emitted	string | null
+ui-trigger-menu.event.openchange.detail.reason	emitted	"close-press" | "outside-press" | "escape-key" | "shortcut" | "imperative" | "input-change" | "item-press" | "focus-out" | "window-blur" | "anchor-hidden" | "caret-move"
+ui-trigger-menu.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-trigger-menu.event.openchange.detail.event.type	emitted	string
+ui-trigger-menu.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-trigger-menu.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-trigger-menu.event.openchange.detail.event.height	emitted	number
+ui-trigger-menu.event.openchange.detail.event.width	emitted	number
+ui-trigger-menu.event.openchange.detail.event.button	emitted	number
+ui-trigger-menu.event.openchange.detail.event.clientX	emitted	number
+ui-trigger-menu.event.openchange.detail.event.clientY	emitted	number
+ui-trigger-menu.event.openchange.detail.event.x	emitted	number
+ui-trigger-menu.event.openchange.detail.event.y	emitted	number
+ui-trigger-menu.event.openchange.detail.event.detail	emitted	number
+ui-trigger-menu.event.openchange.detail.event.key	emitted	string
+ui-trigger-menu.event.openchange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | SubmitEvent | undefined
+ui-trigger-menu.event.openchange.detail.source	emitted	ChangeSource
+ui-trigger-menu.event.openchange.detail.value	emitted	boolean
+ui-trigger-menu.event.openchange.detail	emitted	UiChangeDetail<boolean, ChangeDetails<TriggerMenuOpenChangeReason> & { trigger: string | null; }>
+ui-trigger-menu.event.openchange.defaultPrevented	emitted	boolean
+ui-trigger-menu.event.openchange.type	emitted	string
+ui-trigger-menu.event.openchange.preventDefault	emitted	() => void
+ui-trigger-menu.event.openchange.stopPropagation	emitted	() => void
+ui-trigger-menu.event.openchange	emitted	UiDetailedChangeEvent<boolean, ChangeDetails<TriggerMenuOpenChangeReason> & { trigger: string | null; }>
+ui-trigger-menu.event.openchangecomplete.detail.value	emitted	boolean
+ui-trigger-menu.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-trigger-menu.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-trigger-menu.event.openchangecomplete.type	emitted	string
+ui-trigger-menu.event.openchangecomplete.preventDefault	emitted	() => void
+ui-trigger-menu.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-trigger-menu.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-trigger-menu.event.querychange.detail.trigger	emitted	string
+ui-trigger-menu.event.querychange.detail.reason	emitted	"imperative" | "input-change" | "item-press"
+ui-trigger-menu.event.querychange.detail.event.defaultPrevented	emitted	boolean
+ui-trigger-menu.event.querychange.detail.event.type	emitted	string
+ui-trigger-menu.event.querychange.detail.event.preventDefault	emitted	() => void
+ui-trigger-menu.event.querychange.detail.event.stopPropagation	emitted	() => void
+ui-trigger-menu.event.querychange.detail.event.button	emitted	number
+ui-trigger-menu.event.querychange.detail.event.clientX	emitted	number
+ui-trigger-menu.event.querychange.detail.event.clientY	emitted	number
+ui-trigger-menu.event.querychange.detail.event.x	emitted	number
+ui-trigger-menu.event.querychange.detail.event.y	emitted	number
+ui-trigger-menu.event.querychange.detail.event.detail	emitted	number
+ui-trigger-menu.event.querychange.detail.event.key	emitted	string
+ui-trigger-menu.event.querychange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | undefined
+ui-trigger-menu.event.querychange.detail.source	emitted	ChangeSource
+ui-trigger-menu.event.querychange.detail.argument	emitted	string | undefined
+ui-trigger-menu.event.querychange.detail.value	emitted	string
+ui-trigger-menu.event.querychange.detail	emitted	UiChangeDetail<string, ChangeDetails<TriggerMenuQueryChangeReason> & { trigger: string; argument?: string | undefined; }>
+ui-trigger-menu.event.querychange.defaultPrevented	emitted	boolean
+ui-trigger-menu.event.querychange.type	emitted	string
+ui-trigger-menu.event.querychange.preventDefault	emitted	() => void
+ui-trigger-menu.event.querychange.stopPropagation	emitted	() => void
+ui-trigger-menu.event.querychange	emitted	UiDetailedChangeEvent<string, ChangeDetails<TriggerMenuQueryChangeReason> & { trigger: string; argument?: string | undefined; }>
+ui-trigger-menu.attribute.container	emitted	string
+ui-trigger-menu.attribute.open	emitted	boolean
+ui-trigger-menu.attribute.pending-announcement	emitted	string
+ui-trigger-menu.attribute.status	emitted	"error" | "idle" | "loading"
+ui-trigger-menu.attribute.auto-highlight	emitted	boolean
+ui-trigger-menu.attribute.loop	emitted	boolean
+ui-trigger-menu.attribute.shortcut	emitted	string
+ui-trigger-menu.attribute.dismissible	emitted	boolean
+ui-trigger-menu.attribute.debug	emitted	boolean
+ui-trigger-menu-content.align	emitted	Align | undefined
+ui-trigger-menu-content.alignOffset	emitted	number | undefined
+ui-trigger-menu-content.anchor	emitted	string | undefined
+ui-trigger-menu-content.arrowPadding	emitted	number | undefined
+ui-trigger-menu-content.collisionPadding	emitted	number | undefined
+ui-trigger-menu-content.container	emitted	string | undefined
+ui-trigger-menu-content.keepMounted	emitted	boolean
+ui-trigger-menu-content.side	emitted	Side | undefined
+ui-trigger-menu-content.sideOffset	emitted	number | undefined
+ui-trigger-menu-content.attribute.side	emitted	"top" | "bottom" | "left" | "right" | "start" | "end"
+ui-trigger-menu-content.attribute.align	emitted	"center" | "start" | "end"
+ui-trigger-menu-content.attribute.side-offset	emitted	number
+ui-trigger-menu-content.attribute.align-offset	emitted	number
+ui-trigger-menu-content.attribute.collision-padding	emitted	number
+ui-trigger-menu-content.attribute.arrow-padding	emitted	number
+ui-trigger-menu-content.attribute.container	emitted	string
+ui-trigger-menu-content.attribute.anchor	emitted	string
+ui-trigger-menu-content.attribute.keep-mounted	emitted	boolean
+ui-trigger-menu-content.attribute.for	emitted	string
+ui-trigger-menu-content.attribute.as-child	emitted	boolean
+ui-trigger-menu-empty.attribute.for	emitted	string
+ui-trigger-menu-empty.attribute.as-child	emitted	boolean
+ui-trigger-menu-group.attribute.for	emitted	string
+ui-trigger-menu-group.attribute.as-child	emitted	boolean
+ui-trigger-menu-group-label.attribute.for	emitted	string
+ui-trigger-menu-group-label.attribute.as-child	emitted	boolean
+ui-trigger-menu-hint.attribute.for	emitted	string
+ui-trigger-menu-hint.attribute.as-child	emitted	boolean
+ui-trigger-menu-input.attribute.for	emitted	string
+ui-trigger-menu-item.disabled	emitted	boolean
+ui-trigger-menu-item.keywords	emitted	string[] | undefined
+ui-trigger-menu-item.label	emitted	string | undefined
+ui-trigger-menu-item.value	emitted	string | undefined
+ui-trigger-menu-item.attribute.value	emitted	string
+ui-trigger-menu-item.attribute.label	emitted	string
+ui-trigger-menu-item.attribute.keywords	emitted	string
+ui-trigger-menu-item.attribute.disabled	emitted	boolean
+ui-trigger-menu-item.attribute.for	emitted	string
+ui-trigger-menu-item.attribute.as-child	emitted	boolean
+ui-trigger-menu-item-icon.mirror	emitted	boolean
+ui-trigger-menu-item-icon.attribute.mirror	emitted	boolean
+ui-trigger-menu-item-icon.attribute.for	emitted	string
+ui-trigger-menu-item-icon.attribute.as-child	emitted	boolean
+ui-trigger-menu-list.attribute.for	emitted	string
+ui-trigger-menu-list.attribute.as-child	emitted	boolean
+ui-trigger-menu-separator.attribute.for	emitted	string
+ui-trigger-menu-separator.attribute.as-child	emitted	boolean
+ui-trigger-menu-status.attribute.for	emitted	string
+ui-trigger-menu-status.attribute.as-child	emitted	boolean

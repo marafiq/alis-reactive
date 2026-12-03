@@ -1,0 +1,149 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-listbox.activation	emitted	"automatic" | "manual" | undefined
+ui-listbox.api.getValue	emitted	() => unknown
+ui-listbox.api.setValue(options).reason	emitted	ListboxValueChangeReason | undefined
+ui-listbox.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-listbox.api.setValue(options).event.type	emitted	string
+ui-listbox.api.setValue(options).event.preventDefault	emitted	() => void
+ui-listbox.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-listbox.api.setValue(options).event	emitted	Event | undefined
+ui-listbox.api.setValue	emitted	(value: unknown, options?: ListboxChangeOptions | undefined) => boolean
+ui-listbox.api.clear	emitted	(options?: ListboxChangeOptions | undefined) => boolean
+ui-listbox.api.selectAll	emitted	(options?: ListboxChangeOptions | undefined) => boolean
+ui-listbox.api.getHighlighted	emitted	() => unknown
+ui-listbox.api.highlight	emitted	(value: unknown) => boolean
+ui-listbox.api.focus	emitted	() => void
+ui-listbox.api	emitted	ListboxController<unknown, boolean>
+ui-listbox.checkValidity	emitted	() => boolean
+ui-listbox.controller.getValue	emitted	() => any
+ui-listbox.controller.setValue	emitted	(value: any, options?: ListboxChangeOptions | undefined) => boolean
+ui-listbox.controller.clear	emitted	(options?: ListboxChangeOptions | undefined) => boolean
+ui-listbox.controller.selectAll	emitted	(options?: ListboxChangeOptions | undefined) => boolean
+ui-listbox.controller.getHighlighted	emitted	() => any
+ui-listbox.controller.highlight	emitted	(value: any) => boolean
+ui-listbox.controller.focus	emitted	() => void
+ui-listbox.controller	emitted	ListboxController<any, any> | undefined
+ui-listbox.debug	emitted	boolean
+ui-listbox.defaultValue	emitted	any
+ui-listbox.deselectable	emitted	boolean
+ui-listbox.disabled	emitted	boolean
+ui-listbox.form.length	emitted	number
+ui-listbox.form.name	emitted	string
+ui-listbox.form.checkValidity	emitted	() => boolean
+ui-listbox.form.reportValidity	emitted	() => boolean
+ui-listbox.form.requestSubmit(submitter).id	emitted	string
+ui-listbox.form.requestSubmit(submitter).tagName	emitted	string
+ui-listbox.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-listbox.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-listbox.form.requestSubmit(submitter).textContent	emitted	string
+ui-listbox.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-listbox.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-listbox.form.id	emitted	string
+ui-listbox.form.tagName	emitted	string
+ui-listbox.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-listbox.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-listbox.form.textContent	emitted	string
+ui-listbox.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-listbox.form	emitted	HTMLFormElement | null
+ui-listbox.isItemEqualToValue	emitted	((itemValue: unknown, value: unknown) => boolean) | undefined
+ui-listbox.itemToValue	emitted	((value: unknown) => string) | undefined
+ui-listbox.items	emitted	ListData<unknown> | undefined
+ui-listbox.keepInView	emitted	boolean
+ui-listbox.labels.length	emitted	number
+ui-listbox.labels.item().textContent	emitted	string | null
+ui-listbox.labels.item	emitted	(index: number) => Node | null
+ui-listbox.labels	emitted	NodeList
+ui-listbox.loop	emitted	boolean
+ui-listbox.multiple	emitted	boolean
+ui-listbox.name	emitted	string
+ui-listbox.orientation	emitted	"horizontal" | "vertical" | undefined
+ui-listbox.readOnly	emitted	boolean
+ui-listbox.reportValidity	emitted	() => boolean
+ui-listbox.required	emitted	boolean
+ui-listbox.setCustomValidity	emitted	(message: string) => void
+ui-listbox.validationMessage	emitted	string
+ui-listbox.validity.badInput	emitted	boolean
+ui-listbox.validity.customError	emitted	boolean
+ui-listbox.validity.patternMismatch	emitted	boolean
+ui-listbox.validity.rangeOverflow	emitted	boolean
+ui-listbox.validity.rangeUnderflow	emitted	boolean
+ui-listbox.validity.stepMismatch	emitted	boolean
+ui-listbox.validity.tooLong	emitted	boolean
+ui-listbox.validity.tooShort	emitted	boolean
+ui-listbox.validity.typeMismatch	emitted	boolean
+ui-listbox.validity.valid	emitted	boolean
+ui-listbox.validity.valueMissing	emitted	boolean
+ui-listbox.validity	emitted	ValidityState
+ui-listbox.value	emitted	unknown
+ui-listbox.virtualFocus	emitted	boolean
+ui-listbox.willValidate	emitted	boolean
+ui-listbox.event.highlight.detail.index	emitted	number
+ui-listbox.event.highlight.detail.event	emitted	Event | undefined
+ui-listbox.event.highlight.detail.value	emitted	unknown
+ui-listbox.event.highlight.detail	emitted	ListHighlightDetails & { value: unknown; }
+ui-listbox.event.highlight.defaultPrevented	emitted	boolean
+ui-listbox.event.highlight.type	emitted	string
+ui-listbox.event.highlight.preventDefault	emitted	() => void
+ui-listbox.event.highlight.stopPropagation	emitted	() => void
+ui-listbox.event.highlight	emitted	UiHighlightEvent
+ui-listbox.event.valuechange.detail.reason	emitted	"imperative" | "item-press" | "reset" | "list-navigation" | "restore"
+ui-listbox.event.valuechange.detail.event.detail	emitted	number
+ui-listbox.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-listbox.event.valuechange.detail.event.type	emitted	string
+ui-listbox.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-listbox.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-listbox.event.valuechange.detail.event.button	emitted	number
+ui-listbox.event.valuechange.detail.event.clientX	emitted	number
+ui-listbox.event.valuechange.detail.event.clientY	emitted	number
+ui-listbox.event.valuechange.detail.event.x	emitted	number
+ui-listbox.event.valuechange.detail.event.y	emitted	number
+ui-listbox.event.valuechange.detail.event.key	emitted	string
+ui-listbox.event.valuechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-listbox.event.valuechange.detail.source	emitted	ChangeSource
+ui-listbox.event.valuechange.detail.value	emitted	unknown
+ui-listbox.event.valuechange.detail	emitted	UiChangeDetail<unknown, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; }>
+ui-listbox.event.valuechange.defaultPrevented	emitted	boolean
+ui-listbox.event.valuechange.type	emitted	string
+ui-listbox.event.valuechange.preventDefault	emitted	() => void
+ui-listbox.event.valuechange.stopPropagation	emitted	() => void
+ui-listbox.event.valuechange	emitted	UiChangeEvent<unknown, ListboxValueChangeReason>
+ui-listbox.attribute.value	emitted	string
+ui-listbox.attribute.default-value	emitted	string
+ui-listbox.attribute.multiple	emitted	boolean
+ui-listbox.attribute.activation	emitted	"automatic" | "manual"
+ui-listbox.attribute.deselectable	emitted	boolean
+ui-listbox.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-listbox.attribute.loop	emitted	boolean
+ui-listbox.attribute.virtual-focus	emitted	boolean
+ui-listbox.attribute.keep-in-view	emitted	boolean
+ui-listbox.attribute.disabled	emitted	boolean
+ui-listbox.attribute.read-only	emitted	boolean
+ui-listbox.attribute.required	emitted	boolean
+ui-listbox.attribute.name	emitted	string
+ui-listbox.attribute.form	emitted	string
+ui-listbox.attribute.debug	emitted	boolean
+ui-listbox-group.attribute.for	emitted	string
+ui-listbox-group.attribute.as-child	emitted	boolean
+ui-listbox-group-label.attribute.for	emitted	string
+ui-listbox-group-label.attribute.as-child	emitted	boolean
+ui-listbox-item.disabled	emitted	boolean
+ui-listbox-item.index	emitted	number | undefined
+ui-listbox-item.label	emitted	string | undefined
+ui-listbox-item.value	emitted	unknown
+ui-listbox-item.attribute.value	emitted	string
+ui-listbox-item.attribute.label	emitted	string
+ui-listbox-item.attribute.disabled	emitted	boolean
+ui-listbox-item.attribute.index	emitted	number
+ui-listbox-item.attribute.for	emitted	string
+ui-listbox-item.attribute.as-child	emitted	boolean
+ui-listbox-item-icon.mirror	emitted	boolean
+ui-listbox-item-icon.attribute.mirror	emitted	boolean
+ui-listbox-item-icon.attribute.for	emitted	string
+ui-listbox-item-icon.attribute.as-child	emitted	boolean
+ui-listbox-item-indicator.keepMounted	emitted	boolean
+ui-listbox-item-indicator.attribute.keep-mounted	emitted	boolean
+ui-listbox-item-indicator.attribute.for	emitted	string
+ui-listbox-item-indicator.attribute.as-child	emitted	boolean
+ui-listbox-separator.attribute.for	emitted	string
+ui-listbox-separator.attribute.as-child	emitted	boolean

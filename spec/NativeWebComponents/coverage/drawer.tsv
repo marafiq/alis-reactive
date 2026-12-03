@@ -1,0 +1,261 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-drawer.api.isOpen	emitted	() => boolean
+ui-drawer.api.setOpen(options).reason	emitted	DrawerOpenChangeReason | undefined
+ui-drawer.api.setOpen(options).event.defaultPrevented	emitted	boolean
+ui-drawer.api.setOpen(options).event.type	emitted	string
+ui-drawer.api.setOpen(options).event.preventDefault	emitted	() => void
+ui-drawer.api.setOpen(options).event.stopPropagation	emitted	() => void
+ui-drawer.api.setOpen(options).event	emitted	Event | undefined
+ui-drawer.api.setOpen	emitted	(open: boolean, options?: PopupChangeOptions<DrawerOpenChangeReason> | undefined) => boolean
+ui-drawer.api.open().reason	emitted	DrawerOpenChangeReason | "unmount"
+ui-drawer.api.open().source	emitted	ChangeSource
+ui-drawer.api.open().returnValue	emitted	string | undefined
+ui-drawer.api.open(options).reason	emitted	DialogPayloadChangeReason | undefined
+ui-drawer.api.open(options).event	emitted	Event | undefined
+ui-drawer.api.open(options).payload	emitted	unknown
+ui-drawer.api.open(options).anchor [HTMLElement].id	emitted	string
+ui-drawer.api.open(options).anchor [HTMLElement].tagName	emitted	string
+ui-drawer.api.open(options).anchor [HTMLElement].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-drawer.api.open(options).anchor [HTMLElement].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-drawer.api.open(options).anchor [HTMLElement].textContent	emitted	string
+ui-drawer.api.open(options).anchor [HTMLElement].focus	emitted	(options?: FocusOptions | undefined) => void
+ui-drawer.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().x	emitted	number
+ui-drawer.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().y	emitted	number
+ui-drawer.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().width	emitted	number
+ui-drawer.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect().height	emitted	number
+ui-drawer.api.open(options).anchor [{ getBoundingClientRect: () => { x: number; y: number; width: number; height: number; }; }].getBoundingClientRect	emitted	() => { x: number; y: number; width: number; height: number; }
+ui-drawer.api.open(options).anchor [{ x: number; y: number; }].x	emitted	number
+ui-drawer.api.open(options).anchor [{ x: number; y: number; }].y	emitted	number
+ui-drawer.api.open(options).anchor	emitted	Anchor | undefined
+ui-drawer.api.open(options).signal	emitted	AbortSignal | undefined
+ui-drawer.api.open	emitted	(options?: (PopupChangeOptions<DialogPayloadChangeReason> & { payload?: unknown; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-drawer.api.close(options).reason	emitted	DrawerOpenChangeReason | undefined
+ui-drawer.api.close(options).event	emitted	Event | undefined
+ui-drawer.api.close(options).returnValue	emitted	string | undefined
+ui-drawer.api.close	emitted	(options?: (PopupChangeOptions<DrawerOpenChangeReason> & { returnValue?: string | undefined; }) | undefined) => boolean
+ui-drawer.api.toggle	emitted	(options?: PopupChangeOptions<DrawerOpenChangeReason> | undefined) => boolean
+ui-drawer.api.getPayload	emitted	() => unknown
+ui-drawer.api.focus	emitted	() => void
+ui-drawer.api.getSnapPoint	emitted	() => SnapPoint | null
+ui-drawer.api.setSnapPoint(options).reason	emitted	DrawerSnapPointChangeReason | undefined
+ui-drawer.api.setSnapPoint(options).event	emitted	Event | undefined
+ui-drawer.api.setSnapPoint	emitted	(snapPoint: SnapPoint, options?: ChangeOptions<DrawerSnapPointChangeReason> | undefined) => boolean
+ui-drawer.api	emitted	DrawerController<unknown>
+ui-drawer.closeOnOutsidePress	emitted	boolean
+ui-drawer.container.textContent	emitted	string
+ui-drawer.container.id	emitted	string
+ui-drawer.container.tagName	emitted	string
+ui-drawer.container.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-drawer.container.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-drawer.container	emitted	AlisCatalogType7
+ui-drawer.controller.isOpen	emitted	() => boolean
+ui-drawer.controller.setOpen	emitted	(open: boolean, options?: PopupChangeOptions<DrawerOpenChangeReason> | undefined) => boolean
+ui-drawer.controller.open().reason	emitted	DrawerOpenChangeReason | "unmount"
+ui-drawer.controller.open().source	emitted	ChangeSource
+ui-drawer.controller.open().returnValue	emitted	any
+ui-drawer.controller.open(options).reason	emitted	DialogPayloadChangeReason | undefined
+ui-drawer.controller.open(options).event	emitted	Event | undefined
+ui-drawer.controller.open(options).payload	emitted	any
+ui-drawer.controller.open(options).anchor	emitted	Anchor | undefined
+ui-drawer.controller.open(options).signal	emitted	AbortSignal | undefined
+ui-drawer.controller.open	emitted	(options?: (PopupChangeOptions<DialogPayloadChangeReason> & { payload?: any; anchor?: Anchor | undefined; signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-drawer.controller.close(options).reason	emitted	DrawerOpenChangeReason | undefined
+ui-drawer.controller.close(options).event	emitted	Event | undefined
+ui-drawer.controller.close(options).returnValue	emitted	any
+ui-drawer.controller.close	emitted	(options?: (PopupChangeOptions<DrawerOpenChangeReason> & { returnValue?: any; }) | undefined) => boolean
+ui-drawer.controller.toggle	emitted	(options?: PopupChangeOptions<DrawerOpenChangeReason> | undefined) => boolean
+ui-drawer.controller.getPayload	emitted	() => any
+ui-drawer.controller.focus	emitted	() => void
+ui-drawer.controller.getSnapPoint	emitted	() => SnapPoint | null
+ui-drawer.controller.setSnapPoint	emitted	(snapPoint: SnapPoint, options?: ChangeOptions<DrawerSnapPointChangeReason> | undefined) => boolean
+ui-drawer.controller	emitted	DrawerController<any, any> | undefined
+ui-drawer.debug	emitted	boolean
+ui-drawer.defaultOpen	emitted	boolean
+ui-drawer.defaultSnapPoint	emitted	SnapPoint | undefined
+ui-drawer.dismissible	emitted	boolean
+ui-drawer.driver	emitted	SheetDriverName | undefined
+ui-drawer.expandOnScroll	emitted	boolean
+ui-drawer.modal	emitted	boolean | "trap-focus" | undefined
+ui-drawer.modalAbove	emitted	SnapPoint | undefined
+ui-drawer.open	emitted	boolean
+ui-drawer.pendingAnnouncement	emitted	string | undefined
+ui-drawer.persistentElements [unsupported]	unresolved	(string | Element)[]
+ui-drawer.persistentElements [callback]()[].id	emitted	string
+ui-drawer.persistentElements [callback]()[].tagName	emitted	string
+ui-drawer.persistentElements [callback]()[].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-drawer.persistentElements [callback]()[].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-drawer.persistentElements [callback]()[].textContent	emitted	string
+ui-drawer.persistentElements	emitted	AlisCatalogType6
+ui-drawer.physics.response	emitted	number | undefined
+ui-drawer.physics.dampingRatio	emitted	number | undefined
+ui-drawer.physics.momentumDampingRatio	emitted	number | undefined
+ui-drawer.physics.projectionRate	emitted	number | undefined
+ui-drawer.physics.minFlingVelocity	emitted	number | undefined
+ui-drawer.physics.skipSnapPoints	emitted	boolean | undefined
+ui-drawer.physics.rubberBand	emitted	number | undefined
+ui-drawer.physics.rubberBandDimension	emitted	number | null | undefined
+ui-drawer.physics.touchSlop	emitted	number | undefined
+ui-drawer.physics.mouseSlop	emitted	number | undefined
+ui-drawer.physics.dim	emitted	number | undefined
+ui-drawer.physics.velocityHorizon	emitted	number | undefined
+ui-drawer.physics	emitted	Partial<SheetPhysics> | undefined
+ui-drawer.preventEdgeSwipe	emitted	boolean
+ui-drawer.side	emitted	Side | undefined
+ui-drawer.snapPoint	emitted	SnapPoint | null
+ui-drawer.snapPoints	emitted	SnapPoint[] | undefined
+ui-drawer.themeColor	emitted	boolean
+ui-drawer.event.dismissattempt.detail.reason	emitted	"outside-press" | "escape-key" | "back" | "swipe"
+ui-drawer.event.dismissattempt.detail.event.defaultPrevented	emitted	boolean
+ui-drawer.event.dismissattempt.detail.event.type	emitted	string
+ui-drawer.event.dismissattempt.detail.event.preventDefault	emitted	() => void
+ui-drawer.event.dismissattempt.detail.event.stopPropagation	emitted	() => void
+ui-drawer.event.dismissattempt.detail.event.height	emitted	number
+ui-drawer.event.dismissattempt.detail.event.width	emitted	number
+ui-drawer.event.dismissattempt.detail.event.button	emitted	number
+ui-drawer.event.dismissattempt.detail.event.clientX	emitted	number
+ui-drawer.event.dismissattempt.detail.event.clientY	emitted	number
+ui-drawer.event.dismissattempt.detail.event.x	emitted	number
+ui-drawer.event.dismissattempt.detail.event.y	emitted	number
+ui-drawer.event.dismissattempt.detail.event.detail	emitted	number
+ui-drawer.event.dismissattempt.detail.event.key	emitted	string
+ui-drawer.event.dismissattempt.detail.event	emitted	Event | PointerEvent | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-drawer.event.dismissattempt.detail	emitted	{ reason: "outside-press"; event?: MouseEvent | undefined; } | { reason: "escape-key"; event?: KeyboardEvent | undefined; } | { reason: "back"; event?: Event | undefined; } | { ...; }
+ui-drawer.event.dismissattempt.defaultPrevented	emitted	boolean
+ui-drawer.event.dismissattempt.type	emitted	string
+ui-drawer.event.dismissattempt.preventDefault	emitted	() => void
+ui-drawer.event.dismissattempt.stopPropagation	emitted	() => void
+ui-drawer.event.dismissattempt	emitted	UiDismissAttemptEvent<DrawerDismissReason>
+ui-drawer.event.openchange.detail.reason	emitted	"trigger-press" | "close-press" | "outside-press" | "escape-key" | "parent-close" | "back" | "action" | "shortcut" | "swipe" | "imperative"
+ui-drawer.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-drawer.event.openchange.detail.event.type	emitted	string
+ui-drawer.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-drawer.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-drawer.event.openchange.detail.event.height	emitted	number
+ui-drawer.event.openchange.detail.event.width	emitted	number
+ui-drawer.event.openchange.detail.event.button	emitted	number
+ui-drawer.event.openchange.detail.event.clientX	emitted	number
+ui-drawer.event.openchange.detail.event.clientY	emitted	number
+ui-drawer.event.openchange.detail.event.x	emitted	number
+ui-drawer.event.openchange.detail.event.y	emitted	number
+ui-drawer.event.openchange.detail.event.detail	emitted	number
+ui-drawer.event.openchange.detail.event.key	emitted	string
+ui-drawer.event.openchange.detail.event	emitted	Event | PointerEvent | MouseEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-drawer.event.openchange.detail.source	emitted	ChangeSource
+ui-drawer.event.openchange.detail.returnValue	emitted	string | undefined
+ui-drawer.event.openchange.detail.value	emitted	boolean
+ui-drawer.event.openchange.detail	emitted	UiChangeDetail<boolean, DialogOpenChangeDetails<DrawerOpenChangeReason>>
+ui-drawer.event.openchange.defaultPrevented	emitted	boolean
+ui-drawer.event.openchange.type	emitted	string
+ui-drawer.event.openchange.preventDefault	emitted	() => void
+ui-drawer.event.openchange.stopPropagation	emitted	() => void
+ui-drawer.event.openchange	emitted	UiDetailedChangeEvent<boolean, DialogOpenChangeDetails<DrawerOpenChangeReason>>
+ui-drawer.event.openchangecomplete.detail.value	emitted	boolean
+ui-drawer.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-drawer.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-drawer.event.openchangecomplete.type	emitted	string
+ui-drawer.event.openchangecomplete.preventDefault	emitted	() => void
+ui-drawer.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-drawer.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-drawer.event.payloadchange.detail.reason	emitted	"trigger-press" | "shortcut" | "imperative"
+ui-drawer.event.payloadchange.detail.event.detail	emitted	number
+ui-drawer.event.payloadchange.detail.event.defaultPrevented	emitted	boolean
+ui-drawer.event.payloadchange.detail.event.type	emitted	string
+ui-drawer.event.payloadchange.detail.event.preventDefault	emitted	() => void
+ui-drawer.event.payloadchange.detail.event.stopPropagation	emitted	() => void
+ui-drawer.event.payloadchange.detail.event.button	emitted	number
+ui-drawer.event.payloadchange.detail.event.clientX	emitted	number
+ui-drawer.event.payloadchange.detail.event.clientY	emitted	number
+ui-drawer.event.payloadchange.detail.event.x	emitted	number
+ui-drawer.event.payloadchange.detail.event.y	emitted	number
+ui-drawer.event.payloadchange.detail.event.key	emitted	string
+ui-drawer.event.payloadchange.detail.event	emitted	MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-drawer.event.payloadchange.detail.source	emitted	ChangeSource
+ui-drawer.event.payloadchange.detail.value	emitted	unknown
+ui-drawer.event.payloadchange.detail	emitted	UiChangeDetail<unknown, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; }>
+ui-drawer.event.payloadchange.defaultPrevented	emitted	boolean
+ui-drawer.event.payloadchange.type	emitted	string
+ui-drawer.event.payloadchange.preventDefault	emitted	() => void
+ui-drawer.event.payloadchange.stopPropagation	emitted	() => void
+ui-drawer.event.payloadchange	emitted	UiChangeEvent<unknown, DialogPayloadChangeReason>
+ui-drawer.event.snappointchange.detail.reason	emitted	"back" | "swipe" | "imperative" | "handle-press" | "handle-key" | "content-resize"
+ui-drawer.event.snappointchange.detail.event	emitted	Event | PointerEvent | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-drawer.event.snappointchange.detail.source	emitted	ChangeSource
+ui-drawer.event.snappointchange.detail.value	emitted	SnapPoint
+ui-drawer.event.snappointchange.detail	emitted	UiChangeDetail<SnapPoint, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "back"; event?: Event | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; } | { ...; }>
+ui-drawer.event.snappointchange.defaultPrevented	emitted	boolean
+ui-drawer.event.snappointchange.type	emitted	string
+ui-drawer.event.snappointchange.preventDefault	emitted	() => void
+ui-drawer.event.snappointchange.stopPropagation	emitted	() => void
+ui-drawer.event.snappointchange	emitted	UiChangeEvent<SnapPoint, DrawerSnapPointChangeReason>
+ui-drawer.attribute.container	emitted	string
+ui-drawer.attribute.open	emitted	boolean
+ui-drawer.attribute.default-open	emitted	boolean
+ui-drawer.attribute.dismissible	emitted	boolean
+ui-drawer.attribute.persistent-elements	emitted	string
+ui-drawer.attribute.pending-announcement	emitted	string
+ui-drawer.attribute.modal	emitted	boolean | "trap-focus"
+ui-drawer.attribute.close-on-outside-press	emitted	boolean
+ui-drawer.attribute.snap-points	emitted	string
+ui-drawer.attribute.snap-point	emitted	number | "content" | `${number}px` | `${number}rem` | `${number}%`
+ui-drawer.attribute.default-snap-point	emitted	number | "content" | `${number}px` | `${number}rem` | `${number}%`
+ui-drawer.attribute.side	emitted	"top" | "bottom" | "left" | "right" | "start" | "end"
+ui-drawer.attribute.modal-above	emitted	number | "content" | `${number}px` | `${number}rem` | `${number}%`
+ui-drawer.attribute.driver	emitted	"pointer" | "auto" | "scroll-snap"
+ui-drawer.attribute.expand-on-scroll	emitted	boolean
+ui-drawer.attribute.theme-color	emitted	boolean
+ui-drawer.attribute.prevent-edge-swipe	emitted	boolean
+ui-drawer.attribute.debug	emitted	boolean
+ui-drawer-backdrop.attribute.for	emitted	string
+ui-drawer-backdrop.attribute.as-child	emitted	boolean
+ui-drawer-close.value	emitted	string | undefined
+ui-drawer-close.event.action.detail.source	emitted	ChangeSource
+ui-drawer-close.event.action.detail.waitUntil(promise)	unresolved	Promise<unknown>
+ui-drawer-close.event.action.detail.waitUntil	unresolved	(promise: Promise<unknown>) => void
+ui-drawer-close.event.action.detail	emitted	UiActionDetail
+ui-drawer-close.event.action.defaultPrevented	emitted	boolean
+ui-drawer-close.event.action.type	emitted	string
+ui-drawer-close.event.action.preventDefault	emitted	() => void
+ui-drawer-close.event.action.stopPropagation	emitted	() => void
+ui-drawer-close.event.action	emitted	CustomEvent<UiActionDetail>
+ui-drawer-close.event.action.waitUntil [reactive handler]	emitted	NativeWebDrawerCloseActionWork
+ui-drawer-close.attribute.value	emitted	string
+ui-drawer-close.attribute.for	emitted	string
+ui-drawer-content.container	emitted	string | undefined
+ui-drawer-content.finalFocus [HTMLElement].id	emitted	string
+ui-drawer-content.finalFocus [HTMLElement].tagName	emitted	string
+ui-drawer-content.finalFocus [HTMLElement].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-drawer-content.finalFocus [HTMLElement].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-drawer-content.finalFocus [HTMLElement].textContent	emitted	string
+ui-drawer-content.finalFocus [HTMLElement].focus	emitted	(options?: FocusOptions | undefined) => void
+ui-drawer-content.finalFocus	emitted	PopupFocusTarget | undefined
+ui-drawer-content.initialFocus	emitted	DialogInitialFocus | undefined
+ui-drawer-content.keepMounted	emitted	boolean
+ui-drawer-content.attribute.container	emitted	string
+ui-drawer-content.attribute.initial-focus	emitted	"none" | string | "auto" | "content"
+ui-drawer-content.attribute.final-focus	emitted	"none" | string | "trigger"
+ui-drawer-content.attribute.keep-mounted	emitted	boolean
+ui-drawer-content.attribute.for	emitted	string
+ui-drawer-content.attribute.as-child	emitted	boolean
+ui-drawer-description.attribute.for	emitted	string
+ui-drawer-description.attribute.as-child	emitted	boolean
+ui-drawer-handle.attribute.for	emitted	string
+ui-drawer-outlet.keyframes	emitted	SheetKeyframes | undefined
+ui-drawer-outlet.attribute.for	emitted	string
+ui-drawer-outlet.attribute.as-child	emitted	boolean
+ui-drawer-shortcut.shortcut	emitted	string | undefined
+ui-drawer-shortcut.attribute.shortcut	emitted	string
+ui-drawer-shortcut.attribute.for	emitted	string
+ui-drawer-shortcut.attribute.as-child	emitted	boolean
+ui-drawer-title.attribute.for	emitted	string
+ui-drawer-title.attribute.as-child	emitted	boolean
+ui-drawer-trigger.disabled	emitted	boolean
+ui-drawer-trigger.focusableWhenDisabled	emitted	boolean
+ui-drawer-trigger.payload	emitted	unknown
+ui-drawer-trigger.shortcut	emitted	string | undefined
+ui-drawer-trigger.attribute.disabled	emitted	boolean
+ui-drawer-trigger.attribute.focusable-when-disabled	emitted	boolean
+ui-drawer-trigger.attribute.shortcut	emitted	string
+ui-drawer-trigger.attribute.for	emitted	string
+ui-drawer-viewport.attribute.for	emitted	string
+ui-drawer-viewport.attribute.as-child	emitted	boolean

@@ -1,0 +1,79 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-otp-input.api.getValue	emitted	() => string
+ui-otp-input.api.setValue(options).reason	emitted	OTPInputValueChangeReason | undefined
+ui-otp-input.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-otp-input.api.setValue(options).event.type	emitted	string
+ui-otp-input.api.setValue(options).event.preventDefault	emitted	() => void
+ui-otp-input.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-otp-input.api.setValue(options).event	emitted	Event | undefined
+ui-otp-input.api.setValue	emitted	(value: string, options?: OTPInputChangeOptions | undefined) => boolean
+ui-otp-input.api.clear	emitted	(options?: OTPInputChangeOptions | undefined) => boolean
+ui-otp-input.api.focus	emitted	() => void
+ui-otp-input.api	emitted	{ getValue: () => string; setValue: (value: string, options?: OTPInputChangeOptions | undefined) => boolean; clear: (options?: OTPInputChangeOptions | undefined) => boolean; focus: () => void; }
+ui-otp-input.autoComplete	emitted	string | undefined
+ui-otp-input.controller.getValue	emitted	() => string
+ui-otp-input.controller.setValue	emitted	(value: string, options?: any) => boolean
+ui-otp-input.controller.clear	emitted	(options?: any) => boolean
+ui-otp-input.controller.focus	emitted	() => void
+ui-otp-input.controller	emitted	AlisCatalogType125
+ui-otp-input.debug	emitted	boolean
+ui-otp-input.defaultValue	emitted	string | undefined
+ui-otp-input.disabled	emitted	boolean
+ui-otp-input.form	emitted	string | undefined
+ui-otp-input.inputMode	emitted	string
+ui-otp-input.maxLength	emitted	number | undefined
+ui-otp-input.name	emitted	string | undefined
+ui-otp-input.pattern	emitted	AlisCatalogType126
+ui-otp-input.readOnly	emitted	boolean
+ui-otp-input.required	emitted	boolean
+ui-otp-input.textAlign	emitted	"start" | "end" | "center" | undefined
+ui-otp-input.value	emitted	string
+ui-otp-input.event.valuechange.detail.reason	emitted	"imperative" | "input-change" | "reset" | "paste" | "restore" | "undo" | "redo"
+ui-otp-input.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-otp-input.event.valuechange.detail.event.type	emitted	string
+ui-otp-input.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-otp-input.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-otp-input.event.valuechange.detail.event.detail	emitted	number
+ui-otp-input.event.valuechange.detail.event.key	emitted	string
+ui-otp-input.event.valuechange.detail.event	emitted	Event | InputEvent | ClipboardEvent | KeyboardEvent | undefined
+ui-otp-input.event.valuechange.detail.source	emitted	ChangeSource
+ui-otp-input.event.valuechange.detail.value	emitted	string
+ui-otp-input.event.valuechange.detail	emitted	UiChangeDetail<string, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "input-change"; event?: Event | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 4 more ... | { ...; }>
+ui-otp-input.event.valuechange.defaultPrevented	emitted	boolean
+ui-otp-input.event.valuechange.type	emitted	string
+ui-otp-input.event.valuechange.preventDefault	emitted	() => void
+ui-otp-input.event.valuechange.stopPropagation	emitted	() => void
+ui-otp-input.event.valuechange	emitted	UiChangeEvent<string, OTPInputValueChangeReason>
+ui-otp-input.event.valuecommit.detail.reason	emitted	"imperative" | "input-change" | "reset" | "paste" | "restore" | "undo" | "redo"
+ui-otp-input.event.valuecommit.detail.event	emitted	Event | InputEvent | ClipboardEvent | KeyboardEvent | undefined
+ui-otp-input.event.valuecommit.detail.source	emitted	ChangeSource
+ui-otp-input.event.valuecommit.detail.value	emitted	string
+ui-otp-input.event.valuecommit.detail	emitted	UiChangeDetail<string, CommitDetails<OTPInputValueChangeReason>>
+ui-otp-input.event.valuecommit.defaultPrevented	emitted	boolean
+ui-otp-input.event.valuecommit.type	emitted	string
+ui-otp-input.event.valuecommit.preventDefault	emitted	() => void
+ui-otp-input.event.valuecommit.stopPropagation	emitted	() => void
+ui-otp-input.event.valuecommit	emitted	UiDetailedChangeEvent<string, CommitDetails<OTPInputValueChangeReason>>
+ui-otp-input.attribute.value	emitted	string
+ui-otp-input.attribute.default-value	emitted	string
+ui-otp-input.attribute.max-length	emitted	number
+ui-otp-input.attribute.pattern	emitted	"digits" | "letters" | "alphanumeric"
+ui-otp-input.attribute.input-mode	emitted	"none" | "text" | "tel" | "numeric" | "decimal"
+ui-otp-input.attribute.text-align	emitted	"center" | "start" | "end"
+ui-otp-input.attribute.auto-complete	emitted	string
+ui-otp-input.attribute.disabled	emitted	boolean
+ui-otp-input.attribute.read-only	emitted	boolean
+ui-otp-input.attribute.required	emitted	boolean
+ui-otp-input.attribute.name	emitted	string
+ui-otp-input.attribute.form	emitted	string
+ui-otp-input.attribute.debug	emitted	boolean
+ui-otp-input-control.attribute.for	emitted	string
+ui-otp-input-group.attribute.for	emitted	string
+ui-otp-input-group.attribute.as-child	emitted	boolean
+ui-otp-input-separator.attribute.for	emitted	string
+ui-otp-input-separator.attribute.as-child	emitted	boolean
+ui-otp-input-slot.index	emitted	number | undefined
+ui-otp-input-slot.attribute.index	emitted	number
+ui-otp-input-slot.attribute.for	emitted	string
+ui-otp-input-slot.attribute.as-child	emitted	boolean

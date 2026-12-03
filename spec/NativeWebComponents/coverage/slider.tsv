@@ -1,0 +1,131 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-slider.api.getValue	emitted	() => number | number[]
+ui-slider.api.setValue(options).reason	emitted	SliderValueChangeReason | undefined
+ui-slider.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-slider.api.setValue(options).event.type	emitted	string
+ui-slider.api.setValue(options).event.preventDefault	emitted	() => void
+ui-slider.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-slider.api.setValue(options).event	emitted	Event | undefined
+ui-slider.api.setValue	emitted	(value: number | number[], options?: SliderChangeOptions | undefined) => boolean
+ui-slider.api.focus	emitted	(thumb?: number | undefined) => void
+ui-slider.api	emitted	SliderController
+ui-slider.checkValidity	emitted	() => boolean
+ui-slider.controller	emitted	SliderController | undefined
+ui-slider.debug	emitted	boolean
+ui-slider.defaultValue	emitted	AlisCatalogType158
+ui-slider.disabled	emitted	boolean
+ui-slider.form.length	emitted	number
+ui-slider.form.name	emitted	string
+ui-slider.form.checkValidity	emitted	() => boolean
+ui-slider.form.reportValidity	emitted	() => boolean
+ui-slider.form.requestSubmit(submitter).id	emitted	string
+ui-slider.form.requestSubmit(submitter).tagName	emitted	string
+ui-slider.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-slider.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-slider.form.requestSubmit(submitter).textContent	emitted	string
+ui-slider.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-slider.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-slider.form.id	emitted	string
+ui-slider.form.tagName	emitted	string
+ui-slider.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-slider.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-slider.form.textContent	emitted	string
+ui-slider.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-slider.form	emitted	HTMLFormElement | null
+ui-slider.format	emitted	NumberFormat | undefined
+ui-slider.labels.length	emitted	number
+ui-slider.labels.item().textContent	emitted	string | null
+ui-slider.labels.item	emitted	(index: number) => Node | null
+ui-slider.labels	emitted	NodeList
+ui-slider.largeStep	emitted	number | undefined
+ui-slider.locale	emitted	string | undefined
+ui-slider.max	emitted	number | undefined
+ui-slider.min	emitted	number | undefined
+ui-slider.minStepsBetweenThumbs	emitted	number | undefined
+ui-slider.name	emitted	string
+ui-slider.orientation	emitted	"horizontal" | "vertical" | undefined
+ui-slider.readOnly	emitted	boolean
+ui-slider.reportValidity	emitted	() => boolean
+ui-slider.required	emitted	boolean
+ui-slider.setCustomValidity	emitted	(message: string) => void
+ui-slider.step	emitted	number | undefined
+ui-slider.thumbInputId	absent	declared in TypeScript; absent from the registered element
+ui-slider.validationMessage	emitted	string
+ui-slider.validity.badInput	emitted	boolean
+ui-slider.validity.customError	emitted	boolean
+ui-slider.validity.patternMismatch	emitted	boolean
+ui-slider.validity.rangeOverflow	emitted	boolean
+ui-slider.validity.rangeUnderflow	emitted	boolean
+ui-slider.validity.stepMismatch	emitted	boolean
+ui-slider.validity.tooLong	emitted	boolean
+ui-slider.validity.tooShort	emitted	boolean
+ui-slider.validity.typeMismatch	emitted	boolean
+ui-slider.validity.valid	emitted	boolean
+ui-slider.validity.valueMissing	emitted	boolean
+ui-slider.validity	emitted	ValidityState
+ui-slider.value	emitted	number | number[]
+ui-slider.willValidate	emitted	boolean
+ui-slider.event.valuechange.detail.thumb	emitted	number | null
+ui-slider.event.valuechange.detail.reason	emitted	"imperative" | "reset" | "drag" | "restore" | "step-key" | "track-press" | "accessibility-adjust"
+ui-slider.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-slider.event.valuechange.detail.event.type	emitted	string
+ui-slider.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-slider.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-slider.event.valuechange.detail.event.height	emitted	number
+ui-slider.event.valuechange.detail.event.width	emitted	number
+ui-slider.event.valuechange.detail.event.button	emitted	number
+ui-slider.event.valuechange.detail.event.clientX	emitted	number
+ui-slider.event.valuechange.detail.event.clientY	emitted	number
+ui-slider.event.valuechange.detail.event.x	emitted	number
+ui-slider.event.valuechange.detail.event.y	emitted	number
+ui-slider.event.valuechange.detail.event.detail	emitted	number
+ui-slider.event.valuechange.detail.event.key	emitted	string
+ui-slider.event.valuechange.detail.event	emitted	Event | PointerEvent | KeyboardEvent | undefined
+ui-slider.event.valuechange.detail.source	emitted	ChangeSource
+ui-slider.event.valuechange.detail.value	emitted	number | number[]
+ui-slider.event.valuechange.detail	emitted	UiChangeDetail<number | number[], SliderValueChangeDetails>
+ui-slider.event.valuechange.defaultPrevented	emitted	boolean
+ui-slider.event.valuechange.type	emitted	string
+ui-slider.event.valuechange.preventDefault	emitted	() => void
+ui-slider.event.valuechange.stopPropagation	emitted	() => void
+ui-slider.event.valuechange	emitted	UiDetailedChangeEvent<number | number[], SliderValueChangeDetails>
+ui-slider.event.valuecommit.detail.thumb	emitted	number | null
+ui-slider.event.valuecommit.detail.reason	emitted	"imperative" | "reset" | "drag" | "restore" | "step-key" | "track-press" | "accessibility-adjust"
+ui-slider.event.valuecommit.detail.event	emitted	Event | PointerEvent | KeyboardEvent | undefined
+ui-slider.event.valuecommit.detail.source	emitted	ChangeSource
+ui-slider.event.valuecommit.detail.value	emitted	number | number[]
+ui-slider.event.valuecommit.detail	emitted	UiChangeDetail<number | number[], SliderValueCommitDetails>
+ui-slider.event.valuecommit.defaultPrevented	emitted	boolean
+ui-slider.event.valuecommit.type	emitted	string
+ui-slider.event.valuecommit.preventDefault	emitted	() => void
+ui-slider.event.valuecommit.stopPropagation	emitted	() => void
+ui-slider.event.valuecommit	emitted	UiDetailedChangeEvent<number | number[], SliderValueCommitDetails>
+ui-slider.attribute.value	emitted	number
+ui-slider.attribute.default-value	emitted	number
+ui-slider.attribute.min	emitted	number
+ui-slider.attribute.max	emitted	number
+ui-slider.attribute.step	emitted	number
+ui-slider.attribute.large-step	emitted	number
+ui-slider.attribute.min-steps-between-thumbs	emitted	number
+ui-slider.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-slider.attribute.disabled	emitted	boolean
+ui-slider.attribute.read-only	emitted	boolean
+ui-slider.attribute.required	emitted	boolean
+ui-slider.attribute.name	emitted	string
+ui-slider.attribute.form	emitted	string
+ui-slider.attribute.locale	emitted	string
+ui-slider.attribute.debug	emitted	boolean
+ui-slider-control.attribute.for	emitted	string
+ui-slider-control.attribute.as-child	emitted	boolean
+ui-slider-indicator.attribute.for	emitted	string
+ui-slider-indicator.attribute.as-child	emitted	boolean
+ui-slider-thumb.index	emitted	number | undefined
+ui-slider-thumb.attribute.index	emitted	number
+ui-slider-thumb.attribute.for	emitted	string
+ui-slider-thumb.attribute.as-child	emitted	boolean
+ui-slider-thumb-input.attribute.for	emitted	string
+ui-slider-track.attribute.for	emitted	string
+ui-slider-track.attribute.as-child	emitted	boolean
+ui-slider-value.attribute.for	emitted	string
+ui-slider-value.attribute.as-child	emitted	boolean

@@ -1,0 +1,26 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-meter.debug	emitted	boolean
+ui-meter.format	emitted	NumberFormat | undefined
+ui-meter.getValueLabel(details).formatted	emitted	string
+ui-meter.getValueLabel(details).percent	emitted	number
+ui-meter.getValueLabel(details).min	emitted	number
+ui-meter.getValueLabel(details).max	emitted	number
+ui-meter.getValueLabel	emitted	((value: number, details: GaugeLabelDetails<number>) => string) | undefined
+ui-meter.locale	emitted	string | undefined
+ui-meter.max	emitted	number | undefined
+ui-meter.min	emitted	number | undefined
+ui-meter.value	emitted	number | undefined
+ui-meter.attribute.min	emitted	number
+ui-meter.attribute.max	emitted	number
+ui-meter.attribute.locale	emitted	string
+ui-meter.attribute.value	emitted	number
+ui-meter.attribute.debug	emitted	boolean
+ui-meter-indicator.attribute.for	emitted	string
+ui-meter-indicator.attribute.as-child	emitted	boolean
+ui-meter-label.attribute.for	emitted	string
+ui-meter-label.attribute.as-child	emitted	boolean
+ui-meter-track.attribute.for	emitted	string
+ui-meter-track.attribute.as-child	emitted	boolean
+ui-meter-value.attribute.for	emitted	string
+ui-meter-value.attribute.as-child	emitted	boolean

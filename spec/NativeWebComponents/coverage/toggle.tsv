@@ -1,0 +1,120 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-toggle.api.isPressed	emitted	() => boolean
+ui-toggle.api.setPressed(options).reason	emitted	TogglePressedChangeReason | undefined
+ui-toggle.api.setPressed(options).event.defaultPrevented	emitted	boolean
+ui-toggle.api.setPressed(options).event.type	emitted	string
+ui-toggle.api.setPressed(options).event.preventDefault	emitted	() => void
+ui-toggle.api.setPressed(options).event.stopPropagation	emitted	() => void
+ui-toggle.api.setPressed(options).event	emitted	Event | undefined
+ui-toggle.api.setPressed	emitted	(pressed: boolean, options?: ToggleChangeOptions | undefined) => boolean
+ui-toggle.api.toggle	emitted	(options?: ToggleChangeOptions | undefined) => boolean
+ui-toggle.api.focus	emitted	() => void
+ui-toggle.api	emitted	{ isPressed: () => boolean; setPressed: (pressed: boolean, options?: ToggleChangeOptions | undefined) => boolean; toggle: (options?: ToggleChangeOptions | undefined) => boolean; focus: () => void; }
+ui-toggle.controller.isPressed	emitted	() => boolean
+ui-toggle.controller.setPressed	emitted	(pressed: boolean, options?: any) => boolean
+ui-toggle.controller.toggle	emitted	(options?: any) => boolean
+ui-toggle.controller.focus	emitted	() => void
+ui-toggle.controller	emitted	AlisCatalogType173
+ui-toggle.debug	emitted	boolean
+ui-toggle.defaultPressed	emitted	boolean
+ui-toggle.disabled	emitted	boolean
+ui-toggle.focusableWhenDisabled	emitted	boolean
+ui-toggle.pressed	emitted	model-bound or specialized NativeWebToggle
+ui-toggle.value	emitted	string | undefined
+ui-toggle.event.pressedchange.detail.reason	emitted	"imperative" | "press"
+ui-toggle.event.pressedchange.detail.event.detail	emitted	number
+ui-toggle.event.pressedchange.detail.event.defaultPrevented	emitted	boolean
+ui-toggle.event.pressedchange.detail.event.type	emitted	string
+ui-toggle.event.pressedchange.detail.event.preventDefault	emitted	() => void
+ui-toggle.event.pressedchange.detail.event.stopPropagation	emitted	() => void
+ui-toggle.event.pressedchange.detail.event.button	emitted	number
+ui-toggle.event.pressedchange.detail.event.clientX	emitted	number
+ui-toggle.event.pressedchange.detail.event.clientY	emitted	number
+ui-toggle.event.pressedchange.detail.event.x	emitted	number
+ui-toggle.event.pressedchange.detail.event.y	emitted	number
+ui-toggle.event.pressedchange.detail.event.key	emitted	string
+ui-toggle.event.pressedchange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-toggle.event.pressedchange.detail.source	emitted	ChangeSource
+ui-toggle.event.pressedchange.detail.value	emitted	boolean
+ui-toggle.event.pressedchange.detail	emitted	UiChangeDetail<boolean, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; }>
+ui-toggle.event.pressedchange.defaultPrevented	emitted	boolean
+ui-toggle.event.pressedchange.type	emitted	string
+ui-toggle.event.pressedchange.preventDefault	emitted	() => void
+ui-toggle.event.pressedchange.stopPropagation	emitted	() => void
+ui-toggle.event.pressedchange	emitted	UiChangeEvent<boolean, TogglePressedChangeReason>
+ui-toggle.attribute.pressed	emitted	boolean
+ui-toggle.attribute.default-pressed	emitted	boolean
+ui-toggle.attribute.value	emitted	string
+ui-toggle.attribute.disabled	emitted	boolean
+ui-toggle.attribute.focusable-when-disabled	emitted	boolean
+ui-toggle.attribute.debug	emitted	boolean
+ui-toggle-group.api.getValue	emitted	() => string[]
+ui-toggle-group.api.setValue(options).reason	emitted	ToggleGroupValueChangeReason | undefined
+ui-toggle-group.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-toggle-group.api.setValue(options).event.type	emitted	string
+ui-toggle-group.api.setValue(options).event.preventDefault	emitted	() => void
+ui-toggle-group.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-toggle-group.api.setValue(options).event	emitted	Event | undefined
+ui-toggle-group.api.setValue	emitted	(value: string[], options?: ToggleGroupChangeOptions | undefined) => boolean
+ui-toggle-group.api.isPressed	emitted	(value: string) => boolean
+ui-toggle-group.api.toggle	emitted	(value: string, options?: ToggleGroupChangeOptions | undefined) => boolean
+ui-toggle-group.api.focus	emitted	(value?: string | undefined) => void
+ui-toggle-group.api	emitted	ToggleGroupController
+ui-toggle-group.controller.getValue	emitted	() => string[]
+ui-toggle-group.controller.setValue	emitted	(value: string[], options?: any) => boolean
+ui-toggle-group.controller.isPressed	emitted	(value: string) => boolean
+ui-toggle-group.controller.toggle	emitted	(value: string, options?: any) => boolean
+ui-toggle-group.controller.focus	emitted	(value?: string | undefined) => void
+ui-toggle-group.controller	emitted	AlisCatalogType175
+ui-toggle-group.debug	emitted	boolean
+ui-toggle-group.defaultValue	emitted	string[] | undefined
+ui-toggle-group.deselectable	emitted	boolean
+ui-toggle-group.disabled	emitted	boolean
+ui-toggle-group.loop	emitted	boolean
+ui-toggle-group.multiple	emitted	boolean
+ui-toggle-group.orientation	emitted	ToggleGroupOrientation | undefined
+ui-toggle-group.value	emitted	string[]
+ui-toggle-group.event.pressedchange.detail.reason	emitted	"imperative" | "press"
+ui-toggle-group.event.pressedchange.detail.event.detail	emitted	number
+ui-toggle-group.event.pressedchange.detail.event.defaultPrevented	emitted	boolean
+ui-toggle-group.event.pressedchange.detail.event.type	emitted	string
+ui-toggle-group.event.pressedchange.detail.event.preventDefault	emitted	() => void
+ui-toggle-group.event.pressedchange.detail.event.stopPropagation	emitted	() => void
+ui-toggle-group.event.pressedchange.detail.event.button	emitted	number
+ui-toggle-group.event.pressedchange.detail.event.clientX	emitted	number
+ui-toggle-group.event.pressedchange.detail.event.clientY	emitted	number
+ui-toggle-group.event.pressedchange.detail.event.x	emitted	number
+ui-toggle-group.event.pressedchange.detail.event.y	emitted	number
+ui-toggle-group.event.pressedchange.detail.event.key	emitted	string
+ui-toggle-group.event.pressedchange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-toggle-group.event.pressedchange.detail.source	emitted	ChangeSource
+ui-toggle-group.event.pressedchange.detail.value	emitted	boolean
+ui-toggle-group.event.pressedchange.detail	emitted	UiChangeDetail<boolean, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; }>
+ui-toggle-group.event.pressedchange.defaultPrevented	emitted	boolean
+ui-toggle-group.event.pressedchange.type	emitted	string
+ui-toggle-group.event.pressedchange.preventDefault	emitted	() => void
+ui-toggle-group.event.pressedchange.stopPropagation	emitted	() => void
+ui-toggle-group.event.pressedchange	emitted	UiChangeEvent<boolean, TogglePressedChangeReason>
+ui-toggle-group.event.valuechange.detail.reason	emitted	"imperative" | "item-press"
+ui-toggle-group.event.valuechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-toggle-group.event.valuechange.detail.source	emitted	ChangeSource
+ui-toggle-group.event.valuechange.detail.value	emitted	string[]
+ui-toggle-group.event.valuechange.detail	emitted	UiChangeDetail<string[], { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; }>
+ui-toggle-group.event.valuechange.defaultPrevented	emitted	boolean
+ui-toggle-group.event.valuechange.type	emitted	string
+ui-toggle-group.event.valuechange.preventDefault	emitted	() => void
+ui-toggle-group.event.valuechange.stopPropagation	emitted	() => void
+ui-toggle-group.event.valuechange	emitted	UiChangeEvent<string[], ToggleGroupValueChangeReason>
+ui-toggle-group.attribute.value	emitted	string
+ui-toggle-group.attribute.default-value	emitted	string
+ui-toggle-group.attribute.multiple	emitted	boolean
+ui-toggle-group.attribute.deselectable	emitted	boolean
+ui-toggle-group.attribute.disabled	emitted	boolean
+ui-toggle-group.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-toggle-group.attribute.loop	emitted	boolean
+ui-toggle-group.attribute.debug	emitted	boolean
+ui-toggle-icon.mirror	emitted	boolean
+ui-toggle-icon.attribute.mirror	emitted	boolean
+ui-toggle-icon.attribute.for	emitted	string
+ui-toggle-icon.attribute.as-child	emitted	boolean

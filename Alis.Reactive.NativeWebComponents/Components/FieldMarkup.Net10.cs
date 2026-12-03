@@ -13,6 +13,13 @@ internal static class FieldMarkup
 {
     internal static HtmlString Html(string encoded) => new(encoded);
 
+    internal static string Child(IHtmlContent child)
+    {
+        using var writer = new StringWriter(System.Globalization.CultureInfo.InvariantCulture);
+        child.WriteTo(writer, HtmlEncoder.Default);
+        return writer.ToString();
+    }
+
     internal static string? Initial<TModel>(InputField<TModel, string?> field)
         => field.Html.ViewData.ModelState.TryGetValue(field.Name, out var entry) && entry?.AttemptedValue is { } attempted
             ? attempted : JsonSerializer.Deserialize<string>(field.ValueJson);

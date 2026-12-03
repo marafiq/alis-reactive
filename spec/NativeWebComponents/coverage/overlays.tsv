@@ -1,0 +1,25 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-overlay-host.overlays.mount(rendered) [function]()	emitted	() => boolean
+ui-overlay-host.overlays.mount	emitted	(type: string, data: unknown, rendered?: (() => boolean) | undefined) => string
+ui-overlay-host.overlays.unmount	emitted	(id: string) => void
+ui-overlay-host.overlays.entries()[].id	emitted	string
+ui-overlay-host.overlays.entries()[].type	emitted	string
+ui-overlay-host.overlays.entries()[].data	emitted	unknown
+ui-overlay-host.overlays.entries	emitted	() => readonly OverlayEntry[]
+ui-overlay-host.overlays.subscribe()()	emitted	() => void
+ui-overlay-host.overlays.subscribe(listener)	unresolved	() => void
+ui-overlay-host.overlays.subscribe	unresolved	(listener: () => void) => () => void
+ui-overlay-host.overlays.attachHost()()	emitted	() => void
+ui-overlay-host.overlays.attachHost	emitted	() => () => void
+ui-overlay-host.overlays.hasHost	emitted	() => boolean
+ui-overlay-host.overlays	emitted	{ mount(type: string, data: unknown, rendered?: (() => boolean) | undefined): string; unmount: (id: string) => void; entries: () => readonly OverlayEntry[]; subscribe(listener: () => void): () => void; attachHost(): () => void; hasHost: () => boolean; } | undefined
+ui-overlay-host.toast.attributes	emitted	Record<string, string> | undefined
+ui-overlay-host.toast.template.id	emitted	string
+ui-overlay-host.toast.template.tagName	emitted	string
+ui-overlay-host.toast.template.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-overlay-host.toast.template.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-overlay-host.toast.template.textContent	emitted	string
+ui-overlay-host.toast.template.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-overlay-host.toast.template	emitted	HTMLTemplateElement | undefined
+ui-overlay-host.toast	emitted	OverlayHostToastOptions | undefined

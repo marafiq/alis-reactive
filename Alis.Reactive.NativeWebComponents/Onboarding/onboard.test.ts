@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { catalog, verify } from "./contract.ts";
-import { selected, verifyVersion } from "./onboard.ts";
+import { verifyVersion } from "./onboard.ts";
 import { retireMissingRecipes, writeOrCheck } from "./outputs.ts";
 import { fill, render } from "./render.ts";
 import { recipes } from "./recipes.ts";
@@ -23,8 +23,7 @@ test("each mapped member is checked on the element that owns it", () => {
   assert.throws(() => { verify(recipe, catalog({ modules: [{ declarations: [{ tagName: "ui-toggle" }] }] })); }, /requires element ui-switch/);
 });
 
-test("unknown recipes and unresolved builder tokens fail with their names", () => {
-  assert.throws(() => selected("missing"), /No reviewed recipe for missing/);
+test("unresolved builder tokens fail with their names", () => {
   assert.throws(() => fill("__MISSING__", {}), /Unknown template token MISSING/);
 });
 

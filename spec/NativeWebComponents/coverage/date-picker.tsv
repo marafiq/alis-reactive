@@ -1,0 +1,272 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-date-picker.allowUnavailable	emitted	boolean
+ui-date-picker.api.getValue	emitted	() => DatePickerValue
+ui-date-picker.api.setValue(options).reason	emitted	DatePickerValueChangeReason | undefined
+ui-date-picker.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-date-picker.api.setValue(options).event.type	emitted	string
+ui-date-picker.api.setValue(options).event.preventDefault	emitted	() => void
+ui-date-picker.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-date-picker.api.setValue(options).event	emitted	Event | undefined
+ui-date-picker.api.setValue	emitted	(value: DatePickerValue, options?: DatePickerChangeOptions<DatePickerValueChangeReason> | undefined) => boolean
+ui-date-picker.api.clear	emitted	(options?: DatePickerChangeOptions<DatePickerValueChangeReason> | undefined) => boolean
+ui-date-picker.api.getMonth	emitted	() => string
+ui-date-picker.api.setMonth(options).reason	emitted	DatePickerMonthChangeReason | undefined
+ui-date-picker.api.setMonth(options).event	emitted	Event | undefined
+ui-date-picker.api.setMonth	emitted	(month: string, options?: DatePickerChangeOptions<DatePickerMonthChangeReason> | undefined) => boolean
+ui-date-picker.api.previous	emitted	(options?: DatePickerChangeOptions<DatePickerMonthChangeReason> | undefined) => boolean
+ui-date-picker.api.next	emitted	(options?: DatePickerChangeOptions<DatePickerMonthChangeReason> | undefined) => boolean
+ui-date-picker.api.focus	emitted	(date?: string | undefined) => void
+ui-date-picker.api.isOpen	emitted	() => boolean
+ui-date-picker.api.setOpen(options).reason	emitted	DatePickerOpenChangeReason | undefined
+ui-date-picker.api.setOpen(options).event	emitted	Event | undefined
+ui-date-picker.api.setOpen	emitted	(open: boolean, options?: DatePickerChangeOptions<DatePickerOpenChangeReason> | undefined) => boolean
+ui-date-picker.api.open().reason	emitted	DatePickerOpenChangeReason | "unmount"
+ui-date-picker.api.open().source	emitted	ChangeSource
+ui-date-picker.api.open().returnValue	absent	undefined
+ui-date-picker.api.open(options).reason	emitted	DatePickerOpenChangeReason | undefined
+ui-date-picker.api.open(options).event	emitted	Event | undefined
+ui-date-picker.api.open(options).signal	emitted	AbortSignal | undefined
+ui-date-picker.api.open	emitted	(options?: (DatePickerChangeOptions<DatePickerOpenChangeReason> & { signal?: AbortSignal | undefined; }) | undefined) => Promise<...>
+ui-date-picker.api.close	emitted	(options?: DatePickerChangeOptions<DatePickerOpenChangeReason> | undefined) => boolean
+ui-date-picker.api.toggle	emitted	(options?: DatePickerChangeOptions<DatePickerOpenChangeReason> | undefined) => boolean
+ui-date-picker.api	emitted	{ getValue: () => DatePickerValue; setValue: (value: DatePickerValue, options?: DatePickerChangeOptions<DatePickerValueChangeReason> | undefined) => boolean; ... 10 more ...; toggle: (options?: DatePickerChangeOptions<...> | undefined) => boolean; }
+ui-date-picker.checkValidity	emitted	() => boolean
+ui-date-picker.closeOnSelect	emitted	boolean
+ui-date-picker.container.textContent	emitted	string
+ui-date-picker.container.id	emitted	string
+ui-date-picker.container.tagName	emitted	string
+ui-date-picker.container.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-date-picker.container.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-date-picker.container	emitted	AlisCatalogType7
+ui-date-picker.controller	emitted	{ getValue: () => DatePickerValue; setValue: (value: DatePickerValue, options?: DatePickerChangeOptions<DatePickerValueChangeReason> | undefined) => boolean; ... 10 more ...; toggle: (options?: DatePickerChangeOptions<...> | undefined) => boolean; } | undefined
+ui-date-picker.debug	emitted	boolean
+ui-date-picker.defaultMonth	emitted	string | undefined
+ui-date-picker.defaultOpen	emitted	boolean
+ui-date-picker.defaultValue	emitted	DatePickerValue | undefined
+ui-date-picker.disabled	emitted	boolean
+ui-date-picker.dismissible	emitted	boolean
+ui-date-picker.endName	emitted	string | undefined
+ui-date-picker.fixedWeeks	emitted	boolean
+ui-date-picker.form.length	emitted	number
+ui-date-picker.form.name	emitted	string
+ui-date-picker.form.checkValidity	emitted	() => boolean
+ui-date-picker.form.reportValidity	emitted	() => boolean
+ui-date-picker.form.requestSubmit(submitter).id	emitted	string
+ui-date-picker.form.requestSubmit(submitter).tagName	emitted	string
+ui-date-picker.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-date-picker.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-date-picker.form.requestSubmit(submitter).textContent	emitted	string
+ui-date-picker.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-date-picker.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-date-picker.form.id	emitted	string
+ui-date-picker.form.tagName	emitted	string
+ui-date-picker.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-date-picker.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-date-picker.form.textContent	emitted	string
+ui-date-picker.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-date-picker.form	emitted	HTMLFormElement | null
+ui-date-picker.labels.length	emitted	number
+ui-date-picker.labels.item().textContent	emitted	string | null
+ui-date-picker.labels.item	emitted	(index: number) => Node | null
+ui-date-picker.labels	emitted	NodeList
+ui-date-picker.locale	emitted	string | undefined
+ui-date-picker.max	emitted	string | undefined
+ui-date-picker.maxDays	emitted	number | undefined
+ui-date-picker.min	emitted	string | undefined
+ui-date-picker.minDays	emitted	number | undefined
+ui-date-picker.mode	emitted	DatePickerMode | undefined
+ui-date-picker.month	emitted	string
+ui-date-picker.monthFormat	emitted	"narrow" | "short" | "long" | undefined
+ui-date-picker.months	emitted	number | undefined
+ui-date-picker.name	emitted	string
+ui-date-picker.open	emitted	boolean
+ui-date-picker.pageBy	emitted	"month" | "page" | undefined
+ui-date-picker.presentation	emitted	PresentationSetting<"popover"> | undefined
+ui-date-picker.readOnly	emitted	boolean
+ui-date-picker.reportValidity	emitted	() => boolean
+ui-date-picker.required	emitted	boolean
+ui-date-picker.setCustomValidity	emitted	(message: string) => void
+ui-date-picker.showOutsideDays	emitted	boolean
+ui-date-picker.startName	emitted	string | undefined
+ui-date-picker.timeZone	emitted	string | undefined
+ui-date-picker.today	emitted	string | undefined
+ui-date-picker.unavailable [{ from: string; to: string; }].from	emitted	string
+ui-date-picker.unavailable [{ from: string; to: string; }].to	emitted	string
+ui-date-picker.unavailable [{ weekday: readonly number[]; }].weekday	emitted	readonly number[]
+ui-date-picker.unavailable [{ before: string; }].before	emitted	string
+ui-date-picker.unavailable [{ after: string; }].after	emitted	string
+ui-date-picker.unavailable [unsupported]	unresolved	readonly DateMatcher[]
+ui-date-picker.unavailable	emitted	DateMatchers | undefined
+ui-date-picker.validationMessage	emitted	string
+ui-date-picker.validity.badInput	emitted	boolean
+ui-date-picker.validity.customError	emitted	boolean
+ui-date-picker.validity.patternMismatch	emitted	boolean
+ui-date-picker.validity.rangeOverflow	emitted	boolean
+ui-date-picker.validity.rangeUnderflow	emitted	boolean
+ui-date-picker.validity.stepMismatch	emitted	boolean
+ui-date-picker.validity.tooLong	emitted	boolean
+ui-date-picker.validity.tooShort	emitted	boolean
+ui-date-picker.validity.typeMismatch	emitted	boolean
+ui-date-picker.validity.valid	emitted	boolean
+ui-date-picker.validity.valueMissing	emitted	boolean
+ui-date-picker.validity	emitted	ValidityState
+ui-date-picker.value	emitted	DatePickerValue
+ui-date-picker.weekStartsOn	emitted	number | undefined
+ui-date-picker.weekdayFormat	emitted	"narrow" | "short" | "long" | undefined
+ui-date-picker.willValidate	emitted	boolean
+ui-date-picker.event.dismissattempt.detail.reason	emitted	"outside-press" | "escape-key" | "back" | "swipe"
+ui-date-picker.event.dismissattempt.detail.event.defaultPrevented	emitted	boolean
+ui-date-picker.event.dismissattempt.detail.event.type	emitted	string
+ui-date-picker.event.dismissattempt.detail.event.preventDefault	emitted	() => void
+ui-date-picker.event.dismissattempt.detail.event.stopPropagation	emitted	() => void
+ui-date-picker.event.dismissattempt.detail.event.height	emitted	number
+ui-date-picker.event.dismissattempt.detail.event.width	emitted	number
+ui-date-picker.event.dismissattempt.detail.event.button	emitted	number
+ui-date-picker.event.dismissattempt.detail.event.clientX	emitted	number
+ui-date-picker.event.dismissattempt.detail.event.clientY	emitted	number
+ui-date-picker.event.dismissattempt.detail.event.x	emitted	number
+ui-date-picker.event.dismissattempt.detail.event.y	emitted	number
+ui-date-picker.event.dismissattempt.detail.event.detail	emitted	number
+ui-date-picker.event.dismissattempt.detail.event.key	emitted	string
+ui-date-picker.event.dismissattempt.detail.event	emitted	Event | PointerEvent | MouseEvent | KeyboardEvent | TouchEvent | undefined
+ui-date-picker.event.dismissattempt.detail	emitted	{ reason: "outside-press"; event?: MouseEvent | undefined; } | { reason: "escape-key"; event?: KeyboardEvent | undefined; } | { reason: "back"; event?: Event | undefined; } | { ...; }
+ui-date-picker.event.dismissattempt.defaultPrevented	emitted	boolean
+ui-date-picker.event.dismissattempt.type	emitted	string
+ui-date-picker.event.dismissattempt.preventDefault	emitted	() => void
+ui-date-picker.event.dismissattempt.stopPropagation	emitted	() => void
+ui-date-picker.event.dismissattempt	emitted	UiDismissAttemptEvent<DatePickerDismissReason>
+ui-date-picker.event.monthchange.detail.reason	emitted	"imperative" | "item-press" | "input-commit" | "previous-press" | "next-press" | "list-navigation" | "select-change" | "preset-press"
+ui-date-picker.event.monthchange.detail.event.defaultPrevented	emitted	boolean
+ui-date-picker.event.monthchange.detail.event.type	emitted	string
+ui-date-picker.event.monthchange.detail.event.preventDefault	emitted	() => void
+ui-date-picker.event.monthchange.detail.event.stopPropagation	emitted	() => void
+ui-date-picker.event.monthchange.detail.event.button	emitted	number
+ui-date-picker.event.monthchange.detail.event.clientX	emitted	number
+ui-date-picker.event.monthchange.detail.event.clientY	emitted	number
+ui-date-picker.event.monthchange.detail.event.x	emitted	number
+ui-date-picker.event.monthchange.detail.event.y	emitted	number
+ui-date-picker.event.monthchange.detail.event.detail	emitted	number
+ui-date-picker.event.monthchange.detail.event.key	emitted	string
+ui-date-picker.event.monthchange.detail.event	emitted	Event | MouseEvent | FocusEvent | KeyboardEvent | undefined
+ui-date-picker.event.monthchange.detail.source	emitted	ChangeSource
+ui-date-picker.event.monthchange.detail.value	emitted	string
+ui-date-picker.event.monthchange.detail	emitted	UiChangeDetail<string, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 5 more ... | { ...; }>
+ui-date-picker.event.monthchange.defaultPrevented	emitted	boolean
+ui-date-picker.event.monthchange.type	emitted	string
+ui-date-picker.event.monthchange.preventDefault	emitted	() => void
+ui-date-picker.event.monthchange.stopPropagation	emitted	() => void
+ui-date-picker.event.monthchange	emitted	UiChangeEvent<string, DatePickerMonthChangeReason>
+ui-date-picker.event.openchange.detail.reason	emitted	"trigger-press" | "close-press" | "outside-press" | "escape-key" | "back" | "swipe" | "imperative" | "item-press" | "focus-out" | "window-blur" | "anchor-hidden" | "preset-press"
+ui-date-picker.event.openchange.detail.event.defaultPrevented	emitted	boolean
+ui-date-picker.event.openchange.detail.event.type	emitted	string
+ui-date-picker.event.openchange.detail.event.preventDefault	emitted	() => void
+ui-date-picker.event.openchange.detail.event.stopPropagation	emitted	() => void
+ui-date-picker.event.openchange.detail.event.height	emitted	number
+ui-date-picker.event.openchange.detail.event.width	emitted	number
+ui-date-picker.event.openchange.detail.event.button	emitted	number
+ui-date-picker.event.openchange.detail.event.clientX	emitted	number
+ui-date-picker.event.openchange.detail.event.clientY	emitted	number
+ui-date-picker.event.openchange.detail.event.x	emitted	number
+ui-date-picker.event.openchange.detail.event.y	emitted	number
+ui-date-picker.event.openchange.detail.event.detail	emitted	number
+ui-date-picker.event.openchange.detail.event.key	emitted	string
+ui-date-picker.event.openchange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | SubmitEvent | TouchEvent | undefined
+ui-date-picker.event.openchange.detail.source	emitted	ChangeSource
+ui-date-picker.event.openchange.detail.value	emitted	boolean
+ui-date-picker.event.openchange.detail	emitted	UiChangeDetail<boolean, { reason: "trigger-press"; event?: MouseEvent | KeyboardEvent | TouchEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 10 more ... | { ...; }>
+ui-date-picker.event.openchange.defaultPrevented	emitted	boolean
+ui-date-picker.event.openchange.type	emitted	string
+ui-date-picker.event.openchange.preventDefault	emitted	() => void
+ui-date-picker.event.openchange.stopPropagation	emitted	() => void
+ui-date-picker.event.openchange	emitted	UiChangeEvent<boolean, DatePickerOpenChangeReason>
+ui-date-picker.event.openchangecomplete.detail.value	emitted	boolean
+ui-date-picker.event.openchangecomplete.detail	emitted	{ value: boolean; }
+ui-date-picker.event.openchangecomplete.defaultPrevented	emitted	boolean
+ui-date-picker.event.openchangecomplete.type	emitted	string
+ui-date-picker.event.openchangecomplete.preventDefault	emitted	() => void
+ui-date-picker.event.openchangecomplete.stopPropagation	emitted	() => void
+ui-date-picker.event.openchangecomplete	emitted	UiOpenChangeCompleteEvent
+ui-date-picker.event.valuechange.detail.reason	emitted	"imperative" | "item-press" | "reset" | "input-commit" | "clear-press" | "restore" | "preset-press"
+ui-date-picker.event.valuechange.detail.event	emitted	Event | MouseEvent | FocusEvent | KeyboardEvent | undefined
+ui-date-picker.event.valuechange.detail.source	emitted	ChangeSource
+ui-date-picker.event.valuechange.detail.value	emitted	DatePickerValue
+ui-date-picker.event.valuechange.detail	emitted	UiChangeDetail<DatePickerValue, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | ... 1 more ... | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | ... 4 more ... | { .....
+ui-date-picker.event.valuechange.defaultPrevented	emitted	boolean
+ui-date-picker.event.valuechange.type	emitted	string
+ui-date-picker.event.valuechange.preventDefault	emitted	() => void
+ui-date-picker.event.valuechange.stopPropagation	emitted	() => void
+ui-date-picker.event.valuechange	emitted	UiChangeEvent<DatePickerValue, DatePickerValueChangeReason>
+ui-date-picker.attribute.month	emitted	string
+ui-date-picker.attribute.default-month	emitted	string
+ui-date-picker.attribute.min	emitted	string
+ui-date-picker.attribute.max	emitted	string
+ui-date-picker.attribute.unavailable	emitted	string
+ui-date-picker.attribute.disabled	emitted	boolean
+ui-date-picker.attribute.read-only	emitted	boolean
+ui-date-picker.attribute.months	emitted	number
+ui-date-picker.attribute.page-by	emitted	"month" | "page"
+ui-date-picker.attribute.locale	emitted	string
+ui-date-picker.attribute.week-starts-on	emitted	number
+ui-date-picker.attribute.weekday-format	emitted	"narrow" | "short" | "long"
+ui-date-picker.attribute.month-format	emitted	"narrow" | "short" | "long"
+ui-date-picker.attribute.fixed-weeks	emitted	boolean
+ui-date-picker.attribute.show-outside-days	emitted	boolean
+ui-date-picker.attribute.today	emitted	string
+ui-date-picker.attribute.time-zone	emitted	string
+ui-date-picker.attribute.min-days	emitted	number
+ui-date-picker.attribute.max-days	emitted	number
+ui-date-picker.attribute.allow-unavailable	emitted	boolean
+ui-date-picker.attribute.container	emitted	string
+ui-date-picker.attribute.mode	emitted	"single" | "range"
+ui-date-picker.attribute.value	emitted	string
+ui-date-picker.attribute.default-value	emitted	string
+ui-date-picker.attribute.open	emitted	boolean
+ui-date-picker.attribute.default-open	emitted	boolean
+ui-date-picker.attribute.close-on-select	emitted	boolean
+ui-date-picker.attribute.presentation	emitted	"popover" | "sheet" | "auto"
+ui-date-picker.attribute.name	emitted	string
+ui-date-picker.attribute.start-name	emitted	string
+ui-date-picker.attribute.end-name	emitted	string
+ui-date-picker.attribute.form	emitted	string
+ui-date-picker.attribute.required	emitted	boolean
+ui-date-picker.attribute.dismissible	emitted	boolean
+ui-date-picker.attribute.debug	emitted	boolean
+ui-date-picker-clear.attribute.for	emitted	string
+ui-date-picker-content.align	emitted	Align | undefined
+ui-date-picker-content.alignOffset	emitted	number | undefined
+ui-date-picker-content.anchor	emitted	string | undefined
+ui-date-picker-content.arrowPadding	emitted	number | undefined
+ui-date-picker-content.collisionPadding	emitted	number | undefined
+ui-date-picker-content.container	emitted	string | undefined
+ui-date-picker-content.finalFocus [HTMLElement].id	emitted	string
+ui-date-picker-content.finalFocus [HTMLElement].tagName	emitted	string
+ui-date-picker-content.finalFocus [HTMLElement].getAttribute	emitted	(qualifiedName: string) => string | null
+ui-date-picker-content.finalFocus [HTMLElement].hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-date-picker-content.finalFocus [HTMLElement].textContent	emitted	string
+ui-date-picker-content.finalFocus [HTMLElement].focus	emitted	(options?: FocusOptions | undefined) => void
+ui-date-picker-content.finalFocus	emitted	PopupFocusTarget | undefined
+ui-date-picker-content.keepMounted	emitted	boolean
+ui-date-picker-content.side	emitted	Side | undefined
+ui-date-picker-content.sideOffset	emitted	number | undefined
+ui-date-picker-content.attribute.side	emitted	"top" | "bottom" | "left" | "right" | "start" | "end"
+ui-date-picker-content.attribute.align	emitted	"center" | "start" | "end"
+ui-date-picker-content.attribute.side-offset	emitted	number
+ui-date-picker-content.attribute.align-offset	emitted	number
+ui-date-picker-content.attribute.collision-padding	emitted	number
+ui-date-picker-content.attribute.arrow-padding	emitted	number
+ui-date-picker-content.attribute.container	emitted	string
+ui-date-picker-content.attribute.anchor	emitted	string
+ui-date-picker-content.attribute.final-focus	emitted	"none" | string | "trigger"
+ui-date-picker-content.attribute.keep-mounted	emitted	boolean
+ui-date-picker-content.attribute.for	emitted	string
+ui-date-picker-content.attribute.as-child	emitted	boolean
+ui-date-picker-hint.attribute.for	emitted	string
+ui-date-picker-hint.attribute.as-child	emitted	boolean
+ui-date-picker-input.end	emitted	boolean
+ui-date-picker-input.attribute.end	emitted	boolean
+ui-date-picker-input.attribute.for	emitted	string
+ui-date-picker-preset.value	emitted	string | [string, string] | undefined
+ui-date-picker-preset.attribute.value	emitted	string
+ui-date-picker-preset.attribute.for	emitted	string
+ui-date-picker-trigger.attribute.for	emitted	string

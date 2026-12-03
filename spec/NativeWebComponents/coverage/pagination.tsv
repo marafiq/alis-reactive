@@ -1,0 +1,70 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-pagination.api.getPage	emitted	() => number
+ui-pagination.api.getPageCount	emitted	() => number
+ui-pagination.api.setPage(options).reason	emitted	PaginationPageChangeReason | undefined
+ui-pagination.api.setPage(options).event.defaultPrevented	emitted	boolean
+ui-pagination.api.setPage(options).event.type	emitted	string
+ui-pagination.api.setPage(options).event.preventDefault	emitted	() => void
+ui-pagination.api.setPage(options).event.stopPropagation	emitted	() => void
+ui-pagination.api.setPage(options).event	emitted	Event | undefined
+ui-pagination.api.setPage	emitted	(page: number, options?: PaginationChangeOptions | undefined) => boolean
+ui-pagination.api.next	emitted	(options?: PaginationChangeOptions | undefined) => boolean
+ui-pagination.api.previous	emitted	(options?: PaginationChangeOptions | undefined) => boolean
+ui-pagination.api.first	emitted	(options?: PaginationChangeOptions | undefined) => boolean
+ui-pagination.api.last	emitted	(options?: PaginationChangeOptions | undefined) => boolean
+ui-pagination.api	emitted	{ getPage: () => number; getPageCount: () => number; setPage: (page: number, options?: PaginationChangeOptions | undefined) => boolean; next: (options?: PaginationChangeOptions | undefined) => boolean; previous: (options?: PaginationChangeOptions | undefined) => boolean; first: (options?: PaginationChangeOptions | u...
+ui-pagination.boundaries	emitted	number | undefined
+ui-pagination.controller	emitted	{ getPage: () => number; getPageCount: () => number; setPage: (page: number, options?: PaginationChangeOptions | undefined) => boolean; next: (options?: PaginationChangeOptions | undefined) => boolean; previous: (options?: PaginationChangeOptions | undefined) => boolean; first: (options?: PaginationChangeOptions | u...
+ui-pagination.debug	emitted	boolean
+ui-pagination.defaultPage	emitted	number | undefined
+ui-pagination.disabled	emitted	boolean
+ui-pagination.getHref	emitted	((page: number) => string) | undefined
+ui-pagination.page	emitted	model-bound or specialized NativeWebPagination
+ui-pagination.pageCount	emitted	number | undefined
+ui-pagination.pageSize	emitted	number | undefined
+ui-pagination.siblings	emitted	number | undefined
+ui-pagination.total	emitted	number | undefined
+ui-pagination.event.pagechange.detail.reason	emitted	"imperative" | "item-press" | "previous-press" | "next-press" | "first-press" | "last-press"
+ui-pagination.event.pagechange.detail.event.detail	emitted	number
+ui-pagination.event.pagechange.detail.event.defaultPrevented	emitted	boolean
+ui-pagination.event.pagechange.detail.event.type	emitted	string
+ui-pagination.event.pagechange.detail.event.preventDefault	emitted	() => void
+ui-pagination.event.pagechange.detail.event.stopPropagation	emitted	() => void
+ui-pagination.event.pagechange.detail.event.button	emitted	number
+ui-pagination.event.pagechange.detail.event.clientX	emitted	number
+ui-pagination.event.pagechange.detail.event.clientY	emitted	number
+ui-pagination.event.pagechange.detail.event.x	emitted	number
+ui-pagination.event.pagechange.detail.event.y	emitted	number
+ui-pagination.event.pagechange.detail.event.key	emitted	string
+ui-pagination.event.pagechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-pagination.event.pagechange.detail.source	emitted	ChangeSource
+ui-pagination.event.pagechange.detail.value	emitted	number
+ui-pagination.event.pagechange.detail	emitted	UiChangeDetail<number, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; } ...
+ui-pagination.event.pagechange.defaultPrevented	emitted	boolean
+ui-pagination.event.pagechange.type	emitted	string
+ui-pagination.event.pagechange.preventDefault	emitted	() => void
+ui-pagination.event.pagechange.stopPropagation	emitted	() => void
+ui-pagination.event.pagechange	emitted	UiChangeEvent<number, PaginationPageChangeReason>
+ui-pagination.attribute.page	emitted	number
+ui-pagination.attribute.default-page	emitted	number
+ui-pagination.attribute.page-count	emitted	number
+ui-pagination.attribute.total	emitted	number
+ui-pagination.attribute.page-size	emitted	number
+ui-pagination.attribute.siblings	emitted	number
+ui-pagination.attribute.boundaries	emitted	number
+ui-pagination.attribute.disabled	emitted	boolean
+ui-pagination.attribute.debug	emitted	boolean
+ui-pagination-ellipsis.attribute.for	emitted	string
+ui-pagination-ellipsis.attribute.as-child	emitted	boolean
+ui-pagination-first.attribute.for	emitted	string
+ui-pagination-item.attribute.for	emitted	string
+ui-pagination-item.attribute.as-child	emitted	boolean
+ui-pagination-last.attribute.for	emitted	string
+ui-pagination-link.page	emitted	number | undefined
+ui-pagination-link.attribute.page	emitted	number
+ui-pagination-link.attribute.for	emitted	string
+ui-pagination-list.attribute.for	emitted	string
+ui-pagination-list.attribute.as-child	emitted	boolean
+ui-pagination-next.attribute.for	emitted	string
+ui-pagination-previous.attribute.for	emitted	string

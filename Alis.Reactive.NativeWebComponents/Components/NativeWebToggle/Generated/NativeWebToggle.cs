@@ -4,7 +4,7 @@ using Alis.Reactive.Vendors;
 namespace Alis.Reactive.NativeWebComponents.Components;
 
 /// <summary>The UI SDK toggle control.</summary>
-public sealed class NativeWebToggle : Component
+public sealed partial class NativeWebToggle : Component
 {
     /// <inheritdoc />
     public override ComponentVendor Vendor => ComponentVendor.Native;

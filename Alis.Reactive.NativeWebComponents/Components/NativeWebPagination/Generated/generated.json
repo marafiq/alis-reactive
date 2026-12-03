@@ -1,5 +1,8 @@
 {
-  "NativeWebPagination.cs": "f150f2c8b05818b54dffd06ecd7f46c37b6f71eacf090e8b5da78057072bf403",
+  "NativeWebPagination.cs": "0d36ccfb00950b9ee20912bae8752edd1548dd1754d583128de4d37e3bd46fe3",
   "NativeWebPaginationRender.Net10.cs": "a527666bcaab720290e8071ef34e14cfee1f434abad5ed7d6e0b57b4643832c3",
-  "NativeWebPaginationRender.Net48.cs": "81dedce1ac7ac6d35f06ef31608bb22a4a1214a5ba8245ec2550bfa004ac42bc"
+  "NativeWebPaginationRender.Net48.cs": "81dedce1ac7ac6d35f06ef31608bb22a4a1214a5ba8245ec2550bfa004ac42bc",
+  "NativeWebPaginationElements.cs": "78e50bde91e1ab14610f891f17abded3ee86cb073d5bfd3fb3cb20ed133e7c3c",
+  "NativeWebPaginationElements.Net10.cs": "0b05fabbd31219577ed85fd93090070fa463af8cbdb92a75e00c1fd9ebd7f5df",
+  "NativeWebPaginationElements.Net48.cs": "0b1995c85cbc0ce1aee446fda1f07b626024938db50d7ee0513852cf3e675ebb"
 }

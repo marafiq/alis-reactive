@@ -1,0 +1,31 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-toolbar.api.focus	emitted	() => void
+ui-toolbar.api	emitted	{ focus: () => void; }
+ui-toolbar.controller.focus	emitted	() => void
+ui-toolbar.controller	emitted	AlisCatalogType186
+ui-toolbar.debug	emitted	boolean
+ui-toolbar.disabled	emitted	boolean
+ui-toolbar.loop	emitted	boolean
+ui-toolbar.orientation	emitted	ToolbarOrientation | undefined
+ui-toolbar.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-toolbar.attribute.loop	emitted	boolean
+ui-toolbar.attribute.disabled	emitted	boolean
+ui-toolbar.attribute.debug	emitted	boolean
+ui-toolbar-button.disabled	emitted	boolean
+ui-toolbar-button.focusableWhenDisabled	emitted	boolean
+ui-toolbar-button.attribute.disabled	emitted	boolean
+ui-toolbar-button.attribute.focusable-when-disabled	emitted	boolean
+ui-toolbar-button.attribute.for	emitted	string
+ui-toolbar-group.disabled	emitted	boolean
+ui-toolbar-group.attribute.disabled	emitted	boolean
+ui-toolbar-group.attribute.for	emitted	string
+ui-toolbar-group.attribute.as-child	emitted	boolean
+ui-toolbar-input.disabled	emitted	boolean
+ui-toolbar-input.focusableWhenDisabled	emitted	boolean
+ui-toolbar-input.attribute.disabled	emitted	boolean
+ui-toolbar-input.attribute.focusable-when-disabled	emitted	boolean
+ui-toolbar-input.attribute.for	emitted	string
+ui-toolbar-link.attribute.for	emitted	string
+ui-toolbar-separator.attribute.for	emitted	string
+ui-toolbar-separator.attribute.as-child	emitted	boolean

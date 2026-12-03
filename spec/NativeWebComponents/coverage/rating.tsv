@@ -1,0 +1,110 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-rating.api.getValue	emitted	() => number | null
+ui-rating.api.setValue(details).reason	emitted	RatingValueChangeReason | undefined
+ui-rating.api.setValue(details).event.defaultPrevented	emitted	boolean
+ui-rating.api.setValue(details).event.type	emitted	string
+ui-rating.api.setValue(details).event.preventDefault	emitted	() => void
+ui-rating.api.setValue(details).event.stopPropagation	emitted	() => void
+ui-rating.api.setValue(details).event	emitted	Event | undefined
+ui-rating.api.setValue	emitted	(value: number | null, details?: RatingChangeOptions | undefined) => boolean
+ui-rating.api.focus	emitted	() => void
+ui-rating.api	emitted	{ getValue: () => number | null; setValue: (value: number | null, details?: RatingChangeOptions | undefined) => boolean; focus: () => void; }
+ui-rating.checkValidity	emitted	() => boolean
+ui-rating.controller.getValue	emitted	() => number | null
+ui-rating.controller.setValue	emitted	(value: number | null, details?: any) => boolean
+ui-rating.controller.focus	emitted	() => void
+ui-rating.controller	emitted	AlisCatalogType143
+ui-rating.debug	emitted	boolean
+ui-rating.defaultValue	emitted	number | null | undefined
+ui-rating.deselectable	emitted	boolean
+ui-rating.disabled	emitted	boolean
+ui-rating.form.length	emitted	number
+ui-rating.form.name	emitted	string
+ui-rating.form.checkValidity	emitted	() => boolean
+ui-rating.form.reportValidity	emitted	() => boolean
+ui-rating.form.requestSubmit(submitter).id	emitted	string
+ui-rating.form.requestSubmit(submitter).tagName	emitted	string
+ui-rating.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-rating.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-rating.form.requestSubmit(submitter).textContent	emitted	string
+ui-rating.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-rating.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-rating.form.id	emitted	string
+ui-rating.form.tagName	emitted	string
+ui-rating.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-rating.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-rating.form.textContent	emitted	string
+ui-rating.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-rating.form	emitted	HTMLFormElement | null
+ui-rating.getValueLabel	emitted	((value: number, max: number) => string) | undefined
+ui-rating.labels.length	emitted	number
+ui-rating.labels.item().textContent	emitted	string | null
+ui-rating.labels.item	emitted	(index: number) => Node | null
+ui-rating.labels	emitted	NodeList
+ui-rating.loop	emitted	boolean
+ui-rating.max	emitted	number | undefined
+ui-rating.name	emitted	string
+ui-rating.readOnly	emitted	boolean
+ui-rating.reportValidity	emitted	() => boolean
+ui-rating.required	emitted	boolean
+ui-rating.setCustomValidity	emitted	(message: string) => void
+ui-rating.step	emitted	number | undefined
+ui-rating.validationMessage	emitted	string
+ui-rating.validity.badInput	emitted	boolean
+ui-rating.validity.customError	emitted	boolean
+ui-rating.validity.patternMismatch	emitted	boolean
+ui-rating.validity.rangeOverflow	emitted	boolean
+ui-rating.validity.rangeUnderflow	emitted	boolean
+ui-rating.validity.stepMismatch	emitted	boolean
+ui-rating.validity.tooLong	emitted	boolean
+ui-rating.validity.tooShort	emitted	boolean
+ui-rating.validity.typeMismatch	emitted	boolean
+ui-rating.validity.valid	emitted	boolean
+ui-rating.validity.valueMissing	emitted	boolean
+ui-rating.validity	emitted	ValidityState
+ui-rating.value	emitted	number | null
+ui-rating.willValidate	emitted	boolean
+ui-rating.event.valuechange.detail.reason	emitted	"imperative" | "item-press" | "reset" | "list-navigation" | "restore"
+ui-rating.event.valuechange.detail.event.detail	emitted	number
+ui-rating.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-rating.event.valuechange.detail.event.type	emitted	string
+ui-rating.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-rating.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-rating.event.valuechange.detail.event.button	emitted	number
+ui-rating.event.valuechange.detail.event.clientX	emitted	number
+ui-rating.event.valuechange.detail.event.clientY	emitted	number
+ui-rating.event.valuechange.detail.event.x	emitted	number
+ui-rating.event.valuechange.detail.event.y	emitted	number
+ui-rating.event.valuechange.detail.event.key	emitted	string
+ui-rating.event.valuechange.detail.event	emitted	MouseEvent | KeyboardEvent | undefined
+ui-rating.event.valuechange.detail.source	emitted	ChangeSource
+ui-rating.event.valuechange.detail.value	emitted	number | null
+ui-rating.event.valuechange.detail	emitted	UiChangeDetail<number | null, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "item-press"; event?: MouseEvent | KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...
+ui-rating.event.valuechange.defaultPrevented	emitted	boolean
+ui-rating.event.valuechange.type	emitted	string
+ui-rating.event.valuechange.preventDefault	emitted	() => void
+ui-rating.event.valuechange.stopPropagation	emitted	() => void
+ui-rating.event.valuechange	emitted	UiChangeEvent<number | null, RatingValueChangeReason>
+ui-rating.attribute.value	emitted	number
+ui-rating.attribute.default-value	emitted	number
+ui-rating.attribute.max	emitted	number
+ui-rating.attribute.step	emitted	number
+ui-rating.attribute.deselectable	emitted	boolean
+ui-rating.attribute.disabled	emitted	boolean
+ui-rating.attribute.read-only	emitted	boolean
+ui-rating.attribute.required	emitted	boolean
+ui-rating.attribute.name	emitted	string
+ui-rating.attribute.form	emitted	string
+ui-rating.attribute.loop	emitted	boolean
+ui-rating.attribute.debug	emitted	boolean
+ui-rating-item.index	emitted	number | undefined
+ui-rating-item.attribute.index	emitted	number
+ui-rating-item.attribute.for	emitted	string
+ui-rating-item.attribute.as-child	emitted	boolean
+ui-rating-radio.disabled	emitted	boolean
+ui-rating-radio.value	emitted	string | undefined
+ui-rating-radio.attribute.value	emitted	string
+ui-rating-radio.attribute.disabled	emitted	boolean
+ui-rating-radio.attribute.for	emitted	string
+ui-rating-radio.attribute.as-child	emitted	boolean

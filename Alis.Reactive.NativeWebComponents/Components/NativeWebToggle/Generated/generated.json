@@ -1,5 +1,8 @@
 {
-  "NativeWebToggle.cs": "09d2861d5b601f4c8265ee94d9e85bf389baf764ee0a2ce25c22d7ba44300b36",
+  "NativeWebToggle.cs": "7b20d4558b3a411f75dafea287a67a9ebcd78bf736f68e756c819e12640840e5",
   "NativeWebToggleRender.Net10.cs": "a26832f0ef11ee6698ce08e22baf8b8cadc293033897eabf97913a0218d3b97f",
-  "NativeWebToggleRender.Net48.cs": "4ae950efba011844ec0094ae0493a5f406c2addf0f43aa9099baf6b0c8b3da4a"
+  "NativeWebToggleRender.Net48.cs": "4ae950efba011844ec0094ae0493a5f406c2addf0f43aa9099baf6b0c8b3da4a",
+  "NativeWebToggleElements.cs": "03b3f87c3a48133ce8d576deba9e1049647ed5483087621412e636d41064de90",
+  "NativeWebToggleElements.Net10.cs": "47e3b48227e2e3f9d1c5b63d8470d6708d20a3910815598e3fe20efec95accd6",
+  "NativeWebToggleElements.Net48.cs": "2a10a7f9e97909d6cb72b2c081d03412ead03a1991bf47635806d17dbf39d41f"
 }

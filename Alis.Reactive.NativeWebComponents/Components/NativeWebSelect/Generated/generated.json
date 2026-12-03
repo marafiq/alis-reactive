@@ -1,5 +1,8 @@
 {
-  "NativeWebSelect.cs": "823abcaee11e94c57c9a3fa6e7976ba34a51a9a4620f5aeaa55502a3b81944df",
+  "NativeWebSelect.cs": "6c75186f827972a61b9dcdcb6b636fc8f06d18202f5955e3d18c3a4a51233a5d",
   "NativeWebSelectRender.Net10.cs": "3d5eb4f1eb0356501de2bf5599730de55912c37f9a811210ebccffc5a8669cd8",
-  "NativeWebSelectRender.Net48.cs": "2435c8f630ca3a334c6516af3ee8a2377b0d021e04ce66867ac3c79a52560aa1"
+  "NativeWebSelectRender.Net48.cs": "2435c8f630ca3a334c6516af3ee8a2377b0d021e04ce66867ac3c79a52560aa1",
+  "NativeWebSelectElements.cs": "a9e6ab5f71d4845434984e9c0b939e1b87127675dd3dca2f5c709b048bc78c00",
+  "NativeWebSelectElements.Net10.cs": "37c9d9cc71db04fabdc084547e9454fe59ca54474fd4124686287105bea46f55",
+  "NativeWebSelectElements.Net48.cs": "8e4cc6757854e8a4ebc072e127d5e2083bbc8bed53f7dd5e0b57d62c92b556d2"
 }

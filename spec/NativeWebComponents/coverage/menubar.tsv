@@ -1,0 +1,26 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-menubar.api.focus	emitted	() => void
+ui-menubar.api.isOpen	emitted	() => boolean
+ui-menubar.api.close(options).reason	emitted	MenuOpenChangeReason | undefined
+ui-menubar.api.close(options).event.defaultPrevented	emitted	boolean
+ui-menubar.api.close(options).event.type	emitted	string
+ui-menubar.api.close(options).event.preventDefault	emitted	() => void
+ui-menubar.api.close(options).event.stopPropagation	emitted	() => void
+ui-menubar.api.close(options).event	emitted	Event | undefined
+ui-menubar.api.close	emitted	(options?: ChangeOptions<MenuOpenChangeReason> | undefined) => boolean
+ui-menubar.api	emitted	{ focus: () => void; isOpen: () => boolean; close: (options?: ChangeOptions<MenuOpenChangeReason> | undefined) => boolean; }
+ui-menubar.controller.focus	emitted	() => void
+ui-menubar.controller.isOpen	emitted	() => boolean
+ui-menubar.controller.close	emitted	(options?: any) => boolean
+ui-menubar.controller	emitted	AlisCatalogType115
+ui-menubar.debug	emitted	boolean
+ui-menubar.disabled	emitted	boolean
+ui-menubar.loop	emitted	boolean
+ui-menubar.modal	emitted	boolean | "pointer" | undefined
+ui-menubar.orientation	emitted	MenubarOrientation | undefined
+ui-menubar.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-menubar.attribute.loop	emitted	boolean
+ui-menubar.attribute.disabled	emitted	boolean
+ui-menubar.attribute.modal	emitted	boolean | "pointer"
+ui-menubar.attribute.debug	emitted	boolean

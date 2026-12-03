@@ -1,0 +1,189 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-command.announcement(change).type	emitted	"results" | "removed"
+ui-command.announcement(change).count	emitted	number
+ui-command.announcement(change).query	emitted	string
+ui-command.announcement(change).loading	emitted	boolean
+ui-command.announcement(change).label	emitted	string
+ui-command.announcement	emitted	((change: ListAnnouncement) => string | null | undefined) | undefined
+ui-command.api.getValue	emitted	() => string | null
+ui-command.api.setValue(options).reason	emitted	CommandValueChangeReason | undefined
+ui-command.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-command.api.setValue(options).event.type	emitted	string
+ui-command.api.setValue(options).event.preventDefault	emitted	() => void
+ui-command.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-command.api.setValue(options).event	emitted	Event | undefined
+ui-command.api.setValue	emitted	(value: string | null, options?: CommandChangeOptions<CommandValueChangeReason> | undefined) => boolean
+ui-command.api.getQuery	emitted	() => string
+ui-command.api.setQuery(options).reason	emitted	CommandQueryChangeReason | undefined
+ui-command.api.setQuery(options).event	emitted	Event | undefined
+ui-command.api.setQuery	emitted	(query: string, options?: CommandChangeOptions<CommandQueryChangeReason> | undefined) => boolean
+ui-command.api.getPages	emitted	() => string[]
+ui-command.api.setPages(options).reason	emitted	CommandPagesChangeReason | undefined
+ui-command.api.setPages(options).event	emitted	Event | undefined
+ui-command.api.setPages	emitted	(pages: string[], options?: CommandChangeOptions<CommandPagesChangeReason> | undefined) => boolean
+ui-command.api.push	emitted	(page: string, options?: CommandChangeOptions<CommandPagesChangeReason> | undefined) => boolean
+ui-command.api.pop	emitted	(options?: CommandChangeOptions<CommandPagesChangeReason> | undefined) => boolean
+ui-command.api.run	emitted	(value?: string | undefined) => void
+ui-command.api.focus	emitted	() => void
+ui-command.api	emitted	{ getValue: () => string | null; setValue: (value: string | null, options?: CommandChangeOptions<CommandValueChangeReason> | undefined) => boolean; ... 7 more ...; focus: () => void; }
+ui-command.autoHighlight	emitted	boolean
+ui-command.controller	emitted	{ getValue: () => string | null; setValue: (value: string | null, options?: CommandChangeOptions<CommandValueChangeReason> | undefined) => boolean; ... 7 more ...; focus: () => void; } | undefined
+ui-command.debug	emitted	boolean
+ui-command.defaultPages	emitted	string[] | undefined
+ui-command.defaultQuery	emitted	string | undefined
+ui-command.defaultValue	emitted	string | null | undefined
+ui-command.emptyItems	emitted	CommandData | undefined
+ui-command.filter [callback](item).value	emitted	string
+ui-command.filter [callback](item).label	emitted	string
+ui-command.filter [callback](item).keywords	emitted	string[] | undefined
+ui-command.filter [callback](item).disabled	emitted	boolean | undefined
+ui-command.filter	emitted	SearchFilter<string> | undefined
+ui-command.items	emitted	CommandData | undefined
+ui-command.loop	emitted	boolean
+ui-command.pages	emitted	string[]
+ui-command.pendingAnnouncement	emitted	string | undefined
+ui-command.query	emitted	string
+ui-command.status	emitted	AsyncOptionsStatus | undefined
+ui-command.value	emitted	string | null
+ui-command.event.action.detail.value	emitted	string
+ui-command.event.action.detail.waitUntil(promise)	unresolved	Promise<unknown>
+ui-command.event.action.detail.waitUntil	unresolved	(promise: Promise<unknown>) => void
+ui-command.event.action.detail	emitted	{ value: string; waitUntil: (promise: Promise<unknown>) => void; }
+ui-command.event.action.defaultPrevented	emitted	boolean
+ui-command.event.action.type	emitted	string
+ui-command.event.action.preventDefault	emitted	() => void
+ui-command.event.action.stopPropagation	emitted	() => void
+ui-command.event.action	emitted	CustomEvent<{ value: string; waitUntil: (promise: Promise<unknown>) => void; }>
+ui-command.event.action.waitUntil [reactive handler]	emitted	NativeWebCommandActionWork
+ui-command.event.loadmore.detail	emitted	{}
+ui-command.event.loadmore.defaultPrevented	emitted	boolean
+ui-command.event.loadmore.type	emitted	string
+ui-command.event.loadmore.preventDefault	emitted	() => void
+ui-command.event.loadmore.stopPropagation	emitted	() => void
+ui-command.event.loadmore	emitted	UiLoadMoreEvent
+ui-command.event.pageschange.detail.reason	emitted	"escape-key" | "back" | "shortcut" | "imperative" | "item-press"
+ui-command.event.pageschange.detail.event.defaultPrevented	emitted	boolean
+ui-command.event.pageschange.detail.event.type	emitted	string
+ui-command.event.pageschange.detail.event.preventDefault	emitted	() => void
+ui-command.event.pageschange.detail.event.stopPropagation	emitted	() => void
+ui-command.event.pageschange.detail.event.button	emitted	number
+ui-command.event.pageschange.detail.event.clientX	emitted	number
+ui-command.event.pageschange.detail.event.clientY	emitted	number
+ui-command.event.pageschange.detail.event.x	emitted	number
+ui-command.event.pageschange.detail.event.y	emitted	number
+ui-command.event.pageschange.detail.event.detail	emitted	number
+ui-command.event.pageschange.detail.event.key	emitted	string
+ui-command.event.pageschange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | undefined
+ui-command.event.pageschange.detail.source	emitted	ChangeSource
+ui-command.event.pageschange.detail.value	emitted	string[]
+ui-command.event.pageschange.detail	emitted	UiChangeDetail<string[], { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "escape-key"; event?: KeyboardEvent | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; } | { ...; }>
+ui-command.event.pageschange.defaultPrevented	emitted	boolean
+ui-command.event.pageschange.type	emitted	string
+ui-command.event.pageschange.preventDefault	emitted	() => void
+ui-command.event.pageschange.stopPropagation	emitted	() => void
+ui-command.event.pageschange	emitted	UiChangeEvent<string[], CommandPagesChangeReason>
+ui-command.event.querychange.detail.reason	emitted	"escape-key" | "back" | "shortcut" | "imperative" | "input-change" | "item-press"
+ui-command.event.querychange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | undefined
+ui-command.event.querychange.detail.source	emitted	ChangeSource
+ui-command.event.querychange.detail.composing	emitted	boolean
+ui-command.event.querychange.detail.value	emitted	string
+ui-command.event.querychange.detail	emitted	UiChangeDetail<string, TextChangeDetails<CommandQueryChangeReason>>
+ui-command.event.querychange.defaultPrevented	emitted	boolean
+ui-command.event.querychange.type	emitted	string
+ui-command.event.querychange.preventDefault	emitted	() => void
+ui-command.event.querychange.stopPropagation	emitted	() => void
+ui-command.event.querychange	emitted	UiDetailedChangeEvent<string, TextChangeDetails<CommandQueryChangeReason>>
+ui-command.event.valuechange.detail.index	emitted	number
+ui-command.event.valuechange.detail.reason	emitted	"escape-key" | "back" | "shortcut" | "imperative" | "input-change" | "item-press" | "list-navigation" | "item-hover" | "item-removed"
+ui-command.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-command.event.valuechange.detail.event.type	emitted	string
+ui-command.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-command.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-command.event.valuechange.detail.event.height	emitted	number
+ui-command.event.valuechange.detail.event.width	emitted	number
+ui-command.event.valuechange.detail.event.button	emitted	number
+ui-command.event.valuechange.detail.event.clientX	emitted	number
+ui-command.event.valuechange.detail.event.clientY	emitted	number
+ui-command.event.valuechange.detail.event.x	emitted	number
+ui-command.event.valuechange.detail.event.y	emitted	number
+ui-command.event.valuechange.detail.event.detail	emitted	number
+ui-command.event.valuechange.detail.event.key	emitted	string
+ui-command.event.valuechange.detail.event	emitted	Event | PointerEvent | MouseEvent | KeyboardEvent | undefined
+ui-command.event.valuechange.detail.source	emitted	ChangeSource
+ui-command.event.valuechange.detail.value	emitted	string | null
+ui-command.event.valuechange.detail	emitted	UiChangeDetail<string | null, CommandValueChangeDetails>
+ui-command.event.valuechange.defaultPrevented	emitted	boolean
+ui-command.event.valuechange.type	emitted	string
+ui-command.event.valuechange.preventDefault	emitted	() => void
+ui-command.event.valuechange.stopPropagation	emitted	() => void
+ui-command.event.valuechange	emitted	UiDetailedChangeEvent<string | null, CommandValueChangeDetails>
+ui-command.attribute.value	emitted	string
+ui-command.attribute.default-value	emitted	string
+ui-command.attribute.query	emitted	string
+ui-command.attribute.default-query	emitted	string
+ui-command.attribute.pages	emitted	string
+ui-command.attribute.default-pages	emitted	string
+ui-command.attribute.pending-announcement	emitted	string
+ui-command.attribute.filter	emitted	false | "startsWith" | "contains" | "fuzzy"
+ui-command.attribute.auto-highlight	emitted	boolean
+ui-command.attribute.loop	emitted	boolean
+ui-command.attribute.status	emitted	"error" | "idle" | "loading"
+ui-command.attribute.debug	emitted	boolean
+ui-command-empty.attribute.for	emitted	string
+ui-command-empty.attribute.as-child	emitted	boolean
+ui-command-group.attribute.for	emitted	string
+ui-command-group.attribute.as-child	emitted	boolean
+ui-command-group-label.attribute.for	emitted	string
+ui-command-group-label.attribute.as-child	emitted	boolean
+ui-command-input.attribute.for	emitted	string
+ui-command-item.disabled	emitted	boolean
+ui-command-item.index	emitted	number | undefined
+ui-command-item.keywords	emitted	string[] | undefined
+ui-command-item.label	emitted	string | undefined
+ui-command-item.page	emitted	string | undefined
+ui-command-item.shortcut	emitted	string | undefined
+ui-command-item.value	emitted	string | undefined
+ui-command-item.event.select.detail.value.defaultPrevented	emitted	boolean
+ui-command-item.event.select.detail.value.type	emitted	string
+ui-command-item.event.select.detail.value.preventDefault	emitted	() => void
+ui-command-item.event.select.detail.value.stopPropagation	emitted	() => void
+ui-command-item.event.select.detail.value	emitted	Event
+ui-command-item.event.select.detail.waitUntil(promise)	unresolved	Promise<unknown>
+ui-command-item.event.select.detail.waitUntil	unresolved	(promise: Promise<unknown>) => void
+ui-command-item.event.select.detail	emitted	{ value: Event; } & Pick<UiActionDetail, "waitUntil">
+ui-command-item.event.select.defaultPrevented	emitted	boolean
+ui-command-item.event.select.type	emitted	string
+ui-command-item.event.select.preventDefault	emitted	() => void
+ui-command-item.event.select.stopPropagation	emitted	() => void
+ui-command-item.event.select	emitted	CustomEvent<{ value: Event; } & Pick<UiActionDetail, "waitUntil">>
+ui-command-item.event.select.waitUntil [reactive handler]	emitted	NativeWebCommandItemSelectWork
+ui-command-item.attribute.value	emitted	string
+ui-command-item.attribute.label	emitted	string
+ui-command-item.attribute.keywords	emitted	string
+ui-command-item.attribute.disabled	emitted	boolean
+ui-command-item.attribute.shortcut	emitted	string
+ui-command-item.attribute.page	emitted	string
+ui-command-item.attribute.index	emitted	number
+ui-command-item.attribute.for	emitted	string
+ui-command-item.attribute.as-child	emitted	boolean
+ui-command-item-icon.mirror	emitted	boolean
+ui-command-item-icon.attribute.mirror	emitted	boolean
+ui-command-item-icon.attribute.for	emitted	string
+ui-command-item-icon.attribute.as-child	emitted	boolean
+ui-command-item-text.attribute.for	emitted	string
+ui-command-item-text.attribute.as-child	emitted	boolean
+ui-command-list.attribute.for	emitted	string
+ui-command-list.attribute.as-child	emitted	boolean
+ui-command-page.value	emitted	string | undefined
+ui-command-page.attribute.value	emitted	string
+ui-command-page.attribute.for	emitted	string
+ui-command-page.attribute.as-child	emitted	boolean
+ui-command-separator.attribute.for	emitted	string
+ui-command-separator.attribute.as-child	emitted	boolean
+ui-command-shortcut.shortcut	emitted	string | undefined
+ui-command-shortcut.attribute.shortcut	emitted	string
+ui-command-shortcut.attribute.for	emitted	string
+ui-command-shortcut.attribute.as-child	emitted	boolean
+ui-command-status.attribute.for	emitted	string
+ui-command-status.attribute.as-child	emitted	boolean

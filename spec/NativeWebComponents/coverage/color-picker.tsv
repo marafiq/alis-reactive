@@ -1,0 +1,141 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-color-picker.api.getValue	emitted	() => string
+ui-color-picker.api.setValue(options).reason	emitted	ColorPickerValueChangeReason | undefined
+ui-color-picker.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-color-picker.api.setValue(options).event.type	emitted	string
+ui-color-picker.api.setValue(options).event.preventDefault	emitted	() => void
+ui-color-picker.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-color-picker.api.setValue(options).event	emitted	Event | undefined
+ui-color-picker.api.setValue	emitted	(value: string, options?: ColorPickerChangeOptions | undefined) => boolean
+ui-color-picker.api.focus	emitted	() => void
+ui-color-picker.api	emitted	{ getValue: () => string; setValue: (value: string, options?: ColorPickerChangeOptions | undefined) => boolean; focus: () => void; }
+ui-color-picker.checkValidity	emitted	() => boolean
+ui-color-picker.controller	emitted	{ getValue: () => string; setValue: (value: string, options?: ColorPickerChangeOptions | undefined) => boolean; focus: () => void; } | undefined
+ui-color-picker.debug	emitted	boolean
+ui-color-picker.defaultValue	emitted	string | undefined
+ui-color-picker.disabled	emitted	boolean
+ui-color-picker.form.length	emitted	number
+ui-color-picker.form.name	emitted	string
+ui-color-picker.form.checkValidity	emitted	() => boolean
+ui-color-picker.form.reportValidity	emitted	() => boolean
+ui-color-picker.form.requestSubmit(submitter).id	emitted	string
+ui-color-picker.form.requestSubmit(submitter).tagName	emitted	string
+ui-color-picker.form.requestSubmit(submitter).getAttribute	emitted	(qualifiedName: string) => string | null
+ui-color-picker.form.requestSubmit(submitter).hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-color-picker.form.requestSubmit(submitter).textContent	emitted	string
+ui-color-picker.form.requestSubmit(submitter).focus	emitted	(options?: FocusOptions | undefined) => void
+ui-color-picker.form.requestSubmit	emitted	(submitter?: HTMLElement | null | undefined) => void
+ui-color-picker.form.id	emitted	string
+ui-color-picker.form.tagName	emitted	string
+ui-color-picker.form.getAttribute	emitted	(qualifiedName: string) => string | null
+ui-color-picker.form.hasAttribute	emitted	(qualifiedName: string) => boolean
+ui-color-picker.form.textContent	emitted	string
+ui-color-picker.form.focus	emitted	(options?: FocusOptions | undefined) => void
+ui-color-picker.form	emitted	HTMLFormElement | null
+ui-color-picker.format	emitted	ColorFormat | undefined
+ui-color-picker.gamut	emitted	false | ColorGamut | undefined
+ui-color-picker.labels.length	emitted	number
+ui-color-picker.labels.item().textContent	emitted	string | null
+ui-color-picker.labels.item	emitted	(index: number) => Node | null
+ui-color-picker.labels	emitted	NodeList
+ui-color-picker.name	emitted	string
+ui-color-picker.readOnly	emitted	boolean
+ui-color-picker.reportValidity	emitted	() => boolean
+ui-color-picker.required	emitted	boolean
+ui-color-picker.setCustomValidity	emitted	(message: string) => void
+ui-color-picker.space	emitted	ColorPickerSpace | undefined
+ui-color-picker.validationMessage	emitted	string
+ui-color-picker.validity.badInput	emitted	boolean
+ui-color-picker.validity.customError	emitted	boolean
+ui-color-picker.validity.patternMismatch	emitted	boolean
+ui-color-picker.validity.rangeOverflow	emitted	boolean
+ui-color-picker.validity.rangeUnderflow	emitted	boolean
+ui-color-picker.validity.stepMismatch	emitted	boolean
+ui-color-picker.validity.tooLong	emitted	boolean
+ui-color-picker.validity.tooShort	emitted	boolean
+ui-color-picker.validity.typeMismatch	emitted	boolean
+ui-color-picker.validity.valid	emitted	boolean
+ui-color-picker.validity.valueMissing	emitted	boolean
+ui-color-picker.validity	emitted	ValidityState
+ui-color-picker.value	emitted	string
+ui-color-picker.willValidate	emitted	boolean
+ui-color-picker.event.valuechange.detail.reason	emitted	"imperative" | "item-press" | "reset" | "drag" | "input-commit" | "restore" | "step-key" | "track-press" | "eye-dropper-pick"
+ui-color-picker.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-color-picker.event.valuechange.detail.event.type	emitted	string
+ui-color-picker.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-color-picker.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-color-picker.event.valuechange.detail.event.height	emitted	number
+ui-color-picker.event.valuechange.detail.event.width	emitted	number
+ui-color-picker.event.valuechange.detail.event.button	emitted	number
+ui-color-picker.event.valuechange.detail.event.clientX	emitted	number
+ui-color-picker.event.valuechange.detail.event.clientY	emitted	number
+ui-color-picker.event.valuechange.detail.event.x	emitted	number
+ui-color-picker.event.valuechange.detail.event.y	emitted	number
+ui-color-picker.event.valuechange.detail.event.detail	emitted	number
+ui-color-picker.event.valuechange.detail.event.key	emitted	string
+ui-color-picker.event.valuechange.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | undefined
+ui-color-picker.event.valuechange.detail.source	emitted	ChangeSource
+ui-color-picker.event.valuechange.detail.color.space	emitted	ColorSpace
+ui-color-picker.event.valuechange.detail.color.coords.length	emitted	3
+ui-color-picker.event.valuechange.detail.color.coords	emitted	[number | null, number | null, number | null]
+ui-color-picker.event.valuechange.detail.color.alpha	emitted	number
+ui-color-picker.event.valuechange.detail.color	emitted	Color
+ui-color-picker.event.valuechange.detail.value	emitted	string
+ui-color-picker.event.valuechange.detail	emitted	UiChangeDetail<string, ColorPickerValueChangeDetails>
+ui-color-picker.event.valuechange.defaultPrevented	emitted	boolean
+ui-color-picker.event.valuechange.type	emitted	string
+ui-color-picker.event.valuechange.preventDefault	emitted	() => void
+ui-color-picker.event.valuechange.stopPropagation	emitted	() => void
+ui-color-picker.event.valuechange	emitted	UiDetailedChangeEvent<string, ColorPickerValueChangeDetails>
+ui-color-picker.event.valuecommit.detail.reason	emitted	"imperative" | "item-press" | "reset" | "drag" | "input-commit" | "restore" | "step-key" | "track-press" | "eye-dropper-pick"
+ui-color-picker.event.valuecommit.detail.event	emitted	Event | PointerEvent | MouseEvent | FocusEvent | KeyboardEvent | undefined
+ui-color-picker.event.valuecommit.detail.source	emitted	ChangeSource
+ui-color-picker.event.valuecommit.detail.color	emitted	Color
+ui-color-picker.event.valuecommit.detail.value	emitted	string
+ui-color-picker.event.valuecommit.detail	emitted	UiChangeDetail<string, ColorPickerValueCommitDetails>
+ui-color-picker.event.valuecommit.defaultPrevented	emitted	boolean
+ui-color-picker.event.valuecommit.type	emitted	string
+ui-color-picker.event.valuecommit.preventDefault	emitted	() => void
+ui-color-picker.event.valuecommit.stopPropagation	emitted	() => void
+ui-color-picker.event.valuecommit	emitted	UiDetailedChangeEvent<string, ColorPickerValueCommitDetails>
+ui-color-picker.attribute.value	emitted	string
+ui-color-picker.attribute.default-value	emitted	string
+ui-color-picker.attribute.space	emitted	"hsv" | "hsl" | "srgb" | "oklch"
+ui-color-picker.attribute.format	emitted	"hsl" | "srgb" | "oklch" | "srgb-linear" | "display-p3" | "hwb" | "lab" | "lch" | "oklab" | "xyz-d65" | "xyz-d50" | "hex"
+ui-color-picker.attribute.gamut	emitted	false | "srgb" | "p3"
+ui-color-picker.attribute.disabled	emitted	boolean
+ui-color-picker.attribute.read-only	emitted	boolean
+ui-color-picker.attribute.required	emitted	boolean
+ui-color-picker.attribute.name	emitted	string
+ui-color-picker.attribute.form	emitted	string
+ui-color-picker.attribute.debug	emitted	boolean
+ui-color-picker-area.x	emitted	ColorChannel | undefined
+ui-color-picker-area.y	emitted	ColorChannel | undefined
+ui-color-picker-area.attribute.x	emitted	"alpha" | "hue" | "saturation" | "brightness" | "lightness" | "chroma" | "red" | "green" | "blue"
+ui-color-picker-area.attribute.y	emitted	"alpha" | "hue" | "saturation" | "brightness" | "lightness" | "chroma" | "red" | "green" | "blue"
+ui-color-picker-area.attribute.for	emitted	string
+ui-color-picker-area.attribute.as-child	emitted	boolean
+ui-color-picker-area-canvas.attribute.for	emitted	string
+ui-color-picker-area-thumb.attribute.for	emitted	string
+ui-color-picker-area-thumb.attribute.as-child	emitted	boolean
+ui-color-picker-channel-input.channel	emitted	ColorChannel | undefined
+ui-color-picker-channel-input.attribute.channel	emitted	"alpha" | "hue" | "saturation" | "brightness" | "lightness" | "chroma" | "red" | "green" | "blue"
+ui-color-picker-channel-input.attribute.for	emitted	string
+ui-color-picker-eye-dropper.attribute.for	emitted	string
+ui-color-picker-input.attribute.for	emitted	string
+ui-color-picker-slider.channel	emitted	ColorChannel | undefined
+ui-color-picker-slider.orientation	emitted	"horizontal" | "vertical" | undefined
+ui-color-picker-slider.attribute.channel	emitted	"alpha" | "hue" | "saturation" | "brightness" | "lightness" | "chroma" | "red" | "green" | "blue"
+ui-color-picker-slider.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-color-picker-slider.attribute.for	emitted	string
+ui-color-picker-slider.attribute.as-child	emitted	boolean
+ui-color-picker-slider-thumb.attribute.for	emitted	string
+ui-color-picker-slider-thumb.attribute.as-child	emitted	boolean
+ui-color-picker-swatch.attribute.for	emitted	string
+ui-color-picker-swatch.attribute.as-child	emitted	boolean
+ui-color-picker-swatch-item.value	emitted	string | undefined
+ui-color-picker-swatch-item.attribute.value	emitted	string
+ui-color-picker-swatch-item.attribute.for	emitted	string
+ui-color-picker-swatches.attribute.for	emitted	string
+ui-color-picker-swatches.attribute.as-child	emitted	boolean

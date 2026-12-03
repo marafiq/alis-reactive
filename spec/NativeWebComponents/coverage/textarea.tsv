@@ -1,0 +1,49 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-textarea.api.getValue	emitted	() => string
+ui-textarea.api.setValue(options).reason	emitted	InputValueChangeReason | undefined
+ui-textarea.api.setValue(options).event.defaultPrevented	emitted	boolean
+ui-textarea.api.setValue(options).event.type	emitted	string
+ui-textarea.api.setValue(options).event.preventDefault	emitted	() => void
+ui-textarea.api.setValue(options).event.stopPropagation	emitted	() => void
+ui-textarea.api.setValue(options).event	emitted	Event | undefined
+ui-textarea.api.setValue	emitted	(value: string, options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean
+ui-textarea.api.clear	emitted	(options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean
+ui-textarea.api.focus	emitted	() => void
+ui-textarea.api	emitted	{ getValue: () => string; setValue: (value: string, options?: ChangeOptions<InputValueChangeReason> | undefined) => boolean; clear: (options?: ChangeOptions<...> | undefined) => boolean; focus: () => void; }
+ui-textarea.autoResize	emitted	boolean
+ui-textarea.controller.getValue	emitted	() => string
+ui-textarea.controller.setValue	emitted	(value: string, options?: any) => boolean
+ui-textarea.controller.clear	emitted	(options?: any) => boolean
+ui-textarea.controller.focus	emitted	() => void
+ui-textarea.controller	emitted	AlisCatalogType106
+ui-textarea.debug	emitted	boolean
+ui-textarea.defaultValue	emitted	string | undefined
+ui-textarea.submitShortcut	emitted	"enter" | "mod+enter" | undefined
+ui-textarea.value	emitted	model-bound or specialized NativeWebTextArea
+ui-textarea.event.valuechange.detail.reason	emitted	"imperative" | "input-change" | "reset" | "clear-press"
+ui-textarea.event.valuechange.detail.event.defaultPrevented	emitted	boolean
+ui-textarea.event.valuechange.detail.event.type	emitted	string
+ui-textarea.event.valuechange.detail.event.preventDefault	emitted	() => void
+ui-textarea.event.valuechange.detail.event.stopPropagation	emitted	() => void
+ui-textarea.event.valuechange.detail.event.button	emitted	number
+ui-textarea.event.valuechange.detail.event.clientX	emitted	number
+ui-textarea.event.valuechange.detail.event.clientY	emitted	number
+ui-textarea.event.valuechange.detail.event.x	emitted	number
+ui-textarea.event.valuechange.detail.event.y	emitted	number
+ui-textarea.event.valuechange.detail.event.detail	emitted	number
+ui-textarea.event.valuechange.detail.event.key	emitted	string
+ui-textarea.event.valuechange.detail.event	emitted	Event | MouseEvent | KeyboardEvent | undefined
+ui-textarea.event.valuechange.detail.source	emitted	ChangeSource
+ui-textarea.event.valuechange.detail.value	emitted	string
+ui-textarea.event.valuechange.detail	emitted	UiChangeDetail<string, { reason: "imperative"; event?: undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { reason: "input-change"; event?: Event | undefined; source: ChangeSource; cancel: () => void; readonly canceled: boolean; } | { ...; } | { ...; }>
+ui-textarea.event.valuechange.defaultPrevented	emitted	boolean
+ui-textarea.event.valuechange.type	emitted	string
+ui-textarea.event.valuechange.preventDefault	emitted	() => void
+ui-textarea.event.valuechange.stopPropagation	emitted	() => void
+ui-textarea.event.valuechange	emitted	UiChangeEvent<string, InputValueChangeReason>
+ui-textarea.attribute.value	emitted	string
+ui-textarea.attribute.default-value	emitted	string
+ui-textarea.attribute.auto-resize	emitted	boolean
+ui-textarea.attribute.submit-shortcut	emitted	"enter" | "mod+enter"
+ui-textarea.attribute.debug	emitted	boolean

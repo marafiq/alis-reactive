@@ -1,0 +1,31 @@
+SDK	0.1.0-beta.23
+path	status	contract
+ui-scroll-area.api.scrollToEnd(options).behavior	emitted	"smooth" | "instant" | undefined
+ui-scroll-area.api.scrollToEnd	emitted	(options?: ScrollAreaScrollOptions | undefined) => void
+ui-scroll-area.api.scrollToStart	emitted	(options?: ScrollAreaScrollOptions | undefined) => void
+ui-scroll-area.api.isAtEnd	emitted	() => boolean
+ui-scroll-area.api.isAtStart	emitted	() => boolean
+ui-scroll-area.api.isSticking	emitted	() => boolean
+ui-scroll-area.api	emitted	{ scrollToEnd: (options?: ScrollAreaScrollOptions | undefined) => void; scrollToStart: (options?: ScrollAreaScrollOptions | undefined) => void; isAtEnd: () => boolean; isAtStart: () => boolean; isSticking: () => boolean; }
+ui-scroll-area.controller	emitted	{ scrollToEnd: (options?: ScrollAreaScrollOptions | undefined) => void; scrollToStart: (options?: ScrollAreaScrollOptions | undefined) => void; isAtEnd: () => boolean; isAtStart: () => boolean; isSticking: () => boolean; } | undefined
+ui-scroll-area.debug	emitted	boolean
+ui-scroll-area.scrollHideDelay	emitted	number | undefined
+ui-scroll-area.stickToEnd	emitted	boolean
+ui-scroll-area.type	emitted	ScrollAreaType | undefined
+ui-scroll-area.attribute.type	emitted	"scroll" | "always" | "auto" | "hover"
+ui-scroll-area.attribute.scroll-hide-delay	emitted	number
+ui-scroll-area.attribute.stick-to-end	emitted	boolean
+ui-scroll-area.attribute.debug	emitted	boolean
+ui-scroll-area-content.attribute.for	emitted	string
+ui-scroll-area-content.attribute.as-child	emitted	boolean
+ui-scroll-area-corner.attribute.for	emitted	string
+ui-scroll-area-corner.attribute.as-child	emitted	boolean
+ui-scroll-area-scroll-to-end.attribute.for	emitted	string
+ui-scroll-area-scrollbar.orientation	emitted	"horizontal" | "vertical" | undefined
+ui-scroll-area-scrollbar.attribute.orientation	emitted	"horizontal" | "vertical"
+ui-scroll-area-scrollbar.attribute.for	emitted	string
+ui-scroll-area-scrollbar.attribute.as-child	emitted	boolean
+ui-scroll-area-thumb.attribute.for	emitted	string
+ui-scroll-area-thumb.attribute.as-child	emitted	boolean
+ui-scroll-area-viewport.attribute.for	emitted	string
+ui-scroll-area-viewport.attribute.as-child	emitted	boolean
