@@ -294,3 +294,34 @@ test("a record does not depend on the order EJ2 raised its events in, nor on the
     "type\t@syncfusion/ej2-inputs\tRating.created",
   ]);
 });
+
+test("a type only the probe describes is named under its slice's EJ2 class, once, so no two slices' records describe one type", () => {
+  const module = "@syncfusion/ej2-calendars";
+  const payload = (key: string, member: string, type: string): Call => ({ name: key, value: { type: "object", members: { model: { type: "object", members: { [member]: { type } } } } }, rest: [] });
+  const rows = recordRows({
+    root: { module, name: "DatePicker" },
+    watched: [
+      { name: "focus", target: { module, mirror: "FocusEventArgs", named: true } },
+      { name: "close", target: { module, mirror: "DatePicker.close", named: false } },
+    ],
+    seen: [payload("focus", "cssClass", "null"), payload("close", "width", "string")],
+    input: "",
+    reads: [],
+    takesNull: [],
+    fluent: [],
+  });
+  assert.deepEqual(rows, [
+    "probe\t1",
+    "observed\tfocus",
+    "argument\tfocus\t0\tobject\tfalse",
+    "observed\tclose",
+    "argument\tclose\t0\tobject\tfalse",
+    "member\t@syncfusion/ej2-calendars\tFocusEventArgs\tmodel\tproperty\tfalse\tfalse\tfalse\tobject",
+    "type\t@syncfusion/ej2-calendars\tDatePicker.FocusEventArgs.model",
+    "member\t@syncfusion/ej2-calendars\tDatePicker.FocusEventArgs.model\tcssClass\tproperty\tfalse\ttrue\tfalse\tnull",
+    "type\t@syncfusion/ej2-calendars\tDatePicker.close",
+    "member\t@syncfusion/ej2-calendars\tDatePicker.close\tmodel\tproperty\tfalse\tfalse\tfalse\tobject",
+    "type\t@syncfusion/ej2-calendars\tDatePicker.close.model",
+    "member\t@syncfusion/ej2-calendars\tDatePicker.close.model\twidth\tproperty\tfalse\tfalse\tfalse\tstring",
+  ]);
+});

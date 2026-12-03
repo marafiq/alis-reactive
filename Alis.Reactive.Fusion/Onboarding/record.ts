@@ -88,6 +88,11 @@ function observedKind(values: readonly Described[]): string {
   return kinds.size === 0 ? "null" : "mixed:" + [...kinds].sort().join("|");
 }
 
+export function nestedMirror(root: string, parent: string, key: string): string {
+  const owned = parent === root || parent.startsWith(root + ".");
+  return (owned ? parent : root + "." + parent) + "." + key;
+}
+
 export function recordRows(input: RecordInput): readonly string[] {
   const rows = [opening];
   const types = new Set<string>();
@@ -103,7 +108,7 @@ export function recordRows(input: RecordInput): readonly string[] {
       const optional = values.length < calls.length;
       const callable = observed === "function";
       rows.push(["member", module, mirror, key, callable ? "method" : "property", String(optional), String(readsNull), String(callable), observed].join("\t"));
-      if (observed === "object") memberRows(module, mirror + "." + key, values.filter((value) => value.type === "object"), true);
+      if (observed === "object") memberRows(module, nestedMirror(input.root.name, mirror, key), values.filter((value) => value.type === "object"), true);
     }
   };
   const targets = new Map<string, { readonly target: Target; readonly calls: Described[] }>();

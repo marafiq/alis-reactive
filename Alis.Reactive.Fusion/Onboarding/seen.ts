@@ -3,6 +3,7 @@ import { xml } from "./docs.ts";
 import { ELEMENT_MEMBERS, EVENT_MEMBERS } from "./ej2.ts";
 import { named, type CsType, type Door } from "./ir.ts";
 import { csName, identifier } from "./names.ts";
+import { nestedMirror } from "./record.ts";
 import { integer } from "./shapes.ts";
 import { typeId } from "./table.ts";
 
@@ -53,7 +54,7 @@ export function declareSeen(context: Context, seen: SeenMember, owner: ClassEntr
     case "elements":
       return live("LiveObjects", nested(context, typeId(context.table, "lib.dom", "HTMLElement"), ELEMENT_MEMBERS));
     case "object": {
-      const mirror = owner.mirror + "." + seen.name;
+      const mirror = nestedMirror(context.root.mirror, owner.mirror, seen.name);
       if (!context.probe.types.has(owner.module + "|" + mirror)) return skip(context, { kind: "skip", owner: owner.name, js: seen.name, reason: "undescribed" });
       return live("LiveObject", synthetic(context, mirror, [owner.name + member.cs], owner.module));
     }

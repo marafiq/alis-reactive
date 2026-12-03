@@ -11,25 +11,25 @@ member	@syncfusion/ej2-navigations	BeforeCreateArgs	enableCollision	property	fal
 member	@syncfusion/ej2-navigations	BeforeCreateArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-navigations	BeforeCreateArgs	scrollStep	property	false	true	false	null
 member	@syncfusion/ej2-navigations	ClickEventArgs	item	property	false	false	false	object
-type	@syncfusion/ej2-navigations	ClickEventArgs.item
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	align	property	false	false	false	string
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	click	property	false	true	false	null
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	cssClass	property	false	false	false	string
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	disabled	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	htmlAttributes	property	false	true	false	null
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	id	property	false	false	false	string
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	overflow	property	false	false	false	string
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	prefixIcon	property	false	false	false	string
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	showAlwaysInPopup	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	showTextOn	property	false	false	false	string
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	suffixIcon	property	false	false	false	string
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	tabIndex	property	false	false	false	number
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	template	property	false	false	false	string
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	text	property	false	false	false	string
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	tooltipText	property	false	false	false	string
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	type	property	false	false	false	string
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	visible	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	ClickEventArgs.item	width	property	false	false	false	string
+type	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	align	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	click	property	false	true	false	null
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	overflow	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	prefixIcon	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	showAlwaysInPopup	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	showTextOn	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	suffixIcon	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	template	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	tooltipText	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	type	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item	width	property	false	false	false	string
 member	@syncfusion/ej2-navigations	ClickEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-navigations	ClickEventArgs	originalEvent	property	false	false	false	event:PointerEvent
 type	@syncfusion/ej2-navigations	Toolbar.destroyed

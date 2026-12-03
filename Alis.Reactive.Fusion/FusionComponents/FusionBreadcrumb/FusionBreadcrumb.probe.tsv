@@ -16,24 +16,24 @@ argument	separatorTemplate	3	element	false
 member	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs	item	property	false	false	false	object
-type	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs.item
-member	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs.item	iconCss	property	true	true	false	null
-member	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs.item	isEmptyUrl	property	true	false	false	boolean
-member	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs.item	nextItem	property	true	false	false	object
-type	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs.item.nextItem
-member	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs.item	previousItem	property	true	false	false	object
-type	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs.item.previousItem
-member	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs.item	text	property	true	false	false	string
-member	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs.item	url	property	true	false	false	string
+type	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item
+member	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item	iconCss	property	true	true	false	null
+member	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item	isEmptyUrl	property	true	false	false	boolean
+member	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item	nextItem	property	true	false	false	object
+type	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item.nextItem
+member	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item	previousItem	property	true	false	false	object
+type	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item.previousItem
+member	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item	text	property	true	false	false	string
+member	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item	url	property	true	false	false	string
 member	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-navigations	BreadcrumbClickEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	BreadcrumbClickEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-navigations	BreadcrumbClickEventArgs	event	property	false	false	false	event:PointerEvent
 member	@syncfusion/ej2-navigations	BreadcrumbClickEventArgs	item	property	false	false	false	object
-type	@syncfusion/ej2-navigations	BreadcrumbClickEventArgs.item
-member	@syncfusion/ej2-navigations	BreadcrumbClickEventArgs.item	iconCss	property	false	true	false	null
-member	@syncfusion/ej2-navigations	BreadcrumbClickEventArgs.item	text	property	false	false	false	string
-member	@syncfusion/ej2-navigations	BreadcrumbClickEventArgs.item	url	property	false	false	false	string
+type	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbClickEventArgs.item
+member	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbClickEventArgs.item	iconCss	property	false	true	false	null
+member	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbClickEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbClickEventArgs.item	url	property	false	false	false	string
 member	@syncfusion/ej2-navigations	BreadcrumbClickEventArgs	name	property	false	false	false	string
 type	@syncfusion/ej2-navigations	Breadcrumb.itemTemplate
 member	@syncfusion/ej2-navigations	Breadcrumb.itemTemplate	iconCss	property	false	true	false	null

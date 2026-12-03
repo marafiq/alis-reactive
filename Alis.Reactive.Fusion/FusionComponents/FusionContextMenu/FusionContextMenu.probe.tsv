@@ -29,14 +29,14 @@ member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	top	property	tru
 member	@syncfusion/ej2-navigations	MenuEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-navigations	MenuEventArgs	event	property	true	false	false	event:PointerEvent
 member	@syncfusion/ej2-navigations	MenuEventArgs	item	property	false	false	false	object
-type	@syncfusion/ej2-navigations	MenuEventArgs.item
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	htmlAttributes	property	false	true	false	null
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	iconCss	property	false	true	false	null
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	id	property	false	false	false	string
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	items	property	false	false	false	array
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	separator	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	text	property	false	false	false	string
-member	@syncfusion/ej2-navigations	MenuEventArgs.item	url	property	false	false	false	string
+type	@syncfusion/ej2-navigations	ContextMenu.MenuEventArgs.item
+member	@syncfusion/ej2-navigations	ContextMenu.MenuEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ContextMenu.MenuEventArgs.item	iconCss	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ContextMenu.MenuEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ContextMenu.MenuEventArgs.item	items	property	false	false	false	array
+member	@syncfusion/ej2-navigations	ContextMenu.MenuEventArgs.item	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ContextMenu.MenuEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ContextMenu.MenuEventArgs.item	url	property	false	false	false	string
 member	@syncfusion/ej2-navigations	MenuEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	items	property	false	false	false	array

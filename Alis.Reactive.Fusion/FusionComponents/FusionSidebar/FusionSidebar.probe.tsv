@@ -14,22 +14,22 @@ member	@syncfusion/ej2-navigations	EventArgs	element	property	false	false	false	
 member	@syncfusion/ej2-navigations	EventArgs	event	property	false	true	false	null
 member	@syncfusion/ej2-navigations	EventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	EventArgs	model	property	false	false	false	object
-type	@syncfusion/ej2-navigations	EventArgs.model
-member	@syncfusion/ej2-navigations	EventArgs.model	animate	property	true	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	closeOnDocumentClick	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	enableDock	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	enableGestures	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	enablePersistence	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	enableRtl	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	isOpen	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	locale	property	false	false	false	string
-member	@syncfusion/ej2-navigations	EventArgs.model	mediaQuery	property	false	true	false	null
-member	@syncfusion/ej2-navigations	EventArgs.model	position	property	false	false	false	string
-member	@syncfusion/ej2-navigations	EventArgs.model	showBackdrop	property	true	false	false	boolean
-member	@syncfusion/ej2-navigations	EventArgs.model	target	property	false	true	false	null
-member	@syncfusion/ej2-navigations	EventArgs.model	type	property	false	false	false	string
-member	@syncfusion/ej2-navigations	EventArgs.model	width	property	false	false	false	string
-member	@syncfusion/ej2-navigations	EventArgs.model	zIndex	property	false	false	false	number
+type	@syncfusion/ej2-navigations	Sidebar.EventArgs.model
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	animate	property	true	false	false	boolean
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	closeOnDocumentClick	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	enableDock	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	enableGestures	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	isOpen	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	locale	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	mediaQuery	property	false	true	false	null
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	position	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	showBackdrop	property	true	false	false	boolean
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	target	property	false	true	false	null
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	type	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	width	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Sidebar.EventArgs.model	zIndex	property	false	false	false	number
 member	@syncfusion/ej2-navigations	EventArgs	name	property	false	false	false	string
 type	@syncfusion/ej2-navigations	Sidebar.destroyed
 member	@syncfusion/ej2-navigations	Sidebar.destroyed	cancel	property	false	false	false	boolean

@@ -56,9 +56,9 @@ member	@syncfusion/ej2-popups	BeforeSanitizeHtmlArgs	cancel	property	false	false
 member	@syncfusion/ej2-popups	BeforeSanitizeHtmlArgs	helper	property	false	true	false	null
 member	@syncfusion/ej2-popups	BeforeSanitizeHtmlArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-popups	BeforeSanitizeHtmlArgs	selectors	property	false	false	false	object
-type	@syncfusion/ej2-popups	BeforeSanitizeHtmlArgs.selectors
-member	@syncfusion/ej2-popups	BeforeSanitizeHtmlArgs.selectors	attributes	property	false	false	false	array
-member	@syncfusion/ej2-popups	BeforeSanitizeHtmlArgs.selectors	tags	property	false	false	false	array
+type	@syncfusion/ej2-popups	Dialog.BeforeSanitizeHtmlArgs.selectors
+member	@syncfusion/ej2-popups	Dialog.BeforeSanitizeHtmlArgs.selectors	attributes	property	false	false	false	array
+member	@syncfusion/ej2-popups	Dialog.BeforeSanitizeHtmlArgs.selectors	tags	property	false	false	false	array
 type	@syncfusion/ej2-popups	Dialog.close
 member	@syncfusion/ej2-popups	Dialog.close	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-popups	Dialog.close	closedBy	property	false	false	false	string

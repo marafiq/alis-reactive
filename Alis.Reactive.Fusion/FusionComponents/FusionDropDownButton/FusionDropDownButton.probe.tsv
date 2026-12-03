@@ -24,13 +24,13 @@ member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	name	property	f
 member	@syncfusion/ej2-splitbuttons	MenuEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-splitbuttons	MenuEventArgs	event	property	true	false	false	event:PointerEvent
 member	@syncfusion/ej2-splitbuttons	MenuEventArgs	item	property	false	false	false	object
-type	@syncfusion/ej2-splitbuttons	MenuEventArgs.item
-member	@syncfusion/ej2-splitbuttons	MenuEventArgs.item	disabled	property	false	false	false	boolean
-member	@syncfusion/ej2-splitbuttons	MenuEventArgs.item	iconCss	property	false	false	false	string
-member	@syncfusion/ej2-splitbuttons	MenuEventArgs.item	id	property	false	false	false	string
-member	@syncfusion/ej2-splitbuttons	MenuEventArgs.item	separator	property	false	false	false	boolean
-member	@syncfusion/ej2-splitbuttons	MenuEventArgs.item	text	property	false	false	false	string
-member	@syncfusion/ej2-splitbuttons	MenuEventArgs.item	url	property	false	false	false	string
+type	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item
+member	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item	url	property	false	false	false	string
 member	@syncfusion/ej2-splitbuttons	MenuEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-splitbuttons	OpenCloseMenuEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-splitbuttons	OpenCloseMenuEventArgs	items	property	false	false	false	array

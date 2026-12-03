@@ -78,4 +78,5 @@ a second run changes no file (the owner's correction, 2026-12-02).
 | no decision reads emitted text: no module `generate.ts` reaches imports `emit.ts` | `tool.test.ts` |
 | each type and parameter of a slice model is named by an identifier, and no field of a door but its doc holds a less-than sign, an opening parenthesis or a space | `slices.test.ts`, over every slice's model |
 | a record does not depend on the order of calls or keys | `tool.test.ts` |
+| a type only the probe describes is named under its slice's EJ2 class, so no two slices' records describe one type and the analyzers read each slice's own | `nestedMirror` of `record.ts`, which `seen.ts` reads with, tested in `tool.test.ts`; `slices.test.ts` over every record |
 | the tool imports its own files, and a slice script `slice.ts` and `facts.ts` alone | the lint |

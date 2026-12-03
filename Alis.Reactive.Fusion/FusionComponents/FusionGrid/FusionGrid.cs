@@ -5892,8 +5892,8 @@ public sealed class FusionGrid : FusionComponent
     {
     }
 
-    /// <summary>What EJ2 passes or holds as BeforeBatchSaveArgs.batchChanges.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "BeforeBatchSaveArgs.batchChanges")]
+    /// <summary>What EJ2 passes or holds as Grid.BeforeBatchSaveArgs.batchChanges.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.BeforeBatchSaveArgs.batchChanges")]
     public sealed class BeforeBatchSaveArgsBatchChanges : JsObject
     {
         /// <summary>Gets addedRecords, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -5906,8 +5906,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<IReadOnlyList<TRow>> DeletedRecords<TRow>() => Property<IReadOnlyList<TRow>>();
     }
 
-    /// <summary>What EJ2 passes or holds as BeforeCustomFilterOpenEventArgs.dialogInstance.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "BeforeCustomFilterOpenEventArgs.dialogInstance")]
+    /// <summary>What EJ2 passes or holds as Grid.BeforeCustomFilterOpenEventArgs.dialogInstance.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.BeforeCustomFilterOpenEventArgs.dialogInstance")]
     public sealed class BeforeCustomFilterOpenEventArgsDialogInstance : JsObject
     {
         /// <summary>Gets allowDragging, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -5968,8 +5968,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<int> ZIndex => Property<int>();
     }
 
-    /// <summary>What EJ2 passes or holds as BeforeDataBoundArgs.actionArgs.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "BeforeDataBoundArgs.actionArgs")]
+    /// <summary>What EJ2 passes or holds as Grid.BeforeDataBoundArgs.actionArgs.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.BeforeDataBoundArgs.actionArgs")]
     public sealed class BeforeDataBoundArgsActionArgs : JsObject
     {
         /// <summary>Gets cancel, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -6003,8 +6003,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Type => Property<string>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as BeforeDataBoundArgs.aggregates.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "BeforeDataBoundArgs.aggregates")]
+    /// <summary>What EJ2 passes or holds as Grid.BeforeDataBoundArgs.aggregates.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.BeforeDataBoundArgs.aggregates")]
     public sealed class BeforeDataBoundArgsAggregates : JsObject
     {
     }
@@ -6613,8 +6613,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Width => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as BeginEditArgs.foreignKeyData.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "BeginEditArgs.foreignKeyData")]
+    /// <summary>What EJ2 passes or holds as Grid.BeginEditArgs.foreignKeyData.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.BeginEditArgs.foreignKeyData")]
     public sealed class BeginEditArgsForeignKeyData : JsObject
     {
     }
@@ -6630,14 +6630,14 @@ public sealed class FusionGrid : FusionComponent
         public Property<int> RowIndex => Property<int>();
     }
 
-    /// <summary>What EJ2 passes or holds as CellEditArgs.foreignKeyData.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "CellEditArgs.foreignKeyData")]
+    /// <summary>What EJ2 passes or holds as Grid.CellEditArgs.foreignKeyData.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.CellEditArgs.foreignKeyData")]
     public sealed class CellEditArgsForeignKeyData : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as CellEditArgs.validationRules.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "CellEditArgs.validationRules")]
+    /// <summary>What EJ2 passes or holds as Grid.CellEditArgs.validationRules.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.CellEditArgs.validationRules")]
     public sealed class CellEditArgsValidationRules : JsObject
     {
     }
@@ -6653,20 +6653,20 @@ public sealed class FusionGrid : FusionComponent
         public Property<int> RowIndex => Property<int>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as CellSelectEventArgs.foreignKeyData.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "CellSelectEventArgs.foreignKeyData")]
+    /// <summary>What EJ2 passes or holds as Grid.CellSelectEventArgs.foreignKeyData.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.CellSelectEventArgs.foreignKeyData")]
     public sealed class CellSelectEventArgsForeignKeyData : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as CellSelectingEventArgs.foreignKeyData.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "CellSelectingEventArgs.foreignKeyData")]
+    /// <summary>What EJ2 passes or holds as Grid.CellSelectingEventArgs.foreignKeyData.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.CellSelectingEventArgs.foreignKeyData")]
     public sealed class CellSelectingEventArgsForeignKeyData : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ColumnDataStateChangeEventArgs.action.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ColumnDataStateChangeEventArgs.action")]
+    /// <summary>What EJ2 passes or holds as Grid.ColumnDataStateChangeEventArgs.action.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ColumnDataStateChangeEventArgs.action")]
     public sealed class ColumnDataStateChangeEventArgsAction : JsObject
     {
         /// <summary>Gets cancel, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -6757,8 +6757,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Url => Property<string>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as MenuEventArgs.column.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "MenuEventArgs.column")]
+    /// <summary>What EJ2 passes or holds as Grid.MenuEventArgs.column.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "Grid.MenuEventArgs.column")]
     public sealed class MenuEventArgsColumn : JsObject
     {
         /// <summary>Gets allowEditing, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -7145,14 +7145,14 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Target => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as DataSourceChangedEventArgs.foreignKeyData.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "DataSourceChangedEventArgs.foreignKeyData")]
+    /// <summary>What EJ2 passes or holds as Grid.DataSourceChangedEventArgs.foreignKeyData.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.DataSourceChangedEventArgs.foreignKeyData")]
     public sealed class DataSourceChangedEventArgsForeignKeyData : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as DataStateChangeEventArgs.action.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "DataStateChangeEventArgs.action")]
+    /// <summary>What EJ2 passes or holds as Grid.DataStateChangeEventArgs.action.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.DataStateChangeEventArgs.action")]
     public sealed class DataStateChangeEventArgsAction : JsObject
     {
         /// <summary>Gets cancel, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -7596,8 +7596,8 @@ public sealed class FusionGrid : FusionComponent
         public DialogModel Params => LiveObject<DialogModel>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as AggregateQueryCellInfoEventArgs.cell.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "AggregateQueryCellInfoEventArgs.cell")]
+    /// <summary>What EJ2 passes or holds as Grid.AggregateQueryCellInfoEventArgs.cell.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.AggregateQueryCellInfoEventArgs.cell")]
     public sealed class AggregateQueryCellInfoEventArgsCell : JsObject
     {
         /// <summary>Gets attributes, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -7625,8 +7625,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> Visible => Property<bool>();
     }
 
-    /// <summary>What EJ2 passes or holds as AggregateQueryCellInfoEventArgs.row.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "AggregateQueryCellInfoEventArgs.row")]
+    /// <summary>What EJ2 passes or holds as Grid.AggregateQueryCellInfoEventArgs.row.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.AggregateQueryCellInfoEventArgs.row")]
     public sealed class AggregateQueryCellInfoEventArgsRow : JsObject
     {
         /// <summary>Gets attributes, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -7645,8 +7645,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> Visible => Property<bool>();
     }
 
-    /// <summary>What EJ2 passes or holds as AggregateQueryCellInfoEventArgs.style.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "AggregateQueryCellInfoEventArgs.style")]
+    /// <summary>What EJ2 passes or holds as Grid.AggregateQueryCellInfoEventArgs.style.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.AggregateQueryCellInfoEventArgs.style")]
     public sealed class AggregateQueryCellInfoEventArgsStyle : JsObject
     {
         /// <summary>Gets gridRow, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -7662,8 +7662,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Value => Property<string>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance")]
     public sealed class ExcelExportCompleteArgsGridInstance : JsObject
     {
         /// <summary>Gets adaptiveUIMode, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -7850,8 +7850,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Width => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelHeaderQueryCellInfoEventArgs.cell.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelHeaderQueryCellInfoEventArgs.cell")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelHeaderQueryCellInfoEventArgs.cell.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelHeaderQueryCellInfoEventArgs.cell")]
     public sealed class ExcelHeaderQueryCellInfoEventArgsCell : JsObject
     {
         /// <summary>Gets index, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -7861,8 +7861,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Value => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelHeaderQueryCellInfoEventArgs.gridCell.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelHeaderQueryCellInfoEventArgs.gridCell")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelHeaderQueryCellInfoEventArgs.gridCell.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelHeaderQueryCellInfoEventArgs.gridCell")]
     public sealed class ExcelHeaderQueryCellInfoEventArgsGridCell : JsObject
     {
         /// <summary>Gets cellType, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -7965,8 +7965,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> WrapText => Property<bool>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelQueryCellInfoEventArgs.cell.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelQueryCellInfoEventArgs.cell")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelQueryCellInfoEventArgs.cell.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelQueryCellInfoEventArgs.cell")]
     public sealed class ExcelQueryCellInfoEventArgsCell : JsObject
     {
     }
@@ -7994,14 +7994,14 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> IsRowMergeStart => Property<bool>();
     }
 
-    /// <summary>What EJ2 passes or holds as ExportDetailDataBoundEventArgs.exportProperties.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExportDetailDataBoundEventArgs.exportProperties")]
+    /// <summary>What EJ2 passes or holds as Grid.ExportDetailDataBoundEventArgs.exportProperties.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExportDetailDataBoundEventArgs.exportProperties")]
     public sealed class ExportDetailDataBoundEventArgsExportProperties : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExportDetailTemplateEventArgs.row.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExportDetailTemplateEventArgs.row")]
+    /// <summary>What EJ2 passes or holds as Grid.ExportDetailTemplateEventArgs.row.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExportDetailTemplateEventArgs.row")]
     public sealed class ExportDetailTemplateEventArgsRow : JsObject
     {
         /// <summary>Gets bColumnSpanExists, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -8079,8 +8079,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Text => Property<string>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as ExportGroupCaptionEventArgs.data.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExportGroupCaptionEventArgs.data")]
+    /// <summary>What EJ2 passes or holds as Grid.ExportGroupCaptionEventArgs.data.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExportGroupCaptionEventArgs.data")]
     public sealed class ExportGroupCaptionEventArgsData : JsObject
     {
         /// <summary>Gets aggregates, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -8255,8 +8255,8 @@ public sealed class FusionGrid : FusionComponent
         public ReadOnly<string> Type => ReadOnly<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance")]
     public sealed class PdfExportCompleteArgsGridInstance : JsObject
     {
         /// <summary>Gets adaptiveUIMode, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -8440,8 +8440,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Width => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as PdfHeaderQueryCellInfoEventArgs.cell.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfHeaderQueryCellInfoEventArgs.cell")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfHeaderQueryCellInfoEventArgs.cell.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfHeaderQueryCellInfoEventArgs.cell")]
     public sealed class PdfHeaderQueryCellInfoEventArgsCell : JsObject
     {
         /// <summary>Gets cellHeight, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -8490,8 +8490,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<double> Tempval => Property<double>();
     }
 
-    /// <summary>What EJ2 passes or holds as PdfHeaderQueryCellInfoEventArgs.gridCell.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfHeaderQueryCellInfoEventArgs.gridCell")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfHeaderQueryCellInfoEventArgs.gridCell.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfHeaderQueryCellInfoEventArgs.gridCell")]
     public sealed class PdfHeaderQueryCellInfoEventArgsGridCell : JsObject
     {
         /// <summary>Gets cellType, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -8516,8 +8516,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> Visible => Property<bool>();
     }
 
-    /// <summary>What EJ2 passes or holds as RowDragEventArgs.originalEvent.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "RowDragEventArgs.originalEvent")]
+    /// <summary>What EJ2 passes or holds as Grid.RowDragEventArgs.originalEvent.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.RowDragEventArgs.originalEvent")]
     public sealed class RowDragEventArgsOriginalEvent : JsObject
     {
         /// <summary>Gets element, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -8533,14 +8533,14 @@ public sealed class FusionGrid : FusionComponent
         public HTMLElement Target => LiveObject<HTMLElement>();
     }
 
-    /// <summary>What EJ2 passes or holds as RowSelectEventArgs.foreignKeyData.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "RowSelectEventArgs.foreignKeyData")]
+    /// <summary>What EJ2 passes or holds as Grid.RowSelectEventArgs.foreignKeyData.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.RowSelectEventArgs.foreignKeyData")]
     public sealed class RowSelectEventArgsForeignKeyData : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as RowSelectingEventArgs.foreignKeyData.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "RowSelectingEventArgs.foreignKeyData")]
+    /// <summary>What EJ2 passes or holds as Grid.RowSelectingEventArgs.foreignKeyData.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.RowSelectingEventArgs.foreignKeyData")]
     public sealed class RowSelectingEventArgsForeignKeyData : JsObject
     {
     }
@@ -8911,14 +8911,14 @@ public sealed class FusionGrid : FusionComponent
     {
     }
 
-    /// <summary>What EJ2 passes or holds as BeforeCustomFilterOpenEventArgs.dialogInstance.animationSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "BeforeCustomFilterOpenEventArgs.dialogInstance.animationSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.BeforeCustomFilterOpenEventArgs.dialogInstance.animationSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.BeforeCustomFilterOpenEventArgs.dialogInstance.animationSettings")]
     public sealed class BeforeCustomFilterOpenEventArgsDialogInstanceAnimationSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as BeforeCustomFilterOpenEventArgs.dialogInstance.position.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "BeforeCustomFilterOpenEventArgs.dialogInstance.position")]
+    /// <summary>What EJ2 passes or holds as Grid.BeforeCustomFilterOpenEventArgs.dialogInstance.position.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.BeforeCustomFilterOpenEventArgs.dialogInstance.position")]
     public sealed class BeforeCustomFilterOpenEventArgsDialogInstancePosition : JsObject
     {
     }
@@ -9221,26 +9221,26 @@ public sealed class FusionGrid : FusionComponent
     {
     }
 
-    /// <summary>What EJ2 passes or holds as MenuEventArgs.column.edit.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "MenuEventArgs.column.edit")]
+    /// <summary>What EJ2 passes or holds as Grid.MenuEventArgs.column.edit.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "Grid.MenuEventArgs.column.edit")]
     public sealed class MenuEventArgsColumnEdit : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as MenuEventArgs.column.filter.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "MenuEventArgs.column.filter")]
+    /// <summary>What EJ2 passes or holds as Grid.MenuEventArgs.column.filter.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "Grid.MenuEventArgs.column.filter")]
     public sealed class MenuEventArgsColumnFilter : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as MenuEventArgs.column.parent.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "MenuEventArgs.column.parent")]
+    /// <summary>What EJ2 passes or holds as Grid.MenuEventArgs.column.parent.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "Grid.MenuEventArgs.column.parent")]
     public sealed class MenuEventArgsColumnParent : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as MenuEventArgs.column.templateOptions.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "MenuEventArgs.column.templateOptions")]
+    /// <summary>What EJ2 passes or holds as Grid.MenuEventArgs.column.templateOptions.</summary>
+    [Mirrors("@syncfusion/ej2-navigations", "Grid.MenuEventArgs.column.templateOptions")]
     public sealed class MenuEventArgsColumnTemplateOptions : JsObject
     {
     }
@@ -9446,14 +9446,14 @@ public sealed class FusionGrid : FusionComponent
         public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
     }
 
-    /// <summary>What EJ2 passes or holds as DataStateChangeEventArgs.action.filterModel.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "DataStateChangeEventArgs.action.filterModel")]
+    /// <summary>What EJ2 passes or holds as Grid.DataStateChangeEventArgs.action.filterModel.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.DataStateChangeEventArgs.action.filterModel")]
     public sealed class DataStateChangeEventArgsActionFilterModel : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as DataStateChangeEventArgs.action.query.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "DataStateChangeEventArgs.action.query")]
+    /// <summary>What EJ2 passes or holds as Grid.DataStateChangeEventArgs.action.query.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.DataStateChangeEventArgs.action.query")]
     public sealed class DataStateChangeEventArgsActionQuery : JsObject
     {
     }
@@ -9556,128 +9556,128 @@ public sealed class FusionGrid : FusionComponent
         public Property<int> ZIndex => Property<int>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as AggregateQueryCellInfoEventArgs.cell.attributes.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "AggregateQueryCellInfoEventArgs.cell.attributes")]
+    /// <summary>What EJ2 passes or holds as Grid.AggregateQueryCellInfoEventArgs.cell.attributes.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.AggregateQueryCellInfoEventArgs.cell.attributes")]
     public sealed class AggregateQueryCellInfoEventArgsCellAttributes : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as AggregateQueryCellInfoEventArgs.cell.column.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "AggregateQueryCellInfoEventArgs.cell.column")]
+    /// <summary>What EJ2 passes or holds as Grid.AggregateQueryCellInfoEventArgs.cell.column.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.AggregateQueryCellInfoEventArgs.cell.column")]
     public sealed class AggregateQueryCellInfoEventArgsCellColumn : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as AggregateQueryCellInfoEventArgs.row.attributes.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "AggregateQueryCellInfoEventArgs.row.attributes")]
+    /// <summary>What EJ2 passes or holds as Grid.AggregateQueryCellInfoEventArgs.row.attributes.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.AggregateQueryCellInfoEventArgs.row.attributes")]
     public sealed class AggregateQueryCellInfoEventArgsRowAttributes : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as AggregateQueryCellInfoEventArgs.row.data.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "AggregateQueryCellInfoEventArgs.row.data")]
+    /// <summary>What EJ2 passes or holds as Grid.AggregateQueryCellInfoEventArgs.row.data.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.AggregateQueryCellInfoEventArgs.row.data")]
     public sealed class AggregateQueryCellInfoEventArgsRowData : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as AggregateQueryCellInfoEventArgs.style.gridRow.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "AggregateQueryCellInfoEventArgs.style.gridRow")]
+    /// <summary>What EJ2 passes or holds as Grid.AggregateQueryCellInfoEventArgs.style.gridRow.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.AggregateQueryCellInfoEventArgs.style.gridRow")]
     public sealed class AggregateQueryCellInfoEventArgsStyleGridRow : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as AggregateQueryCellInfoEventArgs.style.style.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "AggregateQueryCellInfoEventArgs.style.style")]
+    /// <summary>What EJ2 passes or holds as Grid.AggregateQueryCellInfoEventArgs.style.style.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.AggregateQueryCellInfoEventArgs.style.style")]
     public sealed class AggregateQueryCellInfoEventArgsStyleStyle : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.childGrid.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.childGrid")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.childGrid.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.childGrid")]
     public sealed class ExcelExportCompleteArgsGridInstanceChildGrid : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.columnChooserSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.columnChooserSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.columnChooserSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.columnChooserSettings")]
     public sealed class ExcelExportCompleteArgsGridInstanceColumnChooserSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.editSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.editSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.editSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.editSettings")]
     public sealed class ExcelExportCompleteArgsGridInstanceEditSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.filterSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.filterSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.filterSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.filterSettings")]
     public sealed class ExcelExportCompleteArgsGridInstanceFilterSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.groupSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.groupSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.groupSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.groupSettings")]
     public sealed class ExcelExportCompleteArgsGridInstanceGroupSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.infiniteScrollSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.infiniteScrollSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.infiniteScrollSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.infiniteScrollSettings")]
     public sealed class ExcelExportCompleteArgsGridInstanceInfiniteScrollSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.loadingIndicator.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.loadingIndicator")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.loadingIndicator.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.loadingIndicator")]
     public sealed class ExcelExportCompleteArgsGridInstanceLoadingIndicator : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.pageSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.pageSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.pageSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.pageSettings")]
     public sealed class ExcelExportCompleteArgsGridInstancePageSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.query.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.query")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.query.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.query")]
     public sealed class ExcelExportCompleteArgsGridInstanceQuery : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.searchSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.searchSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.searchSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.searchSettings")]
     public sealed class ExcelExportCompleteArgsGridInstanceSearchSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.selectionSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.selectionSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.selectionSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.selectionSettings")]
     public sealed class ExcelExportCompleteArgsGridInstanceSelectionSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.showHider.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.showHider")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.showHider.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.showHider")]
     public sealed class ExcelExportCompleteArgsGridInstanceShowHider : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.sortSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.sortSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.sortSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.sortSettings")]
     public sealed class ExcelExportCompleteArgsGridInstanceSortSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelExportCompleteArgs.gridInstance.textWrapSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelExportCompleteArgs.gridInstance.textWrapSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.textWrapSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.textWrapSettings")]
     public sealed class ExcelExportCompleteArgsGridInstanceTextWrapSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExcelHeaderQueryCellInfoEventArgs.gridCell.column.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExcelHeaderQueryCellInfoEventArgs.gridCell.column")]
+    /// <summary>What EJ2 passes or holds as Grid.ExcelHeaderQueryCellInfoEventArgs.gridCell.column.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelHeaderQueryCellInfoEventArgs.gridCell.column")]
     public sealed class ExcelHeaderQueryCellInfoEventArgsGridCellColumn : JsObject
     {
     }
@@ -9693,26 +9693,26 @@ public sealed class FusionGrid : FusionComponent
         public Property<FusionGridExcelBorderLineStyle> LineStyle => Property<FusionGridExcelBorderLineStyle>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as ExportDetailTemplateEventArgs.row.gridCells.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExportDetailTemplateEventArgs.row.gridCells")]
+    /// <summary>What EJ2 passes or holds as Grid.ExportDetailTemplateEventArgs.row.gridCells.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExportDetailTemplateEventArgs.row.gridCells")]
     public sealed class ExportDetailTemplateEventArgsRowGridCells : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExportDetailTemplateEventArgs.row.grouping.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExportDetailTemplateEventArgs.row.grouping")]
+    /// <summary>What EJ2 passes or holds as Grid.ExportDetailTemplateEventArgs.row.grouping.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExportDetailTemplateEventArgs.row.grouping")]
     public sealed class ExportDetailTemplateEventArgsRowGrouping : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExportDetailTemplateEventArgs.row.pdfGrid.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExportDetailTemplateEventArgs.row.pdfGrid")]
+    /// <summary>What EJ2 passes or holds as Grid.ExportDetailTemplateEventArgs.row.pdfGrid.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExportDetailTemplateEventArgs.row.pdfGrid")]
     public sealed class ExportDetailTemplateEventArgsRowPdfGrid : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as ExportDetailTemplateEventArgs.row.rowStyle.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExportDetailTemplateEventArgs.row.rowStyle")]
+    /// <summary>What EJ2 passes or holds as Grid.ExportDetailTemplateEventArgs.row.rowStyle.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExportDetailTemplateEventArgs.row.rowStyle")]
     public sealed class ExportDetailTemplateEventArgsRowRowStyle : JsObject
     {
     }
@@ -9728,8 +9728,8 @@ public sealed class FusionGrid : FusionComponent
         public Property<int> Index => Property<int>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as ExportGroupCaptionEventArgs.data.aggregates.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExportGroupCaptionEventArgs.data.aggregates")]
+    /// <summary>What EJ2 passes or holds as Grid.ExportGroupCaptionEventArgs.data.aggregates.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.ExportGroupCaptionEventArgs.data.aggregates")]
     public sealed class ExportGroupCaptionEventArgsDataAggregates : JsObject
     {
     }
@@ -9757,98 +9757,98 @@ public sealed class FusionGrid : FusionComponent
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.columnChooserSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance.columnChooserSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.columnChooserSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.columnChooserSettings")]
     public sealed class PdfExportCompleteArgsGridInstanceColumnChooserSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.editSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance.editSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.editSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.editSettings")]
     public sealed class PdfExportCompleteArgsGridInstanceEditSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.filterSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance.filterSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.filterSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.filterSettings")]
     public sealed class PdfExportCompleteArgsGridInstanceFilterSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.groupSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance.groupSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.groupSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.groupSettings")]
     public sealed class PdfExportCompleteArgsGridInstanceGroupSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.infiniteScrollSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance.infiniteScrollSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.infiniteScrollSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.infiniteScrollSettings")]
     public sealed class PdfExportCompleteArgsGridInstanceInfiniteScrollSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.loadingIndicator.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance.loadingIndicator")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.loadingIndicator.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.loadingIndicator")]
     public sealed class PdfExportCompleteArgsGridInstanceLoadingIndicator : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.pageSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance.pageSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.pageSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.pageSettings")]
     public sealed class PdfExportCompleteArgsGridInstancePageSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.query.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance.query")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.query.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.query")]
     public sealed class PdfExportCompleteArgsGridInstanceQuery : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.searchSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance.searchSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.searchSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.searchSettings")]
     public sealed class PdfExportCompleteArgsGridInstanceSearchSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.selectionSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance.selectionSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.selectionSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.selectionSettings")]
     public sealed class PdfExportCompleteArgsGridInstanceSelectionSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.showHider.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance.showHider")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.showHider.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.showHider")]
     public sealed class PdfExportCompleteArgsGridInstanceShowHider : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.sortSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance.sortSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.sortSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.sortSettings")]
     public sealed class PdfExportCompleteArgsGridInstanceSortSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfExportCompleteArgs.gridInstance.textWrapSettings.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfExportCompleteArgs.gridInstance.textWrapSettings")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.textWrapSettings.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.textWrapSettings")]
     public sealed class PdfExportCompleteArgsGridInstanceTextWrapSettings : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfHeaderQueryCellInfoEventArgs.cell.cellStyle.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfHeaderQueryCellInfoEventArgs.cell.cellStyle")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfHeaderQueryCellInfoEventArgs.cell.cellStyle.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfHeaderQueryCellInfoEventArgs.cell.cellStyle")]
     public sealed class PdfHeaderQueryCellInfoEventArgsCellCellStyle : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfHeaderQueryCellInfoEventArgs.cell.gridRow.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfHeaderQueryCellInfoEventArgs.cell.gridRow")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfHeaderQueryCellInfoEventArgs.cell.gridRow.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfHeaderQueryCellInfoEventArgs.cell.gridRow")]
     public sealed class PdfHeaderQueryCellInfoEventArgsCellGridRow : JsObject
     {
     }
 
-    /// <summary>What EJ2 passes or holds as PdfHeaderQueryCellInfoEventArgs.gridCell.column.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PdfHeaderQueryCellInfoEventArgs.gridCell.column")]
+    /// <summary>What EJ2 passes or holds as Grid.PdfHeaderQueryCellInfoEventArgs.gridCell.column.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfHeaderQueryCellInfoEventArgs.gridCell.column")]
     public sealed class PdfHeaderQueryCellInfoEventArgsGridCellColumn : JsObject
     {
     }

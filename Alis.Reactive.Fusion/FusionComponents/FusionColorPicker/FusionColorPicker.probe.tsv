@@ -28,15 +28,15 @@ member	@syncfusion/ej2-inputs	PaletteTileEventArgs	name	property	false	false	fal
 member	@syncfusion/ej2-inputs	PaletteTileEventArgs	presetName	property	false	false	false	string
 member	@syncfusion/ej2-inputs	PaletteTileEventArgs	value	property	false	false	false	string
 member	@syncfusion/ej2-inputs	ColorPickerEventArgs	currentValue	property	false	false	false	object
-type	@syncfusion/ej2-inputs	ColorPickerEventArgs.currentValue
-member	@syncfusion/ej2-inputs	ColorPickerEventArgs.currentValue	hex	property	false	false	false	string
-member	@syncfusion/ej2-inputs	ColorPickerEventArgs.currentValue	rgba	property	false	false	false	string
+type	@syncfusion/ej2-inputs	ColorPicker.ColorPickerEventArgs.currentValue
+member	@syncfusion/ej2-inputs	ColorPicker.ColorPickerEventArgs.currentValue	hex	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ColorPicker.ColorPickerEventArgs.currentValue	rgba	property	false	false	false	string
 member	@syncfusion/ej2-inputs	ColorPickerEventArgs	event	property	false	false	false	event:PointerEvent
 member	@syncfusion/ej2-inputs	ColorPickerEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	ColorPickerEventArgs	previousValue	property	false	false	false	object
-type	@syncfusion/ej2-inputs	ColorPickerEventArgs.previousValue
-member	@syncfusion/ej2-inputs	ColorPickerEventArgs.previousValue	hex	property	false	false	false	string
-member	@syncfusion/ej2-inputs	ColorPickerEventArgs.previousValue	rgba	property	false	false	false	string
+type	@syncfusion/ej2-inputs	ColorPicker.ColorPickerEventArgs.previousValue
+member	@syncfusion/ej2-inputs	ColorPicker.ColorPickerEventArgs.previousValue	hex	property	false	false	false	string
+member	@syncfusion/ej2-inputs	ColorPicker.ColorPickerEventArgs.previousValue	rgba	property	false	false	false	string
 member	@syncfusion/ej2-inputs	ColorPickerEventArgs	value	property	true	false	false	string
 member	@syncfusion/ej2-inputs	OpenEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-inputs	OpenEventArgs	name	property	false	false	false	string

@@ -55,3 +55,11 @@ test("over every slice's model each type and parameter is named by an identifier
   }
   assert.deepEqual(found, []);
 });
+
+test("no two slices' records describe one type, so the analyzers read each slice's own", () => {
+  const holders = new Map<string, string[]>();
+  for (const folder of scripted) {
+    for (const type of readRecord(readFileSync(path.join(components, folder, folder + ".probe.tsv"), "utf8")).types) holders.set(type, [...(holders.get(type) ?? []), folder]);
+  }
+  assert.deepEqual([...holders].filter(([, held]) => held.length > 1).map(([type, held]) => type + " in " + held.join(", ")), []);
+});
