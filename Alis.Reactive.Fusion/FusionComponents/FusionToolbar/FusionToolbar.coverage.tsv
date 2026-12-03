@@ -84,6 +84,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>
@@ -101,6 +103,8 @@ ElementObject	clientWidth	door	ReadOnly<double>
 ElementObject	getAttribute	door	1 overload
 ElementObject	hasAttribute	door	1 overload
 ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
 ElementObject	scrollHeight	door	ReadOnly<double>
 ElementObject	scrollLeft	door	Property<double>
 ElementObject	scrollTop	door	Property<double>
@@ -111,7 +115,7 @@ ItemModel	align	door	Property<FusionToolbarItemAlign>
 ItemModel	click	door	Event<ClickEventArgs>
 ItemModel	cssClass	door	Property<string>
 ItemModel	disabled	door	Property<bool>
-ItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
 ItemModel	id	door	Property<string>
 ItemModel	overflow	door	Property<FusionToolbarOverflowOption>
 ItemModel	prefixIcon	door	Property<string>
@@ -176,3 +180,6 @@ KeyboardEventArgs	timeStamp	door	ReadOnly<double>
 KeyboardEventArgs	type	door	ReadOnly<string>
 KeyboardEventArgs	view	skip	holds other Window
 KeyboardEventArgs	which	skip	@deprecated
+FusionToolbar	element	door	ReadOnly<HTEle>
+KeyDownEventArgs	currentItem	door	ReadOnly<HTEle?>
+KeyDownEventArgs	nextItem	door	ReadOnly<HTEle?>

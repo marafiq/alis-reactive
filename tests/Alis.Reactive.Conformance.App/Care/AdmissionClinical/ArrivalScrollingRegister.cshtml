@@ -32,9 +32,9 @@
         .Reactive(picker => picker.Open, (opening, pipeline) =>
         {
             var calendar = opening.Popup;
-            calendar.ActionOnScroll.Set(Model.Alternate ? FusionDatePickerScroll.Reposition : FusionDatePickerScroll.Hide);
+            calendar.ActionOnScroll.Set(Model.Alternate ? FusionDatePickerActionOnScrollType.Reposition : FusionDatePickerActionOnScrollType.Hide);
             calendar.DataBind();
-            pipeline.When(calendar.ActionOnScroll.Eq(FusionDatePickerScroll.Reposition))
+            pipeline.When(calendar.ActionOnScroll.Eq(FusionDatePickerActionOnScrollType.Reposition))
                 .Then(pipeline => pipeline.Element("register-guidance").Text.Set("Keep reviewing the arrival date"))
                 .Else(pipeline => pipeline.Element("register-guidance").Text.Set("Finish the date before paging onward"));
         }))

@@ -20,7 +20,7 @@
         .FusionDatePicker(build => build.Format("yyyy-MM-dd").Width("60%"))
         .Reactive(picker => picker.Open, (opening, pipeline) =>
         {
-            var width = opening.Popup.Anchor.GetAttribute("style");
+            var width = opening.Popup.RelateToElement.GetAttribute("style");
             pipeline.When(width.Contains("100%"))
                 .Then(pipeline => pipeline.Element("print-instruction").Text.Set("Reserve the whole row"))
                 .ElseIf(width.Contains("180px"))
@@ -39,7 +39,7 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.WidthInPixels.Set(180);
+        date.WidthNumber.Set(180);
         date.DataBind();
         date.Show();
     }))

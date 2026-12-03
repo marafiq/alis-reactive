@@ -91,7 +91,7 @@ FusionGrid	columnDrop	door	Event<ColumnDragEventArgs>
 FusionGrid	columnMenuClick	door	Event<MenuEventArgs>
 FusionGrid	columnMenuClose	door	Event<ColumnMenuOpenEventArgs>
 FusionGrid	columnMenuItems	door	Property<IReadOnlyList<FusionGridColumnMenuItems>?>
-FusionGrid	columnMenuItems	door	LiveObjects<ColumnMenuItemModel>
+FusionGrid	columnMenuItems	door	WriteOnly<IReadOnlyList<FusionGridColumnMenuItemModel>?>
 FusionGrid	columnMenuModule	skip	a live object of a type EJ2 marks @hidden
 FusionGrid	columnMenuOpen	door	Event<ColumnMenuOpenEventArgs>
 FusionGrid	columnQueryMode	door	Property<FusionGridColumnQueryModeType>
@@ -106,7 +106,7 @@ FusionGrid	contentRowIndexes	skip	@hidden
 FusionGrid	contextMenuClick	door	Event<ContextMenuClickEventArgs>
 FusionGrid	contextMenuClose	door	Event<ContextMenuOpenEventArgs>
 FusionGrid	contextMenuItems	door	Property<IReadOnlyList<FusionGridContextMenuItems>?>
-FusionGrid	contextMenuItems	door	LiveObjects<ContextMenuItemModel>
+FusionGrid	contextMenuItems	door	WriteOnly<IReadOnlyList<FusionGridContextMenuItemModel>?>
 FusionGrid	contextMenuModule	door	LiveObject<ContextMenu>
 FusionGrid	contextMenuOpen	door	Event<ContextMenuOpenEventArgs>
 FusionGrid	copy	door	2 overloads
@@ -448,8 +448,8 @@ FusionGrid	rowRenderingMode	door	Property<FusionGridRowRenderingDirection>
 FusionGrid	rowSelected	door	Event<RowSelectEventArgs>
 FusionGrid	rowSelecting	door	Event<RowSelectingEventArgs>
 FusionGrid	rowTemplate	door	WriteOnly<string>
-RowTemplateArgs	propName	door	Argument
 RowTemplateArgs	data	door	Argument
+RowTemplateArgs	propName	door	Argument
 FusionGrid	rowTemplate	door	Callback<RowTemplateArgs, string>
 FusionGrid	sanitize	skip	@hidden
 FusionGrid	saveCell	door	1 overload
@@ -603,6 +603,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>
@@ -843,7 +845,7 @@ GridModel	columnDrop	door	Event<ColumnDragEventArgs>
 GridModel	columnMenuClick	door	Event<MenuEventArgs>
 GridModel	columnMenuClose	door	Event<ColumnMenuOpenEventArgs>
 GridModel	columnMenuItems	door	Property<IReadOnlyList<FusionGridColumnMenuItems>?>
-GridModel	columnMenuItems	door	LiveObjects<ColumnMenuItemModel>
+GridModel	columnMenuItems	door	WriteOnly<IReadOnlyList<FusionGridColumnMenuItemModel>?>
 GridModel	columnMenuOpen	door	Event<ColumnMenuOpenEventArgs>
 GridModel	columnQueryMode	door	Property<FusionGridColumnQueryModeType>
 GridModel	columnSelected	door	Event<ColumnSelectEventArgs>
@@ -853,7 +855,7 @@ GridModel	commandClick	door	Event<CommandClickEventArgs>
 GridModel	contextMenuClick	door	Event<ContextMenuClickEventArgs>
 GridModel	contextMenuClose	door	Event<ContextMenuOpenEventArgs>
 GridModel	contextMenuItems	door	Property<IReadOnlyList<FusionGridContextMenuItems>?>
-GridModel	contextMenuItems	door	LiveObjects<ContextMenuItemModel>
+GridModel	contextMenuItems	door	WriteOnly<IReadOnlyList<FusionGridContextMenuItemModel>?>
 GridModel	contextMenuOpen	door	Event<ContextMenuOpenEventArgs>
 GridModel	created	skip	its payload has no type and the probe saw none
 GridModel	cssClass	door	Property<string>
@@ -1013,14 +1015,6 @@ ColumnMenuOpenEventArgs	name	door	Property<string>
 ColumnMenuOpenEventArgs	parentItem	door	LiveObject<MenuItemModel>
 ColumnMenuOpenEventArgs	showSubMenuOn	door	Property<FusionGridMenuOpenType>
 ColumnMenuOpenEventArgs	top	door	Property<double>
-ColumnMenuItemModel	hide	door	Property<bool>
-ColumnMenuItemModel	htmlAttributes	skip	holds other Record
-ColumnMenuItemModel	iconCss	door	Property<string?>
-ColumnMenuItemModel	id	door	Property<string>
-ColumnMenuItemModel	items	door	LiveObjects<MenuItemModel>
-ColumnMenuItemModel	separator	door	Property<bool>
-ColumnMenuItemModel	text	door	Property<string>
-ColumnMenuItemModel	url	door	Property<string>
 ColumnSelectEventArgs	cancel	door	Property<bool>
 ColumnSelectEventArgs	column	door	LiveObject<Column>
 ColumnSelectEventArgs	columnIndex	door	Property<int>
@@ -1069,14 +1063,6 @@ ContextMenuOpenEventArgs	parentItem	door	LiveObject<MenuItemModel>
 ContextMenuOpenEventArgs	rowInfo	door	LiveObject<RowInfo>
 ContextMenuOpenEventArgs	showSubMenuOn	door	Property<FusionGridMenuOpenType>
 ContextMenuOpenEventArgs	top	door	Property<double>
-ContextMenuItemModel	htmlAttributes	skip	holds other Record
-ContextMenuItemModel	iconCss	door	Property<string?>
-ContextMenuItemModel	id	door	Property<string>
-ContextMenuItemModel	items	door	LiveObjects<MenuItemModel>
-ContextMenuItemModel	separator	door	Property<bool>
-ContextMenuItemModel	target	door	Property<string>
-ContextMenuItemModel	text	door	Property<string>
-ContextMenuItemModel	url	door	Property<string>
 ContextMenu	addEventListener	skip	@hidden
 ContextMenu	cell	door	LiveObject<HTMLTableCellElement>
 ContextMenu	chartList	door	Property<IReadOnlyList<string>>
@@ -1090,7 +1076,7 @@ ContextMenu	isOpen	door	Property<bool>
 ContextMenu	removeEventListener	skip	@hidden
 ContextMenu	row	door	LiveObject<HTMLTableRowElement>
 Workbook	cellStyles	skip	holds other Map
-Workbook	csvLineSeparator	door	Property<string>
+Workbook	csvLineSeparator	door	Property<FusionGridCsvLineSeparator>
 Workbook	csvQualifier	door	Property<string>
 Workbook	isLeapYear	door	1 overload
 Workbook	mergedCellsStyle	skip	holds other Map
@@ -1102,7 +1088,7 @@ ActionArgs	fromColumnUid	door	Property<IReadOnlyList<string>>
 ActionArgs	fromIndex	door	Property<int>
 ActionArgs	isMultipleReorder	door	Property<bool>
 ActionArgs	rHeight	door	Property<double>
-ActionArgs	requestType	door	Property<string>
+ActionArgs	requestType	door	Property<FusionGridAction>
 ActionArgs	startColumnIndex	door	Property<int>
 ActionArgs	toColumnUid	door	Property<string>
 ActionArgs	toIndex	door	Property<int>
@@ -1165,6 +1151,8 @@ HTMLTableRowElement	getAttribute	door	1 overload
 HTMLTableRowElement	hasAttribute	door	1 overload
 HTMLTableRowElement	id	door	Property<string>
 HTMLTableRowElement	innerText	door	Property<string>
+HTMLTableRowElement	nodeName	door	ReadOnly<string>
+HTMLTableRowElement	nodeType	door	ReadOnly<double>
 HTMLTableRowElement	offsetHeight	door	ReadOnly<double>
 HTMLTableRowElement	offsetLeft	door	ReadOnly<double>
 HTMLTableRowElement	offsetTop	door	ReadOnly<double>
@@ -1339,6 +1327,8 @@ ElementObject	clientWidth	door	ReadOnly<double>
 ElementObject	getAttribute	door	1 overload
 ElementObject	hasAttribute	door	1 overload
 ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
 ElementObject	scrollHeight	door	ReadOnly<double>
 ElementObject	scrollLeft	door	Property<double>
 ElementObject	scrollTop	door	Property<double>
@@ -1504,7 +1494,7 @@ KeyboardEvents	ignoreCollectionWatch	door	Property<bool>
 KeyboardEvents	isDestroyed	door	Property<bool>
 KeyboardEvents	isServerRendered	door	Property<bool>
 KeyboardEvents	keyAction	door	Event<KeyboardEventArgs>
-KeyboardEvents	keyConfigs	skip	untyped (any or Object), not observed by the probe
+KeyboardEvents	keyConfigs	door	Property<IReadOnlyDictionary<string, string>?>
 KeyboardEvents	removeEventListener	skip	parameter handler has no usable type
 KeyboardEvents	serverDataBind	door	1 overload
 LazyLoadArgs	cancel	door	Property<bool>
@@ -1723,11 +1713,6 @@ RowSelectingEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
 RowSelectingEventArgs	target	door	LiveObject<ElementObject>
 RowSelectingEventArgs	name	door	Property<string>
 RowSelectingEventArgs	prevRow	skip	the probe saw null
-RowTemplateArgs	age	door	Property<double>
-RowTemplateArgs	id	door	Property<double>
-RowTemplateArgs	index	door	Property<int>
-RowTemplateArgs	name	door	Property<string>
-RowTemplateArgs	ward	door	Property<string>
 Scroll	addEventListener	skip	@hidden
 Scroll	addStickyListener	skip	@hidden
 Scroll	destroy	skip	@hidden
@@ -1813,7 +1798,6 @@ SelectionSettingsModel	enableToggle	door	Property<bool>
 SelectionSettingsModel	mode	door	Property<FusionGridSelectionMode>
 SelectionSettingsModel	persistSelection	door	Property<bool>
 SelectionSettingsModel	type	door	Property<FusionGridSelectionType>
-ExportHeaders	headers	skip	untyped (any or Object), not observed by the probe
 ShowHide	addEventListener	door	1 overload
 ShowHide	hide	door	1 overload
 ShowHide	removeEventListener	skip	@hidden
@@ -1903,6 +1887,8 @@ HTMLElement	getAttribute	door	1 overload
 HTMLElement	hasAttribute	door	1 overload
 HTMLElement	id	door	Property<string>
 HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
 HTMLElement	offsetHeight	door	ReadOnly<double>
 HTMLElement	offsetLeft	door	ReadOnly<double>
 HTMLElement	offsetTop	door	ReadOnly<double>
@@ -2286,7 +2272,7 @@ EventObject	isTrusted	door	ReadOnly<bool>
 EventObject	preventDefault	door	1 overload
 EventObject	stopPropagation	door	1 overload
 EventObject	type	door	ReadOnly<string>
-MenuItemModel	htmlAttributes	skip	holds other Record
+MenuItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
 MenuItemModel	iconCss	door	Property<string?>
 MenuItemModel	id	door	Property<string>
 MenuItemModel	items	door	LiveObjects<MenuItemModel>
@@ -2344,6 +2330,8 @@ HTMLTableCellElement	getAttribute	door	1 overload
 HTMLTableCellElement	hasAttribute	door	1 overload
 HTMLTableCellElement	id	door	Property<string>
 HTMLTableCellElement	innerText	door	Property<string>
+HTMLTableCellElement	nodeName	door	ReadOnly<string>
+HTMLTableCellElement	nodeType	door	ReadOnly<double>
 HTMLTableCellElement	offsetHeight	door	ReadOnly<double>
 HTMLTableCellElement	offsetLeft	door	ReadOnly<double>
 HTMLTableCellElement	offsetTop	door	ReadOnly<double>
@@ -2797,7 +2785,7 @@ ItemModel	align	door	Property<FusionGridItemAlign>
 ItemModel	click	door	Event<ClickEventArgs>
 ItemModel	cssClass	door	Property<string>
 ItemModel	disabled	door	Property<bool>
-ItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
 ItemModel	id	door	Property<string>
 ItemModel	overflow	door	Property<FusionGridOverflowOption>
 ItemModel	prefixIcon	door	Property<string>
@@ -2903,7 +2891,7 @@ CommandButtonOptions	enableHtmlSanitizer	door	Property<bool>
 CommandButtonOptions	enablePersistence	door	Property<bool>
 CommandButtonOptions	enableRtl	door	Property<bool>
 CommandButtonOptions	iconCss	door	Property<string>
-CommandButtonOptions	iconPosition	door	Property<string>
+CommandButtonOptions	iconPosition	door	Property<FusionGridIconPosition>
 CommandButtonOptions	isPrimary	door	Property<bool>
 CommandButtonOptions	isToggle	door	Property<bool>
 CommandButtonOptions	locale	door	Property<string>
@@ -2930,6 +2918,8 @@ HTMLUListElement	getAttribute	door	1 overload
 HTMLUListElement	hasAttribute	door	1 overload
 HTMLUListElement	id	door	Property<string>
 HTMLUListElement	innerText	door	Property<string>
+HTMLUListElement	nodeName	door	ReadOnly<string>
+HTMLUListElement	nodeType	door	ReadOnly<double>
 HTMLUListElement	offsetHeight	door	ReadOnly<double>
 HTMLUListElement	offsetLeft	door	ReadOnly<double>
 HTMLUListElement	offsetTop	door	ReadOnly<double>
@@ -2941,7 +2931,7 @@ HTMLUListElement	scrollWidth	door	ReadOnly<double>
 HTMLUListElement	tagName	door	ReadOnly<string>
 HTMLUListElement	textContent	door	Property<string>
 HTMLUListElement	title	door	Property<string>
-MenuItem	htmlAttributes	skip	holds other Record
+MenuItem	htmlAttributes	skip	untyped (any or Object), not observed by the probe
 MenuItem	iconCss	door	Property<string?>
 MenuItem	id	door	Property<string>
 MenuItem	items	door	LiveObjects<MenuItemModel>
@@ -3036,7 +3026,7 @@ ButtonModel	enableHtmlSanitizer	door	Property<bool>
 ButtonModel	enablePersistence	door	Property<bool>
 ButtonModel	enableRtl	door	Property<bool>
 ButtonModel	iconCss	door	Property<string>
-ButtonModel	iconPosition	door	Property<string>
+ButtonModel	iconPosition	door	Property<FusionGridIconPosition>
 ButtonModel	isPrimary	door	Property<bool>
 ButtonModel	isToggle	door	Property<bool>
 ButtonModel	locale	door	Property<string>
@@ -3073,3 +3063,104 @@ DetailTemplateCellStyle	pdfVerticalAlignment	door	Property<FusionGridPdfVAlign>
 DetailTemplateCellStyle	strikeThrough	door	Property<bool>
 DetailTemplateCellStyle	underline	door	Property<bool>
 DetailTemplateCellStyle	wrapText	door	Property<bool>
+FusionGrid	adaptiveDlgTarget	door	ReadOnly<HTEle>
+FusionGrid	element	door	ReadOnly<HTEle>
+BatchAddArgs	columnObject	door	ReadOnly<Column?>
+BatchAddArgs	row	door	ReadOnly<ElementObject?>
+BeforeAutoFillEventArgs	column	door	ReadOnly<Column?>
+BeforeBatchDeleteArgs	row	door	ReadOnly<ElementObject?>
+BeforeCustomFilterOpenEventArgs	target	door	ReadOnly<ElementObject?>
+ColumnChooserEventArgs	element	door	ReadOnly<ElementObject?>
+BeforePasteEventArgs	column	door	ReadOnly<Column?>
+PrintEventArgs	element	door	ReadOnly<ElementObject?>
+BeginEditArgs	row	door	ReadOnly<ElementObject?>
+CellEditArgs	cell	door	ReadOnly<ElementObject?>
+CellEditArgs	column	door	ReadOnly<Column?>
+CellEditArgs	columnObject	door	ReadOnly<Column?>
+CellEditArgs	row	door	ReadOnly<ElementObject?>
+CellSaveArgs	cell	door	ReadOnly<ElementObject?>
+CellSaveArgs	column	door	ReadOnly<Column?>
+CellSaveArgs	columnObject	door	ReadOnly<Column?>
+CellSelectEventArgs	currentCell	door	ReadOnly<ElementObject>
+CellSelectEventArgs	previousRowCell	door	ReadOnly<ElementObject?>
+CellSelectingEventArgs	currentCell	door	ReadOnly<ElementObject>
+CellSelectingEventArgs	previousRowCell	door	ReadOnly<ElementObject?>
+CheckBoxChangeEventArgs	target	door	ReadOnly<ElementObject?>
+ColumnDeselectEventArgs	column	door	ReadOnly<Column?>
+ColumnDeselectEventArgs	headerCell	door	ReadOnly<ElementObject?>
+ColumnDeselectEventArgs	target	door	ReadOnly<ElementObject?>
+ColumnDragEventArgs	column	door	ReadOnly<Column?>
+ColumnDragEventArgs	target	door	ReadOnly<ElementObject?>
+MenuEventArgs	element	door	ReadOnly<HTEle>
+MenuEventArgs	event	door	ReadOnly<EventObject?>
+ColumnMenuOpenEventArgs	column	door	ReadOnly<Column?>
+ColumnMenuOpenEventArgs	element	door	ReadOnly<HTEle>
+ColumnMenuOpenEventArgs	event	door	ReadOnly<EventObject>
+ColumnSelectEventArgs	column	door	ReadOnly<Column?>
+ColumnSelectEventArgs	headerCell	door	ReadOnly<ElementObject?>
+ColumnSelectEventArgs	target	door	ReadOnly<ElementObject?>
+ColumnSelectingEventArgs	column	door	ReadOnly<Column?>
+ColumnSelectingEventArgs	headerCell	door	ReadOnly<ElementObject?>
+ColumnSelectingEventArgs	target	door	ReadOnly<ElementObject?>
+CommandClickEventArgs	target	door	ReadOnly<HTEle?>
+ContextMenuClickEventArgs	column	door	ReadOnly<Column?>
+ContextMenuClickEventArgs	element	door	ReadOnly<HTEle>
+ContextMenuClickEventArgs	event	door	ReadOnly<EventObject?>
+ContextMenuOpenEventArgs	column	door	ReadOnly<Column?>
+ContextMenuOpenEventArgs	element	door	ReadOnly<HTEle>
+ContextMenuOpenEventArgs	event	door	ReadOnly<EventObject>
+ContextMenu	row	door	ReadOnly<HTMLTableRowElement>
+DetailExpandCollapseArgs	detailRow	door	ReadOnly<ElementObject?>
+DetailExpandCollapseArgs	parentRow	door	ReadOnly<ElementObject?>
+DetailDataBoundEventArgs	detailElement	door	ReadOnly<ElementObject?>
+ExcelQueryCellInfoEventArgs	column	door	ReadOnly<Column>
+HeaderCellInfoEventArgs	node	door	ReadOnly<ElementObject?>
+KeyboardEvents	element	door	ReadOnly<HTEle>
+LazyLoadArgs	captionRowElement	door	ReadOnly<HTMLTableRowElement?>
+PdfQueryCellInfoEventArgs	column	door	ReadOnly<Column?>
+QueryCellInfoEventArgs	cell	door	ReadOnly<ElementObject?>
+QueryCellInfoEventArgs	column	door	ReadOnly<Column?>
+RecordClickEventArgs	cell	door	ReadOnly<ElementObject?>
+RecordClickEventArgs	column	door	ReadOnly<Column?>
+RecordClickEventArgs	event	door	ReadOnly<EventObject?>
+RecordClickEventArgs	row	door	ReadOnly<ElementObject?>
+RecordClickEventArgs	target	door	ReadOnly<ElementObject?>
+RecordDoubleClickEventArgs	cell	door	ReadOnly<ElementObject?>
+RecordDoubleClickEventArgs	column	door	ReadOnly<Column?>
+RecordDoubleClickEventArgs	event	door	ReadOnly<EventObject?>
+RecordDoubleClickEventArgs	row	door	ReadOnly<ElementObject?>
+RecordDoubleClickEventArgs	target	door	ReadOnly<ElementObject?>
+ResizeArgs	column	door	ReadOnly<Column?>
+RowDataBoundEventArgs	row	door	ReadOnly<ElementObject?>
+RowDeselectEventArgs	row	door	ReadOnly<ElementObject?>
+RowDeselectEventArgs	target	door	ReadOnly<ElementObject?>
+RowDeselectingEventArgs	row	door	ReadOnly<ElementObject?>
+RowDeselectingEventArgs	target	door	ReadOnly<ElementObject?>
+RowDragEventArgs	target	door	ReadOnly<ElementObject?>
+RowSelectEventArgs	previousRow	door	ReadOnly<ElementObject?>
+RowSelectEventArgs	row	door	ReadOnly<ElementObject?>
+RowSelectEventArgs	target	door	ReadOnly<ElementObject?>
+RowSelectingEventArgs	previousRow	door	ReadOnly<ElementObject?>
+RowSelectingEventArgs	row	door	ReadOnly<ElementObject?>
+RowSelectingEventArgs	target	door	ReadOnly<ElementObject?>
+ClickEventArgs	originalEvent	door	ReadOnly<EventObject>
+Dialog	element	door	ReadOnly<HTEle>
+Dialog	target	door	ReadOnly<HTEle?>
+RowInfo	cell	door	ReadOnly<ElementObject?>
+RowInfo	row	door	ReadOnly<ElementObject?>
+KeyboardEventArgs	currentTarget	door	ReadOnly<EventTarget?>
+KeyboardEventArgs	target	door	ReadOnly<EventTarget?>
+NavigationsToolbar	element	door	ReadOnly<HTEle>
+BeforeCloseEventArgs	container	door	ReadOnly<HTEle>
+BeforeCloseEventArgs	element	door	ReadOnly<ElementObject>
+BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
+BeforeCloseEventArgs	target	door	ReadOnly<HTEle?>
+BeforeOpenEventArgs	container	door	ReadOnly<HTEle>
+BeforeOpenEventArgs	element	door	ReadOnly<ElementObject>
+BeforeOpenEventArgs	target	door	ReadOnly<HTEle?>
+BeforeOpenCloseMenuEventArgs	element	door	ReadOnly<HTEle>
+BeforeOpenCloseMenuEventArgs	event	door	ReadOnly<EventObject>
+OpenCloseMenuEventArgs	element	door	ReadOnly<HTEle>
+DialogModel	target	door	ReadOnly<HTEle?>
+KeyDownEventArgs	currentItem	door	ReadOnly<HTEle?>
+KeyDownEventArgs	nextItem	door	ReadOnly<HTEle?>

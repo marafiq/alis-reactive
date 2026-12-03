@@ -98,16 +98,16 @@
             var rows = Model.Directory.ToArray();
             filtering.PreventDefaultAction.Set(true);
             pipeline.When(filtering.Text.Eq("d"))
-                .Then(pipeline => filtering.UpdateData<RoundWard>(rows, queries.FirstStop))
+                .Then(pipeline => filtering.UpdateData<RoundWard>(rows, queries.FirstStop.OrNull()))
                 .ElseIf(filtering.Text.Eq("n"))
-                .Then(pipeline => filtering.UpdateData<RoundWard>(rows, queries.LastStop))
+                .Then(pipeline => filtering.UpdateData<RoundWard>(rows, queries.LastStop.OrNull()))
                 .ElseIf(filtering.Text.Eq("h"))
-                .Then(pipeline => filtering.UpdateData<RoundWard>(rows, queries.LastStop, nightResults))
+                .Then(pipeline => filtering.UpdateData<RoundWard>(rows, queries.LastStop.OrNull(), nightResults))
                 .ElseIf(filtering.Text.Eq("r"))
                 .Then(pipeline => catalogue.Filter<RoundWard>(Model.Night.ToArray()))
                 .ElseIf(filtering.Text.Eq("s"))
-                .Then(pipeline => catalogue.Filter<RoundWard>(rows, queries.FirstStop))
-                .Else(pipeline => catalogue.Filter<RoundWard>(rows, queries.LastStop, nightResults));
+                .Then(pipeline => catalogue.Filter<RoundWard>(rows, queries.FirstStop.OrNull()))
+                .Else(pipeline => catalogue.Filter<RoundWard>(rows, queries.LastStop.OrNull(), nightResults));
         }))
 </fieldset>
 <fieldset>

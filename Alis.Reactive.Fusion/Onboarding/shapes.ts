@@ -1,13 +1,14 @@
 import type { Context } from "./context.ts";
-import { INTEGERS, ROWS, SHARED } from "./ej2.ts";
+import { FIELD_MODELS, INTEGERS, ROWS, SHARED } from "./ej2.ts";
 import { enumOf, enumOfType, type Naming } from "./enums.ts";
 import { named, sameType, type Branch, type CsType } from "./ir.ts";
-import { membersOf, type ContractTable, type TableHold } from "./table.ts";
+import { documentedOf, holdsOf, membersOf, type ContractTable, type TableHold } from "./table.ts";
 
 export type Part =
   | { readonly kind: "self" | "weak" | "promise" | "template" | "shared"; readonly items: boolean }
   | { readonly kind: "function" | "enum" | "element" | "domevent" | "object"; readonly ref: string; readonly items: boolean }
   | { readonly kind: "scalar"; readonly text: "string" | "number" | "boolean" | "Date"; readonly items: boolean }
+  | { readonly kind: "map"; readonly text: "string" | "number" | "boolean"; readonly items: boolean }
   | { readonly kind: "literal" | "other"; readonly text: string; readonly items: boolean };
 
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -15,6 +16,7 @@ const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const digits = "0123456789";
 const domTypes: ReadonlySet<string> = new Set(["Element", "SVGElement", "Node", "EventTarget", "ShadowRoot", "DocumentFragment"]);
 const weakTexts: ReadonlySet<string> = new Set(["any", "unknown", "Object", "object", "{}", "{ [key: string]: Object; }", "{ [key: string]: any; }", "{ [key: string]: unknown; }"]);
+const widening: ReadonlySet<string> = new Set(["string", "null", "undefined"]);
 const weakLists: ReadonlySet<string> = new Set(["{ [key: string]: Object; }[]", "{ [key: string]: any; }[]", "{ [key: string]: unknown; }[]"]);
 const integerWords = ["Index", "Indexes", "Count"];
 const listEnding = "[]";
@@ -87,15 +89,18 @@ function declared(table: ContractTable, hold: TableHold, rootId: string): Part |
   if (module.startsWith("lib.")) {
     if (name === "Date") return { kind: "scalar", text: "Date", items };
     if (name === "Promise" || name === "PromiseLike") return { kind: "promise", items };
-    if (name === "Object" || name === "{}") return { kind: "weak", items };
+    if (name === "Object" || name === "{}" || name === "Record") return { kind: "weak", items };
     if (name === "Function") return { kind: "template", items };
     if (isDom(name)) return { kind: "element", ref: hold.ref, items };
     if (isDomEvent(name)) return { kind: "domevent", ref: hold.ref, items };
     return { kind: "other", text: name, items };
   }
   if (name === "{}") {
-    const indexOnly = (table.members.get(hold.ref) ?? []).every((member) => member.name === "[index]");
-    return indexOnly ? { kind: "weak", items } : { kind: "other", text: "an object type EJ2 does not name, which the vendor contract cannot hold", items };
+    const indexed = table.members.get(hold.ref) ?? [];
+    if (!indexed.every((member) => member.name === "[index]")) return { kind: "other", text: "an object type EJ2 does not name, which the vendor contract cannot hold", items };
+    const values = indexed.flatMap((member) => holdsOf(table, member.id, "read")).map((value) => part(table, value, rootId));
+    const [value] = values;
+    return values.length === 1 && value?.kind === "scalar" && value.text !== "Date" && !value.items ? { kind: "map", text: value.text, items } : { kind: "weak", items };
   }
   if (type !== undefined && SHARED.has(type.module + "|" + name)) return { kind: "shared", items };
   if (type?.kind === "enum") return { kind: "enum", ref: hold.ref, items };
@@ -187,9 +192,17 @@ export function branches(context: Context, parts: readonly Part[], name: string,
       case "enum":
         add({ kind: p.items ? "values" : "value", type: list(enumOfType(context, p.ref), p.items) });
         break;
-      case "object":
-        add({ kind: p.items ? "objects" : "object", ref: p.ref, domEvent: false });
+      case "object": {
+        const type = context.table.types.get(p.ref);
+        if (ROWS.has(name) && type !== undefined && FIELD_MODELS.has(type.module + "|" + type.bare)) add(p.items ? { kind: "rows", type: list(named("TRow"), true) } : { kind: "row", type: named("TRow") });
+        else add({ kind: p.items ? "objects" : "object", ref: p.ref, domEvent: false });
         break;
+      }
+      case "map": {
+        const scalar = p.text === "string" ? "string" : p.text === "boolean" ? "bool" : "double";
+        add({ kind: p.items ? "values" : "value", type: list(named("IReadOnlyDictionary", [named("string"), named(scalar)]), p.items) });
+        break;
+      }
       case "element":
         add({ kind: p.items ? "elements" : "element", ref: p.ref });
         break;
@@ -214,6 +227,33 @@ export function branches(context: Context, parts: readonly Part[], name: string,
     }
   }
   return found;
+}
+
+export function widened(table: ContractTable, parts: readonly Part[], typeText: string, module: string): readonly Part[] {
+  const [only] = parts;
+  if (parts.length !== 1 || only?.kind !== "scalar" || only.text !== "string" || only.items) return parts;
+  const joined = typeText.split("|").map((text) => text.trim());
+  const named = joined.filter((text) => !widening.has(text));
+  if (!joined.includes("string") || named.length === 0) return parts;
+  if (named.length > 1 && named.every(quoted)) return named.map((text) => ({ kind: "literal", text: text.slice(1, -1), items: false }));
+  const [name = ""] = named;
+  if (named.length > 1 || !lettersOnly(name)) return parts;
+  const enums = [...table.types.values()].filter((type) => type.kind === "enum" && type.bare === name);
+  const [single] = enums;
+  const declaredEnum = enums.find((type) => type.module === module) ?? (enums.length === 1 ? single : undefined);
+  if (declaredEnum !== undefined) return [{ kind: "enum", ref: declaredEnum.id, items: false }];
+  const sets = new Set<string>();
+  for (const type of table.types.values()) {
+    if (type.module.startsWith("lib.")) continue;
+    for (const member of membersOf(table, type.id)) {
+      if (documentedOf(table, member.id).typeText !== name) continue;
+      const held = holdsOf(table, member.id, "read").filter((hold) => hold.kind !== "null" && hold.kind !== "undefined");
+      const literals = held.flatMap((hold) => (hold.kind === "other" && quoted(hold.text) ? [hold.text.slice(1, -1)] : []));
+      if (literals.length > 1 && literals.length === held.length) sets.add(literals.toSorted().join("|"));
+    }
+  }
+  const [values] = sets;
+  return sets.size === 1 && values !== undefined ? values.split("|").map((text) => ({ kind: "literal", text, items: false })) : parts;
 }
 
 export function isTemplate(parts: readonly Part[], name: string): boolean {

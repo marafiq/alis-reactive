@@ -14,7 +14,7 @@ export interface Probe {
 
 export type Gesture = (page: Page, probe: Probe) => Promise<unknown>;
 
-interface OwnPage {
+export interface OwnPage {
   readonly options?: Readonly<Record<string, unknown>>;
   readonly inject?: readonly string[];
   readonly act: Gesture;

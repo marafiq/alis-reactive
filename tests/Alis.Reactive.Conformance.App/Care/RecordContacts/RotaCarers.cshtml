@@ -24,6 +24,6 @@
             EndTime = new ScheduleFieldOptions { Name = shift.Field(s => s.Ends) },
         },
     }))
-    .Reactive(rota => rota.PopupOpen<CarerShift>(), (opened, pipeline) => pipeline.Element("shift-picked").Text.Set(opened.Data.Read(shift => shift.Carer))))
+    .Reactive(rota => rota.PopupOpen, (opened, pipeline) => pipeline.Element("shift-picked").Text.Set(opened.Data<CarerShift>().Read(shift => shift.Carer))))
 <p>Picked: <output id="shift-picked">-</output></p>
 @Html.RenderPlan(plan)

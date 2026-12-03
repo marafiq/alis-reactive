@@ -37,7 +37,7 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.FormatPattern.Set(new FusionDateFormatPattern { Skeleton = "full" });
+        date.FormatObject.Set(new FusionDatePickerFormatObject { Skeleton = "full" });
         date.DataBind();
     }))
 @(Html.NativeButton("restore-local-date", "Restore local date")

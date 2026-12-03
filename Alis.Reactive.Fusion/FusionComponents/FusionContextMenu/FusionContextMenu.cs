@@ -123,7 +123,7 @@ public sealed class FusionContextMenu : FusionComponent
     public Event<OpenCloseMenuEventArgs> OnOpen => Event<OpenCloseMenuEventArgs>();
 
     /// <summary>This method is used to open the ContextMenu in specified position.</summary>
-    public void Open(Arg<double> top, Arg<double> left, TypedSource<HTEle> target) => Method([top, left, (Arg<HTEle>)target]);
+    public void Open(Arg<double> top, Arg<double> left, TypedSource<HTEle?> target) => Method([top, left, (Arg<HTEle?>)target]);
 
     /// <summary>This method is used to open the ContextMenu in specified position.</summary>
     public void Open(Arg<double> top, Arg<double> left) => Method([top, left]);
@@ -208,6 +208,9 @@ public sealed class FusionContextMenu : FusionComponent
 
         /// <summary>Mirrors EJ2's top.</summary>
         public Property<double> Top => Property<double>(optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
     }
 
     /// <summary>Interface for before item render/select event.</summary>
@@ -225,6 +228,9 @@ public sealed class FusionContextMenu : FusionComponent
 
         /// <summary>Specifies name of the event.</summary>
         public Property<string> Name => Property<string>(optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
     }
 
     /// <summary>The HTMLUListElement interface provides special properties (beyond those defined on the regular HTMLElement interface it also has available to it by inheritance) for manipulating unordered list ( ) elements.</summary>
@@ -260,6 +266,12 @@ public sealed class FusionContextMenu : FusionComponent
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
@@ -340,6 +352,12 @@ public sealed class FusionContextMenu : FusionComponent
         /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
         public Property<string> Id => Property<string>();
 
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
+
         /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
         public ReadOnly<double> ScrollHeight => ReadOnly<double>();
 
@@ -392,6 +410,12 @@ public sealed class FusionContextMenu : FusionComponent
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
@@ -485,6 +509,9 @@ public sealed class FusionContextMenu : FusionComponent
 
         /// <summary>Mirrors EJ2's parentItem.</summary>
         public MenuItemModel ParentItem => LiveObject<MenuItemModel>(nullable: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
     }
 
     /// <summary>The Event interface represents an event which takes place on an EventTarget.</summary>

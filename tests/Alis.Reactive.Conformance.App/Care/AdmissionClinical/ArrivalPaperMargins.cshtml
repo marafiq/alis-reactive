@@ -32,16 +32,16 @@
         .Reactive(picker => picker.Open, (opening, pipeline) =>
         {
             var panel = opening.Popup;
-            panel.Position.LeftInPixels.Set(-36);
-            panel.Position.TopInPixels.Set(-24);
-            panel.Collision.Horizontal.Set(Model.UseVerticalPaperMargin ? FusionDatePickerCollision.None : FusionDatePickerCollision.Fit);
-            panel.Collision.Vertical.Set(Model.UseVerticalPaperMargin ? FusionDatePickerCollision.Fit : FusionDatePickerCollision.None);
-            panel.WidthInPixels.Set(320);
-            panel.HeightInPixels.Set(300);
+            panel.Position.XNumber.Set(-36);
+            panel.Position.YNumber.Set(-24);
+            panel.Collision.X.Set(Model.UseVerticalPaperMargin ? FusionDatePickerCollisionType.None : FusionDatePickerCollisionType.Fit);
+            panel.Collision.Y.Set(Model.UseVerticalPaperMargin ? FusionDatePickerCollisionType.Fit : FusionDatePickerCollisionType.None);
+            panel.WidthNumber.Set(320);
+            panel.HeightNumber.Set(300);
             panel.DataBind();
-            pipeline.When(panel.Collision.Horizontal.Eq(FusionDatePickerCollision.Fit).And(panel.Collision.Vertical.Eq(FusionDatePickerCollision.None)))
+            pipeline.When(panel.Collision.X.Eq(FusionDatePickerCollisionType.Fit).And(panel.Collision.Y.Eq(FusionDatePickerCollisionType.None)))
                 .Then(pipeline => pipeline.Element("margin-advice").Text.Set("Leave the top margin for the transfer heading."))
-                .ElseIf(panel.Collision.Horizontal.Eq(FusionDatePickerCollision.None).And(panel.Collision.Vertical.Eq(FusionDatePickerCollision.Fit)))
+                .ElseIf(panel.Collision.X.Eq(FusionDatePickerCollisionType.None).And(panel.Collision.Y.Eq(FusionDatePickerCollisionType.Fit)))
                 .Then(pipeline => pipeline.Element("margin-advice").Text.Set("Leave the side margin for the registration marks."));
         }))
 </fieldset>

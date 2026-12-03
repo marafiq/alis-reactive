@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using Alis.Reactive.Declarations;
 using Alis.Reactive.ValuesAndSources;
@@ -127,6 +128,9 @@ public sealed class FusionToolbar : FusionComponent
     /// <summary>Specifies the width of the Toolbar in pixels/numbers/percentage.</summary>
     public WriteOnly<string> Width => WriteOnly<string>();
 
+    /// <summary>Mirrors EJ2's element.</summary>
+    public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+
     /// <summary>An interface that holds options to control before the toolbar create.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "BeforeCreateArgs")]
     public sealed class BeforeCreateArgs : JsObject
@@ -242,6 +246,12 @@ public sealed class FusionToolbar : FusionComponent
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
 
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
+
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
 
@@ -298,6 +308,12 @@ public sealed class FusionToolbar : FusionComponent
         /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
         public Property<string> Id => Property<string>();
 
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
+
         /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
         public ReadOnly<double> ScrollHeight => ReadOnly<double>();
 
@@ -332,6 +348,9 @@ public sealed class FusionToolbar : FusionComponent
 
         /// <summary>Specifies whether an item should be disabled or not.</summary>
         public Property<bool> Disabled => Property<bool>(optional: true);
+
+        /// <summary>Defines htmlAttributes used to add custom attributes to Toolbar command.</summary>
+        public Property<IReadOnlyDictionary<string, string>?> HtmlAttributes => Property<IReadOnlyDictionary<string, string>?>(optional: true);
 
         /// <summary>Specifies the unique ID to be used with button or input element of Toolbar items.</summary>
         public Property<string> Id => Property<string>(optional: true);
@@ -394,6 +413,12 @@ public sealed class FusionToolbar : FusionComponent
 
         /// <summary>Defines the keyboard event arguments.</summary>
         public KeyboardEventArgs OriginalEvent => LiveObject<KeyboardEventArgs>();
+
+        /// <summary>Defines the current Toolbar item.</summary>
+        public ReadOnly<HTEle?> CurrentItemSource => ReadOnly<HTEle?>(name: "currentItem", optional: true);
+
+        /// <summary>Defines the next Toolbar item.</summary>
+        public ReadOnly<HTEle?> NextItemSource => ReadOnly<HTEle?>(name: "nextItem", optional: true);
     }
 
     /// <summary>The EventTarget interface is implemented by objects that can receive events and may have listeners for them.</summary>

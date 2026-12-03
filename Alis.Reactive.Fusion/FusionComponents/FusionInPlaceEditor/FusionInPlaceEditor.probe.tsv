@@ -1,0 +1,72 @@
+probe	1
+observed	actionBegin
+argument	actionBegin	0	object	false
+observed	actionFailure
+argument	actionFailure	0	object	false
+observed	actionSuccess
+argument	actionSuccess	0	object	false
+observed	beforeSanitizeHtml
+argument	beforeSanitizeHtml	0	object	false
+observed	beginEdit
+argument	beginEdit	0	object	false
+observed	cancelClick
+argument	cancelClick	0	event:MouseEvent	false
+observed	change
+argument	change	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	endEdit
+argument	endEdit	0	object	false
+observed	submitClick
+argument	submitClick	0	event:MouseEvent	false
+observed	validating
+argument	validating	0	object	false
+observed	template
+argument	template	0	object	false
+argument	template	1	object	false
+argument	template	2	string	false
+member	@syncfusion/ej2-inplace-editor	ActionBeginEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-inplace-editor	InPlaceEditor.ActionBeginEventArgs.data
+member	@syncfusion/ej2-inplace-editor	InPlaceEditor.ActionBeginEventArgs.data	name	property	false	false	false	string
+member	@syncfusion/ej2-inplace-editor	InPlaceEditor.ActionBeginEventArgs.data	primaryKey	property	false	false	false	string
+member	@syncfusion/ej2-inplace-editor	InPlaceEditor.ActionBeginEventArgs.data	value	property	false	false	false	value
+member	@syncfusion/ej2-inplace-editor	ActionBeginEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inplace-editor	ActionEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-inplace-editor	InPlaceEditor.ActionEventArgs.data
+member	@syncfusion/ej2-inplace-editor	InPlaceEditor.ActionEventArgs.data	error	property	true	false	false	object
+type	@syncfusion/ej2-inplace-editor	InPlaceEditor.ActionEventArgs.data.error
+member	@syncfusion/ej2-inplace-editor	InPlaceEditor.ActionEventArgs.data	query	property	true	false	false	object
+type	@syncfusion/ej2-inplace-editor	InPlaceEditor.ActionEventArgs.data.query
+member	@syncfusion/ej2-inplace-editor	ActionEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inplace-editor	ActionEventArgs	value	property	false	false	false	value
+member	@syncfusion/ej2-inplace-editor	BeforeSanitizeHtmlArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inplace-editor	BeforeSanitizeHtmlArgs	helper	property	false	true	false	null
+member	@syncfusion/ej2-inplace-editor	BeforeSanitizeHtmlArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inplace-editor	BeforeSanitizeHtmlArgs	selectors	property	false	false	false	object
+type	@syncfusion/ej2-inplace-editor	InPlaceEditor.BeforeSanitizeHtmlArgs.selectors
+member	@syncfusion/ej2-inplace-editor	InPlaceEditor.BeforeSanitizeHtmlArgs.selectors	attributes	property	false	false	false	array
+member	@syncfusion/ej2-inplace-editor	InPlaceEditor.BeforeSanitizeHtmlArgs.selectors	tags	property	false	false	false	array
+member	@syncfusion/ej2-inplace-editor	BeginEditEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inplace-editor	BeginEditEventArgs	cancelFocus	property	false	false	false	boolean
+member	@syncfusion/ej2-inplace-editor	BeginEditEventArgs	mode	property	false	false	false	string
+member	@syncfusion/ej2-inplace-editor	BeginEditEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-inplace-editor	InPlaceEditor.cancelClick
+member	@syncfusion/ej2-inplace-editor	ChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-inplace-editor	ChangeEventArgs	previousValue	property	false	false	false	value
+member	@syncfusion/ej2-inplace-editor	ChangeEventArgs	value	property	false	false	false	string
+type	@syncfusion/ej2-inplace-editor	InPlaceEditor.destroyed
+member	@syncfusion/ej2-inplace-editor	InPlaceEditor.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inplace-editor	InPlaceEditor.destroyed	name	property	false	false	false	string
+member	@syncfusion/ej2-inplace-editor	EndEditEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-inplace-editor	EndEditEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inplace-editor	EndEditEventArgs	mode	property	false	false	false	string
+member	@syncfusion/ej2-inplace-editor	EndEditEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-inplace-editor	InPlaceEditor.submitClick
+member	@syncfusion/ej2-inplace-editor	ValidateEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-inplace-editor	InPlaceEditor.ValidateEventArgs.data
+member	@syncfusion/ej2-inplace-editor	InPlaceEditor.ValidateEventArgs.data	name	property	false	false	false	string
+member	@syncfusion/ej2-inplace-editor	InPlaceEditor.ValidateEventArgs.data	primaryKey	property	false	false	false	string
+member	@syncfusion/ej2-inplace-editor	InPlaceEditor.ValidateEventArgs.data	value	property	false	false	false	value
+member	@syncfusion/ej2-inplace-editor	ValidateEventArgs	errorMessage	property	false	false	false	string
+member	@syncfusion/ej2-inplace-editor	ValidateEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-inplace-editor	InPlaceEditor.template

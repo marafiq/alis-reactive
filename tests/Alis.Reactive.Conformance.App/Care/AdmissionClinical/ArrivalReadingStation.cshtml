@@ -21,10 +21,10 @@
         .Reactive(picker => picker.Open, (opening, pipeline) =>
         {
             var panel = opening.Popup;
-            panel.Collision.Horizontal.Set(FusionDatePickerCollision.None);
-            panel.Collision.Vertical.Set(FusionDatePickerCollision.None);
-            panel.Position.LeftInPixels.Set(Model.Alternate ? 420 : 64);
-            panel.Position.TopInPixels.Set(Model.Alternate ? 116 : 92);
+            panel.Collision.X.Set(FusionDatePickerCollisionType.None);
+            panel.Collision.Y.Set(FusionDatePickerCollisionType.None);
+            panel.Position.XNumber.Set(Model.Alternate ? 420 : 64);
+            panel.Position.YNumber.Set(Model.Alternate ? 116 : 92);
             panel.ZIndex.Set(3400);
             panel.EnableRtl.Set(Model.Alternate);
             if (Model.Alternate)
@@ -34,8 +34,8 @@
             }
             else
             {
-                panel.WidthInPixels.Set(340);
-                panel.HeightInPixels.Set(320);
+                panel.WidthNumber.Set(340);
+                panel.HeightNumber.Set(320);
             }
             panel.DataBind();
             pipeline.When(panel.EnableRtl)

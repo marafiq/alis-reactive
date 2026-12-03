@@ -22,8 +22,14 @@ interface Ej2Base {
 
 export function describe(value: unknown, depth: number, seeded: Seeded, key = ""): Described {
   const same = (left: unknown, right: unknown): boolean => JSON.stringify(left) === JSON.stringify(right);
-  const shape = (item: unknown): string | undefined => (item !== null && typeof item === "object" && !Array.isArray(item) ? Object.keys(item).sort().join("|") : undefined);
-  const isRow = (item: unknown): boolean => shape(item) !== undefined && seeded.rows.some((row) => shape(row) === shape(item));
+  const keys = (item: unknown): readonly string[] | undefined => (item !== null && typeof item === "object" && !Array.isArray(item) ? Object.keys(item) : undefined);
+  const isRow = (item: unknown): boolean => {
+    const held = keys(item);
+    return held !== undefined && seeded.rows.some((row) => {
+      const rowKeys = keys(row) ?? [];
+      return rowKeys.length > 0 && rowKeys.every((key) => held.includes(key));
+    });
+  };
   if (value === null) return { type: "null" };
   if (value === undefined) return { type: "undefined" };
   if (typeof value === "function") return { type: "function" };

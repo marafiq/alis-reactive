@@ -25,11 +25,11 @@
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
         var hijri = date.IslamicModule;
         var booked = hijri.ToGregorian(1448, 1, 29);
-        var slip = hijri.GetIslamicDate(booked);
-        pipeline.When(slip.Year.Eq(1448).And(slip.Month.Eq(1)).And(slip.Date.Eq(29)))
+        var slip = hijri.GetIslamicDate<HijriDate>(booked);
+        pipeline.When(slip.Read(hijriDate => hijriDate!.Year).Eq(1448).And(slip.Read(hijriDate => hijriDate!.Month).Eq(1)).And(slip.Read(hijriDate => hijriDate!.Date).Eq(29)))
             .Then(pipeline => pipeline.Element("referral-date").Text.Set("29 Muharram 1448"));
         date.Value.Set(booked.OrNull());
-        date.CalendarMode.Set(FusionDatePickerCalendar.Gregorian);
+        date.CalendarMode.Set(FusionDatePickerCalendarType.Gregorian);
         date.DataBind();
         date.Refresh();
     }))
@@ -39,11 +39,11 @@
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
         var hijri = date.IslamicModule;
         var booked = hijri.ToGregorian(1448, 2, 2);
-        var slip = hijri.GetIslamicDate(booked);
-        pipeline.When(slip.Year.Eq(1448).And(slip.Month.Eq(2)).And(slip.Date.Eq(2)))
+        var slip = hijri.GetIslamicDate<HijriDate>(booked);
+        pipeline.When(slip.Read(hijriDate => hijriDate!.Year).Eq(1448).And(slip.Read(hijriDate => hijriDate!.Month).Eq(2)).And(slip.Read(hijriDate => hijriDate!.Date).Eq(2)))
             .Then(pipeline => pipeline.Element("referral-date").Text.Set("2 Safar 1448"));
         date.Value.Set(booked.OrNull());
-        date.CalendarMode.Set(FusionDatePickerCalendar.Gregorian);
+        date.CalendarMode.Set(FusionDatePickerCalendarType.Gregorian);
         date.DataBind();
         date.Refresh();
     }))
@@ -83,12 +83,12 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.CalendarMode.Set(FusionDatePickerCalendar.Islamic);
+        date.CalendarMode.Set(FusionDatePickerCalendarType.Islamic);
         date.EnableMask.Set(true);
         date.DataBind();
         date.Refresh();
         var required = date.RequiredModules();
-        var guided = required.Any(module => module.Member.Eq("islamic").And(module.Name.Eq("Islamic")).And(module.Args.At(0).CalendarMode.Eq(FusionDatePickerCalendar.Islamic)));
+        var guided = required.Any(module => module.Member.Eq("islamic").And(module.Name.Eq("Islamic"))).And(date.CalendarMode.Eq(FusionDatePickerCalendarType.Islamic));
         pipeline.When(guided.And(required.Any(module => module.Member.Eq("MaskedDateTime"))).And(date.IslamicModule.GetModuleName().Eq("islamic")))
             .Then(pipeline => pipeline.Element("entry-instruction").Text.Set("Enter the guided Hijri date"))
             .ElseIf(required.Count().Eq(0))
@@ -98,12 +98,12 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.CalendarMode.Set(FusionDatePickerCalendar.Gregorian);
+        date.CalendarMode.Set(FusionDatePickerCalendarType.Gregorian);
         date.EnableMask.Set(false);
         date.DataBind();
         date.Refresh();
         var required = date.RequiredModules();
-        var guided = required.Any(module => module.Member.Eq("islamic").And(module.Name.Eq("Islamic")).And(module.Args.At(0).CalendarMode.Eq(FusionDatePickerCalendar.Islamic)));
+        var guided = required.Any(module => module.Member.Eq("islamic").And(module.Name.Eq("Islamic"))).And(date.CalendarMode.Eq(FusionDatePickerCalendarType.Islamic));
         pipeline.When(guided.And(required.Any(module => module.Member.Eq("MaskedDateTime"))).And(date.IslamicModule.GetModuleName().Eq("islamic")))
             .Then(pipeline => pipeline.Element("entry-instruction").Text.Set("Enter the guided Hijri date"))
             .ElseIf(required.Count().Eq(0))

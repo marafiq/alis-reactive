@@ -18,7 +18,7 @@ FusionSwitch	enablePersistence	door	Property<bool>
 FusionSwitch	enableRtl	door	Property<bool>
 FusionSwitch	focusIn	door	1 overload
 FusionSwitch	getRootElement	door	1 overload
-FusionSwitch	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+FusionSwitch	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
 FusionSwitch	ignoreCollectionWatch	skip	EJ2 base plumbing
 FusionSwitch	isAngular	skip	EJ2 base plumbing
 FusionSwitch	isDestroyed	door	Property<bool>
@@ -53,6 +53,8 @@ HTMLInputElement	getAttribute	door	1 overload
 HTMLInputElement	hasAttribute	door	1 overload
 HTMLInputElement	id	door	Property<string>
 HTMLInputElement	innerText	door	Property<string>
+HTMLInputElement	nodeName	door	ReadOnly<string>
+HTMLInputElement	nodeType	door	ReadOnly<double>
 HTMLInputElement	offsetHeight	door	ReadOnly<double>
 HTMLInputElement	offsetLeft	door	ReadOnly<double>
 HTMLInputElement	offsetTop	door	ReadOnly<double>
@@ -74,6 +76,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>

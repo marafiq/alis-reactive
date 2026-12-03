@@ -23,7 +23,7 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.KeyConfigs.Set(new Dictionary<FusionDatePickerKey, string> { [FusionDatePickerKey.AltDownArrow] = "f2", [FusionDatePickerKey.AltUpArrow] = "f3" });
+        date.KeyConfigs.Set(new Dictionary<string, string> { ["altDownArrow"] = "f2", ["altUpArrow"] = "f3" });
         date.DataBind();
         date.Refresh();
     }))
@@ -31,7 +31,7 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.KeyConfigs.Set((IReadOnlyDictionary<FusionDatePickerKey, string>?)null);
+        date.KeyConfigs.Set((IReadOnlyDictionary<string, string>?)null);
         date.DataBind();
         date.Refresh();
     }))

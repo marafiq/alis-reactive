@@ -4,7 +4,7 @@ import { ROWS } from "./ej2.ts";
 import { mentions, named, type Branch, type CsType, type DataRecord } from "./ir.ts";
 import { alias, identifier, modulePascal, pascal } from "./names.ts";
 import { refusal } from "./reasons.ts";
-import { branches, shape } from "./shapes.ts";
+import { branches, shape, widened } from "./shapes.ts";
 import { documentedOf, holdsOf, membersOf } from "./table.ts";
 
 const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -60,7 +60,7 @@ export function recordOf(context: Context, ref: string): CsType | null {
       plain = false;
       break;
     }
-    const parts = shape(context.table, holdsOf(context.table, member.id, "read"), context.rootId).parts;
+    const parts = widened(context.table, shape(context.table, holdsOf(context.table, member.id, "read"), context.rootId).parts, documented.typeText, type.module);
     const found = branches(context, parts, member.name, { alias: alias(documented.typeText), owner: type.bare });
     const rows = ROWS.has(member.name) ? found.find((branch) => branch.kind === "rows" || branch.kind === "row") : undefined;
     const [only] = found;

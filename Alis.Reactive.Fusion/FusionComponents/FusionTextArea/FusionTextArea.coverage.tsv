@@ -1,5 +1,5 @@
 coverage	1
-FusionTextArea	addAttributes	skip	parameter attributes has no usable type
+FusionTextArea	addAttributes	door	1 overload
 FusionTextArea	addEventListener	skip	EJ2 base plumbing
 FusionTextArea	adornmentFlow	door	Property<FusionTextAreaAdornmentsDirection>
 FusionTextArea	adornmentOrientation	door	Property<FusionTextAreaAdornmentsDirection>
@@ -29,7 +29,7 @@ FusionTextArea	focusOut	door	1 overload
 FusionTextArea	getModuleName	door	1 overload
 FusionTextArea	getPersistData	door	1 overload
 FusionTextArea	getRootElement	door	1 overload
-FusionTextArea	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+FusionTextArea	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
 FusionTextArea	ignoreCollectionWatch	skip	EJ2 base plumbing
 FusionTextArea	input	door	Event<InputEventArgs>
 FusionTextArea	isAngular	skip	EJ2 base plumbing
@@ -79,6 +79,8 @@ HTMLTextAreaElement	getAttribute	door	1 overload
 HTMLTextAreaElement	hasAttribute	door	1 overload
 HTMLTextAreaElement	id	door	Property<string>
 HTMLTextAreaElement	innerText	door	Property<string>
+HTMLTextAreaElement	nodeName	door	ReadOnly<string>
+HTMLTextAreaElement	nodeType	door	ReadOnly<double>
 HTMLTextAreaElement	offsetHeight	door	ReadOnly<double>
 HTMLTextAreaElement	offsetLeft	door	ReadOnly<double>
 HTMLTextAreaElement	offsetTop	door	ReadOnly<double>
@@ -104,6 +106,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>

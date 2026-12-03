@@ -23,14 +23,14 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.InputFormatPatterns.Set(new[] { new FusionDateFormatPattern { Skeleton = "long" } });
+        date.InputFormatsObjects.Set(new[] { new FusionDatePickerFormatObject { Skeleton = "long" } });
         date.DataBind();
     }))
 @(Html.NativeButton("accept-ordinary-referral", "Accept ordinary referral")
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.InputFormatPatterns.Set(Array.Empty<FusionDateFormatPattern>());
+        date.InputFormatsObjects.Set(Array.Empty<FusionDatePickerFormatObject>());
         date.DataBind();
     }))
 @Html.RenderPlan(plan)

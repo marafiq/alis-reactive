@@ -13,12 +13,12 @@
 <fieldset>
     <legend>Room</legend>
     @(Html.InputField(plan, m => m.Room, options => options.Label("Room")).FusionInPlaceEditor(build => build.Mode(SfInPlace.RenderMode.Inline))
-        .Reactive(editor => editor.ActionBegin, (begun, pipeline) => pipeline.Element("saved-as").Text.Set(begun.Data.Read(data => data.Name))))
+        .Reactive(editor => editor.ActionBegin, (begun, pipeline) => pipeline.Element("saved-as").Text.Set(begun.Data.Name)))
 </fieldset>
 <fieldset>
     <legend>Bed</legend>
     @(Html.InputField(plan, m => m.Bedside.Bed, options => options.Label("Bed")).FusionInPlaceEditor(build => build.Mode(SfInPlace.RenderMode.Inline))
-        .Reactive(editor => editor.ActionBegin, (begun, pipeline) => pipeline.Element("saved-as").Text.Set(begun.Data.Read(data => data.Name))))
+        .Reactive(editor => editor.ActionBegin, (begun, pipeline) => pipeline.Element("saved-as").Text.Set(begun.Data.Name)))
 </fieldset>
 <p>Saved as: <output id="saved-as">-</output></p>
 @Html.RenderPlan(plan)

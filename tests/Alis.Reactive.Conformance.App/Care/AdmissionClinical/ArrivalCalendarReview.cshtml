@@ -49,26 +49,26 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.Start.Set(FusionDatePickerView.Year);
-        date.Depth.Set(FusionDatePickerView.Year);
+        date.Start.Set(FusionDatePickerCalendarView.Year);
+        date.Depth.Set(FusionDatePickerCalendarView.Year);
         date.DataBind();
         date.Show();
-        pipeline.When(date.Start.Eq(FusionDatePickerView.Year).And(date.Depth.Eq(FusionDatePickerView.Year)).And(date.CurrentView().Eq("Year")))
+        pipeline.When(date.Start.Eq(FusionDatePickerCalendarView.Year).And(date.Depth.Eq(FusionDatePickerCalendarView.Year)).And(date.CurrentView().Eq("Year")))
             .Then(pipeline => pipeline.Element("calendar-scope").Text.Set("Choose an admission month"))
-            .ElseIf(date.Start.Eq(FusionDatePickerView.Month).And(date.Depth.Eq(FusionDatePickerView.Month)).And(date.CurrentView().Eq("Month")))
+            .ElseIf(date.Start.Eq(FusionDatePickerCalendarView.Month).And(date.Depth.Eq(FusionDatePickerCalendarView.Month)).And(date.CurrentView().Eq("Month")))
             .Then(pipeline => pipeline.Element("calendar-scope").Text.Set("Choose an arrival day"));
     }))
 @(Html.NativeButton("plan-by-day", "Plan by day")
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.Start.Set(FusionDatePickerView.Month);
-        date.Depth.Set(FusionDatePickerView.Month);
+        date.Start.Set(FusionDatePickerCalendarView.Month);
+        date.Depth.Set(FusionDatePickerCalendarView.Month);
         date.DataBind();
         date.Show();
-        pipeline.When(date.Start.Eq(FusionDatePickerView.Year).And(date.Depth.Eq(FusionDatePickerView.Year)).And(date.CurrentView().Eq("Year")))
+        pipeline.When(date.Start.Eq(FusionDatePickerCalendarView.Year).And(date.Depth.Eq(FusionDatePickerCalendarView.Year)).And(date.CurrentView().Eq("Year")))
             .Then(pipeline => pipeline.Element("calendar-scope").Text.Set("Choose an admission month"))
-            .ElseIf(date.Start.Eq(FusionDatePickerView.Month).And(date.Depth.Eq(FusionDatePickerView.Month)).And(date.CurrentView().Eq("Month")))
+            .ElseIf(date.Start.Eq(FusionDatePickerCalendarView.Month).And(date.Depth.Eq(FusionDatePickerCalendarView.Month)).And(date.CurrentView().Eq("Month")))
             .Then(pipeline => pipeline.Element("calendar-scope").Text.Set("Choose an arrival day"));
     }))
 <p><output id="calendar-access" aria-label="Calendar access">Access awaiting decision</output></p>

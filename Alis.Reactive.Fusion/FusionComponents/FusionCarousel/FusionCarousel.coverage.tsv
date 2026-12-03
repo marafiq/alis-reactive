@@ -9,7 +9,7 @@ FusionCarousel	buttonsVisibility	door	Property<FusionCarouselCarouselButtonVisib
 FusionCarousel	cssClass	door	Property<string?>
 FusionCarousel	currentContext	skip	EJ2 base plumbing
 FusionCarousel	dataBind	door	1 overload
-FusionCarousel	dataSource	skip	holds other Record
+FusionCarousel	dataSource	door	Property<IReadOnlyList<TRow>>
 FusionCarousel	destroy	door	1 overload
 FusionCarousel	ej2StatePersistenceVersion	skip	EJ2 base plumbing
 FusionCarousel	element	door	LiveObject<HTEle>
@@ -19,7 +19,7 @@ FusionCarousel	enableTouchSwipe	door	Property<bool>
 FusionCarousel	getRootElement	door	1 overload
 FusionCarousel	height	door	WriteOnly<double>
 FusionCarousel	height	door	WriteOnly<string>
-FusionCarousel	htmlAttributes	skip	holds other Record
+FusionCarousel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
 FusionCarousel	ignoreCollectionWatch	skip	EJ2 base plumbing
 FusionCarousel	indicatorsTemplate	door	WriteOnly<string>
 IndicatorsTemplateArgs	propName	door	Argument
@@ -81,6 +81,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>
@@ -95,7 +97,7 @@ HTEle	title	door	Property<string>
 IndicatorsTemplateArgs	index	door	Property<int>
 IndicatorsTemplateArgs	selectedIndex	door	Property<int>
 CarouselItemModel	cssClass	door	Property<string?>
-CarouselItemModel	htmlAttributes	skip	holds other Record
+CarouselItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
 CarouselItemModel	interval	door	Property<double?>
 CarouselItemModel	template	door	WriteOnly<string>
 CarouselItemModel	template as a function	skip	a template the probe never saw called
@@ -105,13 +107,13 @@ CarouselModel	animationEffect	door	Property<FusionCarouselCarouselAnimationEffec
 CarouselModel	autoPlay	door	Property<bool>
 CarouselModel	buttonsVisibility	door	Property<FusionCarouselCarouselButtonVisibility>
 CarouselModel	cssClass	door	Property<string?>
-CarouselModel	dataSource	skip	holds other Record
+CarouselModel	dataSource	door	Property<IReadOnlyList<TRow>>
 CarouselModel	enablePersistence	door	Property<bool>
 CarouselModel	enableRtl	door	Property<bool>
 CarouselModel	enableTouchSwipe	door	Property<bool>
 CarouselModel	height	door	WriteOnly<double>
 CarouselModel	height	door	WriteOnly<string>
-CarouselModel	htmlAttributes	skip	holds other Record
+CarouselModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
 CarouselModel	indicatorsTemplate	door	WriteOnly<string>
 CarouselModel	indicatorsTemplate	door	Callback<IndicatorsTemplateArgs, string>
 CarouselModel	indicatorsType	door	Property<FusionCarouselCarouselIndicatorsType>

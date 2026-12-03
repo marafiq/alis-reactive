@@ -73,16 +73,16 @@ type	@syncfusion/ej2-dropdowns	DropDownList.beforeOpen
 member	@syncfusion/ej2-dropdowns	DropDownList.beforeOpen	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	DropDownList.beforeOpen	name	property	false	false	false	string
 type	@syncfusion/ej2-dropdowns	DropDownList.blur
-member	@syncfusion/ej2-dropdowns	ChangeEventArgs	e	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	e	property	false	true	false	event:PointerEvent
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	element	property	false	false	false	element
-member	@syncfusion/ej2-dropdowns	ChangeEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	event	property	false	true	false	event:PointerEvent
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	isInteracted	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	ChangeEventArgs	item	property	false	false	false	element
-member	@syncfusion/ej2-dropdowns	ChangeEventArgs	itemData	property	false	false	false	row
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	item	property	false	true	false	element
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	itemData	property	false	true	false	row
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	previousItem	property	false	false	false	element
-member	@syncfusion/ej2-dropdowns	ChangeEventArgs	previousItemData	property	false	false	false	row
-member	@syncfusion/ej2-dropdowns	ChangeEventArgs	value	property	false	false	false	value
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	previousItemData	property	false	true	false	row
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	value	property	false	true	false	value
 member	@syncfusion/ej2-dropdowns	PopupEventArgs	animation	property	false	false	false	object
 type	@syncfusion/ej2-dropdowns	DropDownList.PopupEventArgs.animation
 member	@syncfusion/ej2-dropdowns	DropDownList.PopupEventArgs.animation	delay	property	true	false	false	number

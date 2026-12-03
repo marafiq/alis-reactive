@@ -27,10 +27,10 @@
             }
             else
             {
-                appointment.Hide(changed.Interaction);
+                appointment.Hide(changed.EventValueSource);
             }
         })
-        .Reactive(picker => picker.Close, (notice, pipeline) => pipeline.When(notice.OriginalEvent.Type.Eq("click"))
+        .Reactive(picker => picker.Close, (notice, pipeline) => pipeline.When(notice.EventValue.Type.Eq("click"))
             .Then(pipeline => pipeline.Element("handover-decision").Text.Set("The family chose the arrival date."))
             .Else(pipeline => pipeline.Element("handover-decision").Text.Set("The scheduling desk finalized the choice."))))
 </fieldset>

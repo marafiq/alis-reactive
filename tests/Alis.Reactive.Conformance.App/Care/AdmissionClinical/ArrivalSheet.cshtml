@@ -25,7 +25,7 @@
         .Reactive(picker => picker.Open, (opening, pipeline) =>
         {
             var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-            var width = opening.Popup.Anchor.GetAttribute("style");
+            var width = opening.Popup.RelateToElement.GetAttribute("style");
             var popupClass = opening.Popup.Element.GetAttribute("class");
             pipeline.When(date.CssClass.Eq("bedside-arrival").And(date.EnableRtl).And(width.Contains("180px")).And(popupClass.Contains("bedside-arrival")))
                 .Then(pipeline => pipeline.Element("layout-slip").Text.Set("Narrow bedside calendar"))
@@ -43,7 +43,7 @@
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
         date.CssClass.Set("bedside-arrival");
         date.EnableRtl.Set(true);
-        date.WidthInPixels.Set(180);
+        date.WidthNumber.Set(180);
         date.DataBind();
         date.Show();
     }))

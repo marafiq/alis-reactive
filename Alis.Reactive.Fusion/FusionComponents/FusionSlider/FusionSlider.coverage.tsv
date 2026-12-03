@@ -71,6 +71,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>
@@ -116,6 +118,8 @@ ElementObject	clientWidth	door	ReadOnly<double>
 ElementObject	getAttribute	door	1 overload
 ElementObject	hasAttribute	door	1 overload
 ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
 ElementObject	scrollHeight	door	ReadOnly<double>
 ElementObject	scrollLeft	door	Property<double>
 ElementObject	scrollTop	door	Property<double>

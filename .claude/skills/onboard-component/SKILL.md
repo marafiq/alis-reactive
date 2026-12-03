@@ -42,6 +42,9 @@ so tsc and a run refuse a key the tool lacks. `FusionRating.onboard.ts` is the s
 adds a generic value, `arguments`, `takesNull` and `unraisable`; `FusionGrid.onboard.ts` adds modules, `returns`,
 `literals`, `fixed` and gestures on pages of their own. A gesture takes the page and the probe: `probe.call` calls a
 public method of the component, `probe.box` reads an element's box, and `probe.seen` waits until EJ2 raised an event.
+An event a public method also raises is raised by that method in its gesture as well as by a person: EJ2 passes no
+browser event then, and a payload member the probe only saw filled is declared non-null. `FusionDatePicker.onboard.ts`
+opens, closes and navigates by mouse, by keyboard and by `probe.call` with show, hide and navigateTo.
 
 | Key | Says | Checked by |
 |---|---|---|

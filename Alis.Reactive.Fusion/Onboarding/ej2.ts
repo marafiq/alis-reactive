@@ -30,6 +30,7 @@ export const ROWS: ReadonlySet<string> = new Set([
   "item",
   "itemData",
   "items",
+  "previousItemData",
   "previousRowData",
   "record",
   "records",
@@ -38,6 +39,10 @@ export const ROWS: ReadonlySet<string> = new Set([
 ]);
 
 export const FIELDS: ReadonlySet<string> = new Set(["columnName", "field", "fieldName", "fieldNames", "fieldname", "fromFName", "keys", "toFName"]);
+
+export const ROW_OPTIONS: readonly string[] = ["dataSource", "eventSettings.dataSource"];
+
+export const FIELD_MODELS: ReadonlySet<string> = new Set(["@syncfusion/ej2-dropdowns|FieldSettingsModel", "@syncfusion/ej2-lists|Fields"]);
 
 export const INTEGERS: ReadonlySet<string> = new Set(["activeStep", "count", "currentPage", "day", "hour", "index", "length", "minute", "month", "page", "pageNo", "pageSize", "second", "skip", "take", "year"]);
 
@@ -58,6 +63,8 @@ export const ELEMENT_MEMBERS: readonly string[] = [
   "hasAttribute",
   "id",
   "innerText",
+  "nodeName",
+  "nodeType",
   "offsetHeight",
   "offsetLeft",
   "offsetTop",

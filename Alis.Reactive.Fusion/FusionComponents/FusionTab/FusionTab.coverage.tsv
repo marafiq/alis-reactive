@@ -109,6 +109,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>
@@ -178,3 +180,19 @@ HeaderModel	iconCss	door	Property<string>
 HeaderModel	iconPosition	door	Property<string>
 HeaderModel	text	door	Property<string>
 HeaderModel	text	door	LiveObject<HTEle>
+FusionTab	element	door	ReadOnly<HTEle>
+DragEventArgs	clonedElement	door	ReadOnly<HTEle?>
+DragEventArgs	draggedItem	door	ReadOnly<HTEle>
+DragEventArgs	droppedItem	door	ReadOnly<HTEle?>
+DragEventArgs	target	door	ReadOnly<HTEle>
+RemoveEventArgs	removedItem	door	ReadOnly<HTEle>
+SelectEventArgs	previousItem	door	ReadOnly<HTEle>
+SelectEventArgs	selectedContent	door	ReadOnly<HTEle>
+SelectEventArgs	selectedItem	door	ReadOnly<HTEle>
+SelectingEventArgs	event	door	ReadOnly<EventObject?>
+SelectingEventArgs	previousItem	door	ReadOnly<HTEle>
+SelectingEventArgs	selectedContent	door	ReadOnly<HTEle>
+SelectingEventArgs	selectedItem	door	ReadOnly<HTEle>
+SelectingEventArgs	selectingContent	door	ReadOnly<HTEle?>
+SelectingEventArgs	selectingItem	door	ReadOnly<HTEle>
+HeaderModel	text	door	ReadOnly<HTEle?>

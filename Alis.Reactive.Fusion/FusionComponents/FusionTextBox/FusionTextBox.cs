@@ -12,6 +12,9 @@ namespace Alis.Reactive.Fusion.FusionComponents;
 [Mirrors("@syncfusion/ej2-inputs", "TextBox")]
 public sealed class FusionTextBox : FusionComponent, IInputComponent
 {
+    /// <summary>Adding the multiple attributes as key-value pair to the TextBox element.</summary>
+    public void AddAttributes(Arg<IReadOnlyDictionary<string, string>> attributes) => Method([attributes]);
+
     /// <summary>Adding the icons to the TextBox component.</summary>
     public void AddIcon(Arg<string> position, Arg<string> icons) => Method([position, icons]);
 
@@ -74,6 +77,9 @@ public sealed class FusionTextBox : FusionComponent, IInputComponent
 
     /// <summary>Returns the route element of the component.</summary>
     public HTEle GetRootElement() => ReturnedObject<HTEle>();
+
+    /// <summary>You can add the additional html attributes such as disabled, value etc., to the element.</summary>
+    public Property<IReadOnlyDictionary<string, string>> HtmlAttributes => Property<IReadOnlyDictionary<string, string>>();
 
     /// <summary>Triggers each time when the value of TextBox has changed.</summary>
     public Event<InputEventArgs> InputValue => Event<InputEventArgs>(name: "input");
@@ -218,6 +224,12 @@ public sealed class FusionTextBox : FusionComponent, IInputComponent
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
 
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
+
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
 
@@ -302,6 +314,12 @@ public sealed class FusionTextBox : FusionComponent, IInputComponent
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();

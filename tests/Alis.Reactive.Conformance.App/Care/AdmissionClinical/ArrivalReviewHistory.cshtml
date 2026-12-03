@@ -18,10 +18,10 @@
     <legend>Arrival date</legend>
     @(Html.InputField(plan, m => m.ArrivesOn, options => options.Label("Arrives on"))
         .FusionDatePicker(build => build.Format("yyyy-MM-dd"))
-        .Reactive(picker => picker.Open, (opening, pipeline) => pipeline.When(opening.OriginalEvent.Type.Eq("keydown"))
+        .Reactive(picker => picker.Open, (opening, pipeline) => pipeline.When(opening.EventValue.Type.Eq("keydown"))
             .Then(pipeline => pipeline.Element("opening-history").Text.Set("Keyboard calendar opened"))
             .Else(pipeline => pipeline.Element("opening-history").Text.Set("Desk calendar opened")))
-        .Reactive(picker => picker.Close, (closing, pipeline) => pipeline.When(closing.OriginalEvent.Type.Eq("keydown"))
+        .Reactive(picker => picker.Close, (closing, pipeline) => pipeline.When(closing.EventValue.Type.Eq("keydown"))
             .Then(pipeline => pipeline.Element("closing-history").Text.Set("Keyboard review finished"))
             .Else(pipeline => pipeline.Element("closing-history").Text.Set("Desk review finished"))))
 </fieldset>

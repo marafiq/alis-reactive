@@ -102,7 +102,7 @@ public sealed class FusionDialog : FusionComponent
     public WriteOnly<string> Height => WriteOnly<string>();
 
     /// <summary>Closes the dialog if it is in visible state.</summary>
-    public void Hide(TypedSource<EventObject> @event) => Method([(Arg<EventObject>)@event]);
+    public void Hide(TypedSource<EventObject?> @event) => Method([(Arg<EventObject?>)@event]);
 
     /// <summary>Closes the dialog if it is in visible state.</summary>
     public void Hide() => Method();
@@ -226,6 +226,9 @@ public sealed class FusionDialog : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Returns the original event arguments.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
     }
 
     /// <summary>Provides information about a BeforeOpen event.</summary>
@@ -466,6 +469,12 @@ public sealed class FusionDialog : FusionComponent
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
 
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
+
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
 
@@ -669,6 +678,12 @@ public sealed class FusionDialog : FusionComponent
         /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
         public Property<string> Id => Property<string>();
 
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
+
         /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
         public ReadOnly<double> ScrollHeight => ReadOnly<double>();
 
@@ -728,7 +743,7 @@ public sealed class FusionDialog : FusionComponent
         public Property<string> IconCss => Property<string>(optional: true);
 
         /// <summary>Positions the icon before/after the text content in the Button.</summary>
-        public Property<string> IconPosition => Property<string>(optional: true);
+        public Property<FusionDialogIconPosition> IconPosition => Property<FusionDialogIconPosition>(optional: true);
 
         /// <summary>Allows the appearance of the Button to be enhanced and visually appealing when set to true.</summary>
         public Property<bool> IsPrimary => Property<bool>(optional: true);
@@ -773,6 +788,12 @@ public sealed class FusionDialog : FusionComponent
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
@@ -906,6 +927,27 @@ public enum FusionDialogDialogEffect
     /// <summary>EJ2's Zoom.</summary>
     [JsonStringEnumMemberName("Zoom")]
     Zoom,
+}
+
+/// <summary>Defines the icon position of button.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionDialogIconPosition>))]
+public enum FusionDialogIconPosition
+{
+    /// <summary>EJ2's Bottom.</summary>
+    [JsonStringEnumMemberName("Bottom")]
+    Bottom,
+
+    /// <summary>EJ2's Left.</summary>
+    [JsonStringEnumMemberName("Left")]
+    Left,
+
+    /// <summary>EJ2's Right.</summary>
+    [JsonStringEnumMemberName("Right")]
+    Right,
+
+    /// <summary>EJ2's Top.</summary>
+    [JsonStringEnumMemberName("Top")]
+    Top,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>

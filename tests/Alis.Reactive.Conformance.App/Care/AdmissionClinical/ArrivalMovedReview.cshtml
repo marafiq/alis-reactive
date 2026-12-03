@@ -32,15 +32,15 @@
         .Reactive(picker => picker.Open, (opening, pipeline) =>
         {
             var panel = opening.Popup;
-            panel.TargetType.Set(FusionDatePickerAnchor.Relative);
-            panel.Position.Horizontal.Set(FusionDatePickerHorizontal.Left);
-            panel.Position.Vertical.Set(FusionDatePickerVertical.Center);
+            panel.TargetType.Set(FusionDatePickerTargetType.Relative);
+            panel.Position.X.Set("left");
+            panel.Position.Y.Set("center");
             panel.OffsetX.Set(0);
             panel.OffsetY.Set(0);
-            panel.Collision.Horizontal.Set(FusionDatePickerCollision.Fit);
-            panel.Collision.Vertical.Set(FusionDatePickerCollision.Fit);
-            panel.WidthInPixels.Set(320);
-            panel.HeightInPixels.Set(300);
+            panel.Collision.X.Set(FusionDatePickerCollisionType.Fit);
+            panel.Collision.Y.Set(FusionDatePickerCollisionType.Fit);
+            panel.WidthNumber.Set(320);
+            panel.HeightNumber.Set(300);
             panel.DataBind();
         })
         .Reactive(picker => picker.Close, (closing, pipeline) =>
@@ -55,11 +55,11 @@
                     {
                         if (Model.KeepPaperMargins)
                         {
-                            panel.RefreshPosition(panel.AnchorTarget, skipCollision: true);
+                            panel.RefreshPosition(panel.RelateToElementSource.OrNull(), collision: true);
                         }
                         else
                         {
-                            panel.RefreshPosition(panel.AnchorTarget);
+                            panel.RefreshPosition(panel.RelateToElementSource.OrNull());
                         }
                     })
                     .Else(pipeline => panel.RefreshPosition());

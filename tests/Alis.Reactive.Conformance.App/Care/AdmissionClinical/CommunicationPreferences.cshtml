@@ -174,8 +174,8 @@
     <legend>Preferred language</legend>
     <label for="@languageId">Preferred language</label>
     @(plan.Render<FusionComboBox<CommunicationLanguage?>>(languageId, languageBox.Render())
-        .Reactive(box => box.Focus, pipeline => pipeline.Element("language-keys").Show())
-        .Reactive(box => box.Blur, pipeline => pipeline.Element("language-keys").Hide())
+        .Reactive(box => box.Focus, (_, pipeline) => pipeline.Element("language-keys").Show())
+        .Reactive(box => box.Blur, (_, pipeline) => pipeline.Element("language-keys").Hide())
         .Reactive(box => box.Change, (changed, pipeline) =>
         {
             var previous = changed.PreviousItemData<CommunicationLanguage>();

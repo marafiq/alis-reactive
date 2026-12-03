@@ -31,7 +31,7 @@ FusionBreadcrumb	itemTemplate	door	Callback<ItemTemplateArgs, string>
 FusionBreadcrumb	items	door	LiveObjects<BreadcrumbItemModel>
 FusionBreadcrumb	locale	door	Property<string>
 FusionBreadcrumb	maxItems	door	Property<double>
-FusionBreadcrumb	overflowMode	door	Property<string>
+FusionBreadcrumb	overflowMode	door	Property<FusionBreadcrumbBreadcrumbOverflowMode>
 FusionBreadcrumb	portals	skip	EJ2 base plumbing
 FusionBreadcrumb	refresh	door	1 overload
 FusionBreadcrumb	removeEventListener	skip	EJ2 base plumbing
@@ -56,6 +56,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>

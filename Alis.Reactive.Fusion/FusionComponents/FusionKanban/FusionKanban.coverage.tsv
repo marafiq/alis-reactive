@@ -1,0 +1,1262 @@
+coverage	1
+FusionKanban	actionBegin	door	Event<ActionEventArgs>
+FusionKanban	actionComplete	door	Event<ActionEventArgs>
+FusionKanban	actionFailure	door	Event<ActionEventArgs>
+FusionKanban	actionModule	door	LiveObject<Action>
+FusionKanban	activeCardData	door	LiveObject<CardClickEventArgs>
+FusionKanban	addCard	skip	parameter cardData has no usable type
+FusionKanban	addColumn	door	1 overload
+FusionKanban	addEventListener	skip	EJ2 base plumbing
+FusionKanban	allowColumnDragAndDrop	door	Property<bool>
+FusionKanban	allowDragAndDrop	door	Property<bool>
+FusionKanban	allowKeyboard	door	Property<bool>
+FusionKanban	allowServerDataBinding	skip	EJ2 base plumbing
+FusionKanban	appendTo	skip	EJ2 base plumbing
+FusionKanban	cardClick	door	Event<CardClickEventArgs>
+FusionKanban	cardDoubleClick	door	Event<CardClickEventArgs>
+FusionKanban	cardHeight	door	Property<string>
+FusionKanban	cardRendered	door	Event<CardRenderedEventArgs>
+FusionKanban	cardSettings	door	LiveObject<CardSettingsModel>
+FusionKanban	closeDialog	door	1 overload
+FusionKanban	columnDataCount	door	Property<IReadOnlyDictionary<string, double>>
+FusionKanban	columnDrag	door	Event<ColumnDragEventArgs>
+FusionKanban	columnDragAndDropModule	door	LiveObject<ColumnDragAndDrop>
+FusionKanban	columnDragStart	door	Event<ColumnDragEventArgs>
+FusionKanban	columnDrop	door	Event<ColumnDragEventArgs>
+FusionKanban	columns	door	LiveObjects<ColumnsModel>
+FusionKanban	constraintType	door	Property<FusionKanbanConstraintType>
+FusionKanban	created	skip	EJ2 base plumbing
+FusionKanban	crudModule	door	LiveObject<Crud>
+FusionKanban	cssClass	door	Property<string?>
+FusionKanban	currentContext	skip	EJ2 base plumbing
+FusionKanban	dataBind	door	1 overload
+FusionKanban	dataBinding	door	Event<ReturnType>
+FusionKanban	dataBound	door	Event<ReturnType>
+FusionKanban	dataModule	door	LiveObject<Data>
+FusionKanban	dataSource	door	Property<IReadOnlyList<TRow>>
+FusionKanban	dataSourceChanged	door	Event<DataSourceChangedEventArgs>
+FusionKanban	dataStateChange	door	Event<DataStateChangeEventArgs>
+FusionKanban	deleteCard	door	2 overloads
+FusionKanban	deleteColumn	door	1 overload
+FusionKanban	destroy	door	1 overload
+FusionKanban	dialogClose	door	Event<DialogEventArgs>
+FusionKanban	dialogModule	door	LiveObject<KanbanDialog>
+FusionKanban	dialogOpen	door	Event<DialogEventArgs>
+FusionKanban	dialogSettings	door	LiveObject<DialogSettingsModel>
+FusionKanban	drag	door	Event<DragEventArgs>
+FusionKanban	dragAndDropModule	door	LiveObject<DragAndDrop>
+FusionKanban	dragStart	door	Event<DragEventArgs>
+FusionKanban	dragStop	door	Event<DragEventArgs>
+FusionKanban	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionKanban	element	door	LiveObject<HTEle>
+FusionKanban	enableHtmlSanitizer	door	Property<bool>
+FusionKanban	enablePersistence	door	Property<bool>
+FusionKanban	enableRtl	door	Property<bool>
+FusionKanban	enableTooltip	door	Property<bool>
+FusionKanban	enableVirtualization	door	Property<bool>
+FusionKanban	externalDropId	door	Property<IReadOnlyList<string>>
+FusionKanban	externalDropObj	skip	the component itself
+FusionKanban	getCardDetails	door	1 overload
+FusionKanban	getColumnData	door	4 overloads
+FusionKanban	getRootElement	door	1 overload
+FusionKanban	getSelectedCards	door	1 overload
+FusionKanban	getSwimlaneData	door	1 overload
+FusionKanban	height	door	WriteOnly<double>
+FusionKanban	height	door	WriteOnly<string>
+FusionKanban	hideColumn	door	2 overloads
+FusionKanban	hideSpinner	door	1 overload
+FusionKanban	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionKanban	isAdaptive	door	Property<bool>
+FusionKanban	isAngular	skip	EJ2 base plumbing
+FusionKanban	isDestroyed	door	Property<bool>
+FusionKanban	isExternalKanbanDrop	door	Property<bool>
+FusionKanban	isInitialRender	door	Property<bool>
+FusionKanban	isReact	skip	EJ2 base plumbing
+FusionKanban	isServerRendered	skip	EJ2 base plumbing
+FusionKanban	isVue	skip	EJ2 base plumbing
+FusionKanban	kanbanData	skip	untyped (any or Object), not observed by the probe
+FusionKanban	keyField	door	Property<string?>
+FusionKanban	keyboardModule	door	LiveObject<Keyboard>
+FusionKanban	layoutModule	door	LiveObject<LayoutRender>
+FusionKanban	locale	door	Property<string>
+FusionKanban	localeObj	door	LiveObject<L10n>
+FusionKanban	openDialog	door	2 overloads
+FusionKanban	portals	skip	EJ2 base plumbing
+FusionKanban	query	door	LiveObject<QueryObject>
+FusionKanban	queryCellInfo	door	Event<QueryCellInfoEventArgs>
+FusionKanban	refresh	door	1 overload
+FusionKanban	refreshHeader	door	1 overload
+FusionKanban	refreshUI	door	2 overloads
+FusionKanban	removeEventListener	skip	EJ2 base plumbing
+FusionKanban	renderTemplates	door	1 overload
+FusionKanban	resetTemplates	door	2 overloads
+FusionKanban	root	skip	EJ2 base plumbing
+FusionKanban	scrollPosition	door	LiveObject<ScrollPositionObject>
+FusionKanban	serverDataBind	skip	EJ2 base plumbing
+FusionKanban	showColumn	door	2 overloads
+FusionKanban	showEmptyColumn	door	Property<bool>
+FusionKanban	showSpinner	door	1 overload
+FusionKanban	sortSettings	door	LiveObject<SortSettingsModel>
+FusionKanban	stackedHeaders	door	LiveObjects<StackedHeadersModel>
+FusionKanban	swimlaneSettings	door	LiveObject<SwimlaneSettingsModel>
+FusionKanban	swimlaneToggleArray	door	Property<IReadOnlyList<string>>
+FusionKanban	templateParser	door	1 overload
+FusionKanban	tooltipModule	door	LiveObject<KanbanTooltip>
+FusionKanban	tooltipTemplate	door	WriteOnly<string>
+TooltipTemplateArgs	data	door	Argument
+TooltipTemplateArgs	propName	door	Argument
+FusionKanban	tooltipTemplate	door	Callback<TooltipTemplateArgs, string>
+FusionKanban	touchModule	door	LiveObject<KanbanTouch>
+FusionKanban	unwireColumnDragEvent	door	1 overload
+FusionKanban	updateCard	skip	parameter cardData has no usable type
+FusionKanban	virtualLayoutModule	door	LiveObject<VirtualLayoutRender>
+FusionKanban	width	door	WriteOnly<double>
+FusionKanban	width	door	WriteOnly<string>
+FusionKanban	wireColumnDragEvent	door	1 overload
+ActionEventArgs	addedRecords	skip	the probe saw array
+ActionEventArgs	cancel	door	Property<bool>
+ActionEventArgs	changedRecords	door	Property<IReadOnlyList<TRow>>
+ActionEventArgs	deletedRecords	skip	the probe saw array
+ActionEventArgs	name	door	Property<string>
+ActionEventArgs	requestType	door	Property<string>
+ActionEventArgs	target	door	LiveObject<HTEle>
+ActionEventArgs	cancelEdit	door	Method
+ActionEventArgs	endEdit	door	Method
+ActionEventArgs	index	door	Property<int>
+ActionEventArgs	promise	skip	the probe saw promise
+ActionEventArgs	state	door	LiveObject<ActionEventArgsState>
+Action	addButtonClick	door	1 overload
+Action	addColumn	door	1 overload
+Action	cardClick	door	2 overloads
+Action	cardSelection	door	1 overload
+Action	clickHandler	door	1 overload
+Action	columnExpandCollapse	door	2 overloads
+Action	columnToggle	door	1 overload
+Action	columnToggleArray	door	Property<IReadOnlyList<string>>
+Action	deleteColumn	door	1 overload
+Action	doubleClickHandler	door	1 overload
+Action	hideColumn	door	2 overloads
+Action	hideColumnKeys	door	Property<IReadOnlyList<string>>
+Action	lastCardSelection	door	LiveObject<ElementObject>
+Action	rowExpandCollapse	door	4 overloads
+Action	selectionArray	door	Property<IReadOnlyList<string>>
+Action	showColumn	door	2 overloads
+CardClickEventArgs	cancel	door	Property<bool>
+CardClickEventArgs	data	door	Property<TRow>
+CardClickEventArgs	element	door	LiveObject<ElementObject>
+CardClickEventArgs	event	door	LiveObject<EventObject>
+CardClickEventArgs	name	door	Property<string>
+ColumnsModel	allowDrag	door	Property<bool>
+ColumnsModel	allowDrop	door	Property<bool>
+ColumnsModel	allowToggle	door	Property<bool>
+ColumnsModel	headerText	door	Property<string?>
+ColumnsModel	isExpanded	door	Property<bool>
+ColumnsModel	keyField	door	WriteOnly<double>
+ColumnsModel	keyField	door	WriteOnly<string>
+ColumnsModel	maxCount	door	Property<int?>
+ColumnsModel	minCount	door	Property<int?>
+ColumnsModel	showAddButton	door	Property<bool>
+ColumnsModel	showItemCount	door	Property<bool>
+ColumnsModel	template	door	WriteOnly<string>
+ColumnsModel	template as a function	skip	a template the probe never saw called
+ColumnsModel	transitionColumns	door	Property<IReadOnlyList<string>>
+CardRenderedEventArgs	cancel	door	Property<bool>
+CardRenderedEventArgs	data	door	Property<TRow>
+CardRenderedEventArgs	element	door	LiveObject<ElementObject>
+CardRenderedEventArgs	name	door	Property<string>
+CardSettingsModel	contentField	door	Property<string?>
+CardSettingsModel	footerCssField	door	Property<string?>
+CardSettingsModel	grabberField	door	Property<string?>
+CardSettingsModel	headerField	door	Property<string?>
+CardSettingsModel	selectionType	door	Property<FusionKanbanSelectionType>
+CardSettingsModel	showHeader	door	Property<bool>
+CardSettingsModel	tagsField	door	Property<string?>
+CardSettingsModel	template	door	WriteOnly<string>
+CardSettingsModel	template as a function	skip	a template the probe never saw called
+ColumnDragEventArgs	cancel	door	Property<bool>
+ColumnDragEventArgs	column	door	LiveObject<ColumnDragEventArgsColumn>
+ColumnDragEventArgs	dropIndex	door	Property<int>
+ColumnDragEventArgs	element	door	LiveObject<HTEle>
+ColumnDragEventArgs	event	door	LiveObject<EventObject>
+ColumnDragEventArgs	fromIndex	door	Property<int>
+ColumnDragEventArgs	toIndex	door	Property<int>
+ColumnDragEventArgs	name	door	Property<string>
+ColumnDragAndDrop	unwireColumnDragEvents	door	1 overload
+ColumnDragAndDrop	wireColumnDragEvents	door	1 overload
+Crud	addCard	skip	parameter cardData has no usable type
+Crud	deleteCard	door	2 overloads
+Crud	updateCard	skip	parameter cardData has no usable type
+ReturnType	aggregates	skip	untyped (any or Object), not observed by the probe
+ReturnType	count	door	Property<int>
+ReturnType	result	door	Property<IReadOnlyList<TRow>>
+ReturnType	addedRecords	skip	the probe saw array
+ReturnType	cancel	door	Property<bool>
+ReturnType	cancelEdit	door	Method
+ReturnType	changedRecords	door	Property<IReadOnlyList<TRow>>
+ReturnType	deletedRecords	skip	the probe saw array
+ReturnType	enablePersistence	door	Property<bool>
+ReturnType	endEdit	door	Method
+ReturnType	id	door	Property<string>
+ReturnType	ignoreOnPersist	skip	the probe saw array
+ReturnType	index	door	Property<int>
+ReturnType	json	skip	the probe saw array
+ReturnType	name	door	Property<string>
+ReturnType	promise	skip	the probe saw promise
+ReturnType	query	door	LiveObject<ReturnTypeQuery>
+ReturnType	requestType	door	Property<string>
+ReturnType	state	door	LiveObject<ReturnTypeState>
+Data	dataManager	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Data	isRemote	skip	@hidden
+Data	refreshUI	door	2 overloads
+Data	setState	door	1 overload
+DataSourceChangedEventArgs	addedRecords	skip	the probe saw array
+DataSourceChangedEventArgs	cancelEdit	skip	a Function EJ2 gives no signature
+DataSourceChangedEventArgs	changedRecords	door	Property<IReadOnlyList<TRow>>
+DataSourceChangedEventArgs	deletedRecords	skip	the probe saw array
+DataSourceChangedEventArgs	endEdit	skip	a Function EJ2 gives no signature
+DataSourceChangedEventArgs	index	door	Property<int>
+DataSourceChangedEventArgs	promise	skip	holds a promise: a member that holds a promise is not supported
+DataSourceChangedEventArgs	query	door	LiveObject<QueryObject>
+DataSourceChangedEventArgs	requestType	door	Property<string>
+DataSourceChangedEventArgs	state	door	LiveObject<DataStateChangeEventArgs>
+DataSourceChangedEventArgs	cancel	door	Property<bool>
+DataSourceChangedEventArgs	name	door	Property<string>
+DataStateChangeEventArgs	action	door	LiveObject<ActionEventArgs>
+DataStateChangeEventArgs	select	door	Property<IReadOnlyList<string>>
+DataStateChangeEventArgs	table	door	Property<string>
+DataStateChangeEventArgs	updateData	skip	a Function EJ2 gives no signature
+DataStateChangeEventArgs	where	door	LiveObjects<Predicate>
+DialogEventArgs	cancel	door	Property<bool>
+DialogEventArgs	data	door	Property<TRow>
+DialogEventArgs	element	door	LiveObject<ElementObject>
+DialogEventArgs	name	door	Property<string>
+DialogEventArgs	requestType	door	Property<FusionKanbanCurrentAction>
+DialogEventArgs	target	door	LiveObject<ElementObject>
+KanbanDialog	closeDialog	door	1 overload
+KanbanDialog	destroy	door	1 overload
+KanbanDialog	dialogObj	door	LiveObject<Dialog>
+KanbanDialog	formObj	door	LiveObject<FormValidator>
+KanbanDialog	openDialog	door	2 overloads
+DialogSettingsModel	fields	door	LiveObjects<DialogFieldsModel>
+DialogSettingsModel	model	door	LiveObject<KanbanDialogModel>
+DialogSettingsModel	template	door	WriteOnly<string>
+DialogSettingsModel	template as a function	skip	a template the probe never saw called
+DragEventArgs	cancel	door	Property<bool>
+DragEventArgs	data	door	Property<IReadOnlyList<TRow>>
+DragEventArgs	dropIndex	door	Property<int>
+DragEventArgs	element	door	LiveObject<HTEle>
+DragEventArgs	element	door	LiveObjects<HTEle>
+DragEventArgs	event	door	LiveObject<MouseEvent>
+DragEventArgs	name	door	Property<string>
+DragAndDrop	dragObj	door	LiveObject<DragArgs>
+DragAndDrop	isDragging	door	Property<bool>
+DragAndDrop	removeEmptyTrElement	door	1 overload
+DragAndDrop	unWireDragEvents	door	1 overload
+DragAndDrop	wireDragEvents	door	1 overload
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+Keyboard	addRemoveTabIndex	door	1 overload
+Keyboard	cardTabIndexRemove	door	1 overload
+Keyboard	destroy	door	1 overload
+LayoutRender	columnData	skip	untyped (any or Object), not observed by the probe
+LayoutRender	columnKeys	door	Property<IReadOnlyList<string>>
+LayoutRender	destroy	door	1 overload
+LayoutRender	disableAttributeSelection	door	1 overload
+LayoutRender	frozenOrder	door	Property<double>
+LayoutRender	frozenRows	door	2 overloads
+LayoutRender	frozenSwimlaneRow	door	LiveObject<HTEle>
+LayoutRender	getColumnCards	door	2 overloads
+LayoutRender	getColumnData	door	4 overloads
+LayoutRender	getRows	door	1 overload
+LayoutRender	getSwimlaneCards	door	1 overload
+LayoutRender	getWidth	door	1 overload
+LayoutRender	hidePopup	door	1 overload
+LayoutRender	isSelectedCard	door	Property<bool>
+LayoutRender	kanbanRows	door	LiveObjects<HeaderArgs>
+LayoutRender	parent	skip	the component itself
+LayoutRender	popupOverlay	door	LiveObject<HTEle>
+LayoutRender	refresh	door	1 overload
+LayoutRender	refreshCards	door	1 overload
+LayoutRender	refreshHeaders	door	1 overload
+LayoutRender	removeCard	door	1 overload
+LayoutRender	removeFrozenRows	door	1 overload
+LayoutRender	renderCardBasedOnIndex	door	2 overloads
+LayoutRender	renderSwimlaneHeader	door	1 overload
+LayoutRender	renderSwimlaneTree	door	1 overload
+LayoutRender	scrollLeft	door	Property<double>
+LayoutRender	sortOrder	skip	parameter cardData has no usable type
+LayoutRender	swimlaneData	skip	untyped (any or Object), not observed by the probe
+LayoutRender	swimlaneIndex	door	Property<int>
+LayoutRender	treePopup	door	LiveObject<Popup>
+LayoutRender	treeViewObj	door	LiveObject<TreeView>
+LayoutRender	unWireDragEvent	door	1 overload
+LayoutRender	unWireEvents	door	1 overload
+LayoutRender	updateScrollPosition	door	1 overload
+LayoutRender	wireDragEvent	door	1 overload
+LayoutRender	wireEvents	door	1 overload
+L10n	getConstant	door	1 overload
+L10n	setLocale	door	1 overload
+QueryObject	addParams	door	1 overload
+QueryObject	aggregate	door	1 overload
+QueryObject	clone	door	1 overload
+QueryObject	dataManager	skip	@hidden
+QueryObject	distinct	skip	@hidden
+QueryObject	distincts	skip	@hidden
+QueryObject	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	expand	door	1 overload
+QueryObject	expands	skip	@hidden
+QueryObject	fKey	skip	@hidden
+QueryObject	foreignKey	door	1 overload
+QueryObject	from	door	1 overload
+QueryObject	fromTable	skip	@hidden
+QueryObject	group	door	1 overload
+QueryObject	groupedColumns	skip	@hidden
+QueryObject	hierarchy	skip	parameter selectorFn has no usable type
+QueryObject	isChild	skip	@hidden
+QueryObject	isCountRequired	skip	@hidden
+QueryObject	key	skip	@hidden
+QueryObject	lazyLoad	skip	@hidden
+QueryObject	lookups	skip	@hidden
+QueryObject	moduleName	skip	@hidden
+QueryObject	page	door	1 overload
+QueryObject	params	skip	@hidden
+QueryObject	queries	skip	@hidden
+QueryObject	range	door	1 overload
+QueryObject	requiresCount	door	1 overload
+QueryObject	search	door	15 overloads
+QueryObject	select	door	1 overload
+QueryObject	setKey	door	1 overload
+QueryObject	skip	door	1 overload
+QueryObject	sortBy	door	3 overloads
+QueryObject	sortByDesc	door	1 overload
+QueryObject	sortByForeignKey	door	5 overloads
+QueryObject	sortedColumns	skip	@hidden
+QueryObject	subQuery	skip	@hidden
+QueryObject	subQuerySelector	skip	@hidden
+QueryObject	take	door	1 overload
+QueryObject	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+QueryObject	where	door	36 overloads
+QueryCellInfoEventArgs	cancel	door	Property<bool>
+QueryCellInfoEventArgs	data	door	LiveObjects<HeaderArgs>
+QueryCellInfoEventArgs	element	door	LiveObject<ElementObject>
+QueryCellInfoEventArgs	name	door	Property<string>
+QueryCellInfoEventArgs	requestType	door	Property<string>
+ScrollPositionObject	column	skip	untyped (any or Object), not observed by the probe
+ScrollPositionObject	content	door	LiveObject<ScrollOffset>
+SortSettingsModel	direction	door	Property<FusionKanbanSortDirection>
+SortSettingsModel	field	door	Property<string?>
+SortSettingsModel	sortBy	door	Property<FusionKanbanSortOrderBy>
+StackedHeadersModel	keyFields	door	Property<string?>
+StackedHeadersModel	text	door	Property<string?>
+SwimlaneSettingsModel	allowDragAndDrop	door	Property<bool>
+SwimlaneSettingsModel	enableFrozenRows	door	Property<bool>
+SwimlaneSettingsModel	keyField	door	Property<string?>
+SwimlaneSettingsModel	showEmptyRow	door	Property<bool>
+SwimlaneSettingsModel	showItemCount	door	Property<bool>
+SwimlaneSettingsModel	showUnassignedRow	door	Property<bool>
+SwimlaneSettingsModel	sortComparer	skip	a callback whose answer or argument has no single type
+SwimlaneSettingsModel	sortDirection	door	Property<FusionKanbanSortDirection>
+SwimlaneSettingsModel	template	door	WriteOnly<string>
+SwimlaneSettingsModel	template as a function	skip	a template the probe never saw called
+SwimlaneSettingsModel	textField	door	Property<string?>
+KanbanTooltip	destroy	door	1 overload
+KanbanTooltip	tooltipObj	door	LiveObject<Tooltip>
+KanbanTouch	destroy	door	1 overload
+KanbanTouch	mobilePopup	door	LiveObject<Popup>
+KanbanTouch	tabHold	door	Property<bool>
+KanbanTouch	unWireTouchEvents	door	1 overload
+KanbanTouch	updatePopupContent	door	1 overload
+KanbanTouch	wireTouchEvents	door	1 overload
+VirtualLayoutRender	columnData	skip	untyped (any or Object), not observed by the probe
+VirtualLayoutRender	columnKeys	door	Property<IReadOnlyList<string>>
+VirtualLayoutRender	currentStatus	door	LiveObject<VirtualScrollInfo>
+VirtualLayoutRender	destroy	door	1 overload
+VirtualLayoutRender	disableAttributeSelection	door	1 overload
+VirtualLayoutRender	ensureColumnNotEmpty	door	1 overload
+VirtualLayoutRender	frozenOrder	door	Property<double>
+VirtualLayoutRender	frozenSwimlaneRow	door	LiveObject<HTEle>
+VirtualLayoutRender	getColumnCards	door	2 overloads
+VirtualLayoutRender	getColumnData	door	4 overloads
+VirtualLayoutRender	getWidth	door	1 overload
+VirtualLayoutRender	hidePopup	door	1 overload
+VirtualLayoutRender	isSelectedCard	door	Property<bool>
+VirtualLayoutRender	kanbanRows	door	LiveObjects<HeaderArgs>
+VirtualLayoutRender	parent	skip	the component itself
+VirtualLayoutRender	popupOverlay	door	LiveObject<HTEle>
+VirtualLayoutRender	refresh	door	1 overload
+VirtualLayoutRender	refreshCards	door	1 overload
+VirtualLayoutRender	refreshColumnData	door	3 overloads
+VirtualLayoutRender	refreshHeaders	door	1 overload
+VirtualLayoutRender	removeCard	door	1 overload
+VirtualLayoutRender	renderCardBasedOnIndex	door	4 overloads
+VirtualLayoutRender	renderSwimlaneHeader	door	1 overload
+VirtualLayoutRender	renderSwimlaneTree	door	1 overload
+VirtualLayoutRender	scrollLeft	door	Property<double>
+VirtualLayoutRender	scrollStatus	skip	untyped (any or Object), not observed by the probe
+VirtualLayoutRender	sortOrder	skip	parameter cardData has no usable type
+VirtualLayoutRender	treePopup	door	LiveObject<Popup>
+VirtualLayoutRender	treeViewObj	door	LiveObject<TreeView>
+VirtualLayoutRender	unWireDragEvent	door	1 overload
+VirtualLayoutRender	unWireEvents	door	1 overload
+VirtualLayoutRender	updateScrollPosition	door	1 overload
+VirtualLayoutRender	wireDragEvent	door	1 overload
+VirtualLayoutRender	wireEvents	door	1 overload
+ActionEventArgsState	action	door	LiveObject<ActionEventArgsStateAction>
+KeyboardEvent	altKey	door	ReadOnly<bool>
+KeyboardEvent	code	door	ReadOnly<string>
+KeyboardEvent	ctrlKey	door	ReadOnly<bool>
+KeyboardEvent	isTrusted	door	ReadOnly<bool>
+KeyboardEvent	key	door	ReadOnly<string>
+KeyboardEvent	metaKey	door	ReadOnly<bool>
+KeyboardEvent	preventDefault	door	1 overload
+KeyboardEvent	shiftKey	door	ReadOnly<bool>
+KeyboardEvent	stopPropagation	door	1 overload
+KeyboardEvent	type	door	ReadOnly<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+HTMLTableHeaderCellElement	blur	door	1 overload
+HTMLTableHeaderCellElement	className	door	Property<string>
+HTMLTableHeaderCellElement	click	door	1 overload
+HTMLTableHeaderCellElement	clientHeight	door	ReadOnly<double>
+HTMLTableHeaderCellElement	clientWidth	door	ReadOnly<double>
+HTMLTableHeaderCellElement	focus	door	1 overload
+HTMLTableHeaderCellElement	getAttribute	door	1 overload
+HTMLTableHeaderCellElement	hasAttribute	door	1 overload
+HTMLTableHeaderCellElement	id	door	Property<string>
+HTMLTableHeaderCellElement	innerText	door	Property<string>
+HTMLTableHeaderCellElement	nodeName	door	ReadOnly<string>
+HTMLTableHeaderCellElement	nodeType	door	ReadOnly<double>
+HTMLTableHeaderCellElement	offsetHeight	door	ReadOnly<double>
+HTMLTableHeaderCellElement	offsetLeft	door	ReadOnly<double>
+HTMLTableHeaderCellElement	offsetTop	door	ReadOnly<double>
+HTMLTableHeaderCellElement	offsetWidth	door	ReadOnly<double>
+HTMLTableHeaderCellElement	scrollHeight	door	ReadOnly<double>
+HTMLTableHeaderCellElement	scrollLeft	door	Property<double>
+HTMLTableHeaderCellElement	scrollTop	door	Property<double>
+HTMLTableHeaderCellElement	scrollWidth	door	ReadOnly<double>
+HTMLTableHeaderCellElement	tagName	door	ReadOnly<string>
+HTMLTableHeaderCellElement	textContent	door	Property<string>
+HTMLTableHeaderCellElement	title	door	Property<string>
+MouseEvent	altKey	door	ReadOnly<bool>
+MouseEvent	button	door	ReadOnly<double>
+MouseEvent	clientX	door	ReadOnly<double>
+MouseEvent	clientY	door	ReadOnly<double>
+MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
+MouseEvent	metaKey	door	ReadOnly<bool>
+MouseEvent	pageX	door	ReadOnly<double>
+MouseEvent	pageY	door	ReadOnly<double>
+MouseEvent	preventDefault	door	1 overload
+MouseEvent	shiftKey	door	ReadOnly<bool>
+MouseEvent	stopPropagation	door	1 overload
+MouseEvent	type	door	ReadOnly<string>
+ColumnDragEventArgsColumn	allowDrag	door	Property<bool>
+ColumnDragEventArgsColumn	allowDrop	door	Property<bool>
+ColumnDragEventArgsColumn	allowToggle	door	Property<bool>
+ColumnDragEventArgsColumn	headerText	door	Property<string>
+ColumnDragEventArgsColumn	keyField	door	Property<string>
+ColumnDragEventArgsColumn	maxCount	skip	the probe saw null
+ColumnDragEventArgsColumn	minCount	skip	the probe saw null
+ColumnDragEventArgsColumn	showAddButton	door	Property<bool>
+ColumnDragEventArgsColumn	showItemCount	door	Property<bool>
+ColumnDragEventArgsColumn	template	skip	the probe saw null
+ColumnDragEventArgsColumn	transitionColumns	skip	the probe saw array
+ReturnTypeQuery	dataManager	skip	the probe saw null
+ReturnTypeQuery	distincts	skip	the probe saw array
+ReturnTypeQuery	expands	skip	the probe saw array
+ReturnTypeQuery	fKey	door	Property<string>
+ReturnTypeQuery	fromTable	skip	the probe saw null
+ReturnTypeQuery	groupedColumns	skip	the probe saw array
+ReturnTypeQuery	isChild	door	Property<bool>
+ReturnTypeQuery	isCountRequired	skip	the probe saw null
+ReturnTypeQuery	key	door	Property<string>
+ReturnTypeQuery	lazyLoad	skip	the probe saw array
+ReturnTypeQuery	params	skip	the probe saw array
+ReturnTypeQuery	queries	skip	the probe saw array
+ReturnTypeQuery	sortedColumns	skip	the probe saw array
+ReturnTypeQuery	subQuery	skip	the probe saw null
+ReturnTypeQuery	subQuerySelector	skip	the probe saw null
+ReturnTypeState	action	door	LiveObject<ReturnTypeStateAction>
+PendingState	isDataChanged	door	Property<bool>
+PendingState	isPending	door	Property<bool>
+PendingState	resolver	skip	a Function EJ2 gives no signature
+Predicate	[index]	skip	not a C# identifier
+Predicate	and	door	28 overloads
+Predicate	andnot	door	28 overloads
+Predicate	comparer	skip	@hidden
+Predicate	condition	skip	@hidden
+Predicate	field	skip	@hidden
+Predicate	ignoreAccent	skip	@hidden
+Predicate	ignoreCase	skip	@hidden
+Predicate	isComplex	skip	@hidden
+Predicate	matchCase	skip	@hidden
+Predicate	operator	skip	@hidden
+Predicate	or	door	28 overloads
+Predicate	ornot	door	28 overloads
+Predicate	predicates	skip	@hidden
+Predicate	toJson	door	1 overload
+Predicate	validate	door	1 overload
+Predicate	value	skip	@hidden
+Dialog	addEventListener	skip	parameter handler has no usable type
+Dialog	allowDragging	door	Property<bool>
+Dialog	allowServerDataBinding	door	Property<bool>
+Dialog	animationSettings	door	LiveObject<AnimationSettingsModel>
+Dialog	appendTo	door	3 overloads
+Dialog	beforeClose	door	Event<BeforeCloseEventArgs>
+Dialog	beforeOpen	door	Event<BeforeOpenEventArgs>
+Dialog	beforeSanitizeHtml	door	Event<BeforeSanitizeHtmlArgs>
+Dialog	buttons	door	LiveObjects<ButtonPropsModel>
+Dialog	close	skip	its payload has no type and the probe saw none
+Dialog	closeOnEscape	door	Property<bool>
+Dialog	content	door	WriteOnly<string>
+Dialog	content as a function	skip	a template the probe never saw called
+Dialog	created	skip	its payload has no type and the probe saw none
+Dialog	cssClass	door	Property<string>
+Dialog	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+Dialog	dataBind	door	1 overload
+Dialog	destroy	door	1 overload
+Dialog	destroyed	door	Event<EventObject>
+Dialog	drag	skip	its payload has no type and the probe saw none
+Dialog	dragStart	skip	its payload has no type and the probe saw none
+Dialog	dragStop	skip	its payload has no type and the probe saw none
+Dialog	ej2StatePersistenceVersion	door	Property<string>
+Dialog	element	door	LiveObject<HTEle>
+Dialog	enableHtmlSanitizer	door	Property<bool>
+Dialog	enablePersistence	door	Property<bool>
+Dialog	enableResize	door	Property<bool>
+Dialog	enableRtl	door	Property<bool>
+Dialog	footerTemplate	door	WriteOnly<string>
+Dialog	footerTemplate as a function	skip	a template the probe never saw called
+Dialog	getButtons	skip	a return that is a union
+Dialog	getDimension	door	1 overload
+Dialog	getRootElement	door	1 overload
+Dialog	header	door	WriteOnly<string>
+Dialog	header as a function	skip	a template the probe never saw called
+Dialog	height	door	WriteOnly<double>
+Dialog	height	door	WriteOnly<string>
+Dialog	hide	door	2 overloads
+Dialog	ignoreCollectionWatch	door	Property<bool>
+Dialog	isAngular	door	Property<bool>
+Dialog	isDestroyed	door	Property<bool>
+Dialog	isModal	door	Property<bool>
+Dialog	isReact	door	Property<bool>
+Dialog	isServerRendered	door	Property<bool>
+Dialog	isVue	door	Property<bool>
+Dialog	locale	door	Property<string>
+Dialog	minHeight	door	WriteOnly<double>
+Dialog	minHeight	door	WriteOnly<string>
+Dialog	open	skip	its payload has no type and the probe saw none
+Dialog	overlayClick	skip	its payload has no type and the probe saw none
+Dialog	portals	skip	untyped (any or Object), not observed by the probe
+Dialog	position	door	LiveObject<PositionDataModel>
+Dialog	refresh	door	1 overload
+Dialog	refreshPosition	door	1 overload
+Dialog	removeEventListener	skip	parameter handler has no usable type
+Dialog	resizeHandles	door	Property<IReadOnlyList<FusionKanbanResizeHandles>>
+Dialog	resizeStart	skip	its payload has no type and the probe saw none
+Dialog	resizeStop	skip	its payload has no type and the probe saw none
+Dialog	resizing	skip	its payload has no type and the probe saw none
+Dialog	root	skip	untyped (any or Object), not observed by the probe
+Dialog	sanitizeHelper	door	1 overload
+Dialog	serverDataBind	door	1 overload
+Dialog	show	door	2 overloads
+Dialog	showCloseIcon	door	Property<bool>
+Dialog	target	door	Property<string?>
+Dialog	target	door	LiveObject<HTEle>
+Dialog	visible	door	Property<bool>
+Dialog	width	door	WriteOnly<double>
+Dialog	width	door	WriteOnly<string>
+Dialog	zIndex	door	Property<int>
+FormValidator	addEventListener	skip	parameter handler has no usable type
+FormValidator	addRules	skip	parameter rules has no usable type
+FormValidator	allowServerDataBinding	door	Property<bool>
+FormValidator	change	door	Event<EventObject>
+FormValidator	click	door	Event<EventObject>
+FormValidator	customPlacement	skip	its payload has no type and the probe saw none
+FormValidator	dataBind	door	1 overload
+FormValidator	defaultMessages	door	Property<IReadOnlyDictionary<string, string>>
+FormValidator	destroy	door	1 overload
+FormValidator	element	door	LiveObject<HTMLFormElement>
+FormValidator	errorClass	door	Property<string>
+FormValidator	errorContainer	door	Property<string>
+FormValidator	errorElement	door	Property<string>
+FormValidator	errorOption	door	Property<FusionKanbanErrorOption>
+FormValidator	focusout	door	Event<EventObject>
+FormValidator	getInputElement	door	1 overload
+FormValidator	ignore	door	Property<string>
+FormValidator	ignoreCollectionWatch	door	Property<bool>
+FormValidator	isDestroyed	door	Property<bool>
+FormValidator	isServerRendered	door	Property<bool>
+FormValidator	keyup	door	Event<KeyboardEvent>
+FormValidator	locale	door	Property<string>
+FormValidator	refresh	door	1 overload
+FormValidator	removeEventListener	skip	parameter handler has no usable type
+FormValidator	removeRules	door	3 overloads
+FormValidator	reset	door	1 overload
+FormValidator	rules	skip	untyped (any or Object), not observed by the probe
+FormValidator	serverDataBind	door	1 overload
+FormValidator	submit	door	Event<EventObject>
+FormValidator	validClass	door	Property<string>
+FormValidator	validate	door	2 overloads
+FormValidator	validationBegin	skip	its payload has no type and the probe saw none
+FormValidator	validationComplete	skip	its payload has no type and the probe saw none
+DialogFieldsModel	key	door	Property<string?>
+DialogFieldsModel	text	door	Property<string?>
+DialogFieldsModel	type	door	Property<FusionKanbanDialogFieldType?>
+DialogFieldsModel	validationRules	skip	untyped (any or Object), not observed by the probe
+KanbanDialogModel	allowDragging	door	Property<bool>
+KanbanDialogModel	animationSettings	door	LiveObject<AnimationSettingsModel>
+KanbanDialogModel	closeOnEscape	door	Property<bool>
+KanbanDialogModel	cssClass	door	Property<string>
+KanbanDialogModel	enableResize	door	Property<bool>
+KanbanDialogModel	height	door	WriteOnly<double>
+KanbanDialogModel	height	door	WriteOnly<string>
+KanbanDialogModel	isModal	door	Property<bool>
+KanbanDialogModel	minHeight	door	WriteOnly<double>
+KanbanDialogModel	minHeight	door	WriteOnly<string>
+KanbanDialogModel	position	door	LiveObject<PositionDataModel>
+KanbanDialogModel	showCloseIcon	door	Property<bool>
+KanbanDialogModel	target	door	Property<string?>
+KanbanDialogModel	target	door	LiveObject<HTEle>
+KanbanDialogModel	width	door	WriteOnly<double>
+KanbanDialogModel	width	door	WriteOnly<string>
+KanbanDialogModel	zIndex	door	Property<int>
+DragArgs	cardDetails	skip	untyped (any or Object), not observed by the probe
+DragArgs	cloneElement	door	LiveObject<HTEle>
+DragArgs	draggedClone	door	LiveObject<HTEle>
+DragArgs	element	door	LiveObject<HTEle>
+DragArgs	instance	door	LiveObject<Draggable>
+DragArgs	modifiedData	skip	untyped (any or Object), not observed by the probe
+DragArgs	name	door	Property<string>
+DragArgs	navigationInterval	door	Property<double>
+DragArgs	pageX	door	Property<double>
+DragArgs	pageY	door	Property<double>
+DragArgs	selectedCards	door	LiveObject<HTEle>
+DragArgs	selectedCards	door	LiveObjects<HTEle>
+DragArgs	targetClone	door	LiveObject<HTEle>
+DragArgs	targetCloneMulti	door	LiveObject<HTEle>
+HeaderArgs	count	door	Property<int>
+HeaderArgs	keyField	door	WriteOnly<double>
+HeaderArgs	keyField	door	WriteOnly<string>
+HeaderArgs	textField	door	Property<string>
+Popup	actionOnScroll	door	Property<FusionKanbanActionOnScrollType>
+Popup	addEventListener	skip	parameter handler has no usable type
+Popup	allowServerDataBinding	door	Property<bool>
+Popup	appendTo	door	3 overloads
+Popup	close	skip	its payload has no type and the probe saw none
+Popup	collision	door	LiveObject<CollisionAxis>
+Popup	content	door	Property<string?>
+Popup	content	door	LiveObject<HTEle>
+Popup	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+Popup	dataBind	door	1 overload
+Popup	destroy	door	1 overload
+Popup	ej2StatePersistenceVersion	door	Property<string>
+Popup	element	door	LiveObject<HTEle>
+Popup	enablePersistence	door	Property<bool>
+Popup	enableRtl	door	Property<bool>
+Popup	getRootElement	door	1 overload
+Popup	getScrollableParent	door	1 overload
+Popup	height	door	WriteOnly<double>
+Popup	height	door	WriteOnly<string>
+Popup	hide	door	2 overloads
+Popup	hideAnimation	door	LiveObject<AnimationModel>
+Popup	ignoreCollectionWatch	door	Property<bool>
+Popup	isAngular	door	Property<bool>
+Popup	isDestroyed	door	Property<bool>
+Popup	isReact	door	Property<bool>
+Popup	isServerRendered	door	Property<bool>
+Popup	isVue	door	Property<bool>
+Popup	locale	door	Property<string>
+Popup	offsetX	door	Property<double>
+Popup	offsetY	door	Property<double>
+Popup	open	skip	its payload has no type and the probe saw none
+Popup	portals	skip	untyped (any or Object), not observed by the probe
+Popup	position	door	LiveObject<PositionDataModel>
+Popup	refresh	door	1 overload
+Popup	refreshPosition	door	3 overloads
+Popup	relateTo	door	Property<string>
+Popup	relateTo	door	LiveObject<HTEle>
+Popup	removeEventListener	skip	parameter handler has no usable type
+Popup	resolveCollision	door	1 overload
+Popup	root	skip	untyped (any or Object), not observed by the probe
+Popup	serverDataBind	door	1 overload
+Popup	show	door	3 overloads
+Popup	showAnimation	door	LiveObject<AnimationModel>
+Popup	targetExitViewport	skip	its payload has no type and the probe saw none
+Popup	targetType	door	Property<FusionKanbanTargetType>
+Popup	unwireScrollEvents	door	1 overload
+Popup	viewPortElement	door	LiveObject<HTEle>
+Popup	width	door	WriteOnly<double>
+Popup	width	door	WriteOnly<string>
+Popup	wireScrollEvents	door	1 overload
+Popup	zIndex	door	Property<int>
+TreeView	actionFailure	door	Event<FailureEventArgs>
+TreeView	addEventListener	skip	parameter handler has no usable type
+TreeView	addNodes	skip	parameter nodes has no usable type
+TreeView	allowDragAndDrop	door	Property<bool>
+TreeView	allowEditing	door	Property<bool>
+TreeView	allowMultiSelection	door	Property<bool>
+TreeView	allowServerDataBinding	door	Property<bool>
+TreeView	allowTextWrap	door	Property<bool>
+TreeView	animation	door	LiveObject<NodeAnimationSettingsModel>
+TreeView	appendTo	door	3 overloads
+TreeView	autoCheck	door	Property<bool>
+TreeView	beginEdit	door	2 overloads
+TreeView	checkAll	door	2 overloads
+TreeView	checkDisabledChildren	door	Property<bool>
+TreeView	checkOnClick	door	Property<bool>
+TreeView	checkedNodes	door	Property<IReadOnlyList<string>>
+TreeView	collapseAll	door	4 overloads
+TreeView	created	skip	its payload has no type and the probe saw none
+TreeView	cssClass	door	Property<string>
+TreeView	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+TreeView	dataBind	door	1 overload
+TreeView	dataBound	door	Event<DataBoundEventArgs>
+TreeView	dataSourceChanged	door	Event<DataSourceChangedEventArgsObject>
+TreeView	destroy	door	1 overload
+TreeView	destroyed	skip	its payload has no type and the probe saw none
+TreeView	disableHtmlEncode	door	Property<bool>
+TreeView	disableNodes	door	1 overload
+TreeView	disabled	door	Property<bool>
+TreeView	dragArea	door	Property<string?>
+TreeView	dragArea	door	LiveObject<HTEle>
+TreeView	drawNode	door	Event<DrawNodeEventArgs>
+TreeView	ej2StatePersistenceVersion	door	Property<string>
+TreeView	element	door	LiveObject<HTEle>
+TreeView	enableHtmlSanitizer	door	Property<bool>
+TreeView	enableNodes	door	1 overload
+TreeView	enablePersistence	door	Property<bool>
+TreeView	enableRtl	door	Property<bool>
+TreeView	ensureVisible	door	2 overloads
+TreeView	expandAll	door	5 overloads
+TreeView	expandOn	door	Property<FusionKanbanExpandOnSettings>
+TreeView	expandedNodes	door	Property<IReadOnlyList<string>>
+TreeView	fields	door	LiveObject<FieldsSettingsModel>
+TreeView	fullRowNavigable	door	Property<bool>
+TreeView	fullRowSelect	door	Property<bool>
+TreeView	getAllCheckedNodes	door	1 overload
+TreeView	getDisabledNodes	door	1 overload
+TreeView	getNode	door	2 overloads
+TreeView	getPersistData	skip	@hidden
+TreeView	getRootElement	door	1 overload
+TreeView	getTreeData	door	3 overloads
+TreeView	ignoreCollectionWatch	door	Property<bool>
+TreeView	isAngular	door	Property<bool>
+TreeView	isDestroyed	door	Property<bool>
+TreeView	isFilter	door	Property<bool>
+TreeView	isReact	door	Property<bool>
+TreeView	isServerRendered	door	Property<bool>
+TreeView	isVue	door	Property<bool>
+TreeView	keyPress	door	Event<NodeKeyPressEventArgs>
+TreeView	loadOnDemand	door	Property<bool>
+TreeView	locale	door	Property<string>
+TreeView	moveNodes	door	4 overloads
+TreeView	nodeChecked	door	Event<NodeCheckEventArgs>
+TreeView	nodeChecking	door	Event<NodeCheckEventArgs>
+TreeView	nodeClicked	door	Event<NodeClickEventArgs>
+TreeView	nodeCollapsed	door	Event<NodeExpandEventArgs>
+TreeView	nodeCollapsing	door	Event<NodeExpandEventArgs>
+TreeView	nodeDragStart	door	Event<DragAndDropEventArgs>
+TreeView	nodeDragStop	door	Event<DragAndDropEventArgs>
+TreeView	nodeDragging	door	Event<DragAndDropEventArgs>
+TreeView	nodeDropped	door	Event<DragAndDropEventArgs>
+TreeView	nodeEdited	door	Event<NodeEditEventArgs>
+TreeView	nodeEditing	door	Event<NodeEditEventArgs>
+TreeView	nodeExpanded	door	Event<NodeExpandEventArgs>
+TreeView	nodeExpanding	door	Event<NodeExpandEventArgs>
+TreeView	nodeSelected	door	Event<NodeSelectEventArgs>
+TreeView	nodeSelecting	door	Event<NodeSelectEventArgs>
+TreeView	nodeTemplate	door	WriteOnly<string>
+TreeView	nodeTemplate as a function	skip	a template the probe never saw called
+TreeView	portals	skip	untyped (any or Object), not observed by the probe
+TreeView	refresh	door	1 overload
+TreeView	refreshNode	skip	parameter newData has no usable type
+TreeView	removeEventListener	skip	parameter handler has no usable type
+TreeView	removeNodes	door	1 overload
+TreeView	root	skip	untyped (any or Object), not observed by the probe
+TreeView	selectedNodes	door	Property<IReadOnlyList<string>>
+TreeView	serverDataBind	door	1 overload
+TreeView	showCheckBox	door	Property<bool>
+TreeView	sortOrder	door	Property<FusionKanbanSortOrder>
+TreeView	uncheckAll	door	2 overloads
+TreeView	updateNode	door	2 overloads
+ScrollOffset	left	door	Property<double>
+ScrollOffset	top	door	Property<double>
+Tooltip	addEventListener	skip	parameter handler has no usable type
+Tooltip	afterClose	door	Event<TooltipEventArgs>
+Tooltip	afterOpen	door	Event<TooltipEventArgs>
+Tooltip	allowServerDataBinding	door	Property<bool>
+Tooltip	animation	door	LiveObject<AnimationModelObject>
+Tooltip	appendTo	door	3 overloads
+Tooltip	beforeClose	door	Event<TooltipEventArgs>
+Tooltip	beforeCollision	door	Event<TooltipEventArgs>
+Tooltip	beforeOpen	door	Event<TooltipEventArgs>
+Tooltip	beforeRender	door	Event<TooltipEventArgs>
+Tooltip	close	door	2 overloads
+Tooltip	closeDelay	door	Property<double>
+Tooltip	container	door	Property<string>
+Tooltip	container	door	LiveObject<HTEle>
+Tooltip	content	door	WriteOnly<string>
+Tooltip	content as a function	skip	a template the probe never saw called
+Tooltip	created	skip	its payload has no type and the probe saw none
+Tooltip	cssClass	door	Property<string?>
+Tooltip	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+Tooltip	dataBind	door	1 overload
+Tooltip	destroy	door	1 overload
+Tooltip	destroyed	skip	its payload has no type and the probe saw none
+Tooltip	ej2StatePersistenceVersion	door	Property<string>
+Tooltip	element	door	LiveObject<HTEle>
+Tooltip	enableHtmlParse	door	Property<bool>
+Tooltip	enableHtmlSanitizer	door	Property<bool>
+Tooltip	enablePersistence	door	Property<bool>
+Tooltip	enableRtl	door	Property<bool>
+Tooltip	getRootElement	door	1 overload
+Tooltip	height	door	WriteOnly<double>
+Tooltip	height	door	WriteOnly<string>
+Tooltip	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+Tooltip	ignoreCollectionWatch	door	Property<bool>
+Tooltip	isAngular	door	Property<bool>
+Tooltip	isDestroyed	door	Property<bool>
+Tooltip	isReact	door	Property<bool>
+Tooltip	isServerRendered	door	Property<bool>
+Tooltip	isSticky	door	Property<bool>
+Tooltip	isVue	door	Property<bool>
+Tooltip	locale	door	Property<string>
+Tooltip	mouseTrail	door	Property<bool>
+Tooltip	offsetX	door	Property<double>
+Tooltip	offsetY	door	Property<double>
+Tooltip	open	door	3 overloads
+Tooltip	openDelay	door	Property<double>
+Tooltip	opensOn	door	Property<string>
+Tooltip	portals	skip	untyped (any or Object), not observed by the probe
+Tooltip	position	door	Property<FusionKanbanPosition>
+Tooltip	refresh	door	2 overloads
+Tooltip	removeEventListener	skip	parameter handler has no usable type
+Tooltip	root	skip	untyped (any or Object), not observed by the probe
+Tooltip	serverDataBind	door	1 overload
+Tooltip	showTipPointer	door	Property<bool>
+Tooltip	target	door	Property<string>
+Tooltip	tipPointerPosition	door	Property<FusionKanbanTipPointerPosition>
+Tooltip	width	door	WriteOnly<double>
+Tooltip	width	door	WriteOnly<string>
+Tooltip	windowCollision	door	Property<bool>
+VirtualScrollInfo	block	door	Property<double>
+VirtualScrollInfo	column	door	WriteOnly<double>
+VirtualScrollInfo	column	door	WriteOnly<string>
+VirtualScrollInfo	columnHeight	door	Property<double>
+VirtualScrollInfo	columnOverAllHeight	door	Property<double>
+VirtualScrollInfo	currentBlockIndex	door	Property<IReadOnlyList<int>>
+VirtualScrollInfo	currentScrollTop	door	Property<double>
+VirtualScrollInfo	maxBlock	door	Property<double>
+VirtualScrollInfo	newBlockIndex	door	Property<IReadOnlyList<int>>
+VirtualScrollInfo	offsets	skip	untyped (any or Object), not observed by the probe
+VirtualScrollInfo	oldBlockIndex	door	Property<IReadOnlyList<int>>
+VirtualScrollInfo	page	door	Property<int>
+VirtualScrollInfo	previousScrollTop	door	Property<double>
+VirtualScrollInfo	previousTimeStamps	door	Property<double>
+VirtualScrollInfo	scrollDirection	door	Property<string>
+VirtualScrollInfo	singleIndexCardCount	door	Property<int>
+VirtualScrollInfo	tempOffsets	skip	untyped (any or Object), not observed by the probe
+VirtualScrollInfo	totalColumnData	door	Property<double>
+AnimationSettingsModel	delay	door	Property<double>
+AnimationSettingsModel	duration	door	Property<double>
+AnimationSettingsModel	effect	door	Property<FusionKanbanDialogEffect>
+BeforeCloseEventArgs	cancel	door	Property<bool>
+BeforeCloseEventArgs	closedBy	door	Property<string>
+BeforeCloseEventArgs	container	door	LiveObject<HTEle>
+BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
+BeforeCloseEventArgs	event	door	LiveObject<EventObject>
+BeforeCloseEventArgs	isInteracted	door	Property<bool>
+BeforeCloseEventArgs	preventFocus	door	Property<bool>
+BeforeCloseEventArgs	target	door	Property<string>
+BeforeCloseEventArgs	target	door	LiveObject<HTEle>
+BeforeOpenEventArgs	cancel	door	Property<bool>
+BeforeOpenEventArgs	container	door	LiveObject<HTEle>
+BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
+BeforeOpenEventArgs	maxHeight	door	Property<string>
+BeforeOpenEventArgs	target	door	Property<string>
+BeforeOpenEventArgs	target	door	LiveObject<HTEle>
+BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
+BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
+BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
+ButtonPropsModel	buttonModel	door	LiveObject<ButtonModel>
+ButtonPropsModel	click	skip	its payload has no type and the probe saw none
+ButtonPropsModel	isFlat	door	Property<bool>
+ButtonPropsModel	type	door	Property<string>
+PositionDataModel	X	door	WriteOnly<double>
+PositionDataModel	X	door	WriteOnly<string>
+PositionDataModel	Y	door	WriteOnly<double>
+PositionDataModel	Y	door	WriteOnly<string>
+HTMLFormElement	blur	door	1 overload
+HTMLFormElement	className	door	Property<string>
+HTMLFormElement	click	door	1 overload
+HTMLFormElement	clientHeight	door	ReadOnly<double>
+HTMLFormElement	clientWidth	door	ReadOnly<double>
+HTMLFormElement	focus	door	1 overload
+HTMLFormElement	getAttribute	door	1 overload
+HTMLFormElement	hasAttribute	door	1 overload
+HTMLFormElement	id	door	Property<string>
+HTMLFormElement	innerText	door	Property<string>
+HTMLFormElement	nodeName	door	ReadOnly<string>
+HTMLFormElement	nodeType	door	ReadOnly<double>
+HTMLFormElement	offsetHeight	door	ReadOnly<double>
+HTMLFormElement	offsetLeft	door	ReadOnly<double>
+HTMLFormElement	offsetTop	door	ReadOnly<double>
+HTMLFormElement	offsetWidth	door	ReadOnly<double>
+HTMLFormElement	scrollHeight	door	ReadOnly<double>
+HTMLFormElement	scrollLeft	door	Property<double>
+HTMLFormElement	scrollTop	door	Property<double>
+HTMLFormElement	scrollWidth	door	ReadOnly<double>
+HTMLFormElement	tagName	door	ReadOnly<string>
+HTMLFormElement	textContent	door	Property<string>
+HTMLFormElement	title	door	Property<string>
+HTMLInputElement	blur	door	1 overload
+HTMLInputElement	className	door	Property<string>
+HTMLInputElement	click	door	1 overload
+HTMLInputElement	clientHeight	door	ReadOnly<double>
+HTMLInputElement	clientWidth	door	ReadOnly<double>
+HTMLInputElement	focus	door	1 overload
+HTMLInputElement	getAttribute	door	1 overload
+HTMLInputElement	hasAttribute	door	1 overload
+HTMLInputElement	id	door	Property<string>
+HTMLInputElement	innerText	door	Property<string>
+HTMLInputElement	nodeName	door	ReadOnly<string>
+HTMLInputElement	nodeType	door	ReadOnly<double>
+HTMLInputElement	offsetHeight	door	ReadOnly<double>
+HTMLInputElement	offsetLeft	door	ReadOnly<double>
+HTMLInputElement	offsetTop	door	ReadOnly<double>
+HTMLInputElement	offsetWidth	door	ReadOnly<double>
+HTMLInputElement	scrollHeight	door	ReadOnly<double>
+HTMLInputElement	scrollLeft	door	Property<double>
+HTMLInputElement	scrollTop	door	Property<double>
+HTMLInputElement	scrollWidth	door	ReadOnly<double>
+HTMLInputElement	tagName	door	ReadOnly<string>
+HTMLInputElement	textContent	door	Property<string>
+HTMLInputElement	title	door	Property<string>
+Draggable	abort	door	Property<string>
+Draggable	abort	door	Property<IReadOnlyList<string>>
+Draggable	addEventListener	skip	parameter handler has no usable type
+Draggable	allowServerDataBinding	door	Property<bool>
+Draggable	axis	door	Property<FusionKanbanDragDirection>
+Draggable	clone	door	Property<bool>
+Draggable	currentStateTarget	skip	untyped (any or Object), not observed by the probe
+Draggable	cursorAt	door	LiveObject<PositionModel>
+Draggable	dataBind	door	1 overload
+Draggable	destroy	door	1 overload
+Draggable	distance	door	Property<double>
+Draggable	drag	skip	a Function EJ2 gives no signature
+Draggable	dragArea	door	Property<string>
+Draggable	dragArea	door	LiveObject<HTEle>
+Draggable	dragStart	skip	a Function EJ2 gives no signature
+Draggable	dragStop	skip	a Function EJ2 gives no signature
+Draggable	droppables	skip	untyped (any or Object), not observed by the probe
+Draggable	element	door	LiveObject<HTEle>
+Draggable	getModuleName	door	1 overload
+Draggable	handle	door	Property<string>
+Draggable	helper	skip	a Function EJ2 gives no signature
+Draggable	ignoreCollectionWatch	door	Property<bool>
+Draggable	isDestroyed	door	Property<bool>
+Draggable	isDragScroll	door	Property<bool>
+Draggable	isServerRendered	door	Property<bool>
+Draggable	onPropertyChanged	door	1 overload
+Draggable	removeEventListener	skip	parameter handler has no usable type
+Draggable	scope	door	Property<string>
+Draggable	serverDataBind	door	1 overload
+CollisionAxis	X	door	Property<FusionKanbanCollisionType>
+CollisionAxis	Y	door	Property<FusionKanbanCollisionType>
+AnimationModel	begin	door	Event<AnimationOptions>
+AnimationModel	delay	door	Property<double>
+AnimationModel	duration	door	Property<double>
+AnimationModel	end	door	Event<AnimationOptions>
+AnimationModel	fail	door	Event<AnimationOptions>
+AnimationModel	name	door	Property<FusionKanbanActionSettingsEffect>
+AnimationModel	progress	door	Event<AnimationOptions>
+AnimationModel	timingFunction	door	Property<string>
+FailureEventArgs	error	skip	holds other Error
+NodeAnimationSettingsModel	collapse	door	LiveObject<ActionSettingsModel>
+NodeAnimationSettingsModel	expand	door	LiveObject<ActionSettingsModel>
+DataBoundEventArgs	data	door	Property<IReadOnlyList<TRow>>
+DataSourceChangedEventArgsObject	action	door	Property<string>
+DataSourceChangedEventArgsObject	data	door	Property<IReadOnlyList<TRow>>
+DataSourceChangedEventArgsObject	nodeData	skip	untyped (any or Object), not observed by the probe
+DrawNodeEventArgs	node	door	LiveObject<HTMLLIElement>
+DrawNodeEventArgs	nodeData	skip	untyped (any or Object), not observed by the probe
+DrawNodeEventArgs	text	door	Property<string>
+FieldsSettingsModel	child	door	Property<string>
+FieldsSettingsModel	child	door	WriteOnly<FusionKanbanFieldsSettingsModel<TRow>>
+FieldsSettingsModel	dataSource	door	Property<IReadOnlyList<TRow>>
+FieldsSettingsModel	expanded	door	Property<string>
+FieldsSettingsModel	hasChildren	door	Property<string>
+FieldsSettingsModel	htmlAttributes	door	Property<string>
+FieldsSettingsModel	iconCss	door	Property<string>
+FieldsSettingsModel	id	door	Property<string>
+FieldsSettingsModel	imageUrl	door	Property<string>
+FieldsSettingsModel	isChecked	door	Property<string>
+FieldsSettingsModel	navigateUrl	door	Property<string>
+FieldsSettingsModel	parentID	door	Property<string>
+FieldsSettingsModel	query	door	LiveObject<QueryObject>
+FieldsSettingsModel	selectable	door	Property<string>
+FieldsSettingsModel	selected	door	Property<string>
+FieldsSettingsModel	tableName	door	Property<string>
+FieldsSettingsModel	text	door	Property<string>
+FieldsSettingsModel	tooltip	door	Property<string>
+NodeKeyPressEventArgs	cancel	door	Property<bool>
+NodeKeyPressEventArgs	event	door	LiveObject<KeyboardEventArgs>
+NodeKeyPressEventArgs	node	door	LiveObject<HTMLLIElement>
+NodeCheckEventArgs	action	door	Property<string>
+NodeCheckEventArgs	cancel	door	Property<bool>
+NodeCheckEventArgs	data	door	Property<IReadOnlyList<TRow>>
+NodeCheckEventArgs	isInteracted	door	Property<bool>
+NodeCheckEventArgs	node	door	LiveObject<HTMLLIElement>
+NodeClickEventArgs	event	door	LiveObject<MouseEvent>
+NodeClickEventArgs	node	door	LiveObject<HTMLLIElement>
+NodeExpandEventArgs	cancel	door	Property<bool>
+NodeExpandEventArgs	event	skip	a union of object %40syncfusion%2Fej2-base:KeyboardEventArgs@1, object lib.dom:MouseEvent@1, object %40syncfusion%2Fej2-base:TapEventArgs@1
+NodeExpandEventArgs	isInteracted	door	Property<bool>
+NodeExpandEventArgs	node	door	LiveObject<HTMLLIElement>
+NodeExpandEventArgs	nodeData	skip	untyped (any or Object), not observed by the probe
+DragAndDropEventArgs	cancel	door	Property<bool>
+DragAndDropEventArgs	clonedNode	door	LiveObject<HTEle>
+DragAndDropEventArgs	draggedNode	door	LiveObject<HTMLLIElement>
+DragAndDropEventArgs	draggedNodeData	skip	untyped (any or Object), not observed by the probe
+DragAndDropEventArgs	draggedParentNode	door	LiveObject<ElementObject>
+DragAndDropEventArgs	dropIndex	door	Property<int>
+DragAndDropEventArgs	dropIndicator	door	Property<string>
+DragAndDropEventArgs	dropLevel	door	Property<double>
+DragAndDropEventArgs	dropTarget	door	LiveObject<ElementObject>
+DragAndDropEventArgs	droppedNode	door	LiveObject<HTMLLIElement>
+DragAndDropEventArgs	droppedNodeData	skip	untyped (any or Object), not observed by the probe
+DragAndDropEventArgs	event	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+DragAndDropEventArgs	position	door	Property<string>
+DragAndDropEventArgs	preventTargetExpand	door	Property<bool>
+DragAndDropEventArgs	target	door	LiveObject<HTEle>
+NodeEditEventArgs	cancel	door	Property<bool>
+NodeEditEventArgs	innerHtml	door	Property<string>
+NodeEditEventArgs	newText	door	Property<string>
+NodeEditEventArgs	node	door	LiveObject<HTMLLIElement>
+NodeEditEventArgs	nodeData	skip	untyped (any or Object), not observed by the probe
+NodeEditEventArgs	oldText	door	Property<string>
+NodeSelectEventArgs	action	door	Property<string>
+NodeSelectEventArgs	cancel	door	Property<bool>
+NodeSelectEventArgs	isInteracted	door	Property<bool>
+NodeSelectEventArgs	node	door	LiveObject<HTMLLIElement>
+NodeSelectEventArgs	nodeData	skip	untyped (any or Object), not observed by the probe
+TooltipEventArgs	cancel	door	Property<bool>
+TooltipEventArgs	collidedPosition	door	Property<string>
+TooltipEventArgs	element	door	LiveObject<HTEle>
+TooltipEventArgs	event	door	LiveObject<EventObject>
+TooltipEventArgs	isInteracted	door	Property<bool>
+TooltipEventArgs	name	door	Property<string>
+TooltipEventArgs	target	door	LiveObject<HTEle>
+TooltipEventArgs	type	door	Property<string>
+AnimationModelObject	close	door	LiveObject<TooltipAnimationSettings>
+AnimationModelObject	open	door	LiveObject<TooltipAnimationSettings>
+SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
+SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
+ButtonModel	content	door	Property<string>
+ButtonModel	created	door	Event<EventObject>
+ButtonModel	cssClass	door	Property<string>
+ButtonModel	disabled	door	Property<bool>
+ButtonModel	enableHtmlSanitizer	door	Property<bool>
+ButtonModel	enablePersistence	door	Property<bool>
+ButtonModel	enableRtl	door	Property<bool>
+ButtonModel	iconCss	door	Property<string>
+ButtonModel	iconPosition	door	Property<FusionKanbanIconPosition>
+ButtonModel	isPrimary	door	Property<bool>
+ButtonModel	isToggle	door	Property<bool>
+ButtonModel	locale	door	Property<string>
+PositionModel	left	door	Property<double>
+PositionModel	top	door	Property<double>
+DraggableModel	abort	door	Property<string>
+DraggableModel	abort	door	Property<IReadOnlyList<string>>
+DraggableModel	axis	door	Property<FusionKanbanDragDirection>
+DraggableModel	clone	door	Property<bool>
+DraggableModel	cursorAt	door	LiveObject<PositionModel>
+DraggableModel	distance	door	Property<double>
+DraggableModel	drag	skip	a Function EJ2 gives no signature
+DraggableModel	dragArea	door	Property<string>
+DraggableModel	dragArea	door	LiveObject<HTEle>
+DraggableModel	dragStart	skip	a Function EJ2 gives no signature
+DraggableModel	dragStop	skip	a Function EJ2 gives no signature
+DraggableModel	handle	door	Property<string>
+DraggableModel	helper	skip	a Function EJ2 gives no signature
+DraggableModel	isDragScroll	door	Property<bool>
+DraggableModel	scope	door	Property<string>
+AnimationOptions	begin	door	Event<AnimationOptions>
+AnimationOptions	delay	door	Property<double>
+AnimationOptions	duration	door	Property<double>
+AnimationOptions	element	door	LiveObject<HTEle>
+AnimationOptions	end	door	Event<AnimationOptions>
+AnimationOptions	fail	door	Event<AnimationOptions>
+AnimationOptions	name	door	Property<FusionKanbanActionSettingsEffect>
+AnimationOptions	progress	door	Event<AnimationOptions>
+AnimationOptions	timeStamp	door	Property<double>
+AnimationOptions	timingFunction	door	Property<string>
+ActionSettingsModel	duration	door	Property<double>
+ActionSettingsModel	easing	door	Property<string>
+ActionSettingsModel	effect	door	Property<FusionKanbanActionSettingsEffect>
+HTMLLIElement	blur	door	1 overload
+HTMLLIElement	className	door	Property<string>
+HTMLLIElement	click	door	1 overload
+HTMLLIElement	clientHeight	door	ReadOnly<double>
+HTMLLIElement	clientWidth	door	ReadOnly<double>
+HTMLLIElement	focus	door	1 overload
+HTMLLIElement	getAttribute	door	1 overload
+HTMLLIElement	hasAttribute	door	1 overload
+HTMLLIElement	id	door	Property<string>
+HTMLLIElement	innerText	door	Property<string>
+HTMLLIElement	nodeName	door	ReadOnly<string>
+HTMLLIElement	nodeType	door	ReadOnly<double>
+HTMLLIElement	offsetHeight	door	ReadOnly<double>
+HTMLLIElement	offsetLeft	door	ReadOnly<double>
+HTMLLIElement	offsetTop	door	ReadOnly<double>
+HTMLLIElement	offsetWidth	door	ReadOnly<double>
+HTMLLIElement	scrollHeight	door	ReadOnly<double>
+HTMLLIElement	scrollLeft	door	Property<double>
+HTMLLIElement	scrollTop	door	Property<double>
+HTMLLIElement	scrollWidth	door	ReadOnly<double>
+HTMLLIElement	tagName	door	ReadOnly<string>
+HTMLLIElement	textContent	door	Property<string>
+HTMLLIElement	title	door	Property<string>
+KeyboardEventArgs	AT_TARGET	skip	not a C# identifier
+KeyboardEventArgs	BUBBLING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	CAPTURING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_LEFT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_NUMPAD	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_RIGHT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_STANDARD	skip	not a C# identifier
+KeyboardEventArgs	NONE	door	ReadOnly<double>
+KeyboardEventArgs	action	door	Property<string>
+KeyboardEventArgs	altKey	door	ReadOnly<bool>
+KeyboardEventArgs	bubbles	door	ReadOnly<bool>
+KeyboardEventArgs	cancelBubble	skip	@deprecated
+KeyboardEventArgs	cancelable	door	ReadOnly<bool>
+KeyboardEventArgs	charCode	skip	@deprecated
+KeyboardEventArgs	code	door	ReadOnly<string>
+KeyboardEventArgs	composed	door	ReadOnly<bool>
+KeyboardEventArgs	composedPath	door	1 overload
+KeyboardEventArgs	ctrlKey	door	ReadOnly<bool>
+KeyboardEventArgs	currentTarget	door	LiveObject<EventTarget>
+KeyboardEventArgs	defaultPrevented	door	ReadOnly<bool>
+KeyboardEventArgs	detail	door	ReadOnly<double>
+KeyboardEventArgs	eventPhase	door	ReadOnly<double>
+KeyboardEventArgs	getModifierState	door	1 overload
+KeyboardEventArgs	initEvent	skip	@deprecated
+KeyboardEventArgs	initKeyboardEvent	skip	@deprecated
+KeyboardEventArgs	initUIEvent	skip	@deprecated
+KeyboardEventArgs	isComposing	door	ReadOnly<bool>
+KeyboardEventArgs	isTrusted	door	ReadOnly<bool>
+KeyboardEventArgs	key	door	ReadOnly<string>
+KeyboardEventArgs	keyCode	skip	@deprecated
+KeyboardEventArgs	location	door	ReadOnly<double>
+KeyboardEventArgs	metaKey	door	ReadOnly<bool>
+KeyboardEventArgs	preventDefault	door	1 overload
+KeyboardEventArgs	repeat	door	ReadOnly<bool>
+KeyboardEventArgs	returnValue	skip	@deprecated
+KeyboardEventArgs	shiftKey	door	ReadOnly<bool>
+KeyboardEventArgs	srcElement	skip	@deprecated
+KeyboardEventArgs	stopImmediatePropagation	door	1 overload
+KeyboardEventArgs	stopPropagation	door	1 overload
+KeyboardEventArgs	target	door	LiveObject<EventTarget>
+KeyboardEventArgs	timeStamp	door	ReadOnly<double>
+KeyboardEventArgs	type	door	ReadOnly<string>
+KeyboardEventArgs	view	skip	holds other Window
+KeyboardEventArgs	which	skip	@deprecated
+TooltipAnimationSettings	delay	door	Property<double>
+TooltipAnimationSettings	duration	door	Property<double>
+TooltipAnimationSettings	effect	door	Property<FusionKanbanTooltipAnimationSettingsEffect>
+SanitizeRemoveAttrs	attribute	door	Property<string>
+SanitizeRemoveAttrs	selector	door	Property<string>
+FusionKanban	element	door	ReadOnly<HTEle>
+ActionEventArgs	target	door	ReadOnly<HTEle?>
+Action	lastCardSelection	door	ReadOnly<ElementObject>
+CardClickEventArgs	element	door	ReadOnly<ElementObject>
+CardClickEventArgs	event	door	ReadOnly<EventObject?>
+CardRenderedEventArgs	element	door	ReadOnly<ElementObject>
+ColumnDragEventArgs	element	door	ReadOnly<HTEle>
+ColumnDragEventArgs	event	door	ReadOnly<EventObject>
+DialogEventArgs	element	door	ReadOnly<ElementObject?>
+DialogEventArgs	target	door	ReadOnly<ElementObject?>
+DragEventArgs	element	door	ReadOnly<HTEle>
+DragEventArgs	event	door	ReadOnly<MouseEvent>
+LayoutRender	frozenSwimlaneRow	door	ReadOnly<HTEle>
+LayoutRender	popupOverlay	door	ReadOnly<HTEle>
+QueryCellInfoEventArgs	element	door	ReadOnly<ElementObject>
+VirtualLayoutRender	frozenSwimlaneRow	door	ReadOnly<HTEle>
+VirtualLayoutRender	popupOverlay	door	ReadOnly<HTEle>
+Dialog	element	door	ReadOnly<HTEle>
+Dialog	target	door	ReadOnly<HTEle?>
+KanbanDialogModel	target	door	ReadOnly<HTEle?>
+DragArgs	cloneElement	door	ReadOnly<HTEle?>
+DragArgs	draggedClone	door	ReadOnly<HTEle?>
+DragArgs	element	door	ReadOnly<HTEle?>
+DragArgs	selectedCards	door	ReadOnly<HTEle?>
+DragArgs	targetClone	door	ReadOnly<HTEle?>
+DragArgs	targetCloneMulti	door	ReadOnly<HTEle?>
+Popup	content	door	ReadOnly<HTEle?>
+Popup	element	door	ReadOnly<HTEle>
+Popup	hideAnimation	door	ReadOnly<AnimationModel>
+Popup	relateTo	door	ReadOnly<HTEle>
+Popup	showAnimation	door	ReadOnly<AnimationModel>
+Popup	viewPortElement	door	ReadOnly<HTEle?>
+TreeView	dragArea	door	ReadOnly<HTEle?>
+TreeView	element	door	ReadOnly<HTEle>
+Tooltip	container	door	ReadOnly<HTEle>
+Tooltip	element	door	ReadOnly<HTEle>
+BeforeCloseEventArgs	container	door	ReadOnly<HTEle>
+BeforeCloseEventArgs	element	door	ReadOnly<ElementObject>
+BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
+BeforeCloseEventArgs	target	door	ReadOnly<HTEle?>
+BeforeOpenEventArgs	container	door	ReadOnly<HTEle>
+BeforeOpenEventArgs	element	door	ReadOnly<ElementObject>
+BeforeOpenEventArgs	target	door	ReadOnly<HTEle?>
+Draggable	dragArea	door	ReadOnly<HTEle>
+Draggable	element	door	ReadOnly<HTEle>
+NodeClickEventArgs	event	door	ReadOnly<MouseEvent>
+DragAndDropEventArgs	clonedNode	door	ReadOnly<HTEle>
+DragAndDropEventArgs	draggedParentNode	door	ReadOnly<ElementObject>
+DragAndDropEventArgs	dropTarget	door	ReadOnly<ElementObject>
+DragAndDropEventArgs	target	door	ReadOnly<HTEle>
+TooltipEventArgs	element	door	ReadOnly<HTEle>
+TooltipEventArgs	event	door	ReadOnly<EventObject>
+TooltipEventArgs	target	door	ReadOnly<HTEle>
+DraggableModel	dragArea	door	ReadOnly<HTEle?>
+AnimationOptions	element	door	ReadOnly<HTEle?>

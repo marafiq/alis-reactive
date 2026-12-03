@@ -14,6 +14,7 @@ interface Option {
   readonly parameter: TableParameter;
   readonly typed: readonly Candidate[];
   readonly shared: boolean;
+  readonly takesNull: boolean;
 }
 
 const stringType = named("string");
@@ -52,7 +53,9 @@ function candidates(context: Context, member: TableMember, owner: ClassEntry, pa
           (branch) => usableValue(branch) || (branch.kind === "objects" && recordOf(context, branch.ref) !== null),
         )
       : [{ kind: "value", type: enumOfStated(context, pascal(parameter.name), literal.values) }];
-  return found.flatMap((branch): readonly Candidate[] => {
+  const domEvents = found.filter((branch) => branch.kind === "object" && branch.domEvent);
+  const joined: readonly Branch[] = domEvents.length > 1 ? [...found.filter((branch) => !domEvents.includes(branch)), { kind: "object", ref: typeId(context.table, "lib.dom", "Event"), domEvent: true }] : found;
+  return joined.flatMap((branch): readonly Candidate[] => {
     switch (branch.kind) {
       case "value":
       case "values":
@@ -65,7 +68,7 @@ function candidates(context: Context, member: TableMember, owner: ClassEntry, pa
       case "element": {
         const mapped = stated(context, "arguments", context.table.types.get(branch.ref)?.name ?? "");
         if (mapped !== undefined) return [{ kind: "arg", type: mapped }];
-        const record = recordOf(context, branch.ref);
+        const record = (branch.kind === "object" || branch.kind === "objects") && branch.domEvent ? null : recordOf(context, branch.ref);
         if (record !== null) return [{ kind: "arg", type: branch.kind === "objects" ? named("IReadOnlyList", [record]) : record }];
         if (hiddenWithBehavior(context.table, branch.ref)) {
           hidden.add(parameter.name);
@@ -118,8 +121,9 @@ export function method(context: Context, member: TableMember, owner: ClassEntry,
     const pins = pinned.map((parameter) => fixedAt(parameter) ?? "");
     const hidden = new Set<string>();
     const options: Option[] = free.map((parameter) => {
-      const parts = parameter.rest ? [] : shape(table, holdsOf(table, parameter.id, "value"), rootId).parts;
-      return { parameter, typed: candidates(context, member, owner, parameter, parts, hidden), shared: sharedOnly(parts) };
+      const holds = holdsOf(table, parameter.id, "value");
+      const parts = parameter.rest ? [] : shape(table, holds, rootId).parts;
+      return { parameter, typed: candidates(context, member, owner, parameter, parts, hidden), shared: sharedOnly(parts), takesNull: parameter.typeText.split("|").some((text) => text.trim() === "null") };
     });
     if (options.some((option) => option.shared)) {
       skipped("shared");
@@ -144,8 +148,10 @@ export function method(context: Context, member: TableMember, owner: ClassEntry,
         if (seenCalls.some((other) => sameCandidates(other, combination))) continue;
         seenCalls.push(combination);
         const parameters = combination.map((candidate, index): Parameter => {
-          const name = taken[index]?.parameter.name ?? "";
-          return candidate.kind === "arg" ? { kind: "arg", name, type: candidate.type } : { kind: "source", name, mirror: candidate.mirror };
+          const option = taken[index];
+          const name = option?.parameter.name ?? "";
+          const takesNull = option?.takesNull === true;
+          return candidate.kind === "arg" ? { kind: "arg", name, type: orNull(candidate.type, takesNull || candidate.type.nullable) } : { kind: "source", name, mirror: candidate.mirror, nullable: takesNull || option?.parameter.optional === true };
         });
         const rowGeneric =
           combination.some((candidate) => candidate.kind === "arg" && mentions(candidate.type, "TRow")) ||

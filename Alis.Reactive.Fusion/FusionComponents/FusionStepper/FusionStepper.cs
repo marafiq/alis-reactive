@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Alis.Reactive.Declarations;
 using Alis.Reactive.ValuesAndSources;
 
@@ -43,7 +44,7 @@ public sealed class FusionStepper : FusionComponent
     public Property<bool> IsDestroyed => Property<bool>();
 
     /// <summary>Defines the label position in the Stepper.</summary>
-    public Property<string> LabelPosition => Property<string>();
+    public Property<FusionStepperStepLabelPosition> LabelPosition => Property<FusionStepperStepLabelPosition>();
 
     /// <summary>Defines whether allows to complete one step in order to move to the next or not.</summary>
     public Property<bool> Linear => Property<bool>();
@@ -55,7 +56,7 @@ public sealed class FusionStepper : FusionComponent
     public void NextStep() => Method();
 
     /// <summary>Defines the orientation type of the Stepper.</summary>
-    public Property<string> Orientation => Property<string>();
+    public Property<FusionStepperStepperOrientation> Orientation => Property<FusionStepperStepperOrientation>();
 
     /// <summary>Move to previous step from current step in Stepper.</summary>
     public void PreviousStep() => Method();
@@ -85,7 +86,7 @@ public sealed class FusionStepper : FusionComponent
     public Event<StepperClickEventArgs> StepClick => Event<StepperClickEventArgs>();
 
     /// <summary>Defines whether steps are display with only indicator, only labels or combination of both.</summary>
-    public Property<string> StepType => Property<string>();
+    public Property<FusionStepperStepType> StepType => Property<FusionStepperStepType>();
 
     /// <summary>Defines the list of steps.</summary>
     public LiveObjects<StepModel> Steps => LiveObjects<StepModel>();
@@ -163,6 +164,12 @@ public sealed class FusionStepper : FusionComponent
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
@@ -290,7 +297,7 @@ public sealed class FusionStepper : FusionComponent
         public Property<bool> Optional => Property<bool>(optional: true);
 
         /// <summary>Defines the status of the step.</summary>
-        public Property<string> Status => Property<string>(optional: true);
+        public Property<FusionStepperStepStatus> Status => Property<FusionStepperStepStatus>(optional: true);
 
         /// <summary>Defines the text content of the step.</summary>
         public Property<string> Text => Property<string>(optional: true);
@@ -392,4 +399,72 @@ public sealed class FusionStepper : FusionComponent
         /// <summary>Gets text, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Text => Property<string>();
     }
+}
+
+/// <summary>Defines the label position in the Stepper.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionStepperStepLabelPosition>))]
+public enum FusionStepperStepLabelPosition
+{
+    /// <summary>EJ2's Bottom.</summary>
+    [JsonStringEnumMemberName("Bottom")]
+    Bottom,
+
+    /// <summary>EJ2's End.</summary>
+    [JsonStringEnumMemberName("End")]
+    End,
+
+    /// <summary>EJ2's Start.</summary>
+    [JsonStringEnumMemberName("Start")]
+    Start,
+
+    /// <summary>EJ2's Top.</summary>
+    [JsonStringEnumMemberName("Top")]
+    Top,
+}
+
+/// <summary>Defines the status of the step.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionStepperStepStatus>))]
+public enum FusionStepperStepStatus
+{
+    /// <summary>EJ2's Completed.</summary>
+    [JsonStringEnumMemberName("Completed")]
+    Completed,
+
+    /// <summary>EJ2's InProgress.</summary>
+    [JsonStringEnumMemberName("InProgress")]
+    InProgress,
+
+    /// <summary>EJ2's NotStarted.</summary>
+    [JsonStringEnumMemberName("NotStarted")]
+    NotStarted,
+}
+
+/// <summary>Defines whether steps are display with only indicator, only labels or combination of both.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionStepperStepType>))]
+public enum FusionStepperStepType
+{
+    /// <summary>EJ2's Default.</summary>
+    [JsonStringEnumMemberName("Default")]
+    Default,
+
+    /// <summary>EJ2's Indicator.</summary>
+    [JsonStringEnumMemberName("Indicator")]
+    Indicator,
+
+    /// <summary>EJ2's Label.</summary>
+    [JsonStringEnumMemberName("Label")]
+    Label,
+}
+
+/// <summary>Defines the orientation type of the Stepper.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionStepperStepperOrientation>))]
+public enum FusionStepperStepperOrientation
+{
+    /// <summary>EJ2's Horizontal.</summary>
+    [JsonStringEnumMemberName("Horizontal")]
+    Horizontal,
+
+    /// <summary>EJ2's Vertical.</summary>
+    [JsonStringEnumMemberName("Vertical")]
+    Vertical,
 }

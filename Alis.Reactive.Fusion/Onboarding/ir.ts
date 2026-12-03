@@ -11,7 +11,7 @@ export type Branch =
   | { readonly kind: "weak" | "self" | "function" | "promise" | "template" }
   | { readonly kind: "other"; readonly text: string };
 
-export type Parameter = { readonly kind: "arg"; readonly name: string; readonly type: CsType } | { readonly kind: "source"; readonly name: string; readonly mirror: string };
+export type Parameter = { readonly kind: "arg"; readonly name: string; readonly type: CsType } | { readonly kind: "source"; readonly name: string; readonly mirror: string; readonly nullable: boolean };
 
 interface Member {
   readonly owner: string;
@@ -44,6 +44,13 @@ interface CallbackDoor extends Member {
   readonly payload: string;
   readonly answer: CsType;
   readonly optional: boolean;
+}
+
+interface LiveSourceDoor extends Member {
+  readonly kind: "LiveSource";
+  readonly mirror: string;
+  readonly optional: boolean;
+  readonly nullable: boolean;
 }
 
 interface ArgumentDoor extends Member {
@@ -79,7 +86,7 @@ interface ReturnedObjectDoor extends Call {
   readonly nullable: boolean;
 }
 
-export type Door = ValueDoor | LiveObjectDoor | EventDoor | CallbackDoor | ArgumentDoor | MethodDoor | MethodResultDoor | FluentMethodDoor | ReturnedObjectDoor;
+export type Door = ValueDoor | LiveObjectDoor | LiveSourceDoor | EventDoor | CallbackDoor | ArgumentDoor | MethodDoor | MethodResultDoor | FluentMethodDoor | ReturnedObjectDoor;
 
 interface Skipped {
   readonly kind: "skip";
@@ -222,6 +229,7 @@ export function doorParameters(door: Door): readonly Parameter[] {
     case "Event":
     case "Callback":
     case "Argument":
+    case "LiveSource":
       return [];
   }
 }
@@ -247,6 +255,7 @@ export function typesOf(door: Door): readonly CsType[] {
       return parameters;
     case "LiveObject":
     case "LiveObjects":
+    case "LiveSource":
     case "Event":
       return [];
   }
@@ -257,6 +266,7 @@ export function mirrorsOf(door: Door): readonly string[] {
   switch (door.kind) {
     case "LiveObject":
     case "LiveObjects":
+    case "LiveSource":
     case "FluentMethod":
     case "ReturnedObject":
     case "ReturnedObjects":
@@ -296,6 +306,7 @@ function isCall(door: Door): boolean {
       return true;
     case "LiveObject":
     case "LiveObjects":
+    case "LiveSource":
     case "Event":
     case "Callback":
       return false;
@@ -340,6 +351,7 @@ function heldText(verdict: Verdict): string {
     case "WriteOnly":
     case "LiveObject":
     case "LiveObjects":
+    case "LiveSource":
     case "Event":
     case "Callback":
     case "Argument":

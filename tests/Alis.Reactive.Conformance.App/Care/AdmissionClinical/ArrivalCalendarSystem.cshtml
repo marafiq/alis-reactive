@@ -23,10 +23,10 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.CalendarMode.Set(FusionDatePickerCalendar.Islamic);
+        date.CalendarMode.Set(FusionDatePickerCalendarType.Islamic);
         date.DataBind();
         date.Refresh();
-        pipeline.When(date.CalendarMode.Eq(FusionDatePickerCalendar.Islamic))
+        pipeline.When(date.CalendarMode.Eq(FusionDatePickerCalendarType.Islamic))
             .Then(pipeline => pipeline.Element("schedule-edition").Text.Set("Chaplaincy calendar"))
             .Else(pipeline => pipeline.Element("schedule-edition").Text.Set("Gregorian calendar"));
     }))
@@ -34,10 +34,10 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.CalendarMode.Set(FusionDatePickerCalendar.Gregorian);
+        date.CalendarMode.Set(FusionDatePickerCalendarType.Gregorian);
         date.DataBind();
         date.Refresh();
-        pipeline.When(date.CalendarMode.Eq(FusionDatePickerCalendar.Islamic))
+        pipeline.When(date.CalendarMode.Eq(FusionDatePickerCalendarType.Islamic))
             .Then(pipeline => pipeline.Element("schedule-edition").Text.Set("Chaplaincy calendar"))
             .Else(pipeline => pipeline.Element("schedule-edition").Text.Set("Gregorian calendar"));
     }))

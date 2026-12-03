@@ -83,6 +83,8 @@ HTMLUListElement	getAttribute	door	1 overload
 HTMLUListElement	hasAttribute	door	1 overload
 HTMLUListElement	id	door	Property<string>
 HTMLUListElement	innerText	door	Property<string>
+HTMLUListElement	nodeName	door	ReadOnly<string>
+HTMLUListElement	nodeType	door	ReadOnly<double>
 HTMLUListElement	offsetHeight	door	ReadOnly<double>
 HTMLUListElement	offsetLeft	door	ReadOnly<double>
 HTMLUListElement	offsetTop	door	ReadOnly<double>
@@ -108,7 +110,7 @@ FieldSettingsModel	text	door	Property<string>
 FieldSettingsModel	text	door	Property<IReadOnlyList<string>>
 FieldSettingsModel	url	door	Property<string>
 FieldSettingsModel	url	door	Property<IReadOnlyList<string>>
-MenuItem	htmlAttributes	skip	holds other Record
+MenuItem	htmlAttributes	skip	untyped (any or Object), not observed by the probe
 MenuItem	iconCss	door	Property<string?>
 MenuItem	id	door	Property<string>
 MenuItem	items	door	LiveObjects<MenuItemModel>
@@ -121,6 +123,8 @@ ElementObject	clientWidth	door	ReadOnly<double>
 ElementObject	getAttribute	door	1 overload
 ElementObject	hasAttribute	door	1 overload
 ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
 ElementObject	scrollHeight	door	ReadOnly<double>
 ElementObject	scrollLeft	door	Property<double>
 ElementObject	scrollTop	door	Property<double>
@@ -137,6 +141,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>
@@ -163,7 +169,7 @@ EventObject	isTrusted	door	ReadOnly<bool>
 EventObject	preventDefault	door	1 overload
 EventObject	stopPropagation	door	1 overload
 EventObject	type	door	ReadOnly<string>
-MenuItemModel	htmlAttributes	skip	holds other Record
+MenuItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
 MenuItemModel	iconCss	door	Property<string?>
 MenuItemModel	id	door	Property<string>
 MenuItemModel	items	door	LiveObjects<MenuItemModel>

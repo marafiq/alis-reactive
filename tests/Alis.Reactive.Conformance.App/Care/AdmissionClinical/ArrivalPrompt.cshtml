@@ -47,9 +47,9 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.FloatLabelType.Set(FusionDatePickerLabel.Always);
+        date.FloatLabelType.Set(FusionDatePickerFloatLabelType.Always);
         date.DataBind();
-        pipeline.When(date.FloatLabelType.Eq(FusionDatePickerLabel.Always))
+        pipeline.When(date.FloatLabelType.Eq(FusionDatePickerFloatLabelType.Always))
             .Then(pipeline => pipeline.Element("card-instructions").Text.Set("Large-print date entry"))
             .Else(pipeline => pipeline.Element("card-instructions").Text.Set("Compact date entry"));
     }))
@@ -57,9 +57,9 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.FloatLabelType.Set(FusionDatePickerLabel.Auto);
+        date.FloatLabelType.Set(FusionDatePickerFloatLabelType.Auto);
         date.DataBind();
-        pipeline.When(date.FloatLabelType.Eq(FusionDatePickerLabel.Always))
+        pipeline.When(date.FloatLabelType.Eq(FusionDatePickerFloatLabelType.Always))
             .Then(pipeline => pipeline.Element("card-instructions").Text.Set("Large-print date entry"))
             .Else(pipeline => pipeline.Element("card-instructions").Text.Set("Compact date entry"));
     }))

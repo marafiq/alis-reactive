@@ -146,28 +146,28 @@ public sealed class FusionDropDownList<TValue> : FusionComponent, IInputComponen
     public WriteOnly<FusionDropDownListFields<TRow>> Fields<TRow>() => WriteOnly<FusionDropDownListFields<TRow>>();
 
     /// <summary>To filter the data from given data source by using query.</summary>
-    public void Filter<TRow>(Arg<IReadOnlyList<bool>> dataSource, TypedSource<FusionDropDownList.QueryObject> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<FusionDropDownList.QueryObject>)query, fields]);
+    public void Filter<TRow>(Arg<IReadOnlyList<bool>> dataSource, TypedSource<FusionDropDownList.QueryObject?> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<FusionDropDownList.QueryObject?>)query, fields]);
 
     /// <summary>To filter the data from given data source by using query.</summary>
-    public void Filter<TRow>(Arg<IReadOnlyList<double>> dataSource, TypedSource<FusionDropDownList.QueryObject> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<FusionDropDownList.QueryObject>)query, fields]);
+    public void Filter<TRow>(Arg<IReadOnlyList<double>> dataSource, TypedSource<FusionDropDownList.QueryObject?> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<FusionDropDownList.QueryObject?>)query, fields]);
 
     /// <summary>To filter the data from given data source by using query.</summary>
-    public void Filter<TRow>(Arg<IReadOnlyList<string>> dataSource, TypedSource<FusionDropDownList.QueryObject> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<FusionDropDownList.QueryObject>)query, fields]);
+    public void Filter<TRow>(Arg<IReadOnlyList<string>> dataSource, TypedSource<FusionDropDownList.QueryObject?> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<FusionDropDownList.QueryObject?>)query, fields]);
 
     /// <summary>To filter the data from given data source by using query.</summary>
-    public void Filter<TRow>(Arg<IReadOnlyList<TRow>> dataSource, TypedSource<FusionDropDownList.QueryObject> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<FusionDropDownList.QueryObject>)query, fields]);
+    public void Filter<TRow>(Arg<IReadOnlyList<TRow>> dataSource, TypedSource<FusionDropDownList.QueryObject?> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<FusionDropDownList.QueryObject?>)query, fields]);
 
     /// <summary>To filter the data from given data source by using query.</summary>
-    public void Filter(Arg<IReadOnlyList<bool>> dataSource, TypedSource<FusionDropDownList.QueryObject> query) => Method([dataSource, (Arg<FusionDropDownList.QueryObject>)query]);
+    public void Filter(Arg<IReadOnlyList<bool>> dataSource, TypedSource<FusionDropDownList.QueryObject?> query) => Method([dataSource, (Arg<FusionDropDownList.QueryObject?>)query]);
 
     /// <summary>To filter the data from given data source by using query.</summary>
-    public void Filter(Arg<IReadOnlyList<double>> dataSource, TypedSource<FusionDropDownList.QueryObject> query) => Method([dataSource, (Arg<FusionDropDownList.QueryObject>)query]);
+    public void Filter(Arg<IReadOnlyList<double>> dataSource, TypedSource<FusionDropDownList.QueryObject?> query) => Method([dataSource, (Arg<FusionDropDownList.QueryObject?>)query]);
 
     /// <summary>To filter the data from given data source by using query.</summary>
-    public void Filter(Arg<IReadOnlyList<string>> dataSource, TypedSource<FusionDropDownList.QueryObject> query) => Method([dataSource, (Arg<FusionDropDownList.QueryObject>)query]);
+    public void Filter(Arg<IReadOnlyList<string>> dataSource, TypedSource<FusionDropDownList.QueryObject?> query) => Method([dataSource, (Arg<FusionDropDownList.QueryObject?>)query]);
 
     /// <summary>To filter the data from given data source by using query.</summary>
-    public void Filter<TRow>(Arg<IReadOnlyList<TRow>> dataSource, TypedSource<FusionDropDownList.QueryObject> query) => Method([dataSource, (Arg<FusionDropDownList.QueryObject>)query]);
+    public void Filter<TRow>(Arg<IReadOnlyList<TRow>> dataSource, TypedSource<FusionDropDownList.QueryObject?> query) => Method([dataSource, (Arg<FusionDropDownList.QueryObject?>)query]);
 
     /// <summary>To filter the data from given data source by using query.</summary>
     public void Filter(Arg<IReadOnlyList<bool>> dataSource) => Method([dataSource]);
@@ -197,25 +197,16 @@ public sealed class FusionDropDownList<TValue> : FusionComponent, IInputComponen
     public Event<FusionDropDownList.FocusEventArgs> Focus => Event<FusionDropDownList.FocusEventArgs>();
 
     /// <summary>Sets the focus on the component for interaction.</summary>
-    public void FocusIn(TypedSource<FusionDropDownList.FocusEvent> e) => Method([(Arg<FusionDropDownList.FocusEvent>)e]);
-
-    /// <summary>Sets the focus on the component for interaction.</summary>
-    public void FocusIn(TypedSource<FusionDropDownList.KeyboardEvent> e) => Method([(Arg<FusionDropDownList.KeyboardEvent>)e]);
-
-    /// <summary>Sets the focus on the component for interaction.</summary>
-    public void FocusIn(TypedSource<FusionDropDownList.MouseEvent> e) => Method([(Arg<FusionDropDownList.MouseEvent>)e]);
-
-    /// <summary>Sets the focus on the component for interaction.</summary>
-    public void FocusIn(TypedSource<FusionDropDownList.TouchEvent> e) => Method([(Arg<FusionDropDownList.TouchEvent>)e]);
+    public void FocusIn(TypedSource<FusionDropDownList.EventObject?> e) => Method([(Arg<FusionDropDownList.EventObject?>)e]);
 
     /// <summary>Sets the focus on the component for interaction.</summary>
     public void FocusIn() => Method();
 
     /// <summary>Moves the focus from the component if the component is already focused.</summary>
-    public void FocusOut(TypedSource<FusionDropDownList.KeyboardEventArgs> e) => Method([(Arg<FusionDropDownList.KeyboardEventArgs>)e]);
+    public void FocusOut(TypedSource<FusionDropDownList.KeyboardEventArgs?> e) => Method([(Arg<FusionDropDownList.KeyboardEventArgs?>)e]);
 
     /// <summary>Moves the focus from the component if the component is already focused.</summary>
-    public void FocusOut(TypedSource<FusionDropDownList.MouseEvent> e) => Method([(Arg<FusionDropDownList.MouseEvent>)e]);
+    public void FocusOut(TypedSource<FusionDropDownList.MouseEvent?> e) => Method([(Arg<FusionDropDownList.MouseEvent?>)e]);
 
     /// <summary>Moves the focus from the component if the component is already focused.</summary>
     public void FocusOut() => Method();
@@ -254,19 +245,19 @@ public sealed class FusionDropDownList<TValue> : FusionComponent, IInputComponen
     public Callback<FusionDropDownList.HeaderTemplateArgs, string> HeaderTemplateCallback => Callback<FusionDropDownList.HeaderTemplateArgs, string>(name: "headerTemplate");
 
     /// <summary>Hides the popup if it is in an open state.</summary>
-    public void HidePopup(TypedSource<FusionDropDownList.KeyboardEventArgs> e) => Method([(Arg<FusionDropDownList.KeyboardEventArgs>)e]);
+    public void HidePopup(TypedSource<FusionDropDownList.KeyboardEventArgs?> e) => Method([(Arg<FusionDropDownList.KeyboardEventArgs?>)e]);
 
     /// <summary>Hides the popup if it is in an open state.</summary>
-    public void HidePopup(TypedSource<FusionDropDownList.MouseEvent> e) => Method([(Arg<FusionDropDownList.MouseEvent>)e]);
-
-    /// <summary>Hides the popup if it is in an open state.</summary>
-    public void HidePopup(TypedSource<FusionDropDownList.TouchEvent> e) => Method([(Arg<FusionDropDownList.TouchEvent>)e]);
+    public void HidePopup(TypedSource<FusionDropDownList.EventObject?> e) => Method([(Arg<FusionDropDownList.EventObject?>)e]);
 
     /// <summary>Hides the popup if it is in an open state.</summary>
     public void HidePopup() => Method();
 
     /// <summary>Hides the spinner loader.</summary>
     public void HideSpinner() => Method();
+
+    /// <summary>Allows additional HTML attributes such as title, name, etc., and accepts n number of attributes in a key-value pair format.</summary>
+    public Property<IReadOnlyDictionary<string, string>> HtmlAttributes => Property<IReadOnlyDictionary<string, string>>();
 
     /// <summary>ignoreAccent set to true, then ignores the diacritic characters or accents when filtering.</summary>
     public Property<bool> IgnoreAccent => Property<bool>();
@@ -344,13 +335,10 @@ public sealed class FusionDropDownList<TValue> : FusionComponent, IInputComponen
     public Property<bool> ShowClearButton => Property<bool>();
 
     /// <summary>Opens the popup that displays the list of items.</summary>
-    public void ShowPopup(TypedSource<FusionDropDownList.KeyboardEventArgs> e) => Method([(Arg<FusionDropDownList.KeyboardEventArgs>)e]);
+    public void ShowPopup(TypedSource<FusionDropDownList.KeyboardEventArgs?> e) => Method([(Arg<FusionDropDownList.KeyboardEventArgs?>)e]);
 
     /// <summary>Opens the popup that displays the list of items.</summary>
-    public void ShowPopup(TypedSource<FusionDropDownList.MouseEvent> e) => Method([(Arg<FusionDropDownList.MouseEvent>)e]);
-
-    /// <summary>Opens the popup that displays the list of items.</summary>
-    public void ShowPopup(TypedSource<FusionDropDownList.TouchEvent> e) => Method([(Arg<FusionDropDownList.TouchEvent>)e]);
+    public void ShowPopup(TypedSource<FusionDropDownList.EventObject?> e) => Method([(Arg<FusionDropDownList.EventObject?>)e]);
 
     /// <summary>Opens the popup that displays the list of items.</summary>
     public void ShowPopup() => Method();
@@ -382,6 +370,12 @@ public sealed class FusionDropDownList<TValue> : FusionComponent, IInputComponen
     /// <summary>specifies the z-index value of the component popup element.</summary>
     public Property<int> ZIndex => Property<int>();
 
+    /// <summary>Mirrors EJ2's element.</summary>
+    public ReadOnly<FusionDropDownList.HTEle> ElementSource => ReadOnly<FusionDropDownList.HTEle>(name: "element");
+
+    /// <summary>Accepts the external Query that execute along with data processing.</summary>
+    public ReadOnly<FusionDropDownList.QueryObject?> QuerySource => ReadOnly<FusionDropDownList.QueryObject?>(name: "query");
+
     ComponentInput IInputComponent.Input => ComponentInput.Of(Value, committedBy: Change);
 
     /// <summary>What EJ2 passes or holds as ChangeEventArgs.</summary>
@@ -392,34 +386,49 @@ public sealed class FusionDropDownList<TValue> : FusionComponent, IInputComponen
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>Specifies the original event arguments.</summary>
-        public FusionDropDownList.EventObject E => LiveObject<FusionDropDownList.EventObject>();
+        public FusionDropDownList.EventObject E => LiveObject<FusionDropDownList.EventObject>(nullable: true);
 
         /// <summary>Returns the root element of the component.</summary>
         public FusionDropDownList.HTEle Element => LiveObject<FusionDropDownList.HTEle>();
 
         /// <summary>Specifies the original event arguments.</summary>
-        public FusionDropDownList.EventObject EventValue => LiveObject<FusionDropDownList.EventObject>(name: "event");
+        public FusionDropDownList.EventObject EventValue => LiveObject<FusionDropDownList.EventObject>(name: "event", nullable: true);
 
         /// <summary>If the event is triggered by interaction, it returns true.</summary>
         public Property<bool> IsInteracted => Property<bool>();
 
         /// <summary>Returns the selected list item.</summary>
-        public FusionDropDownList.HTMLLIElement Item => LiveObject<FusionDropDownList.HTMLLIElement>();
+        public FusionDropDownList.HTMLLIElement Item => LiveObject<FusionDropDownList.HTMLLIElement>(nullable: true);
 
-        /// <summary>Gets itemData, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<TRow> ItemData<TRow>() => Property<TRow>();
+        /// <summary>Returns the selected item as JSON Object from the data source.</summary>
+        public ReadOnly<TRow?> ItemData<TRow>() => ReadOnly<TRow?>();
 
         /// <summary>Returns the previous selected list item.</summary>
         public FusionDropDownList.HTMLLIElement PreviousItem => LiveObject<FusionDropDownList.HTMLLIElement>();
 
-        /// <summary>Gets previousItemData, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<TRow> PreviousItemData<TRow>() => Property<TRow>();
+        /// <summary>Returns the previous selected item as JSON Object from the data source.</summary>
+        public ReadOnly<TRow?> PreviousItemData<TRow>() => ReadOnly<TRow?>();
 
         /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<TValue> Value => Property<TValue>();
+        public ReadOnly<TValue?> Value => ReadOnly<TValue?>();
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Specifies the original event arguments.</summary>
+        public ReadOnly<FusionDropDownList.EventObject?> ESource => ReadOnly<FusionDropDownList.EventObject?>(name: "e");
+
+        /// <summary>Returns the root element of the component.</summary>
+        public ReadOnly<FusionDropDownList.HTEle> ElementSource => ReadOnly<FusionDropDownList.HTEle>(name: "element");
+
+        /// <summary>Specifies the original event arguments.</summary>
+        public ReadOnly<FusionDropDownList.EventObject?> EventValueSource => ReadOnly<FusionDropDownList.EventObject?>(name: "event");
+
+        /// <summary>Returns the selected list item.</summary>
+        public ReadOnly<FusionDropDownList.HTMLLIElement?> ItemSource => ReadOnly<FusionDropDownList.HTMLLIElement?>(name: "item");
+
+        /// <summary>Returns the previous selected list item.</summary>
+        public ReadOnly<FusionDropDownList.HTMLLIElement> PreviousItemSource => ReadOnly<FusionDropDownList.HTMLLIElement>(name: "previousItem");
     }
 }
 
@@ -492,6 +501,12 @@ public static class FusionDropDownList
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Specifies the animation Object.</summary>
+        public ReadOnly<AnimationModel?> AnimationSource => ReadOnly<AnimationModel?>(name: "animation", optional: true);
+
+        /// <summary>Gets event, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<MouseEvent?> EventValueSource => ReadOnly<MouseEvent?>(name: "event", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as DropDownList.dataBound.</summary>
@@ -549,6 +564,12 @@ public static class FusionDropDownList
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
@@ -618,6 +639,12 @@ public static class FusionDropDownList
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
 
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
+
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
 
@@ -657,7 +684,7 @@ public static class FusionDropDownList
     public sealed class QueryObject : JsObject
     {
         /// <summary>Adds additional parameter which will be sent along with the request which will be generated while DataManager execute.</summary>
-        public MethodResult<QueryObject> AddParams(Arg<string> key, Arg<string> value) => Method<QueryObject>([key, value]);
+        public MethodResult<QueryObject> AddParams(Arg<string> key, Arg<string?> value) => Method<QueryObject>([key, value]);
 
         /// <summary>Aggregate the data with given type and field name.</summary>
         public MethodResult<QueryObject> Aggregate(Arg<string> type, Arg<Field> field) => Method<QueryObject>([type, field]);
@@ -771,100 +798,100 @@ public static class FusionDropDownList
         public MethodResult<QueryObject> Take(Arg<double> nos) => Method<QueryObject>([nos]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime?> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool?> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double?> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string?> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value) => Method<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime?> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value) => Method<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool?> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value) => Method<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double?> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value) => Method<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string?> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
         public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator]);
@@ -896,28 +923,28 @@ public static class FusionDropDownList
         public Property<string> Text => Property<string>();
 
         /// <summary>To filter the data from given data source by using query.</summary>
-        public void UpdateData<TRow>(Arg<IReadOnlyList<bool>> dataSource, TypedSource<QueryObject> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<QueryObject>)query, fields]);
+        public void UpdateData<TRow>(Arg<IReadOnlyList<bool>> dataSource, TypedSource<QueryObject?> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<QueryObject?>)query, fields]);
 
         /// <summary>To filter the data from given data source by using query.</summary>
-        public void UpdateData<TRow>(Arg<IReadOnlyList<double>> dataSource, TypedSource<QueryObject> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<QueryObject>)query, fields]);
+        public void UpdateData<TRow>(Arg<IReadOnlyList<double>> dataSource, TypedSource<QueryObject?> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<QueryObject?>)query, fields]);
 
         /// <summary>To filter the data from given data source by using query.</summary>
-        public void UpdateData<TRow>(Arg<IReadOnlyList<string>> dataSource, TypedSource<QueryObject> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<QueryObject>)query, fields]);
+        public void UpdateData<TRow>(Arg<IReadOnlyList<string>> dataSource, TypedSource<QueryObject?> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<QueryObject?>)query, fields]);
 
         /// <summary>To filter the data from given data source by using query.</summary>
-        public void UpdateData<TRow>(Arg<IReadOnlyList<TRow>> dataSource, TypedSource<QueryObject> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<QueryObject>)query, fields]);
+        public void UpdateData<TRow>(Arg<IReadOnlyList<TRow>> dataSource, TypedSource<QueryObject?> query, Arg<FusionDropDownListFields<TRow>> fields) => Method([dataSource, (Arg<QueryObject?>)query, fields]);
 
         /// <summary>To filter the data from given data source by using query.</summary>
-        public void UpdateData(Arg<IReadOnlyList<bool>> dataSource, TypedSource<QueryObject> query) => Method([dataSource, (Arg<QueryObject>)query]);
+        public void UpdateData(Arg<IReadOnlyList<bool>> dataSource, TypedSource<QueryObject?> query) => Method([dataSource, (Arg<QueryObject?>)query]);
 
         /// <summary>To filter the data from given data source by using query.</summary>
-        public void UpdateData(Arg<IReadOnlyList<double>> dataSource, TypedSource<QueryObject> query) => Method([dataSource, (Arg<QueryObject>)query]);
+        public void UpdateData(Arg<IReadOnlyList<double>> dataSource, TypedSource<QueryObject?> query) => Method([dataSource, (Arg<QueryObject?>)query]);
 
         /// <summary>To filter the data from given data source by using query.</summary>
-        public void UpdateData(Arg<IReadOnlyList<string>> dataSource, TypedSource<QueryObject> query) => Method([dataSource, (Arg<QueryObject>)query]);
+        public void UpdateData(Arg<IReadOnlyList<string>> dataSource, TypedSource<QueryObject?> query) => Method([dataSource, (Arg<QueryObject?>)query]);
 
         /// <summary>To filter the data from given data source by using query.</summary>
-        public void UpdateData<TRow>(Arg<IReadOnlyList<TRow>> dataSource, TypedSource<QueryObject> query) => Method([dataSource, (Arg<QueryObject>)query]);
+        public void UpdateData<TRow>(Arg<IReadOnlyList<TRow>> dataSource, TypedSource<QueryObject?> query) => Method([dataSource, (Arg<QueryObject?>)query]);
 
         /// <summary>To filter the data from given data source by using query.</summary>
         public void UpdateData(Arg<IReadOnlyList<bool>> dataSource) => Method([dataSource]);
@@ -949,123 +976,15 @@ public static class FusionDropDownList
         public Property<string> Name => Property<string>();
     }
 
-    /// <summary>The FocusEvent interface represents focus-related events, including focus, blur, focusin, and focusout.</summary>
-    [Mirrors("lib.dom", "FocusEvent")]
-    public sealed class FocusEvent : JsObject
+    /// <summary>The Event interface represents an event which takes place on an EventTarget.</summary>
+    [Mirrors("lib.dom", "Event")]
+    public sealed class EventObject : JsObject
     {
         /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
         public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
 
         /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
         public void PreventDefault() => Method();
-
-        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
-        public void StopPropagation() => Method();
-
-        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
-        public ReadOnly<string> Type => ReadOnly<string>();
-    }
-
-    /// <summary>KeyboardEvent objects describe a user interaction with the keyboard; each event describes a single interaction between the user and a key (or combination of a key with modifier keys) on the keyboard.</summary>
-    [Mirrors("lib.dom", "KeyboardEvent")]
-    public sealed class KeyboardEvent : JsObject
-    {
-        /// <summary>The KeyboardEvent.altKey read-only property is a boolean value that indicates if the alt key (Option or ⌥ on macOS) was pressed (true) or not (false) when the event occurred.</summary>
-        public ReadOnly<bool> AltKey => ReadOnly<bool>();
-
-        /// <summary>The KeyboardEvent.code property represents a physical key on the keyboard (as opposed to the character generated by pressing the key).</summary>
-        public ReadOnly<string> Code => ReadOnly<string>();
-
-        /// <summary>The KeyboardEvent.ctrlKey read-only property returns a boolean value that indicates if the control key was pressed (true) or not (false) when the event occurred.</summary>
-        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
-
-        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
-        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
-
-        /// <summary>The KeyboardEvent interface's key read-only property returns the value of the key pressed by the user, taking into consideration the state of modifier keys such as Shift as well as the keyboard locale and layout.</summary>
-        public ReadOnly<string> Key => ReadOnly<string>();
-
-        /// <summary>The KeyboardEvent.metaKey read-only property returning a boolean value that indicates if the Meta key was pressed (true) or not (false) when the event occurred.</summary>
-        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
-
-        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
-        public void PreventDefault() => Method();
-
-        /// <summary>The KeyboardEvent.shiftKey read-only property is a boolean value that indicates if the shift key was pressed (true) or not (false) when the event occurred.</summary>
-        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
-
-        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
-        public void StopPropagation() => Method();
-
-        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
-        public ReadOnly<string> Type => ReadOnly<string>();
-    }
-
-    /// <summary>The MouseEvent interface represents events that occur due to the user interacting with a pointing device (such as a mouse).</summary>
-    [Mirrors("lib.dom", "MouseEvent")]
-    public sealed class MouseEvent : JsObject
-    {
-        /// <summary>The MouseEvent.altKey read-only property is a boolean value that indicates whether the alt key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> AltKey => ReadOnly<bool>();
-
-        /// <summary>The MouseEvent.button read-only property indicates which button was pressed or released on the mouse to trigger the event.</summary>
-        public ReadOnly<double> Button => ReadOnly<double>();
-
-        /// <summary>The clientX read-only property of the MouseEvent interface provides the horizontal coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
-        public ReadOnly<double> ClientX => ReadOnly<double>();
-
-        /// <summary>The clientY read-only property of the MouseEvent interface provides the vertical coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
-        public ReadOnly<double> ClientY => ReadOnly<double>();
-
-        /// <summary>The MouseEvent.ctrlKey read-only property is a boolean value that indicates whether the ctrl key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
-
-        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
-        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
-
-        /// <summary>The MouseEvent.metaKey read-only property is a boolean value that indicates whether the meta key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
-
-        /// <summary>The pageX read-only property of the MouseEvent interface returns the X (horizontal) coordinate (in pixels) at which the mouse was clicked, relative to the left edge of the entire document.</summary>
-        public ReadOnly<double> PageX => ReadOnly<double>();
-
-        /// <summary>The pageY read-only property of the MouseEvent interface returns the Y (vertical) coordinate (in pixels) at which the mouse was clicked, relative to the top edge of the entire document.</summary>
-        public ReadOnly<double> PageY => ReadOnly<double>();
-
-        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
-        public void PreventDefault() => Method();
-
-        /// <summary>The MouseEvent.shiftKey read-only property is a boolean value that indicates whether the shift key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
-
-        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
-        public void StopPropagation() => Method();
-
-        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
-        public ReadOnly<string> Type => ReadOnly<string>();
-    }
-
-    /// <summary>The TouchEvent interface represents an UIEvent which is sent when the state of contacts with a touch-sensitive surface changes.</summary>
-    [Mirrors("lib.dom", "TouchEvent")]
-    public sealed class TouchEvent : JsObject
-    {
-        /// <summary>The read-only altKey property of the TouchEvent interface returns a boolean value indicating whether or not the alt (Alternate) key is enabled when the touch event is created.</summary>
-        public ReadOnly<bool> AltKey => ReadOnly<bool>();
-
-        /// <summary>The read-only ctrlKey property of the TouchEvent interface returns a boolean value indicating whether the control (Control) key is enabled when the touch event is created.</summary>
-        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
-
-        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
-        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
-
-        /// <summary>The read-only metaKey property of the TouchEvent interface returns a boolean value indicating whether or not the Meta key is enabled when the touch event is created.</summary>
-        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
-
-        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
-        public void PreventDefault() => Method();
-
-        /// <summary>The read-only shiftKey property of the TouchEvent interface returns a boolean value indicating whether or not the shift key is enabled when the touch event is created.</summary>
-        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
 
         /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
         public void StopPropagation() => Method();
@@ -1160,6 +1079,50 @@ public static class FusionDropDownList
         public ReadOnly<string> Type => ReadOnly<string>();
     }
 
+    /// <summary>The MouseEvent interface represents events that occur due to the user interacting with a pointing device (such as a mouse).</summary>
+    [Mirrors("lib.dom", "MouseEvent")]
+    public sealed class MouseEvent : JsObject
+    {
+        /// <summary>The MouseEvent.altKey read-only property is a boolean value that indicates whether the alt key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> AltKey => ReadOnly<bool>();
+
+        /// <summary>The MouseEvent.button read-only property indicates which button was pressed or released on the mouse to trigger the event.</summary>
+        public ReadOnly<double> Button => ReadOnly<double>();
+
+        /// <summary>The clientX read-only property of the MouseEvent interface provides the horizontal coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
+        public ReadOnly<double> ClientX => ReadOnly<double>();
+
+        /// <summary>The clientY read-only property of the MouseEvent interface provides the vertical coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
+        public ReadOnly<double> ClientY => ReadOnly<double>();
+
+        /// <summary>The MouseEvent.ctrlKey read-only property is a boolean value that indicates whether the ctrl key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
+
+        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
+        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+
+        /// <summary>The MouseEvent.metaKey read-only property is a boolean value that indicates whether the meta key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
+
+        /// <summary>The pageX read-only property of the MouseEvent interface returns the X (horizontal) coordinate (in pixels) at which the mouse was clicked, relative to the left edge of the entire document.</summary>
+        public ReadOnly<double> PageX => ReadOnly<double>();
+
+        /// <summary>The pageY read-only property of the MouseEvent interface returns the Y (vertical) coordinate (in pixels) at which the mouse was clicked, relative to the top edge of the entire document.</summary>
+        public ReadOnly<double> PageY => ReadOnly<double>();
+
+        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
+        public void PreventDefault() => Method();
+
+        /// <summary>The MouseEvent.shiftKey read-only property is a boolean value that indicates whether the shift key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
+
+        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
+        public void StopPropagation() => Method();
+
+        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
+        public ReadOnly<string> Type => ReadOnly<string>();
+    }
+
     /// <summary>What EJ2 passes or holds as DropDownList.footerTemplate.</summary>
     [Mirrors("@syncfusion/ej2-dropdowns", "DropDownList.footerTemplate")]
     public sealed class FooterTemplateArgs : JsObject
@@ -1192,6 +1155,12 @@ public static class FusionDropDownList
 
         /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
         public Property<string> Id => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
         public ReadOnly<double> ScrollHeight => ReadOnly<double>();
@@ -1289,11 +1258,17 @@ public static class FusionDropDownList
         /// <summary>Returns the selected list item.</summary>
         public HTMLLIElement Item => LiveObject<HTMLLIElement>();
 
-        /// <summary>Gets itemData, which EJ2 passes here at run time (seen by the probe).</summary>
+        /// <summary>Returns the selected item as JSON Object from the data source.</summary>
         public Property<TRow> ItemData<TRow>() => Property<TRow>();
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Specifies the original event arguments.</summary>
+        public ReadOnly<EventObject> ESource => ReadOnly<EventObject>(name: "e");
+
+        /// <summary>Returns the selected list item.</summary>
+        public ReadOnly<HTMLLIElement> ItemSource => ReadOnly<HTMLLIElement>(name: "item");
     }
 
     /// <summary>What EJ2 passes or holds as DropDownList.valueTemplate.</summary>
@@ -1305,23 +1280,6 @@ public static class FusionDropDownList
 
         /// <summary>Gets argument 2 EJ2 passes here (seen by the probe).</summary>
         public ReadOnly<string> PropName => Argument<string>(2);
-    }
-
-    /// <summary>The Event interface represents an event which takes place on an EventTarget.</summary>
-    [Mirrors("lib.dom", "Event")]
-    public sealed class EventObject : JsObject
-    {
-        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
-        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
-
-        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
-        public void PreventDefault() => Method();
-
-        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
-        public void StopPropagation() => Method();
-
-        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
-        public ReadOnly<string> Type => ReadOnly<string>();
     }
 
     /// <summary>Interface for a class Animation.</summary>
@@ -1364,7 +1322,7 @@ public static class FusionDropDownList
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle> selector) => Method([(Arg<HTEle>)selector]);
+        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -1412,7 +1370,7 @@ public static class FusionDropDownList
         public WriteOnly<string> Height => WriteOnly<string>();
 
         /// <summary>Hides the popup element from screen.</summary>
-        public void Hide(TypedSource<AnimationModel> animationOptions) => Method([(Arg<AnimationModel>)animationOptions]);
+        public void Hide(TypedSource<AnimationModel?> animationOptions) => Method([(Arg<AnimationModel?>)animationOptions]);
 
         /// <summary>Hides the popup element from screen.</summary>
         public void Hide() => Method();
@@ -1454,10 +1412,10 @@ public static class FusionDropDownList
         public void Refresh() => Method();
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
-        public void RefreshPosition(TypedSource<HTEle> target, Arg<bool> collision) => Method([(Arg<HTEle>)target, collision]);
+        public void RefreshPosition(TypedSource<HTEle?> target, Arg<bool> collision) => Method([(Arg<HTEle?>)target, collision]);
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
-        public void RefreshPosition(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void RefreshPosition(TypedSource<HTEle?> target) => Method([(Arg<HTEle?>)target]);
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
         public void RefreshPosition() => Method();
@@ -1475,10 +1433,10 @@ public static class FusionDropDownList
         public void ServerDataBind() => Method();
 
         /// <summary>Shows the popup element from screen.</summary>
-        public void Show(TypedSource<AnimationModel> animationOptions, TypedSource<HTEle> relativeElement) => Method([(Arg<AnimationModel>)animationOptions, (Arg<HTEle>)relativeElement]);
+        public void Show(TypedSource<AnimationModel?> animationOptions, TypedSource<HTEle?> relativeElement) => Method([(Arg<AnimationModel?>)animationOptions, (Arg<HTEle?>)relativeElement]);
 
         /// <summary>Shows the popup element from screen.</summary>
-        public void Show(TypedSource<AnimationModel> animationOptions) => Method([(Arg<AnimationModel>)animationOptions]);
+        public void Show(TypedSource<AnimationModel?> animationOptions) => Method([(Arg<AnimationModel?>)animationOptions]);
 
         /// <summary>Shows the popup element from screen.</summary>
         public void Show() => Method();
@@ -1506,6 +1464,24 @@ public static class FusionDropDownList
 
         /// <summary>specifies the z-index value of the popup element.</summary>
         public Property<int> ZIndex => Property<int>();
+
+        /// <summary>Specifies the content of the popup element, it can be string or HTMLElement.</summary>
+        public ReadOnly<HTEle?> ContentElementSource => ReadOnly<HTEle?>(name: "content");
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+
+        /// <summary>specifies the animation that should happen when popup closes.</summary>
+        public ReadOnly<AnimationModel> HideAnimationSource => ReadOnly<AnimationModel>(name: "hideAnimation");
+
+        /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
+        public ReadOnly<HTEle> RelateToElementSource => ReadOnly<HTEle>(name: "relateTo");
+
+        /// <summary>specifies the animation that should happen when popup open.</summary>
+        public ReadOnly<AnimationModel> ShowAnimationSource => ReadOnly<AnimationModel>(name: "showAnimation");
+
+        /// <summary>Specifies the collision detectable container element of the component.</summary>
+        public ReadOnly<HTEle?> ViewPortElementSource => ReadOnly<HTEle?>(name: "viewPortElement");
     }
 
     /// <summary>Predicate class is used to generate complex filter criteria.</summary>
@@ -1513,76 +1489,76 @@ public static class FusionDropDownList
     public sealed class Predicate : JsObject
     {
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
         public Predicate And(TypedSource<Predicate> field, Arg<string> @operator) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator]);
@@ -1597,76 +1573,76 @@ public static class FusionDropDownList
         public Predicate And(Arg<Field> field) => ReturnedObject<Predicate>([field]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
         public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator]);
@@ -1681,76 +1657,76 @@ public static class FusionDropDownList
         public Predicate Andnot(Arg<Field> field) => ReturnedObject<Predicate>([field]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
         public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator]);
@@ -1765,76 +1741,76 @@ public static class FusionDropDownList
         public Predicate Or(Arg<Field> field) => ReturnedObject<Predicate>([field]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
         public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator]);
@@ -1853,6 +1829,58 @@ public static class FusionDropDownList
 
         /// <summary>Validate the record based on the predicates.</summary>
         public MethodResult<bool> Validate<TRow>(Arg<TRow> record) => Method<bool>([record]);
+    }
+
+    /// <summary>KeyboardEvent objects describe a user interaction with the keyboard; each event describes a single interaction between the user and a key (or combination of a key with modifier keys) on the keyboard.</summary>
+    [Mirrors("lib.dom", "KeyboardEvent")]
+    public sealed class KeyboardEvent : JsObject
+    {
+        /// <summary>The KeyboardEvent.altKey read-only property is a boolean value that indicates if the alt key (Option or ⌥ on macOS) was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> AltKey => ReadOnly<bool>();
+
+        /// <summary>The KeyboardEvent.code property represents a physical key on the keyboard (as opposed to the character generated by pressing the key).</summary>
+        public ReadOnly<string> Code => ReadOnly<string>();
+
+        /// <summary>The KeyboardEvent.ctrlKey read-only property returns a boolean value that indicates if the control key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
+
+        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
+        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+
+        /// <summary>The KeyboardEvent interface's key read-only property returns the value of the key pressed by the user, taking into consideration the state of modifier keys such as Shift as well as the keyboard locale and layout.</summary>
+        public ReadOnly<string> Key => ReadOnly<string>();
+
+        /// <summary>The KeyboardEvent.metaKey read-only property returning a boolean value that indicates if the Meta key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
+
+        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
+        public void PreventDefault() => Method();
+
+        /// <summary>The KeyboardEvent.shiftKey read-only property is a boolean value that indicates if the shift key was pressed (true) or not (false) when the event occurred.</summary>
+        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
+
+        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
+        public void StopPropagation() => Method();
+
+        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
+        public ReadOnly<string> Type => ReadOnly<string>();
+    }
+
+    /// <summary>The FocusEvent interface represents focus-related events, including focus, blur, focusin, and focusout.</summary>
+    [Mirrors("lib.dom", "FocusEvent")]
+    public sealed class FocusEvent : JsObject
+    {
+        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
+        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+
+        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
+        public void PreventDefault() => Method();
+
+        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
+        public void StopPropagation() => Method();
+
+        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
+        public ReadOnly<string> Type => ReadOnly<string>();
     }
 
     /// <summary>The EventTarget interface is implemented by objects that can receive events and may have listeners for them.</summary>
@@ -1894,6 +1922,9 @@ public static class FusionDropDownList
 
         /// <summary>Specify the animation timing function.</summary>
         public Property<string> TimingFunction => Property<string>(optional: true);
+
+        /// <summary>Get current animation element in progress EventHandler.</summary>
+        public ReadOnly<HTEle?> ElementSource => ReadOnly<HTEle?>(name: "element", optional: true);
     }
 
     /// <summary>Provides information about a CollisionAxis.</summary>

@@ -181,7 +181,7 @@ argument	emptyRecordTemplate	2	string	false
 observed	pagerTemplate
 argument	pagerTemplate	0	object	false
 observed	rowTemplate
-argument	rowTemplate	0	object	false
+argument	rowTemplate	0	row	false
 argument	rowTemplate	1	object	false
 argument	rowTemplate	2	string	false
 observed	toolbarTemplate
@@ -2534,11 +2534,6 @@ member	@syncfusion/ej2-grids	Grid.pagerTemplate	pageSize	property	false	false	fa
 member	@syncfusion/ej2-grids	Grid.pagerTemplate	totalPages	property	false	true	false	number
 member	@syncfusion/ej2-grids	Grid.pagerTemplate	totalRecordsCount	property	false	true	false	number
 type	@syncfusion/ej2-grids	Grid.rowTemplate
-member	@syncfusion/ej2-grids	Grid.rowTemplate	age	property	false	false	false	number
-member	@syncfusion/ej2-grids	Grid.rowTemplate	id	property	false	false	false	number
-member	@syncfusion/ej2-grids	Grid.rowTemplate	index	property	false	false	false	number
-member	@syncfusion/ej2-grids	Grid.rowTemplate	name	property	false	false	false	string
-member	@syncfusion/ej2-grids	Grid.rowTemplate	ward	property	false	false	false	string
 type	@syncfusion/ej2-grids	Grid.toolbarTemplate
 fluent	@syncfusion/ej2-data	Query	addParams	true
 fluent	@syncfusion/ej2-data	Query	aggregate	true

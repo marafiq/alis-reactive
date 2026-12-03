@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Alis.Reactive.Declarations;
 using Alis.Reactive.ValuesAndSources;
 
@@ -67,7 +68,7 @@ public sealed class FusionBreadcrumb : FusionComponent
     public Property<double> MaxItems => Property<double>();
 
     /// <summary>Specifies the overflow mode of the Breadcrumb item when it exceeds maxItems count.</summary>
-    public Property<string> OverflowMode => Property<string>();
+    public Property<FusionBreadcrumbBreadcrumbOverflowMode> OverflowMode => Property<FusionBreadcrumbBreadcrumbOverflowMode>();
 
     /// <summary>Applies all the pending property changes and render the component again.</summary>
     public void Refresh() => Method();
@@ -131,6 +132,12 @@ public sealed class FusionBreadcrumb : FusionComponent
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
@@ -278,4 +285,33 @@ public sealed class FusionBreadcrumb : FusionComponent
         /// <summary>Gets url, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Url => Property<string>();
     }
+}
+
+/// <summary>Defines the Breadcrumb overflow modes.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionBreadcrumbBreadcrumbOverflowMode>))]
+public enum FusionBreadcrumbBreadcrumbOverflowMode
+{
+    /// <summary>EJ2's Collapsed.</summary>
+    [JsonStringEnumMemberName("Collapsed")]
+    Collapsed,
+
+    /// <summary>EJ2's Hidden.</summary>
+    [JsonStringEnumMemberName("Hidden")]
+    Hidden,
+
+    /// <summary>EJ2's Menu.</summary>
+    [JsonStringEnumMemberName("Menu")]
+    Menu,
+
+    /// <summary>EJ2's None.</summary>
+    [JsonStringEnumMemberName("None")]
+    None,
+
+    /// <summary>EJ2's Scroll.</summary>
+    [JsonStringEnumMemberName("Scroll")]
+    Scroll,
+
+    /// <summary>EJ2's Wrap.</summary>
+    [JsonStringEnumMemberName("Wrap")]
+    Wrap,
 }

@@ -1,0 +1,120 @@
+probe	1
+observed	actionBegin
+argument	actionBegin	0	object	false
+observed	actionComplete
+argument	actionComplete	0	object	false
+unraised	actionFailure
+observed	beforeOpen
+argument	beforeOpen	0	object	false
+observed	change
+argument	change	0	object	false
+observed	closed
+argument	closed	0	object	false
+observed	dataBound
+argument	dataBound	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	filtering
+argument	filtering	0	object	false
+observed	opened
+argument	opened	0	object	false
+observed	select
+argument	select	0	object	false
+unraised	actionFailureTemplate
+observed	displayTemplate
+argument	displayTemplate	0	row	false
+argument	displayTemplate	1	object	false
+argument	displayTemplate	2	string	false
+argument	displayTemplate	3	element	false
+observed	groupTemplate
+argument	groupTemplate	0	object	false
+argument	groupTemplate	1	object	false
+argument	groupTemplate	2	string	false
+argument	groupTemplate	3	element	false
+unraised	spinnerTemplate
+type	@syncfusion/ej2-dropdowns	Mention.actionBegin
+member	@syncfusion/ej2-dropdowns	Mention.actionBegin	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	Mention.actionBegin	data	property	false	false	false	rows
+member	@syncfusion/ej2-dropdowns	Mention.actionBegin	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	Mention.actionBegin	query	property	false	true	false	null
+type	@syncfusion/ej2-dropdowns	Mention.actionComplete
+member	@syncfusion/ej2-dropdowns	Mention.actionComplete	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	Mention.actionComplete	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	Mention.actionComplete	result	property	false	false	false	rows
+member	@syncfusion/ej2-dropdowns	PopupEventArgs	animation	property	true	false	false	object
+type	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.animation
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.animation	delay	property	true	false	false	number
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.animation	duration	property	false	false	false	number
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.animation	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	PopupEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	PopupEventArgs	event	property	true	true	false	null
+member	@syncfusion/ej2-dropdowns	PopupEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	PopupEventArgs	popup	property	true	false	false	object
+type	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	actionOnScroll	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	collision	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup.collision
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	content	property	false	true	false	null
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	height	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	locale	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	offsetX	property	false	false	false	number
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	offsetY	property	false	false	false	number
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	position	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup.position
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	relateTo	property	false	false	false	element
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	targetType	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	viewPortElement	property	false	true	false	null
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	width	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	Mention.PopupEventArgs.popup	zIndex	property	false	false	false	number
+member	@syncfusion/ej2-dropdowns	MentionChangeEventArgs	e	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-dropdowns	MentionChangeEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-dropdowns	MentionChangeEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	MentionChangeEventArgs	item	property	false	false	false	element
+member	@syncfusion/ej2-dropdowns	MentionChangeEventArgs	itemData	property	false	false	false	row
+member	@syncfusion/ej2-dropdowns	MentionChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	MentionChangeEventArgs	previousItem	property	false	false	false	element
+member	@syncfusion/ej2-dropdowns	MentionChangeEventArgs	previousItemData	property	false	false	false	row
+member	@syncfusion/ej2-dropdowns	MentionChangeEventArgs	value	property	false	false	false	string
+type	@syncfusion/ej2-dropdowns	Mention.dataBound
+member	@syncfusion/ej2-dropdowns	Mention.dataBound	e	property	false	true	false	null
+member	@syncfusion/ej2-dropdowns	Mention.dataBound	items	property	false	false	false	rows
+member	@syncfusion/ej2-dropdowns	Mention.dataBound	name	property	false	false	false	string
+type	@syncfusion/ej2-dropdowns	Mention.destroyed
+member	@syncfusion/ej2-dropdowns	Mention.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	Mention.destroyed	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	FilteringEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	FilteringEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	FilteringEventArgs	preventDefaultAction	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	FilteringEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	FilteringEventArgs	updateData	method	false	false	true	function
+member	@syncfusion/ej2-dropdowns	SelectEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	SelectEventArgs	e	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-dropdowns	SelectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	SelectEventArgs	item	property	false	false	false	element
+member	@syncfusion/ej2-dropdowns	SelectEventArgs	itemData	property	false	false	false	row
+member	@syncfusion/ej2-dropdowns	SelectEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-dropdowns	Mention.displayTemplate
+type	@syncfusion/ej2-dropdowns	Mention.groupTemplate
+member	@syncfusion/ej2-dropdowns	Mention.groupTemplate	role	property	false	false	false	string
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

@@ -37,11 +37,11 @@
         .Reactive(picker => picker.Open, (opening, pipeline) =>
         {
             var popup = opening.Popup;
-            popup.TargetType.Set(FusionDatePickerAnchor.Relative);
-            popup.Position.Horizontal.Set(FusionDatePickerHorizontal.Center);
-            popup.Position.Vertical.Set(FusionDatePickerVertical.Top);
+            popup.TargetType.Set(FusionDatePickerTargetType.Relative);
+            popup.Position.X.Set("center");
+            popup.Position.Y.Set("top");
             popup.OffsetY.Set(0);
-            popup.ActionOnScroll.Set(Model.Alternate ? FusionDatePickerScroll.Reposition : FusionDatePickerScroll.None);
+            popup.ActionOnScroll.Set(Model.Alternate ? FusionDatePickerActionOnScrollType.Reposition : FusionDatePickerActionOnScrollType.None);
             popup.DataBind();
         }))
 </fieldset>

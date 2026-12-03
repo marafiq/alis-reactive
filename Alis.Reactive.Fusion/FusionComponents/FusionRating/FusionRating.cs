@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Alis.Reactive.Declarations;
 using Alis.Reactive.InputsAndIds;
 using Alis.Reactive.ValuesAndSources;
@@ -65,7 +66,7 @@ public sealed class FusionRating : FusionComponent, IInputComponent
     public Property<int> ItemsCount => Property<int>();
 
     /// <summary>Defines the position of the label in rating component.</summary>
-    public Property<string> LabelPosition => Property<string>();
+    public Property<FusionRatingLabelPosition> LabelPosition => Property<FusionRatingLabelPosition>();
 
     /// <summary>Defines the template that used as label over default label of the rating.</summary>
     public WriteOnly<string> LabelTemplate => WriteOnly<string>();
@@ -83,7 +84,7 @@ public sealed class FusionRating : FusionComponent, IInputComponent
     public Event<RatingHoverEventArgs> OnItemHover => Event<RatingHoverEventArgs>();
 
     /// <summary>Defines the precision type of the rating which used to component the granularity of the rating, allowing users to provide ratings with varying levels of precision.</summary>
-    public Property<string> Precision => Property<string>();
+    public Property<FusionRatingPrecisionType> Precision => Property<FusionRatingPrecisionType>();
 
     /// <summary>Defines a boolean value that specifies whether the read-only mode is enabled for a rating component, which prevents the user from modifying or interacting with the rating value but allows them to read it.</summary>
     public Property<bool> ReadOnlyValue => Property<bool>(name: "readOnly");
@@ -167,6 +168,12 @@ public sealed class FusionRating : FusionComponent, IInputComponent
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
@@ -317,4 +324,46 @@ public sealed class FusionRating : FusionComponent, IInputComponent
         /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
         public ReadOnly<string> Type => ReadOnly<string>();
     }
+}
+
+/// <summary>Defines where to position the label in rating.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionRatingLabelPosition>))]
+public enum FusionRatingLabelPosition
+{
+    /// <summary>EJ2's Bottom.</summary>
+    [JsonStringEnumMemberName("Bottom")]
+    Bottom,
+
+    /// <summary>EJ2's Left.</summary>
+    [JsonStringEnumMemberName("Left")]
+    Left,
+
+    /// <summary>EJ2's Right.</summary>
+    [JsonStringEnumMemberName("Right")]
+    Right,
+
+    /// <summary>EJ2's Top.</summary>
+    [JsonStringEnumMemberName("Top")]
+    Top,
+}
+
+/// <summary>Defines the precision type of the rating.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionRatingPrecisionType>))]
+public enum FusionRatingPrecisionType
+{
+    /// <summary>EJ2's Exact.</summary>
+    [JsonStringEnumMemberName("Exact")]
+    Exact,
+
+    /// <summary>EJ2's Full.</summary>
+    [JsonStringEnumMemberName("Full")]
+    Full,
+
+    /// <summary>EJ2's Half.</summary>
+    [JsonStringEnumMemberName("Half")]
+    Half,
+
+    /// <summary>EJ2's Quarter.</summary>
+    [JsonStringEnumMemberName("Quarter")]
+    Quarter,
 }

@@ -1,0 +1,323 @@
+coverage	1
+FusionAIAssistView	activeView	door	Property<double>
+FusionAIAssistView	addEventListener	skip	EJ2 base plumbing
+FusionAIAssistView	addPromptResponse	door	2 overloads
+FusionAIAssistView	allowServerDataBinding	skip	EJ2 base plumbing
+FusionAIAssistView	appendTo	skip	EJ2 base plumbing
+FusionAIAssistView	attachmentRemoved	door	Event<AttachmentRemovedEventArgs>
+FusionAIAssistView	attachmentSettings	door	LiveObject<AttachmentSettingsModel>
+FusionAIAssistView	attachmentUploadFailure	door	Event<AttachmentUploadFailureEventArgs>
+FusionAIAssistView	attachmentUploadSuccess	door	Event<AttachmentUploadSuccessEventArgs>
+FusionAIAssistView	bannerTemplate	door	WriteOnly<string>
+BannerTemplateArgs	data	door	Argument
+FusionAIAssistView	bannerTemplate	door	Callback<BannerTemplateArgs, string>
+FusionAIAssistView	beforeAttachmentUpload	door	Event<BeforeUploadEventArgs>
+FusionAIAssistView	created	skip	EJ2 base plumbing
+FusionAIAssistView	cssClass	door	Property<string>
+FusionAIAssistView	currentContext	skip	EJ2 base plumbing
+FusionAIAssistView	dataBind	door	1 overload
+FusionAIAssistView	destroy	door	1 overload
+FusionAIAssistView	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionAIAssistView	element	door	LiveObject<HTEle>
+FusionAIAssistView	enableAttachments	door	Property<bool>
+FusionAIAssistView	enablePersistence	door	Property<bool>
+FusionAIAssistView	enableRtl	door	Property<bool>
+FusionAIAssistView	enableScrollToBottom	door	Property<bool>
+FusionAIAssistView	enableStreaming	door	Property<bool>
+FusionAIAssistView	executePrompt	door	1 overload
+FusionAIAssistView	footerTemplate	door	WriteOnly<string>
+FooterTemplateArgs	data	door	Argument
+FusionAIAssistView	footerTemplate	door	Callback<FooterTemplateArgs, string>
+FusionAIAssistView	footerToolbarSettings	door	LiveObject<FooterToolbarSettingsModel>
+FusionAIAssistView	getRootElement	door	1 overload
+FusionAIAssistView	height	door	WriteOnly<double>
+FusionAIAssistView	height	door	WriteOnly<string>
+FusionAIAssistView	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionAIAssistView	isAngular	skip	EJ2 base plumbing
+FusionAIAssistView	isDestroyed	door	Property<bool>
+FusionAIAssistView	isReact	skip	EJ2 base plumbing
+FusionAIAssistView	isServerRendered	skip	EJ2 base plumbing
+FusionAIAssistView	isVue	skip	EJ2 base plumbing
+FusionAIAssistView	locale	door	Property<string>
+FusionAIAssistView	portals	skip	EJ2 base plumbing
+FusionAIAssistView	prompt	door	Property<string>
+FusionAIAssistView	promptChanged	door	Event<PromptChangedEventArgs>
+FusionAIAssistView	promptIconCss	door	Property<string?>
+FusionAIAssistView	promptItemTemplate	door	WriteOnly<string>
+PromptItemTemplateArgs	data	door	Argument
+FusionAIAssistView	promptItemTemplate	door	Callback<PromptItemTemplateArgs, string>
+FusionAIAssistView	promptPlaceholder	door	Property<string>
+FusionAIAssistView	promptRequest	door	Event<PromptRequestEventArgs>
+FusionAIAssistView	promptSuggestionItemTemplate	door	WriteOnly<string>
+PromptSuggestionItemTemplateArgs	data	door	Argument
+FusionAIAssistView	promptSuggestionItemTemplate	door	Callback<PromptSuggestionItemTemplateArgs, string>
+FusionAIAssistView	promptSuggestions	door	Property<IReadOnlyList<string>?>
+FusionAIAssistView	promptSuggestionsHeader	door	Property<string>
+FusionAIAssistView	promptToolbarSettings	door	LiveObject<PromptToolbarSettingsModel>
+FusionAIAssistView	prompts	door	LiveObjects<PromptModel>
+FusionAIAssistView	refresh	door	1 overload
+FusionAIAssistView	removeEventListener	skip	EJ2 base plumbing
+FusionAIAssistView	responseIconCss	door	Property<string?>
+FusionAIAssistView	responseItemTemplate	door	WriteOnly<string>
+ResponseItemTemplateArgs	data	door	Argument
+FusionAIAssistView	responseItemTemplate	door	Callback<ResponseItemTemplateArgs, string>
+FusionAIAssistView	responseToolbarSettings	door	LiveObject<ResponseToolbarSettingsModel>
+FusionAIAssistView	root	skip	EJ2 base plumbing
+FusionAIAssistView	scrollToBottom	door	1 overload
+FusionAIAssistView	serverDataBind	skip	EJ2 base plumbing
+FusionAIAssistView	showClearButton	door	Property<bool>
+FusionAIAssistView	showHeader	door	Property<bool>
+FusionAIAssistView	speechToTextSettings	door	LiveObject<SpeechToTextSettingsModel>
+FusionAIAssistView	stopRespondingClick	door	Event<StopRespondingEventArgs>
+FusionAIAssistView	toolbarSettings	door	LiveObject<ToolbarSettingsModel>
+FusionAIAssistView	views	door	LiveObjects<AssistViewModel>
+FusionAIAssistView	width	door	WriteOnly<double>
+FusionAIAssistView	width	door	WriteOnly<string>
+AttachmentRemovedEventArgs	e	door	LiveObject<ProgressEvent>
+AttachmentRemovedEventArgs	file	door	LiveObject<AttachmentRemovedEventArgsFile>
+AttachmentRemovedEventArgs	name	door	Property<string>
+AttachmentRemovedEventArgs	operation	door	Property<string>
+AttachmentRemovedEventArgs	response	door	LiveObject<AttachmentRemovedEventArgsResponse>
+AttachmentSettingsModel	allowedFileTypes	door	Property<string>
+AttachmentSettingsModel	attachmentClick	door	Event<AttachmentClickEventArgs>
+AttachmentSettingsModel	maxFileSize	door	Property<double>
+AttachmentSettingsModel	maximumCount	door	Property<int>
+AttachmentSettingsModel	removeUrl	door	Property<string>
+AttachmentSettingsModel	saveUrl	door	Property<string>
+AttachmentUploadFailureEventArgs	e	door	LiveObject<ProgressEvent>
+AttachmentUploadFailureEventArgs	file	door	LiveObject<AttachmentUploadFailureEventArgsFile>
+AttachmentUploadFailureEventArgs	name	door	Property<string>
+AttachmentUploadFailureEventArgs	operation	door	Property<string>
+AttachmentUploadFailureEventArgs	response	door	LiveObject<AttachmentUploadFailureEventArgsResponse>
+AttachmentUploadFailureEventArgs	statusText	door	Property<string>
+AttachmentUploadSuccessEventArgs	e	door	LiveObject<ProgressEvent>
+AttachmentUploadSuccessEventArgs	file	door	LiveObject<AttachmentUploadSuccessEventArgsFile>
+AttachmentUploadSuccessEventArgs	name	door	Property<string>
+AttachmentUploadSuccessEventArgs	operation	door	Property<string>
+AttachmentUploadSuccessEventArgs	response	door	LiveObject<AttachmentUploadSuccessEventArgsResponse>
+AttachmentUploadSuccessEventArgs	statusText	door	Property<string>
+BeforeUploadEventArgs	cancel	door	Property<bool>
+BeforeUploadEventArgs	currentRequest	door	Property<IReadOnlyList<IReadOnlyDictionary<string, string>>>
+BeforeUploadEventArgs	customFormData	skip	the probe saw array
+BeforeUploadEventArgs	fileData	door	LiveObject<BeforeUploadEventArgsFileData>
+BeforeUploadEventArgs	name	door	Property<string>
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+FooterToolbarSettingsModel	itemClick	door	Event<ToolbarItemClickedEventArgs>
+FooterToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
+FooterToolbarSettingsModel	toolbarPosition	door	Property<FusionAIAssistViewToolbarPosition>
+PromptChangedEventArgs	element	door	LiveObject<HTEle>
+PromptChangedEventArgs	event	door	LiveObject<EventObject>
+PromptChangedEventArgs	name	door	Property<string>
+PromptChangedEventArgs	previousValue	door	Property<string?>
+PromptChangedEventArgs	value	door	Property<string?>
+PromptItemTemplateArgs	attachedFiles	skip	the probe saw array
+PromptItemTemplateArgs	index	door	Property<int>
+PromptItemTemplateArgs	prompt	door	Property<string>
+PromptItemTemplateArgs	toolbarItems	skip	the probe saw array
+PromptRequestEventArgs	attachedFiles	door	LiveObjects<FileInfo>
+PromptRequestEventArgs	cancel	door	Property<bool>
+PromptRequestEventArgs	name	door	Property<string>
+PromptRequestEventArgs	prompt	door	Property<string?>
+PromptRequestEventArgs	promptSuggestions	door	Property<IReadOnlyList<string>?>
+PromptRequestEventArgs	responseToolbarItems	door	LiveObjects<ToolbarItemModel>
+PromptSuggestionItemTemplateArgs	index	door	Property<int>
+PromptSuggestionItemTemplateArgs	promptSuggestion	door	Property<string>
+PromptToolbarSettingsModel	itemClicked	door	Event<ToolbarItemClickedEventArgs>
+PromptToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
+PromptToolbarSettingsModel	width	door	WriteOnly<double>
+PromptToolbarSettingsModel	width	door	WriteOnly<string>
+PromptModel	attachedFiles	door	LiveObjects<FileInfo>
+PromptModel	isResponseHelpful	door	Property<bool?>
+PromptModel	prompt	door	Property<string?>
+PromptModel	response	door	Property<string>
+ResponseItemTemplateArgs	index	door	Property<int>
+ResponseItemTemplateArgs	prompt	door	Property<string>
+ResponseItemTemplateArgs	response	door	Property<string>
+ResponseItemTemplateArgs	toolbarItems	skip	the probe saw array
+ResponseToolbarSettingsModel	itemClicked	door	Event<ToolbarItemClickedEventArgs>
+ResponseToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
+ResponseToolbarSettingsModel	width	door	WriteOnly<double>
+ResponseToolbarSettingsModel	width	door	WriteOnly<string>
+SpeechToTextSettingsModel	allowInterimResults	door	Property<bool>
+SpeechToTextSettingsModel	buttonSettings	door	LiveObject<ButtonSettingsModel>
+SpeechToTextSettingsModel	cssClass	door	Property<string>
+SpeechToTextSettingsModel	disabled	door	Property<bool>
+SpeechToTextSettingsModel	enable	door	Property<bool>
+SpeechToTextSettingsModel	lang	door	Property<string>
+SpeechToTextSettingsModel	listeningState	door	Property<FusionAIAssistViewSpeechToTextState>
+SpeechToTextSettingsModel	onError	door	Event<ErrorEventArgs>
+SpeechToTextSettingsModel	onStart	door	Event<StartListeningEventArgs>
+SpeechToTextSettingsModel	onStop	door	Event<StopListeningEventArgs>
+SpeechToTextSettingsModel	showTooltip	door	Property<bool>
+SpeechToTextSettingsModel	tooltipSettings	door	LiveObject<TooltipSettingsModel>
+SpeechToTextSettingsModel	transcript	door	Property<string>
+SpeechToTextSettingsModel	transcriptChanged	door	Event<TranscriptChangedEventArgs>
+StopRespondingEventArgs	dataIndex	door	Property<int>
+StopRespondingEventArgs	event	door	LiveObject<EventObject>
+StopRespondingEventArgs	name	door	Property<string>
+StopRespondingEventArgs	prompt	door	Property<string>
+ToolbarSettingsModel	itemClicked	door	Event<ToolbarItemClickedEventArgs>
+ToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
+AssistViewModel	iconCss	door	Property<string?>
+AssistViewModel	name	door	Property<string>
+AssistViewModel	type	door	Property<FusionAIAssistViewAssistViewType>
+AssistViewModel	viewTemplate	door	WriteOnly<string>
+AssistViewModel	viewTemplate as a function	skip	a template the probe never saw called
+ProgressEvent	isTrusted	door	ReadOnly<bool>
+ProgressEvent	preventDefault	door	1 overload
+ProgressEvent	stopPropagation	door	1 overload
+ProgressEvent	type	door	ReadOnly<string>
+AttachmentRemovedEventArgsFile	id	door	Property<string>
+AttachmentRemovedEventArgsFile	name	door	Property<string>
+AttachmentRemovedEventArgsFile	rawFile	door	LiveObject<AttachmentRemovedEventArgsFileRawFile>
+AttachmentRemovedEventArgsFile	size	door	Property<double>
+AttachmentRemovedEventArgsFile	status	door	Property<string>
+AttachmentRemovedEventArgsFile	statusCode	door	Property<string>
+AttachmentRemovedEventArgsFile	type	door	Property<string>
+AttachmentRemovedEventArgsFile	validationMessages	door	LiveObject<AttachmentRemovedEventArgsFileValidationMessages>
+AttachmentRemovedEventArgsResponse	headers	door	Property<string>
+AttachmentRemovedEventArgsResponse	readyState	door	Property<double>
+AttachmentRemovedEventArgsResponse	statusCode	door	Property<double>
+AttachmentRemovedEventArgsResponse	statusText	door	Property<string>
+AttachmentRemovedEventArgsResponse	withCredentials	door	Property<bool>
+AttachmentClickEventArgs	event	door	LiveObject<EventObject>
+AttachmentClickEventArgs	file	door	LiveObject<FileInfo>
+AttachmentClickEventArgs	name	door	Property<string>
+AttachmentUploadFailureEventArgsFile	id	door	Property<string>
+AttachmentUploadFailureEventArgsFile	name	door	Property<string>
+AttachmentUploadFailureEventArgsFile	rawFile	door	LiveObject<AttachmentUploadFailureEventArgsFileRawFile>
+AttachmentUploadFailureEventArgsFile	size	door	Property<double>
+AttachmentUploadFailureEventArgsFile	status	door	Property<string>
+AttachmentUploadFailureEventArgsFile	statusCode	door	Property<string>
+AttachmentUploadFailureEventArgsFile	type	door	Property<string>
+AttachmentUploadFailureEventArgsFile	validationMessages	door	LiveObject<AttachmentUploadFailureEventArgsFileValidationMessages>
+AttachmentUploadFailureEventArgsResponse	headers	door	Property<string>
+AttachmentUploadFailureEventArgsResponse	readyState	door	Property<double>
+AttachmentUploadFailureEventArgsResponse	statusCode	door	Property<double>
+AttachmentUploadFailureEventArgsResponse	statusText	door	Property<string>
+AttachmentUploadFailureEventArgsResponse	withCredentials	door	Property<bool>
+AttachmentUploadSuccessEventArgsFile	id	door	Property<string>
+AttachmentUploadSuccessEventArgsFile	name	door	Property<string>
+AttachmentUploadSuccessEventArgsFile	rawFile	door	LiveObject<AttachmentUploadSuccessEventArgsFileRawFile>
+AttachmentUploadSuccessEventArgsFile	size	door	Property<double>
+AttachmentUploadSuccessEventArgsFile	status	door	Property<string>
+AttachmentUploadSuccessEventArgsFile	statusCode	door	Property<string>
+AttachmentUploadSuccessEventArgsFile	type	door	Property<string>
+AttachmentUploadSuccessEventArgsFile	validationMessages	door	LiveObject<AttachmentUploadSuccessEventArgsFileValidationMessages>
+AttachmentUploadSuccessEventArgsResponse	headers	door	Property<string>
+AttachmentUploadSuccessEventArgsResponse	readyState	door	Property<double>
+AttachmentUploadSuccessEventArgsResponse	statusCode	door	Property<double>
+AttachmentUploadSuccessEventArgsResponse	statusText	door	Property<string>
+AttachmentUploadSuccessEventArgsResponse	withCredentials	door	Property<bool>
+BeforeUploadEventArgsFileData	id	door	Property<string>
+BeforeUploadEventArgsFileData	name	door	Property<string>
+BeforeUploadEventArgsFileData	rawFile	door	LiveObject<BeforeUploadEventArgsFileDataRawFile>
+BeforeUploadEventArgsFileData	size	door	Property<double>
+BeforeUploadEventArgsFileData	status	door	Property<string>
+BeforeUploadEventArgsFileData	statusCode	door	Property<string>
+BeforeUploadEventArgsFileData	type	door	Property<string>
+BeforeUploadEventArgsFileData	validationMessages	door	LiveObject<BeforeUploadEventArgsFileDataValidationMessages>
+ToolbarItemClickedEventArgs	cancel	door	Property<bool>
+ToolbarItemClickedEventArgs	dataIndex	door	Property<int>
+ToolbarItemClickedEventArgs	event	door	LiveObject<EventObject>
+ToolbarItemClickedEventArgs	item	door	LiveObject<ToolbarItemModel>
+ToolbarItemClickedEventArgs	name	door	Property<string>
+ToolbarItemModel	align	door	Property<FusionAIAssistViewItemAlign>
+ToolbarItemModel	cssClass	door	Property<string>
+ToolbarItemModel	disabled	door	Property<bool>
+ToolbarItemModel	iconCss	door	Property<string>
+ToolbarItemModel	tabIndex	door	Property<int>
+ToolbarItemModel	template	door	WriteOnly<string>
+ToolbarItemModel	template as a function	skip	a template the probe never saw called
+ToolbarItemModel	text	door	Property<string?>
+ToolbarItemModel	tooltip	door	Property<string>
+ToolbarItemModel	type	door	Property<FusionAIAssistViewItemType>
+ToolbarItemModel	visible	door	Property<bool>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+FileInfo	fileSource	door	Property<string>
+FileInfo	id	door	Property<string>
+FileInfo	input	door	LiveObject<HTMLInputElement>
+FileInfo	list	door	LiveObject<HTEle>
+FileInfo	name	door	Property<string>
+FileInfo	rawFile	skip	a union of other Blob, value string
+FileInfo	size	door	Property<double>
+FileInfo	status	door	Property<string>
+FileInfo	statusCode	door	Property<string>
+FileInfo	type	door	Property<string>
+FileInfo	validationMessages	door	LiveObject<ValidationMessages>
+ButtonSettingsModel	content	door	Property<string>
+ButtonSettingsModel	iconCss	door	Property<string>
+ButtonSettingsModel	iconPosition	door	Property<FusionAIAssistViewIconPosition>
+ButtonSettingsModel	isPrimary	door	Property<bool>
+ButtonSettingsModel	stopContent	door	Property<string>
+ButtonSettingsModel	stopIconCss	door	Property<string>
+ErrorEventArgs	error	door	Property<string>
+ErrorEventArgs	errorMessage	door	Property<string>
+ErrorEventArgs	event	door	LiveObject<EventObject>
+ErrorEventArgs	name	door	Property<string>
+StartListeningEventArgs	cancel	door	Property<bool>
+StartListeningEventArgs	event	door	LiveObject<EventObject>
+StartListeningEventArgs	isInteracted	door	Property<bool>
+StartListeningEventArgs	listeningState	door	Property<FusionAIAssistViewSpeechToTextState>
+StartListeningEventArgs	name	door	Property<string>
+StopListeningEventArgs	event	door	LiveObject<EventObject>
+StopListeningEventArgs	isInteracted	door	Property<bool>
+StopListeningEventArgs	listeningState	door	Property<FusionAIAssistViewSpeechToTextState>
+StopListeningEventArgs	name	door	Property<string>
+TooltipSettingsModel	content	door	Property<string>
+TooltipSettingsModel	position	door	Property<FusionAIAssistViewTooltipPosition>
+TooltipSettingsModel	stopContent	door	Property<string>
+TranscriptChangedEventArgs	event	door	LiveObject<EventObject>
+TranscriptChangedEventArgs	isInterimResult	door	Property<bool>
+TranscriptChangedEventArgs	name	door	Property<string>
+TranscriptChangedEventArgs	transcript	door	Property<string>
+HTMLInputElement	blur	door	1 overload
+HTMLInputElement	className	door	Property<string>
+HTMLInputElement	click	door	1 overload
+HTMLInputElement	clientHeight	door	ReadOnly<double>
+HTMLInputElement	clientWidth	door	ReadOnly<double>
+HTMLInputElement	focus	door	1 overload
+HTMLInputElement	getAttribute	door	1 overload
+HTMLInputElement	hasAttribute	door	1 overload
+HTMLInputElement	id	door	Property<string>
+HTMLInputElement	innerText	door	Property<string>
+HTMLInputElement	nodeName	door	ReadOnly<string>
+HTMLInputElement	nodeType	door	ReadOnly<double>
+HTMLInputElement	offsetHeight	door	ReadOnly<double>
+HTMLInputElement	offsetLeft	door	ReadOnly<double>
+HTMLInputElement	offsetTop	door	ReadOnly<double>
+HTMLInputElement	offsetWidth	door	ReadOnly<double>
+HTMLInputElement	scrollHeight	door	ReadOnly<double>
+HTMLInputElement	scrollLeft	door	Property<double>
+HTMLInputElement	scrollTop	door	Property<double>
+HTMLInputElement	scrollWidth	door	ReadOnly<double>
+HTMLInputElement	tagName	door	ReadOnly<string>
+HTMLInputElement	textContent	door	Property<string>
+HTMLInputElement	title	door	Property<string>
+ValidationMessages	maxSize	door	Property<string>
+ValidationMessages	minSize	door	Property<string>

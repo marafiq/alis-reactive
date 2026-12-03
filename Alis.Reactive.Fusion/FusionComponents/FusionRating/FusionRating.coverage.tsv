@@ -32,7 +32,7 @@ FusionRating	isReact	skip	EJ2 base plumbing
 FusionRating	isServerRendered	skip	EJ2 base plumbing
 FusionRating	isVue	skip	EJ2 base plumbing
 FusionRating	itemsCount	door	Property<int>
-FusionRating	labelPosition	door	Property<string>
+FusionRating	labelPosition	door	Property<FusionRatingLabelPosition>
 FusionRating	labelTemplate	door	WriteOnly<string>
 LabelTemplateArgs	propName	door	Argument
 LabelTemplateArgs	data	door	Argument
@@ -41,7 +41,7 @@ FusionRating	locale	door	Property<string>
 FusionRating	min	door	Property<double>
 FusionRating	onItemHover	door	Event<RatingHoverEventArgs>
 FusionRating	portals	skip	EJ2 base plumbing
-FusionRating	precision	door	Property<string>
+FusionRating	precision	door	Property<FusionRatingPrecisionType>
 FusionRating	readOnly	door	Property<bool>
 FusionRating	refresh	door	1 overload
 FusionRating	removeEventListener	skip	EJ2 base plumbing
@@ -71,6 +71,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>

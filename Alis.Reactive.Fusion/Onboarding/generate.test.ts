@@ -196,6 +196,217 @@ invariant("A member the probe saw in a payload EJ2 types as a union of objects t
   );
 });
 
+invariant("A member or argument under a ROWS name that EJ2 types as its component's fields model holds the caller's row, as an untyped one does.", () => {
+  const result = gauge((t) => {
+    t.row("type", "dd:FieldSettingsModel", "@syncfusion/ej2-dropdowns", "FieldSettingsModel", "interface", "FieldSettingsModel");
+    t.holds(t.member("dd:FieldSettingsModel", "text"), "read", "other", "", "string");
+    t.holds(t.member("api:Gauge", "itemData"), "read", "object", "dd:FieldSettingsModel");
+    t.holds(t.member("api:Gauge", "fields"), "read", "object", "dd:FieldSettingsModel");
+    const signature = t.signature(t.member("api:Gauge", "selectItem", "method", { callable: true }));
+    t.holds(signature, "returns", "other", "", "void");
+    t.holds(t.parameter(signature, "item", 0), "value", "object", "dd:FieldSettingsModel");
+  });
+  assert.deepEqual(
+    lines(result).filter((line) => line.includes("ItemData") || line.includes("SelectItem") || line.includes(" Fields ")),
+    ["public FieldSettingsModel Fields => LiveObject<FieldSettingsModel>();", "public Property<TRow> ItemData<TRow>() => Property<TRow>();", "public void SelectItem<TRow>(Arg<TRow> item) => Method([item]);"],
+  );
+});
+
+invariant("EJ2's Record of string keys reads as the untyped object it is, so under a ROWS name it holds the caller's row.", () => {
+  const result = gauge((t) => {
+    t.row("type", "lib.es5:Record", "lib.es5", "Record", "alias", "Record");
+    t.holds(t.member("api:Gauge", "data"), "read", "object", "lib.es5:Record");
+    t.holds(t.member("api:Gauge", "extra"), "read", "object", "lib.es5:Record");
+  });
+  assert.deepEqual([lines(result), skipped(result, "extra")], [["public Property<TRow> Data<TRow>() => Property<TRow>();"], "untyped (any or Object), not observed by the probe"]);
+});
+
+invariant("A string member whose declared text joins string with one EJ2 enum, or with literals EJ2 declares under that name alone, is that enum.", () => {
+  const result = gauge((t) => {
+    t.type("api:Side", "Side", "enum");
+    t.row("enum-member", "api:Side", "Left", "Left");
+    t.row("enum-member", "api:Side", "Right", "Right");
+    t.holds(t.member("api:Gauge", "iconPosition", "property", { typeText: "string | Side" }), "read", "other", "", "string");
+    t.type("api:Elsewhere", "Elsewhere");
+    const closed = t.member("api:Elsewhere", "label", "property", { typeText: "FloatLabel" });
+    t.holds(closed, "read", "other", "", "'Never'", 0);
+    t.holds(closed, "read", "other", "", "'Always'", 1);
+    t.holds(t.member("api:Gauge", "floatLabelType", "property", { typeText: "FloatLabel | string" }), "read", "other", "", "string");
+    t.holds(t.member("api:Gauge", "separator", "property", { typeText: "'CRLF' | 'LF' | string" }), "read", "other", "", "string");
+    t.holds(t.member("api:Gauge", "mode", "property", { typeText: "Side | FloatLabel | string" }), "read", "other", "", "string");
+    t.holds(t.member("api:Gauge", "title"), "read", "other", "", "string");
+  });
+  assert.deepEqual(lines(result), [
+    "public Property<FusionGaugeFloatLabelType> FloatLabelType => Property<FusionGaugeFloatLabelType>();",
+    "public Property<FusionGaugeSide> IconPosition => Property<FusionGaugeSide>();",
+    "public Property<string> Mode => Property<string>();",
+    "public Property<FusionGaugeSeparator> Separator => Property<FusionGaugeSeparator>();",
+    "public Property<string> Title => Property<string>();",
+  ]);
+});
+
+invariant("A DOM element mirror reads nodeName and nodeType, as a page that walks ancestors to the document reads them.", () => {
+  const result = gauge((t) => {
+    t.row("type", "lib.dom:HTMLElement", "lib.dom", "HTMLElement", "interface", "HTMLElement");
+    t.holds(t.member("lib.dom:HTMLElement", "tagName", "readonly"), "read", "other", "", "string");
+    t.holds(t.member("lib.dom:HTMLElement", "getAttribute", "method", { callable: true }), "read", "other", "", "string");
+    t.holds(t.member("lib.dom:HTMLElement", "nodeName", "readonly"), "read", "other", "", "string");
+    t.holds(t.member("lib.dom:HTMLElement", "nodeType", "readonly"), "read", "other", "", "number");
+    t.holds(t.member("lib.dom:HTMLElement", "outerHTML"), "read", "other", "", "string");
+    t.holds(t.member("api:Gauge", "anchor"), "read", "object", "lib.dom:HTMLElement");
+  });
+  assert.deepEqual(
+    lines(result).filter((line) => line.includes("Node") || line.includes("OuterHtml") || line.includes("TagName")),
+    ["public ReadOnly<string> NodeName => ReadOnly<string>();", "public ReadOnly<double> NodeType => ReadOnly<double>();", "public ReadOnly<string> TagName => ReadOnly<string>();"],
+  );
+});
+
+invariant("An object type of only an index signature whose values are a scalar is a dictionary of that scalar.", () => {
+  const result = gauge((t) => {
+    t.row("type", "api:{}#1", "api", "{}#1", "listed", "{ [key: string]: string; }");
+    t.holds(t.member("api:{}#1", "[index]"), "read", "other", "", "string");
+    t.row("type", "api:{}#2", "api", "{}#2", "listed", "{ [key: string]: Object; }");
+    t.holds(t.member("api:{}#2", "[index]"), "read", "other", "", "Object");
+    t.holds(t.member("api:Gauge", "keyConfigs"), "read", "object", "api:{}#1");
+    t.holds(t.member("api:Gauge", "extra"), "read", "object", "api:{}#2");
+  });
+  assert.deepEqual(
+    [lines(result), skipped(result, "extra"), declaration(result).includes("using System.Collections.Generic;")],
+    [["public Property<IReadOnlyDictionary<string, string>> KeyConfigs => Property<IReadOnlyDictionary<string, string>>();"], "untyped (any or Object), not observed by the probe", true],
+  );
+});
+
+invariant("A union member's object branch of plain data is written as its record, as each branch of a union of scalars is written.", () => {
+  const result = gauge((t) => {
+    t.type("api:Format", "Format");
+    t.holds(t.member("api:Format", "skeleton"), "read", "other", "", "string");
+    t.type("api:Handle", "Handle");
+    t.holds(t.member("api:Handle", "refresh", "method", { callable: true }), "read", "other", "", "void");
+    const formats = t.member("api:Gauge", "inputFormats");
+    t.holds(formats, "read", "items", "", "string", 0);
+    t.holds(formats, "read", "items", "api:Format", "", 1);
+    const target = t.member("api:Gauge", "target");
+    t.holds(target, "read", "other", "", "string", 0);
+    t.holds(target, "read", "object", "api:Handle", "", 1);
+    t.type("api:Span", "Span");
+    t.holds(t.member("api:Span", "start"), "read", "other", "", "string");
+    const span = t.member("api:Gauge", "span", "property", { readsNull: true });
+    t.holds(span, "read", "other", "", "string", 0);
+    t.holds(span, "read", "object", "api:Span", "", 1);
+  });
+  assert.deepEqual(lines(result).filter((line) => line.includes("InputFormats") || line.includes("Target") || line.includes("SpanObject")), [
+    "public Property<IReadOnlyList<string>> InputFormats => Property<IReadOnlyList<string>>();",
+    "public WriteOnly<IReadOnlyList<FusionGaugeFormat>> InputFormatsObjects => WriteOnly<IReadOnlyList<FusionGaugeFormat>>(name: \"inputFormats\");",
+    "public WriteOnly<FusionGaugeSpan> SpanObject => WriteOnly<FusionGaugeSpan>(name: \"span\");",
+    "public Property<string> Target => Property<string>();",
+    "public Handle TargetObject => LiveObject<Handle>(name: \"target\");",
+  ]);
+});
+
+invariant("A member under a ROWS name holds the caller's row where EJ2 declares its fields model or the probe saw that row beside another object, and the object the probe saw where it saw only that.", () => {
+  const result = gauge(
+    (t) => {
+      t.row("type", "dd:FieldSettingsModel", "@syncfusion/ej2-dropdowns", "FieldSettingsModel", "interface", "FieldSettingsModel");
+      t.holds(t.member("dd:FieldSettingsModel", "text"), "read", "other", "", "string");
+      t.type("api:ChangeArgs", "ChangeArgs");
+      t.holds(t.member("api:ChangeArgs", "itemData"), "read", "object", "dd:FieldSettingsModel");
+      t.holds(t.member("api:ChangeArgs", "data"), "read", "other", "", "any");
+      t.holds(t.member("api:ChangeArgs", "record"), "read", "other", "", "any");
+      const id = t.member("api:Gauge", "change", "property", { callable: true });
+      t.holds(id, "read", "function", "api:Fn");
+      const signature = t.signature(id);
+      t.holds(signature, "returns", "other", "", "void");
+      t.holds(t.parameter(signature, "args", 0), "value", "object", "api:ChangeArgs", "");
+    },
+    "probe\t1\nmember\tapi\tChangeArgs\titemData\tproperty\tfalse\tfalse\tfalse\tmixed:object|row\nmember\tapi\tChangeArgs\tdata\tproperty\tfalse\tfalse\tfalse\tmixed:object|row\nmember\tapi\tChangeArgs\trecord\tproperty\tfalse\tfalse\tfalse\tobject\ntype\tapi\tGauge.ChangeArgs.record\nmember\tapi\tGauge.ChangeArgs.record\tname\tproperty\tfalse\tfalse\tfalse\tstring",
+  );
+  assert.deepEqual(lines(result).filter((line) => line.includes("ItemData") || line.includes(" Data") || line.includes(" Record") || line.includes(" Name ")), [
+    "public Property<TRow> Data<TRow>() => Property<TRow>();",
+    "public Property<TRow> ItemData<TRow>() => Property<TRow>();",
+    "public ChangeArgsRecord Record => LiveObject<ChangeArgsRecord>();",
+    "public Property<string> Name => Property<string>();",
+  ]);
+});
+invariant("A live member whose type a method of the component takes is also read as a source, so a page passes it: its door is the member's name with Source, nullable where the member reads null.", () => {
+  const result = gauge((t) => {
+    t.row("type", "lib.dom:HTMLElement", "lib.dom", "HTMLElement", "interface", "HTMLElement");
+    t.holds(t.member("lib.dom:HTMLElement", "tagName", "readonly"), "read", "other", "", "string");
+    t.holds(t.member("lib.dom:HTMLElement", "getAttribute", "method", { callable: true }), "read", "other", "", "string");
+    t.holds(t.member("api:Gauge", "anchor"), "read", "object", "lib.dom:HTMLElement");
+    t.holds(t.member("api:Gauge", "hint", "property", { optional: true }), "read", "object", "lib.dom:HTMLElement");
+    t.type("api:Spot", "Spot");
+    t.holds(t.member("api:Spot", "x"), "read", "other", "", "number");
+    t.holds(t.member("api:Gauge", "spot"), "read", "object", "api:Spot");
+    const signature = t.signature(t.member("api:Gauge", "refresh", "method", { callable: true }));
+    t.holds(signature, "returns", "other", "", "void");
+    t.holds(t.parameter(signature, "target", 0), "value", "object", "lib.dom:HTMLElement");
+  });
+  assert.deepEqual(lines(result).filter((line) => line.includes("Anchor") || line.includes("Hint") || line.includes("Spot ")), [
+    "public HTMLElement Anchor => LiveObject<HTMLElement>();",
+    "public HTMLElement Hint => LiveObject<HTMLElement>(optional: true);",
+    "public SpotObject Spot => LiveObject<SpotObject>();",
+    "public ReadOnly<HTMLElement> AnchorSource => ReadOnly<HTMLElement>(name: \"anchor\");",
+    "public ReadOnly<HTMLElement?> HintSource => ReadOnly<HTMLElement?>(name: \"hint\", optional: true);",
+  ]);
+});
+
+invariant("A parameter EJ2 declares with null takes the nullable form, as does an object one EJ2 marks optional, so a source that reads null passes to it; an optional value keeps its type, its omission being the shorter overload.", () => {
+  const result = gauge((t) => {
+    t.row("type", "lib.dom:HTMLElement", "lib.dom", "HTMLElement", "interface", "HTMLElement");
+    t.holds(t.member("lib.dom:HTMLElement", "tagName", "readonly"), "read", "other", "", "string");
+    t.holds(t.member("lib.dom:HTMLElement", "getAttribute", "method", { callable: true }), "read", "other", "", "string");
+    const place = t.signature(t.member("api:Gauge", "place", "method", { callable: true }));
+    t.holds(place, "returns", "other", "", "void");
+    const target = t.parameter(place, "target", 0, true, "HTMLElement");
+    t.holds(target, "value", "null", "", "", 0);
+    t.holds(target, "value", "object", "lib.dom:HTMLElement", "", 1);
+    const mark = t.signature(t.member("api:Gauge", "mark", "method", { callable: true }));
+    t.holds(mark, "returns", "other", "", "void");
+    t.holds(t.parameter(mark, "target", 0, false, "HTMLElement"), "value", "object", "lib.dom:HTMLElement");
+    const label = t.signature(t.member("api:Gauge", "label", "method", { callable: true }));
+    t.holds(label, "returns", "other", "", "void");
+    const text = t.parameter(label, "text", 0, true, "null | string");
+    t.holds(text, "value", "null", "", "", 0);
+    t.holds(text, "value", "other", "", "string", 1);
+    const count = t.signature(t.member("api:Gauge", "count", "method", { callable: true }));
+    t.holds(count, "returns", "other", "", "void");
+    const index = t.parameter(count, "index", 0, true, "number");
+    t.holds(index, "value", "null", "", "", 0);
+    t.holds(index, "value", "other", "", "number", 1);
+  });
+  assert.deepEqual(lines(result).filter((line) => line.includes("Place(") || line.includes("Mark(") || line.includes("Label(") || line.includes("Count(")), [
+    "public void Count(Arg<int> index) => Method([index]);",
+    "public void Count() => Method();",
+    "public void Label(Arg<string?> text) => Method([text]);",
+    "public void Label() => Method();",
+    "public void Mark(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);",
+    "public void Place(TypedSource<HTMLElement?> target) => Method([(Arg<HTMLElement?>)target]);",
+    "public void Place() => Method();",
+  ]);
+});
+
+invariant("An argument's DOM event branches are one mirror of Event, as a member's are, never a record, so an event a payload holds passes to a method that takes one.", () => {
+  const result = gauge((t) => {
+    for (const name of ["Event", "MouseEvent", "KeyboardEvent"]) {
+      t.row("type", "lib.dom:" + name, "lib.dom", name, "interface", name);
+      t.holds(t.member("lib.dom:" + name, "type", "readonly"), "read", "other", "", "string");
+    }
+    t.type("api:KeyArgs", "KeyArgs");
+    t.holds(t.member("api:KeyArgs", "action", "method", { callable: true }), "read", "other", "", "void");
+    const signature = t.signature(t.member("api:Gauge", "show", "method", { callable: true }));
+    t.holds(signature, "returns", "other", "", "void");
+    t.holds(t.parameter(signature, "type", 0), "value", "other", "", "string");
+    const event = t.parameter(signature, "e", 1);
+    t.holds(event, "value", "object", "lib.dom:MouseEvent", "", 0);
+    t.holds(event, "value", "object", "lib.dom:KeyboardEvent", "", 1);
+    t.holds(event, "value", "object", "api:KeyArgs", "", 2);
+  });
+  assert.deepEqual(lines(result).filter((line) => line.includes("Show(")), [
+    "public void Show(Arg<string> type, TypedSource<KeyArgs> e) => Method([type, (Arg<KeyArgs>)e]);",
+    "public void Show(Arg<string> type, TypedSource<EventObject> e) => Method([type, (Arg<EventObject>)e]);",
+  ]);
+});
+
 invariant("A union of scalars with a string is written once per branch.", () => {
   const result = gauge((t) => {
     const id = t.member("api:Gauge", "width");
@@ -528,12 +739,11 @@ invariant("A union of two forms is a door for each, the second named by its form
   });
   assert.deepEqual(lines(result), [
     "public Property<string> Format => Property<string>();",
-    "public ApiFormat FormatObject => LiveObject<ApiFormat>(name: \"format\");",
+    "public WriteOnly<FusionGaugeFormat> FormatObject => WriteOnly<FusionGaugeFormat>(name: \"format\");",
     "public Property<double> Level => Property<double>();",
     "public Property<IReadOnlyList<double>> LevelList => Property<IReadOnlyList<double>>(name: \"level\");",
     "public Property<string> Target => Property<string>();",
     "public HTMLElement TargetElement => LiveObject<HTMLElement>(name: \"target\");",
-    "public Property<string> Skeleton => Property<string>();",
     "public Property<string> Id => Property<string>();",
   ]);
 });
@@ -1100,7 +1310,7 @@ invariant("A Function is a template only beside a string or under a Template nam
   assert.deepEqual([lines(result), skipped(result, "handler")], [["public WriteOnly<string> Label => WriteOnly<string>();", "public WriteOnly<string> RowTemplate => WriteOnly<string>();"], "a Function EJ2 gives no signature"]);
 });
 
-invariant("A payload value with exactly a seeded row's keys is a row, edited or not, and a list of them is rows.", () => {
+invariant("A payload value holding every key of a seeded row is a row, edited or not and with EJ2's own keys beside them or not, and a list of them is rows.", () => {
   const seeded = { held: [], rows: [{ id: 1, name: "Ada" }] };
   assert.deepEqual(
     [
@@ -1117,7 +1327,7 @@ invariant("A payload value with exactly a seeded row's keys is a row, edited or 
       describe({ id: 2 }, 0, seeded).type,
       describe({ id: 1, name: "Ada", ward: "North" }, 0, seeded).type,
     ],
-    ["row", "row", "rows", "object", "object"],
+    ["row", "row", "rows", "object", "row"],
   );
 });
 

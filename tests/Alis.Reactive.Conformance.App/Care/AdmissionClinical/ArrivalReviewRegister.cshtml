@@ -41,9 +41,9 @@
         .Reactive(picker => picker.Open, (opening, pipeline) =>
         {
             var panel = opening.Popup;
-            panel.TargetType.Set(FusionDatePickerAnchor.Relative);
-            panel.Position.Horizontal.Set(FusionDatePickerHorizontal.Center);
-            panel.Position.Vertical.Set(FusionDatePickerVertical.Top);
+            panel.TargetType.Set(FusionDatePickerTargetType.Relative);
+            panel.Position.X.Set("center");
+            panel.Position.Y.Set("top");
             panel.OffsetX.Set(0);
             panel.OffsetY.Set(0);
             panel.DataBind();

@@ -134,10 +134,10 @@ public sealed class FusionTab : FusionComponent
     public Property<double?> ScrollStep => Property<double?>();
 
     /// <summary>Specifies the index or HTMLElement to select an item from the Tab.</summary>
-    public void Select(TypedSource<HTEle> args, TypedSource<EventObject> @event) => Method([(Arg<HTEle>)args, (Arg<EventObject>)@event]);
+    public void Select(TypedSource<HTEle> args, TypedSource<EventObject?> @event) => Method([(Arg<HTEle>)args, (Arg<EventObject?>)@event]);
 
     /// <summary>Specifies the index or HTMLElement to select an item from the Tab.</summary>
-    public void Select(Arg<double> args, TypedSource<EventObject> @event) => Method([args, (Arg<EventObject>)@event]);
+    public void Select(Arg<double> args, TypedSource<EventObject?> @event) => Method([args, (Arg<EventObject?>)@event]);
 
     /// <summary>Specifies the index or HTMLElement to select an item from the Tab.</summary>
     public void Select(TypedSource<HTEle> args) => Method([(Arg<HTEle>)args]);
@@ -168,6 +168,9 @@ public sealed class FusionTab : FusionComponent
 
     /// <summary>Specifies the width of the Tab component.</summary>
     public WriteOnly<string> Width => WriteOnly<string>();
+
+    /// <summary>Mirrors EJ2's element.</summary>
+    public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
 
     /// <summary>An interface that holds options to control the adding and added item action.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "AddEventArgs")]
@@ -271,6 +274,18 @@ public sealed class FusionTab : FusionComponent
 
         /// <summary>Return the target element.</summary>
         public HTEle Target => LiveObject<HTEle>();
+
+        /// <summary>Return the clone element.</summary>
+        public ReadOnly<HTEle?> ClonedElementSource => ReadOnly<HTEle?>(name: "clonedElement");
+
+        /// <summary>Defines the current dragged Tab item.</summary>
+        public ReadOnly<HTEle> DraggedItemSource => ReadOnly<HTEle>(name: "draggedItem");
+
+        /// <summary>Defines the dropped Tab item.</summary>
+        public ReadOnly<HTEle?> DroppedItemSource => ReadOnly<HTEle?>(name: "droppedItem");
+
+        /// <summary>Return the target element.</summary>
+        public ReadOnly<HTEle> TargetSource => ReadOnly<HTEle>(name: "target");
     }
 
     /// <summary>What EJ2 passes or holds as HTEle.</summary>
@@ -306,6 +321,12 @@ public sealed class FusionTab : FusionComponent
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
@@ -385,6 +406,9 @@ public sealed class FusionTab : FusionComponent
 
         /// <summary>Defines the removed Tab item element.</summary>
         public HTEle RemovedItem => LiveObject<HTEle>();
+
+        /// <summary>Defines the removed Tab item element.</summary>
+        public ReadOnly<HTEle> RemovedItemSource => ReadOnly<HTEle>(name: "removedItem");
     }
 
     /// <summary>An interface that holds options to control the selected item action.</summary>
@@ -420,6 +444,15 @@ public sealed class FusionTab : FusionComponent
 
         /// <summary>Defines the selected Tab item element.</summary>
         public HTEle SelectedItem => LiveObject<HTEle>();
+
+        /// <summary>Defines the previous Tab item element.</summary>
+        public ReadOnly<HTEle> PreviousItemSource => ReadOnly<HTEle>(name: "previousItem");
+
+        /// <summary>Defines the selected content.</summary>
+        public ReadOnly<HTEle> SelectedContentSource => ReadOnly<HTEle>(name: "selectedContent");
+
+        /// <summary>Defines the selected Tab item element.</summary>
+        public ReadOnly<HTEle> SelectedItemSource => ReadOnly<HTEle>(name: "selectedItem");
     }
 
     /// <summary>An interface that holds options to control the selecting item action.</summary>
@@ -467,6 +500,24 @@ public sealed class FusionTab : FusionComponent
 
         /// <summary>Defines the selecting Tab item element.</summary>
         public HTEle SelectingItem => LiveObject<HTEle>();
+
+        /// <summary>Defines the type of the event.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
+
+        /// <summary>Defines the previous Tab item element.</summary>
+        public ReadOnly<HTEle> PreviousItemSource => ReadOnly<HTEle>(name: "previousItem");
+
+        /// <summary>Defines the selected content.</summary>
+        public ReadOnly<HTEle> SelectedContentSource => ReadOnly<HTEle>(name: "selectedContent");
+
+        /// <summary>Defines the selected Tab item element.</summary>
+        public ReadOnly<HTEle> SelectedItemSource => ReadOnly<HTEle>(name: "selectedItem");
+
+        /// <summary>Defines the selecting Tab item content.</summary>
+        public ReadOnly<HTEle?> SelectingContentSource => ReadOnly<HTEle?>(name: "selectingContent");
+
+        /// <summary>Defines the selecting Tab item element.</summary>
+        public ReadOnly<HTEle> SelectingItemSource => ReadOnly<HTEle>(name: "selectingItem");
     }
 
     /// <summary>Interface for a class TabActionSettings.</summary>
@@ -548,6 +599,9 @@ public sealed class FusionTab : FusionComponent
 
         /// <summary>Specifies the display text of the Tab item header.</summary>
         public HTEle TextElement => LiveObject<HTEle>(name: "text", optional: true);
+
+        /// <summary>Specifies the display text of the Tab item header.</summary>
+        public ReadOnly<HTEle?> TextElementSource => ReadOnly<HTEle?>(name: "text", optional: true);
     }
 }
 

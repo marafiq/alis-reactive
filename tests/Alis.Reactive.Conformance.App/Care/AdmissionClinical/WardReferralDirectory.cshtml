@@ -82,13 +82,13 @@
             var itinerary = pipeline.Plugin<WardRoundQueries>().Itinerary;
             var rows = Model.Wards.ToArray();
             pipeline.When(search.Text.Eq("f"))
-                .Then(pipeline => search.UpdateData<ReferralWard>(rows, itinerary.Clone().Take(1)))
+                .Then(pipeline => search.UpdateData<ReferralWard>(rows, itinerary.Clone().Take(1).OrNull()))
                 .ElseIf(search.Text.Eq("r"))
-                .Then(pipeline => search.UpdateData<ReferralWard>(rows, itinerary.Clone().Skip(1)))
+                .Then(pipeline => search.UpdateData<ReferralWard>(rows, itinerary.Clone().Skip(1).OrNull()))
                 .ElseIf(search.Text.Eq("m"))
-                .Then(pipeline => search.UpdateData<ReferralWard>(rows, itinerary.Clone().Range(1, 3)))
+                .Then(pipeline => search.UpdateData<ReferralWard>(rows, itinerary.Clone().Range(1, 3).OrNull()))
                 .ElseIf(search.Text.Eq("p"))
-                .Then(pipeline => search.UpdateData<ReferralWard>(rows, itinerary.Clone().Page(2, 2)))
+                .Then(pipeline => search.UpdateData<ReferralWard>(rows, itinerary.Clone().Page(2, 2).OrNull()))
                 .Else(pipeline => search.UpdateData<ReferralWard>(rows));
         }))
 </fieldset>

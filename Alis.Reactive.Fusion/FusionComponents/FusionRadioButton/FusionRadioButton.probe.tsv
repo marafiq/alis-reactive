@@ -1,0 +1,6 @@
+probe	1
+observed	change
+argument	change	0	object	false
+member	@syncfusion/ej2-buttons	ChangeArgs	event	property	false	false	false	event:Event
+member	@syncfusion/ej2-buttons	ChangeArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-buttons	ChangeArgs	value	property	false	false	false	string

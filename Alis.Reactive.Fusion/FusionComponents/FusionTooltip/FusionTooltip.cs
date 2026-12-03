@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using Alis.Reactive.Declarations;
 using Alis.Reactive.ValuesAndSources;
@@ -88,6 +89,9 @@ public sealed class FusionTooltip : FusionComponent
     /// <summary>It is used to set the height of Tooltip component which accepts both string and number values.</summary>
     public WriteOnly<string> Height => WriteOnly<string>();
 
+    /// <summary>Allows additional HTML attributes such as tabindex, title, name, etc.</summary>
+    public Property<IReadOnlyDictionary<string, string>> HtmlAttributes => Property<IReadOnlyDictionary<string, string>>();
+
     /// <summary>Mirrors EJ2's isDestroyed.</summary>
     public Property<bool> IsDestroyed => Property<bool>();
 
@@ -107,10 +111,10 @@ public sealed class FusionTooltip : FusionComponent
     public Property<double> OffsetY => Property<double>();
 
     /// <summary>It is used to show the Tooltip on the specified target with specific animation settings.</summary>
-    public void Open(TypedSource<HTEle> element, Arg<FusionTooltipTooltipAnimationSettings> animation) => Method([(Arg<HTEle>)element, animation]);
+    public void Open(TypedSource<HTEle?> element, Arg<FusionTooltipTooltipAnimationSettings> animation) => Method([(Arg<HTEle?>)element, animation]);
 
     /// <summary>It is used to show the Tooltip on the specified target with specific animation settings.</summary>
-    public void Open(TypedSource<HTEle> element) => Method([(Arg<HTEle>)element]);
+    public void Open(TypedSource<HTEle?> element) => Method([(Arg<HTEle?>)element]);
 
     /// <summary>It is used to show the Tooltip on the specified target with specific animation settings.</summary>
     public void Open() => Method();
@@ -125,7 +129,7 @@ public sealed class FusionTooltip : FusionComponent
     public Property<FusionTooltipPosition> Position => Property<FusionTooltipPosition>();
 
     /// <summary>It is used to refresh the Tooltip content and its position.</summary>
-    public void Refresh(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+    public void Refresh(TypedSource<HTEle?> target) => Method([(Arg<HTEle?>)target]);
 
     /// <summary>It is used to refresh the Tooltip content and its position.</summary>
     public void Refresh() => Method();
@@ -147,6 +151,12 @@ public sealed class FusionTooltip : FusionComponent
 
     /// <summary>It is used to set the collision target element as page viewport (window) or Tooltip element, when using the target.</summary>
     public Property<bool> WindowCollision => Property<bool>();
+
+    /// <summary>It is used to set the container element in which the Tooltip’s pop-up will be appended.</summary>
+    public ReadOnly<HTEle> ContainerElementSource => ReadOnly<HTEle>(name: "container");
+
+    /// <summary>Mirrors EJ2's element.</summary>
+    public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
 
     /// <summary>Interface for Tooltip event arguments.</summary>
     [Mirrors("@syncfusion/ej2-popups", "TooltipEventArgs")]
@@ -175,6 +185,12 @@ public sealed class FusionTooltip : FusionComponent
 
         /// <summary>It is used to denote the type of the triggered event.</summary>
         public ReadOnly<string?> Type => ReadOnly<string?>();
+
+        /// <summary>It is used to denote the Tooltip element.</summary>
+        public ReadOnly<HTEle?> ElementSource => ReadOnly<HTEle?>(name: "element");
+
+        /// <summary>It is used to denote the current target element where the Tooltip is to be displayed.</summary>
+        public ReadOnly<HTEle> TargetSource => ReadOnly<HTEle>(name: "target");
     }
 
     /// <summary>Interface for a class Animation.</summary>
@@ -221,6 +237,12 @@ public sealed class FusionTooltip : FusionComponent
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();

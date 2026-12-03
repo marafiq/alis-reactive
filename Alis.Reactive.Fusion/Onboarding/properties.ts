@@ -2,13 +2,13 @@ import { door, nested, skip, stated, type ClassEntry, type Context } from "./con
 import { summary } from "./docs.ts";
 import { ELEMENT_MEMBERS, EVENT_MEMBERS, PLUMBING, ROWS } from "./ej2.ts";
 import { callable, template } from "./events.ts";
-import { named, orNull, sameType, type Branch, type CsType, type Door } from "./ir.ts";
+import { mentions, named, orNull, sameType, type Branch, type CsType, type Door } from "./ir.ts";
 import { method } from "./methods.ts";
 import { alias, csName, identifier } from "./names.ts";
 import { refusal } from "./reasons.ts";
 import { recordOf } from "./records.ts";
 import { declareSeen } from "./seen.ts";
-import { branches, isTemplate, shape, sharedOnly, untypedFunction } from "./shapes.ts";
+import { branches, isTemplate, shape, sharedOnly, untypedFunction, widened } from "./shapes.ts";
 import { documentedOf, hiddenWithBehavior, holdsOf, typeId, type TableMember } from "./table.ts";
 
 type Access = "Property" | "ReadOnly" | "WriteOnly";
@@ -91,6 +91,13 @@ function single(context: Context, member: TableMember, owner: ClassEntry, branch
   }
 }
 
+function form(context: Context, member: TableMember, owner: ClassEntry, branch: Branch, cs: string, doc: string, kind: Access, access: Access, nullable: boolean, writesNull: boolean): readonly Door[] {
+  const record = (branch.kind === "object" || branch.kind === "objects") && member.kind !== "readonly" ? recordOf(context, branch.ref) : null;
+  if (record === null) return single(context, member, owner, branch, cs, doc, kind, access, nullable);
+  const type = branch.kind === "objects" ? named("IReadOnlyList", [record]) : record;
+  return door(context, { kind: "WriteOnly", owner: owner.name, js: member.name, cs, doc, optional: member.optional, type: orNull(type, writesNull), rowGeneric: mentions(record, "TRow") });
+}
+
 export function declare(context: Context, member: TableMember, owner: ClassEntry): readonly Door[] {
   const { table, config, probe, root } = context;
   const documented = documentedOf(table, member.id);
@@ -119,7 +126,7 @@ export function declare(context: Context, member: TableMember, owner: ClassEntry
   if (input !== null && owner === root && member.name === input.value && config.generic === "TValue") {
     return door(context, { kind: "Property", owner: owner.name, js: member.name, cs, doc, type: named("TValue", [], heldNull), rowGeneric: false, optional: member.optional });
   }
-  const branched = branches(context, value.parts, member.name, { alias: alias(documented.typeText), owner: owner.bare });
+  const branched = branches(context, widened(table, value.parts, documented.typeText, owner.module), member.name, { alias: alias(documented.typeText), owner: owner.bare });
   const found: readonly Branch[] =
     branched.length > 1 && branched.every((branch) => branch.kind === "element")
       ? [{ kind: "element", ref: typeId(table, "lib.dom", "HTMLElement") }]
@@ -131,8 +138,10 @@ export function declare(context: Context, member: TableMember, owner: ClassEntry
   const rowOrRows = ROWS.has(member.name) && found.length === 2 && found.some((branch) => branch.kind === "row") && found.some((branch) => branch.kind === "rows");
   const pair = twoForms(found);
   const inputUnion = owner === root && input?.value === member.name && found.length > 1 && found.every((branch) => branch.kind === "value");
+  const declaredRow = found.length > 0 && found.every((branch) => branch.kind === "row" || branch.kind === "rows") && (value.parts.some((p) => p.kind === "object") || seen?.observed === "mixed:object|row");
   const seenDecides =
     seen !== undefined &&
+    !declaredRow &&
     (owner !== root || inputUnion) &&
     !rowOrRows &&
     pair === null &&
@@ -174,7 +183,8 @@ export function declare(context: Context, member: TableMember, owner: ClassEntry
     const second = cs + pair.suffix;
     if (owner === root && context.classNames.has(second)) throw refusal("doorClassShareName", member.name, second);
     if (owner === root) context.taken.add(second);
-    return [...single(context, member, owner, pair.first, cs, doc, declaredKind, access, nullable), ...single(context, member, owner, pair.second, second, doc, declaredKind, access, nullable)];
+    const writesNull = takesNull || member.writesNull;
+    return [...form(context, member, owner, pair.first, cs, doc, declaredKind, access, nullable, writesNull), ...form(context, member, owner, pair.second, second, doc, declaredKind, access, nullable, writesNull)];
   }
   const [only] = found;
   if (found.length !== 1 || only === undefined) {

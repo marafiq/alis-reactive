@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 using Alis.Reactive.Declarations;
 using Alis.Reactive.InputsAndIds;
 using Alis.Reactive.ValuesAndSources;
@@ -53,6 +54,9 @@ public sealed class FusionOtpInput : FusionComponent, IInputComponent
     /// <summary>Returns the route element of the component.</summary>
     public HTEle GetRootElement() => ReturnedObject<HTEle>();
 
+    /// <summary>Specifies additional HTML attributes to be applied to the Otp (One-Time Password) input component.</summary>
+    public Property<IReadOnlyDictionary<string, string>> HtmlAttributes => Property<IReadOnlyDictionary<string, string>>();
+
     /// <summary>Event triggers each time when the value of each Otp input is changed.</summary>
     public Event<OtpInputEventArgs> InputValue => Event<OtpInputEventArgs>(name: "input");
 
@@ -78,13 +82,13 @@ public sealed class FusionOtpInput : FusionComponent, IInputComponent
     public Property<string> Separator => Property<string>();
 
     /// <summary>Specifies the style variant for the input fields in the Otp Input component.</summary>
-    public Property<string> StylingMode => Property<string>();
+    public Property<FusionOtpInputOtpInputStyle> StylingMode => Property<FusionOtpInputOtpInputStyle>();
 
     /// <summary>Specifies the case transformation for the OTP input text.</summary>
-    public Property<string> TextTransform => Property<string>();
+    public Property<FusionOtpInputTextTransform> TextTransform => Property<FusionOtpInputTextTransform>();
 
     /// <summary>Specifies the input type of the Otp.</summary>
-    public Property<string> Type => Property<string>();
+    public Property<FusionOtpInputOtpInputType> Type => Property<FusionOtpInputOtpInputType>();
 
     /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
     public Property<string> Value => Property<string>();
@@ -150,6 +154,12 @@ public sealed class FusionOtpInput : FusionComponent, IInputComponent
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
@@ -247,4 +257,55 @@ public sealed class FusionOtpInput : FusionComponent, IInputComponent
         /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
         public ReadOnly<string> Type => ReadOnly<string>();
     }
+}
+
+/// <summary>Specifies the style variant for the Otp (One-Time Password) input component.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionOtpInputOtpInputStyle>))]
+public enum FusionOtpInputOtpInputStyle
+{
+    /// <summary>EJ2's filled.</summary>
+    [JsonStringEnumMemberName("filled")]
+    Filled,
+
+    /// <summary>EJ2's outlined.</summary>
+    [JsonStringEnumMemberName("outlined")]
+    Outlined,
+
+    /// <summary>EJ2's underlined.</summary>
+    [JsonStringEnumMemberName("underlined")]
+    Underlined,
+}
+
+/// <summary>Specifies the type of input for the Otp (One-Time Password) input component.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionOtpInputOtpInputType>))]
+public enum FusionOtpInputOtpInputType
+{
+    /// <summary>EJ2's number.</summary>
+    [JsonStringEnumMemberName("number")]
+    Number,
+
+    /// <summary>EJ2's password.</summary>
+    [JsonStringEnumMemberName("password")]
+    Password,
+
+    /// <summary>EJ2's text.</summary>
+    [JsonStringEnumMemberName("text")]
+    Text,
+}
+
+/// <summary>Enum for the case transformation options for OTP input text.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionOtpInputTextTransform>))]
+public enum FusionOtpInputTextTransform
+{
+    /// <summary>EJ2's lowercase.</summary>
+    [JsonStringEnumMemberName("lowercase")]
+    Lowercase,
+
+    /// <summary>EJ2's none.</summary>
+    [JsonStringEnumMemberName("none")]
+    None,
+
+    /// <summary>EJ2's uppercase.</summary>
+    [JsonStringEnumMemberName("uppercase")]
+    Uppercase,
 }

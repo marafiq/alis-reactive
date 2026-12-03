@@ -23,7 +23,7 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
-        date.NavigateTo(FusionDatePickerView.Month, new DateTime(2027, 12, 14));
+        date.NavigateTo(FusionDatePickerCalendarView.Month, new DateTime(2027, 12, 14));
         pipeline.When(date.CurrentView().Eq("Month"))
             .Then(pipeline => pipeline.Element("period-note").Text.Set("File the monthly allocation note"))
             .Else(pipeline => pipeline.Element("period-note").Text.Set("Open the calendar before filing the note"));
@@ -33,7 +33,7 @@
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
         date.Show();
-        date.NavigateTo(FusionDatePickerView.Month, new DateTime(2027, 12, 14));
+        date.NavigateTo(FusionDatePickerCalendarView.Month, new DateTime(2027, 12, 14));
         pipeline.When(date.CurrentView().Eq("Month"))
             .Then(pipeline => pipeline.Element("period-note").Text.Set("File the monthly allocation note"))
             .Else(pipeline => pipeline.Element("period-note").Text.Set("Open the calendar before filing the note"));

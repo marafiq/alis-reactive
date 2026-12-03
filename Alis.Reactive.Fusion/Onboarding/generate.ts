@@ -1,8 +1,8 @@
-import { createContext, type ClassEntry } from "./context.ts";
+import { createContext, door, type ClassEntry } from "./context.ts";
 import { summary, xml } from "./docs.ts";
 import { nameEnums } from "./enums.ts";
 import type { GenerateConfig } from "./facts.ts";
-import { inputOf, mentions, mirrorsOf, refuseClashes, typesOf, type Owner, type SliceModel } from "./ir.ts";
+import { doorParameters, inputOf, mentions, mirrorsOf, refuseClashes, typesOf, type Owner, type SliceModel } from "./ir.ts";
 import { declare } from "./properties.ts";
 import { refusal } from "./reasons.ts";
 import { emptyRecord, type ProbeRecord } from "./record.ts";
@@ -32,6 +32,12 @@ export function generate(table: ContractTable, config: GenerateConfig, probe: Pr
     }
     if (entry.only !== null) continue;
     for (const seen of probe.members.get(entry.module + "|" + entry.mirror) ?? []) if (!declared.has(seen.name)) entry.doors.push(...declareSeen(context, { ...seen, refusesNull: false }, entry));
+  }
+  const owners = [context.root, ...context.classes.values()];
+  const taken = new Set(owners.flatMap((entry) => entry.doors.flatMap((each) => doorParameters(each).flatMap((parameter) => (parameter.kind === "source" ? [parameter.mirror] : [])))));
+  for (const entry of owners) {
+    const sources = entry.doors.flatMap((each) => (each.kind === "LiveObject" && taken.has(each.mirror) ? door(context, { kind: "LiveSource", owner: each.owner, js: each.js, cs: each.cs + "Source", doc: each.doc, mirror: each.mirror, optional: each.optional, nullable: each.nullable || each.optional }) : []));
+    entry.doors.push(...sources);
   }
   const input = config.input === undefined || config.input === null ? null : inputOf(config.slice, context.verdicts, config.input);
   for (const name of context.valueTyped) throw refusal("valueTypedUnheld", name, config.slice);

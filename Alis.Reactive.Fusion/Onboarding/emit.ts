@@ -25,6 +25,11 @@ function written(model: SliceModel, door: Door, mirror: (name: string) => string
     }
     case "LiveObject":
       return { line: "public " + mirror(door.mirror) + " " + door.cs + " => LiveObject<" + mirror(door.mirror) + ">(" + flags(door.optional, door.nullable).join(", ") + ");", form: "LiveObject<" + door.mirror + ">" };
+    case "LiveSource": {
+      const held = door.nullable ? "?" : "";
+      const form = "ReadOnly<" + mirror(door.mirror) + held + ">";
+      return { line: "public " + form + " " + door.cs + " => " + form + "(" + flags(door.optional, false).join(", ") + ");", form: "ReadOnly<" + door.mirror + held + ">" };
+    }
     case "LiveObjects":
       return {
         line: "public LiveObjects<" + mirror(door.mirror) + "> " + door.cs + " => LiveObjects<" + mirror(door.mirror) + ">(" + flags(door.optional, door.nullable).join(", ") + ");",
@@ -50,8 +55,8 @@ function written(model: SliceModel, door: Door, mirror: (name: string) => string
     case "FluentMethod":
     case "ReturnedObject":
     case "ReturnedObjects": {
-      const list = door.parameters.map((each) => (each.kind === "arg" ? "Arg<" + typeText(model, each.type) + "> " : "TypedSource<" + mirror(each.mirror) + "> ") + parameter(each.name));
-      const passed = door.parameters.map((each) => (each.kind === "arg" ? "" : "(Arg<" + mirror(each.mirror) + ">)") + parameter(each.name));
+      const list = door.parameters.map((each) => (each.kind === "arg" ? "Arg<" + typeText(model, each.type) + "> " : "TypedSource<" + mirror(each.mirror) + (each.nullable ? "?" : "") + "> ") + parameter(each.name));
+      const passed = door.parameters.map((each) => (each.kind === "arg" ? "" : "(Arg<" + mirror(each.mirror) + (each.nullable ? "?" : "") + ">)") + parameter(each.name));
       const pins = door.pins.map((pin) => "Fixed(" + JSON.stringify(pin) + ")");
       const array = passed.length === 0 && pins.length === 0 ? [] : ["[" + [...passed, ...pins].join(", ") + "]"];
       const head = door.cs + (door.rowGeneric ? "<TRow>" : "") + "(" + list.join(", ") + ")";
@@ -139,7 +144,7 @@ export function declaration(model: SliceModel): string {
   const takesArguments = [model.root, ...model.classes].some((owner) => owner.doors.some((door) => doorParameters(door).length > 0));
   const usings: readonly (readonly [boolean, string])[] = [
     [holds("DateTime"), "System"],
-    [holds("IReadOnlyList"), "System.Collections.Generic"],
+    [holds("IReadOnlyList") || holds("IReadOnlyDictionary"), "System.Collections.Generic"],
     [model.enums.some((entry) => !entry.numeric) || model.records.length > 0, "System.Text.Json.Serialization"],
     [true, "Alis.Reactive.Declarations"],
     [model.input !== null, "Alis.Reactive.InputsAndIds"],

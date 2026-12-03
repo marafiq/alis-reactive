@@ -27,7 +27,7 @@
         room.Label.Set("غرفة مفردة");
         room.CssClass.Set("arabic-card");
         room.EnableRtl.Set(true);
-        room.LabelPosition.Set(FusionRadioButtonLabelPosition.Before);
+        room.LabelPosition.Set(FusionRadioButtonRadioLabelPosition.Before);
         room.DataBind();
     }))
 @(Html.NativeButton("english-card", "Use English card")
@@ -37,7 +37,7 @@
         room.Label.Set("Single room");
         room.CssClass.Set("english-card");
         room.EnableRtl.Set(false);
-        room.LabelPosition.Set(FusionRadioButtonLabelPosition.After);
+        room.LabelPosition.Set(FusionRadioButtonRadioLabelPosition.After);
         room.DataBind();
     }))
 @(Html.NativeButton("review-card", "Review card")
@@ -45,9 +45,9 @@
     {
         var room = pipeline.Component<FusionRadioButton>("card-room");
         var arabic = room.Label.Eq("غرفة مفردة").And(room.CssClass.Eq("arabic-card"))
-            .And(room.EnableRtl).And(room.LabelPosition.Eq(FusionRadioButtonLabelPosition.Before));
+            .And(room.EnableRtl).And(room.LabelPosition.Eq(FusionRadioButtonRadioLabelPosition.Before));
         var english = room.Label.Eq("Single room").And(room.CssClass.Eq("english-card"))
-            .And(room.EnableRtl.Not()).And(room.LabelPosition.Eq(FusionRadioButtonLabelPosition.After));
+            .And(room.EnableRtl.Not()).And(room.LabelPosition.Eq(FusionRadioButtonRadioLabelPosition.After));
         pipeline.When(arabic)
             .Then(pipeline => pipeline.Element("card-review").Text.Set("Print right to left with the room name first"))
             .ElseIf(english)

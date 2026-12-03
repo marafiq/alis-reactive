@@ -24,7 +24,7 @@ FusionProgressButton	fail	door	Event<EventObject>
 FusionProgressButton	focusIn	door	1 overload
 FusionProgressButton	getRootElement	door	1 overload
 FusionProgressButton	iconCss	door	Property<string>
-FusionProgressButton	iconPosition	door	Property<string>
+FusionProgressButton	iconPosition	door	Property<FusionProgressButtonIconPosition>
 FusionProgressButton	ignoreCollectionWatch	skip	EJ2 base plumbing
 FusionProgressButton	isAngular	skip	EJ2 base plumbing
 FusionProgressButton	isDestroyed	door	Property<bool>
@@ -61,6 +61,8 @@ HTMLButtonElement	getAttribute	door	1 overload
 HTMLButtonElement	hasAttribute	door	1 overload
 HTMLButtonElement	id	door	Property<string>
 HTMLButtonElement	innerText	door	Property<string>
+HTMLButtonElement	nodeName	door	ReadOnly<string>
+HTMLButtonElement	nodeType	door	ReadOnly<double>
 HTMLButtonElement	offsetHeight	door	ReadOnly<double>
 HTMLButtonElement	offsetLeft	door	ReadOnly<double>
 HTMLButtonElement	offsetTop	door	ReadOnly<double>
@@ -104,6 +106,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>

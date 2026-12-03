@@ -32,12 +32,12 @@
         .Reactive(picker => picker.Open, (opening, pipeline) =>
         {
             var panel = opening.Popup;
-            panel.Position.LeftInPixels.Set(-36);
-            panel.Position.TopInPixels.Set(-24);
-            panel.Collision.Horizontal.Set(FusionDatePickerCollision.None);
-            panel.Collision.Vertical.Set(FusionDatePickerCollision.None);
-            panel.WidthInPixels.Set(320);
-            panel.HeightInPixels.Set(300);
+            panel.Position.XNumber.Set(-36);
+            panel.Position.YNumber.Set(-24);
+            panel.Collision.X.Set(FusionDatePickerCollisionType.None);
+            panel.Collision.Y.Set(FusionDatePickerCollisionType.None);
+            panel.WidthNumber.Set(320);
+            panel.HeightNumber.Set(300);
             panel.DataBind();
         })
         .Reactive(picker => picker.Close, (closing, pipeline) =>
@@ -47,8 +47,8 @@
             {
                 closing.Cancel.Set(true);
                 var panel = closing.Popup;
-                panel.Collision.Horizontal.Set(Model.ShowPrintMargins ? FusionDatePickerCollision.None : FusionDatePickerCollision.Fit);
-                panel.Collision.Vertical.Set(Model.ShowPrintMargins ? FusionDatePickerCollision.None : FusionDatePickerCollision.Fit);
+                panel.Collision.X.Set(Model.ShowPrintMargins ? FusionDatePickerCollisionType.None : FusionDatePickerCollisionType.Fit);
+                panel.Collision.Y.Set(Model.ShowPrintMargins ? FusionDatePickerCollisionType.None : FusionDatePickerCollisionType.Fit);
                 panel.ResolveCollision();
             });
         }))

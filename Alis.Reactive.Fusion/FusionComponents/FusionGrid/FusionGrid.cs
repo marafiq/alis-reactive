@@ -286,7 +286,7 @@ public sealed class FusionGrid : FusionComponent
     public Property<IReadOnlyList<FusionGridColumnMenuItems>?> ColumnMenuItems => Property<IReadOnlyList<FusionGridColumnMenuItems>?>();
 
     /// <summary>columnMenuItems defines both built-in and custom column menu items.</summary>
-    public LiveObjects<ColumnMenuItemModel> ColumnMenuItemsObjects => LiveObjects<ColumnMenuItemModel>(name: "columnMenuItems", nullable: true);
+    public WriteOnly<IReadOnlyList<FusionGridColumnMenuItemModel>?> ColumnMenuItemsObjects => WriteOnly<IReadOnlyList<FusionGridColumnMenuItemModel>?>(name: "columnMenuItems");
 
     /// <summary>Triggers before column menu opens.</summary>
     public Event<ColumnMenuOpenEventArgs> ColumnMenuOpen => Event<ColumnMenuOpenEventArgs>();
@@ -313,7 +313,7 @@ public sealed class FusionGrid : FusionComponent
     public Property<IReadOnlyList<FusionGridContextMenuItems>?> ContextMenuItems => Property<IReadOnlyList<FusionGridContextMenuItems>?>();
 
     /// <summary>contextMenuItems defines both built-in and custom context menu items.</summary>
-    public LiveObjects<ContextMenuItemModel> ContextMenuItemsObjects => LiveObjects<ContextMenuItemModel>(name: "contextMenuItems", nullable: true);
+    public WriteOnly<IReadOnlyList<FusionGridContextMenuItemModel>?> ContextMenuItemsObjects => WriteOnly<IReadOnlyList<FusionGridContextMenuItemModel>?>(name: "contextMenuItems");
 
     /// <summary>The contextMenuModule is used to handle context menu items and its action in the Grid.</summary>
     public ContextMenu ContextMenuModule => LiveObject<ContextMenu>();
@@ -331,10 +331,10 @@ public sealed class FusionGrid : FusionComponent
     public Property<string> CssClass => Property<string>();
 
     /// <summary>Export Grid data to CSV file.</summary>
-    public void CsvExport<TRow>(Arg<FusionGridExcelExportProperties<TRow>> excelExportProperties, Arg<bool> isMultipleExport, TypedSource<Workbook> workbook, Arg<bool> isBlob) => MethodAsync([excelExportProperties, isMultipleExport, (Arg<Workbook>)workbook, isBlob]);
+    public void CsvExport<TRow>(Arg<FusionGridExcelExportProperties<TRow>> excelExportProperties, Arg<bool> isMultipleExport, TypedSource<Workbook?> workbook, Arg<bool> isBlob) => MethodAsync([excelExportProperties, isMultipleExport, (Arg<Workbook?>)workbook, isBlob]);
 
     /// <summary>Export Grid data to CSV file.</summary>
-    public void CsvExport<TRow>(Arg<FusionGridExcelExportProperties<TRow>> excelExportProperties, Arg<bool> isMultipleExport, TypedSource<Workbook> workbook) => MethodAsync([excelExportProperties, isMultipleExport, (Arg<Workbook>)workbook]);
+    public void CsvExport<TRow>(Arg<FusionGridExcelExportProperties<TRow>> excelExportProperties, Arg<bool> isMultipleExport, TypedSource<Workbook?> workbook) => MethodAsync([excelExportProperties, isMultipleExport, (Arg<Workbook?>)workbook]);
 
     /// <summary>Export Grid data to CSV file.</summary>
     public void CsvExport<TRow>(Arg<FusionGridExcelExportProperties<TRow>> excelExportProperties, Arg<bool> isMultipleExport) => MethodAsync([excelExportProperties, isMultipleExport]);
@@ -505,10 +505,10 @@ public sealed class FusionGrid : FusionComponent
     public Event<AggregateQueryCellInfoEventArgs> ExcelAggregateQueryCellInfo => Event<AggregateQueryCellInfoEventArgs>();
 
     /// <summary>Export Grid data to Excel file(.xlsx).</summary>
-    public void ExcelExport<TRow>(Arg<FusionGridExcelExportProperties<TRow>> excelExportProperties, Arg<bool> isMultipleExport, TypedSource<Workbook> workbook, Arg<bool> isBlob) => MethodAsync([excelExportProperties, isMultipleExport, (Arg<Workbook>)workbook, isBlob]);
+    public void ExcelExport<TRow>(Arg<FusionGridExcelExportProperties<TRow>> excelExportProperties, Arg<bool> isMultipleExport, TypedSource<Workbook?> workbook, Arg<bool> isBlob) => MethodAsync([excelExportProperties, isMultipleExport, (Arg<Workbook?>)workbook, isBlob]);
 
     /// <summary>Export Grid data to Excel file(.xlsx).</summary>
-    public void ExcelExport<TRow>(Arg<FusionGridExcelExportProperties<TRow>> excelExportProperties, Arg<bool> isMultipleExport, TypedSource<Workbook> workbook) => MethodAsync([excelExportProperties, isMultipleExport, (Arg<Workbook>)workbook]);
+    public void ExcelExport<TRow>(Arg<FusionGridExcelExportProperties<TRow>> excelExportProperties, Arg<bool> isMultipleExport, TypedSource<Workbook?> workbook) => MethodAsync([excelExportProperties, isMultipleExport, (Arg<Workbook?>)workbook]);
 
     /// <summary>Export Grid data to Excel file(.xlsx).</summary>
     public void ExcelExport<TRow>(Arg<FusionGridExcelExportProperties<TRow>> excelExportProperties, Arg<bool> isMultipleExport) => MethodAsync([excelExportProperties, isMultipleExport]);
@@ -541,292 +541,292 @@ public sealed class FusionGrid : FusionComponent
     public Event<ExportGroupCaptionEventArgs> ExportGroupCaption => Event<ExportGroupCaptionEventArgs>();
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => Method([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => Method([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime?> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool?> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>?> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>?> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double?> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>?> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string?> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>?> filterValue, Arg<string> predicate) => Method([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue) => Method([fieldName, filterOperator, filterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime?> filterValue) => Method([fieldName, filterOperator, filterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue) => Method([fieldName, filterOperator, filterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool?> filterValue) => Method([fieldName, filterOperator, filterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue) => Method([fieldName, filterOperator, filterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>?> filterValue) => Method([fieldName, filterOperator, filterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue) => Method([fieldName, filterOperator, filterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>?> filterValue) => Method([fieldName, filterOperator, filterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue) => Method([fieldName, filterOperator, filterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double?> filterValue) => Method([fieldName, filterOperator, filterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue) => Method([fieldName, filterOperator, filterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>?> filterValue) => Method([fieldName, filterOperator, filterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue) => Method([fieldName, filterOperator, filterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string?> filterValue) => Method([fieldName, filterOperator, filterValue]);
 
     /// <summary>Filters grid row by column name with the given options.</summary>
-    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue) => Method([fieldName, filterOperator, filterValue]);
+    public void FilterByColumn(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>?> filterValue) => Method([fieldName, filterOperator, filterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue, Arg<string> actualOperator) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue, actualOperator]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent, Arg<string> actualFilterValue) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent, actualFilterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>?> filterValue, Arg<string> predicate, Arg<bool> matchCase, Arg<bool> ignoreAccent) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>?> filterValue, Arg<string> predicate, Arg<bool> matchCase) => MethodAsync([fieldName, filterOperator, filterValue, predicate, matchCase]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime?> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool?> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>?> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>?> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double?> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>?> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string?> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>?> filterValue, Arg<string> predicate) => MethodAsync([fieldName, filterOperator, filterValue, predicate]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<DateTime?> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<bool?> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<DateTime>?> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<bool>?> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<double?> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<double>?> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<string?> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
 
     /// <summary>Applies a filter on a column and resolves when filtering completes.</summary>
-    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
+    public void FilterByColumnAsync(Arg<Field> fieldName, Arg<FusionGridFilterOperator> filterOperator, Arg<IReadOnlyList<string>?> filterValue) => MethodAsync([fieldName, filterOperator, filterValue]);
 
     /// <summary>The filterModule is used to manipulate filtering in the Grid.</summary>
     public Filter FilterModule => LiveObject<Filter>();
@@ -1333,70 +1333,70 @@ public sealed class FusionGrid : FusionComponent
     public SelectionSettingsModel SelectionSettings => LiveObject<SelectionSettingsModel>();
 
     /// <summary>Sends a Post request to export Grid to CSV file in server side.</summary>
-    public void ServerCsvExport(Arg<string> url, TypedSource<ExportHeaders> headers) => Method([url, (Arg<ExportHeaders>)headers]);
+    public void ServerCsvExport(Arg<string> url, Arg<FusionGridExportHeaders> headers) => Method([url, headers]);
 
     /// <summary>Sends a Post request to export Grid to CSV file in server side.</summary>
     public void ServerCsvExport(Arg<string> url) => Method([url]);
 
     /// <summary>Sends a Post request to export Grid to Excel file in server side.</summary>
-    public void ServerExcelExport(Arg<string> url, TypedSource<ExportHeaders> headers) => Method([url, (Arg<ExportHeaders>)headers]);
+    public void ServerExcelExport(Arg<string> url, Arg<FusionGridExportHeaders> headers) => Method([url, headers]);
 
     /// <summary>Sends a Post request to export Grid to Excel file in server side.</summary>
     public void ServerExcelExport(Arg<string> url) => Method([url]);
 
     /// <summary>Sends a Post request to export Grid to Pdf file in server side.</summary>
-    public void ServerPdfExport(Arg<string> url, TypedSource<ExportHeaders> headers) => Method([url, (Arg<ExportHeaders>)headers]);
+    public void ServerPdfExport(Arg<string> url, Arg<FusionGridExportHeaders> headers) => Method([url, headers]);
 
     /// <summary>Sends a Post request to export Grid to Pdf file in server side.</summary>
     public void ServerPdfExport(Arg<string> url) => Method([url]);
 
     /// <summary>Updates particular cell value based on the given primary key value.</summary>
-    public void SetCellValue(Arg<double> key, Arg<Field> field, Arg<DateTime> value) => Method([key, field, value]);
+    public void SetCellValue(Arg<double> key, Arg<Field> field, Arg<DateTime?> value) => Method([key, field, value]);
 
     /// <summary>Updates particular cell value based on the given primary key value.</summary>
-    public void SetCellValue(Arg<double> key, Arg<Field> field, Arg<bool> value) => Method([key, field, value]);
+    public void SetCellValue(Arg<double> key, Arg<Field> field, Arg<bool?> value) => Method([key, field, value]);
 
     /// <summary>Updates particular cell value based on the given primary key value.</summary>
-    public void SetCellValue(Arg<double> key, Arg<Field> field, Arg<double> value) => Method([key, field, value]);
+    public void SetCellValue(Arg<double> key, Arg<Field> field, Arg<double?> value) => Method([key, field, value]);
 
     /// <summary>Updates particular cell value based on the given primary key value.</summary>
-    public void SetCellValue(Arg<double> key, Arg<Field> field, Arg<string> value) => Method([key, field, value]);
+    public void SetCellValue(Arg<double> key, Arg<Field> field, Arg<string?> value) => Method([key, field, value]);
 
     /// <summary>Updates particular cell value based on the given primary key value.</summary>
-    public void SetCellValue(Arg<string> key, Arg<Field> field, Arg<DateTime> value) => Method([key, field, value]);
+    public void SetCellValue(Arg<string> key, Arg<Field> field, Arg<DateTime?> value) => Method([key, field, value]);
 
     /// <summary>Updates particular cell value based on the given primary key value.</summary>
-    public void SetCellValue(Arg<string> key, Arg<Field> field, Arg<bool> value) => Method([key, field, value]);
+    public void SetCellValue(Arg<string> key, Arg<Field> field, Arg<bool?> value) => Method([key, field, value]);
 
     /// <summary>Updates particular cell value based on the given primary key value.</summary>
-    public void SetCellValue(Arg<string> key, Arg<Field> field, Arg<double> value) => Method([key, field, value]);
+    public void SetCellValue(Arg<string> key, Arg<Field> field, Arg<double?> value) => Method([key, field, value]);
 
     /// <summary>Updates particular cell value based on the given primary key value.</summary>
-    public void SetCellValue(Arg<string> key, Arg<Field> field, Arg<string> value) => Method([key, field, value]);
+    public void SetCellValue(Arg<string> key, Arg<Field> field, Arg<string?> value) => Method([key, field, value]);
 
     /// <summary>Updates a single cell value (by primary key) and resolves after an optional delay.</summary>
-    public void SetCellValueAsync(Arg<double> key, Arg<Field> field, Arg<DateTime> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
+    public void SetCellValueAsync(Arg<double> key, Arg<Field> field, Arg<DateTime?> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
 
     /// <summary>Updates a single cell value (by primary key) and resolves after an optional delay.</summary>
-    public void SetCellValueAsync(Arg<double> key, Arg<Field> field, Arg<bool> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
+    public void SetCellValueAsync(Arg<double> key, Arg<Field> field, Arg<bool?> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
 
     /// <summary>Updates a single cell value (by primary key) and resolves after an optional delay.</summary>
-    public void SetCellValueAsync(Arg<double> key, Arg<Field> field, Arg<double> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
+    public void SetCellValueAsync(Arg<double> key, Arg<Field> field, Arg<double?> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
 
     /// <summary>Updates a single cell value (by primary key) and resolves after an optional delay.</summary>
-    public void SetCellValueAsync(Arg<double> key, Arg<Field> field, Arg<string> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
+    public void SetCellValueAsync(Arg<double> key, Arg<Field> field, Arg<string?> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
 
     /// <summary>Updates a single cell value (by primary key) and resolves after an optional delay.</summary>
-    public void SetCellValueAsync(Arg<string> key, Arg<Field> field, Arg<DateTime> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
+    public void SetCellValueAsync(Arg<string> key, Arg<Field> field, Arg<DateTime?> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
 
     /// <summary>Updates a single cell value (by primary key) and resolves after an optional delay.</summary>
-    public void SetCellValueAsync(Arg<string> key, Arg<Field> field, Arg<bool> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
+    public void SetCellValueAsync(Arg<string> key, Arg<Field> field, Arg<bool?> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
 
     /// <summary>Updates a single cell value (by primary key) and resolves after an optional delay.</summary>
-    public void SetCellValueAsync(Arg<string> key, Arg<Field> field, Arg<double> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
+    public void SetCellValueAsync(Arg<string> key, Arg<Field> field, Arg<double?> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
 
     /// <summary>Updates a single cell value (by primary key) and resolves after an optional delay.</summary>
-    public void SetCellValueAsync(Arg<string> key, Arg<Field> field, Arg<string> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
+    public void SetCellValueAsync(Arg<string> key, Arg<Field> field, Arg<string?> value, Arg<double> delay) => MethodAsync([key, field, value, delay]);
 
     /// <summary>Sets the content div of the Grid to replace the old Grid content.</summary>
     public void SetGridContent(TypedSource<ElementObject> element) => Method([(Arg<ElementObject>)element]);
@@ -1462,7 +1462,7 @@ public sealed class FusionGrid : FusionComponent
     public ShowHide ShowHider => LiveObject<ShowHide>();
 
     /// <summary>Mirrors EJ2's showMaskRow.</summary>
-    public void ShowMaskRow(Arg<string> axisDirection, TypedSource<ElementObject> dialogElement) => Method([axisDirection, (Arg<ElementObject>)dialogElement]);
+    public void ShowMaskRow(Arg<string> axisDirection, TypedSource<ElementObject?> dialogElement) => Method([axisDirection, (Arg<ElementObject?>)dialogElement]);
 
     /// <summary>Mirrors EJ2's showMaskRow.</summary>
     public void ShowMaskRow(Arg<string> axisDirection) => Method([axisDirection]);
@@ -1547,6 +1547,12 @@ public sealed class FusionGrid : FusionComponent
 
     /// <summary>Defines the Grid width.</summary>
     public WriteOnly<string> Width => WriteOnly<string>();
+
+    /// <summary>Mirrors EJ2's adaptiveDlgTarget.</summary>
+    public ReadOnly<HTEle> AdaptiveDlgTargetSource => ReadOnly<HTEle>(name: "adaptiveDlgTarget");
+
+    /// <summary>Mirrors EJ2's element.</summary>
+    public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
 
     /// <summary>What EJ2 passes or holds as Grid.actionBegin.</summary>
     [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin")]
@@ -1742,6 +1748,12 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
 
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
+
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
 
@@ -1814,6 +1826,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the column object.</summary>
+        public ReadOnly<Column?> ColumnObjectSource => ReadOnly<Column?>(name: "columnObject", optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as BatchCancelArgs.</summary>
@@ -1862,6 +1880,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the grid autofill data.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as BeforeBatchAddArgs.</summary>
@@ -1905,6 +1926,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the row element.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as BeforeBatchSaveArgs.</summary>
@@ -1953,6 +1977,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Specifies the target element for the custom filter menu items.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as BeforeDataBoundArgs.</summary>
@@ -2060,6 +2087,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets sortDirection, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> SortDirection => Property<string>();
+
+        /// <summary>Defines the parent element.</summary>
+        public ReadOnly<ElementObject?> ElementSource => ReadOnly<ElementObject?>(name: "element", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as BeforePasteEventArgs.</summary>
@@ -2086,6 +2116,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the grid pasted data.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as Grid.beforePdfExport.</summary>
@@ -2132,6 +2165,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the Grid element.</summary>
+        public ReadOnly<ElementObject?> ElementSource => ReadOnly<ElementObject?>(name: "element", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as BeginEditArgs.</summary>
@@ -2170,6 +2206,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets requestType, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> RequestType => Property<string>();
+
+        /// <summary>Defines the current edited row.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as CellDeselectEventArgs.</summary>
@@ -2237,6 +2276,18 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the cell object.</summary>
+        public ReadOnly<ElementObject?> CellSource => ReadOnly<ElementObject?>(name: "cell", optional: true);
+
+        /// <summary>Defines the Column Object.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public ReadOnly<Column?> ColumnObjectSource => ReadOnly<Column?>(name: "columnObject", optional: true);
+
+        /// <summary>Defines the current row.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as CellSaveArgs.</summary>
@@ -2272,6 +2323,15 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the cell object.</summary>
+        public ReadOnly<ElementObject?> CellSource => ReadOnly<ElementObject?>(name: "cell", optional: true);
+
+        /// <summary>Defines the Column Object.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public ReadOnly<Column?> ColumnObjectSource => ReadOnly<Column?>(name: "columnObject", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as CellSelectEventArgs.</summary>
@@ -2307,6 +2367,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the element.</summary>
+        public ReadOnly<ElementObject> CurrentCellSource => ReadOnly<ElementObject>(name: "currentCell");
+
+        /// <summary>Defines the previously selected cell element.</summary>
+        public ReadOnly<ElementObject?> PreviousRowCellSource => ReadOnly<ElementObject?>(name: "previousRowCell", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as CellSelectingEventArgs.</summary>
@@ -2348,6 +2414,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the element.</summary>
+        public ReadOnly<ElementObject> CurrentCellSource => ReadOnly<ElementObject>(name: "currentCell");
+
+        /// <summary>Defines the previously selected cell element.</summary>
+        public ReadOnly<ElementObject?> PreviousRowCellSource => ReadOnly<ElementObject?>(name: "previousRowCell", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as CheckBoxChangeEventArgs.</summary>
@@ -2368,6 +2440,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the target element for selection.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>Interface for a class Grid.</summary>
@@ -2546,7 +2621,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<IReadOnlyList<FusionGridColumnMenuItems>?> ColumnMenuItems => Property<IReadOnlyList<FusionGridColumnMenuItems>?>(optional: true);
 
         /// <summary>columnMenuItems defines both built-in and custom column menu items.</summary>
-        public LiveObjects<ColumnMenuItemModel> ColumnMenuItemsObjects => LiveObjects<ColumnMenuItemModel>(name: "columnMenuItems", optional: true, nullable: true);
+        public WriteOnly<IReadOnlyList<FusionGridColumnMenuItemModel>?> ColumnMenuItemsObjects => WriteOnly<IReadOnlyList<FusionGridColumnMenuItemModel>?>(name: "columnMenuItems", optional: true);
 
         /// <summary>Triggers before column menu opens.</summary>
         public Event<ColumnMenuOpenEventArgs> ColumnMenuOpen => Event<ColumnMenuOpenEventArgs>();
@@ -2573,7 +2648,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<IReadOnlyList<FusionGridContextMenuItems>?> ContextMenuItems => Property<IReadOnlyList<FusionGridContextMenuItems>?>(optional: true);
 
         /// <summary>contextMenuItems defines both built-in and custom context menu items.</summary>
-        public LiveObjects<ContextMenuItemModel> ContextMenuItemsObjects => LiveObjects<ContextMenuItemModel>(name: "contextMenuItems", optional: true, nullable: true);
+        public WriteOnly<IReadOnlyList<FusionGridContextMenuItemModel>?> ContextMenuItemsObjects => WriteOnly<IReadOnlyList<FusionGridContextMenuItemModel>?>(name: "contextMenuItems", optional: true);
 
         /// <summary>Triggers before context menu opens.</summary>
         public Event<ContextMenuOpenEventArgs> ContextMenuOpen => Event<ContextMenuOpenEventArgs>();
@@ -2981,6 +3056,15 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ReadOnly<ElementObject?> HeaderCellSource => ReadOnly<ElementObject?>(name: "headerCell", optional: true);
+
+        /// <summary>Defines the target element for column deselect.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as ColumnDragEventArgs.</summary>
@@ -2998,6 +3082,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the column object that is dragged.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Defines the target element from which the drag starts.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>Interface for before item render/select event.</summary>
@@ -3018,6 +3108,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets column, which EJ2 passes here at run time (seen by the probe).</summary>
         public MenuEventArgsColumn Column => LiveObject<MenuEventArgsColumn>();
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as ColumnMenuOpenEventArgs.</summary>
@@ -3056,32 +3152,15 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Mirrors EJ2's top.</summary>
         public Property<double> Top => Property<double>(optional: true);
-    }
 
-    /// <summary>What EJ2 passes or holds as ColumnMenuItemModel.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ColumnMenuItemModel")]
-    public sealed class ColumnMenuItemModel : JsObject
-    {
-        /// <summary>Mirrors EJ2's hide.</summary>
-        public Property<bool> Hide => Property<bool>(optional: true);
+        /// <summary>Mirrors EJ2's column.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
 
-        /// <summary>Defines class/multiple classes separated by a space for the menu Item that is used to include an icon.</summary>
-        public Property<string?> IconCss => Property<string?>(optional: true);
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
 
-        /// <summary>Specifies the id for menu item.</summary>
-        public Property<string> Id => Property<string>(optional: true);
-
-        /// <summary>Specifies the sub menu items that is the array of MenuItem model.</summary>
-        public LiveObjects<MenuItemModel> Items => LiveObjects<MenuItemModel>(optional: true);
-
-        /// <summary>Specifies separator between the menu items.</summary>
-        public Property<bool> Separator => Property<bool>(optional: true);
-
-        /// <summary>Specifies text for menu item.</summary>
-        public Property<string> Text => Property<string>(optional: true);
-
-        /// <summary>Specifies url for menu item that creates the anchor link to navigate to the url provided.</summary>
-        public Property<string> Url => Property<string>(optional: true);
+        /// <summary>Mirrors EJ2's event.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
     }
 
     /// <summary>What EJ2 passes or holds as ColumnSelectEventArgs.</summary>
@@ -3117,6 +3196,15 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ReadOnly<ElementObject?> HeaderCellSource => ReadOnly<ElementObject?>(name: "headerCell", optional: true);
+
+        /// <summary>Defines the target element for column selection.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as ColumnSelectingEventArgs.</summary>
@@ -3158,6 +3246,15 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Defines the selected/deselected column.</summary>
+        public ReadOnly<ElementObject?> HeaderCellSource => ReadOnly<ElementObject?>(name: "headerCell", optional: true);
+
+        /// <summary>Defines the target element for column selection.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as CommandClickEventArgs.</summary>
@@ -3178,6 +3275,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the current target element.</summary>
+        public ReadOnly<HTEle?> TargetSource => ReadOnly<HTEle?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as ContextMenuClickEventArgs.</summary>
@@ -3207,6 +3307,15 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Mirrors EJ2's rowInfo.</summary>
         public RowInfo RowInfo => LiveObject<RowInfo>(optional: true);
+
+        /// <summary>Mirrors EJ2's column.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as ContextMenuOpenEventArgs.</summary>
@@ -3248,32 +3357,15 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Mirrors EJ2's top.</summary>
         public Property<double> Top => Property<double>(optional: true);
-    }
 
-    /// <summary>Defines the context menu item model.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ContextMenuItemModel")]
-    public sealed class ContextMenuItemModel : JsObject
-    {
-        /// <summary>Defines class/multiple classes separated by a space for the menu Item that is used to include an icon.</summary>
-        public Property<string?> IconCss => Property<string?>(optional: true);
+        /// <summary>Mirrors EJ2's column.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
 
-        /// <summary>Specifies the id for menu item.</summary>
-        public Property<string> Id => Property<string>(optional: true);
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
 
-        /// <summary>Specifies the sub menu items that is the array of MenuItem model.</summary>
-        public LiveObjects<MenuItemModel> Items => LiveObjects<MenuItemModel>(optional: true);
-
-        /// <summary>Specifies separator between the menu items.</summary>
-        public Property<bool> Separator => Property<bool>(optional: true);
-
-        /// <summary>Define the target to show the menu item.</summary>
-        public Property<string> Target => Property<string>(optional: true);
-
-        /// <summary>Specifies text for menu item.</summary>
-        public Property<string> Text => Property<string>(optional: true);
-
-        /// <summary>Specifies url for menu item that creates the anchor link to navigate to the url provided.</summary>
-        public Property<string> Url => Property<string>(optional: true);
+        /// <summary>Mirrors EJ2's event.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
     }
 
     /// <summary>The ContextMenu module is used to handle context menu actions.</summary>
@@ -3297,6 +3389,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Mirrors EJ2's row.</summary>
         public HTMLTableRowElement Row => LiveObject<HTMLTableRowElement>();
+
+        /// <summary>Mirrors EJ2's row.</summary>
+        public ReadOnly<HTMLTableRowElement> RowSource => ReadOnly<HTMLTableRowElement>(name: "row");
     }
 
     /// <summary>Workbook class.</summary>
@@ -3304,7 +3399,7 @@ public sealed class FusionGrid : FusionComponent
     public sealed class Workbook : JsObject
     {
         /// <summary>Mirrors EJ2's csvLineSeparator.</summary>
-        public Property<string> CsvLineSeparator => Property<string>();
+        public Property<FusionGridCsvLineSeparator> CsvLineSeparator => Property<FusionGridCsvLineSeparator>();
 
         /// <summary>Mirrors EJ2's csvQualifier.</summary>
         public Property<string> CsvQualifier => Property<string>();
@@ -3348,7 +3443,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<double> RHeight => Property<double>(optional: true);
 
         /// <summary>Mirrors EJ2's requestType.</summary>
-        public Property<string> RequestType => Property<string>(optional: true);
+        public Property<FusionGridAction> RequestType => Property<FusionGridAction>(optional: true);
 
         /// <summary>Mirrors EJ2's startColumnIndex.</summary>
         public Property<int> StartColumnIndex => Property<int>(optional: true);
@@ -3526,6 +3621,12 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
 
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
+
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
 
@@ -3595,6 +3696,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the detail row element.</summary>
+        public ReadOnly<ElementObject?> DetailRowSource => ReadOnly<ElementObject?>(name: "detailRow", optional: true);
+
+        /// <summary>Defines the parent row element.</summary>
+        public ReadOnly<ElementObject?> ParentRowSource => ReadOnly<ElementObject?>(name: "parentRow", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as DetailDataBoundEventArgs.</summary>
@@ -3609,6 +3716,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the details row element.</summary>
+        public ReadOnly<ElementObject?> DetailElementSource => ReadOnly<ElementObject?>(name: "detailElement", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as Grid.detailTemplate.</summary>
@@ -3690,7 +3800,7 @@ public sealed class FusionGrid : FusionComponent
         public void SaveCell() => Method();
 
         /// <summary>Edits any bound record in the Grid by TR element.</summary>
-        public void StartEdit(TypedSource<HTMLTableRowElement> tr) => Method([(Arg<HTMLTableRowElement>)tr]);
+        public void StartEdit(TypedSource<HTMLTableRowElement?> tr) => Method([(Arg<HTMLTableRowElement?>)tr]);
 
         /// <summary>Edits any bound record in the Grid by TR element.</summary>
         public void StartEdit() => Method();
@@ -3862,6 +3972,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the column of the current cell.</summary>
+        public ReadOnly<Column> ColumnSource => ReadOnly<Column>(name: "column");
     }
 
     /// <summary>What EJ2 passes or holds as ExportDetailDataBoundEventArgs.</summary>
@@ -4102,6 +4215,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
         public Property<string> Id => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
         public ReadOnly<double> ScrollHeight => ReadOnly<double>();
@@ -4373,6 +4492,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the cell element.</summary>
+        public ReadOnly<ElementObject?> NodeSource => ReadOnly<ElementObject?>(name: "node", optional: true);
     }
 
     /// <summary>Interface for a class InfiniteScrollSettings.</summary>
@@ -4471,8 +4593,14 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Specifies the listener when keyboard actions is performed.</summary>
         public Event<KeyboardEventArgs> KeyAction => Event<KeyboardEventArgs>();
 
+        /// <summary>Specifies key combination and it respective action name.</summary>
+        public Property<IReadOnlyDictionary<string, string>?> KeyConfigs => Property<IReadOnlyDictionary<string, string>?>();
+
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as LazyLoadArgs.</summary>
@@ -4490,6 +4618,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the caption row element.</summary>
+        public ReadOnly<HTMLTableRowElement?> CaptionRowElementSource => ReadOnly<HTMLTableRowElement?>(name: "captionRowElement", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as Grid.load.</summary>
@@ -4638,6 +4769,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the column of the current cell.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
     }
 
     /// <summary>The Print module is used to handle print action.</summary>
@@ -4653,7 +4787,7 @@ public sealed class FusionGrid : FusionComponent
     public sealed class QueryObject : JsObject
     {
         /// <summary>Adds additional parameter which will be sent along with the request which will be generated while DataManager execute.</summary>
-        public MethodResult<QueryObject> AddParams(Arg<string> key, Arg<string> value) => Method<QueryObject>([key, value]);
+        public MethodResult<QueryObject> AddParams(Arg<string> key, Arg<string?> value) => Method<QueryObject>([key, value]);
 
         /// <summary>Aggregate the data with given type and field name.</summary>
         public MethodResult<QueryObject> Aggregate(Arg<string> type, Arg<Field> field) => Method<QueryObject>([type, field]);
@@ -4767,100 +4901,100 @@ public sealed class FusionGrid : FusionComponent
         public MethodResult<QueryObject> Take(Arg<double> nos) => Method<QueryObject>([nos]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent, Arg<bool> matchCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent, matchCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => Method<QueryObject>([fieldName, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => Method<QueryObject>([fieldName, @operator, value, ignoreCase]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<DateTime?> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<bool?> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<double?> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator, Arg<string?> value) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime> value) => Method<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<DateTime?> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool> value) => Method<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<bool?> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double> value) => Method<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<double?> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
-        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string> value) => Method<QueryObject>([fieldName, @operator, value]);
+        public MethodResult<QueryObject> Where(Arg<Field> fieldName, Arg<string> @operator, Arg<string?> value) => Method<QueryObject>([fieldName, @operator, value]);
 
         /// <summary>Filter data with given filter criteria.</summary>
         public MethodResult<QueryObject> Where(TypedSource<Predicate> fieldName, Arg<string> @operator) => Method<QueryObject>([(Arg<Predicate>)fieldName, @operator]);
@@ -4899,6 +5033,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the cell element.</summary>
+        public ReadOnly<ElementObject?> CellSource => ReadOnly<ElementObject?>(name: "cell", optional: true);
+
+        /// <summary>Defines the column object associated with this cell.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as RecordClickEventArgs.</summary>
@@ -4934,6 +5074,21 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets cancel, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the cell element.</summary>
+        public ReadOnly<ElementObject?> CellSource => ReadOnly<ElementObject?>(name: "cell", optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Specifies mouse or touch event.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+
+        /// <summary>Defines the target element.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as RecordDoubleClickEventArgs.</summary>
@@ -4966,6 +5121,21 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Defines the target element.</summary>
         public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the cell element.</summary>
+        public ReadOnly<ElementObject?> CellSource => ReadOnly<ElementObject?>(name: "cell", optional: true);
+
+        /// <summary>Defines the column object.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
+
+        /// <summary>Specifies mouse or touch event.</summary>
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
+
+        /// <summary>Defines the row element.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+
+        /// <summary>Defines the target element.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>The Reorder module is used for reordering columns.</summary>
@@ -5005,6 +5175,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the resizing column details.</summary>
+        public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as RowDataBoundEventArgs.</summary>
@@ -5025,6 +5198,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the row element.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as RowDeselectEventArgs.</summary>
@@ -5060,6 +5236,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+
+        /// <summary>Defines the target element for row deselect.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as RowDeselectingEventArgs.</summary>
@@ -5098,6 +5280,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+
+        /// <summary>Defines the target element for row deselect.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as RowDragEventArgs.</summary>
@@ -5136,6 +5324,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets selectedRow, which EJ2 passes here at run time (seen by the probe).</summary>
         public LiveObjects<HTMLElement> SelectedRow => LiveObjects<HTMLElement>(optional: true);
+
+        /// <summary>Defines the target element from which drag starts.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>Interface for a class RowDropSettings.</summary>
@@ -5191,6 +5382,15 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the previously selected row.</summary>
+        public ReadOnly<ElementObject?> PreviousRowSource => ReadOnly<ElementObject?>(name: "previousRow", optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+
+        /// <summary>Defines the target element for selection.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as RowSelectingEventArgs.</summary>
@@ -5244,32 +5444,26 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the previously selected row.</summary>
+        public ReadOnly<ElementObject?> PreviousRowSource => ReadOnly<ElementObject?>(name: "previousRow", optional: true);
+
+        /// <summary>Defines the selected/deselected row.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
+
+        /// <summary>Defines the target element for selection.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as Grid.rowTemplate.</summary>
     [Mirrors("@syncfusion/ej2-grids", "Grid.rowTemplate")]
     public sealed class RowTemplateArgs : JsObject
     {
-        /// <summary>Gets argument 2 EJ2 passes here (seen by the probe).</summary>
-        public ReadOnly<string> PropName => Argument<string>(2);
-
         /// <summary>Gets argument 0 EJ2 passes here (seen by the probe).</summary>
         public ReadOnly<TRow> Data<TRow>() => Argument<TRow>(0);
 
-        /// <summary>Gets age, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> Age => Property<double>();
-
-        /// <summary>Gets id, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> Id => Property<double>();
-
-        /// <summary>Gets index, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<int> Index => Property<int>();
-
-        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Name => Property<string>();
-
-        /// <summary>Gets ward, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Ward => Property<string>();
+        /// <summary>Gets argument 2 EJ2 passes here (seen by the probe).</summary>
+        public ReadOnly<string> PropName => Argument<string>(2);
     }
 
     /// <summary>The Scroll module is used to handle scrolling behaviour.</summary>
@@ -5280,7 +5474,7 @@ public sealed class FusionGrid : FusionComponent
         public void Refresh() => Method();
 
         /// <summary>Mirrors EJ2's updateFrozenShadow.</summary>
-        public void UpdateFrozenShadow(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void UpdateFrozenShadow(TypedSource<HTEle?> content) => Method([(Arg<HTEle?>)content]);
 
         /// <summary>Mirrors EJ2's updateFrozenShadow.</summary>
         public void UpdateFrozenShadow() => Method();
@@ -5429,12 +5623,6 @@ public sealed class FusionGrid : FusionComponent
         public Property<FusionGridSelectionType> Type => Property<FusionGridSelectionType>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as ExportHeaders.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ExportHeaders")]
-    public sealed class ExportHeaders : JsObject
-    {
-    }
-
     /// <summary>The ShowHide module is used to control column visibility.</summary>
     [Mirrors("@syncfusion/ej2-grids", "ShowHide")]
     public sealed class ShowHide : JsObject
@@ -5500,6 +5688,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Defines the current Event arguments.</summary>
         public EventObject OriginalEvent => LiveObject<EventObject>();
+
+        /// <summary>Defines the current Event arguments.</summary>
+        public ReadOnly<EventObject> OriginalEventSource => ReadOnly<EventObject>(name: "originalEvent");
     }
 
     /// <summary>The Toolbar module is used to handle ToolBar actions.</summary>
@@ -5691,6 +5882,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
@@ -6261,7 +6458,7 @@ public sealed class FusionGrid : FusionComponent
         public AnimationSettingsModel AnimationSettings => LiveObject<AnimationSettingsModel>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle> selector) => Method([(Arg<HTEle>)selector]);
+        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -6336,7 +6533,7 @@ public sealed class FusionGrid : FusionComponent
         public WriteOnly<string> Height => WriteOnly<string>();
 
         /// <summary>Closes the dialog if it is in visible state.</summary>
-        public void Hide(TypedSource<EventObject> @event) => Method([(Arg<EventObject>)@event]);
+        public void Hide(TypedSource<EventObject?> @event) => Method([(Arg<EventObject?>)@event]);
 
         /// <summary>Closes the dialog if it is in visible state.</summary>
         public void Hide() => Method();
@@ -6415,6 +6612,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Specifies the z-order for rendering that determines whether the dialog is displayed in front or behind of another component.</summary>
         public Property<int> ZIndex => Property<int>();
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+
+        /// <summary>Specifies the target element in which to display the dialog.</summary>
+        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target");
     }
 
     /// <summary>What EJ2 passes or holds as Grid.beforePdfExport.gridDrawPosition.</summary>
@@ -6887,6 +7090,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>returns particular rowIndex.</summary>
         public Property<int> RowIndex => Property<int>(optional: true);
+
+        /// <summary>returns particular cell element.</summary>
+        public ReadOnly<ElementObject?> CellSource => ReadOnly<ElementObject?>(name: "cell", optional: true);
+
+        /// <summary>returns particular row element.</summary>
+        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
     }
 
     /// <summary>The HTMLTableCellElement interface provides special properties and methods (beyond the regular HTMLElement interface it also has available to it by inheritance) for manipulating the layout and presentation of table cells, either header cells ( ) or data cells ( ), in an HTML document.</summary>
@@ -6922,6 +7131,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
@@ -6968,7 +7183,7 @@ public sealed class FusionGrid : FusionComponent
         public MenuAnimationSettingsModel AnimationSettings => LiveObject<MenuAnimationSettingsModel>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle> selector) => Method([(Arg<HTEle>)selector]);
+        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -7103,7 +7318,7 @@ public sealed class FusionGrid : FusionComponent
         public Event<OpenCloseMenuEventArgs> OnOpen => Event<OpenCloseMenuEventArgs>();
 
         /// <summary>This method is used to open the ContextMenu in specified position.</summary>
-        public void Open(Arg<double> top, Arg<double> left, TypedSource<HTEle> target) => Method([top, left, (Arg<HTEle>)target]);
+        public void Open(Arg<double> top, Arg<double> left, TypedSource<HTEle?> target) => Method([top, left, (Arg<HTEle?>)target]);
 
         /// <summary>This method is used to open the ContextMenu in specified position.</summary>
         public void Open(Arg<double> top, Arg<double> left) => Method([top, left]);
@@ -7202,76 +7417,76 @@ public sealed class FusionGrid : FusionComponent
     public sealed class Predicate : JsObject
     {
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate And(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
-        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate And(Arg<Field> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and” condition.</summary>
         public Predicate And(TypedSource<Predicate> field, Arg<string> @operator) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator]);
@@ -7286,76 +7501,76 @@ public sealed class FusionGrid : FusionComponent
         public Predicate And(Arg<Field> field) => ReturnedObject<Predicate>([field]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Andnot(Arg<Field> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
         public Predicate Andnot(TypedSource<Predicate> field, Arg<string> @operator) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator]);
@@ -7370,76 +7585,76 @@ public sealed class FusionGrid : FusionComponent
         public Predicate Andnot(Arg<Field> field) => ReturnedObject<Predicate>([field]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
-        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Or(Arg<Field> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “or” condition.</summary>
         public Predicate Or(TypedSource<Predicate> field, Arg<string> @operator) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator]);
@@ -7454,76 +7669,76 @@ public sealed class FusionGrid : FusionComponent
         public Predicate Or(Arg<Field> field) => ReturnedObject<Predicate>([field]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase, Arg<bool> ignoreAccent) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase, ignoreAccent]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<bool> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<bool?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<double> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<double?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<string> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<string?> value, Arg<bool> ignoreCase) => ReturnedObject<Predicate>([field, @operator, value, ignoreCase]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
+        public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<DateTime> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<DateTime?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<bool> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<bool?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<double> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<double?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
-        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<string> value) => ReturnedObject<Predicate>([field, @operator, value]);
+        public Predicate Ornot(Arg<Field> field, Arg<string> @operator, Arg<string?> value) => ReturnedObject<Predicate>([field, @operator, value]);
 
         /// <summary>Adds new predicate on existing predicate with “and not” condition.</summary>
         public Predicate Ornot(TypedSource<Predicate> field, Arg<string> @operator) => ReturnedObject<Predicate>([(Arg<Predicate>)field, @operator]);
@@ -8253,6 +8468,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
         public ReadOnly<string> Type => ReadOnly<string>();
+
+        /// <summary>The currentTarget read-only property of the Event interface identifies the element to which the event handler has been attached.</summary>
+        public ReadOnly<EventTarget?> CurrentTargetSource => ReadOnly<EventTarget?>(name: "currentTarget");
+
+        /// <summary>The read-only target property of the Event interface is a reference to the object onto which the event was dispatched.</summary>
+        public ReadOnly<EventTarget?> TargetSource => ReadOnly<EventTarget?>(name: "target");
     }
 
     /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.</summary>
@@ -8572,6 +8793,9 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Specifies whether an item should be disabled or not.</summary>
         public Property<bool> Disabled => Property<bool>(optional: true);
 
+        /// <summary>Defines htmlAttributes used to add custom attributes to Toolbar command.</summary>
+        public Property<IReadOnlyDictionary<string, string>?> HtmlAttributes => Property<IReadOnlyDictionary<string, string>?>(optional: true);
+
         /// <summary>Specifies the unique ID to be used with button or input element of Toolbar items.</summary>
         public Property<string> Id => Property<string>(optional: true);
 
@@ -8626,7 +8850,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle> selector) => Method([(Arg<HTEle>)selector]);
+        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -8771,6 +8995,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Specifies the width of the Toolbar in pixels/numbers/percentage.</summary>
         public WriteOnly<string> Width => WriteOnly<string>();
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as Grid.actionBegin.filterModel.customFilterOperators.</summary>
@@ -9076,6 +9303,18 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Returns the target element of the dialog.</summary>
         public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public ReadOnly<HTEle> ContainerSource => ReadOnly<HTEle>(name: "container");
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
+
+        /// <summary>Returns the original event arguments.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
     }
 
     /// <summary>Provides information about a BeforeOpen event.</summary>
@@ -9099,6 +9338,15 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Returns the target element of the dialog.</summary>
         public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true);
+
+        /// <summary>Returns the root container element of the dialog.</summary>
+        public ReadOnly<HTEle> ContainerSource => ReadOnly<HTEle>(name: "container");
+
+        /// <summary>Returns the element of the dialog.</summary>
+        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
+
+        /// <summary>Returns the target element of the dialog.</summary>
+        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
     }
 
     /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
@@ -9277,7 +9525,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> IconCss => Property<string>(optional: true);
 
         /// <summary>Positions the icon before/after the text content in the Button.</summary>
-        public Property<string> IconPosition => Property<string>(optional: true);
+        public Property<FusionGridIconPosition> IconPosition => Property<FusionGridIconPosition>(optional: true);
 
         /// <summary>Allows the appearance of the Button to be enhanced and visually appealing when set to true.</summary>
         public Property<bool> IsPrimary => Property<bool>(optional: true);
@@ -9336,6 +9584,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Mirrors EJ2's top.</summary>
         public Property<double> Top => Property<double>(optional: true);
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+
+        /// <summary>Mirrors EJ2's event.</summary>
+        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
     }
 
     /// <summary>The HTMLUListElement interface provides special properties (beyond those defined on the regular HTMLElement interface it also has available to it by inheritance) for manipulating unordered list ( ) elements.</summary>
@@ -9371,6 +9625,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
         public Property<string> InnerText => Property<string>();
+
+        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
+        public ReadOnly<string> NodeName => ReadOnly<string>();
+
+        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
+        public ReadOnly<double> NodeType => ReadOnly<double>();
 
         /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
         public ReadOnly<double> OffsetHeight => ReadOnly<double>();
@@ -9444,6 +9704,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Mirrors EJ2's parentItem.</summary>
         public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
+
+        /// <summary>Mirrors EJ2's element.</summary>
+        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as Grid.DataStateChangeEventArgs.action.filterModel.</summary>
@@ -9554,6 +9817,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Specifies the z-order for rendering that determines whether the dialog is displayed in front or behind of another component.</summary>
         public Property<int> ZIndex => Property<int>(optional: true);
+
+        /// <summary>Specifies the target element in which to display the dialog.</summary>
+        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as Grid.AggregateQueryCellInfoEventArgs.cell.attributes.</summary>
@@ -9929,6 +10195,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Defines the keyboard event arguments.</summary>
         public KeyboardEventArgs OriginalEvent => LiveObject<KeyboardEventArgs>();
+
+        /// <summary>Defines the current Toolbar item.</summary>
+        public ReadOnly<HTEle?> CurrentItemSource => ReadOnly<HTEle?>(name: "currentItem", optional: true);
+
+        /// <summary>Defines the next Toolbar item.</summary>
+        public ReadOnly<HTEle?> NextItemSource => ReadOnly<HTEle?>(name: "nextItem", optional: true);
     }
 
     /// <summary>Provides information about a SanitizeSelectors.</summary>
@@ -9971,7 +10243,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> IconCss => Property<string>(optional: true);
 
         /// <summary>Positions the icon before/after the text content in the Button.</summary>
-        public Property<string> IconPosition => Property<string>(optional: true);
+        public Property<FusionGridIconPosition> IconPosition => Property<FusionGridIconPosition>(optional: true);
 
         /// <summary>Allows the appearance of the Button to be enhanced and visually appealing when set to true.</summary>
         public Property<bool> IsPrimary => Property<bool>(optional: true);
@@ -10113,6 +10385,46 @@ public sealed class FusionGridBatchChanges<TRow>
     public IReadOnlyList<TRow>? DeletedRecords { get; init; }
 }
 
+/// <summary>A value EJ2 takes or answers as ColumnMenuItemModel, built in C#.</summary>
+[Mirrors("@syncfusion/ej2-grids", "ColumnMenuItemModel")]
+public sealed class FusionGridColumnMenuItemModel
+{
+    /// <summary>EJ2's hide.</summary>
+    [JsonPropertyName("hide")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Hide { get; init; }
+
+    /// <summary>Defines class/multiple classes separated by a space for the menu Item that is used to include an icon.</summary>
+    [JsonPropertyName("iconCss")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? IconCss { get; init; }
+
+    /// <summary>Specifies the id for menu item.</summary>
+    [JsonPropertyName("id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Id { get; init; }
+
+    /// <summary>Specifies the sub menu items that is the array of MenuItem model.</summary>
+    [JsonPropertyName("items")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<FusionGridMenuItemModel>? Items { get; init; }
+
+    /// <summary>Specifies separator between the menu items.</summary>
+    [JsonPropertyName("separator")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Separator { get; init; }
+
+    /// <summary>Specifies text for menu item.</summary>
+    [JsonPropertyName("text")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Text { get; init; }
+
+    /// <summary>Specifies url for menu item that creates the anchor link to navigate to the url provided.</summary>
+    [JsonPropertyName("url")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Url { get; init; }
+}
+
 /// <summary>Define options for custom command buttons.</summary>
 [Mirrors("@syncfusion/ej2-grids", "CommandModel")]
 public sealed class FusionGridCommandModel
@@ -10126,6 +10438,46 @@ public sealed class FusionGridCommandModel
     [JsonPropertyName("type")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public FusionGridCommandButtonType? Type { get; init; }
+}
+
+/// <summary>Defines the context menu item model.</summary>
+[Mirrors("@syncfusion/ej2-grids", "ContextMenuItemModel")]
+public sealed class FusionGridContextMenuItemModel
+{
+    /// <summary>Defines class/multiple classes separated by a space for the menu Item that is used to include an icon.</summary>
+    [JsonPropertyName("iconCss")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? IconCss { get; init; }
+
+    /// <summary>Specifies the id for menu item.</summary>
+    [JsonPropertyName("id")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Id { get; init; }
+
+    /// <summary>Specifies the sub menu items that is the array of MenuItem model.</summary>
+    [JsonPropertyName("items")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<FusionGridMenuItemModel>? Items { get; init; }
+
+    /// <summary>Specifies separator between the menu items.</summary>
+    [JsonPropertyName("separator")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Separator { get; init; }
+
+    /// <summary>Define the target to show the menu item.</summary>
+    [JsonPropertyName("target")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Target { get; init; }
+
+    /// <summary>Specifies text for menu item.</summary>
+    [JsonPropertyName("text")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Text { get; init; }
+
+    /// <summary>Specifies url for menu item that creates the anchor link to navigate to the url provided.</summary>
+    [JsonPropertyName("url")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Url { get; init; }
 }
 
 /// <summary>A value EJ2 takes or answers as DataResult, built in C#.</summary>
@@ -10439,6 +10791,16 @@ public sealed class FusionGridExcelTheme
     [JsonPropertyName("record")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public FusionGridExcelStyle? Record { get; init; }
+}
+
+/// <summary>A value EJ2 takes or answers as ExportHeaders, built in C#.</summary>
+[Mirrors("@syncfusion/ej2-grids", "ExportHeaders")]
+public sealed class FusionGridExportHeaders
+{
+    /// <summary>EJ2's headers.</summary>
+    [JsonPropertyName("headers")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<IReadOnlyDictionary<string, string>>? Headers { get; init; }
 }
 
 /// <summary>A value EJ2 takes or answers as FilterUI, built in C#.</summary>
@@ -11521,6 +11883,23 @@ public enum FusionGridContextMenuItems
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionGridCsvLineSeparator>))]
+public enum FusionGridCsvLineSeparator
+{
+    /// <summary>EJ2's CR.</summary>
+    [JsonStringEnumMemberName("CR")]
+    CR,
+
+    /// <summary>EJ2's CRLF.</summary>
+    [JsonStringEnumMemberName("CRLF")]
+    CRLF,
+
+    /// <summary>EJ2's LF.</summary>
+    [JsonStringEnumMemberName("LF")]
+    LF,
+}
+
+/// <summary>The values EJ2 takes here, written by name.</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<FusionGridDialogEffect>))]
 public enum FusionGridDialogEffect
 {
@@ -11888,6 +12267,27 @@ public enum FusionGridHierarchyGridPrintMode
     /// <summary>EJ2's None.</summary>
     [JsonStringEnumMemberName("None")]
     None,
+}
+
+/// <summary>Defines the icon position of button.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionGridIconPosition>))]
+public enum FusionGridIconPosition
+{
+    /// <summary>EJ2's Bottom.</summary>
+    [JsonStringEnumMemberName("Bottom")]
+    Bottom,
+
+    /// <summary>EJ2's Left.</summary>
+    [JsonStringEnumMemberName("Left")]
+    Left,
+
+    /// <summary>EJ2's Right.</summary>
+    [JsonStringEnumMemberName("Right")]
+    Right,
+
+    /// <summary>EJ2's Top.</summary>
+    [JsonStringEnumMemberName("Top")]
+    Top,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>

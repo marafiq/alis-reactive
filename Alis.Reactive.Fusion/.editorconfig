@@ -8,7 +8,7 @@ dotnet_diagnostic.ALIS019.severity = none
 dotnet_diagnostic.ALIS020.severity = none
 dotnet_diagnostic.ALIS022.severity = none
 
-[FusionComponents/{FusionAIAssistView,FusionAutoComplete,FusionBulletChart,FusionChipList,FusionComboBox,FusionDatePicker,FusionDateRangePicker,FusionDateTimePicker,FusionDropDownTree,FusionInPlaceEditor,FusionKanban,FusionListBox,FusionListView,FusionMention,FusionMultiColumnComboBox,FusionMultiSelect,FusionPivotView,FusionRadioButton,FusionRichTextEditor,FusionSchedule,FusionSmartPasteButton,FusionSmartTextArea,FusionTimePicker,FusionUploader}/**.cs]
+[FusionComponents/FusionUploader/**.cs]
 dotnet_diagnostic.ALIS014.severity = none
 dotnet_diagnostic.ALIS015.severity = none
 dotnet_diagnostic.ALIS016.severity = none

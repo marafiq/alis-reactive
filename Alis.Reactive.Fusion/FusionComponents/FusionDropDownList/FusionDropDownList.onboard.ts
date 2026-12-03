@@ -33,6 +33,7 @@ export default slice(import.meta, {
       await page.mouse.move(handle.x + 40, handle.y + 30, { steps: 4 });
       await page.mouse.up();
     },
+    change: (_page, probe) => probe.call("clear"),
     destroyed: (_page, probe) => probe.call("destroy"),
   },
   unraisable: {

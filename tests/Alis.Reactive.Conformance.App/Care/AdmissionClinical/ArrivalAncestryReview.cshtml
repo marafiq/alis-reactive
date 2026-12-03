@@ -31,7 +31,7 @@
             {
                 closing.Cancel.Set(true);
                 var panel = closing.Popup;
-                var parents = panel.GetScrollableParent(panel.AnchorTarget);
+                var parents = panel.GetScrollableParent(panel.RelateToElementSource);
                 pipeline.When(parents.Count().Eq(1).And(parents.At(0).NodeType.Eq(1)).And(parents.At(0).NodeName.Eq("SECTION")))
                     .Then(pipeline => pipeline.Element("review-instruction").Text.Set("Use the next record in this transfer register."))
                     .ElseIf(parents.Count().Eq(1).And(parents.At(0).NodeType.Eq(9)).And(parents.At(0).NodeName.Eq("#document")))

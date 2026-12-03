@@ -12,7 +12,7 @@
     var plan = Html.ReactivePlan<RoomAllocation>();
     void RecordChoice(FusionRadioButton.ChangeArgs changed, Pipeline<RoomAllocation> pipeline)
     {
-        var selection = changed.Name.Eq("change").And(changed.OriginalEvent.Type.Eq("change")).And(changed.OriginalEvent.IsTrusted);
+        var selection = changed.Name.Eq("change").And(changed.EventValue.Type.Eq("change")).And(changed.EventValue.IsTrusted);
         pipeline.When(selection.And(changed.Value.Eq("single")))
             .Then(pipeline => pipeline.Element("activity").Text.Set("Single room requested"))
             .ElseIf(selection.And(changed.Value.Eq("companion")))

@@ -1,0 +1,139 @@
+coverage	1
+FusionSmartTextArea	UserPhrases	door	Property<IReadOnlyList<string>>
+FusionSmartTextArea	addAttributes	door	1 overload
+FusionSmartTextArea	addEventListener	skip	EJ2 base plumbing
+FusionSmartTextArea	adornmentFlow	door	Property<FusionSmartTextAreaAdornmentsDirection>
+FusionSmartTextArea	adornmentOrientation	door	Property<FusionSmartTextAreaAdornmentsDirection>
+FusionSmartTextArea	afterSuggestionInsert	door	Event<AfterSuggestionInsertArgs>
+FusionSmartTextArea	aiSuggestionHandler	skip	a Function EJ2 gives no signature
+FusionSmartTextArea	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSmartTextArea	appendTemplate	door	WriteOnly<string>
+AppendTemplateArgs	propName	door	Argument
+FusionSmartTextArea	appendTemplate	door	Callback<AppendTemplateArgs, string>
+FusionSmartTextArea	appendTo	skip	EJ2 base plumbing
+FusionSmartTextArea	beforeSuggestionInsert	door	Event<BeforeSuggestionInsertArgs>
+FusionSmartTextArea	blur	door	Event<FocusOutEventArgs>
+FusionSmartTextArea	change	door	Event<ChangedEventArgs>
+FusionSmartTextArea	cols	door	Property<double>
+FusionSmartTextArea	created	skip	EJ2 base plumbing
+FusionSmartTextArea	cssClass	door	Property<string>
+FusionSmartTextArea	currentContext	skip	EJ2 base plumbing
+FusionSmartTextArea	dataBind	door	1 overload
+FusionSmartTextArea	destroy	door	1 overload
+FusionSmartTextArea	destroyed	door	Event<DestroyedEventArgs>
+FusionSmartTextArea	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSmartTextArea	element	door	LiveObject<HTMLTextAreaElement>
+FusionSmartTextArea	enablePersistence	door	Property<bool>
+FusionSmartTextArea	enableRtl	door	Property<bool>
+FusionSmartTextArea	enabled	door	Property<bool>
+FusionSmartTextArea	floatLabelType	door	Property<FusionSmartTextAreaFloatLabelType>
+FusionSmartTextArea	focus	door	Event<FocusInEventArgs>
+FusionSmartTextArea	focusIn	door	1 overload
+FusionSmartTextArea	focusOut	door	1 overload
+FusionSmartTextArea	getModuleName	door	1 overload
+FusionSmartTextArea	getPersistData	door	1 overload
+FusionSmartTextArea	getRootElement	door	1 overload
+FusionSmartTextArea	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+FusionSmartTextArea	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSmartTextArea	input	door	Event<InputEventArgs>
+FusionSmartTextArea	isAngular	skip	EJ2 base plumbing
+FusionSmartTextArea	isDestroyed	door	Property<bool>
+FusionSmartTextArea	isReact	skip	EJ2 base plumbing
+FusionSmartTextArea	isServerRendered	skip	EJ2 base plumbing
+FusionSmartTextArea	isVue	skip	EJ2 base plumbing
+FusionSmartTextArea	locale	door	Property<string>
+FusionSmartTextArea	maxLength	door	Property<double>
+FusionSmartTextArea	placeholder	door	Property<string?>
+FusionSmartTextArea	portals	skip	EJ2 base plumbing
+FusionSmartTextArea	prependTemplate	door	WriteOnly<string>
+PrependTemplateArgs	propName	door	Argument
+FusionSmartTextArea	prependTemplate	door	Callback<PrependTemplateArgs, string>
+FusionSmartTextArea	readonly	door	Property<bool>
+FusionSmartTextArea	refresh	door	1 overload
+FusionSmartTextArea	removeAttributes	door	1 overload
+FusionSmartTextArea	removeEventListener	skip	EJ2 base plumbing
+FusionSmartTextArea	resizeMode	door	Property<FusionSmartTextAreaResize>
+FusionSmartTextArea	root	skip	EJ2 base plumbing
+FusionSmartTextArea	rows	door	Property<double>
+FusionSmartTextArea	serverDataBind	skip	EJ2 base plumbing
+FusionSmartTextArea	showClearButton	door	Property<bool>
+FusionSmartTextArea	showSuggestionOnPopup	door	Property<FusionSmartTextAreaSuggestionMode>
+FusionSmartTextArea	userRole	door	Property<string>
+FusionSmartTextArea	value	door	Property<string?>
+FusionSmartTextArea	width	door	WriteOnly<double>
+FusionSmartTextArea	width	door	WriteOnly<string>
+AfterSuggestionInsertArgs	text	door	Property<string>
+BeforeSuggestionInsertArgs	cancel	door	Property<bool>
+BeforeSuggestionInsertArgs	text	door	Property<string>
+FocusOutEventArgs	container	door	LiveObject<HTEle>
+FocusOutEventArgs	event	door	LiveObject<EventObject>
+FocusOutEventArgs	value	door	Property<string>
+FocusOutEventArgs	name	door	Property<string>
+ChangedEventArgs	container	door	LiveObject<HTEle>
+ChangedEventArgs	event	door	LiveObject<EventObject>
+ChangedEventArgs	isInteracted	door	Property<bool>
+ChangedEventArgs	isInteraction	door	Property<bool>
+ChangedEventArgs	previousValue	door	ReadOnly<string?>
+ChangedEventArgs	value	door	ReadOnly<string?>
+ChangedEventArgs	name	door	Property<string>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+HTMLTextAreaElement	blur	door	1 overload
+HTMLTextAreaElement	className	door	Property<string>
+HTMLTextAreaElement	click	door	1 overload
+HTMLTextAreaElement	clientHeight	door	ReadOnly<double>
+HTMLTextAreaElement	clientWidth	door	ReadOnly<double>
+HTMLTextAreaElement	focus	door	1 overload
+HTMLTextAreaElement	getAttribute	door	1 overload
+HTMLTextAreaElement	hasAttribute	door	1 overload
+HTMLTextAreaElement	id	door	Property<string>
+HTMLTextAreaElement	innerText	door	Property<string>
+HTMLTextAreaElement	nodeName	door	ReadOnly<string>
+HTMLTextAreaElement	nodeType	door	ReadOnly<double>
+HTMLTextAreaElement	offsetHeight	door	ReadOnly<double>
+HTMLTextAreaElement	offsetLeft	door	ReadOnly<double>
+HTMLTextAreaElement	offsetTop	door	ReadOnly<double>
+HTMLTextAreaElement	offsetWidth	door	ReadOnly<double>
+HTMLTextAreaElement	scrollHeight	door	ReadOnly<double>
+HTMLTextAreaElement	scrollLeft	door	Property<double>
+HTMLTextAreaElement	scrollTop	door	Property<double>
+HTMLTextAreaElement	scrollWidth	door	ReadOnly<double>
+HTMLTextAreaElement	tagName	door	ReadOnly<string>
+HTMLTextAreaElement	textContent	door	Property<string>
+HTMLTextAreaElement	title	door	Property<string>
+FocusInEventArgs	container	door	LiveObject<HTEle>
+FocusInEventArgs	event	door	LiveObject<EventObject>
+FocusInEventArgs	value	door	ReadOnly<string?>
+FocusInEventArgs	name	door	Property<string>
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+InputEventArgs	container	door	LiveObject<HTEle>
+InputEventArgs	event	door	LiveObject<EventObject>
+InputEventArgs	previousValue	door	ReadOnly<string?>
+InputEventArgs	value	door	Property<string>
+InputEventArgs	name	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>

@@ -1,0 +1,243 @@
+coverage	1
+FusionInPlaceEditor	actionBegin	door	Event<ActionBeginEventArgs>
+FusionInPlaceEditor	actionFailure	door	Event<ActionEventArgs>
+FusionInPlaceEditor	actionOnBlur	door	Property<FusionInPlaceEditorActionBlur>
+FusionInPlaceEditor	actionSuccess	door	Event<ActionEventArgs>
+FusionInPlaceEditor	adaptor	door	Property<FusionInPlaceEditorAdaptorType>
+FusionInPlaceEditor	addEventListener	skip	EJ2 base plumbing
+FusionInPlaceEditor	allowServerDataBinding	skip	EJ2 base plumbing
+FusionInPlaceEditor	appendTo	skip	EJ2 base plumbing
+FusionInPlaceEditor	atcModule	skip	@hidden
+FusionInPlaceEditor	beforeSanitizeHtml	door	Event<BeforeSanitizeHtmlArgs>
+FusionInPlaceEditor	beginEdit	door	Event<BeginEditEventArgs>
+FusionInPlaceEditor	cancelButton	door	LiveObject<ButtonModel>
+FusionInPlaceEditor	cancelClick	door	Event<MouseEvent>
+FusionInPlaceEditor	change	door	Event<ChangeEventArgs>
+FusionInPlaceEditor	colorModule	skip	@hidden
+FusionInPlaceEditor	comboBoxModule	skip	@hidden
+FusionInPlaceEditor	created	skip	EJ2 base plumbing
+FusionInPlaceEditor	cssClass	door	Property<string>
+FusionInPlaceEditor	currentContext	skip	EJ2 base plumbing
+FusionInPlaceEditor	dataBind	door	1 overload
+FusionInPlaceEditor	dateRangeModule	skip	@hidden
+FusionInPlaceEditor	destroy	door	1 overload
+FusionInPlaceEditor	destroyed	door	Event<EventObject>
+FusionInPlaceEditor	disabled	door	Property<bool>
+FusionInPlaceEditor	editableOn	door	Property<FusionInPlaceEditorEditableType>
+FusionInPlaceEditor	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionInPlaceEditor	element	door	LiveObject<HTEle>
+FusionInPlaceEditor	emptyText	door	Property<string>
+FusionInPlaceEditor	enableEditMode	door	Property<bool>
+FusionInPlaceEditor	enableHtmlParse	door	Property<bool>
+FusionInPlaceEditor	enableHtmlSanitizer	door	Property<bool>
+FusionInPlaceEditor	enablePersistence	door	Property<bool>
+FusionInPlaceEditor	enableRtl	door	Property<bool>
+FusionInPlaceEditor	endEdit	door	Event<EndEditEventArgs>
+FusionInPlaceEditor	extendModelValue	door	9 overloads
+FusionInPlaceEditor	getRootElement	door	1 overload
+FusionInPlaceEditor	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionInPlaceEditor	isAngular	skip	EJ2 base plumbing
+FusionInPlaceEditor	isDestroyed	door	Property<bool>
+FusionInPlaceEditor	isReact	skip	EJ2 base plumbing
+FusionInPlaceEditor	isServerRendered	skip	EJ2 base plumbing
+FusionInPlaceEditor	isVue	skip	EJ2 base plumbing
+FusionInPlaceEditor	locale	door	Property<string>
+FusionInPlaceEditor	mode	door	Property<FusionInPlaceEditorRenderMode>
+FusionInPlaceEditor	model	skip	a union of object %40syncfusion%2Fej2-dropdowns:AutoCompleteModel@1, object %40syncfusion%2Fej2-inputs:NumericTextBoxModel@1, object %40syncfusion%2Fej2-richtexteditor:RichTextEditorModel@1, object %40syncfusion%2Fej2-inputs:SliderModel@1, object %40syncfusion%2Fej2-inputs:TextBoxModel@1, object %40syncfusion%2Fej2-calendars:TimePickerModel@1, object %40syncfusion%2Fej2-inputs:ColorPickerModel@1, object %40syncfusion%2Fej2-dropdowns:ComboBoxModel@1, object %40syncfusion%2Fej2-calendars:DatePickerModel@1, object %40syncfusion%2Fej2-calendars:DateRangePickerModel@1, object %40syncfusion%2Fej2-calendars:DateTimePickerModel@1, object %40syncfusion%2Fej2-dropdowns:DropDownListModel@1, object %40syncfusion%2Fej2-inputs:MaskedTextBoxModel@1, object %40syncfusion%2Fej2-dropdowns:MultiSelectModel@1
+FusionInPlaceEditor	multiSelectModule	skip	@hidden
+FusionInPlaceEditor	name	door	Property<string>
+FusionInPlaceEditor	needsID	skip	@hidden
+FusionInPlaceEditor	popupSettings	door	LiveObject<PopupSettingsModel>
+FusionInPlaceEditor	portals	skip	EJ2 base plumbing
+FusionInPlaceEditor	primaryKey	door	WriteOnly<double>
+FusionInPlaceEditor	primaryKey	door	WriteOnly<string>
+FusionInPlaceEditor	printValue	skip	@hidden
+FusionInPlaceEditor	refresh	door	1 overload
+FusionInPlaceEditor	removeEventListener	skip	EJ2 base plumbing
+FusionInPlaceEditor	requiredModules	skip	@hidden
+FusionInPlaceEditor	root	skip	EJ2 base plumbing
+FusionInPlaceEditor	rteModule	skip	@hidden
+FusionInPlaceEditor	sanitizeHelper	skip	@hidden
+FusionInPlaceEditor	save	door	1 overload
+FusionInPlaceEditor	saveButton	door	LiveObject<ButtonModel>
+FusionInPlaceEditor	serverDataBind	skip	EJ2 base plumbing
+FusionInPlaceEditor	setValue	door	1 overload
+FusionInPlaceEditor	showButtons	door	Property<bool>
+FusionInPlaceEditor	sliderModule	skip	@hidden
+FusionInPlaceEditor	submitClick	door	Event<MouseEvent>
+FusionInPlaceEditor	submitOnEnter	door	Property<bool>
+FusionInPlaceEditor	template	door	WriteOnly<string>
+TemplateArgs	propName	door	Argument
+TemplateArgs	data	door	Argument
+FusionInPlaceEditor	template	door	Callback<TemplateArgs, string>
+FusionInPlaceEditor	textOption	door	Property<FusionInPlaceEditorTextOption>
+FusionInPlaceEditor	timeModule	skip	@hidden
+FusionInPlaceEditor	type	door	Property<FusionInPlaceEditorInputType>
+FusionInPlaceEditor	url	door	Property<string>
+FusionInPlaceEditor	validate	door	1 overload
+FusionInPlaceEditor	validating	door	Event<ValidateEventArgs>
+FusionInPlaceEditor	validationRules	skip	untyped (any or Object), not observed by the probe
+FusionInPlaceEditor	value	door	Property<TValue?>
+ActionBeginEventArgs	cancel	door	Property<bool>
+ActionBeginEventArgs	data	door	LiveObject<ActionBeginEventArgsData>
+ActionBeginEventArgs	name	door	Property<string>
+ActionEventArgs	cancel	door	Property<bool>
+ActionEventArgs	data	door	LiveObject<ActionEventArgsData>
+ActionEventArgs	value	door	Property<TValue>
+ActionEventArgs	name	door	Property<string>
+BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
+BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
+BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
+BeforeSanitizeHtmlArgs	name	door	Property<string>
+BeginEditEventArgs	cancel	door	Property<bool>
+BeginEditEventArgs	cancelFocus	door	Property<bool>
+BeginEditEventArgs	mode	door	Property<FusionInPlaceEditorRenderMode>
+BeginEditEventArgs	name	door	Property<string>
+ButtonModel	content	door	Property<string>
+ButtonModel	created	door	Event<EventObject>
+ButtonModel	cssClass	door	Property<string>
+ButtonModel	disabled	door	Property<bool>
+ButtonModel	enableHtmlSanitizer	door	Property<bool>
+ButtonModel	enablePersistence	door	Property<bool>
+ButtonModel	enableRtl	door	Property<bool>
+ButtonModel	iconCss	door	Property<string>
+ButtonModel	iconPosition	door	Property<FusionInPlaceEditorIconPosition>
+ButtonModel	isPrimary	door	Property<bool>
+ButtonModel	isToggle	door	Property<bool>
+ButtonModel	locale	door	Property<string>
+MouseEvent	altKey	door	ReadOnly<bool>
+MouseEvent	button	door	ReadOnly<double>
+MouseEvent	clientX	door	ReadOnly<double>
+MouseEvent	clientY	door	ReadOnly<double>
+MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
+MouseEvent	metaKey	door	ReadOnly<bool>
+MouseEvent	pageX	door	ReadOnly<double>
+MouseEvent	pageY	door	ReadOnly<double>
+MouseEvent	preventDefault	door	1 overload
+MouseEvent	shiftKey	door	ReadOnly<bool>
+MouseEvent	stopPropagation	door	1 overload
+MouseEvent	type	door	ReadOnly<string>
+ChangeEventArgs	itemData	door	Property<TRow>
+ChangeEventArgs	previousItemData	door	Property<TRow>
+ChangeEventArgs	previousValue	door	Property<TValue>
+ChangeEventArgs	value	door	Property<string>
+ChangeEventArgs	name	door	Property<string>
+EventObject	AT_TARGET	skip	not a C# identifier
+EventObject	BUBBLING_PHASE	skip	not a C# identifier
+EventObject	CAPTURING_PHASE	skip	not a C# identifier
+EventObject	NONE	door	ReadOnly<double>
+EventObject	bubbles	door	ReadOnly<bool>
+EventObject	cancelBubble	skip	@deprecated
+EventObject	cancelable	door	ReadOnly<bool>
+EventObject	composed	door	ReadOnly<bool>
+EventObject	composedPath	door	1 overload
+EventObject	currentTarget	door	LiveObject<EventTarget>
+EventObject	defaultPrevented	door	ReadOnly<bool>
+EventObject	eventPhase	door	ReadOnly<double>
+EventObject	initEvent	skip	@deprecated
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	returnValue	skip	@deprecated
+EventObject	srcElement	skip	@deprecated
+EventObject	stopImmediatePropagation	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	target	door	LiveObject<EventTarget>
+EventObject	timeStamp	door	ReadOnly<double>
+EventObject	type	door	ReadOnly<string>
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+EndEditEventArgs	action	door	Property<string>
+EndEditEventArgs	cancel	door	Property<bool>
+EndEditEventArgs	mode	door	Property<FusionInPlaceEditorRenderMode>
+EndEditEventArgs	name	door	Property<string>
+PopupSettingsModel	model	door	LiveObject<TooltipModel>
+PopupSettingsModel	title	door	Property<string>
+ValidateEventArgs	cancel	door	Property<bool>
+ValidateEventArgs	data	door	LiveObject<ValidateEventArgsData>
+ValidateEventArgs	errorMessage	door	Property<string>
+ValidateEventArgs	name	door	Property<string>
+ActionBeginEventArgsData	name	door	Property<string>
+ActionBeginEventArgsData	primaryKey	door	Property<string>
+ActionBeginEventArgsData	value	door	Property<TValue>
+ActionEventArgsData	error	door	LiveObject<ActionEventArgsDataError>
+ActionEventArgsData	query	door	LiveObject<ActionEventArgsDataQuery>
+SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
+SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
+TooltipModel	afterClose	door	Event<TooltipEventArgs>
+TooltipModel	afterOpen	door	Event<TooltipEventArgs>
+TooltipModel	animation	door	LiveObject<AnimationModel>
+TooltipModel	beforeClose	door	Event<TooltipEventArgs>
+TooltipModel	beforeCollision	door	Event<TooltipEventArgs>
+TooltipModel	beforeOpen	door	Event<TooltipEventArgs>
+TooltipModel	beforeRender	door	Event<TooltipEventArgs>
+TooltipModel	closeDelay	door	Property<double>
+TooltipModel	container	door	Property<string>
+TooltipModel	container	door	LiveObject<HTEle>
+TooltipModel	content	door	WriteOnly<string>
+TooltipModel	content as a function	skip	a template the probe never saw called
+TooltipModel	created	skip	its payload has no type and the probe saw none
+TooltipModel	cssClass	door	Property<string?>
+TooltipModel	destroyed	door	Event<DestroyedEventArgs>
+TooltipModel	enableHtmlParse	door	Property<bool>
+TooltipModel	enableHtmlSanitizer	door	Property<bool>
+TooltipModel	enablePersistence	door	Property<bool>
+TooltipModel	enableRtl	door	Property<bool>
+TooltipModel	height	door	WriteOnly<double>
+TooltipModel	height	door	WriteOnly<string>
+TooltipModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+TooltipModel	isSticky	door	Property<bool>
+TooltipModel	locale	door	Property<string>
+TooltipModel	mouseTrail	door	Property<bool>
+TooltipModel	offsetX	door	Property<double>
+TooltipModel	offsetY	door	Property<double>
+TooltipModel	openDelay	door	Property<double>
+TooltipModel	opensOn	door	Property<string>
+TooltipModel	position	door	Property<FusionInPlaceEditorPosition>
+TooltipModel	showTipPointer	door	Property<bool>
+TooltipModel	target	door	Property<string>
+TooltipModel	tipPointerPosition	door	Property<FusionInPlaceEditorTipPointerPosition>
+TooltipModel	width	door	WriteOnly<double>
+TooltipModel	width	door	WriteOnly<string>
+TooltipModel	windowCollision	door	Property<bool>
+ValidateEventArgsData	name	door	Property<string>
+ValidateEventArgsData	primaryKey	door	Property<string>
+ValidateEventArgsData	value	door	Property<TValue>
+SanitizeRemoveAttrs	attribute	door	Property<string>
+SanitizeRemoveAttrs	selector	door	Property<string>
+TooltipEventArgs	cancel	door	Property<bool>
+TooltipEventArgs	collidedPosition	door	Property<string>
+TooltipEventArgs	element	door	LiveObject<HTEle>
+TooltipEventArgs	event	door	LiveObject<EventObject>
+TooltipEventArgs	isInteracted	door	Property<bool>
+TooltipEventArgs	name	door	Property<string>
+TooltipEventArgs	target	door	LiveObject<HTEle>
+TooltipEventArgs	type	door	Property<string>
+AnimationModel	close	door	LiveObject<TooltipAnimationSettings>
+AnimationModel	open	door	LiveObject<TooltipAnimationSettings>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+TooltipAnimationSettings	delay	door	Property<double>
+TooltipAnimationSettings	duration	door	Property<double>
+TooltipAnimationSettings	effect	door	Property<FusionInPlaceEditorEffect>

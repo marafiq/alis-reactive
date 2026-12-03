@@ -35,9 +35,9 @@
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var room = pipeline.Component<FusionRadioButton>("saved-room");
-        pipeline.When(room.CssClass.Eq("arabic-edition").And(room.EnableRtl).And(room.LabelPosition.Eq(FusionRadioButtonLabelPosition.Before)))
+        pipeline.When(room.CssClass.Eq("arabic-edition").And(room.EnableRtl).And(room.LabelPosition.Eq(FusionRadioButtonRadioLabelPosition.Before)))
             .Then(pipeline => pipeline.Element("print-layout").Text.Set("Print right to left with the room name first"))
-            .ElseIf(room.CssClass.Eq("english-edition").And(room.EnableRtl.Not()).And(room.LabelPosition.Eq(FusionRadioButtonLabelPosition.After)))
+            .ElseIf(room.CssClass.Eq("english-edition").And(room.EnableRtl.Not()).And(room.LabelPosition.Eq(FusionRadioButtonRadioLabelPosition.After)))
             .Then(pipeline => pipeline.Element("print-layout").Text.Set("Print left to right with the room name last"))
             .Else(pipeline => pipeline.Element("print-layout").Text.Set("Check the room card layout before printing"));
     }))

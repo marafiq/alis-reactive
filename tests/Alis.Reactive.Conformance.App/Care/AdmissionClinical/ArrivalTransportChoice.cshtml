@@ -27,7 +27,7 @@
             }
             else
             {
-                appointment.Show(changed.Interaction);
+                appointment.Show((string?)null, changed.EventValueSource);
             }
         }))
 </fieldset>
@@ -35,7 +35,7 @@
     <legend>Transport date</legend>
     @(Html.InputField(plan, m => m.TransportOn, options => options.Label("Transport date"))
         .FusionDatePicker(build => build.Format("yyyy-MM-dd"))
-        .Reactive(picker => picker.Open, (notice, pipeline) => pipeline.When(notice.OriginalEvent.Type.Eq("click"))
+        .Reactive(picker => picker.Open, (notice, pipeline) => pipeline.When(notice.EventValue.Type.Eq("click"))
             .Then(pipeline => pipeline.Element("transport-instruction").Text.Set("Confirm the resident’s chosen transfer."))
             .Else(pipeline => pipeline.Element("transport-instruction").Text.Set("Review the office transport referral."))))
 </fieldset>

@@ -32,19 +32,19 @@
         .Reactive(picker => picker.Open, (opening, pipeline) =>
         {
             var panel = opening.Popup;
-            panel.TargetType.Set(Model.UsePrintLayout ? FusionDatePickerAnchor.Container : FusionDatePickerAnchor.Relative);
-            panel.Position.Horizontal.Set(FusionDatePickerHorizontal.Right);
-            panel.Position.Vertical.Set(FusionDatePickerVertical.Bottom);
+            panel.TargetType.Set(Model.UsePrintLayout ? FusionDatePickerTargetType.Container : FusionDatePickerTargetType.Relative);
+            panel.Position.X.Set("right");
+            panel.Position.Y.Set("bottom");
             panel.OffsetX.Set(Model.UsePrintLayout ? 0 : 12);
             panel.OffsetY.Set(Model.UsePrintLayout ? 0 : 8);
-            panel.Collision.Horizontal.Set(Model.UsePrintLayout ? FusionDatePickerCollision.None : FusionDatePickerCollision.Flip);
-            panel.Collision.Vertical.Set(Model.UsePrintLayout ? FusionDatePickerCollision.None : FusionDatePickerCollision.Flip);
-            panel.WidthInPixels.Set(320);
-            panel.HeightInPixels.Set(300);
+            panel.Collision.X.Set(Model.UsePrintLayout ? FusionDatePickerCollisionType.None : FusionDatePickerCollisionType.Flip);
+            panel.Collision.Y.Set(Model.UsePrintLayout ? FusionDatePickerCollisionType.None : FusionDatePickerCollisionType.Flip);
+            panel.WidthNumber.Set(320);
+            panel.HeightNumber.Set(300);
             panel.DataBind();
-            pipeline.When(panel.TargetType.Eq(FusionDatePickerAnchor.Relative).And(panel.OffsetX.Eq(12)).And(panel.OffsetY.Eq(8)))
+            pipeline.When(panel.TargetType.Eq(FusionDatePickerTargetType.Relative).And(panel.OffsetX.Eq(12)).And(panel.OffsetY.Eq(8)))
                 .Then(pipeline => pipeline.Element("desk-instruction").Text.Set("Use the gap beside the last bedside record."))
-                .ElseIf(panel.TargetType.Eq(FusionDatePickerAnchor.Container).And(panel.OffsetX.Eq(0)).And(panel.OffsetY.Eq(0)))
+                .ElseIf(panel.TargetType.Eq(FusionDatePickerTargetType.Container).And(panel.OffsetX.Eq(0)).And(panel.OffsetY.Eq(0)))
                 .Then(pipeline => pipeline.Element("desk-instruction").Text.Set("Align with the printed date box."));
         }))
 </fieldset>

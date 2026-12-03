@@ -24,7 +24,7 @@
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
         date.FirstDayOfWeek.Set((int?)null);
-        date.DayHeaderFormat.Set(FusionDatePickerHeader.Narrow);
+        date.DayHeaderFormat.Set(FusionDatePickerDayHeaderFormats.Narrow);
         date.WeekRule.Set(FusionDatePickerWeekRule.FirstFullWeek);
         date.WeekNumber.Set(true);
         date.DataBind();
@@ -35,7 +35,7 @@
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
         date.FirstDayOfWeek.Set(2);
-        date.DayHeaderFormat.Set(FusionDatePickerHeader.Abbreviated);
+        date.DayHeaderFormat.Set(FusionDatePickerDayHeaderFormats.Abbreviated);
         date.WeekRule.Set(FusionDatePickerWeekRule.FirstDay);
         date.WeekNumber.Set(true);
         date.DataBind();

@@ -37,6 +37,16 @@ when a line here and a test there differ. The lines under the last heading are h
 - A union of two forms is a door for each, the second named by its form: Number, Boolean, Date, List, Element, Elements, Object or Objects.
 - A nested object is mirrored at any depth, each type once.
 - A member the probe saw in a payload EJ2 types as a union of objects takes the object type a branch declares for it.
+- A member or argument under a ROWS name that EJ2 types as its component's fields model holds the caller's row, as an untyped one does.
+- EJ2's Record of string keys reads as the untyped object it is, so under a ROWS name it holds the caller's row.
+- A string member whose declared text joins string with one EJ2 enum, or with literals EJ2 declares under that name alone, is that enum.
+- A DOM element mirror reads nodeName and nodeType, as a page that walks ancestors to the document reads them.
+- An object type of only an index signature whose values are a scalar is a dictionary of that scalar.
+- A union member's object branch of plain data is written as its record, as each branch of a union of scalars is written.
+- A member under a ROWS name holds the caller's row where EJ2 declares its fields model or the probe saw that row beside another object, and the object the probe saw where it saw only that.
+- A live member whose type a method of the component takes is also read as a source, so a page passes it: its door is the member's name with Source, nullable where the member reads null.
+- A parameter EJ2 declares with null takes the nullable form, as does an object one EJ2 marks optional, so a source that reads null passes to it; an optional value keeps its type, its omission being the shorter overload.
+- An argument's DOM event branches are one mirror of Event, as a member's are, never a record, so an event a payload holds passes to a method that takes one.
 - A member the slice names under valueTyped holds the component's value type.
 - A record member whose EJ2 name is no C# identifier is left out, and a required one leaves its type no record.
 - A class takes its EJ2 type's name in PascalCase, and its Mirrors keeps EJ2's.
@@ -81,7 +91,7 @@ when a line here and a test there differ. The lines under the last heading are h
 ## What does the probe record?
 
 - The probe fills a payload member EJ2's type lacks, and a seeded row overrides EJ2's type.
-- A payload value with exactly a seeded row's keys is a row, edited or not, and a list of them is rows.
+- A payload value holding every key of a seeded row is a row, edited or not and with EJ2's own keys beside them or not, and a list of them is rows.
 - A value whose key holds value and equals a value the component held is `TValue`.
 - An event or template the probe saw no call of needs its reason under `unraisable`, and a reason for one it saw is refused.
 - An object deeper than two levels is recorded as an object with no members.
@@ -91,7 +101,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - Every onboarded slice is what the generator writes from its committed probe: `slices.test.ts`.
 - Two runs of the probe write the same file: probe the slice twice and compare the files.
 - Void events share one page, and a gesture with its own options or modules runs on a page of its own; a template, or a callback that answers a value, is probed alone, page by page, until it is called.
-- The seeded rows are the page's `dataSource`, or its `result` where the page binds one page of rows.
+- The seeded rows are the page's `dataSource` or `eventSettings.dataSource`, or its `result` where the page binds one page of rows.
 - A recorded template answers one empty element, the shape EJ2's compile returns.
 - The probe refuses a stated literal EJ2's table lacks, and a stated return that answers no member on any page it opens or a member its type does not hold.
 - A member in `takesNull` is declared nullable only when the probe saw EJ2 keep the null it wrote.

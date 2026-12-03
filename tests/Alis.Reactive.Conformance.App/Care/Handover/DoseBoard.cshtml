@@ -16,7 +16,7 @@
     .Columns([new KanbanColumn { HeaderText = "To give", KeyField = "Due" }, new KanbanColumn { HeaderText = "Given", KeyField = "Given" }])
     .CardSettings(new KanbanCardSettings { HeaderField = card.Field(c => c.Medicine) })
     .DataSource(Model.Doses))
-    .Reactive(board => board.CardClick<DoseCard>(), (clicked, pipeline) => pipeline
-        .Element("dose-picked").Text.Set(clicked.Data.Read(card => card.Medicine))))
+    .Reactive(board => board.CardClick, (clicked, pipeline) => pipeline
+        .Element("dose-picked").Text.Set(clicked.Data<DoseCard>().Read(card => card.Medicine))))
 <p>Picked: <output id="dose-picked">-</output></p>
 @Html.RenderPlan(plan)

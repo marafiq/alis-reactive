@@ -24,7 +24,7 @@
         {
             var referralDay = changed.Value.Eq(new DateTime(2026, 7, 16));
             var input = changed.Element.GetAttribute("name").Eq("ArrivesOn");
-            pipeline.When(referralDay.And(input).And(changed.Name.Eq("change")).And(changed.IsInteracted).And(changed.OriginalEvent.Type.Eq("click")))
+            pipeline.When(referralDay.And(input).And(changed.Name.Eq("change")).And(changed.IsInteracted).And(changed.EventValue.Type.Eq("click")))
                 .Then(pipeline => pipeline.Element("placement-history").Text.Set("Resident chose 16 July"))
                 .ElseIf(referralDay.And(input).And(changed.IsInteracted.Not()))
                 .Then(pipeline => pipeline.Element("placement-history").Text.Set("Referral assigned 16 July"));

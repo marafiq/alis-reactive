@@ -21,11 +21,11 @@ FusionStepper	isDestroyed	door	Property<bool>
 FusionStepper	isReact	skip	EJ2 base plumbing
 FusionStepper	isServerRendered	skip	EJ2 base plumbing
 FusionStepper	isVue	skip	EJ2 base plumbing
-FusionStepper	labelPosition	door	Property<string>
+FusionStepper	labelPosition	door	Property<FusionStepperStepLabelPosition>
 FusionStepper	linear	door	Property<bool>
 FusionStepper	locale	door	Property<string>
 FusionStepper	nextStep	door	1 overload
-FusionStepper	orientation	door	Property<string>
+FusionStepper	orientation	door	Property<FusionStepperStepperOrientation>
 FusionStepper	portals	skip	EJ2 base plumbing
 FusionStepper	previousStep	door	1 overload
 FusionStepper	readOnly	door	Property<bool>
@@ -39,7 +39,7 @@ FusionStepper	showTooltip	door	Property<bool>
 FusionStepper	stepChanged	door	Event<StepperChangedEventArgs>
 FusionStepper	stepChanging	door	Event<StepperChangingEventArgs>
 FusionStepper	stepClick	door	Event<StepperClickEventArgs>
-FusionStepper	stepType	door	Property<string>
+FusionStepper	stepType	door	Property<FusionStepperStepType>
 FusionStepper	steps	door	LiveObjects<StepModel>
 FusionStepper	template	door	WriteOnly<string>
 TemplateArgs	propName	door	Argument
@@ -65,6 +65,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>
@@ -100,7 +102,7 @@ StepModel	iconCss	door	Property<string>
 StepModel	isValid	door	Property<bool?>
 StepModel	label	door	Property<string>
 StepModel	optional	door	Property<bool>
-StepModel	status	door	Property<string>
+StepModel	status	door	Property<FusionStepperStepStatus>
 StepModel	text	door	Property<string>
 TemplateArgs	currentStep	door	Property<double>
 TemplateArgs	step	door	LiveObject<TemplateArgsStep>

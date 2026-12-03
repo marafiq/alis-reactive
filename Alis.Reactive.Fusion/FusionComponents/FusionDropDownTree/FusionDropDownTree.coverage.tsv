@@ -1,0 +1,425 @@
+coverage	1
+FusionDropDownTree	actionFailure	skip	the probe's gestures did not raise it
+FusionDropDownTree	actionFailureTemplate	door	WriteOnly<string>
+FusionDropDownTree	actionFailureTemplate as a function	skip	a template the probe never saw called
+FusionDropDownTree	addEventListener	skip	EJ2 base plumbing
+FusionDropDownTree	allowFiltering	door	Property<bool>
+FusionDropDownTree	allowMultiSelection	door	Property<bool>
+FusionDropDownTree	allowServerDataBinding	skip	EJ2 base plumbing
+FusionDropDownTree	appendTo	skip	EJ2 base plumbing
+FusionDropDownTree	beforeOpen	door	Event<DdtBeforeOpenEventArgs>
+FusionDropDownTree	blur	door	Event<BlurEventArgs>
+FusionDropDownTree	change	door	Event<DdtChangeEventArgs>
+FusionDropDownTree	changeOnBlur	door	Property<bool>
+FusionDropDownTree	clear	door	1 overload
+FusionDropDownTree	close	door	Event<DdtPopupEventArgs>
+FusionDropDownTree	created	skip	EJ2 base plumbing
+FusionDropDownTree	cssClass	door	Property<string>
+FusionDropDownTree	currentContext	skip	EJ2 base plumbing
+FusionDropDownTree	customTemplate	door	WriteOnly<string>
+CustomTemplateArgs	propName	door	Argument
+CustomTemplateArgs	data	door	Argument
+FusionDropDownTree	customTemplate	door	Callback<CustomTemplateArgs, string>
+FusionDropDownTree	dataBind	door	1 overload
+FusionDropDownTree	dataBound	door	Event<DdtDataBoundEventArgs>
+FusionDropDownTree	delimiterChar	door	Property<string>
+FusionDropDownTree	destroy	door	1 overload
+FusionDropDownTree	destroyPopupOnHide	door	Property<bool>
+FusionDropDownTree	destroyed	door	Event<DestroyedEventArgs>
+FusionDropDownTree	disableHtmlEncode	door	Property<bool>
+FusionDropDownTree	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionDropDownTree	element	door	LiveObject<HTEle>
+FusionDropDownTree	enableHtmlSanitizer	door	Property<bool>
+FusionDropDownTree	enablePersistence	door	Property<bool>
+FusionDropDownTree	enableRtl	door	Property<bool>
+FusionDropDownTree	enabled	door	Property<bool>
+FusionDropDownTree	ensureVisible	door	2 overloads
+FusionDropDownTree	fields	door	LiveObject<FieldsModel>
+FusionDropDownTree	filterBarPlaceholder	door	Property<string?>
+FusionDropDownTree	filterType	door	Property<FusionDropDownTreeTreeFilterType>
+FusionDropDownTree	filtering	door	Event<DdtFilteringEventArgs>
+FusionDropDownTree	floatLabelType	door	Property<FusionDropDownTreeFloatLabelType>
+FusionDropDownTree	focus	door	Event<DdtFocusEventArgs>
+FusionDropDownTree	footerTemplate	door	WriteOnly<string>
+FooterTemplateArgs	propName	door	Argument
+FooterTemplateArgs	data	door	Argument
+FusionDropDownTree	footerTemplate	door	Callback<FooterTemplateArgs, string>
+FusionDropDownTree	getData	door	3 overloads
+FusionDropDownTree	getLocaleName	door	1 overload
+FusionDropDownTree	getPersistData	skip	@hidden
+FusionDropDownTree	getRootElement	door	1 overload
+FusionDropDownTree	headerTemplate	door	WriteOnly<string>
+HeaderTemplateArgs	propName	door	Argument
+HeaderTemplateArgs	data	door	Argument
+FusionDropDownTree	headerTemplate	door	Callback<HeaderTemplateArgs, string>
+FusionDropDownTree	hidePopup	door	1 overload
+FusionDropDownTree	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+FusionDropDownTree	ignoreAccent	door	Property<bool>
+FusionDropDownTree	ignoreCase	door	Property<bool>
+FusionDropDownTree	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionDropDownTree	isAngular	skip	EJ2 base plumbing
+FusionDropDownTree	isDestroyed	door	Property<bool>
+FusionDropDownTree	isReact	skip	EJ2 base plumbing
+FusionDropDownTree	isServerRendered	skip	EJ2 base plumbing
+FusionDropDownTree	isVue	skip	EJ2 base plumbing
+FusionDropDownTree	itemTemplate	door	WriteOnly<string>
+ItemTemplateArgs	propName	door	Argument
+ItemTemplateArgs	data	door	Argument
+FusionDropDownTree	itemTemplate	door	Callback<ItemTemplateArgs, string>
+FusionDropDownTree	keyPress	door	Event<DdtKeyPressEventArgs>
+FusionDropDownTree	locale	door	Property<string>
+FusionDropDownTree	mode	door	Property<FusionDropDownTreeMode>
+FusionDropDownTree	noRecordsTemplate	door	WriteOnly<string>
+NoRecordsTemplateArgs	propName	door	Argument
+NoRecordsTemplateArgs	data	door	Argument
+FusionDropDownTree	noRecordsTemplate	door	Callback<NoRecordsTemplateArgs, string>
+FusionDropDownTree	open	door	Event<DdtPopupEventArgs>
+FusionDropDownTree	placeholder	door	Property<string?>
+FusionDropDownTree	popupHeight	door	WriteOnly<double>
+FusionDropDownTree	popupHeight	door	WriteOnly<string>
+FusionDropDownTree	popupWidth	door	WriteOnly<double>
+FusionDropDownTree	popupWidth	door	WriteOnly<string>
+FusionDropDownTree	portals	skip	EJ2 base plumbing
+FusionDropDownTree	readonly	door	Property<bool>
+FusionDropDownTree	refresh	door	1 overload
+FusionDropDownTree	removeEventListener	skip	EJ2 base plumbing
+FusionDropDownTree	root	skip	EJ2 base plumbing
+FusionDropDownTree	select	door	Event<DdtSelectEventArgs>
+FusionDropDownTree	selectAll	door	1 overload
+FusionDropDownTree	selectAllText	door	Property<string>
+FusionDropDownTree	serverDataBind	skip	EJ2 base plumbing
+FusionDropDownTree	showCheckBox	door	Property<bool>
+FusionDropDownTree	showClearButton	door	Property<bool>
+FusionDropDownTree	showDropDownIcon	door	Property<bool>
+FusionDropDownTree	showPopup	door	1 overload
+FusionDropDownTree	showSelectAll	door	Property<bool>
+FusionDropDownTree	sortOrder	door	Property<FusionDropDownTreeSortOrder>
+FusionDropDownTree	text	door	Property<string?>
+FusionDropDownTree	treeSettings	door	LiveObject<TreeSettingsModel>
+FusionDropDownTree	unSelectAllText	door	Property<string>
+FusionDropDownTree	value	door	Property<IReadOnlyList<string>?>
+FusionDropDownTree	valueTemplate	door	WriteOnly<string>
+ValueTemplateArgs	propName	door	Argument
+ValueTemplateArgs	data	door	Argument
+FusionDropDownTree	valueTemplate	door	Callback<ValueTemplateArgs, string>
+FusionDropDownTree	width	door	WriteOnly<double>
+FusionDropDownTree	width	door	WriteOnly<string>
+FusionDropDownTree	wrapText	door	Property<bool>
+FusionDropDownTree	zIndex	door	Property<int>
+DdtBeforeOpenEventArgs	cancel	door	Property<bool>
+DdtBeforeOpenEventArgs	name	door	Property<string>
+DdtChangeEventArgs	e	door	LiveObject<EventObject>
+DdtChangeEventArgs	element	door	LiveObject<HTEle>
+DdtChangeEventArgs	isInteracted	door	Property<bool>
+DdtChangeEventArgs	oldValue	door	ReadOnly<IReadOnlyList<string>?>
+DdtChangeEventArgs	value	door	ReadOnly<IReadOnlyList<string>?>
+DdtChangeEventArgs	name	door	Property<string>
+DdtPopupEventArgs	cancel	door	Property<bool>
+DdtPopupEventArgs	popup	door	LiveObject<Popup>
+DdtPopupEventArgs	name	door	Property<string>
+CustomTemplateArgs	text	door	Property<string>
+CustomTemplateArgs	value	skip	the probe saw array
+DdtDataBoundEventArgs	data	skip	the probe saw array
+DdtDataBoundEventArgs	name	door	Property<string>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+HTEle	blur	door	1 overload
+HTEle	className	door	Property<string>
+HTEle	click	door	1 overload
+HTEle	clientHeight	door	ReadOnly<double>
+HTEle	clientWidth	door	ReadOnly<double>
+HTEle	focus	door	1 overload
+HTEle	getAttribute	door	1 overload
+HTEle	hasAttribute	door	1 overload
+HTEle	id	door	Property<string>
+HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
+HTEle	offsetHeight	door	ReadOnly<double>
+HTEle	offsetLeft	door	ReadOnly<double>
+HTEle	offsetTop	door	ReadOnly<double>
+HTEle	offsetWidth	door	ReadOnly<double>
+HTEle	scrollHeight	door	ReadOnly<double>
+HTEle	scrollLeft	door	Property<double>
+HTEle	scrollTop	door	Property<double>
+HTEle	scrollWidth	door	ReadOnly<double>
+HTEle	tagName	door	ReadOnly<string>
+HTEle	textContent	door	Property<string>
+HTEle	title	door	Property<string>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+FieldsModel	child	door	Property<string>
+FieldsModel	child	door	WriteOnly<FusionDropDownTreeFieldsModel<TRow>>
+FieldsModel	dataSource	door	Property<IReadOnlyList<TRow>>
+FieldsModel	expanded	door	Property<string>
+FieldsModel	hasChildren	door	Property<string>
+FieldsModel	htmlAttributes	door	Property<string>
+FieldsModel	iconCss	door	Property<string>
+FieldsModel	imageUrl	door	Property<string>
+FieldsModel	parentValue	door	Property<string>
+FieldsModel	query	door	LiveObject<Query>
+FieldsModel	selectable	door	Property<string>
+FieldsModel	selected	door	Property<string>
+FieldsModel	tableName	door	Property<string>
+FieldsModel	text	door	Property<string>
+FieldsModel	tooltip	door	Property<string>
+FieldsModel	value	door	Property<string>
+DdtFilteringEventArgs	cancel	door	Property<bool>
+DdtFilteringEventArgs	event	door	LiveObject<EventObject>
+DdtFilteringEventArgs	fields	door	LiveObject<FieldsModel>
+DdtFilteringEventArgs	preventDefaultAction	door	Property<bool>
+DdtFilteringEventArgs	text	door	Property<string>
+DdtFilteringEventArgs	name	door	Property<string>
+DdtFocusEventArgs	event	door	LiveObject<EventObject>
+DdtFocusEventArgs	isInteracted	door	Property<bool>
+DdtFocusEventArgs	name	door	Property<string>
+ItemTemplateArgs	code	door	Property<string>
+ItemTemplateArgs	name	door	Property<string>
+ItemTemplateArgs	wards	skip	the probe saw array
+DdtKeyPressEventArgs	cancel	door	Property<bool>
+DdtKeyPressEventArgs	event	door	LiveObject<KeyboardEventArgs>
+DdtKeyPressEventArgs	name	door	Property<string>
+DdtSelectEventArgs	action	door	Property<string>
+DdtSelectEventArgs	isInteracted	door	Property<bool>
+DdtSelectEventArgs	item	door	LiveObject<HTMLLIElement>
+DdtSelectEventArgs	itemData	door	LiveObject<DdtSelectEventArgsItemData>
+DdtSelectEventArgs	name	door	Property<string>
+TreeSettingsModel	autoCheck	door	Property<bool>
+TreeSettingsModel	checkDisabledChildren	door	Property<bool>
+TreeSettingsModel	expandOn	door	Property<FusionDropDownTreeExpandOn>
+TreeSettingsModel	loadOnDemand	door	Property<bool>
+ValueTemplateArgs	code	door	Property<string>
+ValueTemplateArgs	name	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+Popup	actionOnScroll	door	Property<FusionDropDownTreeActionOnScrollType>
+Popup	addEventListener	skip	parameter handler has no usable type
+Popup	allowServerDataBinding	door	Property<bool>
+Popup	appendTo	door	3 overloads
+Popup	close	skip	its payload has no type and the probe saw none
+Popup	collision	door	LiveObject<CollisionAxis>
+Popup	content	door	Property<string?>
+Popup	content	door	LiveObject<HTEle>
+Popup	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+Popup	dataBind	door	1 overload
+Popup	destroy	door	1 overload
+Popup	ej2StatePersistenceVersion	door	Property<string>
+Popup	element	door	LiveObject<HTEle>
+Popup	enablePersistence	door	Property<bool>
+Popup	enableRtl	door	Property<bool>
+Popup	getRootElement	door	1 overload
+Popup	getScrollableParent	door	1 overload
+Popup	height	door	WriteOnly<double>
+Popup	height	door	WriteOnly<string>
+Popup	hide	door	2 overloads
+Popup	hideAnimation	door	LiveObject<AnimationModel>
+Popup	ignoreCollectionWatch	door	Property<bool>
+Popup	isAngular	door	Property<bool>
+Popup	isDestroyed	door	Property<bool>
+Popup	isReact	door	Property<bool>
+Popup	isServerRendered	door	Property<bool>
+Popup	isVue	door	Property<bool>
+Popup	locale	door	Property<string>
+Popup	offsetX	door	Property<double>
+Popup	offsetY	door	Property<double>
+Popup	open	skip	its payload has no type and the probe saw none
+Popup	portals	skip	untyped (any or Object), not observed by the probe
+Popup	position	door	LiveObject<PositionDataModel>
+Popup	refresh	door	1 overload
+Popup	refreshPosition	door	3 overloads
+Popup	relateTo	door	Property<string>
+Popup	relateTo	door	LiveObject<HTEle>
+Popup	removeEventListener	skip	parameter handler has no usable type
+Popup	resolveCollision	door	1 overload
+Popup	root	skip	untyped (any or Object), not observed by the probe
+Popup	serverDataBind	door	1 overload
+Popup	show	door	3 overloads
+Popup	showAnimation	door	LiveObject<AnimationModel>
+Popup	targetExitViewport	skip	its payload has no type and the probe saw none
+Popup	targetType	door	Property<FusionDropDownTreeTargetType>
+Popup	unwireScrollEvents	door	1 overload
+Popup	viewPortElement	door	LiveObject<HTEle>
+Popup	width	door	WriteOnly<double>
+Popup	width	door	WriteOnly<string>
+Popup	wireScrollEvents	door	1 overload
+Popup	zIndex	door	Property<int>
+Query	addParams	door	1 overload
+Query	aggregate	door	1 overload
+Query	clone	door	1 overload
+Query	dataManager	skip	@hidden
+Query	distinct	skip	@hidden
+Query	distincts	skip	@hidden
+Query	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	expand	door	1 overload
+Query	expands	skip	@hidden
+Query	fKey	skip	@hidden
+Query	foreignKey	door	1 overload
+Query	from	door	1 overload
+Query	fromTable	skip	@hidden
+Query	group	door	1 overload
+Query	groupedColumns	skip	@hidden
+Query	hierarchy	skip	parameter selectorFn has no usable type
+Query	isChild	skip	@hidden
+Query	isCountRequired	skip	@hidden
+Query	key	skip	@hidden
+Query	lazyLoad	skip	@hidden
+Query	lookups	skip	@hidden
+Query	moduleName	skip	@hidden
+Query	page	door	1 overload
+Query	params	skip	@hidden
+Query	queries	skip	@hidden
+Query	range	door	1 overload
+Query	requiresCount	door	1 overload
+Query	search	door	15 overloads
+Query	select	door	1 overload
+Query	setKey	door	1 overload
+Query	skip	door	1 overload
+Query	sortBy	door	3 overloads
+Query	sortByDesc	door	1 overload
+Query	sortByForeignKey	door	5 overloads
+Query	sortedColumns	skip	@hidden
+Query	subQuery	skip	@hidden
+Query	subQuerySelector	skip	@hidden
+Query	take	door	1 overload
+Query	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	where	door	36 overloads
+KeyboardEventArgs	AT_TARGET	skip	not a C# identifier
+KeyboardEventArgs	BUBBLING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	CAPTURING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_LEFT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_NUMPAD	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_RIGHT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_STANDARD	skip	not a C# identifier
+KeyboardEventArgs	NONE	door	ReadOnly<double>
+KeyboardEventArgs	action	door	Property<string>
+KeyboardEventArgs	altKey	door	ReadOnly<bool>
+KeyboardEventArgs	bubbles	door	ReadOnly<bool>
+KeyboardEventArgs	cancelBubble	skip	@deprecated
+KeyboardEventArgs	cancelable	door	ReadOnly<bool>
+KeyboardEventArgs	charCode	skip	@deprecated
+KeyboardEventArgs	code	door	ReadOnly<string>
+KeyboardEventArgs	composed	door	ReadOnly<bool>
+KeyboardEventArgs	composedPath	door	1 overload
+KeyboardEventArgs	ctrlKey	door	ReadOnly<bool>
+KeyboardEventArgs	currentTarget	door	LiveObject<EventTarget>
+KeyboardEventArgs	defaultPrevented	door	ReadOnly<bool>
+KeyboardEventArgs	detail	door	ReadOnly<double>
+KeyboardEventArgs	eventPhase	door	ReadOnly<double>
+KeyboardEventArgs	getModifierState	door	1 overload
+KeyboardEventArgs	initEvent	skip	@deprecated
+KeyboardEventArgs	initKeyboardEvent	skip	@deprecated
+KeyboardEventArgs	initUIEvent	skip	@deprecated
+KeyboardEventArgs	isComposing	door	ReadOnly<bool>
+KeyboardEventArgs	isTrusted	door	ReadOnly<bool>
+KeyboardEventArgs	key	door	ReadOnly<string>
+KeyboardEventArgs	keyCode	skip	@deprecated
+KeyboardEventArgs	location	door	ReadOnly<double>
+KeyboardEventArgs	metaKey	door	ReadOnly<bool>
+KeyboardEventArgs	preventDefault	door	1 overload
+KeyboardEventArgs	repeat	door	ReadOnly<bool>
+KeyboardEventArgs	returnValue	skip	@deprecated
+KeyboardEventArgs	shiftKey	door	ReadOnly<bool>
+KeyboardEventArgs	srcElement	skip	@deprecated
+KeyboardEventArgs	stopImmediatePropagation	door	1 overload
+KeyboardEventArgs	stopPropagation	door	1 overload
+KeyboardEventArgs	target	door	LiveObject<EventTarget>
+KeyboardEventArgs	timeStamp	door	ReadOnly<double>
+KeyboardEventArgs	type	door	ReadOnly<string>
+KeyboardEventArgs	view	skip	holds other Window
+KeyboardEventArgs	which	skip	@deprecated
+HTMLLIElement	blur	door	1 overload
+HTMLLIElement	className	door	Property<string>
+HTMLLIElement	click	door	1 overload
+HTMLLIElement	clientHeight	door	ReadOnly<double>
+HTMLLIElement	clientWidth	door	ReadOnly<double>
+HTMLLIElement	focus	door	1 overload
+HTMLLIElement	getAttribute	door	1 overload
+HTMLLIElement	hasAttribute	door	1 overload
+HTMLLIElement	id	door	Property<string>
+HTMLLIElement	innerText	door	Property<string>
+HTMLLIElement	nodeName	door	ReadOnly<string>
+HTMLLIElement	nodeType	door	ReadOnly<double>
+HTMLLIElement	offsetHeight	door	ReadOnly<double>
+HTMLLIElement	offsetLeft	door	ReadOnly<double>
+HTMLLIElement	offsetTop	door	ReadOnly<double>
+HTMLLIElement	offsetWidth	door	ReadOnly<double>
+HTMLLIElement	scrollHeight	door	ReadOnly<double>
+HTMLLIElement	scrollLeft	door	Property<double>
+HTMLLIElement	scrollTop	door	Property<double>
+HTMLLIElement	scrollWidth	door	ReadOnly<double>
+HTMLLIElement	tagName	door	ReadOnly<string>
+HTMLLIElement	textContent	door	Property<string>
+HTMLLIElement	title	door	Property<string>
+DdtSelectEventArgsItemData	expanded	door	Property<bool>
+DdtSelectEventArgsItemData	hasChildren	door	Property<bool>
+DdtSelectEventArgsItemData	id	door	Property<string>
+DdtSelectEventArgsItemData	isChecked	door	Property<string?>
+DdtSelectEventArgsItemData	parentID	door	Property<string?>
+DdtSelectEventArgsItemData	selectable	door	Property<bool>
+DdtSelectEventArgsItemData	selected	door	Property<bool>
+DdtSelectEventArgsItemData	text	door	Property<string>
+CollisionAxis	X	door	Property<FusionDropDownTreeCollisionType>
+CollisionAxis	Y	door	Property<FusionDropDownTreeCollisionType>
+AnimationModel	begin	door	Event<AnimationOptions>
+AnimationModel	delay	door	Property<double>
+AnimationModel	duration	door	Property<double>
+AnimationModel	end	door	Event<AnimationOptions>
+AnimationModel	fail	door	Event<AnimationOptions>
+AnimationModel	name	door	Property<FusionDropDownTreeEffect>
+AnimationModel	progress	door	Event<AnimationOptions>
+AnimationModel	timingFunction	door	Property<string>
+PositionDataModel	X	door	WriteOnly<double>
+PositionDataModel	X	door	WriteOnly<string>
+PositionDataModel	Y	door	WriteOnly<double>
+PositionDataModel	Y	door	WriteOnly<string>
+Predicate	[index]	skip	not a C# identifier
+Predicate	and	door	28 overloads
+Predicate	andnot	door	28 overloads
+Predicate	comparer	skip	@hidden
+Predicate	condition	skip	@hidden
+Predicate	field	skip	@hidden
+Predicate	ignoreAccent	skip	@hidden
+Predicate	ignoreCase	skip	@hidden
+Predicate	isComplex	skip	@hidden
+Predicate	matchCase	skip	@hidden
+Predicate	operator	skip	@hidden
+Predicate	or	door	28 overloads
+Predicate	ornot	door	28 overloads
+Predicate	predicates	skip	@hidden
+Predicate	toJson	door	1 overload
+Predicate	validate	door	1 overload
+Predicate	value	skip	@hidden
+AnimationOptions	begin	door	Event<AnimationOptions>
+AnimationOptions	delay	door	Property<double>
+AnimationOptions	duration	door	Property<double>
+AnimationOptions	element	door	LiveObject<HTEle>
+AnimationOptions	end	door	Event<AnimationOptions>
+AnimationOptions	fail	door	Event<AnimationOptions>
+AnimationOptions	name	door	Property<FusionDropDownTreeEffect>
+AnimationOptions	progress	door	Event<AnimationOptions>
+AnimationOptions	timeStamp	door	Property<double>
+AnimationOptions	timingFunction	door	Property<string>
+FusionDropDownTree	element	door	ReadOnly<HTEle>
+DdtChangeEventArgs	element	door	ReadOnly<HTEle>
+Popup	content	door	ReadOnly<HTEle?>
+Popup	element	door	ReadOnly<HTEle>
+Popup	hideAnimation	door	ReadOnly<AnimationModel>
+Popup	relateTo	door	ReadOnly<HTEle>
+Popup	showAnimation	door	ReadOnly<AnimationModel>
+Popup	viewPortElement	door	ReadOnly<HTEle?>
+AnimationOptions	element	door	ReadOnly<HTEle?>

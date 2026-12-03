@@ -19,7 +19,7 @@ FusionOtpInput	focus	door	Event<OtpFocusEventArgs>
 FusionOtpInput	focusIn	door	1 overload
 FusionOtpInput	focusOut	door	1 overload
 FusionOtpInput	getRootElement	door	1 overload
-FusionOtpInput	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+FusionOtpInput	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
 FusionOtpInput	ignoreCollectionWatch	skip	EJ2 base plumbing
 FusionOtpInput	input	door	Event<OtpInputEventArgs>
 FusionOtpInput	isAngular	skip	EJ2 base plumbing
@@ -37,9 +37,9 @@ FusionOtpInput	render	door	1 overload
 FusionOtpInput	root	skip	EJ2 base plumbing
 FusionOtpInput	separator	door	Property<string>
 FusionOtpInput	serverDataBind	skip	EJ2 base plumbing
-FusionOtpInput	stylingMode	door	Property<string>
-FusionOtpInput	textTransform	door	Property<string>
-FusionOtpInput	type	door	Property<string>
+FusionOtpInput	stylingMode	door	Property<FusionOtpInputOtpInputStyle>
+FusionOtpInput	textTransform	door	Property<FusionOtpInputTextTransform>
+FusionOtpInput	type	door	Property<FusionOtpInputOtpInputType>
 FusionOtpInput	value	door	Property<string>
 FusionOtpInput	valueChanged	door	Event<OtpChangedEventArgs>
 OtpFocusEventArgs	element	door	LiveObject<HTEle>
@@ -58,6 +58,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>

@@ -1,0 +1,330 @@
+probe	1
+observed	actionBegin
+argument	actionBegin	0	object	false
+observed	actionComplete
+argument	actionComplete	0	object	false
+unraised	actionFailure
+observed	beforePaste
+argument	beforePaste	0	object	false
+observed	beforePrint
+argument	beforePrint	0	object	false
+observed	cellClick
+argument	cellClick	0	object	false
+observed	cellDoubleClick
+argument	cellDoubleClick	0	object	false
+observed	dataBinding
+argument	dataBinding	0	object	false
+observed	dataBound
+observed	destroyed
+argument	destroyed	0	object	false
+observed	drag
+argument	drag	0	object	false
+observed	dragStart
+argument	dragStart	0	object	false
+observed	dragStop
+argument	dragStop	0	object	false
+observed	eventClick
+argument	eventClick	0	object	false
+observed	eventDoubleClick
+argument	eventDoubleClick	0	object	false
+observed	eventRendered
+argument	eventRendered	0	object	false
+observed	excelExport
+argument	excelExport	0	object	false
+observed	hover
+argument	hover	0	object	false
+observed	moreEventsClick
+argument	moreEventsClick	0	object	false
+observed	navigating
+argument	navigating	0	object	false
+observed	popupClose
+argument	popupClose	0	object	false
+observed	popupOpen
+argument	popupOpen	0	object	false
+observed	renderCell
+argument	renderCell	0	object	false
+observed	resizeStart
+argument	resizeStart	0	object	false
+observed	resizeStop
+argument	resizeStop	0	object	false
+observed	resizing
+argument	resizing	0	object	false
+observed	select
+argument	select	0	object	false
+observed	tooltipOpen
+argument	tooltipOpen	0	object	false
+observed	virtualScrollStart
+argument	virtualScrollStart	0	object	false
+observed	virtualScrollStop
+argument	virtualScrollStop	0	object	false
+observed	cellHeaderTemplate
+argument	cellHeaderTemplate	0	object	false
+argument	cellHeaderTemplate	1	object	false
+argument	cellHeaderTemplate	2	string	false
+observed	cellTemplate
+argument	cellTemplate	0	object	false
+argument	cellTemplate	1	object	false
+argument	cellTemplate	2	string	false
+observed	dateHeaderTemplate
+argument	dateHeaderTemplate	0	object	false
+argument	dateHeaderTemplate	1	object	false
+argument	dateHeaderTemplate	2	string	false
+observed	dateRangeTemplate
+argument	dateRangeTemplate	0	object	false
+argument	dateRangeTemplate	1	object	false
+argument	dateRangeTemplate	2	string	false
+observed	dayHeaderTemplate
+argument	dayHeaderTemplate	0	object	false
+argument	dayHeaderTemplate	1	object	false
+argument	dayHeaderTemplate	2	string	false
+observed	editorFooterTemplate
+argument	editorFooterTemplate	0	object	false
+argument	editorFooterTemplate	1	object	false
+argument	editorFooterTemplate	2	string	false
+observed	editorHeaderTemplate
+argument	editorHeaderTemplate	0	object	false
+argument	editorHeaderTemplate	1	object	false
+argument	editorHeaderTemplate	2	string	false
+observed	editorTemplate
+argument	editorTemplate	0	object	false
+argument	editorTemplate	1	object	false
+argument	editorTemplate	2	string	false
+observed	headerIndentTemplate
+argument	headerIndentTemplate	0	object	false
+argument	headerIndentTemplate	1	object	false
+argument	headerIndentTemplate	2	string	false
+observed	monthHeaderTemplate
+argument	monthHeaderTemplate	0	object	false
+argument	monthHeaderTemplate	1	object	false
+argument	monthHeaderTemplate	2	string	false
+observed	resourceHeaderTemplate
+argument	resourceHeaderTemplate	0	object	false
+argument	resourceHeaderTemplate	1	object	false
+argument	resourceHeaderTemplate	2	string	false
+member	@syncfusion/ej2-schedule	ActionEventArgs	addedRecords	property	true	false	false	rows
+member	@syncfusion/ej2-schedule	ActionEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-schedule	ActionEventArgs	changedRecords	property	true	false	false	rows
+member	@syncfusion/ej2-schedule	ActionEventArgs	data	property	true	false	false	mixed:row|rows
+member	@syncfusion/ej2-schedule	ActionEventArgs	deletedRecords	property	true	false	false	array
+member	@syncfusion/ej2-schedule	ActionEventArgs	event	property	true	false	false	event:PointerEvent
+member	@syncfusion/ej2-schedule	ActionEventArgs	items	property	true	false	false	array
+member	@syncfusion/ej2-schedule	ActionEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	ActionEventArgs	requestType	property	false	false	false	string
+member	@syncfusion/ej2-schedule	BeforePasteEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	BeforePasteEventArgs	data	property	false	false	false	rows
+member	@syncfusion/ej2-schedule	BeforePasteEventArgs	element	property	false	false	false	elements
+member	@syncfusion/ej2-schedule	BeforePasteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	BeforePrintEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	BeforePrintEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	BeforePrintEventArgs	printElement	property	false	false	false	element
+member	@syncfusion/ej2-schedule	CellClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	CellClickEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-schedule	CellClickEventArgs	endTime	property	false	false	false	date
+member	@syncfusion/ej2-schedule	CellClickEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-schedule	CellClickEventArgs	groupIndex	property	true	false	false	number
+member	@syncfusion/ej2-schedule	CellClickEventArgs	isAllDay	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	CellClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	CellClickEventArgs	startTime	property	false	false	false	date
+member	@syncfusion/ej2-schedule	ReturnType	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	ReturnType	query	property	false	false	false	object
+type	@syncfusion/ej2-schedule	Schedule.ReturnType.query
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	dataManager	property	false	true	false	null
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	distincts	property	false	false	false	array
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	expands	property	false	false	false	array
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	fKey	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	fromTable	property	false	true	false	null
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	groupedColumns	property	false	false	false	array
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	isChild	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	isCountRequired	property	false	true	false	null
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	key	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	lazyLoad	property	false	false	false	array
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	params	property	false	false	false	array
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	queries	property	false	false	false	array
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	sortedColumns	property	false	false	false	array
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	subQuery	property	false	true	false	null
+member	@syncfusion/ej2-schedule	Schedule.ReturnType.query	subQuerySelector	property	false	true	false	null
+member	@syncfusion/ej2-schedule	ReturnType	result	property	false	false	false	rows
+type	@syncfusion/ej2-schedule	Schedule.destroyed
+member	@syncfusion/ej2-schedule	Schedule.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	Schedule.destroyed	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	DragEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-schedule	DragEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-schedule	DragEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-schedule	DragEventArgs	endTime	property	true	false	false	date
+member	@syncfusion/ej2-schedule	DragEventArgs	event	property	false	false	false	object
+type	@syncfusion/ej2-schedule	Schedule.DragEventArgs.event
+member	@syncfusion/ej2-schedule	Schedule.DragEventArgs.event	bindEvents	property	true	true	false	null
+member	@syncfusion/ej2-schedule	Schedule.DragEventArgs.event	dragElement	property	true	false	false	element
+member	@syncfusion/ej2-schedule	Schedule.DragEventArgs.event	element	property	false	false	false	element
+member	@syncfusion/ej2-schedule	Schedule.DragEventArgs.event	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-schedule	Schedule.DragEventArgs.event	helper	property	true	false	false	element
+member	@syncfusion/ej2-schedule	Schedule.DragEventArgs.event	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.DragEventArgs.event	target	property	false	false	false	element
+member	@syncfusion/ej2-schedule	DragEventArgs	excludeSelectors	property	true	true	false	null
+member	@syncfusion/ej2-schedule	DragEventArgs	interval	property	true	false	false	number
+member	@syncfusion/ej2-schedule	DragEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	DragEventArgs	navigation	property	true	false	false	object
+type	@syncfusion/ej2-schedule	Schedule.DragEventArgs.navigation
+member	@syncfusion/ej2-schedule	Schedule.DragEventArgs.navigation	enable	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	Schedule.DragEventArgs.navigation	timeDelay	property	false	false	false	number
+member	@syncfusion/ej2-schedule	DragEventArgs	scroll	property	true	false	false	object
+type	@syncfusion/ej2-schedule	Schedule.DragEventArgs.scroll
+member	@syncfusion/ej2-schedule	Schedule.DragEventArgs.scroll	enable	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	Schedule.DragEventArgs.scroll	scrollBy	property	false	false	false	number
+member	@syncfusion/ej2-schedule	Schedule.DragEventArgs.scroll	timeDelay	property	false	false	false	number
+member	@syncfusion/ej2-schedule	DragEventArgs	selectedData	property	false	false	false	array
+member	@syncfusion/ej2-schedule	DragEventArgs	startTime	property	true	false	false	date
+member	@syncfusion/ej2-schedule	DragEventArgs	target	property	true	false	false	element
+member	@syncfusion/ej2-schedule	EventClickArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	EventClickArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-schedule	EventClickArgs	event	property	false	false	false	row
+member	@syncfusion/ej2-schedule	EventClickArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	EventClickArgs	originalEvent	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-schedule	EventRenderedArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	EventRenderedArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-schedule	EventRenderedArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-schedule	EventRenderedArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	EventRenderedArgs	type	property	true	false	false	string
+member	@syncfusion/ej2-schedule	ExcelExportEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	ExcelExportEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	ExcelExportEventArgs	worksheets	property	false	false	false	array
+member	@syncfusion/ej2-schedule	HoverEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-schedule	HoverEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-schedule	HoverEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	MoreEventsClickArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	MoreEventsClickArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-schedule	MoreEventsClickArgs	endTime	property	false	false	false	date
+member	@syncfusion/ej2-schedule	MoreEventsClickArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-schedule	MoreEventsClickArgs	isPopupOpen	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	MoreEventsClickArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	MoreEventsClickArgs	startTime	property	false	false	false	date
+member	@syncfusion/ej2-schedule	MoreEventsClickArgs	viewName	property	false	false	false	string
+member	@syncfusion/ej2-schedule	NavigatingEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-schedule	NavigatingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	NavigatingEventArgs	currentDate	property	false	false	false	date
+member	@syncfusion/ej2-schedule	NavigatingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	NavigatingEventArgs	previousDate	property	false	false	false	date
+member	@syncfusion/ej2-schedule	PopupCloseEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	PopupCloseEventArgs	data	property	false	true	false	mixed:object|row
+member	@syncfusion/ej2-schedule	PopupCloseEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-schedule	PopupCloseEventArgs	event	property	false	false	false	event:Event
+member	@syncfusion/ej2-schedule	PopupCloseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	PopupCloseEventArgs	target	property	false	true	false	element
+member	@syncfusion/ej2-schedule	PopupCloseEventArgs	type	property	false	false	false	string
+member	@syncfusion/ej2-schedule	PopupOpenEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	PopupOpenEventArgs	data	property	false	false	false	mixed:object|row
+member	@syncfusion/ej2-schedule	PopupOpenEventArgs	duration	property	true	false	false	number
+member	@syncfusion/ej2-schedule	PopupOpenEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-schedule	PopupOpenEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	PopupOpenEventArgs	target	property	true	false	false	element
+member	@syncfusion/ej2-schedule	PopupOpenEventArgs	type	property	false	false	false	string
+member	@syncfusion/ej2-schedule	RenderCellEventArgs	date	property	true	true	false	date
+member	@syncfusion/ej2-schedule	RenderCellEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-schedule	RenderCellEventArgs	elementType	property	false	false	false	string
+member	@syncfusion/ej2-schedule	RenderCellEventArgs	groupIndex	property	true	true	false	number
+member	@syncfusion/ej2-schedule	RenderCellEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	ResizeEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	ResizeEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-schedule	ResizeEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-schedule	ResizeEventArgs	endTime	property	true	false	false	date
+member	@syncfusion/ej2-schedule	ResizeEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-schedule	ResizeEventArgs	interval	property	true	false	false	number
+member	@syncfusion/ej2-schedule	ResizeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	ResizeEventArgs	scroll	property	true	false	false	object
+type	@syncfusion/ej2-schedule	Schedule.ResizeEventArgs.scroll
+member	@syncfusion/ej2-schedule	Schedule.ResizeEventArgs.scroll	enable	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	Schedule.ResizeEventArgs.scroll	scrollBy	property	false	false	false	number
+member	@syncfusion/ej2-schedule	Schedule.ResizeEventArgs.scroll	timeDelay	property	false	false	false	number
+member	@syncfusion/ej2-schedule	ResizeEventArgs	startTime	property	true	false	false	date
+member	@syncfusion/ej2-schedule	SelectEventArgs	data	property	true	false	false	mixed:object|row
+member	@syncfusion/ej2-schedule	SelectEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-schedule	SelectEventArgs	event	property	true	false	false	event:MouseEvent
+member	@syncfusion/ej2-schedule	SelectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	SelectEventArgs	requestType	property	false	false	false	string
+member	@syncfusion/ej2-schedule	SelectEventArgs	showQuickPopup	property	true	false	false	boolean
+member	@syncfusion/ej2-schedule	TooltipOpenEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	TooltipOpenEventArgs	content	property	false	false	false	element
+member	@syncfusion/ej2-schedule	TooltipOpenEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-schedule	TooltipOpenEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	TooltipOpenEventArgs	target	property	false	false	false	element
+member	@syncfusion/ej2-schedule	ScrollEventArgs	endDate	property	false	false	false	date
+member	@syncfusion/ej2-schedule	ScrollEventArgs	endIndex	property	false	false	false	number
+member	@syncfusion/ej2-schedule	ScrollEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	ScrollEventArgs	resourceData	property	false	false	false	array
+member	@syncfusion/ej2-schedule	ScrollEventArgs	startDate	property	false	false	false	date
+member	@syncfusion/ej2-schedule	ScrollEventArgs	startIndex	property	false	false	false	number
+type	@syncfusion/ej2-schedule	Schedule.cellHeaderTemplate
+member	@syncfusion/ej2-schedule	Schedule.cellHeaderTemplate	date	property	false	false	false	date
+member	@syncfusion/ej2-schedule	Schedule.cellHeaderTemplate	type	property	false	false	false	string
+type	@syncfusion/ej2-schedule	Schedule.cellTemplate
+member	@syncfusion/ej2-schedule	Schedule.cellTemplate	date	property	false	false	false	date
+member	@syncfusion/ej2-schedule	Schedule.cellTemplate	groupIndex	property	false	true	false	null
+member	@syncfusion/ej2-schedule	Schedule.cellTemplate	type	property	false	false	false	string
+type	@syncfusion/ej2-schedule	Schedule.dateHeaderTemplate
+member	@syncfusion/ej2-schedule	Schedule.dateHeaderTemplate	date	property	false	false	false	date
+member	@syncfusion/ej2-schedule	Schedule.dateHeaderTemplate	groupIndex	property	false	true	false	null
+member	@syncfusion/ej2-schedule	Schedule.dateHeaderTemplate	type	property	false	false	false	string
+type	@syncfusion/ej2-schedule	Schedule.dateRangeTemplate
+member	@syncfusion/ej2-schedule	Schedule.dateRangeTemplate	currentView	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.dateRangeTemplate	endDate	property	false	false	false	date
+member	@syncfusion/ej2-schedule	Schedule.dateRangeTemplate	startDate	property	false	false	false	date
+type	@syncfusion/ej2-schedule	Schedule.dayHeaderTemplate
+member	@syncfusion/ej2-schedule	Schedule.dayHeaderTemplate	date	property	false	false	false	date
+member	@syncfusion/ej2-schedule	Schedule.dayHeaderTemplate	type	property	false	false	false	string
+type	@syncfusion/ej2-schedule	Schedule.editorFooterTemplate
+member	@syncfusion/ej2-schedule	Schedule.editorFooterTemplate	EndTime	property	false	false	false	date
+member	@syncfusion/ej2-schedule	Schedule.editorFooterTemplate	IsAllDay	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	Schedule.editorFooterTemplate	StartTime	property	false	false	false	date
+type	@syncfusion/ej2-schedule	Schedule.editorHeaderTemplate
+member	@syncfusion/ej2-schedule	Schedule.editorHeaderTemplate	EndTime	property	false	false	false	date
+member	@syncfusion/ej2-schedule	Schedule.editorHeaderTemplate	IsAllDay	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	Schedule.editorHeaderTemplate	StartTime	property	false	false	false	date
+type	@syncfusion/ej2-schedule	Schedule.editorTemplate
+type	@syncfusion/ej2-schedule	Schedule.headerIndentTemplate
+member	@syncfusion/ej2-schedule	Schedule.headerIndentTemplate	className	property	false	false	false	array
+member	@syncfusion/ej2-schedule	Schedule.headerIndentTemplate	type	property	false	false	false	string
+type	@syncfusion/ej2-schedule	Schedule.monthHeaderTemplate
+member	@syncfusion/ej2-schedule	Schedule.monthHeaderTemplate	date	property	false	false	false	date
+member	@syncfusion/ej2-schedule	Schedule.monthHeaderTemplate	type	property	false	false	false	string
+type	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate	date	property	false	false	false	date
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate	resource	property	false	false	false	object
+type	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	allowMultiple	property	false	false	false	boolean
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	colorField	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	cssClassField	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	endHourField	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	expandedField	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	field	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	groupIDField	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	idField	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	name	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	startHourField	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	textField	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	title	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resource	workDaysField	property	false	false	false	string
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate	resourceData	property	false	false	false	object
+type	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resourceData
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resourceData	Id	property	false	false	false	number
+member	@syncfusion/ej2-schedule	Schedule.resourceHeaderTemplate.resourceData	Text	property	false	false	false	string
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

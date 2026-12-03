@@ -1,0 +1,46 @@
+probe	1
+observed	beforeClick
+argument	beforeClick	0	object	false
+observed	click
+argument	click	0	object	false
+observed	delete
+argument	delete	0	object	false
+observed	deleted
+argument	deleted	0	object	false
+observed	dragStart
+argument	dragStart	0	object	false
+observed	dragStop
+argument	dragStop	0	object	false
+observed	dragging
+argument	dragging	0	object	false
+member	@syncfusion/ej2-buttons	ClickEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-buttons	ClickEventArgs	data	property	false	false	false	string
+member	@syncfusion/ej2-buttons	ClickEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-buttons	ClickEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-buttons	ClickEventArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-buttons	ClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-buttons	ClickEventArgs	selected	property	true	false	false	boolean
+member	@syncfusion/ej2-buttons	ClickEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-buttons	DeleteEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-buttons	DeleteEventArgs	data	property	false	false	false	string
+member	@syncfusion/ej2-buttons	DeleteEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-buttons	DeleteEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-buttons	DeleteEventArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-buttons	DeleteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-buttons	DeleteEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-buttons	ChipDeletedEventArgs	data	property	false	false	false	string
+member	@syncfusion/ej2-buttons	ChipDeletedEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-buttons	ChipDeletedEventArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-buttons	ChipDeletedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-buttons	ChipDeletedEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-buttons	DragAndDropEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-buttons	DragAndDropEventArgs	draggedItem	property	false	false	false	element
+member	@syncfusion/ej2-buttons	DragAndDropEventArgs	draggedItemData	property	false	false	false	object
+type	@syncfusion/ej2-buttons	ChipList.DragAndDropEventArgs.draggedItemData
+member	@syncfusion/ej2-buttons	ChipList.DragAndDropEventArgs.draggedItemData	data	property	false	false	false	string
+member	@syncfusion/ej2-buttons	ChipList.DragAndDropEventArgs.draggedItemData	element	property	false	false	false	element
+member	@syncfusion/ej2-buttons	ChipList.DragAndDropEventArgs.draggedItemData	index	property	false	false	false	number
+member	@syncfusion/ej2-buttons	ChipList.DragAndDropEventArgs.draggedItemData	text	property	false	false	false	string
+member	@syncfusion/ej2-buttons	DragAndDropEventArgs	dropTarget	property	false	true	false	element
+member	@syncfusion/ej2-buttons	DragAndDropEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-buttons	DragAndDropEventArgs	name	property	false	false	false	string

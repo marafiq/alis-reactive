@@ -1,0 +1,135 @@
+probe	1
+observed	actionBegin
+argument	actionBegin	0	object	false
+observed	actionComplete
+argument	actionComplete	0	object	false
+unraised	actionFailure
+observed	change
+argument	change	0	object	false
+observed	close
+argument	close	0	object	false
+observed	filtering
+argument	filtering	0	object	false
+observed	open
+argument	open	0	object	false
+observed	select
+argument	select	0	object	false
+unraised	actionFailureTemplate
+observed	footerTemplate
+argument	footerTemplate	0	object	false
+argument	footerTemplate	1	object	false
+argument	footerTemplate	2	string	false
+argument	footerTemplate	3	element	false
+observed	groupTemplate
+argument	groupTemplate	0	object	false
+observed	itemTemplate
+argument	itemTemplate	0	object	false
+argument	itemTemplate	1	object	false
+argument	itemTemplate	2	string	false
+observed	noRecordsTemplate
+argument	noRecordsTemplate	0	object	false
+argument	noRecordsTemplate	1	object	false
+argument	noRecordsTemplate	2	string	false
+argument	noRecordsTemplate	3	element	false
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.actionBegin
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.actionBegin	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.actionBegin	name	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.actionBegin	query	property	false	true	false	null
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.actionComplete
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.actionComplete	name	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.actionComplete	result	property	false	false	false	rows
+member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	item	property	false	false	false	row
+member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	itemData	property	false	false	false	object
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.ChangeEventArgs.itemData
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.ChangeEventArgs.itemData	text	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.ChangeEventArgs.itemData	value	property	false	false	false	value
+member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	itemElement	property	false	false	false	element
+member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	previousItemData	property	false	false	false	object
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.ChangeEventArgs.previousItemData
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.ChangeEventArgs.previousItemData	text	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.ChangeEventArgs.previousItemData	value	property	false	false	false	value
+member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	previousItemElement	property	false	false	false	element
+member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	value	property	false	false	false	value
+member	@syncfusion/ej2-multicolumn-combobox	PopupEventArgs	animation	property	false	false	false	object
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.animation
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.animation	duration	property	false	false	false	number
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.animation	name	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	PopupEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-multicolumn-combobox	PopupEventArgs	event	property	false	true	false	event:MouseEvent
+member	@syncfusion/ej2-multicolumn-combobox	PopupEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	PopupEventArgs	popup	property	false	false	false	object
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	actionOnScroll	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	collision	property	false	false	false	object
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup.collision
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	content	property	false	true	false	null
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	height	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	hideAnimation	property	false	true	false	null
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	locale	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	offsetX	property	false	false	false	number
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	offsetY	property	false	false	false	number
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	position	property	false	false	false	object
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup.position
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	relateTo	property	false	false	false	element
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	targetType	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	viewPortElement	property	false	true	false	null
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	width	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.PopupEventArgs.popup	zIndex	property	false	false	false	number
+member	@syncfusion/ej2-multicolumn-combobox	FilteringEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-multicolumn-combobox	FilteringEventArgs	event	property	false	false	false	event:InputEvent
+member	@syncfusion/ej2-multicolumn-combobox	FilteringEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	FilteringEventArgs	preventDefaultAction	property	false	false	false	boolean
+member	@syncfusion/ej2-multicolumn-combobox	FilteringEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	FilteringEventArgs	updateData	method	false	false	true	function
+member	@syncfusion/ej2-multicolumn-combobox	SelectEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-multicolumn-combobox	SelectEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-multicolumn-combobox	SelectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-multicolumn-combobox	SelectEventArgs	item	property	false	false	false	row
+member	@syncfusion/ej2-multicolumn-combobox	SelectEventArgs	itemData	property	false	false	false	row
+member	@syncfusion/ej2-multicolumn-combobox	SelectEventArgs	itemElement	property	false	false	false	element
+member	@syncfusion/ej2-multicolumn-combobox	SelectEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.footerTemplate
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.footerTemplate	count	property	false	false	false	number
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.groupTemplate
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.groupTemplate	aggregates	property	false	false	false	object
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.groupTemplate.aggregates
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.groupTemplate	count	property	false	false	false	number
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.groupTemplate	field	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.groupTemplate	headerText	property	false	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.groupTemplate	items	property	false	false	false	rows
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.groupTemplate	key	property	false	false	false	string
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.itemTemplate
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.itemTemplate	aggregates	property	true	false	false	object
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.itemTemplate.aggregates
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.itemTemplate	count	property	true	false	false	number
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.itemTemplate	field	property	true	false	false	string
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.itemTemplate	index	property	false	false	false	number
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.itemTemplate	items	property	true	false	false	rows
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.itemTemplate	key	property	true	false	false	string
+type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.noRecordsTemplate
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

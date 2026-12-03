@@ -39,7 +39,7 @@ FusionDropDownList	filterType	door	Property<FusionDropDownListFilterType>
 FusionDropDownList	filtering	door	Event<FilteringEventArgs>
 FusionDropDownList	floatLabelType	door	Property<FusionDropDownListFloatLabelType>
 FusionDropDownList	focus	door	Event<FocusEventArgs>
-FusionDropDownList	focusIn	door	5 overloads
+FusionDropDownList	focusIn	door	2 overloads
 FusionDropDownList	focusOut	door	3 overloads
 FusionDropDownList	footerTemplate	door	WriteOnly<string>
 FooterTemplateArgs	propName	door	Argument
@@ -56,9 +56,9 @@ FusionDropDownList	headerTemplate	door	WriteOnly<string>
 HeaderTemplateArgs	propName	door	Argument
 HeaderTemplateArgs	data	door	Argument
 FusionDropDownList	headerTemplate	door	Callback<HeaderTemplateArgs, string>
-FusionDropDownList	hidePopup	door	4 overloads
+FusionDropDownList	hidePopup	door	3 overloads
 FusionDropDownList	hideSpinner	door	1 overload
-FusionDropDownList	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+FusionDropDownList	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
 FusionDropDownList	ignoreAccent	door	Property<bool>
 FusionDropDownList	ignoreCase	door	Property<bool>
 FusionDropDownList	ignoreCollectionWatch	skip	EJ2 base plumbing
@@ -97,7 +97,7 @@ FusionDropDownList	root	skip	EJ2 base plumbing
 FusionDropDownList	select	door	Event<SelectEventArgs>
 FusionDropDownList	serverDataBind	skip	EJ2 base plumbing
 FusionDropDownList	showClearButton	door	Property<bool>
-FusionDropDownList	showPopup	door	4 overloads
+FusionDropDownList	showPopup	door	3 overloads
 FusionDropDownList	showSpinner	door	1 overload
 FusionDropDownList	sortOrder	door	Property<FusionDropDownListSortOrder?>
 FusionDropDownList	text	door	Property<string?>
@@ -124,10 +124,10 @@ ChangeEventArgs	element	door	LiveObject<HTEle>
 ChangeEventArgs	event	door	LiveObject<EventObject>
 ChangeEventArgs	isInteracted	door	Property<bool>
 ChangeEventArgs	item	door	LiveObject<HTMLLIElement>
-ChangeEventArgs	itemData	door	Property<TRow>
+ChangeEventArgs	itemData	door	ReadOnly<TRow?>
 ChangeEventArgs	previousItem	door	LiveObject<HTMLLIElement>
-ChangeEventArgs	previousItemData	door	Property<TRow>
-ChangeEventArgs	value	door	Property<TValue>
+ChangeEventArgs	previousItemData	door	ReadOnly<TRow?>
+ChangeEventArgs	value	door	ReadOnly<TValue?>
 ChangeEventArgs	name	door	Property<string>
 PopupEventArgs	animation	door	LiveObject<AnimationModel>
 PopupEventArgs	cancel	door	Property<bool>
@@ -149,6 +149,8 @@ HTMLLIElement	getAttribute	door	1 overload
 HTMLLIElement	hasAttribute	door	1 overload
 HTMLLIElement	id	door	Property<string>
 HTMLLIElement	innerText	door	Property<string>
+HTMLLIElement	nodeName	door	ReadOnly<string>
+HTMLLIElement	nodeType	door	ReadOnly<double>
 HTMLLIElement	offsetHeight	door	ReadOnly<double>
 HTMLLIElement	offsetLeft	door	ReadOnly<double>
 HTMLLIElement	offsetTop	door	ReadOnly<double>
@@ -170,6 +172,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>
@@ -231,41 +235,10 @@ FilteringEventArgs	name	door	Property<string>
 FocusEventArgs	event	door	LiveObject<FocusEvent>
 FocusEventArgs	isInteracted	door	Property<bool>
 FocusEventArgs	name	door	Property<string>
-FocusEvent	isTrusted	door	ReadOnly<bool>
-FocusEvent	preventDefault	door	1 overload
-FocusEvent	stopPropagation	door	1 overload
-FocusEvent	type	door	ReadOnly<string>
-KeyboardEvent	altKey	door	ReadOnly<bool>
-KeyboardEvent	code	door	ReadOnly<string>
-KeyboardEvent	ctrlKey	door	ReadOnly<bool>
-KeyboardEvent	isTrusted	door	ReadOnly<bool>
-KeyboardEvent	key	door	ReadOnly<string>
-KeyboardEvent	metaKey	door	ReadOnly<bool>
-KeyboardEvent	preventDefault	door	1 overload
-KeyboardEvent	shiftKey	door	ReadOnly<bool>
-KeyboardEvent	stopPropagation	door	1 overload
-KeyboardEvent	type	door	ReadOnly<string>
-MouseEvent	altKey	door	ReadOnly<bool>
-MouseEvent	button	door	ReadOnly<double>
-MouseEvent	clientX	door	ReadOnly<double>
-MouseEvent	clientY	door	ReadOnly<double>
-MouseEvent	ctrlKey	door	ReadOnly<bool>
-MouseEvent	isTrusted	door	ReadOnly<bool>
-MouseEvent	metaKey	door	ReadOnly<bool>
-MouseEvent	pageX	door	ReadOnly<double>
-MouseEvent	pageY	door	ReadOnly<double>
-MouseEvent	preventDefault	door	1 overload
-MouseEvent	shiftKey	door	ReadOnly<bool>
-MouseEvent	stopPropagation	door	1 overload
-MouseEvent	type	door	ReadOnly<string>
-TouchEvent	altKey	door	ReadOnly<bool>
-TouchEvent	ctrlKey	door	ReadOnly<bool>
-TouchEvent	isTrusted	door	ReadOnly<bool>
-TouchEvent	metaKey	door	ReadOnly<bool>
-TouchEvent	preventDefault	door	1 overload
-TouchEvent	shiftKey	door	ReadOnly<bool>
-TouchEvent	stopPropagation	door	1 overload
-TouchEvent	type	door	ReadOnly<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
 KeyboardEventArgs	AT_TARGET	skip	not a C# identifier
 KeyboardEventArgs	BUBBLING_PHASE	skip	not a C# identifier
 KeyboardEventArgs	CAPTURING_PHASE	skip	not a C# identifier
@@ -310,12 +283,27 @@ KeyboardEventArgs	timeStamp	door	ReadOnly<double>
 KeyboardEventArgs	type	door	ReadOnly<string>
 KeyboardEventArgs	view	skip	holds other Window
 KeyboardEventArgs	which	skip	@deprecated
+MouseEvent	altKey	door	ReadOnly<bool>
+MouseEvent	button	door	ReadOnly<double>
+MouseEvent	clientX	door	ReadOnly<double>
+MouseEvent	clientY	door	ReadOnly<double>
+MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
+MouseEvent	metaKey	door	ReadOnly<bool>
+MouseEvent	pageX	door	ReadOnly<double>
+MouseEvent	pageY	door	ReadOnly<double>
+MouseEvent	preventDefault	door	1 overload
+MouseEvent	shiftKey	door	ReadOnly<bool>
+MouseEvent	stopPropagation	door	1 overload
+MouseEvent	type	door	ReadOnly<string>
 ElementObject	className	door	Property<string>
 ElementObject	clientHeight	door	ReadOnly<double>
 ElementObject	clientWidth	door	ReadOnly<double>
 ElementObject	getAttribute	door	1 overload
 ElementObject	hasAttribute	door	1 overload
 ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
 ElementObject	scrollHeight	door	ReadOnly<double>
 ElementObject	scrollLeft	door	Property<double>
 ElementObject	scrollTop	door	Property<double>
@@ -333,10 +321,6 @@ SelectEventArgs	isInteracted	door	Property<bool>
 SelectEventArgs	item	door	LiveObject<HTMLLIElement>
 SelectEventArgs	itemData	door	Property<TRow>
 SelectEventArgs	name	door	Property<string>
-EventObject	isTrusted	door	ReadOnly<bool>
-EventObject	preventDefault	door	1 overload
-EventObject	stopPropagation	door	1 overload
-EventObject	type	door	ReadOnly<string>
 AnimationModel	begin	door	Event<AnimationOptions>
 AnimationModel	delay	door	Property<double>
 AnimationModel	duration	door	Property<double>
@@ -413,6 +397,20 @@ Predicate	predicates	skip	@hidden
 Predicate	toJson	door	1 overload
 Predicate	validate	door	1 overload
 Predicate	value	skip	@hidden
+KeyboardEvent	altKey	door	ReadOnly<bool>
+KeyboardEvent	code	door	ReadOnly<string>
+KeyboardEvent	ctrlKey	door	ReadOnly<bool>
+KeyboardEvent	isTrusted	door	ReadOnly<bool>
+KeyboardEvent	key	door	ReadOnly<string>
+KeyboardEvent	metaKey	door	ReadOnly<bool>
+KeyboardEvent	preventDefault	door	1 overload
+KeyboardEvent	shiftKey	door	ReadOnly<bool>
+KeyboardEvent	stopPropagation	door	1 overload
+KeyboardEvent	type	door	ReadOnly<string>
+FocusEvent	isTrusted	door	ReadOnly<bool>
+FocusEvent	preventDefault	door	1 overload
+FocusEvent	stopPropagation	door	1 overload
+FocusEvent	type	door	ReadOnly<string>
 AnimationOptions	begin	door	Event<AnimationOptions>
 AnimationOptions	delay	door	Property<double>
 AnimationOptions	duration	door	Property<double>
@@ -429,3 +427,21 @@ PositionDataModel	X	door	WriteOnly<double>
 PositionDataModel	X	door	WriteOnly<string>
 PositionDataModel	Y	door	WriteOnly<double>
 PositionDataModel	Y	door	WriteOnly<string>
+FusionDropDownList	element	door	ReadOnly<HTEle>
+FusionDropDownList	query	door	ReadOnly<QueryObject?>
+ChangeEventArgs	e	door	ReadOnly<EventObject?>
+ChangeEventArgs	element	door	ReadOnly<HTEle>
+ChangeEventArgs	event	door	ReadOnly<EventObject?>
+ChangeEventArgs	item	door	ReadOnly<HTMLLIElement?>
+ChangeEventArgs	previousItem	door	ReadOnly<HTMLLIElement>
+PopupEventArgs	animation	door	ReadOnly<AnimationModel?>
+PopupEventArgs	event	door	ReadOnly<MouseEvent?>
+SelectEventArgs	e	door	ReadOnly<EventObject>
+SelectEventArgs	item	door	ReadOnly<HTMLLIElement>
+Popup	content	door	ReadOnly<HTEle?>
+Popup	element	door	ReadOnly<HTEle>
+Popup	hideAnimation	door	ReadOnly<AnimationModel>
+Popup	relateTo	door	ReadOnly<HTEle>
+Popup	showAnimation	door	ReadOnly<AnimationModel>
+Popup	viewPortElement	door	ReadOnly<HTEle?>
+AnimationOptions	element	door	ReadOnly<HTEle?>

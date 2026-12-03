@@ -2,6 +2,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { chromium, type Browser, type Page } from "playwright-core";
 import { describe, licenseNotice, type Described, type Seeded } from "./describe.ts";
+import { ROW_OPTIONS } from "./ej2.ts";
 import type { Call } from "./record.ts";
 import { repository } from "./repository.ts";
 
@@ -58,12 +59,15 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
   await page.addStyleTag({ path: styles });
   await page.addScriptTag({ path: script });
   await page.addScriptTag({ content: "window.probeDescribe = " + describe.toString() + ";\nwindow.probeLicenseNotice = " + licenseNotice.toString() + ";" });
-  await page.evaluate(({ global, generic, options, watching, inject }) => {
+  await page.evaluate(({ global, generic, options, watching, inject, rowOptions }) => {
     const at = (scope: unknown, name: string): unknown => (scope as Record<string, unknown>)[name];
     const ej = at(window, "ej");
-    const source = options["dataSource"];
-    const result = source !== null && typeof source === "object" && !Array.isArray(source) ? at(source, "result") : undefined;
-    const rows: readonly unknown[] = Array.isArray(source) ? source : Array.isArray(result) ? result : [];
+    const rows = rowOptions.flatMap((route) => {
+      const source = route.split(".").reduce((scope: unknown, name) => (scope !== null && typeof scope === "object" ? at(scope, name) : undefined), options);
+      const result = source !== null && typeof source === "object" && !Array.isArray(source) ? at(source, "result") : undefined;
+      const found: readonly unknown[] = Array.isArray(source) ? source : Array.isArray(result) ? result : [];
+      return found;
+    });
     const seeded: Seeded = { held: generic === "TValue" && options["value"] !== undefined ? [options["value"]] : [], rows };
     const hold = (): void => {
       const value = window.probeInstance?.["value"];
@@ -89,7 +93,7 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
     window.probeInstance = instance;
     window.probeRead = (name) => window.probeDescribe(instance[name], 0, seeded, name);
     (instance as { readonly appendTo: (selector: string) => void }).appendTo("#subject");
-  }, setup);
+  }, { ...setup, rowOptions: ROW_OPTIONS });
   await page.evaluate(() => {
     for (const child of Array.from(document.body.children)) if (child instanceof HTMLElement && window.probeLicenseNotice(child)) child.remove();
   });

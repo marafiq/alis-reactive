@@ -32,7 +32,7 @@ FusionTooltip	enableRtl	door	Property<bool>
 FusionTooltip	getRootElement	door	1 overload
 FusionTooltip	height	door	WriteOnly<double>
 FusionTooltip	height	door	WriteOnly<string>
-FusionTooltip	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+FusionTooltip	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
 FusionTooltip	ignoreCollectionWatch	skip	EJ2 base plumbing
 FusionTooltip	isAngular	skip	EJ2 base plumbing
 FusionTooltip	isDestroyed	door	Property<bool>
@@ -79,6 +79,8 @@ HTEle	getAttribute	door	1 overload
 HTEle	hasAttribute	door	1 overload
 HTEle	id	door	Property<string>
 HTEle	innerText	door	Property<string>
+HTEle	nodeName	door	ReadOnly<string>
+HTEle	nodeType	door	ReadOnly<double>
 HTEle	offsetHeight	door	ReadOnly<double>
 HTEle	offsetLeft	door	ReadOnly<double>
 HTEle	offsetTop	door	ReadOnly<double>
@@ -99,3 +101,7 @@ EventObject	type	door	ReadOnly<string>
 TooltipAnimationSettings	delay	door	Property<double>
 TooltipAnimationSettings	duration	door	Property<double>
 TooltipAnimationSettings	effect	door	Property<FusionTooltipEffect>
+FusionTooltip	container	door	ReadOnly<HTEle>
+FusionTooltip	element	door	ReadOnly<HTEle>
+TooltipEventArgs	element	door	ReadOnly<HTEle?>
+TooltipEventArgs	target	door	ReadOnly<HTEle>

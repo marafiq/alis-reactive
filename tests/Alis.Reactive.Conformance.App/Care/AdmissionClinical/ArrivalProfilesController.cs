@@ -101,6 +101,8 @@ public sealed class ArrivalChaplaincy
     public DateTime? ArrivesOn { get; set; } = new DateTime(2026, 7, 14);
 }
 
+public sealed record HijriDate(int Year, int Month, int Date);
+
 public sealed class ArrivalSeason
 {
     public DateTime? ArrivesOn { get; set; } = new DateTime(2026, 7, 14);

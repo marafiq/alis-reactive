@@ -34,7 +34,7 @@
         .Reactive(picker => picker.Navigated, (navigation, pipeline) =>
         {
             var august = navigation.Date.Gte(new DateTime(2026, 8, 1)).And(navigation.Date.Lt(new DateTime(2026, 9, 1)));
-            pipeline.When(august.And(navigation.Name.Eq("navigated")).And(navigation.View.Eq("Month")).And(navigation.OriginalEvent.Type.Eq("click")))
+            pipeline.When(august.And(navigation.Name.Eq("navigated")).And(navigation.View.Eq("Month")).And(navigation.EventValue.Type.Eq("click")))
                 .Then(pipeline => pipeline.Element("allocation-note").Text.Set("Staff opened August 2026"));
         }))
 </fieldset>
@@ -43,7 +43,7 @@
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
         date.Show();
-        date.NavigateTo(FusionDatePickerView.Year, new DateTime(2028, 7, 14));
+        date.NavigateTo(FusionDatePickerCalendarView.Year, new DateTime(2028, 7, 14));
         pipeline.When(date.CurrentView().Eq("Year"))
             .Then(pipeline => pipeline.Element("planning-scope").Text.Set("Annual allocation 2028"));
     }))
@@ -52,7 +52,7 @@
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
         date.Show();
-        date.NavigateTo(FusionDatePickerView.Decade, new DateTime(2030, 7, 14));
+        date.NavigateTo(FusionDatePickerCalendarView.Decade, new DateTime(2030, 7, 14));
         pipeline.When(date.CurrentView().Eq("Decade"))
             .Then(pipeline => pipeline.Element("planning-scope").Text.Set("Decade allocation 2030"));
     }))
@@ -61,7 +61,7 @@
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
         date.Show();
-        date.NavigateTo(FusionDatePickerView.Month, new DateTime(2027, 12, 14));
+        date.NavigateTo(FusionDatePickerCalendarView.Month, new DateTime(2027, 12, 14));
         pipeline.When(date.CurrentView().Eq("Month"))
             .Then(pipeline => pipeline.Element("allocation-note").Text.Set("Desk opened December 2027"));
     }))

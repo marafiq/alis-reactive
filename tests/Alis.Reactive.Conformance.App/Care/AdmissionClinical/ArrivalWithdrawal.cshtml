@@ -18,7 +18,7 @@
     <legend>Arrival date</legend>
     @(Html.InputField(plan, m => m.ArrivesOn, options => options.Label("Arrives on"))
         .FusionDatePicker(build => build.Format("yyyy-MM-dd"))
-        .Reactive(picker => picker.Cleared, (cleared, pipeline) => pipeline.When(cleared.OriginalEvent.Type.Eq("mousedown"))
+        .Reactive(picker => picker.Cleared, (cleared, pipeline) => pipeline.When(cleared.EventValue.Type.Eq("mousedown"))
             .Then(pipeline => pipeline.Element("withdrawal-receipt").Text.Set("Arrival withdrawn by staff"))))
 </fieldset>
 @(Html.NativeButton("permit-date-withdrawal", "Permit date withdrawal")

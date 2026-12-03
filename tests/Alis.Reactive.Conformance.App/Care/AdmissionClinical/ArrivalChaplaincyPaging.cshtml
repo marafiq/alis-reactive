@@ -24,21 +24,21 @@
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
         date.Show();
-        date.NavigateTo(FusionDatePickerView.Month, new DateTime(2026, 7, 14));
+        date.NavigateTo(FusionDatePickerCalendarView.Month, new DateTime(2026, 7, 14));
     }))
 @(Html.NativeButton("open-annual-review", "Open annual review")
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
         date.Show();
-        date.NavigateTo(FusionDatePickerView.Year, new DateTime(2026, 7, 14));
+        date.NavigateTo(FusionDatePickerCalendarView.Year, new DateTime(2026, 7, 14));
     }))
 @(Html.NativeButton("open-decade-review", "Open decade review")
     .Reactive(plan, button => button.Click, (_, pipeline) =>
     {
         var date = pipeline.Input(m => m.ArrivesOn).Component<FusionDatePicker<DateTime?>>();
         date.Show();
-        date.NavigateTo(FusionDatePickerView.Decade, new DateTime(2026, 7, 14));
+        date.NavigateTo(FusionDatePickerCalendarView.Decade, new DateTime(2026, 7, 14));
     }))
 @(Html.NativeButton("advance-calendar", "Advance calendar")
     .Reactive(plan, button => button.Click, (_, pipeline) =>
