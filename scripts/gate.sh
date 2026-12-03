@@ -17,7 +17,7 @@ if [ "$path" = markdown ]; then
   code=$?
   say "WhenARuleNamesTheCode and WhenADocShowsAnExample: $(grep -E '^(Passed|Failed)!' "$W/markdown-tests-$n.log" | tail -1)"
   test "$code" -eq 0 && grep -q -E '^Passed!' "$W/markdown-tests-$n.log" || { echo "gate not run: the tests that read Markdown did not pass"; grep -A4 'Error Message' "$W/markdown-tests-$n.log" | head -12; exit 1; }
-elif git diff --cached --name-only | grep -q -E '(^|/)CLAUDE\.md$|^\.claude/(rules|agents|skills)/'; then
+elif git diff --cached --name-only | grep -q -E '(^|/)(CLAUDE|decisions)\.md$|^\.claude/(rules|agents|skills)/'; then
   dotnet test tests/Alis.Reactive.ArchitectureTests --filter "FullyQualifiedName~WhenARuleNamesTheCode" > "$W/rule-names-$n.log" 2>&1
   code=$?
   say "rule names: $(grep -E '^(Passed|Failed)!' "$W/rule-names-$n.log" | tail -1)"

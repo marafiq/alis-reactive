@@ -83,12 +83,13 @@ def build():
     opened = (command(sys.executable, "scripts/open.py").splitlines() or ["open: nothing"])[0] + "\nEach, by file and line: `python3 scripts/open.py`."
     machine = condensed(command(sys.executable, "scripts/state.py").rstrip("\n"))
     decisions = []
-    for number, line in enumerate(Path("spec/CLAUDE.md").read_text().splitlines(), 1):
-        dated = re.match(r"^- The owner, (\d{4}-\d{2}-\d{2})", line)
-        if dated:
-            decisions.append((dated.group(1), number, line))
-    latest = max((dated for dated, _, _ in decisions), default="")
-    owners = [f"spec/CLAUDE.md:{number}: {line[:140]}" for dated, number, line in decisions if dated == latest]
+    for name in dict.fromkeys(re.findall(r"`([\w./-]*decisions\.md)`", Path("spec/CLAUDE.md").read_text())):
+        for number, line in enumerate(Path(name).read_text().splitlines(), 1):
+            dated = re.match(r"^- The owner, (\d{4}-\d{2}-\d{2})", line)
+            if dated:
+                decisions.append((dated.group(1), name, number, line))
+    latest = max((dated for dated, _, _, _ in decisions), default="")
+    owners = [f"{name}:{number}: {line[:140]}" for dated, name, number, line in decisions if dated == latest]
     body = "\n".join([
         "# Handoff",
         "",

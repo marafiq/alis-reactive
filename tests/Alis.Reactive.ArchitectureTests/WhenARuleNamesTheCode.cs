@@ -249,7 +249,7 @@ public class WhenARuleNamesTheCode
 
     private static IReadOnlyList<RuleFile> ReadRules()
         => Repository.TrackedFiles
-            .Where(path => Path.GetFileName(path) == "CLAUDE.md" || Regex.IsMatch(path, @"^\.claude/((rules|agents)/[^/]+|skills/[^/]+/SKILL)\.md$"))
+            .Where(path => Path.GetFileName(path) is "CLAUDE.md" or "decisions.md" || Regex.IsMatch(path, @"^\.claude/((rules|agents)/[^/]+|skills/[^/]+/SKILL)\.md$"))
             .Select(path => ReadRule(path, File.ReadAllLines(Path.Combine(Repository.Root, path))))
             .ToList();
 

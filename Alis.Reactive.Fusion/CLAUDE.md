@@ -12,7 +12,7 @@ pinned at one version for NuGet and npm together (`scripts/pin-syncfusion.mjs`);
 - A declaration holds a vendor member only with high confidence: the vendor's TypeScript declares it public with a
   concrete type, or the slice's browser probe, which `.claude/skills/onboard-component/SKILL.md` runs, pins what the
   browser hands or takes. A member the vendor
-  marks private is a gap to name, never a door. One exception, the owner's of 2026-11-17 (spec/CLAUDE.md):
+  marks private is a gap to name, never a door. One exception, the owner's of 2026-11-17 (`spec/FusionComponents/decisions.md`):
   FusionUploader's code raises FilesChanged through EJ2's private trigger, open for the owner's revisit; the door is
   declared in `FusionUploader.Input.cs`, the one hand part beside a generated class, exempt from ALIS020 alone.
 - Exclude EJ2's `created` event from onboarding for every Fusion component (the owner, 2026-11-27).

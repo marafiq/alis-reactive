@@ -102,12 +102,12 @@
   "name": "the retirement's words gone",
   "edits": [
    {
-    "file": "spec/CLAUDE.md",
+    "file": "spec/decisions.md",
     "old": "if not needed remove it that is better\". The rewrite",
     "new": "keep it\". The rewrite"
    }
   ],
-  "expect": "the decision CLAUDE.md states for Alis.Reactive.FluentValidator is no longer there"
+  "expect": "the decision decisions.md states for Alis.Reactive.FluentValidator is no longer there"
  },
  {
   "name": "the retired id packed",

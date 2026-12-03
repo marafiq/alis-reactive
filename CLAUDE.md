@@ -14,10 +14,10 @@ an older line the rewrite's piece is written as its spec states it and the older
 The bar comes before the mechanics: done for a unit is "Spec-first", and each section below is one part of the bar.
 The standard of one kind of file is its file under `.claude/rules/` (`tests.md`, `csharp.md`, `views.md`, `docs.md`,
 `analyzers.md`), which loads with such a file; a project's own standard is its own `CLAUDE.md`. The owner's decisions
-are `spec/CLAUDE.md`, verbatim in `spec/NOTES.md`; each kind of mistake and what holds it is `spec/MISTAKES.md`; every
-other answer is `spec/REWRITE.md`, section 1.3. These are read before the first edit of a unit: the commands carry the
-work and never make it good (the owner, 2026-11-17). The spec is the reference for a door not built, the code and its
-XML docs for one that is. This file wins, and `AGENTS.md` is a symlink to it.
+are kept by module, in the files `spec/CLAUDE.md` names, verbatim in `spec/NOTES.md`; each kind of mistake and what
+holds it is `spec/MISTAKES.md`; every other answer is `spec/REWRITE.md`, section 1.3. These are read before the first
+edit of a unit: the commands carry the work and never make it good (the owner, 2026-11-17). The spec is the reference
+for a door not built, the code and its XML docs for one that is. This file wins, and `AGENTS.md` is a symlink to it.
 
 The process is `.claude/rules/process.md`: one state machine, whose tables `scripts/state.py` reads and prints with
 the command that leaves each state. A unit starts from its brief, whoever builds it; a note of the owner's is homed
@@ -60,7 +60,7 @@ get nothing an app does not, and any developer onboards a component (`.claude/sk
   assembly, a module one folder and one namespace of the same name in every tree, its slices in its project's slice
   table (`Alis.Reactive/SliceTree.txt` is the core's). A meaning has one home, its D line in `spec/Core/DESIGN.md` or
   its module's own under `spec/`; `.claude/rules/views.md` restates the two every view meets.
-- **The doors govern the surface,** each public only when an author needs it, none lost (`spec/CLAUDE.md`,
+- **The doors govern the surface,** each public only when an author needs it, none lost (`spec/decisions.md`,
   `spec/BRIEF.md`). A shipped package's surface is its `PublicAPI/<tfm>/PublicAPI.Unshipped.txt`, changed by a reviewed
   diff. A door is typed: no `object`, no `System.Type`, no string that names a member, field, event, method or path;
   strings stay for text people read, URLs, element ids the developer chose, header names, CSS classes, and JavaScript
@@ -75,7 +75,7 @@ get nothing an app does not, and any developer onboards a component (`.claude/sk
 ## Spec-first
 
 `spec/BRIEF.md` states the thesis (section 2), the closed principles (section 3) and the stability rules every test
-keeps (section 10); the modules and the owner's decisions are `spec/CLAUDE.md`'s.
+keeps (section 10); `spec/CLAUDE.md` names the modules and the file of each one's decisions.
 - A unit runs in this order: its spec lines, TLC green with each mutant failing, its Playwright tests written from
   their promises and failing, the code until they pass, each test failing on its planted defect, commit.
 - From U3 on every Playwright test stands written and failing, save one that waits on a later unit: a startup call
@@ -84,7 +84,7 @@ keeps (section 10); the modules and the owner's decisions are `spec/CLAUDE.md`'s
   tests from the schema's lines before the half they prove.
 - Every unit closes one loop, and each exit is a line a tool printed, read when it printed:
   1. Restate the goal in your own words; a new direction waits for the owner's yes.
-  2. Read the owner's decisions (`spec/CLAUDE.md`), then every file the unit touches, whole, at HEAD, and the rules
+  2. Read the owner's decisions its brief names, then every file the unit touches, whole, at HEAD, and the rules
      that file states: a line enters a spec file, a rule file or a test only after it is held against each. Before
      an edit, name its row: the spec line, the door, the node it writes, the runtime that executes it, the test.
   3. Decide from the proof in hand: the TLA+ specs, the principles and the owner's decisions. A decision on a
@@ -158,12 +158,12 @@ not; MVC 5 on net48 is CI's Windows job (the owner, 2026-11-20).
 
 A correction has one home: an owner's correction, and a reversal of the lead's with no new fact, become that turn a
 plain line, dated and attributed, of the rule file that owns the subject (`.claude/rules/`, a project's `CLAUDE.md`,
-`spec/CLAUDE.md` for the owner's decisions, this file for the plan, the loop, a session and the team). A mistake, the
-lead's or an agent's, is fixed where it is found and wherever its cause is shared; a kind no row of `spec/MISTAKES.md`
-names gets a row there, and no count and no rule line is written for each mistake (the owner, 2026-11-26: "drop the
-count nonsense, it has not helped"). A kind that recurs is stopped by a tool that refuses it before it runs, as the
-traps hook and the deny rules do. A mistake is called a mistake, never a softer word (the owner,
-2026-11-13).
+the decisions file `spec/CLAUDE.md` names for an owner's decision, this file for the plan, the loop, a session and the
+team). A mistake, the lead's or an agent's, is fixed where it is found and wherever its cause is shared; a kind no row
+of `spec/MISTAKES.md` names gets a row there, and no count and no rule line is written for each mistake (the owner,
+2026-11-26: "drop the count nonsense, it has not helped"). A kind that recurs is stopped by a tool that refuses it
+before it runs, as the traps hook and the deny rules do. A mistake is called a mistake, never a softer word (the
+owner, 2026-11-13).
 
 ## Sessions
 

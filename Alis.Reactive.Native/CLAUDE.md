@@ -21,7 +21,7 @@ no other consumer.
 - A file compiles for both hosts or for one, by the core's rule (`Alis.Reactive/CLAUDE.md`).
 - U3 declares a slice with the first view that holds its component, and U23 builds it: the declaration is written member
   for member from its line of `spec/NativeComponents/module.md`, and its render helper throws `NotImplementedException`
-  until then (`spec/CLAUDE.md`, the lead's lines of 2026-11-12). The eight component slices of module 24 are declared.
+  until then (`spec/NativeComponents/decisions.md`, the lead's lines of 2026-11-12). The eight component slices of module 24 are declared.
   The text box is the exemplar: its declaration is `NativeComponents/NativeTextBox/NativeTextBox.cs`, and its render
   helpers with their builder are `NativeComponents/NativeTextBox/NativeTextBoxHtml.cs`. A member that differs by host is
   in the slice's host file (`NativeComponents/NativeDropDown/NativeDropDownHtml.Net10.cs` holds the drop-down's `Items`,

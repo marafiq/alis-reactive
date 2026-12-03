@@ -1370,9 +1370,9 @@ These assignments follow the action bodies in [Request.tla](spec/RequestsAndResp
 
 1. **Building one list from separate sources.** MI.24 needs a packet containing saved admission documents and generated arrival pages; there is no public list-construction door for an arbitrary collection of sources, as the supplied skill states at line122; the nearest doors are `Object`, `Select` and `Set`, so E36 assembles the typed packet list on the server.
 
-2. **Binding one input to a whole domain object or dictionary.** MI.11 and MI.14 need complex review values; whole-object input binding is expressly refused at this HEAD, with `PartialFor`, one input per member, or JSON `Set` as the stated alternatives; these features use the alternatives rather than inventing a compound input binding. The restriction is recorded in [the owner’s decision](spec/CLAUDE.md:1905).
+2. **Binding one input to a whole domain object or dictionary.** MI.11 and MI.14 need complex review values; whole-object input binding is expressly refused at this HEAD, with `PartialFor`, one input per member, or JSON `Set` as the stated alternatives; these features use the alternatives rather than inventing a compound input binding. The restriction is recorded in [the owner’s decision](spec/InputsAndIds/decisions.md).
 
-3. **Reading a sent JSON member through `Response.Request`.** MI.16 needs to identify the saved submission; that door refuses JSON-body member reads at render, so the receipt returns its authoritative version and reference, while `Response.Request.Read` reads the sent Referral query only. This follows [the recorded decision](spec/CLAUDE.md:1858).
+3. **Reading a sent JSON member through `Response.Request`.** MI.16 needs to identify the saved submission; that door refuses JSON-body member reads at render, so the receipt returns its authoritative version and reference, while `Response.Request.Read` reads the sent Referral query only. This follows [the recorded decision](spec/RequestsAndResponses/decisions.md).
 
 4. **A shipped Native file-picker helper.** MI.22 and MI.23 need live file metadata and explicit file sources; Native PublicAPI has no file-picker helper, while the core supplies `BrowserFile`, live-object declarations, native vendor lookup and multipart/file bodies; the app declares `AdmissionFileInput` and its iterable file list on that public surface.
 

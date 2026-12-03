@@ -1608,7 +1608,7 @@ def matrix_promise_problems():
                 continue
             if own is not None and cell not in own:
                 problems += [f"spec/Reference/{name} {cell} holds a promise that re-proves a cell ConformanceComponent runs, "
-                             "where MultiSelect tests only its own (spec/CLAUDE.md, 2026-11-10)"] if "promise" in entry else []
+                             "where MultiSelect tests only its own (spec/Reference/decisions.md, 2026-11-10)"] if "promise" in entry else []
                 continue
             runs += 1
             promise = entry.get("promise")
@@ -2472,11 +2472,11 @@ TABLE_RULE = re.compile(r"^\|[-|: ]+\|$")
 PACKAGE_COUNT = re.compile(r"\*\*(\w+) packages, one version\.\*\*")
 PACKED_COUNT = re.compile(r"the (\w+) packages packed")
 COUNT_WORDS = {"four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
-PACKAGE_RETIRED = {"Alis.Reactive.FluentValidator": ("CLAUDE.md", "if not needed remove it that is better")}
+PACKAGE_RETIRED = {"Alis.Reactive.FluentValidator": ("decisions.md", "if not needed remove it that is better")}
 PACKAGE_ADDED = {"Alis.Reactive.OpenTelemetry": ("Tracing/module.md", "The default: the package `Alis.Reactive.OpenTelemetry`")}
 DECIDED_REFERENCES = {
-    "System.Text.Json": ("CLAUDE.md", "set beside System.Text.Json's 10.0.12"),
-    "Microsoft.Extensions.DependencyInjection.Abstractions": ("CLAUDE.md", "the DI abstractions take one exact version per target framework"),
+    "System.Text.Json": ("decisions.md", "set beside System.Text.Json's 10.0.12"),
+    "Microsoft.Extensions.DependencyInjection.Abstractions": ("decisions.md", "the DI abstractions take one exact version per target framework"),
     "System.Diagnostics.DiagnosticSource": ("Core/DESIGN.md", "`System.Diagnostics.DiagnosticSource` package, pinned to one version"),
 }
 PINNED_PACKAGE = re.compile(r"(@?[A-Za-z][\w.\-/]*) \[?(\d+\.\d+\.\d+)\]?")
@@ -3499,15 +3499,32 @@ def report(outcomes, step, brief):
         failing = [check_id for check_id, _, _ in CHECKS if not outcomes[check_id]["pass"]]
         lines = lines[:3] + [f"failing: {', '.join(failing) or 'none'}"]
         lines += [f"  {check_id}: {outcomes[check_id]['detail']}" for check_id in step["failing"]]
-        lines += ["standing decisions, spec/CLAUDE.md:"] + standing_decisions()
+        lines += ["standing decisions, each file spec/CLAUDE.md names:"] + standing_decisions()
         lines += ["the vision, root CLAUDE.md:"] + root_vision()
     print("\n".join(lines))
 
 
+DECISIONS_FILE = re.compile(r"`([\w./-]*decisions\.md)`")
+
+
+def decision_files():
+    return list(dict.fromkeys(DECISIONS_FILE.findall((SPEC / "CLAUDE.md").read_text())))
+
+
 def standing_decisions():
-    text = (SPEC / "CLAUDE.md").read_text()
-    section = text.split("## Standing decisions", 1)[1].split("\n## ", 1)[0]
-    return [line for line in section.strip().splitlines() if line.strip()]
+    return [line for name in decision_files()
+            for line in [f"{name}:"] + [line for line in (REPO / name).read_text().splitlines() if line[:1] in ("-", " ")]]
+
+
+def latest_owner_decisions():
+    dated = [(name, number, found.group(1)) for name in decision_files()
+             for number, line in enumerate((REPO / name).read_text().splitlines(), 1) for found in [OWNER_LINE.match(line)] if found]
+    latest = max((date for _, _, date in dated), default="")
+    places = {}
+    for name, number, date in dated:
+        if date == latest:
+            places.setdefault(name, []).append(str(number))
+    return latest, "; ".join(f"{name} lines {', '.join(numbers)}" for name, numbers in places.items())
 
 
 def root_vision():
@@ -3524,9 +3541,7 @@ def orient():
     read_at = state.get("read_at_head", "")[:9]
     behind = git("rev-list", "--count", f"{read_at}..HEAD") if read_at else "every"
     failing = [name for name, outcome in state.get("checks", {}).items() if not outcome.get("pass")]
-    dated = [(number, found.group(1)) for number, found in
-             ((number, OWNER_LINE.match(line)) for number, line in enumerate((SPEC / "CLAUDE.md").read_text().splitlines(), 1)) if found]
-    latest = max((date for _, date in dated), default="")
+    latest, places = latest_owner_decisions()
     step = state.get("step", {})
     print("\n".join([
         f"orient: {git('rev-parse', '--abbrev-ref', 'HEAD')} at {head}; origin/{SPEC_BRANCH} at {remote or 'none'}"
@@ -3534,7 +3549,7 @@ def orient():
         "uncommitted: " + (", ".join(changed[:12]) or "none"),
         f"last committed STATE: read at {read_at or 'no commit'}, {behind} commits behind HEAD, {state.get('passed', 0)} of "
         f"{state.get('total', 0)} pass, failing {', '.join(failing) or 'none'}, step {step.get('number', '?')} {step.get('name', '')}",
-        f"owner decisions dated {latest}: spec/CLAUDE.md lines {', '.join(str(number) for number, date in dated if date == latest)}",
+        f"owner decisions dated {latest}: {places}",
         subprocess.run([sys.executable, str(REPO / "scripts" / "state.py")], capture_output=True, text=True, check=True).stdout.rstrip("\n"),
         "mistakes, by kind, with what stops it (spec/MISTAKES.md):",
         *[f"- {row.group(1).strip()}: {row.group(2).strip()}" for row in

@@ -1,6 +1,6 @@
 # The rewrite
 
-What the rewrite builds and the order it builds it in. The decisions behind each line are in `spec/CLAUDE.md`; the
+What the rewrite builds and the order it builds it in. The decisions behind each line are in the files `spec/CLAUDE.md` names; the
 meanings are in `spec/Core/DESIGN.md` and each module's folder. Two designs fed this file, one for finding a feature
 in the fewest hops and one for the fastest honest feedback loop; where they disagreed, the choice and its reason are
 in the line.
@@ -42,7 +42,7 @@ name in every tree (2.2). Section 2.1 is this tree in full.
   AlisReactive.Fusion and AlisReactive.OpenTelemetry, the trace sink a page registers (N20.2), ship code;
   AlisReactive.DesignSystem and AlisReactive.NativeTagHelpers ship empty, so their ids stay, and nothing in the tree is
   kept for them. Main's AlisReactive.FluentValidator is not packed: the core's validation carries its doors (M8.F1;
-  spec/CLAUDE.md, 2026-11-10).
+  spec/decisions.md, 2026-11-10).
 - **One app proves the framework.** The care home conformance app (`spec/Reference/app.json`): care screens a care
   home's staff use, the component bench with the conformance library's declarations, and the refusal routes, run
   under the hosts app.json declares. Every browser test runs on one of its screens. No core test loads Syncfusion.
@@ -57,7 +57,7 @@ one.
 
 | Kind | What it is | It proves | It prevents | Its standard | Its command | When |
 |---|---|---|---|---|---|---|
-| TLA+ | the specs of `spec/<Module>/*.tla` under TLC, each with the mutant configurations that must fail (2.6) | the design: every ordering of the async lanes keeps its invariants | an ordering decided in code, and a browser test that provokes a race by timing | `spec/CLAUDE.md`: an invariant that restates its action proves nothing, and each one is a named browser test | `python3 spec/tools/check.py --check tlc` | before a lane's tests are written, and on every changed spec |
+| TLA+ | the specs of `spec/<Module>/*.tla` under TLC, each with the mutant configurations that must fail (2.6) | the design: every ordering of the async lanes keeps its invariants | an ordering decided in code, and a browser test that provokes a race by timing | `spec/tools/decisions.md`: an invariant that restates its action proves nothing, and each one is a named browser test | `python3 spec/tools/check.py --check tlc` | before a lane's tests are written, and on every changed spec |
 | The compiler | the types of the public surface and the ALIS analyzers (`Alis.Reactive.Analyzers`) | that a view, a validator or a declaration cannot write the mistake | a defect that reaches a browser though the source states it | `.claude/rules/analyzers.md`, a refused and an accepted case a rule | `dotnet test tests/Alis.Reactive.AnalyzerTests`; `python3 spec/tools/check.py --check fluent` compiles `spec/api`, the surface and its refused sentences | every build; a rule lands with the module whose line it enforces |
 | The runtime's compiler and lint | TypeScript at every strictness option and the lint of 2.7 | that the runtime invents no behavior the plan does not carry | a default for plan data, a floating promise, a switch that misses a kind | `Alis.Reactive.Assets/CLAUDE.md`, a refused and an accepted file a rule | `npx tsc -b Alis.Reactive.Assets`; `npx eslint Alis.Reactive.Assets --max-warnings 0` | every commit |
 | Module tests | a core module's pure tests of its public surface, each half alone against the schema: in C#, a sentence written through public doors, the nodes it renders compared with literal nodes written from `spec/Core/schema.md` and read against `plan.schema.json`, and a validator's server verdict; in TypeScript, what a runtime module's index exports, run in node with no DOM | that a module's half writes, or executes, the schema's nodes as the spec states them | a half that drifts from the schema before a page shows it; it proves no behavior in a browser | the project's own rule file: the public surface alone, no internal exposed, no recorded snapshot | `dotnet test tests/Alis.Reactive.ModuleTests`; `npx vitest run` | in the module's own unit, with its code |
@@ -85,7 +85,7 @@ how a unit collects those lines.
 | How work is handed to an agent or Codex, and how it is read and landed | `.claude/skills/delegate/SKILL.md` |
 | The standard of one kind of file | its file under `.claude/rules` |
 | The standard, the command and the refusals of one project | that project's own CLAUDE.md |
-| The owner's decisions, in the owner's words | `spec/CLAUDE.md`; verbatim in `spec/NOTES.md` |
+| The owner's decisions, in the owner's words | the decisions file of each module and topic, which `spec/CLAUDE.md` names; verbatim in `spec/NOTES.md` |
 | Each kind of mistake and what stops it | `spec/MISTAKES.md` |
 | A module's doors, features, defects and tests | `spec/<Module>/module.md` and `features.json` |
 
@@ -198,12 +198,12 @@ tests/
                                               and its packages.lock.json and CLAUDE.md; LintCases holds the lint's refused and
                                               accepted files; RefusedCaseAttribute and AcceptedCaseAttribute are
                                               its two case marks, and WrittenFolder holds the files a case writes
-spec/                                         the design source: BRIEF.md, REWRITE.md (this file), CLAUDE.md,
+spec/                                         the design source: BRIEF.md, REWRITE.md (this file), CLAUDE.md, decisions.md,
                                               NOTES.md, MISTAKES.md, STATE.json, history.tsv, Core/, Fluent/, api/, inventory/,
                                               plants/, probes/, Reference/, tools/, one folder per module
 ```
 
-Beside the tree the repository keeps `.claude/settings.json`, `.claude/hooks/protect-generated.mjs`, `.claude/hooks/refuse-known-traps.mjs`,
+Beside the tree the repository keeps `.claude/settings.json`, `.claude/decisions.md`, `.claude/hooks/protect-generated.mjs`, `.claude/hooks/refuse-known-traps.mjs`,
 `.claude/rules/analyzers.md`, `.claude/rules/csharp.md`, `.claude/rules/docs.md`, `.claude/rules/tests.md`,
 `.claude/rules/views.md`, `.claude/rules/process.md`,
 `.claude/skills/onboard-component`, `.claude/skills/prove-behavior`, `.claude/skills/build-a-screen`, `.claude/skills/delegate`, `.claude/agents/builder.md`,
@@ -360,7 +360,7 @@ exemption (M20.N1); U3 writes the core's 16 rows with their folders.
   every test is written, of a project that leaves a test of the spec unwritten (2.10). The harness releases a gate
   only through the held gate its wait returns, and its teardown fails a gate still parked. The check reads no
   view. A clause that held a view's module namespaces to its test's feature and parts stood here and is left out
-  (the lead, 2026-11-12, `spec/CLAUDE.md`): every view that opens a plan names the two namespaces that hold every
+  (the lead, 2026-11-12, `spec/tools/decisions.md`): every view that opens a plan names the two namespaces that hold every
   module's doors (2.2's P2 and P3), and app.json names no view for a test. A test landed before a door its page
   calls fails its unit's run, and its placement then lists the part that needs it.
 - **Hosts.** A fixture takes its hosts from its placement (`TestFixtureSource`), each host an NUnit category. Each net10
@@ -907,7 +907,7 @@ is never the reason.
   `build/AlisReactiveAssets.targets`, which each package's own build target and static web assets replace (section 2.9,
   U22); `Alis.Reactive.Assets/components/`, whose code moves into its package; Tailwind, and jsdom as a test's
   browser, which the node probes alone still load.
-- Main's packages.config layout, by the owner's word on main (spec/CLAUDE.md, 2026-11-10). Main's build target reads a
+- Main's packages.config layout, by the owner's word on main (spec/decisions.md, 2026-11-10). Main's build target reads a
   version from a packages.config folder too (`build/AlisReactiveAssets.targets:41-50` at 7b9e987cc), a path main never
   ran: its own MVC 5 app restores by PackageReference "so NuGet resolves transitive deps"
   (`examples/net48-mvc-smoke/Net48MvcSmoke.csproj:29-31` at 7b9e987cc), and `RC1_RELEASE_READINESS.md:170-171` at
@@ -918,7 +918,7 @@ is never the reason.
 - Main's `Alis.Reactive.FluentValidator`, its line in the pack script and its id in the publish workflow's expected
   list, which the merge of main brings in; M8.F1 holds its doors' verdicts.
 - The sandbox's worked example in the docs rule file: the cut removes it, and U18 writes the conformance app's.
-- The docs site, by the owner's answer (spec/CLAUDE.md, 2026-11-10): `docs-site/`, the workflow that deploys it,
+- The docs site, by the owner's answer (spec/decisions.md, 2026-11-10): `docs-site/`, the workflow that deploys it,
   `.github/workflows/deploy-docs.yml`, and the generator of its API page, `tools/ApiDocGenerator`. The docs are README.md,
   packed as every package's readme, and the XML docs on the shipped surface.
 - Main's working notes and another editor's rules, readable at 7b9e987cc: `docs/` (process notes, decision records and
@@ -992,7 +992,7 @@ before the code it needs and failing then, and failing again on its planted defe
 written from the schema's lines; the specs its module owns are green under TLC with each mutant failing; and its
 analyzer cases pass. The commit names each run and its result line.
 
-The order is the owner's of 2026-11-11 (spec/CLAUDE.md): outside in, then one module a unit in the slice table's
+The order is the owner's of 2026-11-11 (spec/decisions.md): outside in, then one module a unit in the slice table's
 order. U3 lands the seam and the surface whole: the schema's nodes and the generated contract, every door of the
 public surface as a signature, the runtime's dispatch with a case for every kind, every screen's view, and every
 browser test, written from its promise and failing. In the same unit it makes one thin path real, a plan that
@@ -1185,7 +1185,7 @@ twenty the record-contacts and handover screens hold (M21.N3, M21.N4, M21.N7, M2
 M21.N29, M21.N37, M21.N41, M21.N44, M21.N46 to M21.N49 and M21.N52), and so are the seventeen the handover, bed-board
 and fusion-layout screens hold (M21.N6, M21.N9, M21.N11, M21.N12, M21.N14, M21.N21, M21.N30, M21.N32 to M21.N35, M21.N38
 to M21.N40, M21.N43, M21.N50 and M21.N51), and so is FusionGrid (M21.N23), save a column's rules from a validator and a
-filter predicate's value, each a gap `spec/CLAUDE.md` names. Module 22's three template types are declared in
+filter predicate's value, each a gap `spec/FusionComponents/decisions.md` names. Module 22's three template types are declared in
 `FusionTemplates` (M22.N1 to M22.N4). Module 25's slices are declared in `NativeAppLevelObjects` (M25.N1 to M25.N5,
 M25.N7): NativeDrawer, NativeConfirm, the row actions and the render helpers of the loader, the toast and the reconnect
 offer, the reconnect offer's net10's alone; the busy, notice and reconnect contracts those three fulfil give a view no
@@ -1356,7 +1356,7 @@ Features: M12.F1, M12.F2
 The conformance library's declarations land here with the doors that reach them; the bench's cells run from here on.
 ALIS009's reach to a component declaration and a render helper in a compilation with no slice table (M20.D1, M20.D7)
 lands here with its cases, since it reads the types this unit and U12 land.
-README.md and the onboarding skill teach a component's slice as the app's standard (spec/CLAUDE.md, 2026-11-06).
+README.md and the onboarding skill teach a component's slice as the app's standard (spec/decisions.md, 2026-11-06).
 
 ### U14. Plugins
 Features: M13.F1, M13.F2

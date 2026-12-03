@@ -18,7 +18,7 @@ names before the first edit. A brief that lacks a part is returned to the lead b
 Print the head of your worktree with `git rev-parse --short=9 HEAD` and stop if it is not your brief's base SHA. Read
 these whole, before anything else:
 
-- root `CLAUDE.md`, and `spec/CLAUDE.md`'s owner decisions, the latest first;
+- root `CLAUDE.md`, `spec/CLAUDE.md`, and each decisions file your brief's "Rules" name, the latest first;
 - the kinds table of `spec/MISTAKES.md`, so your work repeats no kind met before;
 - `.claude/rules/views.md` and `tests/Alis.Reactive.Conformance.App/CLAUDE.md`, for every page;
 - `.claude/rules/tests.md`, `tests/Alis.Reactive.Conformance.PlaywrightTests/CLAUDE.md` and

@@ -119,7 +119,7 @@ An entry is one line of the notes block: its date, kind, home, follow-up and the
 |---|---|---|
 | quality rule | the rule file of its kind of file under `.claude/rules/`, or the project's own `CLAUDE.md`; and a tool on its rung, with its row in root `CLAUDE.md`'s table of what is forbidden | a unit |
 | process rule | a row of this file | a unit |
-| decision | the decisions of its module, in `spec/CLAUDE.md` until they are split by module | a unit |
+| decision | the decisions file of its module, or of its topic where no module owns it, as `spec/CLAUDE.md` names it | a unit |
 | direction | the queue of `HANDOFF.md` | queue |
 | correction | the fix where it is found, and a row of `spec/MISTAKES.md` for a kind no row names | a unit, or answered |
 | question | the reply | answered |

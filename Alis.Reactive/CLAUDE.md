@@ -29,7 +29,7 @@ uses only the rows before its own. `spec/REWRITE.md` section 2.3 says why each r
   a use of `System.Reflection`, `Activator`, a type found by its name, a compiled expression and a regular
   expression. A read of a type's identity is the owner's, listed by file and member in
   `tests/Alis.Reactive.ArchitectureTests/WhenTheCoreIsCompiled.cs`, which fails on any other and on an entry the
-  core no longer reads; a read enters that list with the owner's yes (`spec/CLAUDE.md`). The ban reads uses, so a
+  core no longer reads; a read enters that list with the owner's yes (`spec/TypeKnowledge/decisions.md`). The ban reads uses, so a
   reflection type named in a declaration is the list's to refuse. The list reads the files the net10 host
   compiles; a file of the net48 host alone is read from U4 on, by N18.1's analyzer in each host's build.
 - A module's two halves are written against the schema (`spec/Core/schema.md`): this folder writes the nodes, and

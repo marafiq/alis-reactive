@@ -22,7 +22,7 @@ brief names, with `git show <sha>:<path>` and `git grep <pattern> <sha>`, since 
 read. Read these whole, before anything else:
 
 - root `CLAUDE.md`: what governs what, the rungs a defect is held on, the doors, and the loop;
-- `spec/CLAUDE.md`'s owner decisions, the latest first;
+- `spec/CLAUDE.md`, and each decisions file your brief's "Rules" name, the latest first;
 - the kinds table of `spec/MISTAKES.md`, so your design repeats no kind met before;
 - for each kind of file your design reads, writes or proposes, its rule file and its project's own `CLAUDE.md`:
   - a view: `.claude/rules/views.md` and `tests/Alis.Reactive.Conformance.App/CLAUDE.md`;
