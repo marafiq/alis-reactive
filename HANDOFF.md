@@ -1,45 +1,45 @@
 # Handoff
 
-Written at `date`: Fri Dec  4 06:06:10 EST 2026
+Written at `date`: Fri Dec  4 06:21:30 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
-note: open: 57, each in the notes block below
-unit: landed (137): OnboardIR, DataManagerLeaves, BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DecisionsByModule, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FilesUnderLimits, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NoClosedSet, NpmAudit, OnboardBatch1, OnboardBatch2, OnboardBatch3, OnboardBatch4, OnboardBatch5, OnboardingDecisions, OnboardSlices, OnboardingForms, OnboardingJudge, OnboardMethodNulls, OnboardOwners, OnboardProbe, OnboardingRaise, OnboardTool, OnboardingTools, EventTrusted, OnboardUnion, OnboardUploader, OneDoor, Operators, PathsLastLine, QueueReach, RefreshOverlapHeld, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridRulesInTheBrowser, GridScreenModules, FusionGridSmartPaste, GridSupported, OnboardFromFreshCheckout, SmartPasteMvc5Out, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SkillChildModel, SkillModelInstance, SkillLicenseNotice, SkillStable, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
+note: open: 56, each in the notes block below
+unit: landed (138): OnboardIR, DataManagerLeaves, BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DecisionsByModule, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FilesUnderLimits, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NoClosedSet, NpmAudit, OnboardBatch1, OnboardBatch2, OnboardBatch3, OnboardBatch4, OnboardBatch5, OnboardingDecisions, OnboardSlices, OnboardingForms, OnboardingJudge, OnboardMethodNulls, OnboardOwners, OnboardProbe, OnboardingRaise, OnboardTool, OnboardingTools, EventTrusted, OnboardUnion, OnboardUploader, OneDoor, Operators, PathsLastLine, QueueReach, RefreshOverlapHeld, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GapsFile, GridBedsRule, GridRulesInTheBrowser, GridScreenModules, FusionGridSmartPaste, GridSupported, OnboardFromFreshCheckout, SmartPasteMvc5Out, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SkillChildModel, SkillModelInstance, SkillLicenseNotice, SkillStable, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
 unit: unbriefed (23): SlicesViews, SlicesInputs, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
 unit: returned (6): FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
 unit: ready (4): FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-lane: pushing at be6cdc839 on feature/rewrite
+lane: pushing at 9fc950a1c on feature/rewrite
   leaves by: the last line `scripts/push.sh` prints
   exit line: "remote equals HEAD"
   goes to: lane: pushed
-ci: unread at be6cdc839
+ci: unread at 9fc950a1c
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: be6cdc839 Restore before onboarding, and prove the onboarding tool from a fresh checkout in the gate
-- Full check: spec check at be6cdc839: 40 of 40 checks pass
+- HEAD: 9fc950a1c Keep the gaps named and not built in spec/gaps.md: the owner's decision of 2026-12-04
+- Full check: spec check at 9fc950a1c: 40 of 40 checks pass
 - .work/last-run.txt: 20261204-053914-68879 be6cdc839
 
 ## Landed since the commit before the last spec: STATE commit
-be6cdc839 Restore before onboarding, and prove the onboarding tool from a fresh checkout in the gate
-a1963567a spec: STATE and handoff at b3944fc48
+9fc950a1c Keep the gaps named and not built in spec/gaps.md: the owner's decision of 2026-12-04
+e5e5e4f18 spec: STATE and handoff at be6cdc839
 
 ## Open
 open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
 Each, by file and line: `python3 scripts/open.py`.
 
 ## The owner's latest decisions
+spec/decisions.md:7: - The owner, 2026-12-04 (verbatim in `spec/NOTES.md`): the gaps the lead names and has not built or proved are kept
 spec/FusionComponents/decisions.md:7: - The owner, 2026-12-04 (verbatim in `spec/NOTES.md`), correcting the lead: the onboarding tool is stable only when a
 spec/FusionComponents/decisions.md:12: - The owner, 2026-12-04 (verbatim in `spec/NOTES.md`): Smart Paste's antiforgery token on MVC 5 takes no browser
 
 ## The owner's notes that are open: date | kind | home | follow-up | the owner's words
 <!-- notes -->
-- 2026-12-04 | decision | spec/decisions.md: the gaps named, not built, are kept in spec/gaps.md, which REWRITE.md section 1.3 names | GapsFile | "lets note as gaps.md"
 - 2026-12-02 | decision | spec/FusionComponents/decisions.md: the onboarding engine is TypeScript checked by tsc, and an analyzer unit for value types, Argument doors and probe-only members follows the tool | the onboarding tool units, then the analyzer unit | "what produces better ourcomes choose that"
 - 2026-12-02 | quality rule | Alis.Reactive.Fusion/Onboarding, a regular expression is an exception on a list a test holds, and no helper: each function in the module whose one job uses it | the onboarding tool units | "i would encourage one qualty rules, use of regular expression is an exception, never use helper like things. it just means u do not understand what you doing"
 - 2026-12-02 | quality rule | Alis.Reactive.Fusion/Onboarding, compiler-level code: one responsibility per module, an intermediate representation between deciding and emitting, judged by a Fable designer before it is built | the onboarding tool units | "its implementing modular concept, and S in solid where things are well designed, this is the highest level of risk to mitigate for framework success, so treat it such. consule with fable judge, once you have exact implemenation sketchd out not in theory"
@@ -121,22 +121,19 @@ and selected Native slices from `feature/rewrite`; worktrees are kept.
 
 ### Fusion onboarding
 
-Every slice is generated by its slice script and `onboard-all.ts`: "51 of 51 slices onboarded, 0 without a slice
-script, 0 refused", a second run changing no file. A slice changes by its script and the tool, never by hand (the
-owner, 2026-12-02). The gaps 1f261afcd named keep the tool's verdicts (the owner, 2026-12-03: "ok follow what fusion code tells you"):
-Position's X and Y stay a string and a number, keyConfigs' keys a string (EJ2's one list of them, defaultKeyConfigs, is
-protected), and ModuleDeclaration's args no door.
+Every slice is generated by its slice script over the onboarding tool. The tool is stable only from a fresh checkout:
+`scripts/onboard-fresh.sh` printed "a fresh checkout at 2db74a093 onboards every slice twice and changes no file." in
+the gate of be6cdc839, which made a run restore before it writes (the owner's correction, 2026-12-04). A slice changes
+by its script and the tool, never by hand (the owner, 2026-12-02). The tool's open items are `spec/gaps.md`, 4 to 7.
 
 ### Open, in order
 
-1. scripts/land-unit.sh copies a unit's paths over itself while bash runs it, so a unit that changes it breaks its own
-   land (the lead's mistake, 2026-12-03: PathsLastLine's first land ended "unexpected EOF"); until it runs from a copy
-   of its own, such a unit lands by `bash .work/land-unit-copy.sh`, a copy of the script made before the land.
-2. Gaps named, not built: an object held as a dictionary's value in a JSON body on MVC 5; `Console` false has no
-   browser promise; the fresh MVC 5 app's net48 consumer fixture fails on this Mac for "-tl:off" (CI's Windows job
-   runs it); the net48 `OpenTelemetryExporter` belongs to U7's open pieces, out of 1.0.
-3. Two move-in tests failed at a 740 ms click into the move-in page in three of the four full runs of GridRulesInTheBrowser's
-   land on 2026-12-03: M9.X120 once and M9.X265 twice. Each passed alone and in its fixture, the base d06f25451 passed
-   its one full run, and the runs' durations matched the base's; the fourth run landed with 1167 of 1167. The cause is
-   not read yet.
+1. CI at a1963567a failed its hosts job on M9.X265's click into the move-in page, "Timeout 740ms exceeded". The cause
+   read is `spec/gaps.md`'s 8: the measured waits predate the move-in pages. It closes with
+   `scripts/playwright.sh --measure` over the core and Fusion selections, twenty green runs each, on a quiet machine.
+2. scripts/land-unit.sh copies a unit's paths over itself while bash runs it, so a unit that changes it breaks its own
+   land (the lead's mistake, 2026-12-03); until it runs from a copy of its own, such a unit lands by
+   `bash .work/land-unit-copy.sh`, a copy of the script made before the land.
+3. The gaps named and not built or proved: `spec/gaps.md`.
+
 <!-- /next -->
