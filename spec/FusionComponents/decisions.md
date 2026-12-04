@@ -4,6 +4,11 @@ Module 21 of `spec/CLAUDE.md`, which names every decisions file. A new entry is 
 2026-12-02 or before stands word for word as `spec/CLAUDE.md` held it at 261fe87bc, in the order it had there; where
 one says "above", "below", "here", "this file" or "this section", it means that file as it stood then.
 
+- The owner, 2026-12-04 (verbatim in `spec/NOTES.md`), correcting the lead: the onboarding tool is stable only when a
+  fresh checkout onboards every slice. `scripts/onboard-fresh.sh` runs `Alis.Reactive.Fusion/Onboarding/onboard-all.ts`
+  twice in a new worktree that holds the toolchain and the npm lock alone, and ends on its last line only when both
+  runs print 51 of 51 and neither changes a file. A run restores `Alis.Reactive.Fusion` from its lock before it
+  probes or writes, and the gate runs the script for any change to the tool or to a slice script.
 - The owner, 2026-12-04 (verbatim in `spec/NOTES.md`): Smart Paste's antiforgery token on MVC 5 takes no browser
   test, so M21.X803's second promise, the net48 intake page, leaves with its placement. Its first promise and its
   test prove the token on net10.

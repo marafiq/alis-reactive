@@ -113,3 +113,4 @@ when a line here and a test there differ. The lines under the last heading are h
 - The probe refuses a stated literal EJ2's table lacks, and a stated return that answers no member on any page it opens or a member its type does not hold.
 - A member in `takesNull` is declared nullable only when the probe saw EJ2 keep the null it wrote.
 - The probe calls each of those methods with no argument on its first page, which holds no listener, before it writes a null there, and on each shared page before its gestures and after each one; a call that throws answers nothing.
+- A run restores `Alis.Reactive.Fusion` from its lock before it probes or writes a file, so a fresh checkout onboards as a built one does: `scripts/onboard-fresh.sh`.

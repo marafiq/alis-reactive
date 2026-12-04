@@ -18,12 +18,18 @@ hand. EJ2's DataManager gets no door on any component (the owner, 2026-12-01).
 node Alis.Reactive.Fusion/FusionComponents/FusionRating/FusionRating.onboard.ts
 node Alis.Reactive.Fusion/Onboarding/onboard-all.ts
 node Alis.Reactive.Fusion/Onboarding/onboard-all.ts --from-records
+scripts/onboard-fresh.sh
 ```
 
 The first onboards one slice, the second every slice, and the third generates every slice from the records committed,
 without the probe. Each run ends on "N of 51 slices onboarded, M without a slice script, K refused" and exits 1 while K
 is above 0. A new Syncfusion version is pinned by `scripts/pin-syncfusion.mjs` and taken by `onboard-all.ts`: every
 slice regenerates and the app moves to its doors, with no previous version kept (the owner, 2026-12-02).
+
+A run restores `Alis.Reactive.Fusion` from its lock before it probes or writes, so a fresh checkout needs the toolchain
+and the npm lock alone: it sources `scripts/toolchain-env.sh` and runs npm ci. The fourth command is the tool's proof: in a
+fresh checkout it runs `onboard-all.ts` twice and ends on its last line only when both print 51 of 51 and neither
+changes a file. The gate runs it for any change to the tool or to a slice script (the owner, 2026-12-04).
 
 ## What does a slice hold?
 

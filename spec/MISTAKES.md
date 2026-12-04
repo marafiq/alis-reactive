@@ -12,7 +12,7 @@ before it runs. The counted rows are in git at 8f12a2fb3.
 | A rule or a tool's list not applied before the change | the rule that governs a change, opened before it; `scripts/land-unit.sh`, `scripts/gate.sh` and the test rules TEST001 to TEST013 |
 | A number, a proof line or an absence not read from its run | the run's own result line, read when it printed; `scripts/plant-defect.sh` |
 | A shell command or a script wrong in its own terms | `.claude/hooks/refuse-known-traps.mjs` and the deny rules of `.claude/settings.json` |
-| Said to the owner in a way that blurs what holds | what ran, by its line, apart from what was assumed and what did not run |
+| Said to the owner in a way that blurs what holds | what ran, by its line, apart from what was assumed and what did not run; a tool called stable only from a fresh checkout, `scripts/onboard-fresh.sh` in the gate |
 | A costly agent run before its environment ran the brief's commands | a low-effort probe of those commands first (`.claude/skills/delegate/SKILL.md`) |
 | A fault in an agent's work that its brief gave no instruction for | the brief names the instruction; a fault it did not name is the lead's |
 | The toolchain kept where the system deletes it | `scripts/toolchain-env.sh` and `scripts/doctor.sh` |

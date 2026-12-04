@@ -4,8 +4,9 @@ The tool onboards each Fusion slice from its slice script: it probes EJ2 in Chro
 and coverage from EJ2's types and the probe's record, and refuses what the analyzers or the build refuse.
 `.claude/skills/onboard-component/SKILL.md` says how to use it; this file says how it is written.
 
-The tool is stable when `onboard-all.ts` prints "51 of 51 slices onboarded, 0 without a slice script, 0 refused" and
-a second run changes no file (the owner's correction, 2026-12-02).
+The tool is stable when `scripts/onboard-fresh.sh` ends on its last line: in a fresh checkout, `onboard-all.ts` prints
+"51 of 51 slices onboarded, 0 without a slice script, 0 refused" twice and neither run changes a file (the owner's
+corrections, 2026-12-02 and 2026-12-04). A run restores the project from its lock before it probes or writes.
 
 ## How is it written?
 
@@ -56,7 +57,7 @@ a second run changes no file (the owner's correction, 2026-12-02).
 | `declaration-file.ts` | write a slice's declaration and coverage |
 | `unenforced.ts` | take a slice off the unenforced list of `Alis.Reactive.Fusion/.editorconfig` |
 | `publicapi.ts` | write the slices' public API lines on both hosts |
-| `build.ts` | build `Alis.Reactive.Fusion` |
+| `build.ts` | restore `Alis.Reactive.Fusion` from its lock, and build it |
 | `report.ts` | place build errors on slices, the lines a run prints and its exit code |
 | `generate.test.ts` | each rule of `invariants.md`, as a test of that name |
 | `slices.test.ts` | each slice's committed declaration and coverage, and the names in every slice's model |

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { buildFusion } from "./build.ts";
+import { buildFusion, restoreFusion } from "./build.ts";
 import { contractTable } from "./contract.ts";
 import { writeDeclaration } from "./declaration-file.ts";
 import { coverage, declaration } from "./emit.ts";
@@ -51,6 +51,7 @@ async function outcomesOf(scripts: readonly Script[], mode: Mode): Promise<Place
   const loaded = scripts.map(({ script, facts }) => sliceOf(script, facts));
   const slices = loaded.filter((entry) => entry.kind === "slice");
   if (slices.length === 0) return { outcomes: loaded.filter((entry) => entry.kind === "refused"), unplaced: [] };
+  restoreFusion();
   const model = contractTable();
   const outcomes: Outcome[] = [];
   for (const entry of loaded) outcomes.push(entry.kind === "slice" ? await onboardSlice(entry, mode, model) : entry);

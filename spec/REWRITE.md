@@ -117,7 +117,7 @@ HANDOFF.md                            the generated state, landed work, open wor
 .github/                              the toolchain action, Dependabot, the release notes and section 2.8's workflows
 scripts/                              section 2.7's scripts
 scripts/toolchain-env.sh              the sourced toolchain environment from ALIS_TOOLCHAIN or the home folder
-scripts/gate.sh                       the staged unit's checks, refusing main; for a unit of Markdown alone, the tests and checks that read Markdown and the state script
+scripts/gate.sh                       the staged unit's checks, refusing main; for a unit of Markdown alone, the tests and checks that read Markdown and the state script; for a change to the onboarding tool or a slice script, scripts/onboard-fresh.sh over the staged tree
 scripts/land.sh                       pause TLC, gate, run every browser test, compare regressions, stamp and commit, resume TLC; a unit of Markdown alone takes the gate's Markdown path and no browser run
 scripts/land-unit.sh                  merge a worktree's landing folders, apply their spec edits, refuse a kind of mistake grown while its holder stood, and land one commit
 scripts/full-check.sh                 the full spec check at HEAD, its log under .work/logs/
@@ -129,6 +129,7 @@ scripts/open.py                       list unwritten promises, runtime cases not
 scripts/handoff.py                    generate HANDOFF.md from facts, preserving the lead's next queue
 scripts/state.py                      print the process's state machine: each note, unit, the lane, CI and each file
 scripts/ci.py                         read the remote jobs; --require-proof gates the rewrite merge on CI proof at that exact head
+scripts/onboard-fresh.sh              onboard every Fusion slice twice in a fresh checkout of a commit, refusing a refused slice or a changed file
 
 Alis.Reactive/                        net48;net10.0, PackageId AlisReactive, AlisSliceTree on
   SliceTree.txt BannedSymbols.txt PublicAPI/net48/ PublicAPI/net10.0/
