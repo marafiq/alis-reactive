@@ -1154,9 +1154,10 @@ column's rules from the app's validator, whose door waits on the core door U17 n
 clipboard, which the harness grants no page, and the first of them the antiforgery startup call besides. Five more
 read a request culture, which section 2.5 now serves: X3.5, X3.6, X3.8 and M18.X1's second stand among the care pages,
 each test red, and X6.27 waits on a host whose globalization is invariant, which the harness does not hold yet.
-Three more attempted promises are placed beyond net10 alone: M24.X10 waits on TEST009, which refuses an expected value the test
+Two more attempted promises are placed beyond net10 alone: M24.X10 waits on TEST009, which refuses an expected value the test
 typed where the promise's outcome is the value the server renders back, a rule the owner decides, and on net48 in the
-harness; X11.20 waits on the defaultHooks host and M21.X803's second on the net48 host. Of the bench's feature tests
+harness; X11.20 waits on the defaultHooks host, and M21.X803's second, on the net48 host,
+left with no test (the owner, 2026-12-04). Of the bench's feature tests
 attempted, ten wait: six need an append to the callbacks object's log line, which neither native.json nor a core door
 gives; three need the harness's restart or gc verb; and one needs a list written as an element's rows, which no door
 writes. Of the bench's ninety-eight placed cells, ninety-five stand, each test red: nine of its properties, nine of its

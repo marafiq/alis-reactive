@@ -6151,21 +6151,6 @@
     },
     {
       "feature": "M21.F42",
-      "for": "M21.X803",
-      "index": 1,
-      "screen": "admission-clinical",
-      "hosts": [
-        "net48"
-      ],
-      "parts": [
-        "smartPaste"
-      ],
-      "harness": [
-        "seed"
-      ]
-    },
-    {
-      "feature": "M21.F42",
       "for": "M21.X804",
       "index": 0,
       "screen": "admission-clinical",

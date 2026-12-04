@@ -23210,14 +23210,6 @@
      "defect": "The request carries no RequestVerificationToken, the action answers 400, and the GivenName field stays empty."
     },
     {
-     "for": "M21.X803",
-     "page": "The same intake page on net48, its /intake/smart-paste action under the framework's [ValidateAntiForgeryHeader].",
-     "gesture": "Copy the text \"Resident Rose Alvarez, room 12\", then click Smart Paste.",
-     "outcome": "The GivenName field shows Rose.",
-     "opposite": "Before the click, the GivenName field is empty.",
-     "defect": "The request carries no RequestVerificationToken, the filter refuses it, and the GivenName field stays empty."
-    },
-    {
      "for": "M21.X804",
      "page": "An intake page whose Load intake button loads a partial view into a slot that holds the resident form and its FusionSmartPasteButton, whose endpoint answers FIELD GivenName^^^Rose.",
      "gesture": "Click Load intake, copy the text \"Resident Rose Alvarez, room 12\", then click Smart Paste.",

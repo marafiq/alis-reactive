@@ -1310,7 +1310,6 @@ public static class Promises
     public static class M21_F42
     {
         public const string M21_X803_0 = "M21.F42 M21.X803 0";
-        public const string M21_X803_1 = "M21.F42 M21.X803 1";
         public const string M21_X804_0 = "M21.F42 M21.X804 0";
         public const string M21_X805_0 = "M21.F42 M21.X805 0";
         [Holds(CompositionGate.Answer)]
