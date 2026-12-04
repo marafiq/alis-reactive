@@ -1,42 +1,40 @@
 # Handoff
 
-Written at `date`: Thu Dec  3 22:53:13 EST 2026
+Written at `date`: Fri Dec  4 01:54:51 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 56, each in the notes block below
-unit: landed (135): OnboardIR, DataManagerLeaves, BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DecisionsByModule, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FilesUnderLimits, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NoClosedSet, NpmAudit, OnboardBatch1, OnboardBatch2, OnboardBatch3, OnboardBatch4, OnboardBatch5, OnboardingDecisions, OnboardSlices, OnboardingForms, OnboardingJudge, OnboardMethodNulls, OnboardOwners, OnboardProbe, OnboardingRaise, OnboardTool, OnboardingTools, EventTrusted, OnboardUnion, OnboardUploader, OneDoor, Operators, PathsLastLine, QueueReach, RefreshOverlapHeld, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridRulesInTheBrowser, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SkillChildModel, SkillModelInstance, SkillLicenseNotice, SkillStable, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
+unit: landed (136): OnboardIR, DataManagerLeaves, BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DecisionsByModule, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FilesUnderLimits, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NoClosedSet, NpmAudit, OnboardBatch1, OnboardBatch2, OnboardBatch3, OnboardBatch4, OnboardBatch5, OnboardingDecisions, OnboardSlices, OnboardingForms, OnboardingJudge, OnboardMethodNulls, OnboardOwners, OnboardProbe, OnboardingRaise, OnboardTool, OnboardingTools, EventTrusted, OnboardUnion, OnboardUploader, OneDoor, Operators, PathsLastLine, QueueReach, RefreshOverlapHeld, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GridBedsRule, GridRulesInTheBrowser, GridScreenModules, FusionGridSmartPaste, GridSupported, SmartPasteMvc5Out, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SkillChildModel, SkillModelInstance, SkillLicenseNotice, SkillStable, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
 unit: unbriefed (23): SlicesViews, SlicesInputs, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
 unit: returned (6): FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
 unit: ready (4): FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-lane: pushing at f4f289bfb on feature/rewrite
+lane: pushing at b3944fc48 on feature/rewrite
   leaves by: the last line `scripts/push.sh` prints
   exit line: "remote equals HEAD"
   goes to: lane: pushed
-ci: unread at f4f289bfb
+ci: unread at b3944fc48
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: f4f289bfb Check a grid's edits with the app's validator in the browser; drop the export-status and column-rule promises; keep U7's open pieces out
-- Full check: spec check at f4f289bfb: 40 of 40 checks pass
-- .work/last-run.txt: 20261203-222701-53011 f4f289bfb
+- HEAD: b3944fc48 Leave Smart Paste's MVC 5 antiforgery promise untested: the owner's decision of 2026-12-04
+- Full check: spec check at b3944fc48: 40 of 40 checks pass
+- .work/last-run.txt: 20261204-013059-76407 b3944fc48
 
 ## Landed since the commit before the last spec: STATE commit
-f4f289bfb Check a grid's edits with the app's validator in the browser; drop the export-status and column-rule promises; keep U7's open pieces out
-d06f25451 spec: STATE and handoff at 5e18ea32a
+b3944fc48 Leave Smart Paste's MVC 5 antiforgery promise untested: the owner's decision of 2026-12-04
+105b9896f spec: STATE and handoff at f4f289bfb
 
 ## Open
-open: 1 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
+open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
 Each, by file and line: `python3 scripts/open.py`.
 
 ## The owner's latest decisions
-spec/FusionComponents/decisions.md:7: - The owner, 2026-12-03 (verbatim in `spec/NOTES.md`), on the Grid's open promises, with no change to the framework.
-spec/FusionComponents/decisions.md:13: - The owner, 2026-12-03 (verbatim in `spec/NOTES.md`): a member EJ2 types with no closed set keeps the door the
-spec/Tracing/decisions.md:7: - The owner, 2026-12-03 (verbatim in `spec/NOTES.md`): U7's open pieces stay out of 1.0: README.md's startup example
+spec/FusionComponents/decisions.md:7: - The owner, 2026-12-04 (verbatim in `spec/NOTES.md`): Smart Paste's antiforgery token on MVC 5 takes no browser
 
 ## The owner's notes that are open: date | kind | home | follow-up | the owner's words
 <!-- notes -->
@@ -113,10 +111,11 @@ and selected Native slices from `feature/rewrite`; worktrees are kept.
 - Core: U1 to U6 and U8 to U22 are closed in `spec/REWRITE.md` section 4. U7 stands at its landed pieces and their 8
   browser tests; its open wiring, span docs, console harness and net48 traceparent proof stay out of 1.0 (the owner,
   2026-12-03: "stay out"), their design kept at `backup/rewrite/fresh-app-docs`.
-- U23 has 307 of 307 placed tests, U24 57 of 57, U25 38 of 38, and U27 is closed. U26's one open promise
-  (`scripts/open.py`: "1 promises with no browser test") is M21.X803_1, which needs Fusion assets and a protected
-  MVC 5 intake route and fixture under IIS Express. The Grid's validation cases are checked by the request container's
-  validator in the browser (M21.X205, M21.X211), and M21.X201 and M21.X203 left (the owner, 2026-12-03).
+- U23 has 307 of 307 placed tests, U24 57 of 57, U25 38 of 38, and U27 is closed. Every promise has its browser test
+  (`scripts/open.py`: "open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented"):
+  Smart Paste's MVC 5 promise, M21.X803's second, left with no test (the owner, 2026-12-04), the Grid's validation
+  cases are checked by the request container's validator in the browser (M21.X205, M21.X211), and M21.X201 and
+  M21.X203 left (the owner, 2026-12-03).
 
 ### Fusion onboarding
 
