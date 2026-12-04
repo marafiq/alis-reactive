@@ -4,6 +4,8 @@ A file no module owns, named by `spec/CLAUDE.md` with every decisions file. A ne
 entry dated 2026-12-02 or before stands word for word as `spec/CLAUDE.md` held it at 261fe87bc, in the order it had
 there; where one says "above", "below", "here", "this file" or "this section", it means that file as it stood then.
 
+- The owner, 2026-12-04 (verbatim in `spec/NOTES.md`): the gaps the lead names and has not built or proved are kept
+  in `spec/gaps.md`, each with what stands and what closes it, and `spec/REWRITE.md`'s section 1.3 names it.
 - The owner, 2026-11-23 (verbatim in `spec/NOTES.md`): 1.0 is done when the core framework, every Fusion component and
   selected Native components are done, each Fusion component onboarded one at a time with its full powers through
   `.claude/skills/onboard-component/SKILL.md`. The framework package reaches 1.0 first.

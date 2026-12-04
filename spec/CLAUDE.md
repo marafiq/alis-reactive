@@ -63,6 +63,7 @@ Alis.Reactive and its browser code in Alis.Reactive.Assets.
 | `spec/BRIEF.md` | the session brief, with the owner's corrections | the owner's words |
 | `spec/NOTES.md` | one entry per decision, fact or owner answer, two lines at most, with its evidence | appended by hand |
 | `spec/MISTAKES.md` | the kinds of mistake, ten at most, each with what stops it | a row by hand, the turn a new kind is met |
+| `spec/gaps.md` | what is named and not built or not proved, each with what stands and what closes it | a gap by hand, the turn it is found; it leaves with the unit that closes it or the owner's decision |
 | `spec/tools/check.py` | every check the brief's section 1 names, and a brief mode for the compact hook | hand |
 | `spec/STATE.json` | the phase, the step, each check's result and counts, the next action | `spec/tools/check.py` only |
 | `spec/Elements/module.md`, one per module folder, named as the module table names it in PascalCase, hyphens dropped | the core questions the module uses; its doors, "M5.N1" for module 5's first, each with what it replaces, and each core door it keeps, so every core door is named by a module; the improvements it proposes, each with its evidence; every cite at the SHA it names ("at 623dd4a27"), or at HEAD, the redesign or main when it names none | hand |
