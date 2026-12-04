@@ -1670,10 +1670,10 @@
     },
     "paths": {
       "counts": {
-        "paths": 218,
+        "paths": 219,
         "problems": 0
       },
-      "detail": "each of 218 paths of the staged tree and main's tip, down to tests, tools, build, examples, scripts, .github and .claude's folders, is kept by section 2 or retired by section 3, never both",
+      "detail": "each of 219 paths of the staged tree and main's tip, down to tests, tools, build, examples, scripts, .github and .claude's folders, is kept by section 2 or retired by section 3, never both",
       "pass": true
     },
     "plants": {
@@ -1687,7 +1687,7 @@
         "unrefused": 0
       },
       "detail": "276 refused plants caught and 89 accepted plants kept green; 39 of 39 checks proven both ways",
-      "digest": "228c0bf1e54c8a5f96b7a6a8f4022a1fe8e27223b8470c66ff0a52c1a2f32bec",
+      "digest": "c9d19adc88773637d86b8090b6af9ecd7cedab3ac86b461480a876f771e3267c",
       "pass": true
     },
     "probes": {
@@ -4755,7 +4755,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "b3944fc4832af227ba11ad01d377972f588ac074",
+  "read_at_head": "be6cdc83984270d0fe827db10a703079fa7769c0",
   "step": {
     "failing": [],
     "name": "End of session",
