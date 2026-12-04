@@ -1085,11 +1085,6 @@ public static class Promises
 
     public static class M21_F23
     {
-        public const string M21_X201_0 = "M21.F23 M21.X201 0";
-        public const string M21_X201_1 = "M21.F23 M21.X201 1";
-        public const string M21_X201_2 = "M21.F23 M21.X201 2";
-        public const string M21_X203_0 = "M21.F23 M21.X203 0";
-        public const string M21_X203_1 = "M21.F23 M21.X203 1";
         public const string M21_X204_0 = "M21.F23 M21.X204 0";
         public const string M21_X204_1 = "M21.F23 M21.X204 1";
         public const string M21_X205_0 = "M21.F23 M21.X205 0";

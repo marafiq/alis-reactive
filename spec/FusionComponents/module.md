@@ -746,8 +746,10 @@ features they give.
 - One file per slice. Main's `Reactive` extension reads the element id back from the vendor builder's HTML attributes
   (`Alis.Reactive.Fusion/Components/FusionMultiSelect/FusionMultiSelectReactiveExtensions.cs:31-32` at 623dd4a27); the
   rendered component's `Reactive(event, pipeline)` (M12.N3) knows its id, so the slice needs no builder extension.
-- An export is awaited (M21.X201). Both lines drop the promise `excelExport`, `csvExport` and `pdfExport` return
-  (`@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3849`, `:3859`, `:3870`), and the rewrite declares them `MethodAsync` (D11.3, B15). The status at the instant each download starts remains open (M21.X201).
+- An export is awaited. Both lines drop the promise `excelExport`, `csvExport` and `pdfExport` return
+  (`@syncfusion/ej2-grids/src/grid/base/grid.d.ts:3849`, `:3859`, `:3870`), and the rewrite declares them `MethodAsync`
+  (D11.3, B15). The status at the instant a download starts is no promise (the owner, 2026-12-03): the downloads below
+  prove each export.
 - The evening handoff downloads `Export.xlsx`, `Export.csv` and `Export.pdf` (M21.X241, M21.X242 and M21.X243).
   Each call uses `MethodAsync`, so the step after the Grid's public promise resolves reports “Export command finished.”
   In the Excel path `Workbook.save` starts the ZIP archive's save and returns before compression finishes
@@ -755,18 +757,20 @@ features they give.
   `@syncfusion/ej2-excel-export/src/csv-helper.js:191`; PDF saves the named file in
   `@syncfusion/ej2-grids/src/grid/actions/pdf-export.js:233`. A synchronous declaration stops the pipeline at the
   returned promise under D11.3, leaving the status at “Exporting.”
-- A column's rule is checked by its editor or refused (M21.X203). Both lines drop a conditional rule and a rule the
-  column validator has no key for where the view renders
-  (`Alis.Reactive.Fusion/Components/FusionGrid/FusionGridValidation.cs:112` at 65fdf118d); the rewrite refuses it
-  unless it is the server's. The ward grid opens with an unconditional GreaterThan(0) on Beds (M21.X211). Saving
-  zero shows the validator's message under the Beds cell. Correcting the count to one lets the edit save.
+- A grid's edits are checked by the app's validator in the browser (M21.X211). Both lines drop a conditional rule and
+  a rule the column validator has no key for where the view renders
+  (`Alis.Reactive.Fusion/Components/FusionGrid/FusionGridValidation.cs:112` at 65fdf118d). The rewrite hands no rule to
+  a column's editor (the owner, 2026-12-03): the grid's changed rows post in a request container (N14.3), whose
+  validator checks each row in the browser before the request is sent (N16.2), a conditional rule included. On the
+  ward grid, saving zero Beds shows the validator's message and sends nothing; a count of one saves.
 - A select editor opens at the row's value (M21.X204). Main's select templates mark no option selected
   (`Alis.Reactive.Fusion/Components/FusionGrid/FusionGridEditTemplates.cs:88-95` at 623dd4a27); the redesign's do
   (`Alis.Reactive.Fusion/Components/FusionGrid/FusionGridEditTemplates.cs:121-122` at 65fdf118d), and the rewrite keeps
   them.
-- A column checks an email or a URL as the server does (M21.X205). Main gives a column EJ2's own email and url rules
-  (`@syncfusion/ej2-inputs/src/form-validator/form-validator.js:29-32`); the rewrite writes the validator's own
-  patterns (`Alis.Reactive/PlanModel/Validation/BrowserRule.cs:62` at 65fdf118d).
+- A grid's email or URL is checked as the server checks it (M21.X205). Main gives a column EJ2's own email and url
+  rules (`@syncfusion/ej2-inputs/src/form-validator/form-validator.js:29-32`), which need a dotted domain; the
+  container's check runs the validator's own EmailAddress and Url, as the redesign's patterns did
+  (`Alis.Reactive/PlanModel/Validation/BrowserRule.cs:62` at 65fdf118d).
 - Ward transfer uses the Grid builder's row selection, row drag and reciprocal drop targets
   (`@syncfusion/ej2-grids/src/grid/base/grid.d.ts:1362`, `:1368`). The selected residents leave the source roster
   and enter the other ward (M21.X281). Reviewing staffing reads each grid's current records through

@@ -4,6 +4,12 @@ Module 21 of `spec/CLAUDE.md`, which names every decisions file. A new entry is 
 2026-12-02 or before stands word for word as `spec/CLAUDE.md` held it at 261fe87bc, in the order it had there; where
 one says "above", "below", "here", "this file" or "this section", it means that file as it stood then.
 
+- The owner, 2026-12-03 (verbatim in `spec/NOTES.md`), on the Grid's open promises, with no change to the framework.
+  A grid hands no rule to a column's editor: its changed rows post in a request container, whose validator checks
+  each row in the browser before the request is sent, a conditional rule included (M21.X205, M21.X211), so M21.X203's
+  refusals of a rule a column's editor cannot check leave with main's grid validation door. M21.X201's three promises
+  of the status at the instant a download starts leave, since M21.X241 to M21.X243 prove each download and the step
+  after the Grid's promise.
 - The owner, 2026-12-03 (verbatim in `spec/NOTES.md`): a member EJ2 types with no closed set keeps the door the
   onboarding tool generates, and no enum is written for it by hand. Position's X and Y stay a string door and a number
   door, since EJ2 types them string or number and lists no value; keyConfigs' keys stay strings, since EJ2's one list

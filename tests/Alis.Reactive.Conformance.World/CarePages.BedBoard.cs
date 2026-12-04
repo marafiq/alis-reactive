@@ -75,4 +75,11 @@ public static partial class CarePages
     public const string WardOccupancy = BedBoard + "ward-occupancy";
 
     public const string WardOccupancyAfterAMove = BedBoard + "ward-occupancy/after-a-move";
+
+    public const string WardBedCounts = BedBoard + "ward-bed-counts";
+}
+
+public static partial class CareEndpoints
+{
+    public const string WardBedCounts = CarePages.WardBedCounts + "/save";
 }

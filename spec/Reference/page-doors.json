@@ -2546,6 +2546,20 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F23 M21.X205 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/ContactEmails.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X205 1": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/ContactLinks.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F23 M21.X206 0": {
     "modules": [],
     "views": [
@@ -2571,6 +2585,13 @@
     "modules": [],
     "views": [
       "/Refusals/FusionComponents/ChargeBatch.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X211 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/WardBedCounts.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },

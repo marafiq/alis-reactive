@@ -21,8 +21,8 @@ All grid declaration line references below use `@syncfusion/ej2-grids/src/grid/b
 
 ## Remaining boundaries
 
-- Three M21.X201 placements still lack an observation of the exact initiation instant. On the pinned XLSX implementation, Grid's Promise can settle before archive save starts the download. CSV and PDF dispatch earlier. A filename and later command state cannot establish that ordering.
-- The five Grid column-rule cases remain separate. M21.X211, X203 and X205 require a typed projection from the app validator to the vendor column rules. The billing page contains no hand-built `GridColumn.ValidationRules`.
+- M21.X201's three placements left by the owner's decision of 2026-12-03: X241–243 prove each download and the command status after the Grid's Promise.
+- The Grid column-rule cases are checked by the request container's validator in the browser, by the owner's decision of 2026-12-03: M21.X211 and the two X205 placements send nothing when a row fails, and X203 left. No page hands a column `GridColumn.ValidationRules`.
 - Missing modules, cancellation, rejected operations, async calls issued without changing state, numeric/date/bool filters, subset clearing with typed field lists, and a grouped or remote filtered-record result have different contracts from the positive cases above. The typed directory dispatches its commands only on an available live transition.
 - `selectCells` reads the first entry and its first column. The declared typed action documents a nonempty selection. Remote-persistent selection, callbacks that decide eligibility, and all event union variants need independent evidence. Column virtualization and cache-refresh overloads have other collection shapes. Keyed setter forms beyond the documented string/zero-delay lane, direct DOM-valued row access and optional export argument objects remain unproved.
 - The base declaration already ships `OpenColumnChooser()` and `AutoFitColumns()` / `AutoFitColumns(Arg<Field>)` (base FusionGrid.cs:85–105). The directory renders a chooser toolbar item, but its tests neither invoke the C# member nor select/apply a column in the chooser. The vendor accepts zero, one or two coordinates (grid.d.ts:3954). With neither coordinate it centers the dialog. Passing X makes it write X and Y pixel values, so the single-X form needs independent evidence. The positioned form needs the opening location and an accepted/cancelled column choice on a care page.
@@ -55,4 +55,4 @@ Brief to first full green took 16m35s. The serial ten-defect run took 5m07s. The
 
 The four manual failures were X323 and X18301–X18303. Separate historical failures on each side were retained for X251, X252, X281, X282, X291, X314, X18102, X18202 and X18203. For X314 these covered the submitted booking IDs and the cleared selection.
 
-The earlier X271 conditional-rule mutation reached an ambiguous locator. The current billing test checks the named refusal and zero submitted requests, then a nine-unit receipt after the correction. This exercises request-container validation. X211 tracks the inline bed-count message.
+The earlier X271 conditional-rule mutation reached an ambiguous locator. The current billing test checks the named refusal and zero submitted requests, then a nine-unit receipt after the correction. This exercises request-container validation. X211 holds the ward's bed count the same way.

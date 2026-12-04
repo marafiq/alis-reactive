@@ -65,4 +65,15 @@ public static partial class CarePages
     public const string AllergyTipOfPenicillin = RecordContacts + "allergy-tip/penicillin";
 
     public const string AllergyTipOfNone = RecordContacts + "allergy-tip/none";
+
+    public const string ContactEmails = RecordContacts + "contact-emails";
+
+    public const string ContactLinks = RecordContacts + "contact-links";
+}
+
+public static partial class CareEndpoints
+{
+    public const string ContactEmails = CarePages.ContactEmails + "/save";
+
+    public const string ContactLinks = CarePages.ContactLinks + "/save";
 }

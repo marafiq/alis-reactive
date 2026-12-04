@@ -246,7 +246,7 @@
         {
           "id": "wardBedsValidator",
           "kind": "validator",
-          "role": "the ward's validator supplies the Beds column's rule and its message"
+          "role": "the ward's validator checks each bed count the ward grid posts, with its message"
         },
         {
           "id": "bedMenu",
@@ -1371,12 +1371,7 @@
         {
           "id": "refusalFusion",
           "kind": "fusion",
-          "role": "the Fusion components the refused Fusion pages render: FusionGrid with FusionGridValidation's rules or a template, FusionSmartPasteButton, FusionBulletChart with its Fields, and FusionKanban, FusionSchedule and FusionPivotView with a field their doors name"
-        },
-        {
-          "id": "fusionRefusalValidator",
-          "kind": "validator",
-          "role": "the validators the refused Fusion pages render under"
+          "role": "the Fusion components the refused Fusion pages render: FusionGrid with a template, FusionSmartPasteButton, FusionBulletChart with its Fields, and FusionKanban, FusionSchedule and FusionPivotView with a field their doors name"
         }
       ]
     },
@@ -5027,83 +5022,6 @@
       ],
       "parts": [
         "ward"
-      ],
-      "harness": [
-        "seed"
-      ]
-    },
-    {
-      "feature": "M21.F23",
-      "for": "M21.X201",
-      "index": 0,
-      "screen": "bed-board",
-      "hosts": [
-        "net10"
-      ],
-      "parts": [
-        "grid"
-      ],
-      "harness": [
-        "seed"
-      ]
-    },
-    {
-      "feature": "M21.F23",
-      "for": "M21.X201",
-      "index": 1,
-      "screen": "bed-board",
-      "hosts": [
-        "net10"
-      ],
-      "parts": [
-        "grid"
-      ],
-      "harness": [
-        "seed"
-      ]
-    },
-    {
-      "feature": "M21.F23",
-      "for": "M21.X201",
-      "index": 2,
-      "screen": "bed-board",
-      "hosts": [
-        "net10"
-      ],
-      "parts": [
-        "grid"
-      ],
-      "harness": [
-        "seed"
-      ]
-    },
-    {
-      "feature": "M21.F23",
-      "for": "M21.X203",
-      "index": 0,
-      "screen": "fusion-refusals",
-      "hosts": [
-        "net10"
-      ],
-      "parts": [
-        "fusionRefusalValidator",
-        "refusalFusion"
-      ],
-      "harness": [
-        "seed"
-      ]
-    },
-    {
-      "feature": "M21.F23",
-      "for": "M21.X203",
-      "index": 1,
-      "screen": "fusion-refusals",
-      "hosts": [
-        "net10"
-      ],
-      "parts": [
-        "fusionRefusalValidator",
-        "refusalFusion"
       ],
       "harness": [
         "seed"
