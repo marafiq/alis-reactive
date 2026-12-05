@@ -18,10 +18,10 @@ log="$W/spec-check-$checked.log"
 test -z "$(git status --porcelain --untracked-files=no -- . ':!spec/STATE.json' ':!HANDOFF.md')" || { echo "tracked changes beside STATE and HANDOFF.md; no push"; exit 1; }
 remote_ref=$(git ls-remote origin "refs/heads/$branch") || exit 1
 remote=$(printf '%s\n' "$remote_ref" | cut -f1)
-if python3 -I -B scripts/state.py --fusion-ready "$remote"; then
-  git diff --quiet HEAD -- spec/STATE.json || { echo "component push requires the last checked STATE"; exit 1; }
+if python3 -I -B scripts/state.py --scoped-ready "$remote"; then
+  git diff --quiet HEAD -- spec/STATE.json || { echo "scoped push requires the last checked STATE"; exit 1; }
   pr=$(gh pr view "$branch" --json state,baseRefName,headRefOid --jq '[.state,.baseRefName,.headRefOid] | join(" ")') || exit 1
-  [ "$pr" = "OPEN main $remote" ] || { echo "component push requires the open rewrite PR at the remote parent"; exit 1; }
+  [ "$pr" = "OPEN main $remote" ] || { echo "scoped push requires the open rewrite PR at the remote parent"; exit 1; }
   title="spec: STATE retained and handoff"
 else
   git diff --quiet -- spec/STATE.json && { echo "no local full check wrote STATE at $checked; no push"; exit 1; }

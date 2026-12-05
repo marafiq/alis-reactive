@@ -42,7 +42,7 @@ python3 scripts/ci.py --require-proof
 | lane: blocked | tracked-changed | nothing | the change is landed as a unit, or each file restored | none | lane: pushed | none |
 | lane: pushed | head-is-remote | the queue of `HANDOFF.md` | the landing of a unit that is ready | "landed" | lane: landed | the unit |
 | lane: state unpushed | state-commit-unpushed | nothing | `git push origin "HEAD:refs/heads/{branch}"` | the remote equal to HEAD | lane: pushed | the refusal git prints |
-| lane: component ready to push | fusion-component-landed | nothing | `scripts/push.sh` | "remote equals HEAD" | lane: pushed | the refusal line it prints |
+| lane: scoped landing ready to push | scoped-gate-landed | nothing | `scripts/push.sh` | "remote equals HEAD" | lane: pushed | the refusal line it prints |
 | lane: landed | check-log-absent | nothing | `scripts/full-check.sh` | "spec check at" its commit, every check passing | lane: checked | lane: check failed |
 | lane: checked | check-passed | nothing | `scripts/push.sh` | "remote equals HEAD" | lane: pushed | the refusal line it prints |
 | lane: check failed | always | the check's log | a unit that fixes the failing check, landed on top | "landed" | lane: landed | the unit |
@@ -91,7 +91,7 @@ python3 scripts/ci.py --require-proof
 | tracked-changed | a tracked file beside "spec/STATE.json" and "HANDOFF.md" is changed in the lane |
 | head-is-remote | HEAD equals the branch's remote as last pushed or fetched |
 | state-commit-unpushed | HEAD is the STATE commit `scripts/push.sh` made and the remote lacks it |
-| fusion-component-landed | the scoped gate passed at this revision, its only parent is the remote rewrite head, and no full check has started |
+| scoped-gate-landed | the Fusion component gate, or the Markdown gate for Markdown whose names check.py never quotes, passed at this revision, its only parent is the remote rewrite head, and no full check has started |
 | check-log-absent | no log of a full check of HEAD stands under ".work/logs" |
 | check-passed | that log holds "spec check at" HEAD with every check passing |
 | ci-unread | no reading of the remote head's jobs is kept under ".work" |

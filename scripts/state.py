@@ -7,9 +7,9 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 os.chdir(root)
 asked = sys.argv[1:]
-fusion_query = len(asked) == 2 and asked[0] == "--fusion-ready"
-if asked and not fusion_query and not (len(asked) == 3 and asked[0] == "--unit"):
-    raise SystemExit("usage: state.py [--unit <worktree> <landing folder's name> | --fusion-ready <remote commit>]")
+scoped_query = len(asked) == 2 and asked[0] == "--scoped-ready"
+if asked and not scoped_query and not (len(asked) == 3 and asked[0] == "--unit"):
+    raise SystemExit("usage: state.py [--unit <worktree> <landing folder's name> | --scoped-ready <remote commit>]")
 
 PROCESS = Path(".claude/rules/process.md")
 BRIEF_PARTS = ("Scope", "Rules", "Outcome", "Done", "Commands", "Reply")
@@ -150,15 +150,22 @@ def state_commit_unpushed(lane):
     return git("log", "-1", "--format=%s").startswith(("spec: STATE and handoff at ", "spec: STATE retained and handoff at ")), f"the remote is at {lane['remote']}"
 
 
-@guard("fusion-component-landed")
-def fusion_component_landed(lane):
+@guard("scoped-gate-landed")
+def scoped_gate_landed(lane):
     if lane["branch"] != "feature/rewrite" or lane["log"].exists():
         return False, ""
     if git("log", "-1", "--format=%P") != lane["remote_sha"]:
         return False, ""
-    proof = Path(".work/logs") / f"fusion-{git('rev-parse', 'HEAD')}.log"
-    passed = proof.is_file() and proof.read_text().endswith("[gate] the Fusion component path: every check passed.\n")
-    return passed, "component gate passed at HEAD" if passed else ""
+    head = git("rev-parse", "HEAD")
+    fusion = Path(".work/logs") / f"fusion-{head}.log"
+    if fusion.is_file() and fusion.read_text().endswith("[gate] the Fusion component path: every check passed.\n"):
+        return True, "component gate passed at HEAD"
+    paths = git("diff", "--name-only", "--no-renames", "HEAD^", "HEAD").splitlines()
+    read = Path("spec/tools/check.py").read_text()
+    quoted = [path for path in paths if not path.endswith(".md") or any(f"{mark}{Path(path).name}{mark}" in read for mark in "\"'")]
+    markdown = Path(".work/logs") / f"markdown-{head}.log"
+    passed = bool(paths) and not quoted and markdown.is_file() and markdown.read_text().endswith("[gate] the Markdown path: every check passed.\n")
+    return passed, "Markdown gate passed at HEAD" if passed else ""
 
 
 @guard("check-log-absent")
@@ -276,8 +283,8 @@ def lane_at(remote_sha):
             "remote": remote_sha[:9] or "no remote", "log": Path(".work/logs") / f"spec-check-{head}.log"}
 
 
-if fusion_query:
-    raise SystemExit(0 if fusion_component_landed(lane_at(asked[1]))[0] else 1)
+if scoped_query:
+    raise SystemExit(0 if scoped_gate_landed(lane_at(asked[1]))[0] else 1)
 
 built_units = units()
 if asked:
