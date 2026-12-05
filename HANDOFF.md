@@ -1,35 +1,35 @@
 # Handoff
 
-Written at `date`: Sat Dec  5 06:14:18 EST 2026
+Written at `date`: Sat Dec  5 06:44:22 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 58, each in the notes block below
-unit: returned (8): EChecksScripts, Fix6DotSegments, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
+unit: returned (8): EChecksScripts, Fix1PublicDoorsOnly, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: unbriefed (23): SlicesViews, SlicesInputs, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
 unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
 unit: briefed (1): EChecksScripts
 unit: ready (4): FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-unit: landed: 146
-lane: pushed at de789fb24 on feature/rewrite: equal to the remote
+unit: landed: 147
+lane: pushed at d7178f809 on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at de789fb24
+ci: unread at d7178f809
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: de789fb24 Checks for 14 rows of the agent-facing text, a guard on prose section cites, and a shorter state listing
-- Full check: spec check at de789fb24: 40 of 40 checks pass
-- .work/last-run.txt: 20261205-055124-67170 de789fb24
+- HEAD: d7178f809 Stop a request whose path value is "." or "..", and refuse a row link whose address holds either
+- Full check: spec check at d7178f809: 40 of 40 checks pass
+- .work/last-run.txt: 20261205-062126-22172 d7178f809
 
 ## Landed since the commit before the last spec: STATE commit
-de789fb24 Checks for 14 rows of the agent-facing text, a guard on prose section cites, and a shorter state listing
-78ae3d87c spec: STATE retained and handoff at 41597c74a
+d7178f809 Stop a request whose path value is "." or "..", and refuse a row link whose address holds either
+9d1471157 spec: STATE and handoff at de789fb24
 
 ## Open
 open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
