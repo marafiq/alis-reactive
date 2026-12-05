@@ -5,28 +5,20 @@ paths:
 
 # Test principles
 
-A test is the specification of one promise. A change that keeps every promise passes the tests; a change
+A change that keeps every promise passes the tests; a change
 that breaks a promise fails the test named for it. Tests are held to a higher bar than the code they test,
 because every page an app builds rests on them. A test is a page authored the way a developer authors
 one, run the way a browser runs it, with one gesture and one observable outcome. Never change framework code
 to make a test pass: when a valid test fails, report the bug.
 
-The rules govern every Playwright test. A compiler rule or a named check holds each of them and each smell
-(`spec/REWRITE.md`, section 2.10, the test rules TEST001 to TEST013, which U2 lands before the first feature test).
-
 ## The rules
 
-1. **One promise, named as the promise.** A test proves one thing a developer or a user is promised: what a
-   public member's XML docs say, a behavior of the plan grammar (`spec/Core/schema.md`), or what a role sees on a
-   screen. The fixture is the situation, When and what holds; the test is the promise as a sentence, as its line in
-   the spec states it. A name that describes code (`writes_a_let_statement`,
-   `set_prop_mutation_writes_value_to_ej2_instance`) describes no promise. A test that passed keeps its fixture and
-   its name, since the land's run reads a renamed test as gone and lands nothing: a case of another situation takes a
-   fixture of its own (the lead's mistake, 2026-11-24). A test whose promise the owner reverses is retired, the one door
-   for a test that goes: a line of its unit's "retired.txt" names it, its promise and the test that carries it now, or "dropped by the owner, <yyyy-mm-dd>".
-2. **The public surface only.** Arrange as a developer does: Razor helpers, plan builders, validators
-   registered through DI, components declared on `Component`. No `InternalsVisibleTo`, which
-   `WhenAnInternalIsExposed` refuses in every project, no internal constructor, no reflection. A behavior a developer cannot reach is given a public, typed door; it is
+1. **One promise, named as the promise.** The fixture is the situation, When and what holds; the test is the promise
+   as a sentence, as its line in the spec states it. A name that describes code (`writes_a_let_statement`,
+   `set_prop_mutation_writes_value_to_ej2_instance`) describes no promise. A test whose promise the owner reverses is
+   retired, the one door for a test that goes: a line of its unit's "retired.txt" names it, its promise and the test
+   that carries it now, or "dropped by the owner, <yyyy-mm-dd>".
+2. **The public surface only.** A behavior a developer cannot reach is given a public, typed door; it is
    never tested through internals.
 3. **Real collaborators.** A real browser, a real server, real HTTP, the real DOM, and the gestures root
    CLAUDE.md names. No mocking library and no stub, spy or fake, of the framework's code or of the boundary it talks
@@ -71,8 +63,6 @@ Write the test from its promise before the code it needs, watch it fail, then wa
 
 ## Smells
 
-Each means a test proves less than its name claims; the number is the rule it breaks.
-
 - A mock, stub, spy or fake, of framework code or of the boundary it talks to (3).
 - A page arranged through internals, internal constructors or reflection (2).
 - jsdom, or any stand-in for the browser, offered as proof (3).
@@ -90,10 +80,7 @@ Each means a test proves less than its name claims; the number is the rule it br
 ## Core tests
 
 The system under test is the whole framework (the C# builders, the plan, the runtime and the browser
-together) for the core package, its validation included, and the runtime. Their components are plain-DOM
-declarations the test app brings through the extension point an app uses (`Component`, `ComponentVendor`):
-the conformance library's components (`spec/Reference/native.json`) are the components on a core test's page and
-no Syncfusion component appears on one, so a Fusion change cannot fail one and a framework defect cannot hide behind one.
+together) for the core package, its validation included, and the runtime.
 
 A module's pure tests (`spec/REWRITE.md`, section 1) prove one half of a module against the schema, through its
 public surface alone, and prove no behavior in a browser: a behavior is proven by a Playwright test, and a recorded
@@ -113,8 +100,8 @@ its own defects. A framework behavior is proven once, on the conformance library
 ## Review
 
 No review is planned behind a test's writer: the test rules refuse at build what a reader used to find, and the
-planted defect proves the rest. A review that does run is blind and bounded, as root CLAUDE.md's section on forks,
-agents and reviews states it: a reviewer given only these rules and the test answers a fixed list of questions,
+planted defect proves the rest. A review that does run is blind and bounded, as
+`.claude/skills/delegate/SKILL.md#handing-work-to-an-agent` states it: a reviewer given only these rules and the test answers a fixed list of questions,
 each with the answer that passes, and a finding names the test, the rule, the evidence (the quoted assertion or
 name) and the test it should be. One fix, one second reading, then it ends (the owner, 2026-11-11). The domain names
 the stakes, not the scope: this is a UI framework, so a reviewer does not reason about HIPAA or PHI.

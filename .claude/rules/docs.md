@@ -41,12 +41,12 @@ neither, and a view example of a skill, a cshtml block of its file, the same way
 
 ## XML docs
 
-An XML doc sits only on the public surface of a shipped package. Every word in a `<summary>`, `<remarks>`
+Every word in a `<summary>`, `<remarks>`
 or `<param>` earns its place: concise, accurate, and written for the developer reading IntelliSense.
 
 1. `<summary>` = dev language always. `<remarks>` = can go deeper but frame as "what this means for you".
 2. Anti-patterns in remarks where relevant: "Omitting either call produces no reactive behavior."
-3. Do not document `this` param on single-param extensions. When other params exist, include `html` minimally to avoid CS1573.
+3. Do not document `this` param on single-param extensions.
 4. An XML doc is true of the member it sits on: read the behavior before writing it.
 5. No em-dashes in XML docs. Rider grammar linter flags them as redundant punctuation. Use colons or restructure.
 6. "Gets" voice for a property; framework class names, never a "Syncfusion" prefix (e.g., "FusionAutoComplete").
@@ -55,10 +55,8 @@ or `<param>` earns its place: concise, accurate, and written for the developer r
 ## Rule files
 
 A CLAUDE.md, a decisions.md, a file under `.claude/rules` or `.claude/agents`, or a skill's `.claude/skills/<name>/SKILL.md`, names the code in backticks, and
-`tests/Alis.Reactive.ArchitectureTests/WhenARuleNamesTheCode.cs` fails once what it names moves or is renamed. A path
-is written from the root or from the rule's folder, never with a line. Text the code writes goes in quotes (`"yyyy-MM-dd"`). A C# block quotes declarations as the code
-declares them, or is marked `csharp illustration`. What a rule cites from outside the repo goes on that test's list.
-A command a rule quotes with an option goes in a bash block, where the test reads each option against its script, and
+`tests/Alis.Reactive.ArchitectureTests/WhenARuleNamesTheCode.cs` fails once what it names moves or is renamed. Text
+the code writes goes in quotes (`"yyyy-MM-dd"`). A command a rule quotes with an option goes in a bash block, where the test reads each option against its script, and
 a tool under node_modules is cited by its npx command or its script, never by its path (the lead's mistakes,
 2026-11-11). The test reads a command as a shell does: what stands inside quotes, single or double, is text it does
 not read, and outside them a word that holds a slash is read as a path. So the text of a planted defect and a value
@@ -88,6 +86,5 @@ the page does not show it and the grid's views miscounted).
 1. Read the actual source code for the feature.
 2. Find the conformance app's screen that uses it, or the fresh app's file that holds it, or write one with its test.
 3. Run its Playwright test and read the result line.
-4. Copy the view's code to the docs.
-5. Frame with question followed by answer. Progressive disclosure.
-6. Run Rider diagnostics. Fix warnings before committing.
+4. Frame with question followed by answer. Progressive disclosure.
+5. Run Rider diagnostics. Fix warnings before committing.

@@ -14,15 +14,12 @@ An analyzer is a line of the spec that the compiler runs: it refuses at build wh
 Spec-first). It is written as .NET's own analyzers are, dotnet/roslyn's, and the build and the cases below hold it
 there. The analyzers of main, of the redesign and of `poc/Alis.Reactive.Poc.Analyzers` are evidence of which rules
 exist and of the cases they met, never of how a rule is written: the unit that lands a rule writes it to this file.
-A test rule, TEST001 to TEST013 of `spec/REWRITE.md` section 2.10, is an analyzer and is held by every line here.
 
 ## The rule
 
 1. **One id, one rule, one line of the spec.** An ALIS id's line is its row in `spec/Analyzers/module.md` and the
    meaning that row names; a test rule's is its row in `spec/REWRITE.md` section 2.10. A rule with no line is not
-   written. The id is a constant on the analyzer and opens its file's name. Its row, with its category and severity,
-   is in the project's own `<project>/AnalyzerReleases.Unshipped.md`, and the build compares that file with every descriptor: an id
-   without its row fails the build (RS2000), as a public symbol without its PublicAPI line does. A project's rules
+   written. The id is a constant on the analyzer and opens its file's name. A project's rules
    share one category, the project's name. A rule with several messages holds one descriptor for each, all under
    its id.
 2. **The title states the rule as a fact; the message names the member and the cure.** One sentence, the developer's
@@ -38,10 +35,7 @@ A test rule, TEST001 to TEST013 of `spec/REWRITE.md` section 2.10, is an analyze
    decides what code means from a name's text, a file's path or an assembly's name in one case only: its spec line is
    about that name or path, as the slice tree's lines are. A rule whose line is about what a name says reads the
    name's words, parted at its capitals, digits and underscores as .NET's own rule for a URI parameter parts one,
-   and never a run of letters inside a word. What a rule needs beside the code (a slice table, the
-   vendor contract, a build property) reaches it as an additional file or a compiler-visible property of the build. A
-   rule that reads the compilation alone, and no symbol or operation of it, uses the compilation action, which the
-   compiler's own rules ask for (RS1013).
+   and never a run of letters inside a word.
 4. **It reports what it proves.** Code the rule does not follow gets no report; where its spec line names a refusal
    at render, that holds it (D18.6). The location is the smallest text the developer edits, a member's name or one
    argument. A member written in two declarations, a partial method or property, is reported once, where it is
@@ -66,15 +60,6 @@ A test rule, TEST001 to TEST013 of `spec/REWRITE.md` section 2.10, is an analyze
 6. **A suppressor is one compiler warning at the place its spec line names.** It finds that place through the
    semantic model's operation for the warning's location, a `DiagnosticSuppressor` with one descriptor.
 
-## The project
-
-An analyzer project targets netstandard2.0 with the build property EnforceExtendedAnalyzerRules and warnings as
-errors, so the compiler's own rules for analyzers hold it: file or environment access in an analyzer fails the build
-(RS1035). It references Roslyn at the floor `spec/REWRITE.md` section 2.7 pins, the lowest compiler the packed
-analyzers load in: a compiler below an analyzer's Roslyn refuses to load it (CS9057). That reference is private to
-the project, so a project that hosts the compiler takes its own. Its two release files,
-`<project>/AnalyzerReleases.Shipped.md` and `<project>/AnalyzerReleases.Unshipped.md`, are additional files of the project.
-
 ## The cases
 
 A rule's cases run on Microsoft.CodeAnalysis.Testing, `CSharpAnalyzerTest` with `DefaultVerifier` under NUnit, never
@@ -98,5 +83,3 @@ throws, and a report the case does not expect.
 6. A suppressor's case expects the warning suppressed at the place its line names and kept one fact away.
 7. A rule that reads views has a refused case in a source file at the path Razor's generator gives a view, where
    the compiler meets one; a rule whose spec line reads every file has a refused case in a hand-written file too.
-8. A case is a test marked `[RefusedCase]` or `[AcceptedCase]`, its project's two marks, as an architecture test's
-   is; `spec/REWRITE.md` section 2.10 names the test that holds every analyzer and suppressor to one of each.

@@ -1,7 +1,11 @@
+---
+paths:
+  - "scripts/**"
+  - "HANDOFF.md"
+---
 # The process
 
-The first matching guard selects the state; `scripts/state.py` reads these tables and refuses a missing or extra guard. Each row gives the hand-off, and the builder owns the work inside the state.
-An open process fix lands this session (the owner, 2026-11-23). The queue in `HANDOFF.md` names landed cases proved by a run and open items seen at the source.
+Each row gives the hand-off, and the builder owns the work inside the state. An open process fix lands this session (the owner, 2026-11-23). The queue in `HANDOFF.md` names landed cases proved by a run and open items seen at the source.
 
 ## Track: a note of the owner's
 
@@ -26,7 +30,7 @@ An open process fix lands this session (the owner, 2026-11-23). The queue in `HA
 | unit: ready | always | nothing | `scripts/land-unit.sh {worktree} {base} "{title}" ".landing/{name}"`, while the lane is pushed; a unit whose every staged path ends in .md takes the Markdown path of `scripts/land.sh`, the checks that read Markdown and no browser run (the owner, 2026-11-24: "for md file changes u do not need whole flow to run") | "landed", with the browser run's result line, or for Markdown alone the gate's `"[gate] the Markdown path: every check passed."` | unit: landed | unit: building |
 
 For an isolated Fusion component, set ALIS_FUSION_TESTS to its slice and consuming fixtures and review the staged care views, spec and manifests; the gate builds both hosts and runs those selections.
-Only a full run advances the comparison baseline. Before merging the rewrite, require the printed commit below, and make "proof" mandatory on main at cutover (the owner, 2026-11-28).
+Before merging the rewrite, require the printed commit below, and make "proof" mandatory on main at cutover (the owner, 2026-11-28).
 
 ```bash
 python3 scripts/ci.py --require-proof
@@ -107,13 +111,10 @@ Each unit has its own worktree and ".landing/<Name>/" folder. A consult reads an
 | File | Written by | In state | What it holds |
 |---|---|---|---|
 | "brief.md" | the lead | unit: unbriefed | six parts. Scope: the note or queue item it answers, the base commit, the worktree, who builds it, what it changes and leaves alone, and a line "After:" with a unit its proof needs. Rules: by path, the rule file of each kind of file it touches, the decisions of its module and the TLA+ spec of each ordering it meets. Outcome: what stands when it is done. Done: each exit line a command prints, and the line "At the base:". Commands: every command it runs. Reply: its size and what it opens with |
-| "paths.txt", "message.txt", "spec.py", "retired.txt" | the builder | unit: building | the paths outside `spec/`, the commit's message with each proof line, the spec's edits with each match counted; a test the owner's reversal retires, a line each of its test, its promise constant and the test that carries the promise now, parted by bars, which `scripts/regressions.py` lands only where the carrier passes and is new, or, for a promise the owner dropped, "dropped by the owner, <yyyy-mm-dd>" in the carrier's place, landed only where the test passed before and is not run now |
 | "reply.md" | an agent | unit: building | the rule lines it applied, by file and line; each line of "Done" as its command printed it; what did not run |
 | "read.md" | the lead | unit: returned | what it read, in order: the reply's rule lines at their source; the change against its base, never the reply's account; each line of "Done" against the line the reply quotes; each fault held against the brief first, the lead's where the brief gave no instruction; then one line, "verdict: land", "verdict: back: " or "verdict: drop: ", a round's line rewritten in words once the next round's verdict is written, since the script reads the first line that opens one (the lead's mistake, 2026-11-26) |
 
 ## The kinds of note
-
-An entry is one line of the notes block: its date, kind, home, follow-up and the owner's words, parted by bars.
 
 | Kind | Its home | Its follow-up |
 |---|---|---|
@@ -128,7 +129,6 @@ An entry is one line of the notes block: its date, kind, home, follow-up and the
 
 | Reader | Reaches it without asking | Is named to read | What shows it was read |
 |---|---|---|---|
-| the lead | what the hook `.claude/settings.json` tracks prints at a start and after a compaction: what the script prints, the owner's latest decisions, each kind of mistake with what stops it, and `HANDOFF.md`; a rule file when a file of its kind is opened with the file tools | the "Rules" of the unit's brief | its "brief.md" before a unit, its "read.md" after an agent's |
 | a Claude agent | the same files, the same way, in its worktree | its definition under `.claude/agents/`, then the brief | "reply.md" opens with the rule lines it applied |
 | Codex | nothing the lead relies on | the brief, whose first line names `AGENTS.md` and this file | its reply cites file and line |
 
