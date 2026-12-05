@@ -1582,9 +1582,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Gets filterModel, which EJ2 passes here at run time (seen by the probe).</summary>
         public ActionBeginEventArgsFilterModel FilterModel => LiveObject<ActionBeginEventArgsFilterModel>(optional: true);
 
-        /// <summary>Gets foreignKeyData, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsForeignKeyData ForeignKeyData => LiveObject<ActionBeginEventArgsForeignKeyData>(optional: true);
-
         /// <summary>Gets form, which EJ2 passes here at run time (seen by the probe).</summary>
         public HTMLElement Form => LiveObject<HTMLElement>(optional: true);
 
@@ -1617,9 +1614,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets row, which EJ2 passes here at run time (seen by the probe).</summary>
         public HTMLElement Row => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Gets rowData, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
 
         /// <summary>Gets rowIndex, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<int> RowIndex => Property<int>(optional: true);
@@ -1662,9 +1656,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Gets filterModel, which EJ2 passes here at run time (seen by the probe).</summary>
         public ActionCompleteEventArgsFilterModel FilterModel => LiveObject<ActionCompleteEventArgsFilterModel>(optional: true);
 
-        /// <summary>Gets foreignKeyData, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsForeignKeyData ForeignKeyData => LiveObject<ActionCompleteEventArgsForeignKeyData>(optional: true);
-
         /// <summary>Gets form, which EJ2 passes here at run time (seen by the probe).</summary>
         public HTMLElement Form => LiveObject<HTMLElement>(optional: true);
 
@@ -1685,9 +1676,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets row, which EJ2 passes here at run time (seen by the probe).</summary>
         public HTMLElement Row => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Gets rowData, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
 
         /// <summary>Gets rowIndex, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<int> RowIndex => Property<int>(optional: true);
@@ -5722,131 +5710,6 @@ public sealed class FusionGrid : FusionComponent
     [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.filterModel")]
     public sealed class ActionBeginEventArgsFilterModel : JsObject
     {
-        /// <summary>Gets cBox, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement CBox => LiveObject<HTMLElement>();
-
-        /// <summary>Gets cBoxFalse, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement CBoxFalse => LiveObject<HTMLElement>();
-
-        /// <summary>Gets cBoxTrue, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement CBoxTrue => LiveObject<HTMLElement>();
-
-        /// <summary>Gets customFilterOperators, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsFilterModelCustomFilterOperators CustomFilterOperators => LiveObject<ActionBeginEventArgsFilterModelCustomFilterOperators>();
-
-        /// <summary>Gets customQuery, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> CustomQuery => Property<bool>(optional: true);
-
-        /// <summary>Gets dialogObj, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsFilterModelDialogObj DialogObj => LiveObject<ActionBeginEventArgsFilterModelDialogObj>(optional: true);
-
-        /// <summary>Gets dlg, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement Dlg => LiveObject<HTMLElement>();
-
-        /// <summary>Gets eventHandlers, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsFilterModelEventHandlers EventHandlers => LiveObject<ActionBeginEventArgsFilterModelEventHandlers>();
-
-        /// <summary>Gets existingPredicate, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsFilterModelExistingPredicate ExistingPredicate => LiveObject<ActionBeginEventArgsFilterModelExistingPredicate>();
-
-        /// <summary>Gets filterState, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> FilterState => Property<bool>();
-
-        /// <summary>Gets foreignKeyQuery, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsFilterModelForeignKeyQuery ForeignKeyQuery => LiveObject<ActionBeginEventArgsFilterModelForeignKeyQuery>();
-
-        /// <summary>Gets id, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Id => Property<string>();
-
-        /// <summary>Gets infiniteDataCount, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<int> InfiniteDataCount => Property<int>();
-
-        /// <summary>Gets infiniteInitialLoad, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> InfiniteInitialLoad => Property<bool>();
-
-        /// <summary>Gets infiniteLocalSelectAll, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> InfiniteLocalSelectAll => Property<bool>();
-
-        /// <summary>Gets infiniteQueryExecutionPending, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> InfiniteQueryExecutionPending => Property<bool>();
-
-        /// <summary>Gets infiniteRenderMod, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> InfiniteRenderMod => Property<bool>();
-
-        /// <summary>Gets infiniteScrollAppendDiff, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> InfiniteScrollAppendDiff => Property<double>();
-
-        /// <summary>Gets infiniteSearchValChange, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> InfiniteSearchValChange => Property<bool>();
-
-        /// <summary>Gets infiniteSkipCnt, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> InfiniteSkipCnt => Property<double>();
-
-        /// <summary>Gets isCheckboxFilterTemplate, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsCheckboxFilterTemplate => Property<bool>();
-
-        /// <summary>Gets isDevice, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsDevice => Property<bool>();
-
-        /// <summary>Gets isExcel, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsExcel => Property<bool>();
-
-        /// <summary>Gets isFiltered, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> IsFiltered => Property<double>();
-
-        /// <summary>Gets localInfiniteSelectAllClicked, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> LocalInfiniteSelectAllClicked => Property<bool>();
-
-        /// <summary>Gets localInfiniteSelectionInteracted, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> LocalInfiniteSelectionInteracted => Property<bool>();
-
-        /// <summary>Gets localeObj, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsFilterModelLocaleObj LocaleObj => LiveObject<ActionBeginEventArgsFilterModelLocaleObj>();
-
-        /// <summary>Gets options, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsFilterModelOptions Options => LiveObject<ActionBeginEventArgsFilterModelOptions>();
-
-        /// <summary>Gets parent, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsFilterModelParent Parent => LiveObject<ActionBeginEventArgsFilterModelParent>();
-
-        /// <summary>Gets prevInfiniteScrollDirection, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> PrevInfiniteScrollDirection => Property<string>();
-
-        /// <summary>Gets renderEmpty, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> RenderEmpty => Property<bool>();
-
-        /// <summary>Gets sBox, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement SBox => LiveObject<HTMLElement>();
-
-        /// <summary>Gets sIcon, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement SIcon => LiveObject<HTMLElement>();
-
-        /// <summary>Gets sInput, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement SInput => LiveObject<HTMLElement>();
-
-        /// <summary>Gets searchBox, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement SearchBox => LiveObject<HTMLElement>();
-
-        /// <summary>Gets searchHandler, which EJ2 passes here at run time (seen by the probe).</summary>
-        public void SearchHandler() => Method(optional: true);
-
-        /// <summary>Gets searchInputArgs, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsFilterModelSearchInputArgs SearchInputArgs => LiveObject<ActionBeginEventArgsFilterModelSearchInputArgs>();
-
-        /// <summary>Gets spinner, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement Spinner => LiveObject<HTMLElement>();
-
-        /// <summary>Gets valueFormatter, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsFilterModelValueFormatter ValueFormatter => LiveObject<ActionBeginEventArgsFilterModelValueFormatter>();
-
-        /// <summary>Gets values, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsFilterModelValues Values => LiveObject<ActionBeginEventArgsFilterModelValues>();
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionBegin.foreignKeyData.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.foreignKeyData")]
-    public sealed class ActionBeginEventArgsForeignKeyData : JsObject
-    {
     }
 
     /// <summary>The HTMLElement interface represents any HTML element.</summary>
@@ -5927,165 +5790,11 @@ public sealed class FusionGrid : FusionComponent
     [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.query")]
     public sealed class ActionBeginEventArgsQuery : JsObject
     {
-        /// <summary>Gets fKey, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> FKey => Property<string>();
-
-        /// <summary>Gets isChild, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsChild => Property<bool>();
-
-        /// <summary>Gets isCountRequired, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsCountRequired => Property<bool>();
-
-        /// <summary>Gets key, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Key => Property<string>();
     }
 
     /// <summary>What EJ2 passes or holds as Grid.actionComplete.filterModel.</summary>
     [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.filterModel")]
     public sealed class ActionCompleteEventArgsFilterModel : JsObject
-    {
-        /// <summary>Gets cBox, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement CBox => LiveObject<HTMLElement>();
-
-        /// <summary>Gets cBoxFalse, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement CBoxFalse => LiveObject<HTMLElement>();
-
-        /// <summary>Gets cBoxTrue, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement CBoxTrue => LiveObject<HTMLElement>();
-
-        /// <summary>Gets cmenu, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement Cmenu => LiveObject<HTMLElement>();
-
-        /// <summary>Gets customFilterOperators, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsFilterModelCustomFilterOperators CustomFilterOperators => LiveObject<ActionCompleteEventArgsFilterModelCustomFilterOperators>();
-
-        /// <summary>Gets customQuery, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> CustomQuery => Property<bool>();
-
-        /// <summary>Gets dialogObj, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsFilterModelDialogObj DialogObj => LiveObject<ActionCompleteEventArgsFilterModelDialogObj>();
-
-        /// <summary>Gets dlg, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement Dlg => LiveObject<HTMLElement>();
-
-        /// <summary>Gets eventHandlers, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsFilterModelEventHandlers EventHandlers => LiveObject<ActionCompleteEventArgsFilterModelEventHandlers>();
-
-        /// <summary>Gets existingPredicate, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsFilterModelExistingPredicate ExistingPredicate => LiveObject<ActionCompleteEventArgsFilterModelExistingPredicate>();
-
-        /// <summary>Gets filterState, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> FilterState => Property<bool>();
-
-        /// <summary>Gets foreignKeyQuery, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsFilterModelForeignKeyQuery ForeignKeyQuery => LiveObject<ActionCompleteEventArgsFilterModelForeignKeyQuery>();
-
-        /// <summary>Gets fullData, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<IReadOnlyList<TRow>> FullData<TRow>() => Property<IReadOnlyList<TRow>>();
-
-        /// <summary>Gets id, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Id => Property<string>();
-
-        /// <summary>Gets infiniteDataCount, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<int> InfiniteDataCount => Property<int>();
-
-        /// <summary>Gets infiniteInitialLoad, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> InfiniteInitialLoad => Property<bool>();
-
-        /// <summary>Gets infiniteLocalSelectAll, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> InfiniteLocalSelectAll => Property<bool>();
-
-        /// <summary>Gets infiniteQueryExecutionPending, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> InfiniteQueryExecutionPending => Property<bool>();
-
-        /// <summary>Gets infiniteRenderMod, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> InfiniteRenderMod => Property<bool>();
-
-        /// <summary>Gets infiniteScrollAppendDiff, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> InfiniteScrollAppendDiff => Property<double>();
-
-        /// <summary>Gets infiniteSearchValChange, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> InfiniteSearchValChange => Property<bool>();
-
-        /// <summary>Gets infiniteSkipCnt, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> InfiniteSkipCnt => Property<double>();
-
-        /// <summary>Gets isCMenuOpen, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsCMenuOpen => Property<bool>();
-
-        /// <summary>Gets isCheckboxFilterTemplate, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsCheckboxFilterTemplate => Property<bool>();
-
-        /// <summary>Gets isDevice, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsDevice => Property<bool>();
-
-        /// <summary>Gets isExcel, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsExcel => Property<bool>();
-
-        /// <summary>Gets isFiltered, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> IsFiltered => Property<double>();
-
-        /// <summary>Gets itemsCnt, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> ItemsCnt => Property<double>();
-
-        /// <summary>Gets localInfiniteSelectAllClicked, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> LocalInfiniteSelectAllClicked => Property<bool>();
-
-        /// <summary>Gets localInfiniteSelectionInteracted, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> LocalInfiniteSelectionInteracted => Property<bool>();
-
-        /// <summary>Gets localeObj, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsFilterModelLocaleObj LocaleObj => LiveObject<ActionCompleteEventArgsFilterModelLocaleObj>();
-
-        /// <summary>Gets menu, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement Menu => LiveObject<HTMLElement>();
-
-        /// <summary>Gets options, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsFilterModelOptions Options => LiveObject<ActionCompleteEventArgsFilterModelOptions>();
-
-        /// <summary>Gets parent, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsFilterModelParent Parent => LiveObject<ActionCompleteEventArgsFilterModelParent>();
-
-        /// <summary>Gets prevInfiniteScrollDirection, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> PrevInfiniteScrollDirection => Property<string>();
-
-        /// <summary>Gets renderEmpty, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> RenderEmpty => Property<bool>();
-
-        /// <summary>Gets result, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsFilterModelResult Result => LiveObject<ActionCompleteEventArgsFilterModelResult>();
-
-        /// <summary>Gets sBox, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement SBox => LiveObject<HTMLElement>();
-
-        /// <summary>Gets sIcon, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement SIcon => LiveObject<HTMLElement>();
-
-        /// <summary>Gets sInput, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement SInput => LiveObject<HTMLElement>();
-
-        /// <summary>Gets searchBox, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement SearchBox => LiveObject<HTMLElement>();
-
-        /// <summary>Gets searchHandler, which EJ2 passes here at run time (seen by the probe).</summary>
-        public void SearchHandler() => Method();
-
-        /// <summary>Gets searchInputArgs, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsFilterModelSearchInputArgs SearchInputArgs => LiveObject<ActionCompleteEventArgsFilterModelSearchInputArgs>();
-
-        /// <summary>Gets spinner, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement Spinner => LiveObject<HTMLElement>();
-
-        /// <summary>Gets valueFormatter, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsFilterModelValueFormatter ValueFormatter => LiveObject<ActionCompleteEventArgsFilterModelValueFormatter>();
-
-        /// <summary>Gets values, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsFilterModelValues Values => LiveObject<ActionCompleteEventArgsFilterModelValues>();
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionComplete.foreignKeyData.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.foreignKeyData")]
-    public sealed class ActionCompleteEventArgsForeignKeyData : JsObject
     {
     }
 
@@ -7012,20 +6721,11 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Gets foreignKeyField, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> ForeignKeyField => Property<string>();
 
-        /// <summary>Gets getEditTemplate, which EJ2 passes here at run time (seen by the probe).</summary>
-        public void GetEditTemplate() => Method();
-
-        /// <summary>Gets getFilterTemplate, which EJ2 passes here at run time (seen by the probe).</summary>
-        public void GetFilterTemplate() => Method();
-
         /// <summary>Gets headerText, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> HeaderText => Property<string>();
 
         /// <summary>Gets index, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<int> Index => Property<int>();
-
-        /// <summary>Gets parent, which EJ2 passes here at run time (seen by the probe).</summary>
-        public MenuEventArgsColumnParent Parent => LiveObject<MenuEventArgsColumnParent>();
 
         /// <summary>Gets showColumnMenu, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> ShowColumnMenu => Property<bool>();
@@ -7033,14 +6733,8 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Gets showInColumnChooser, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> ShowInColumnChooser => Property<bool>();
 
-        /// <summary>Gets sortDirection, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> SortDirection => Property<string>();
-
         /// <summary>Gets templateOptions, which EJ2 passes here at run time (seen by the probe).</summary>
         public MenuEventArgsColumnTemplateOptions TemplateOptions => LiveObject<MenuEventArgsColumnTemplateOptions>();
-
-        /// <summary>Gets toJSON, which EJ2 passes here at run time (seen by the probe).</summary>
-        public void ToJSON() => Method();
 
         /// <summary>Gets type, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Type => Property<string>();
@@ -7864,17 +7558,6 @@ public sealed class FusionGrid : FusionComponent
     [Mirrors("@syncfusion/ej2-grids", "Grid.AggregateQueryCellInfoEventArgs.style")]
     public sealed class AggregateQueryCellInfoEventArgsStyle : JsObject
     {
-        /// <summary>Gets gridRow, which EJ2 passes here at run time (seen by the probe).</summary>
-        public AggregateQueryCellInfoEventArgsStyleGridRow GridRow => LiveObject<AggregateQueryCellInfoEventArgsStyleGridRow>(optional: true);
-
-        /// <summary>Gets index, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<int> Index => Property<int>(optional: true);
-
-        /// <summary>Gets style, which EJ2 passes here at run time (seen by the probe).</summary>
-        public AggregateQueryCellInfoEventArgsStyleStyle Style => LiveObject<AggregateQueryCellInfoEventArgsStyleStyle>(optional: true);
-
-        /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Value => Property<string>(optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.</summary>
@@ -8219,59 +7902,23 @@ public sealed class FusionGrid : FusionComponent
     [Mirrors("@syncfusion/ej2-grids", "Grid.ExportDetailTemplateEventArgs.row")]
     public sealed class ExportDetailTemplateEventArgsRow : JsObject
     {
-        /// <summary>Gets bColumnSpanExists, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> BColumnSpanExists => Property<bool>(optional: true);
-
-        /// <summary>Gets gridCells, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ExportDetailTemplateEventArgsRowGridCells GridCells => LiveObject<ExportDetailTemplateEventArgsRowGridCells>(optional: true);
-
-        /// <summary>Gets gridRowOverflowIndex, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<int> GridRowOverflowIndex => Property<int>(optional: true);
-
-        /// <summary>Gets grouping, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ExportDetailTemplateEventArgsRowGrouping Grouping => LiveObject<ExportDetailTemplateEventArgsRowGrouping>(optional: true);
-
-        /// <summary>Gets index, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<int> Index => Property<int>(optional: true);
-
         /// <summary>Gets isHeaderRow, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> IsHeaderRow => Property<bool>(optional: true);
 
         /// <summary>Gets isPageBreakRowSpanApplied, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> IsPageBreakRowSpanApplied => Property<bool>(optional: true);
 
-        /// <summary>Gets isRowHeightSet, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsRowHeightSet => Property<bool>(optional: true);
-
-        /// <summary>Gets isRowMergeComplete, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsRowMergeComplete => Property<bool>(optional: true);
-
         /// <summary>Gets isRowSpanRowHeightSet, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> IsRowSpanRowHeightSet => Property<bool>(optional: true);
 
-        /// <summary>Gets isrowFinish, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsrowFinish => Property<bool>(optional: true);
-
         /// <summary>Gets noOfPageCount, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<int> NoOfPageCount => Property<int>(optional: true);
-
-        /// <summary>Gets pdfGrid, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ExportDetailTemplateEventArgsRowPdfGrid PdfGrid => LiveObject<ExportDetailTemplateEventArgsRowPdfGrid>(optional: true);
 
         /// <summary>Gets repeatFlag, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> RepeatFlag => Property<bool>(optional: true);
 
         /// <summary>Gets rowFontSplit, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> RowFontSplit => Property<bool>(optional: true);
-
-        /// <summary>Gets rowHeight, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> RowHeight => Property<double>(optional: true);
-
-        /// <summary>Gets rowStyle, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ExportDetailTemplateEventArgsRowRowStyle RowStyle => LiveObject<ExportDetailTemplateEventArgsRowRowStyle>(optional: true);
-
-        /// <summary>Gets rowWidth, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> RowWidth => Property<double>(optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as DetailTemplateProperties.</summary>
@@ -8665,50 +8312,11 @@ public sealed class FusionGrid : FusionComponent
     [Mirrors("@syncfusion/ej2-grids", "Grid.PdfHeaderQueryCellInfoEventArgs.cell")]
     public sealed class PdfHeaderQueryCellInfoEventArgsCell : JsObject
     {
-        /// <summary>Gets cellHeight, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> CellHeight => Property<double>();
-
-        /// <summary>Gets cellStyle, which EJ2 passes here at run time (seen by the probe).</summary>
-        public PdfHeaderQueryCellInfoEventArgsCellCellStyle CellStyle => LiveObject<PdfHeaderQueryCellInfoEventArgsCellCellStyle>();
-
-        /// <summary>Gets cellWidth, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> CellWidth => Property<double>();
-
-        /// <summary>Gets colSpan, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> ColSpan => Property<double>();
-
-        /// <summary>Gets finsh, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> Finsh => Property<bool>();
-
-        /// <summary>Gets fontSpilt, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> FontSpilt => Property<bool>();
-
-        /// <summary>Gets gridRow, which EJ2 passes here at run time (seen by the probe).</summary>
-        public PdfHeaderQueryCellInfoEventArgsCellGridRow GridRow => LiveObject<PdfHeaderQueryCellInfoEventArgsCellGridRow>();
-
-        /// <summary>Gets gridRowSpan, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> GridRowSpan => Property<double>();
-
         /// <summary>Gets hasColSpan, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> HasColSpan => Property<bool>();
 
         /// <summary>Gets hasRowSpan, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> HasRowSpan => Property<bool>();
-
-        /// <summary>Gets isFinish, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsFinish => Property<bool>();
-
-        /// <summary>Gets objectValue, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> ObjectValue => Property<string>();
-
-        /// <summary>Gets present, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> Present => Property<bool>();
-
-        /// <summary>Gets rowSpanRemainingHeight, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> RowSpanRemainingHeight => Property<double>();
-
-        /// <summary>Gets tempval, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> Tempval => Property<double>();
     }
 
     /// <summary>What EJ2 passes or holds as Grid.PdfHeaderQueryCellInfoEventArgs.gridCell.</summary>
@@ -8998,144 +8606,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Mirrors EJ2's element.</summary>
         public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionBegin.filterModel.customFilterOperators.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.filterModel.customFilterOperators")]
-    public sealed class ActionBeginEventArgsFilterModelCustomFilterOperators : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionBegin.filterModel.dialogObj.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.filterModel.dialogObj")]
-    public sealed class ActionBeginEventArgsFilterModelDialogObj : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionBegin.filterModel.eventHandlers.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.filterModel.eventHandlers")]
-    public sealed class ActionBeginEventArgsFilterModelEventHandlers : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionBegin.filterModel.existingPredicate.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.filterModel.existingPredicate")]
-    public sealed class ActionBeginEventArgsFilterModelExistingPredicate : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionBegin.filterModel.foreignKeyQuery.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.filterModel.foreignKeyQuery")]
-    public sealed class ActionBeginEventArgsFilterModelForeignKeyQuery : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionBegin.filterModel.localeObj.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.filterModel.localeObj")]
-    public sealed class ActionBeginEventArgsFilterModelLocaleObj : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionBegin.filterModel.options.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.filterModel.options")]
-    public sealed class ActionBeginEventArgsFilterModelOptions : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionBegin.filterModel.parent.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.filterModel.parent")]
-    public sealed class ActionBeginEventArgsFilterModelParent : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionBegin.filterModel.searchInputArgs.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.filterModel.searchInputArgs")]
-    public sealed class ActionBeginEventArgsFilterModelSearchInputArgs : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionBegin.filterModel.valueFormatter.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.filterModel.valueFormatter")]
-    public sealed class ActionBeginEventArgsFilterModelValueFormatter : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionBegin.filterModel.values.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.filterModel.values")]
-    public sealed class ActionBeginEventArgsFilterModelValues : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionComplete.filterModel.customFilterOperators.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.filterModel.customFilterOperators")]
-    public sealed class ActionCompleteEventArgsFilterModelCustomFilterOperators : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionComplete.filterModel.dialogObj.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.filterModel.dialogObj")]
-    public sealed class ActionCompleteEventArgsFilterModelDialogObj : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionComplete.filterModel.eventHandlers.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.filterModel.eventHandlers")]
-    public sealed class ActionCompleteEventArgsFilterModelEventHandlers : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionComplete.filterModel.existingPredicate.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.filterModel.existingPredicate")]
-    public sealed class ActionCompleteEventArgsFilterModelExistingPredicate : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionComplete.filterModel.foreignKeyQuery.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.filterModel.foreignKeyQuery")]
-    public sealed class ActionCompleteEventArgsFilterModelForeignKeyQuery : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionComplete.filterModel.localeObj.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.filterModel.localeObj")]
-    public sealed class ActionCompleteEventArgsFilterModelLocaleObj : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionComplete.filterModel.options.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.filterModel.options")]
-    public sealed class ActionCompleteEventArgsFilterModelOptions : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionComplete.filterModel.parent.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.filterModel.parent")]
-    public sealed class ActionCompleteEventArgsFilterModelParent : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionComplete.filterModel.result.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.filterModel.result")]
-    public sealed class ActionCompleteEventArgsFilterModelResult : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionComplete.filterModel.searchInputArgs.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.filterModel.searchInputArgs")]
-    public sealed class ActionCompleteEventArgsFilterModelSearchInputArgs : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionComplete.filterModel.valueFormatter.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.filterModel.valueFormatter")]
-    public sealed class ActionCompleteEventArgsFilterModelValueFormatter : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.actionComplete.filterModel.values.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.actionComplete.filterModel.values")]
-    public sealed class ActionCompleteEventArgsFilterModelValues : JsObject
-    {
     }
 
     /// <summary>What EJ2 passes or holds as Grid.BeforeCustomFilterOpenEventArgs.dialogInstance.animationSettings.</summary>
@@ -9478,12 +8948,6 @@ public sealed class FusionGrid : FusionComponent
     /// <summary>What EJ2 passes or holds as Grid.MenuEventArgs.column.filter.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "Grid.MenuEventArgs.column.filter")]
     public sealed class MenuEventArgsColumnFilter : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.MenuEventArgs.column.parent.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "Grid.MenuEventArgs.column.parent")]
-    public sealed class MenuEventArgsColumnParent : JsObject
     {
     }
 
@@ -9846,18 +9310,6 @@ public sealed class FusionGrid : FusionComponent
     {
     }
 
-    /// <summary>What EJ2 passes or holds as Grid.AggregateQueryCellInfoEventArgs.style.gridRow.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.AggregateQueryCellInfoEventArgs.style.gridRow")]
-    public sealed class AggregateQueryCellInfoEventArgsStyleGridRow : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.AggregateQueryCellInfoEventArgs.style.style.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.AggregateQueryCellInfoEventArgs.style.style")]
-    public sealed class AggregateQueryCellInfoEventArgsStyleStyle : JsObject
-    {
-    }
-
     /// <summary>What EJ2 passes or holds as Grid.ExcelExportCompleteArgs.gridInstance.childGrid.</summary>
     [Mirrors("@syncfusion/ej2-grids", "Grid.ExcelExportCompleteArgs.gridInstance.childGrid")]
     public sealed class ExcelExportCompleteArgsGridInstanceChildGrid : JsObject
@@ -9957,30 +9409,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Defines the line style of border.</summary>
         public Property<FusionGridExcelBorderLineStyle> LineStyle => Property<FusionGridExcelBorderLineStyle>(optional: true);
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.ExportDetailTemplateEventArgs.row.gridCells.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.ExportDetailTemplateEventArgs.row.gridCells")]
-    public sealed class ExportDetailTemplateEventArgsRowGridCells : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.ExportDetailTemplateEventArgs.row.grouping.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.ExportDetailTemplateEventArgs.row.grouping")]
-    public sealed class ExportDetailTemplateEventArgsRowGrouping : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.ExportDetailTemplateEventArgs.row.pdfGrid.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.ExportDetailTemplateEventArgs.row.pdfGrid")]
-    public sealed class ExportDetailTemplateEventArgsRowPdfGrid : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.ExportDetailTemplateEventArgs.row.rowStyle.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.ExportDetailTemplateEventArgs.row.rowStyle")]
-    public sealed class ExportDetailTemplateEventArgsRowRowStyle : JsObject
-    {
     }
 
     /// <summary>What EJ2 passes or holds as DetailTemplateRow.</summary>
@@ -10098,18 +9526,6 @@ public sealed class FusionGrid : FusionComponent
     /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.textWrapSettings.</summary>
     [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance.textWrapSettings")]
     public sealed class PdfExportCompleteArgsGridInstanceTextWrapSettings : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.PdfHeaderQueryCellInfoEventArgs.cell.cellStyle.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfHeaderQueryCellInfoEventArgs.cell.cellStyle")]
-    public sealed class PdfHeaderQueryCellInfoEventArgsCellCellStyle : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as Grid.PdfHeaderQueryCellInfoEventArgs.cell.gridRow.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.PdfHeaderQueryCellInfoEventArgs.cell.gridRow")]
-    public sealed class PdfHeaderQueryCellInfoEventArgsCellGridRow : JsObject
     {
     }
 

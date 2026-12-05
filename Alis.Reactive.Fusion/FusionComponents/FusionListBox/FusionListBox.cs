@@ -1152,14 +1152,6 @@ public static class FusionListBox
     [Mirrors("@syncfusion/ej2-dropdowns", "ListBox.actionBegin.query")]
     public sealed class ActionBeginEventArgsQuery : JsObject
     {
-        /// <summary>Gets fKey, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> FKey => Property<string>();
-
-        /// <summary>Gets isChild, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsChild => Property<bool>();
-
-        /// <summary>Gets key, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Key => Property<string>();
     }
 
     /// <summary>The Event interface represents an event which takes place on an EventTarget.</summary>

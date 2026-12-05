@@ -21,26 +21,33 @@ observed	tooltipTemplate
 argument	tooltipTemplate	0	object	false
 argument	tooltipTemplate	1	object	false
 argument	tooltipTemplate	2	string	false
+plain	@syncfusion/ej2-inputs	RatingItemEventArgs
 member	@syncfusion/ej2-inputs	RatingItemEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-inputs	RatingItemEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	RatingItemEventArgs	value	property	false	false	false	number
+plain	@syncfusion/ej2-inputs	RatingHoverEventArgs
 member	@syncfusion/ej2-inputs	RatingHoverEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-inputs	RatingHoverEventArgs	event	property	false	false	false	event:MouseEvent
 member	@syncfusion/ej2-inputs	RatingHoverEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	RatingHoverEventArgs	value	property	false	false	false	number
+plain	@syncfusion/ej2-inputs	RatingChangedEventArgs
 member	@syncfusion/ej2-inputs	RatingChangedEventArgs	event	property	false	false	false	event:PointerEvent
 member	@syncfusion/ej2-inputs	RatingChangedEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	RatingChangedEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	RatingChangedEventArgs	previousValue	property	false	false	false	number
 member	@syncfusion/ej2-inputs	RatingChangedEventArgs	value	property	false	false	false	number
 type	@syncfusion/ej2-inputs	Rating.emptyTemplate
+plain	@syncfusion/ej2-inputs	Rating.emptyTemplate
 member	@syncfusion/ej2-inputs	Rating.emptyTemplate	index	property	false	false	false	number
 member	@syncfusion/ej2-inputs	Rating.emptyTemplate	ratingValue	property	false	false	false	number
 type	@syncfusion/ej2-inputs	Rating.fullTemplate
+plain	@syncfusion/ej2-inputs	Rating.fullTemplate
 member	@syncfusion/ej2-inputs	Rating.fullTemplate	index	property	false	false	false	number
 member	@syncfusion/ej2-inputs	Rating.fullTemplate	ratingValue	property	false	false	false	number
 type	@syncfusion/ej2-inputs	Rating.labelTemplate
+plain	@syncfusion/ej2-inputs	Rating.labelTemplate
 member	@syncfusion/ej2-inputs	Rating.labelTemplate	value	property	false	false	false	number
 type	@syncfusion/ej2-inputs	Rating.tooltipTemplate
+plain	@syncfusion/ej2-inputs	Rating.tooltipTemplate
 member	@syncfusion/ej2-inputs	Rating.tooltipTemplate	value	property	false	false	false	number
 member	@syncfusion/ej2-inputs	Rating	value	property	false	false	false	number

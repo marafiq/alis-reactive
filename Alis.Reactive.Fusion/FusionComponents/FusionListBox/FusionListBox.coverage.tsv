@@ -241,17 +241,17 @@ SelectionSettingsModel	showCheckbox	door	Property<bool>
 SelectionSettingsModel	showSelectAll	door	Property<bool>
 ToolbarSettingsModel	items	door	Property<IReadOnlyList<string>>
 ToolbarSettingsModel	position	door	Property<FusionListBoxCheckBoxPosition>
-ActionBeginEventArgsQuery	distincts	skip	the probe saw array
-ActionBeginEventArgsQuery	expands	skip	the probe saw array
-ActionBeginEventArgsQuery	fKey	door	Property<string>
-ActionBeginEventArgsQuery	groupedColumns	skip	the probe saw array
-ActionBeginEventArgsQuery	isChild	door	Property<bool>
-ActionBeginEventArgsQuery	key	door	Property<string>
-ActionBeginEventArgsQuery	lazyLoad	skip	the probe saw array
-ActionBeginEventArgsQuery	params	skip	the probe saw array
-ActionBeginEventArgsQuery	queries	skip	the probe saw array
-ActionBeginEventArgsQuery	sortedColumns	skip	the probe saw array
-ActionBeginEventArgsQuery	subQuery	skip	the probe saw null
+ActionBeginEventArgsQuery	distincts	skip	@hidden
+ActionBeginEventArgsQuery	expands	skip	@hidden
+ActionBeginEventArgsQuery	fKey	skip	@hidden
+ActionBeginEventArgsQuery	groupedColumns	skip	@hidden
+ActionBeginEventArgsQuery	isChild	skip	@hidden
+ActionBeginEventArgsQuery	key	skip	@hidden
+ActionBeginEventArgsQuery	lazyLoad	skip	@hidden
+ActionBeginEventArgsQuery	params	skip	@hidden
+ActionBeginEventArgsQuery	queries	skip	@hidden
+ActionBeginEventArgsQuery	sortedColumns	skip	@hidden
+ActionBeginEventArgsQuery	subQuery	skip	@hidden
 EventObject	isTrusted	door	ReadOnly<bool>
 EventObject	preventDefault	door	1 overload
 EventObject	stopPropagation	door	1 overload

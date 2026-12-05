@@ -15,10 +15,12 @@ observed	prependTemplate
 argument	prependTemplate	1	object	false
 argument	prependTemplate	2	string	false
 argument	prependTemplate	3	element	false
+plain	@syncfusion/ej2-inputs	NumericBlurEventArgs
 member	@syncfusion/ej2-inputs	NumericBlurEventArgs	container	property	false	false	false	element
 member	@syncfusion/ej2-inputs	NumericBlurEventArgs	event	property	false	false	false	event:FocusEvent
 member	@syncfusion/ej2-inputs	NumericBlurEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	NumericBlurEventArgs	value	property	false	false	false	value
+plain	@syncfusion/ej2-inputs	ChangeEventArgs
 member	@syncfusion/ej2-inputs	ChangeEventArgs	event	property	false	false	false	event:MouseEvent
 member	@syncfusion/ej2-inputs	ChangeEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	ChangeEventArgs	isInteraction	property	false	false	false	boolean
@@ -26,8 +28,10 @@ member	@syncfusion/ej2-inputs	ChangeEventArgs	name	property	false	false	false	st
 member	@syncfusion/ej2-inputs	ChangeEventArgs	previousValue	property	false	false	false	value
 member	@syncfusion/ej2-inputs	ChangeEventArgs	value	property	false	false	false	value
 type	@syncfusion/ej2-inputs	NumericTextBox.destroyed
+plain	@syncfusion/ej2-inputs	NumericTextBox.destroyed
 member	@syncfusion/ej2-inputs	NumericTextBox.destroyed	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	NumericTextBox.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	NumericFocusEventArgs
 member	@syncfusion/ej2-inputs	NumericFocusEventArgs	container	property	false	false	false	element
 member	@syncfusion/ej2-inputs	NumericFocusEventArgs	event	property	false	false	false	event:FocusEvent
 member	@syncfusion/ej2-inputs	NumericFocusEventArgs	name	property	false	false	false	string

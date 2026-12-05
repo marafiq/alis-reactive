@@ -545,7 +545,7 @@ ActionBeginEventArgs	data	door	Property<TRow>
 ActionBeginEventArgs	direction	door	Property<string>
 ActionBeginEventArgs	filterChoiceCount	skip	the probe saw null
 ActionBeginEventArgs	filterModel	door	LiveObject<ActionBeginEventArgsFilterModel>
-ActionBeginEventArgs	foreignKeyData	door	LiveObject<ActionBeginEventArgsForeignKeyData>
+ActionBeginEventArgs	foreignKeyData	skip	@hidden
 ActionBeginEventArgs	form	door	LiveObject<HTMLElement>
 ActionBeginEventArgs	fromIndex	door	Property<int>
 ActionBeginEventArgs	index	door	Property<int>
@@ -559,7 +559,7 @@ ActionBeginEventArgs	primaryKeyValue	skip	the probe saw array
 ActionBeginEventArgs	query	door	LiveObject<ActionBeginEventArgsQuery>
 ActionBeginEventArgs	requestType	door	Property<string>
 ActionBeginEventArgs	row	door	LiveObject<HTMLElement>
-ActionBeginEventArgs	rowData	door	Property<TRow>
+ActionBeginEventArgs	rowData	skip	@hidden
 ActionBeginEventArgs	rowIndex	door	Property<int>
 ActionBeginEventArgs	selectedRow	door	Property<double>
 ActionBeginEventArgs	target	door	LiveObject<HTMLElement>
@@ -573,7 +573,7 @@ ActionCompleteEventArgs	data	door	Property<TRow>
 ActionCompleteEventArgs	dataSource	skip	the probe saw array
 ActionCompleteEventArgs	direction	door	Property<string>
 ActionCompleteEventArgs	filterModel	door	LiveObject<ActionCompleteEventArgsFilterModel>
-ActionCompleteEventArgs	foreignKeyData	door	LiveObject<ActionCompleteEventArgsForeignKeyData>
+ActionCompleteEventArgs	foreignKeyData	skip	@hidden
 ActionCompleteEventArgs	form	door	LiveObject<HTMLElement>
 ActionCompleteEventArgs	fromIndex	door	Property<int>
 ActionCompleteEventArgs	index	door	Property<int>
@@ -584,7 +584,7 @@ ActionCompleteEventArgs	primaryKeyValue	skip	the probe saw array
 ActionCompleteEventArgs	promise	skip	the probe saw null
 ActionCompleteEventArgs	requestType	door	Property<string>
 ActionCompleteEventArgs	row	door	LiveObject<HTMLElement>
-ActionCompleteEventArgs	rowData	door	Property<TRow>
+ActionCompleteEventArgs	rowData	skip	@hidden
 ActionCompleteEventArgs	rowIndex	door	Property<int>
 ActionCompleteEventArgs	rows	skip	the probe saw array
 ActionCompleteEventArgs	selectedRow	door	Property<double>
@@ -1830,53 +1830,53 @@ ToolbarObject	getFocusableToolbarItems	door	1 overload
 ToolbarObject	getToolbar	skip	@hidden
 ToolbarObject	refreshToolbarItems	skip	@hidden
 ToolbarObject	toolbar	door	LiveObject<NavigationsToolbar>
-ActionBeginEventArgsFilterModel	cBox	door	LiveObject<HTMLElement>
-ActionBeginEventArgsFilterModel	cBoxFalse	door	LiveObject<HTMLElement>
-ActionBeginEventArgsFilterModel	cBoxTrue	door	LiveObject<HTMLElement>
-ActionBeginEventArgsFilterModel	childRefs	skip	the probe saw array
-ActionBeginEventArgsFilterModel	customFilterOperators	door	LiveObject<ActionBeginEventArgsFilterModelCustomFilterOperators>
-ActionBeginEventArgsFilterModel	customQuery	door	Property<bool>
-ActionBeginEventArgsFilterModel	dialogObj	door	LiveObject<ActionBeginEventArgsFilterModelDialogObj>
-ActionBeginEventArgsFilterModel	dlg	door	LiveObject<HTMLElement>
-ActionBeginEventArgsFilterModel	eventHandlers	door	LiveObject<ActionBeginEventArgsFilterModelEventHandlers>
-ActionBeginEventArgsFilterModel	existingPredicate	door	LiveObject<ActionBeginEventArgsFilterModelExistingPredicate>
-ActionBeginEventArgsFilterModel	filterState	door	Property<bool>
-ActionBeginEventArgsFilterModel	focusedMenuItem	skip	the probe saw null
-ActionBeginEventArgsFilterModel	foreignKeyQuery	door	LiveObject<ActionBeginEventArgsFilterModelForeignKeyQuery>
-ActionBeginEventArgsFilterModel	id	door	Property<string>
-ActionBeginEventArgsFilterModel	infiniteDataCount	door	Property<int>
-ActionBeginEventArgsFilterModel	infiniteInitialLoad	door	Property<bool>
-ActionBeginEventArgsFilterModel	infiniteLoadedElem	skip	the probe saw array
-ActionBeginEventArgsFilterModel	infiniteLocalSelectAll	door	Property<bool>
-ActionBeginEventArgsFilterModel	infiniteManualSelectMaintainPred	skip	the probe saw array
-ActionBeginEventArgsFilterModel	infinitePermenantLocalData	skip	the probe saw array
-ActionBeginEventArgsFilterModel	infiniteQueryExecutionPending	door	Property<bool>
-ActionBeginEventArgsFilterModel	infiniteRenderMod	door	Property<bool>
-ActionBeginEventArgsFilterModel	infiniteScrollAppendDiff	door	Property<double>
-ActionBeginEventArgsFilterModel	infiniteSearchValChange	door	Property<bool>
-ActionBeginEventArgsFilterModel	infiniteSkipCnt	door	Property<double>
-ActionBeginEventArgsFilterModel	infiniteUnloadParentExistPred	skip	the probe saw array
-ActionBeginEventArgsFilterModel	isCheckboxFilterTemplate	door	Property<bool>
-ActionBeginEventArgsFilterModel	isDevice	door	Property<bool>
-ActionBeginEventArgsFilterModel	isExcel	door	Property<bool>
-ActionBeginEventArgsFilterModel	isFiltered	door	Property<double>
-ActionBeginEventArgsFilterModel	localInfiniteSelectAllClicked	door	Property<bool>
-ActionBeginEventArgsFilterModel	localInfiniteSelectionInteracted	door	Property<bool>
-ActionBeginEventArgsFilterModel	localeObj	door	LiveObject<ActionBeginEventArgsFilterModelLocaleObj>
-ActionBeginEventArgsFilterModel	options	door	LiveObject<ActionBeginEventArgsFilterModelOptions>
-ActionBeginEventArgsFilterModel	parent	door	LiveObject<ActionBeginEventArgsFilterModelParent>
-ActionBeginEventArgsFilterModel	prevInfiniteScrollDirection	door	Property<string>
-ActionBeginEventArgsFilterModel	queryFilteredColumn	skip	the probe saw array
-ActionBeginEventArgsFilterModel	renderEmpty	door	Property<bool>
-ActionBeginEventArgsFilterModel	sBox	door	LiveObject<HTMLElement>
-ActionBeginEventArgsFilterModel	sIcon	door	LiveObject<HTMLElement>
-ActionBeginEventArgsFilterModel	sInput	door	LiveObject<HTMLElement>
-ActionBeginEventArgsFilterModel	searchBox	door	LiveObject<HTMLElement>
-ActionBeginEventArgsFilterModel	searchHandler	door	Method
-ActionBeginEventArgsFilterModel	searchInputArgs	door	LiveObject<ActionBeginEventArgsFilterModelSearchInputArgs>
-ActionBeginEventArgsFilterModel	spinner	door	LiveObject<HTMLElement>
-ActionBeginEventArgsFilterModel	valueFormatter	door	LiveObject<ActionBeginEventArgsFilterModelValueFormatter>
-ActionBeginEventArgsFilterModel	values	door	LiveObject<ActionBeginEventArgsFilterModelValues>
+ActionBeginEventArgsFilterModel	cBox	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	cBoxFalse	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	cBoxTrue	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	childRefs	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	customFilterOperators	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	customQuery	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	dialogObj	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	dlg	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	eventHandlers	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	existingPredicate	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	filterState	skip	@hidden
+ActionBeginEventArgsFilterModel	focusedMenuItem	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	foreignKeyQuery	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	id	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	infiniteDataCount	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	infiniteInitialLoad	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	infiniteLoadedElem	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	infiniteLocalSelectAll	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	infiniteManualSelectMaintainPred	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	infinitePermenantLocalData	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	infiniteQueryExecutionPending	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	infiniteRenderMod	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	infiniteScrollAppendDiff	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	infiniteSearchValChange	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	infiniteSkipCnt	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	infiniteUnloadParentExistPred	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	isCheckboxFilterTemplate	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	isDevice	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	isExcel	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	isFiltered	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	localInfiniteSelectAllClicked	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	localInfiniteSelectionInteracted	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	localeObj	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	options	skip	@hidden
+ActionBeginEventArgsFilterModel	parent	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	prevInfiniteScrollDirection	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	queryFilteredColumn	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	renderEmpty	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	sBox	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	sIcon	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	sInput	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	searchBox	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	searchHandler	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	searchInputArgs	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	spinner	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	valueFormatter	skip	no public declaration on its EJ2 class
+ActionBeginEventArgsFilterModel	values	skip	no public declaration on its EJ2 class
 HTMLElement	blur	door	1 overload
 HTMLElement	className	door	Property<string>
 HTMLElement	click	door	1 overload
@@ -1900,75 +1900,75 @@ HTMLElement	scrollWidth	door	ReadOnly<double>
 HTMLElement	tagName	door	ReadOnly<string>
 HTMLElement	textContent	door	Property<string>
 HTMLElement	title	door	Property<string>
-ActionBeginEventArgsQuery	dataManager	skip	the probe saw null
-ActionBeginEventArgsQuery	distincts	skip	the probe saw array
-ActionBeginEventArgsQuery	expands	skip	the probe saw array
-ActionBeginEventArgsQuery	fKey	door	Property<string>
-ActionBeginEventArgsQuery	fromTable	skip	the probe saw null
-ActionBeginEventArgsQuery	groupedColumns	skip	the probe saw array
-ActionBeginEventArgsQuery	isChild	door	Property<bool>
-ActionBeginEventArgsQuery	isCountRequired	door	Property<bool>
-ActionBeginEventArgsQuery	key	door	Property<string>
-ActionBeginEventArgsQuery	lazyLoad	skip	the probe saw array
-ActionBeginEventArgsQuery	params	skip	the probe saw array
-ActionBeginEventArgsQuery	queries	skip	the probe saw array
-ActionBeginEventArgsQuery	sortedColumns	skip	the probe saw array
-ActionBeginEventArgsQuery	subQuery	skip	the probe saw null
-ActionBeginEventArgsQuery	subQuerySelector	skip	the probe saw null
-ActionCompleteEventArgsFilterModel	cBox	door	LiveObject<HTMLElement>
-ActionCompleteEventArgsFilterModel	cBoxFalse	door	LiveObject<HTMLElement>
-ActionCompleteEventArgsFilterModel	cBoxTrue	door	LiveObject<HTMLElement>
-ActionCompleteEventArgsFilterModel	childRefs	skip	the probe saw array
-ActionCompleteEventArgsFilterModel	cmenu	door	LiveObject<HTMLElement>
-ActionCompleteEventArgsFilterModel	customFilterOperators	door	LiveObject<ActionCompleteEventArgsFilterModelCustomFilterOperators>
-ActionCompleteEventArgsFilterModel	customQuery	door	Property<bool>
-ActionCompleteEventArgsFilterModel	dialogObj	door	LiveObject<ActionCompleteEventArgsFilterModelDialogObj>
-ActionCompleteEventArgsFilterModel	dlg	door	LiveObject<HTMLElement>
-ActionCompleteEventArgsFilterModel	eventHandlers	door	LiveObject<ActionCompleteEventArgsFilterModelEventHandlers>
-ActionCompleteEventArgsFilterModel	existingPredicate	door	LiveObject<ActionCompleteEventArgsFilterModelExistingPredicate>
-ActionCompleteEventArgsFilterModel	filterState	door	Property<bool>
-ActionCompleteEventArgsFilterModel	filteredData	skip	the probe saw array
-ActionCompleteEventArgsFilterModel	focusedMenuItem	skip	the probe saw null
-ActionCompleteEventArgsFilterModel	foreignKeyQuery	door	LiveObject<ActionCompleteEventArgsFilterModelForeignKeyQuery>
-ActionCompleteEventArgsFilterModel	fullData	door	Property<IReadOnlyList<TRow>>
-ActionCompleteEventArgsFilterModel	id	door	Property<string>
-ActionCompleteEventArgsFilterModel	infiniteDataCount	door	Property<int>
-ActionCompleteEventArgsFilterModel	infiniteInitialLoad	door	Property<bool>
-ActionCompleteEventArgsFilterModel	infiniteLoadedElem	skip	the probe saw array
-ActionCompleteEventArgsFilterModel	infiniteLocalSelectAll	door	Property<bool>
-ActionCompleteEventArgsFilterModel	infiniteManualSelectMaintainPred	skip	the probe saw array
-ActionCompleteEventArgsFilterModel	infinitePermenantLocalData	skip	the probe saw array
-ActionCompleteEventArgsFilterModel	infiniteQueryExecutionPending	door	Property<bool>
-ActionCompleteEventArgsFilterModel	infiniteRenderMod	door	Property<bool>
-ActionCompleteEventArgsFilterModel	infiniteScrollAppendDiff	door	Property<double>
-ActionCompleteEventArgsFilterModel	infiniteSearchValChange	door	Property<bool>
-ActionCompleteEventArgsFilterModel	infiniteSkipCnt	door	Property<double>
-ActionCompleteEventArgsFilterModel	infiniteUnloadParentExistPred	skip	the probe saw array
-ActionCompleteEventArgsFilterModel	isCMenuOpen	door	Property<bool>
-ActionCompleteEventArgsFilterModel	isCheckboxFilterTemplate	door	Property<bool>
-ActionCompleteEventArgsFilterModel	isDevice	door	Property<bool>
-ActionCompleteEventArgsFilterModel	isExcel	door	Property<bool>
-ActionCompleteEventArgsFilterModel	isFiltered	door	Property<double>
-ActionCompleteEventArgsFilterModel	itemsCnt	door	Property<double>
-ActionCompleteEventArgsFilterModel	localInfiniteSelectAllClicked	door	Property<bool>
-ActionCompleteEventArgsFilterModel	localInfiniteSelectionInteracted	door	Property<bool>
-ActionCompleteEventArgsFilterModel	localeObj	door	LiveObject<ActionCompleteEventArgsFilterModelLocaleObj>
-ActionCompleteEventArgsFilterModel	menu	door	LiveObject<HTMLElement>
-ActionCompleteEventArgsFilterModel	options	door	LiveObject<ActionCompleteEventArgsFilterModelOptions>
-ActionCompleteEventArgsFilterModel	parent	door	LiveObject<ActionCompleteEventArgsFilterModelParent>
-ActionCompleteEventArgsFilterModel	prevInfiniteScrollDirection	door	Property<string>
-ActionCompleteEventArgsFilterModel	queryFilteredColumn	skip	the probe saw array
-ActionCompleteEventArgsFilterModel	renderEmpty	door	Property<bool>
-ActionCompleteEventArgsFilterModel	result	door	LiveObject<ActionCompleteEventArgsFilterModelResult>
-ActionCompleteEventArgsFilterModel	sBox	door	LiveObject<HTMLElement>
-ActionCompleteEventArgsFilterModel	sIcon	door	LiveObject<HTMLElement>
-ActionCompleteEventArgsFilterModel	sInput	door	LiveObject<HTMLElement>
-ActionCompleteEventArgsFilterModel	searchBox	door	LiveObject<HTMLElement>
-ActionCompleteEventArgsFilterModel	searchHandler	door	Method
-ActionCompleteEventArgsFilterModel	searchInputArgs	door	LiveObject<ActionCompleteEventArgsFilterModelSearchInputArgs>
-ActionCompleteEventArgsFilterModel	spinner	door	LiveObject<HTMLElement>
-ActionCompleteEventArgsFilterModel	valueFormatter	door	LiveObject<ActionCompleteEventArgsFilterModelValueFormatter>
-ActionCompleteEventArgsFilterModel	values	door	LiveObject<ActionCompleteEventArgsFilterModelValues>
+ActionBeginEventArgsQuery	dataManager	skip	@hidden
+ActionBeginEventArgsQuery	distincts	skip	@hidden
+ActionBeginEventArgsQuery	expands	skip	@hidden
+ActionBeginEventArgsQuery	fKey	skip	@hidden
+ActionBeginEventArgsQuery	fromTable	skip	@hidden
+ActionBeginEventArgsQuery	groupedColumns	skip	@hidden
+ActionBeginEventArgsQuery	isChild	skip	@hidden
+ActionBeginEventArgsQuery	isCountRequired	skip	@hidden
+ActionBeginEventArgsQuery	key	skip	@hidden
+ActionBeginEventArgsQuery	lazyLoad	skip	@hidden
+ActionBeginEventArgsQuery	params	skip	@hidden
+ActionBeginEventArgsQuery	queries	skip	@hidden
+ActionBeginEventArgsQuery	sortedColumns	skip	@hidden
+ActionBeginEventArgsQuery	subQuery	skip	@hidden
+ActionBeginEventArgsQuery	subQuerySelector	skip	@hidden
+ActionCompleteEventArgsFilterModel	cBox	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	cBoxFalse	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	cBoxTrue	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	childRefs	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	cmenu	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	customFilterOperators	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	customQuery	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	dialogObj	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	dlg	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	eventHandlers	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	existingPredicate	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	filterState	skip	@hidden
+ActionCompleteEventArgsFilterModel	filteredData	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	focusedMenuItem	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	foreignKeyQuery	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	fullData	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	id	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	infiniteDataCount	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	infiniteInitialLoad	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	infiniteLoadedElem	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	infiniteLocalSelectAll	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	infiniteManualSelectMaintainPred	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	infinitePermenantLocalData	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	infiniteQueryExecutionPending	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	infiniteRenderMod	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	infiniteScrollAppendDiff	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	infiniteSearchValChange	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	infiniteSkipCnt	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	infiniteUnloadParentExistPred	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	isCMenuOpen	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	isCheckboxFilterTemplate	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	isDevice	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	isExcel	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	isFiltered	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	itemsCnt	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	localInfiniteSelectAllClicked	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	localInfiniteSelectionInteracted	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	localeObj	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	menu	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	options	skip	@hidden
+ActionCompleteEventArgsFilterModel	parent	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	prevInfiniteScrollDirection	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	queryFilteredColumn	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	renderEmpty	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	result	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	sBox	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	sIcon	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	sInput	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	searchBox	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	searchHandler	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	searchInputArgs	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	spinner	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	valueFormatter	skip	no public declaration on its EJ2 class
+ActionCompleteEventArgsFilterModel	values	skip	no public declaration on its EJ2 class
 BeforeBatchSaveArgsBatchChanges	addedRecords	door	Property<IReadOnlyList<TRow>>
 BeforeBatchSaveArgsBatchChanges	changedRecords	door	Property<IReadOnlyList<TRow>>
 BeforeBatchSaveArgsBatchChanges	deletedRecords	door	Property<IReadOnlyList<TRow>>
@@ -2295,17 +2295,17 @@ MenuEventArgsColumn	enableRowSpan	door	Property<bool>
 MenuEventArgsColumn	field	door	Property<string>
 MenuEventArgsColumn	filter	door	LiveObject<MenuEventArgsColumnFilter>
 MenuEventArgsColumn	foreignKeyField	door	Property<string>
-MenuEventArgsColumn	getEditTemplate	door	Method
-MenuEventArgsColumn	getFilterTemplate	door	Method
+MenuEventArgsColumn	getEditTemplate	skip	@hidden
+MenuEventArgsColumn	getFilterTemplate	skip	@hidden
 MenuEventArgsColumn	headerText	door	Property<string>
 MenuEventArgsColumn	headerValueAccessor	skip	the probe saw null
 MenuEventArgsColumn	index	door	Property<int>
-MenuEventArgsColumn	parent	door	LiveObject<MenuEventArgsColumnParent>
+MenuEventArgsColumn	parent	skip	no public declaration on its EJ2 class
 MenuEventArgsColumn	showColumnMenu	door	Property<bool>
 MenuEventArgsColumn	showInColumnChooser	door	Property<bool>
-MenuEventArgsColumn	sortDirection	door	Property<string>
+MenuEventArgsColumn	sortDirection	skip	no public declaration on its EJ2 class
 MenuEventArgsColumn	templateOptions	door	LiveObject<MenuEventArgsColumnTemplateOptions>
-MenuEventArgsColumn	toJSON	door	Method
+MenuEventArgsColumn	toJSON	skip	@hidden
 MenuEventArgsColumn	type	door	Property<string>
 MenuEventArgsColumn	uid	door	Property<string>
 MenuEventArgsColumn	valueAccessor	door	Method
@@ -2454,11 +2454,11 @@ AggregateQueryCellInfoEventArgsRow	parent	skip	the probe saw null
 AggregateQueryCellInfoEventArgsRow	parentUid	skip	the probe saw null
 AggregateQueryCellInfoEventArgsRow	uid	door	Property<string>
 AggregateQueryCellInfoEventArgsRow	visible	door	Property<bool>
-AggregateQueryCellInfoEventArgsStyle	cells	skip	the probe saw array
-AggregateQueryCellInfoEventArgsStyle	gridRow	door	LiveObject<AggregateQueryCellInfoEventArgsStyleGridRow>
-AggregateQueryCellInfoEventArgsStyle	index	door	Property<int>
-AggregateQueryCellInfoEventArgsStyle	style	door	LiveObject<AggregateQueryCellInfoEventArgsStyleStyle>
-AggregateQueryCellInfoEventArgsStyle	value	door	Property<string>
+AggregateQueryCellInfoEventArgsStyle	cells	skip	no public declaration on its EJ2 class
+AggregateQueryCellInfoEventArgsStyle	gridRow	skip	no public declaration on its EJ2 class
+AggregateQueryCellInfoEventArgsStyle	index	skip	no public declaration on its EJ2 class
+AggregateQueryCellInfoEventArgsStyle	style	skip	no public declaration on its EJ2 class
+AggregateQueryCellInfoEventArgsStyle	value	skip	no public declaration on its EJ2 class
 ExcelExportCompleteArgsGridInstance	adaptiveUIMode	door	Property<string>
 ExcelExportCompleteArgsGridInstance	aggregates	skip	the probe saw array
 ExcelExportCompleteArgsGridInstance	allowExcelExport	door	Property<bool>
@@ -2575,25 +2575,25 @@ PdfGridCell	isRowMergeStart	door	Property<bool>
 ExportDetailDataBoundEventArgsExportProperties	columns	skip	the probe saw null
 ExportDetailDataBoundEventArgsExportProperties	dataSource	skip	the probe saw null
 ExportDetailDataBoundEventArgsExportProperties	query	skip	the probe saw null
-ExportDetailTemplateEventArgsRow	bColumnSpanExists	door	Property<bool>
-ExportDetailTemplateEventArgsRow	cells	skip	the probe saw array
-ExportDetailTemplateEventArgsRow	gridCells	door	LiveObject<ExportDetailTemplateEventArgsRowGridCells>
-ExportDetailTemplateEventArgsRow	gridRowOverflowIndex	door	Property<int>
-ExportDetailTemplateEventArgsRow	grouping	door	LiveObject<ExportDetailTemplateEventArgsRowGrouping>
-ExportDetailTemplateEventArgsRow	index	door	Property<int>
+ExportDetailTemplateEventArgsRow	bColumnSpanExists	skip	no public declaration on its EJ2 class
+ExportDetailTemplateEventArgsRow	cells	skip	no public declaration on its EJ2 class
+ExportDetailTemplateEventArgsRow	gridCells	skip	no public declaration on its EJ2 class
+ExportDetailTemplateEventArgsRow	gridRowOverflowIndex	skip	no public declaration on its EJ2 class
+ExportDetailTemplateEventArgsRow	grouping	skip	no public declaration on its EJ2 class
+ExportDetailTemplateEventArgsRow	index	skip	no public declaration on its EJ2 class
 ExportDetailTemplateEventArgsRow	isHeaderRow	door	Property<bool>
 ExportDetailTemplateEventArgsRow	isPageBreakRowSpanApplied	door	Property<bool>
-ExportDetailTemplateEventArgsRow	isRowHeightSet	door	Property<bool>
-ExportDetailTemplateEventArgsRow	isRowMergeComplete	door	Property<bool>
+ExportDetailTemplateEventArgsRow	isRowHeightSet	skip	no public declaration on its EJ2 class
+ExportDetailTemplateEventArgsRow	isRowMergeComplete	skip	no public declaration on its EJ2 class
 ExportDetailTemplateEventArgsRow	isRowSpanRowHeightSet	door	Property<bool>
-ExportDetailTemplateEventArgsRow	isrowFinish	door	Property<bool>
+ExportDetailTemplateEventArgsRow	isrowFinish	skip	no public declaration on its EJ2 class
 ExportDetailTemplateEventArgsRow	noOfPageCount	door	Property<int>
-ExportDetailTemplateEventArgsRow	pdfGrid	door	LiveObject<ExportDetailTemplateEventArgsRowPdfGrid>
+ExportDetailTemplateEventArgsRow	pdfGrid	skip	no public declaration on its EJ2 class
 ExportDetailTemplateEventArgsRow	repeatFlag	door	Property<bool>
 ExportDetailTemplateEventArgsRow	rowFontSplit	door	Property<bool>
-ExportDetailTemplateEventArgsRow	rowHeight	door	Property<double>
-ExportDetailTemplateEventArgsRow	rowStyle	door	LiveObject<ExportDetailTemplateEventArgsRowRowStyle>
-ExportDetailTemplateEventArgsRow	rowWidth	door	Property<double>
+ExportDetailTemplateEventArgsRow	rowHeight	skip	no public declaration on its EJ2 class
+ExportDetailTemplateEventArgsRow	rowStyle	skip	no public declaration on its EJ2 class
+ExportDetailTemplateEventArgsRow	rowWidth	skip	no public declaration on its EJ2 class
 DetailTemplateProperties	columnCount	door	Property<int>
 DetailTemplateProperties	columnHeader	door	LiveObjects<DetailTemplateRow>
 DetailTemplateProperties	hyperLink	door	LiveObject<Hyperlink>
@@ -2752,21 +2752,21 @@ PdfExportCompleteArgsGridInstance	textWrapSettings	door	LiveObject<PdfExportComp
 PdfExportCompleteArgsGridInstance	toolbar	skip	the probe saw array
 PdfExportCompleteArgsGridInstance	toolbarTemplate	skip	the probe saw null
 PdfExportCompleteArgsGridInstance	width	door	Property<string>
-PdfHeaderQueryCellInfoEventArgsCell	cellHeight	door	Property<double>
-PdfHeaderQueryCellInfoEventArgsCell	cellStyle	door	LiveObject<PdfHeaderQueryCellInfoEventArgsCellCellStyle>
-PdfHeaderQueryCellInfoEventArgsCell	cellWidth	door	Property<double>
-PdfHeaderQueryCellInfoEventArgsCell	colSpan	door	Property<double>
-PdfHeaderQueryCellInfoEventArgsCell	finsh	door	Property<bool>
-PdfHeaderQueryCellInfoEventArgsCell	fontSpilt	door	Property<bool>
-PdfHeaderQueryCellInfoEventArgsCell	gridRow	door	LiveObject<PdfHeaderQueryCellInfoEventArgsCellGridRow>
-PdfHeaderQueryCellInfoEventArgsCell	gridRowSpan	door	Property<double>
+PdfHeaderQueryCellInfoEventArgsCell	cellHeight	skip	no public declaration on its EJ2 class
+PdfHeaderQueryCellInfoEventArgsCell	cellStyle	skip	no public declaration on its EJ2 class
+PdfHeaderQueryCellInfoEventArgsCell	cellWidth	skip	no public declaration on its EJ2 class
+PdfHeaderQueryCellInfoEventArgsCell	colSpan	skip	no public declaration on its EJ2 class
+PdfHeaderQueryCellInfoEventArgsCell	finsh	skip	no public declaration on its EJ2 class
+PdfHeaderQueryCellInfoEventArgsCell	fontSpilt	skip	no public declaration on its EJ2 class
+PdfHeaderQueryCellInfoEventArgsCell	gridRow	skip	no public declaration on its EJ2 class
+PdfHeaderQueryCellInfoEventArgsCell	gridRowSpan	skip	no public declaration on its EJ2 class
 PdfHeaderQueryCellInfoEventArgsCell	hasColSpan	door	Property<bool>
 PdfHeaderQueryCellInfoEventArgsCell	hasRowSpan	door	Property<bool>
-PdfHeaderQueryCellInfoEventArgsCell	isFinish	door	Property<bool>
-PdfHeaderQueryCellInfoEventArgsCell	objectValue	door	Property<string>
-PdfHeaderQueryCellInfoEventArgsCell	present	door	Property<bool>
-PdfHeaderQueryCellInfoEventArgsCell	rowSpanRemainingHeight	door	Property<double>
-PdfHeaderQueryCellInfoEventArgsCell	tempval	door	Property<double>
+PdfHeaderQueryCellInfoEventArgsCell	isFinish	skip	no public declaration on its EJ2 class
+PdfHeaderQueryCellInfoEventArgsCell	objectValue	skip	no public declaration on its EJ2 class
+PdfHeaderQueryCellInfoEventArgsCell	present	skip	no public declaration on its EJ2 class
+PdfHeaderQueryCellInfoEventArgsCell	rowSpanRemainingHeight	skip	no public declaration on its EJ2 class
+PdfHeaderQueryCellInfoEventArgsCell	tempval	skip	no public declaration on its EJ2 class
 PdfHeaderQueryCellInfoEventArgsGridCell	cellType	door	Property<double>
 PdfHeaderQueryCellInfoEventArgsGridCell	column	door	LiveObject<PdfHeaderQueryCellInfoEventArgsGridCellColumn>
 PdfHeaderQueryCellInfoEventArgsGridCell	index	door	Property<int>

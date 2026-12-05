@@ -11,20 +11,25 @@ observed	loaded
 argument	loaded	0	object	false
 observed	tooltipRender
 argument	tooltipRender	0	object	false
+plain	@syncfusion/ej2-charts	IPrintEventArgs
 member	@syncfusion/ej2-charts	IPrintEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-charts	IPrintEventArgs	htmlContent	property	false	false	false	element
 member	@syncfusion/ej2-charts	IPrintEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IBulletMouseEventArgs
 member	@syncfusion/ej2-charts	IBulletMouseEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-charts	IBulletMouseEventArgs	target	property	false	false	false	string
 member	@syncfusion/ej2-charts	IBulletMouseEventArgs	x	property	false	false	false	number
 member	@syncfusion/ej2-charts	IBulletMouseEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-charts	IBulletLegendRenderEventArgs
 member	@syncfusion/ej2-charts	IBulletLegendRenderEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-charts	IBulletLegendRenderEventArgs	fill	property	false	false	false	string
 member	@syncfusion/ej2-charts	IBulletLegendRenderEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-charts	IBulletLegendRenderEventArgs	shape	property	false	false	false	string
 member	@syncfusion/ej2-charts	IBulletLegendRenderEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-charts	IBulletLoadedEventArgs
 member	@syncfusion/ej2-charts	IBulletLoadedEventArgs	bulletChart	property	false	false	false	object
 type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart
+chain	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	charts.BulletChart base.Component base.Base
 member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	animation	property	true	false	false	object
 type	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart.animation
 member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	border	property	true	false	false	object
@@ -83,6 +88,7 @@ member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	val
 member	@syncfusion/ej2-charts	BulletChart.IBulletLoadedEventArgs.bulletChart	width	property	false	false	false	string
 member	@syncfusion/ej2-charts	IBulletLoadedEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-charts	IBulletLoadedEventArgs	theme	property	true	false	false	string
+plain	@syncfusion/ej2-charts	IBulletchartTooltipEventArgs
 member	@syncfusion/ej2-charts	IBulletchartTooltipEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-charts	IBulletchartTooltipEventArgs	target	property	false	false	false	array
 member	@syncfusion/ej2-charts	IBulletchartTooltipEventArgs	text	property	false	false	false	string

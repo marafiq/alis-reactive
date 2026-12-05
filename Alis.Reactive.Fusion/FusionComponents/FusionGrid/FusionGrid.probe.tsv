@@ -189,6 +189,7 @@ argument	toolbarTemplate	0	object	false
 argument	toolbarTemplate	1	object	false
 argument	toolbarTemplate	2	string	false
 type	@syncfusion/ej2-grids	Grid.actionBegin
+plain	@syncfusion/ej2-grids	Grid.actionBegin
 member	@syncfusion/ej2-grids	Grid.actionBegin	action	property	true	false	false	string
 member	@syncfusion/ej2-grids	Grid.actionBegin	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.actionBegin	columnName	property	true	false	false	string
@@ -199,6 +200,7 @@ member	@syncfusion/ej2-grids	Grid.actionBegin	direction	property	true	false	fals
 member	@syncfusion/ej2-grids	Grid.actionBegin	filterChoiceCount	property	true	true	false	null
 member	@syncfusion/ej2-grids	Grid.actionBegin	filterModel	property	true	false	false	object
 type	@syncfusion/ej2-grids	Grid.actionBegin.filterModel
+chain	@syncfusion/ej2-grids	Grid.actionBegin.filterModel	grids.ExcelFilterBase grids.CheckBoxFilterBase
 member	@syncfusion/ej2-grids	Grid.actionBegin.filterModel	cBox	property	false	false	false	element
 member	@syncfusion/ej2-grids	Grid.actionBegin.filterModel	cBoxFalse	property	false	false	false	element
 member	@syncfusion/ej2-grids	Grid.actionBegin.filterModel	cBoxTrue	property	false	false	false	element
@@ -259,6 +261,7 @@ member	@syncfusion/ej2-grids	Grid.actionBegin.filterModel	values	property	false	
 type	@syncfusion/ej2-grids	Grid.actionBegin.filterModel.values
 member	@syncfusion/ej2-grids	Grid.actionBegin	foreignKeyData	property	true	false	false	object
 type	@syncfusion/ej2-grids	Grid.actionBegin.foreignKeyData
+plain	@syncfusion/ej2-grids	Grid.actionBegin.foreignKeyData
 member	@syncfusion/ej2-grids	Grid.actionBegin	form	property	true	false	false	element
 member	@syncfusion/ej2-grids	Grid.actionBegin	fromIndex	property	true	false	false	number
 member	@syncfusion/ej2-grids	Grid.actionBegin	index	property	true	false	false	number
@@ -271,6 +274,7 @@ member	@syncfusion/ej2-grids	Grid.actionBegin	primaryKey	property	true	false	fal
 member	@syncfusion/ej2-grids	Grid.actionBegin	primaryKeyValue	property	true	false	false	array
 member	@syncfusion/ej2-grids	Grid.actionBegin	query	property	true	false	false	object
 type	@syncfusion/ej2-grids	Grid.actionBegin.query
+chain	@syncfusion/ej2-grids	Grid.actionBegin.query	data.Query
 member	@syncfusion/ej2-grids	Grid.actionBegin.query	dataManager	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.actionBegin.query	distincts	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.actionBegin.query	expands	property	false	false	false	array
@@ -296,6 +300,7 @@ member	@syncfusion/ej2-grids	Grid.actionBegin	toColumnUid	property	true	false	fa
 member	@syncfusion/ej2-grids	Grid.actionBegin	toIndex	property	true	false	false	number
 member	@syncfusion/ej2-grids	Grid.actionBegin	type	property	true	false	false	string
 type	@syncfusion/ej2-grids	Grid.actionComplete
+plain	@syncfusion/ej2-grids	Grid.actionComplete
 member	@syncfusion/ej2-grids	Grid.actionComplete	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.actionComplete	columnName	property	true	false	false	string
 member	@syncfusion/ej2-grids	Grid.actionComplete	columnType	property	true	false	false	string
@@ -304,6 +309,7 @@ member	@syncfusion/ej2-grids	Grid.actionComplete	dataSource	property	true	false	
 member	@syncfusion/ej2-grids	Grid.actionComplete	direction	property	true	false	false	string
 member	@syncfusion/ej2-grids	Grid.actionComplete	filterModel	property	true	false	false	object
 type	@syncfusion/ej2-grids	Grid.actionComplete.filterModel
+chain	@syncfusion/ej2-grids	Grid.actionComplete.filterModel	grids.ExcelFilterBase grids.CheckBoxFilterBase
 member	@syncfusion/ej2-grids	Grid.actionComplete.filterModel	cBox	property	false	false	false	element
 member	@syncfusion/ej2-grids	Grid.actionComplete.filterModel	cBoxFalse	property	false	false	false	element
 member	@syncfusion/ej2-grids	Grid.actionComplete.filterModel	cBoxTrue	property	false	false	false	element
@@ -372,6 +378,7 @@ member	@syncfusion/ej2-grids	Grid.actionComplete.filterModel	values	property	fal
 type	@syncfusion/ej2-grids	Grid.actionComplete.filterModel.values
 member	@syncfusion/ej2-grids	Grid.actionComplete	foreignKeyData	property	true	false	false	object
 type	@syncfusion/ej2-grids	Grid.actionComplete.foreignKeyData
+plain	@syncfusion/ej2-grids	Grid.actionComplete.foreignKeyData
 member	@syncfusion/ej2-grids	Grid.actionComplete	form	property	true	false	false	element
 member	@syncfusion/ej2-grids	Grid.actionComplete	fromIndex	property	true	false	false	number
 member	@syncfusion/ej2-grids	Grid.actionComplete	index	property	true	false	false	number
@@ -390,10 +397,12 @@ member	@syncfusion/ej2-grids	Grid.actionComplete	target	property	true	true	false
 member	@syncfusion/ej2-grids	Grid.actionComplete	toColumnUid	property	true	false	false	string
 member	@syncfusion/ej2-grids	Grid.actionComplete	toIndex	property	true	false	false	number
 member	@syncfusion/ej2-grids	Grid.actionComplete	type	property	true	false	false	string
+plain	@syncfusion/ej2-grids	BatchAddArgs
 member	@syncfusion/ej2-grids	BatchAddArgs	cell	property	false	false	false	element
 member	@syncfusion/ej2-grids	BatchAddArgs	columnIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	BatchAddArgs	columnObject	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.BatchAddArgs.columnObject
+chain	@syncfusion/ej2-grids	Grid.BatchAddArgs.columnObject	grids.Column
 member	@syncfusion/ej2-grids	Grid.BatchAddArgs.columnObject	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.BatchAddArgs.columnObject	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.BatchAddArgs.columnObject	allowGrouping	property	false	false	false	boolean
@@ -436,16 +445,20 @@ member	@syncfusion/ej2-grids	BatchAddArgs	defaultData	property	false	false	false
 member	@syncfusion/ej2-grids	BatchAddArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	BatchAddArgs	primaryKey	property	false	false	false	array
 member	@syncfusion/ej2-grids	BatchAddArgs	row	property	false	false	false	element
+plain	@syncfusion/ej2-grids	BatchCancelArgs
 member	@syncfusion/ej2-grids	BatchCancelArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	BatchCancelArgs	requestType	property	false	false	false	string
 member	@syncfusion/ej2-grids	BatchCancelArgs	rows	property	false	false	false	array
+plain	@syncfusion/ej2-grids	BatchDeleteArgs
 member	@syncfusion/ej2-grids	BatchDeleteArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	BatchDeleteArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	BatchDeleteArgs	primaryKey	property	false	false	false	array
 member	@syncfusion/ej2-grids	BatchDeleteArgs	rowData	property	false	false	false	rows
 member	@syncfusion/ej2-grids	BatchDeleteArgs	rowIndex	property	false	false	false	number
+plain	@syncfusion/ej2-grids	BeforeAutoFillEventArgs
 member	@syncfusion/ej2-grids	BeforeAutoFillEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.BeforeAutoFillEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.BeforeAutoFillEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.BeforeAutoFillEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.BeforeAutoFillEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.BeforeAutoFillEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -484,30 +497,37 @@ member	@syncfusion/ej2-grids	Grid.BeforeAutoFillEventArgs.column	visible	propert
 member	@syncfusion/ej2-grids	Grid.BeforeAutoFillEventArgs.column	width	property	false	false	false	number
 member	@syncfusion/ej2-grids	BeforeAutoFillEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	BeforeAutoFillEventArgs	value	property	false	false	false	string
+plain	@syncfusion/ej2-grids	BeforeBatchAddArgs
 member	@syncfusion/ej2-grids	BeforeBatchAddArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	BeforeBatchAddArgs	defaultData	property	false	false	false	row
 member	@syncfusion/ej2-grids	BeforeBatchAddArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	BeforeBatchAddArgs	primaryKey	property	false	false	false	array
+plain	@syncfusion/ej2-grids	BeforeBatchDeleteArgs
 member	@syncfusion/ej2-grids	BeforeBatchDeleteArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	BeforeBatchDeleteArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	BeforeBatchDeleteArgs	primaryKey	property	false	false	false	array
 member	@syncfusion/ej2-grids	BeforeBatchDeleteArgs	row	property	false	false	false	elements
 member	@syncfusion/ej2-grids	BeforeBatchDeleteArgs	rowData	property	false	false	false	rows
 member	@syncfusion/ej2-grids	BeforeBatchDeleteArgs	rowIndex	property	false	false	false	number
+plain	@syncfusion/ej2-grids	BeforeBatchSaveArgs
 member	@syncfusion/ej2-grids	BeforeBatchSaveArgs	batchChanges	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.BeforeBatchSaveArgs.batchChanges
+plain	@syncfusion/ej2-grids	Grid.BeforeBatchSaveArgs.batchChanges
 member	@syncfusion/ej2-grids	Grid.BeforeBatchSaveArgs.batchChanges	addedRecords	property	false	false	false	rows
 member	@syncfusion/ej2-grids	Grid.BeforeBatchSaveArgs.batchChanges	changedRecords	property	false	false	false	rows
 member	@syncfusion/ej2-grids	Grid.BeforeBatchSaveArgs.batchChanges	deletedRecords	property	false	false	false	rows
 member	@syncfusion/ej2-grids	BeforeBatchSaveArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	BeforeBatchSaveArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	BeforeCopyEventArgs
 member	@syncfusion/ej2-grids	BeforeCopyEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	BeforeCopyEventArgs	data	property	false	false	false	string
 member	@syncfusion/ej2-grids	BeforeCopyEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	BeforeCustomFilterOpenEventArgs
 member	@syncfusion/ej2-grids	BeforeCustomFilterOpenEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	BeforeCustomFilterOpenEventArgs	column	property	false	false	false	string
 member	@syncfusion/ej2-grids	BeforeCustomFilterOpenEventArgs	dialogInstance	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.BeforeCustomFilterOpenEventArgs.dialogInstance
+chain	@syncfusion/ej2-grids	Grid.BeforeCustomFilterOpenEventArgs.dialogInstance	popups.Dialog base.Component base.Base
 member	@syncfusion/ej2-grids	Grid.BeforeCustomFilterOpenEventArgs.dialogInstance	allowDragging	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.BeforeCustomFilterOpenEventArgs.dialogInstance	animationSettings	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.BeforeCustomFilterOpenEventArgs.dialogInstance.animationSettings
@@ -532,8 +552,10 @@ member	@syncfusion/ej2-grids	Grid.BeforeCustomFilterOpenEventArgs.dialogInstance
 member	@syncfusion/ej2-grids	Grid.BeforeCustomFilterOpenEventArgs.dialogInstance	zIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	BeforeCustomFilterOpenEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	BeforeCustomFilterOpenEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-grids	BeforeDataBoundArgs
 member	@syncfusion/ej2-grids	BeforeDataBoundArgs	actionArgs	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.actionArgs
+plain	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.actionArgs
 member	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.actionArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.actionArgs	columnName	property	true	false	false	string
 member	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.actionArgs	direction	property	true	false	false	string
@@ -547,6 +569,7 @@ member	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.actionArgs	toIndex	propert
 member	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.actionArgs	type	property	true	false	false	string
 member	@syncfusion/ej2-grids	BeforeDataBoundArgs	aggregates	property	true	false	false	object
 type	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.aggregates
+plain	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.aggregates
 member	@syncfusion/ej2-grids	BeforeDataBoundArgs	count	property	false	false	false	number
 member	@syncfusion/ej2-grids	BeforeDataBoundArgs	enablePersistence	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	BeforeDataBoundArgs	id	property	true	false	false	string
@@ -555,6 +578,7 @@ member	@syncfusion/ej2-grids	BeforeDataBoundArgs	json	property	true	false	false	
 member	@syncfusion/ej2-grids	BeforeDataBoundArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	BeforeDataBoundArgs	query	property	true	false	false	object
 type	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.query
+chain	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.query	data.Query
 member	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.query	dataManager	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.query	distincts	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.query	expands	property	false	false	false	array
@@ -573,9 +597,11 @@ member	@syncfusion/ej2-grids	Grid.BeforeDataBoundArgs.query	subQuerySelector	pro
 member	@syncfusion/ej2-grids	BeforeDataBoundArgs	result	property	false	false	false	mixed:array|rows
 type	@syncfusion/ej2-grids	Grid.beforeDetailTemplateDetach
 type	@syncfusion/ej2-grids	Grid.beforeExcelExport
+plain	@syncfusion/ej2-grids	Grid.beforeExcelExport
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport	gridObject	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject
+chain	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	grids.Grid base.Component base.Base
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	adaptiveUIMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	aggregates	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	allowExcelExport	property	false	false	false	boolean
@@ -674,9 +700,11 @@ member	@syncfusion/ej2-grids	Grid.beforeExcelExport	isMultipleExport	property	fa
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport	requestType	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport	workbook	property	false	true	false	null
+plain	@syncfusion/ej2-grids	AdaptiveDialogEventArgs
 member	@syncfusion/ej2-grids	AdaptiveDialogEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	AdaptiveDialogEventArgs	dialogObj	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.AdaptiveDialogEventArgs.dialogObj
+chain	@syncfusion/ej2-grids	Grid.AdaptiveDialogEventArgs.dialogObj	popups.Dialog base.Component base.Base
 member	@syncfusion/ej2-grids	Grid.AdaptiveDialogEventArgs.dialogObj	allowDragging	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.AdaptiveDialogEventArgs.dialogObj	animationSettings	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.AdaptiveDialogEventArgs.dialogObj.animationSettings
@@ -702,6 +730,7 @@ member	@syncfusion/ej2-grids	Grid.AdaptiveDialogEventArgs.dialogObj	width	proper
 member	@syncfusion/ej2-grids	Grid.AdaptiveDialogEventArgs.dialogObj	zIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	AdaptiveDialogEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	AdaptiveDialogEventArgs	requestType	property	false	false	false	string
+plain	@syncfusion/ej2-grids	ColumnChooserEventArgs
 member	@syncfusion/ej2-grids	ColumnChooserEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	ColumnChooserEventArgs	columns	property	false	false	false	array
 member	@syncfusion/ej2-grids	ColumnChooserEventArgs	element	property	false	false	false	element
@@ -710,8 +739,10 @@ member	@syncfusion/ej2-grids	ColumnChooserEventArgs	requestType	property	false	f
 member	@syncfusion/ej2-grids	ColumnChooserEventArgs	searchOperator	property	false	false	false	string
 member	@syncfusion/ej2-grids	ColumnChooserEventArgs	selectedColumns	property	false	false	false	array
 member	@syncfusion/ej2-grids	ColumnChooserEventArgs	sortDirection	property	false	false	false	string
+plain	@syncfusion/ej2-grids	BeforePasteEventArgs
 member	@syncfusion/ej2-grids	BeforePasteEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.BeforePasteEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.BeforePasteEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.BeforePasteEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.BeforePasteEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.BeforePasteEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -753,14 +784,17 @@ member	@syncfusion/ej2-grids	BeforePasteEventArgs	data	property	false	false	fals
 member	@syncfusion/ej2-grids	BeforePasteEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	BeforePasteEventArgs	rowIndex	property	false	false	false	number
 type	@syncfusion/ej2-grids	Grid.beforePdfExport
+plain	@syncfusion/ej2-grids	Grid.beforePdfExport
 member	@syncfusion/ej2-grids	Grid.beforePdfExport	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.beforePdfExport	generateQuery	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.beforePdfExport	gridDrawPosition	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.beforePdfExport.gridDrawPosition
+plain	@syncfusion/ej2-grids	Grid.beforePdfExport.gridDrawPosition
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridDrawPosition	xPosition	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridDrawPosition	yPosition	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.beforePdfExport	gridObject	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject
+chain	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	grids.Grid base.Component base.Base
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	adaptiveUIMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	aggregates	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	allowExcelExport	property	false	false	false	boolean
@@ -853,6 +887,7 @@ member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	width	property	fals
 member	@syncfusion/ej2-grids	Grid.beforePdfExport	headerPageNumbers	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.beforePdfExport	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.beforePdfExport	requestType	property	false	false	false	string
+plain	@syncfusion/ej2-grids	PrintEventArgs
 member	@syncfusion/ej2-grids	PrintEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	PrintEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-grids	PrintEventArgs	hierarchyPrintMode	property	true	false	false	string
@@ -860,9 +895,12 @@ member	@syncfusion/ej2-grids	PrintEventArgs	name	property	false	false	false	stri
 member	@syncfusion/ej2-grids	PrintEventArgs	requestType	property	true	false	false	string
 member	@syncfusion/ej2-grids	PrintEventArgs	selectedRows	property	true	false	false	object
 type	@syncfusion/ej2-grids	Grid.PrintEventArgs.selectedRows
+chain	@syncfusion/ej2-grids	Grid.PrintEventArgs.selectedRows	unexported
+plain	@syncfusion/ej2-grids	BeginEditArgs
 member	@syncfusion/ej2-grids	BeginEditArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	BeginEditArgs	foreignKeyData	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.BeginEditArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	Grid.BeginEditArgs.foreignKeyData
 member	@syncfusion/ej2-grids	BeginEditArgs	isScroll	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	BeginEditArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	BeginEditArgs	primaryKey	property	false	false	false	array
@@ -873,17 +911,20 @@ member	@syncfusion/ej2-grids	BeginEditArgs	rowData	property	false	false	false	ro
 member	@syncfusion/ej2-grids	BeginEditArgs	rowIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	BeginEditArgs	target	property	false	true	false	null
 member	@syncfusion/ej2-grids	BeginEditArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-grids	CellDeselectEventArgs
 member	@syncfusion/ej2-grids	CellDeselectEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	CellDeselectEventArgs	cellIndexes	property	false	false	false	array
 member	@syncfusion/ej2-grids	CellDeselectEventArgs	cells	property	false	false	false	elements
 member	@syncfusion/ej2-grids	CellDeselectEventArgs	data	property	false	false	false	rows
 member	@syncfusion/ej2-grids	CellDeselectEventArgs	foreignKeyData	property	false	false	false	array
 member	@syncfusion/ej2-grids	CellDeselectEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	CellEditArgs
 member	@syncfusion/ej2-grids	CellEditArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	CellEditArgs	cell	property	false	false	false	element
 member	@syncfusion/ej2-grids	CellEditArgs	columnName	property	false	false	false	string
 member	@syncfusion/ej2-grids	CellEditArgs	columnObject	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CellEditArgs.columnObject
+chain	@syncfusion/ej2-grids	Grid.CellEditArgs.columnObject	grids.Column
 member	@syncfusion/ej2-grids	Grid.CellEditArgs.columnObject	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.CellEditArgs.columnObject	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.CellEditArgs.columnObject	allowGrouping	property	false	false	false	boolean
@@ -924,6 +965,7 @@ member	@syncfusion/ej2-grids	Grid.CellEditArgs.columnObject	visible	property	fal
 member	@syncfusion/ej2-grids	Grid.CellEditArgs.columnObject	width	property	false	false	false	number
 member	@syncfusion/ej2-grids	CellEditArgs	foreignKeyData	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CellEditArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	Grid.CellEditArgs.foreignKeyData
 member	@syncfusion/ej2-grids	CellEditArgs	isForeignKey	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	CellEditArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	CellEditArgs	primaryKey	property	false	false	false	array
@@ -932,11 +974,14 @@ member	@syncfusion/ej2-grids	CellEditArgs	rowData	property	false	false	false	row
 member	@syncfusion/ej2-grids	CellEditArgs	type	property	false	false	false	string
 member	@syncfusion/ej2-grids	CellEditArgs	validationRules	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CellEditArgs.validationRules
+plain	@syncfusion/ej2-grids	Grid.CellEditArgs.validationRules
 member	@syncfusion/ej2-grids	CellEditArgs	value	property	false	false	false	mixed:number|string
+plain	@syncfusion/ej2-grids	CellSaveArgs
 member	@syncfusion/ej2-grids	CellSaveArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	CellSaveArgs	cell	property	false	false	false	element
 member	@syncfusion/ej2-grids	CellSaveArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CellSaveArgs.column
+chain	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	allowGrouping	property	false	false	false	boolean
@@ -976,6 +1021,7 @@ member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	width	property	false	false
 member	@syncfusion/ej2-grids	CellSaveArgs	columnName	property	false	false	false	string
 member	@syncfusion/ej2-grids	CellSaveArgs	columnObject	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject
+chain	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	grids.Column
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	allowGrouping	property	false	false	false	boolean
@@ -1017,44 +1063,55 @@ member	@syncfusion/ej2-grids	CellSaveArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	CellSaveArgs	previousValue	property	false	false	false	string
 member	@syncfusion/ej2-grids	CellSaveArgs	rowData	property	false	false	false	row
 member	@syncfusion/ej2-grids	CellSaveArgs	value	property	false	false	false	string
+plain	@syncfusion/ej2-grids	CellSelectEventArgs
 member	@syncfusion/ej2-grids	CellSelectEventArgs	cellIndex	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CellSelectEventArgs.cellIndex
+plain	@syncfusion/ej2-grids	Grid.CellSelectEventArgs.cellIndex
 member	@syncfusion/ej2-grids	Grid.CellSelectEventArgs.cellIndex	cellIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.CellSelectEventArgs.cellIndex	rowIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	CellSelectEventArgs	currentCell	property	false	false	false	element
 member	@syncfusion/ej2-grids	CellSelectEventArgs	data	property	false	false	false	row
 member	@syncfusion/ej2-grids	CellSelectEventArgs	foreignKeyData	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CellSelectEventArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	Grid.CellSelectEventArgs.foreignKeyData
 member	@syncfusion/ej2-grids	CellSelectEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	CellSelectEventArgs	previousRowCell	property	false	true	false	element
 member	@syncfusion/ej2-grids	CellSelectEventArgs	previousRowCellIndex	property	false	true	false	object
 type	@syncfusion/ej2-grids	Grid.CellSelectEventArgs.previousRowCellIndex
+plain	@syncfusion/ej2-grids	Grid.CellSelectEventArgs.previousRowCellIndex
 member	@syncfusion/ej2-grids	Grid.CellSelectEventArgs.previousRowCellIndex	cellIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.CellSelectEventArgs.previousRowCellIndex	rowIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	CellSelectEventArgs	selectedRowCellIndex	property	false	false	false	array
+plain	@syncfusion/ej2-grids	CellSelectingEventArgs
 member	@syncfusion/ej2-grids	CellSelectingEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	CellSelectingEventArgs	cellIndex	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CellSelectingEventArgs.cellIndex
+plain	@syncfusion/ej2-grids	Grid.CellSelectingEventArgs.cellIndex
 member	@syncfusion/ej2-grids	Grid.CellSelectingEventArgs.cellIndex	cellIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.CellSelectingEventArgs.cellIndex	rowIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	CellSelectingEventArgs	currentCell	property	false	false	false	element
 member	@syncfusion/ej2-grids	CellSelectingEventArgs	data	property	false	false	false	row
 member	@syncfusion/ej2-grids	CellSelectingEventArgs	foreignKeyData	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CellSelectingEventArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	Grid.CellSelectingEventArgs.foreignKeyData
 member	@syncfusion/ej2-grids	CellSelectingEventArgs	isCtrlPressed	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	CellSelectingEventArgs	isShiftPressed	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	CellSelectingEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	CellSelectingEventArgs	previousRowCell	property	false	true	false	element
 member	@syncfusion/ej2-grids	CellSelectingEventArgs	previousRowCellIndex	property	false	true	false	object
 type	@syncfusion/ej2-grids	Grid.CellSelectingEventArgs.previousRowCellIndex
+plain	@syncfusion/ej2-grids	Grid.CellSelectingEventArgs.previousRowCellIndex
 member	@syncfusion/ej2-grids	Grid.CellSelectingEventArgs.previousRowCellIndex	cellIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.CellSelectingEventArgs.previousRowCellIndex	rowIndex	property	false	false	false	number
+plain	@syncfusion/ej2-grids	CheckBoxChangeEventArgs
 member	@syncfusion/ej2-grids	CheckBoxChangeEventArgs	checked	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	CheckBoxChangeEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	CheckBoxChangeEventArgs	selectedRowIndexes	property	false	false	false	array
 member	@syncfusion/ej2-grids	CheckBoxChangeEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-grids	ColumnDataStateChangeEventArgs
 member	@syncfusion/ej2-grids	ColumnDataStateChangeEventArgs	action	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ColumnDataStateChangeEventArgs.action
+plain	@syncfusion/ej2-grids	Grid.ColumnDataStateChangeEventArgs.action
 member	@syncfusion/ej2-grids	Grid.ColumnDataStateChangeEventArgs.action	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ColumnDataStateChangeEventArgs.action	columnName	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.ColumnDataStateChangeEventArgs.action	direction	property	false	false	false	string
@@ -1066,9 +1123,11 @@ member	@syncfusion/ej2-grids	Grid.ColumnDataStateChangeEventArgs.action	type	pro
 member	@syncfusion/ej2-grids	ColumnDataStateChangeEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	ColumnDataStateChangeEventArgs	setColumnData	method	false	false	true	function
 member	@syncfusion/ej2-grids	ColumnDataStateChangeEventArgs	where	property	false	false	false	array
+plain	@syncfusion/ej2-grids	ColumnDeselectEventArgs
 member	@syncfusion/ej2-grids	ColumnDeselectEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	ColumnDeselectEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ColumnDeselectEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.ColumnDeselectEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.ColumnDeselectEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ColumnDeselectEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ColumnDeselectEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -1112,8 +1171,10 @@ member	@syncfusion/ej2-grids	ColumnDeselectEventArgs	headerCell	property	false	f
 member	@syncfusion/ej2-grids	ColumnDeselectEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	ColumnDeselectEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	ColumnDeselectEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-grids	ColumnDragEventArgs
 member	@syncfusion/ej2-grids	ColumnDragEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ColumnDragEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.ColumnDragEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.ColumnDragEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ColumnDragEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ColumnDragEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -1154,8 +1215,10 @@ member	@syncfusion/ej2-grids	Grid.ColumnDragEventArgs.column	width	property	fals
 member	@syncfusion/ej2-grids	ColumnDragEventArgs	draggableType	property	false	false	false	string
 member	@syncfusion/ej2-grids	ColumnDragEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	ColumnDragEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-navigations	MenuEventArgs
 member	@syncfusion/ej2-navigations	MenuEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-navigations	Grid.MenuEventArgs.column
+chain	@syncfusion/ej2-navigations	Grid.MenuEventArgs.column	grids.Column
 member	@syncfusion/ej2-navigations	Grid.MenuEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	Grid.MenuEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	Grid.MenuEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -1196,6 +1259,7 @@ member	@syncfusion/ej2-navigations	MenuEventArgs	element	property	false	false	fa
 member	@syncfusion/ej2-navigations	MenuEventArgs	event	property	false	false	false	event:KeyboardEvent
 member	@syncfusion/ej2-navigations	MenuEventArgs	item	property	false	false	false	object
 type	@syncfusion/ej2-navigations	Grid.MenuEventArgs.item
+chain	@syncfusion/ej2-navigations	Grid.MenuEventArgs.item	navigations.MenuItem base.ChildProperty
 member	@syncfusion/ej2-navigations	Grid.MenuEventArgs.item	htmlAttributes	property	false	true	false	null
 member	@syncfusion/ej2-navigations	Grid.MenuEventArgs.item	iconCss	property	false	false	false	string
 member	@syncfusion/ej2-navigations	Grid.MenuEventArgs.item	id	property	false	false	false	string
@@ -1204,9 +1268,11 @@ member	@syncfusion/ej2-navigations	Grid.MenuEventArgs.item	separator	property	fa
 member	@syncfusion/ej2-navigations	Grid.MenuEventArgs.item	text	property	false	false	false	string
 member	@syncfusion/ej2-navigations	Grid.MenuEventArgs.item	url	property	false	false	false	string
 member	@syncfusion/ej2-navigations	MenuEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs
 member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ColumnMenuOpenEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.ColumnMenuOpenEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.ColumnMenuOpenEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ColumnMenuOpenEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ColumnMenuOpenEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -1252,8 +1318,10 @@ member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	name	property	false	false	f
 member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	parentItem	property	false	true	false	null
 member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	showSubMenuOn	property	true	false	false	string
 member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	top	property	true	false	false	number
+plain	@syncfusion/ej2-grids	ColumnSelectEventArgs
 member	@syncfusion/ej2-grids	ColumnSelectEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ColumnSelectEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.ColumnSelectEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.ColumnSelectEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ColumnSelectEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ColumnSelectEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -1297,9 +1365,11 @@ member	@syncfusion/ej2-grids	ColumnSelectEventArgs	isInteracted	property	false	f
 member	@syncfusion/ej2-grids	ColumnSelectEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	ColumnSelectEventArgs	previousColumnIndex	property	false	true	false	number
 member	@syncfusion/ej2-grids	ColumnSelectEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-grids	ColumnSelectingEventArgs
 member	@syncfusion/ej2-grids	ColumnSelectingEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	ColumnSelectingEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ColumnSelectingEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.ColumnSelectingEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.ColumnSelectingEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ColumnSelectingEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ColumnSelectingEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -1345,9 +1415,11 @@ member	@syncfusion/ej2-grids	ColumnSelectingEventArgs	isShiftPressed	property	fa
 member	@syncfusion/ej2-grids	ColumnSelectingEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	ColumnSelectingEventArgs	previousColumnIndex	property	false	true	false	number
 member	@syncfusion/ej2-grids	ColumnSelectingEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-grids	CommandClickEventArgs
 member	@syncfusion/ej2-grids	CommandClickEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	CommandClickEventArgs	commandColumn	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CommandClickEventArgs.commandColumn
+plain	@syncfusion/ej2-grids	Grid.CommandClickEventArgs.commandColumn
 member	@syncfusion/ej2-grids	Grid.CommandClickEventArgs.commandColumn	buttonOption	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CommandClickEventArgs.commandColumn.buttonOption
 member	@syncfusion/ej2-grids	Grid.CommandClickEventArgs.commandColumn	type	property	false	false	false	string
@@ -1355,8 +1427,10 @@ member	@syncfusion/ej2-grids	Grid.CommandClickEventArgs.commandColumn	uid	proper
 member	@syncfusion/ej2-grids	CommandClickEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	CommandClickEventArgs	rowData	property	false	false	false	row
 member	@syncfusion/ej2-grids	CommandClickEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-grids	ContextMenuClickEventArgs
 member	@syncfusion/ej2-grids	ContextMenuClickEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -1397,6 +1471,7 @@ member	@syncfusion/ej2-grids	ContextMenuClickEventArgs	element	property	false	fa
 member	@syncfusion/ej2-grids	ContextMenuClickEventArgs	event	property	false	false	false	event:PointerEvent
 member	@syncfusion/ej2-grids	ContextMenuClickEventArgs	item	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.item
+chain	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.item	navigations.MenuItem base.ChildProperty
 member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.item	htmlAttributes	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.item	iconCss	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.item	id	property	false	false	false	string
@@ -1407,6 +1482,7 @@ member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.item	url	property	fa
 member	@syncfusion/ej2-grids	ContextMenuClickEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	ContextMenuClickEventArgs	rowInfo	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.rowInfo
+plain	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.rowInfo
 member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.rowInfo	cell	property	false	false	false	element
 member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.rowInfo	cellIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.rowInfo	column	property	false	false	false	object
@@ -1415,9 +1491,11 @@ member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.rowInfo	row	property
 member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.rowInfo	rowData	property	false	false	false	row
 member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.rowInfo	rowIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.ContextMenuClickEventArgs.rowInfo	target	property	false	false	false	element
+plain	@syncfusion/ej2-grids	ContextMenuOpenEventArgs
 member	@syncfusion/ej2-grids	ContextMenuOpenEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	ContextMenuOpenEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ContextMenuOpenEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.ContextMenuOpenEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.ContextMenuOpenEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ContextMenuOpenEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ContextMenuOpenEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -1463,6 +1541,7 @@ member	@syncfusion/ej2-grids	ContextMenuOpenEventArgs	name	property	false	false	
 member	@syncfusion/ej2-grids	ContextMenuOpenEventArgs	parentItem	property	false	true	false	null
 member	@syncfusion/ej2-grids	ContextMenuOpenEventArgs	rowInfo	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ContextMenuOpenEventArgs.rowInfo
+plain	@syncfusion/ej2-grids	Grid.ContextMenuOpenEventArgs.rowInfo
 member	@syncfusion/ej2-grids	Grid.ContextMenuOpenEventArgs.rowInfo	cell	property	false	false	false	element
 member	@syncfusion/ej2-grids	Grid.ContextMenuOpenEventArgs.rowInfo	cellIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.ContextMenuOpenEventArgs.rowInfo	column	property	false	false	false	object
@@ -1474,7 +1553,9 @@ member	@syncfusion/ej2-grids	Grid.ContextMenuOpenEventArgs.rowInfo	target	proper
 member	@syncfusion/ej2-grids	ContextMenuOpenEventArgs	showSubMenuOn	property	true	false	false	string
 member	@syncfusion/ej2-grids	ContextMenuOpenEventArgs	top	property	true	false	false	number
 type	@syncfusion/ej2-grids	Grid.dataBound
+plain	@syncfusion/ej2-grids	Grid.dataBound
 member	@syncfusion/ej2-grids	Grid.dataBound	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	DataSourceChangedEventArgs
 member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	action	property	false	false	false	string
 member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	cancelEdit	method	false	false	true	function
@@ -1482,6 +1563,7 @@ member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	data	property	false	fals
 member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	endEdit	method	false	false	true	function
 member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	foreignKeyData	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.DataSourceChangedEventArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	Grid.DataSourceChangedEventArgs.foreignKeyData
 member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	form	property	false	false	false	element
 member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	isScroll	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	key	property	false	false	false	string
@@ -1497,14 +1579,17 @@ member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	rowIndex	property	false	
 member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	selectedRow	property	false	false	false	number
 member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	state	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.DataSourceChangedEventArgs.state
+plain	@syncfusion/ej2-grids	Grid.DataSourceChangedEventArgs.state
 member	@syncfusion/ej2-grids	Grid.DataSourceChangedEventArgs.state	action	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.DataSourceChangedEventArgs.state.action
 member	@syncfusion/ej2-grids	Grid.DataSourceChangedEventArgs.state	skip	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.DataSourceChangedEventArgs.state	take	property	false	false	false	number
 member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	target	property	false	true	false	null
 member	@syncfusion/ej2-grids	DataSourceChangedEventArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-grids	DataStateChangeEventArgs
 member	@syncfusion/ej2-grids	DataStateChangeEventArgs	action	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.DataStateChangeEventArgs.action
+plain	@syncfusion/ej2-grids	Grid.DataStateChangeEventArgs.action
 member	@syncfusion/ej2-grids	Grid.DataStateChangeEventArgs.action	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.DataStateChangeEventArgs.action	currentPage	property	true	false	false	number
 member	@syncfusion/ej2-grids	Grid.DataStateChangeEventArgs.action	filterChoiceCount	property	true	false	false	number
@@ -1523,11 +1608,14 @@ member	@syncfusion/ej2-grids	DataStateChangeEventArgs	requiresCounts	property	fa
 member	@syncfusion/ej2-grids	DataStateChangeEventArgs	skip	property	true	false	false	number
 member	@syncfusion/ej2-grids	DataStateChangeEventArgs	take	property	false	false	false	number
 type	@syncfusion/ej2-grids	Grid.destroyed
+plain	@syncfusion/ej2-grids	Grid.destroyed
 member	@syncfusion/ej2-grids	Grid.destroyed	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	DetailExpandCollapseArgs
 member	@syncfusion/ej2-grids	DetailExpandCollapseArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	DetailExpandCollapseArgs	childGrid	property	true	false	false	object
 type	@syncfusion/ej2-grids	Grid.DetailExpandCollapseArgs.childGrid
+plain	@syncfusion/ej2-grids	Grid.DetailExpandCollapseArgs.childGrid
 member	@syncfusion/ej2-grids	Grid.DetailExpandCollapseArgs.childGrid	columns	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.DetailExpandCollapseArgs.childGrid	dataSource	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.DetailExpandCollapseArgs.childGrid	queryString	property	false	false	false	string
@@ -1536,8 +1624,10 @@ member	@syncfusion/ej2-grids	DetailExpandCollapseArgs	event	property	false	false
 member	@syncfusion/ej2-grids	DetailExpandCollapseArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	DetailExpandCollapseArgs	parentRow	property	false	false	false	element
 member	@syncfusion/ej2-grids	DetailExpandCollapseArgs	rowData	property	false	false	false	row
+plain	@syncfusion/ej2-grids	DetailDataBoundEventArgs
 member	@syncfusion/ej2-grids	DetailDataBoundEventArgs	childGrid	property	false	true	false	object
 type	@syncfusion/ej2-grids	Grid.DetailDataBoundEventArgs.childGrid
+chain	@syncfusion/ej2-grids	Grid.DetailDataBoundEventArgs.childGrid	grids.Grid base.Component base.Base
 member	@syncfusion/ej2-grids	Grid.DetailDataBoundEventArgs.childGrid	adaptiveUIMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.DetailDataBoundEventArgs.childGrid	aggregates	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.DetailDataBoundEventArgs.childGrid	allowExcelExport	property	false	false	false	boolean
@@ -1612,8 +1702,10 @@ member	@syncfusion/ej2-grids	Grid.DetailDataBoundEventArgs.childGrid	width	prope
 member	@syncfusion/ej2-grids	DetailDataBoundEventArgs	data	property	false	false	false	row
 member	@syncfusion/ej2-grids	DetailDataBoundEventArgs	detailElement	property	false	false	false	element
 member	@syncfusion/ej2-grids	DetailDataBoundEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs
 member	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs	cell	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.cell
+chain	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.cell	grids.Cell
 member	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.cell	attributes	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.cell.attributes
 member	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.cell	cellType	property	false	false	false	number
@@ -1627,6 +1719,7 @@ member	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.cell	visible	p
 member	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs	row	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.row
+chain	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.row	grids.Row
 member	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.row	attributes	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.row.attributes
 member	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.row	cells	property	false	false	false	array
@@ -1639,6 +1732,7 @@ member	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.row	uid	proper
 member	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.row	visible	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs	style	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.style
+chain	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.style	pdfexport.PdfGridCellCollection
 member	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.style	cells	property	true	false	false	array
 member	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.style	gridRow	property	true	false	false	object
 type	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.style.gridRow
@@ -1648,8 +1742,10 @@ type	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.style.style
 member	@syncfusion/ej2-grids	Grid.AggregateQueryCellInfoEventArgs.style	value	property	true	false	false	string
 member	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs	type	property	false	false	false	string
 member	@syncfusion/ej2-grids	AggregateQueryCellInfoEventArgs	value	property	true	false	false	string
+plain	@syncfusion/ej2-grids	ExcelExportCompleteArgs
 member	@syncfusion/ej2-grids	ExcelExportCompleteArgs	gridInstance	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance
+chain	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	grids.Grid base.Component base.Base
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	adaptiveUIMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	aggregates	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	allowExcelExport	property	false	false	false	boolean
@@ -1741,12 +1837,15 @@ member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	toolbar	p
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	toolbarTemplate	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	width	property	false	false	false	string
 member	@syncfusion/ej2-grids	ExcelExportCompleteArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs
 member	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs	cell	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.cell
+plain	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.cell
 member	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.cell	index	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.cell	value	property	false	false	false	string
 member	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs	gridCell	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.gridCell
+chain	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.gridCell	grids.Cell
 member	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.gridCell	cellType	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.gridCell	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.gridCell.column
@@ -1758,15 +1857,19 @@ member	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.gridCell	vis
 member	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs	style	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.style
+plain	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.style
 member	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.style	bold	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.style	borders	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.style.borders
 member	@syncfusion/ej2-grids	Grid.ExcelHeaderQueryCellInfoEventArgs.style	fontSize	property	false	false	false	number
+plain	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs
 member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	cell	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExcelQueryCellInfoEventArgs.cell
+plain	@syncfusion/ej2-grids	Grid.ExcelQueryCellInfoEventArgs.cell
 member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	colSpan	property	false	false	false	number
 member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExcelQueryCellInfoEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.ExcelQueryCellInfoEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.ExcelQueryCellInfoEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ExcelQueryCellInfoEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ExcelQueryCellInfoEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -1810,8 +1913,10 @@ member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	foreignKeyData	property
 member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	style	property	false	true	false	null
 member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	value	property	false	false	false	mixed:number|string
+plain	@syncfusion/ej2-grids	ExportDetailDataBoundEventArgs
 member	@syncfusion/ej2-grids	ExportDetailDataBoundEventArgs	childGrid	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.childGrid
+chain	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.childGrid	grids.Grid base.Component base.Base
 member	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.childGrid	aggregates	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.childGrid	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.childGrid	allowGrouping	property	false	false	false	boolean
@@ -1850,20 +1955,24 @@ member	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.childGrid	textW
 type	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.childGrid.textWrapSettings
 member	@syncfusion/ej2-grids	ExportDetailDataBoundEventArgs	exportProperties	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.exportProperties
+plain	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.exportProperties
 member	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.exportProperties	columns	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.exportProperties	dataSource	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.exportProperties	query	property	false	true	false	null
 member	@syncfusion/ej2-grids	ExportDetailDataBoundEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	ExportDetailDataBoundEventArgs	row	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.row
+chain	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.row	grids.Row
 member	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.row	cells	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.row	data	property	false	false	false	row
 member	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.row	index	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.row	isExpand	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ExportDetailDataBoundEventArgs.row	parent	property	false	true	false	null
+plain	@syncfusion/ej2-grids	ExportDetailTemplateEventArgs
 member	@syncfusion/ej2-grids	ExportDetailTemplateEventArgs	action	property	false	false	false	string
 member	@syncfusion/ej2-grids	ExportDetailTemplateEventArgs	gridInstance	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance
+chain	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	grids.Grid base.Component base.Base
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	adaptiveUIMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	aggregates	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	allowExcelExport	property	false	false	false	boolean
@@ -1956,6 +2065,7 @@ member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	wid
 member	@syncfusion/ej2-grids	ExportDetailTemplateEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	ExportDetailTemplateEventArgs	parentRow	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.parentRow
+chain	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.parentRow	grids.Row
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.parentRow	cells	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.parentRow	data	property	false	false	false	row
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.parentRow	index	property	false	false	false	number
@@ -1963,6 +2073,7 @@ member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.parentRow	isExpa
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.parentRow	parent	property	false	true	false	null
 member	@syncfusion/ej2-grids	ExportDetailTemplateEventArgs	row	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.row
+chain	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.row	pdfexport.PdfGridRow
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.row	bColumnSpanExists	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.row	cells	property	true	false	false	array
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.row	gridCells	property	true	false	false	object
@@ -1988,9 +2099,12 @@ type	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.row.rowStyle
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.row	rowWidth	property	true	false	false	number
 member	@syncfusion/ej2-grids	ExportDetailTemplateEventArgs	value	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.value
+plain	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.value
+plain	@syncfusion/ej2-grids	ExportGroupCaptionEventArgs
 member	@syncfusion/ej2-grids	ExportGroupCaptionEventArgs	captionText	property	false	false	false	string
 member	@syncfusion/ej2-grids	ExportGroupCaptionEventArgs	data	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExportGroupCaptionEventArgs.data
+plain	@syncfusion/ej2-grids	Grid.ExportGroupCaptionEventArgs.data
 member	@syncfusion/ej2-grids	Grid.ExportGroupCaptionEventArgs.data	aggregates	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExportGroupCaptionEventArgs.data.aggregates
 member	@syncfusion/ej2-grids	Grid.ExportGroupCaptionEventArgs.data	count	property	false	false	false	number
@@ -2000,8 +2114,10 @@ member	@syncfusion/ej2-grids	Grid.ExportGroupCaptionEventArgs.data	key	property	
 member	@syncfusion/ej2-grids	ExportGroupCaptionEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	ExportGroupCaptionEventArgs	style	property	true	true	false	null
 member	@syncfusion/ej2-grids	ExportGroupCaptionEventArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-grids	HeaderCellInfoEventArgs
 member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	cell	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.HeaderCellInfoEventArgs.cell
+chain	@syncfusion/ej2-grids	Grid.HeaderCellInfoEventArgs.cell	grids.Cell
 member	@syncfusion/ej2-grids	Grid.HeaderCellInfoEventArgs.cell	cellType	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.HeaderCellInfoEventArgs.cell	className	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.HeaderCellInfoEventArgs.cell	colIndex	property	false	false	false	number
@@ -2020,11 +2136,13 @@ member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	name	property	false	false	f
 member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	node	property	false	false	false	element
 type	@syncfusion/ej2-grids	Grid.isRowPinned
 type	@syncfusion/ej2-grids	Grid.isRowSelectable
+plain	@syncfusion/ej2-grids	LazyLoadArgs
 member	@syncfusion/ej2-grids	LazyLoadArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	LazyLoadArgs	captionRowElement	property	false	false	false	element
 member	@syncfusion/ej2-grids	LazyLoadArgs	enableCaching	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	LazyLoadArgs	groupInfo	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.LazyLoadArgs.groupInfo
+chain	@syncfusion/ej2-grids	Grid.LazyLoadArgs.groupInfo	grids.Row
 member	@syncfusion/ej2-grids	Grid.LazyLoadArgs.groupInfo	cells	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.LazyLoadArgs.groupInfo	childGid	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.LazyLoadArgs.groupInfo	data	property	false	false	false	object
@@ -2041,8 +2159,10 @@ member	@syncfusion/ej2-grids	Grid.LazyLoadArgs.groupInfo	tIndex	property	false	f
 member	@syncfusion/ej2-grids	Grid.LazyLoadArgs.groupInfo	uid	property	false	false	false	string
 member	@syncfusion/ej2-grids	LazyLoadArgs	name	property	false	false	false	string
 type	@syncfusion/ej2-grids	Grid.load
+plain	@syncfusion/ej2-grids	PdfExportCompleteArgs
 member	@syncfusion/ej2-grids	PdfExportCompleteArgs	gridInstance	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance
+chain	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	grids.Grid base.Component base.Base
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	adaptiveUIMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	aggregates	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	allowExcelExport	property	false	false	false	boolean
@@ -2133,8 +2253,10 @@ member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	toolbar	pro
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	toolbarTemplate	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	width	property	false	false	false	string
 member	@syncfusion/ej2-grids	PdfExportCompleteArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	PdfHeaderQueryCellInfoEventArgs
 member	@syncfusion/ej2-grids	PdfHeaderQueryCellInfoEventArgs	cell	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.cell
+chain	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.cell	pdfexport.PdfGridCell
 member	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.cell	cellHeight	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.cell	cellStyle	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.cell.cellStyle
@@ -2154,6 +2276,7 @@ member	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.cell	rowSpanRe
 member	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.cell	tempval	property	false	false	false	number
 member	@syncfusion/ej2-grids	PdfHeaderQueryCellInfoEventArgs	gridCell	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.gridCell
+chain	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.gridCell	grids.Cell
 member	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.gridCell	cellType	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.gridCell	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.gridCell.column
@@ -2165,6 +2288,7 @@ member	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.gridCell	visib
 member	@syncfusion/ej2-grids	PdfHeaderQueryCellInfoEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	PdfHeaderQueryCellInfoEventArgs	style	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.style
+chain	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.style	pdfexport.PdfGridCellStyle pdfexport.PdfGridStyleBase
 member	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.style	format	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.style.format
 member	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.style	gridCellBorders	property	false	false	false	object
@@ -2173,8 +2297,10 @@ member	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.style	gridFont
 type	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.style.gridFont
 member	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.style	gridTextBrush	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.PdfHeaderQueryCellInfoEventArgs.style.gridTextBrush
+plain	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs
 member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	cell	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.PdfQueryCellInfoEventArgs.cell
+chain	@syncfusion/ej2-grids	Grid.PdfQueryCellInfoEventArgs.cell	pdfexport.PdfGridCell
 member	@syncfusion/ej2-grids	Grid.PdfQueryCellInfoEventArgs.cell	cellHeight	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.PdfQueryCellInfoEventArgs.cell	cellStyle	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.PdfQueryCellInfoEventArgs.cell.cellStyle
@@ -2194,6 +2320,7 @@ member	@syncfusion/ej2-grids	Grid.PdfQueryCellInfoEventArgs.cell	tempval	propert
 member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	colSpan	property	false	false	false	number
 member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.PdfQueryCellInfoEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.PdfQueryCellInfoEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.PdfQueryCellInfoEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.PdfQueryCellInfoEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.PdfQueryCellInfoEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -2236,10 +2363,12 @@ member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	data	property	false	false
 member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	style	property	false	true	false	null
 member	@syncfusion/ej2-grids	PdfQueryCellInfoEventArgs	value	property	false	false	false	string
+plain	@syncfusion/ej2-grids	QueryCellInfoEventArgs
 member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	cell	property	false	false	false	element
 member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	colSpan	property	true	false	false	number
 member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.QueryCellInfoEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.QueryCellInfoEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.QueryCellInfoEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.QueryCellInfoEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.QueryCellInfoEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -2292,11 +2421,13 @@ member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	foreignKeyData	property	true
 member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	requestType	property	true	true	false	null
 member	@syncfusion/ej2-grids	QueryCellInfoEventArgs	rowSpan	property	true	false	false	number
+plain	@syncfusion/ej2-grids	RecordClickEventArgs
 member	@syncfusion/ej2-grids	RecordClickEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	RecordClickEventArgs	cell	property	true	false	false	element
 member	@syncfusion/ej2-grids	RecordClickEventArgs	cellIndex	property	true	false	false	number
 member	@syncfusion/ej2-grids	RecordClickEventArgs	column	property	true	false	false	object
 type	@syncfusion/ej2-grids	Grid.RecordClickEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.RecordClickEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.RecordClickEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.RecordClickEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.RecordClickEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -2344,10 +2475,12 @@ member	@syncfusion/ej2-grids	RecordClickEventArgs	row	property	true	false	false	
 member	@syncfusion/ej2-grids	RecordClickEventArgs	rowData	property	true	false	false	row
 member	@syncfusion/ej2-grids	RecordClickEventArgs	rowIndex	property	true	false	false	number
 member	@syncfusion/ej2-grids	RecordClickEventArgs	target	property	true	false	false	element
+plain	@syncfusion/ej2-grids	RecordDoubleClickEventArgs
 member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	cell	property	false	false	false	element
 member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	cellIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.RecordDoubleClickEventArgs.column
+chain	@syncfusion/ej2-grids	Grid.RecordDoubleClickEventArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.RecordDoubleClickEventArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.RecordDoubleClickEventArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.RecordDoubleClickEventArgs.column	allowGrouping	property	false	false	false	boolean
@@ -2390,8 +2523,10 @@ member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	row	property	false	false
 member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	rowData	property	false	false	false	row
 member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	rowIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	RecordDoubleClickEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-grids	ResizeArgs
 member	@syncfusion/ej2-grids	ResizeArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ResizeArgs.column
+chain	@syncfusion/ej2-grids	Grid.ResizeArgs.column	grids.Column
 member	@syncfusion/ej2-grids	Grid.ResizeArgs.column	allowEditing	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ResizeArgs.column	allowFiltering	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ResizeArgs.column	allowGrouping	property	false	false	false	boolean
@@ -2431,11 +2566,13 @@ member	@syncfusion/ej2-grids	Grid.ResizeArgs.column	visible	property	false	false
 member	@syncfusion/ej2-grids	Grid.ResizeArgs.column	width	property	false	false	false	mixed:number|string
 member	@syncfusion/ej2-grids	ResizeArgs	e	property	false	false	false	event:MouseEvent
 member	@syncfusion/ej2-grids	ResizeArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	RowDataBoundEventArgs
 member	@syncfusion/ej2-grids	RowDataBoundEventArgs	data	property	false	false	false	row
 member	@syncfusion/ej2-grids	RowDataBoundEventArgs	isSelectable	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	RowDataBoundEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	RowDataBoundEventArgs	row	property	false	false	false	element
 member	@syncfusion/ej2-grids	RowDataBoundEventArgs	rowHeight	property	false	true	false	null
+plain	@syncfusion/ej2-grids	RowDeselectEventArgs
 member	@syncfusion/ej2-grids	RowDeselectEventArgs	data	property	false	true	false	mixed:row|rows
 member	@syncfusion/ej2-grids	RowDeselectEventArgs	foreignKeyData	property	false	true	false	mixed:array|object
 member	@syncfusion/ej2-grids	RowDeselectEventArgs	isHeaderCheckboxClicked	property	false	false	false	boolean
@@ -2445,6 +2582,7 @@ member	@syncfusion/ej2-grids	RowDeselectEventArgs	row	property	false	true	false	
 member	@syncfusion/ej2-grids	RowDeselectEventArgs	rowIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	RowDeselectEventArgs	rowIndexes	property	true	false	false	array
 member	@syncfusion/ej2-grids	RowDeselectEventArgs	target	property	false	true	false	element
+plain	@syncfusion/ej2-grids	RowDeselectingEventArgs
 member	@syncfusion/ej2-grids	RowDeselectingEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	RowDeselectingEventArgs	data	property	false	true	false	mixed:row|rows
 member	@syncfusion/ej2-grids	RowDeselectingEventArgs	foreignKeyData	property	false	true	false	mixed:array|object
@@ -2455,6 +2593,7 @@ member	@syncfusion/ej2-grids	RowDeselectingEventArgs	row	property	false	true	fal
 member	@syncfusion/ej2-grids	RowDeselectingEventArgs	rowIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	RowDeselectingEventArgs	rowIndexes	property	true	false	false	array
 member	@syncfusion/ej2-grids	RowDeselectingEventArgs	target	property	false	true	false	element
+plain	@syncfusion/ej2-grids	RowDragEventArgs
 member	@syncfusion/ej2-grids	RowDragEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	RowDragEventArgs	cloneElement	property	true	false	false	element
 member	@syncfusion/ej2-grids	RowDragEventArgs	data	property	false	false	false	rows
@@ -2465,6 +2604,7 @@ member	@syncfusion/ej2-grids	RowDragEventArgs	fromIndex	property	true	false	fals
 member	@syncfusion/ej2-grids	RowDragEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	RowDragEventArgs	originalEvent	property	true	false	false	object
 type	@syncfusion/ej2-grids	Grid.RowDragEventArgs.originalEvent
+plain	@syncfusion/ej2-grids	Grid.RowDragEventArgs.originalEvent
 member	@syncfusion/ej2-grids	Grid.RowDragEventArgs.originalEvent	element	property	false	false	false	element
 member	@syncfusion/ej2-grids	Grid.RowDragEventArgs.originalEvent	event	property	false	false	false	event:MouseEvent
 member	@syncfusion/ej2-grids	Grid.RowDragEventArgs.originalEvent	name	property	false	false	false	string
@@ -2472,9 +2612,11 @@ member	@syncfusion/ej2-grids	Grid.RowDragEventArgs.originalEvent	target	property
 member	@syncfusion/ej2-grids	RowDragEventArgs	rows	property	true	false	false	elements
 member	@syncfusion/ej2-grids	RowDragEventArgs	selectedRow	property	true	false	false	elements
 member	@syncfusion/ej2-grids	RowDragEventArgs	target	property	true	false	false	element
+plain	@syncfusion/ej2-grids	RowSelectEventArgs
 member	@syncfusion/ej2-grids	RowSelectEventArgs	data	property	false	false	false	row
 member	@syncfusion/ej2-grids	RowSelectEventArgs	foreignKeyData	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.RowSelectEventArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	Grid.RowSelectEventArgs.foreignKeyData
 member	@syncfusion/ej2-grids	RowSelectEventArgs	isHeaderCheckBoxClicked	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	RowSelectEventArgs	isHeaderCheckboxClicked	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	RowSelectEventArgs	isInteracted	property	false	false	false	boolean
@@ -2486,10 +2628,12 @@ member	@syncfusion/ej2-grids	RowSelectEventArgs	row	property	false	false	false	e
 member	@syncfusion/ej2-grids	RowSelectEventArgs	rowIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	RowSelectEventArgs	rowIndexes	property	false	false	false	mixed:array|number
 member	@syncfusion/ej2-grids	RowSelectEventArgs	target	property	false	true	false	element
+plain	@syncfusion/ej2-grids	RowSelectingEventArgs
 member	@syncfusion/ej2-grids	RowSelectingEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	RowSelectingEventArgs	data	property	false	false	false	row
 member	@syncfusion/ej2-grids	RowSelectingEventArgs	foreignKeyData	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.RowSelectingEventArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	Grid.RowSelectingEventArgs.foreignKeyData
 member	@syncfusion/ej2-grids	RowSelectingEventArgs	isCtrlPressed	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	RowSelectingEventArgs	isHeaderCheckboxClicked	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	RowSelectingEventArgs	isInteracted	property	false	false	false	boolean
@@ -2502,9 +2646,11 @@ member	@syncfusion/ej2-grids	RowSelectingEventArgs	row	property	false	false	fals
 member	@syncfusion/ej2-grids	RowSelectingEventArgs	rowIndex	property	false	false	false	number
 member	@syncfusion/ej2-grids	RowSelectingEventArgs	rowIndexes	property	true	false	false	array
 member	@syncfusion/ej2-grids	RowSelectingEventArgs	target	property	false	true	false	element
+plain	@syncfusion/ej2-navigations	ClickEventArgs
 member	@syncfusion/ej2-navigations	ClickEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	ClickEventArgs	item	property	false	false	false	object
 type	@syncfusion/ej2-navigations	Grid.ClickEventArgs.item
+chain	@syncfusion/ej2-navigations	Grid.ClickEventArgs.item	navigations.Item base.ChildProperty
 member	@syncfusion/ej2-navigations	Grid.ClickEventArgs.item	align	property	false	false	false	string
 member	@syncfusion/ej2-navigations	Grid.ClickEventArgs.item	click	property	false	true	false	null
 member	@syncfusion/ej2-navigations	Grid.ClickEventArgs.item	cssClass	property	false	false	false	string
@@ -2528,6 +2674,7 @@ member	@syncfusion/ej2-navigations	ClickEventArgs	originalEvent	property	false	f
 type	@syncfusion/ej2-grids	Grid.detailTemplate
 type	@syncfusion/ej2-grids	Grid.emptyRecordTemplate
 type	@syncfusion/ej2-grids	Grid.pagerTemplate
+plain	@syncfusion/ej2-grids	Grid.pagerTemplate
 member	@syncfusion/ej2-grids	Grid.pagerTemplate	currentPage	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.pagerTemplate	pageCount	property	false	false	false	number
 member	@syncfusion/ej2-grids	Grid.pagerTemplate	pageSize	property	false	false	false	number
@@ -2535,6 +2682,7 @@ member	@syncfusion/ej2-grids	Grid.pagerTemplate	totalPages	property	false	true	f
 member	@syncfusion/ej2-grids	Grid.pagerTemplate	totalRecordsCount	property	false	true	false	number
 type	@syncfusion/ej2-grids	Grid.rowTemplate
 type	@syncfusion/ej2-grids	Grid.toolbarTemplate
+plain	@syncfusion/ej2-grids	Grid.toolbarTemplate
 fluent	@syncfusion/ej2-data	Query	addParams	true
 fluent	@syncfusion/ej2-data	Query	aggregate	true
 fluent	@syncfusion/ej2-data	Query	clone	false

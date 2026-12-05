@@ -63,18 +63,22 @@ argument	valueTemplate	1	object	false
 argument	valueTemplate	2	string	false
 argument	valueTemplate	3	element	false
 type	@syncfusion/ej2-dropdowns	ComboBox.actionBegin
+plain	@syncfusion/ej2-dropdowns	ComboBox.actionBegin
 member	@syncfusion/ej2-dropdowns	ComboBox.actionBegin	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	ComboBox.actionBegin	data	property	false	false	false	rows
 member	@syncfusion/ej2-dropdowns	ComboBox.actionBegin	name	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	ComboBox.actionBegin	query	property	false	true	false	null
 type	@syncfusion/ej2-dropdowns	ComboBox.actionComplete
+plain	@syncfusion/ej2-dropdowns	ComboBox.actionComplete
 member	@syncfusion/ej2-dropdowns	ComboBox.actionComplete	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	ComboBox.actionComplete	name	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	ComboBox.actionComplete	result	property	false	false	false	rows
 type	@syncfusion/ej2-dropdowns	ComboBox.beforeOpen
+plain	@syncfusion/ej2-dropdowns	ComboBox.beforeOpen
 member	@syncfusion/ej2-dropdowns	ComboBox.beforeOpen	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	ComboBox.beforeOpen	name	property	false	false	false	string
 type	@syncfusion/ej2-dropdowns	ComboBox.blur
+plain	@syncfusion/ej2-dropdowns	ChangeEventArgs
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	e	property	false	true	false	event:MouseEvent
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	event	property	false	true	false	event:MouseEvent
@@ -85,8 +89,10 @@ member	@syncfusion/ej2-dropdowns	ChangeEventArgs	name	property	false	false	false
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	previousItem	property	false	true	false	element
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	previousItemData	property	false	true	false	row
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	value	property	false	true	false	value
+plain	@syncfusion/ej2-dropdowns	PopupEventArgs
 member	@syncfusion/ej2-dropdowns	PopupEventArgs	animation	property	false	false	false	object
 type	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.animation
+plain	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.animation
 member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.animation	delay	property	true	false	false	number
 member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.animation	duration	property	false	false	false	number
 member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.animation	name	property	false	false	false	string
@@ -95,6 +101,7 @@ member	@syncfusion/ej2-dropdowns	PopupEventArgs	event	property	false	true	false	
 member	@syncfusion/ej2-dropdowns	PopupEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	PopupEventArgs	popup	property	false	false	false	object
 type	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup
+chain	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	popups.Popup base.Component base.Base
 member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	actionOnScroll	property	true	false	false	string
 member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	collision	property	false	false	false	object
 type	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup.collision
@@ -112,17 +119,22 @@ member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	targetType	proper
 member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	viewPortElement	property	false	true	false	null
 member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	width	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	zIndex	property	false	false	false	number
+plain	@syncfusion/ej2-dropdowns	CustomValueSpecifierEventArgs
 member	@syncfusion/ej2-dropdowns	CustomValueSpecifierEventArgs	item	property	false	false	false	object
 type	@syncfusion/ej2-dropdowns	ComboBox.CustomValueSpecifierEventArgs.item
+plain	@syncfusion/ej2-dropdowns	ComboBox.CustomValueSpecifierEventArgs.item
 member	@syncfusion/ej2-dropdowns	CustomValueSpecifierEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	CustomValueSpecifierEventArgs	text	property	false	false	false	string
 type	@syncfusion/ej2-dropdowns	ComboBox.dataBound
+plain	@syncfusion/ej2-dropdowns	ComboBox.dataBound
 member	@syncfusion/ej2-dropdowns	ComboBox.dataBound	e	property	false	true	false	null
 member	@syncfusion/ej2-dropdowns	ComboBox.dataBound	items	property	false	false	false	rows
 member	@syncfusion/ej2-dropdowns	ComboBox.dataBound	name	property	false	false	false	string
 type	@syncfusion/ej2-dropdowns	ComboBox.destroyed
+plain	@syncfusion/ej2-dropdowns	ComboBox.destroyed
 member	@syncfusion/ej2-dropdowns	ComboBox.destroyed	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	ComboBox.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-dropdowns	FilteringEventArgs
 member	@syncfusion/ej2-dropdowns	FilteringEventArgs	baseEventArgs	property	false	false	false	event:KeyboardEvent
 member	@syncfusion/ej2-dropdowns	FilteringEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	FilteringEventArgs	name	property	false	false	false	string
@@ -130,12 +142,14 @@ member	@syncfusion/ej2-dropdowns	FilteringEventArgs	preventDefaultAction	propert
 member	@syncfusion/ej2-dropdowns	FilteringEventArgs	text	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	FilteringEventArgs	updateData	method	false	false	true	function
 type	@syncfusion/ej2-dropdowns	ComboBox.focus
+plain	@syncfusion/ej2-dropdowns	ComboBox.focus
 member	@syncfusion/ej2-dropdowns	ComboBox.focus	event	property	false	false	false	event:FocusEvent
 member	@syncfusion/ej2-dropdowns	ComboBox.focus	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	ComboBox.focus	name	property	false	false	false	string
 type	@syncfusion/ej2-dropdowns	ComboBox.resizeStart
 type	@syncfusion/ej2-dropdowns	ComboBox.resizeStop
 type	@syncfusion/ej2-dropdowns	ComboBox.resizing
+plain	@syncfusion/ej2-dropdowns	SelectEventArgs
 member	@syncfusion/ej2-dropdowns	SelectEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	SelectEventArgs	e	property	false	false	false	event:PointerEvent
 member	@syncfusion/ej2-dropdowns	SelectEventArgs	isInteracted	property	false	false	false	boolean
@@ -143,11 +157,15 @@ member	@syncfusion/ej2-dropdowns	SelectEventArgs	item	property	false	false	false
 member	@syncfusion/ej2-dropdowns	SelectEventArgs	itemData	property	false	false	false	row
 member	@syncfusion/ej2-dropdowns	SelectEventArgs	name	property	false	false	false	string
 type	@syncfusion/ej2-dropdowns	ComboBox.footerTemplate
+plain	@syncfusion/ej2-dropdowns	ComboBox.footerTemplate
 type	@syncfusion/ej2-dropdowns	ComboBox.groupTemplate
+plain	@syncfusion/ej2-dropdowns	ComboBox.groupTemplate
 member	@syncfusion/ej2-dropdowns	ComboBox.groupTemplate	kind	property	false	false	false	string
 type	@syncfusion/ej2-dropdowns	ComboBox.headerTemplate
+plain	@syncfusion/ej2-dropdowns	ComboBox.headerTemplate
 type	@syncfusion/ej2-dropdowns	ComboBox.itemTemplate
 type	@syncfusion/ej2-dropdowns	ComboBox.noRecordsTemplate
+plain	@syncfusion/ej2-dropdowns	ComboBox.noRecordsTemplate
 type	@syncfusion/ej2-dropdowns	ComboBox.valueTemplate
 fluent	@syncfusion/ej2-data	Query	addParams	true
 fluent	@syncfusion/ej2-data	Query	aggregate	true

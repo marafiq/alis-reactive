@@ -1769,40 +1769,12 @@ public sealed class FusionKanban : FusionComponent
     [Mirrors("@syncfusion/ej2-kanban", "Kanban.ColumnDragEventArgs.column")]
     public sealed class ColumnDragEventArgsColumn : JsObject
     {
-        /// <summary>Gets allowDrag, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> AllowDrag => Property<bool>();
-
-        /// <summary>Gets allowDrop, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> AllowDrop => Property<bool>();
-
-        /// <summary>Gets allowToggle, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> AllowToggle => Property<bool>();
-
-        /// <summary>Gets headerText, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> HeaderText => Property<string>();
-
-        /// <summary>Gets keyField, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> KeyField => Property<string>();
-
-        /// <summary>Gets showAddButton, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> ShowAddButton => Property<bool>();
-
-        /// <summary>Gets showItemCount, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> ShowItemCount => Property<bool>();
     }
 
     /// <summary>What EJ2 passes or holds as Kanban.ReturnType.query.</summary>
     [Mirrors("@syncfusion/ej2-kanban", "Kanban.ReturnType.query")]
     public sealed class ReturnTypeQuery : JsObject
     {
-        /// <summary>Gets fKey, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> FKey => Property<string>();
-
-        /// <summary>Gets isChild, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsChild => Property<bool>();
-
-        /// <summary>Gets key, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Key => Property<string>();
     }
 
     /// <summary>What EJ2 passes or holds as Kanban.ReturnType.state.</summary>

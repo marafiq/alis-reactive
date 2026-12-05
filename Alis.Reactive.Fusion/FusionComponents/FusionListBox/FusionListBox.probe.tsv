@@ -40,11 +40,13 @@ argument	noRecordsTemplate	1	object	false
 argument	noRecordsTemplate	2	string	false
 argument	noRecordsTemplate	3	element	false
 type	@syncfusion/ej2-dropdowns	ListBox.actionBegin
+plain	@syncfusion/ej2-dropdowns	ListBox.actionBegin
 member	@syncfusion/ej2-dropdowns	ListBox.actionBegin	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	ListBox.actionBegin	data	property	false	false	false	rows
 member	@syncfusion/ej2-dropdowns	ListBox.actionBegin	name	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	ListBox.actionBegin	query	property	false	true	false	object
 type	@syncfusion/ej2-dropdowns	ListBox.actionBegin.query
+chain	@syncfusion/ej2-dropdowns	ListBox.actionBegin.query	data.Query
 member	@syncfusion/ej2-dropdowns	ListBox.actionBegin.query	distincts	property	false	false	false	array
 member	@syncfusion/ej2-dropdowns	ListBox.actionBegin.query	expands	property	false	false	false	array
 member	@syncfusion/ej2-dropdowns	ListBox.actionBegin.query	fKey	property	false	false	false	string
@@ -57,9 +59,11 @@ member	@syncfusion/ej2-dropdowns	ListBox.actionBegin.query	queries	property	fals
 member	@syncfusion/ej2-dropdowns	ListBox.actionBegin.query	sortedColumns	property	false	false	false	array
 member	@syncfusion/ej2-dropdowns	ListBox.actionBegin.query	subQuery	property	false	true	false	null
 type	@syncfusion/ej2-dropdowns	ListBox.actionComplete
+plain	@syncfusion/ej2-dropdowns	ListBox.actionComplete
 member	@syncfusion/ej2-dropdowns	ListBox.actionComplete	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	ListBox.actionComplete	name	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	ListBox.actionComplete	result	property	false	false	false	rows
+plain	@syncfusion/ej2-dropdowns	DropEventArgs
 member	@syncfusion/ej2-dropdowns	DropEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	DropEventArgs	currentIndex	property	false	false	false	number
 member	@syncfusion/ej2-dropdowns	DropEventArgs	droppedElement	property	false	false	false	element
@@ -69,21 +73,26 @@ member	@syncfusion/ej2-dropdowns	DropEventArgs	items	property	false	false	false	
 member	@syncfusion/ej2-dropdowns	DropEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	DropEventArgs	previousIndex	property	false	false	false	number
 member	@syncfusion/ej2-dropdowns	DropEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-dropdowns	BeforeItemRenderEventArgs
 member	@syncfusion/ej2-dropdowns	BeforeItemRenderEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-dropdowns	BeforeItemRenderEventArgs	item	property	false	false	false	mixed:object|row
 member	@syncfusion/ej2-dropdowns	BeforeItemRenderEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-dropdowns	ListBoxChangeEventArgs
 member	@syncfusion/ej2-dropdowns	ListBoxChangeEventArgs	elements	property	false	false	false	elements
 member	@syncfusion/ej2-dropdowns	ListBoxChangeEventArgs	event	property	false	false	false	event:PointerEvent
 member	@syncfusion/ej2-dropdowns	ListBoxChangeEventArgs	items	property	false	false	false	rows
 member	@syncfusion/ej2-dropdowns	ListBoxChangeEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	ListBoxChangeEventArgs	value	property	false	false	false	value
 type	@syncfusion/ej2-dropdowns	ListBox.dataBound
+plain	@syncfusion/ej2-dropdowns	ListBox.dataBound
 member	@syncfusion/ej2-dropdowns	ListBox.dataBound	e	property	false	true	false	null
 member	@syncfusion/ej2-dropdowns	ListBox.dataBound	items	property	false	false	false	rows
 member	@syncfusion/ej2-dropdowns	ListBox.dataBound	name	property	false	false	false	string
 type	@syncfusion/ej2-dropdowns	ListBox.destroyed
+plain	@syncfusion/ej2-dropdowns	ListBox.destroyed
 member	@syncfusion/ej2-dropdowns	ListBox.destroyed	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	ListBox.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-dropdowns	DragEventArgs
 member	@syncfusion/ej2-dropdowns	DragEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-dropdowns	DragEventArgs	currentIndex	property	true	false	false	number
 member	@syncfusion/ej2-dropdowns	DragEventArgs	dragSelected	property	true	false	false	boolean
@@ -94,9 +103,11 @@ member	@syncfusion/ej2-dropdowns	DragEventArgs	name	property	false	false	false	s
 member	@syncfusion/ej2-dropdowns	DragEventArgs	previousIndex	property	true	false	false	number
 member	@syncfusion/ej2-dropdowns	DragEventArgs	source	property	true	false	false	object
 type	@syncfusion/ej2-dropdowns	ListBox.DragEventArgs.source
+plain	@syncfusion/ej2-dropdowns	ListBox.DragEventArgs.source
 member	@syncfusion/ej2-dropdowns	ListBox.DragEventArgs.source	currentData	property	false	false	false	rows
 member	@syncfusion/ej2-dropdowns	ListBox.DragEventArgs.source	previousData	property	false	false	false	rows
 member	@syncfusion/ej2-dropdowns	DragEventArgs	target	property	true	false	false	element
+plain	@syncfusion/ej2-dropdowns	FilteringEventArgs
 member	@syncfusion/ej2-dropdowns	FilteringEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	FilteringEventArgs	event	property	false	false	false	event:KeyboardEvent
 member	@syncfusion/ej2-dropdowns	FilteringEventArgs	name	property	false	false	false	string
@@ -104,9 +115,11 @@ member	@syncfusion/ej2-dropdowns	FilteringEventArgs	preventDefaultAction	propert
 member	@syncfusion/ej2-dropdowns	FilteringEventArgs	text	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	FilteringEventArgs	updateData	method	false	false	true	function
 type	@syncfusion/ej2-dropdowns	ListBox.groupTemplate
+plain	@syncfusion/ej2-dropdowns	ListBox.groupTemplate
 member	@syncfusion/ej2-dropdowns	ListBox.groupTemplate	table	property	false	false	false	string
 type	@syncfusion/ej2-dropdowns	ListBox.itemTemplate
 type	@syncfusion/ej2-dropdowns	ListBox.noRecordsTemplate
+plain	@syncfusion/ej2-dropdowns	ListBox.noRecordsTemplate
 fluent	@syncfusion/ej2-data	Query	addParams	true
 fluent	@syncfusion/ej2-data	Query	aggregate	true
 fluent	@syncfusion/ej2-data	Query	clone	false

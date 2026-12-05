@@ -5,7 +5,7 @@ import { named, type CsType, type Door } from "./ir.ts";
 import { csName, identifier } from "./names.ts";
 import { nestedMirror } from "./record.ts";
 import { integer, shape } from "./shapes.ts";
-import { holdsOf, membersOf, typeId } from "./table.ts";
+import { documentedOf, exportedClasses, holdsOf, membersOf, typeId } from "./table.ts";
 
 interface SeenMember {
   readonly name: string;
@@ -41,6 +41,15 @@ function declaredObject(context: Context, owner: ClassEntry, name: string): stri
 
 export function declareSeen(context: Context, seen: SeenMember, owner: ClassEntry): readonly Door[] {
   if (!identifier(seen.name)) return skip(context, { kind: "skip", owner: owner.name, js: seen.name, reason: "notIdentifier" });
+  const declaredOn: readonly string[] = owner.probed ? owner.declaredBy : [owner.key];
+  const declarations = declaredOn.flatMap((ref) => membersOf(context.table, ref).filter((candidate) => candidate.name === seen.name));
+  if (declarations.some((declared) => documentedOf(context.table, declared.id).hidden)) return skip(context, { kind: "skip", owner: owner.name, js: seen.name, reason: "hidden" });
+  const plainObject = !declaredOn.some((ref) => context.table.types.get(ref)?.kind === "class") && context.probe.plain.has(owner.module + "|" + owner.mirror);
+  if (declarations.length === 0 && !plainObject) {
+    const chained = (context.probe.chains.get(owner.module + "|" + owner.mirror) ?? []).flatMap((exported) => exportedClasses(context.table, exported));
+    const onChain = chained.flatMap((ref) => membersOf(context.table, ref).filter((candidate) => candidate.name === seen.name));
+    if (!onChain.some((declared) => !documentedOf(context.table, declared.id).hidden)) return skip(context, { kind: "skip", owner: owner.name, js: seen.name, reason: onChain.length > 0 ? "hidden" : "notPublic" });
+  }
   const member = { owner: owner.name, js: seen.name, cs: csName(seen.name, owner.name), doc: "Gets " + xml(seen.name) + ", which EJ2 passes here at run time (seen by the probe)." };
   const kind = seen.kind === "readonly" || (seen.readsNull && seen.refusesNull) ? "ReadOnly" : "Property";
   if (seen.callable) return door(context, { kind: "Method", ...member, rowGeneric: false, optional: seen.optional, parameters: [], pins: [] });

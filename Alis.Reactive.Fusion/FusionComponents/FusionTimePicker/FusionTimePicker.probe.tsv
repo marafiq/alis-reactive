@@ -15,8 +15,10 @@ observed	itemRender
 argument	itemRender	0	object	false
 observed	open
 argument	open	0	object	false
+plain	@syncfusion/ej2-calendars	BlurEventArgs
 member	@syncfusion/ej2-calendars	BlurEventArgs	model	property	false	false	false	object
 type	@syncfusion/ej2-calendars	TimePicker.BlurEventArgs.model
+chain	@syncfusion/ej2-calendars	TimePicker.BlurEventArgs.model	calendars.TimePicker base.Component base.Base
 member	@syncfusion/ej2-calendars	TimePicker.BlurEventArgs.model	allowEdit	property	false	false	false	boolean
 member	@syncfusion/ej2-calendars	TimePicker.BlurEventArgs.model	cssClass	property	false	true	false	null
 member	@syncfusion/ej2-calendars	TimePicker.BlurEventArgs.model	enableMask	property	false	false	false	boolean
@@ -44,20 +46,24 @@ member	@syncfusion/ej2-calendars	TimePicker.BlurEventArgs.model	value	property	f
 member	@syncfusion/ej2-calendars	TimePicker.BlurEventArgs.model	width	property	false	true	false	null
 member	@syncfusion/ej2-calendars	TimePicker.BlurEventArgs.model	zIndex	property	false	false	false	number
 member	@syncfusion/ej2-calendars	BlurEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-calendars	ChangeEventArgs
 member	@syncfusion/ej2-calendars	ChangeEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-calendars	ChangeEventArgs	event	property	false	false	false	event:MouseEvent
 member	@syncfusion/ej2-calendars	ChangeEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-calendars	ChangeEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-calendars	ChangeEventArgs	text	property	false	false	false	string
 member	@syncfusion/ej2-calendars	ChangeEventArgs	value	property	false	true	false	date
+plain	@syncfusion/ej2-calendars	ClearedEventArgs
 member	@syncfusion/ej2-calendars	ClearedEventArgs	event	property	false	false	false	event:MouseEvent
 member	@syncfusion/ej2-calendars	ClearedEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-calendars	PopupEventArgs
 member	@syncfusion/ej2-calendars	PopupEventArgs	appendTo	property	true	false	false	element
 member	@syncfusion/ej2-calendars	PopupEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-calendars	PopupEventArgs	event	property	false	true	false	event:Event
 member	@syncfusion/ej2-calendars	PopupEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-calendars	PopupEventArgs	popup	property	false	false	false	object
 type	@syncfusion/ej2-calendars	TimePicker.PopupEventArgs.popup
+chain	@syncfusion/ej2-calendars	TimePicker.PopupEventArgs.popup	popups.Popup base.Component base.Base
 member	@syncfusion/ej2-calendars	TimePicker.PopupEventArgs.popup	actionOnScroll	property	true	false	false	string
 member	@syncfusion/ej2-calendars	TimePicker.PopupEventArgs.popup	collision	property	false	false	false	object
 type	@syncfusion/ej2-calendars	TimePicker.PopupEventArgs.popup.collision
@@ -76,10 +82,13 @@ member	@syncfusion/ej2-calendars	TimePicker.PopupEventArgs.popup	viewPortElement
 member	@syncfusion/ej2-calendars	TimePicker.PopupEventArgs.popup	width	property	false	false	false	string
 member	@syncfusion/ej2-calendars	TimePicker.PopupEventArgs.popup	zIndex	property	false	false	false	number
 type	@syncfusion/ej2-calendars	TimePicker.destroyed
+plain	@syncfusion/ej2-calendars	TimePicker.destroyed
 member	@syncfusion/ej2-calendars	TimePicker.destroyed	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-calendars	TimePicker.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-calendars	FocusEventArgs
 member	@syncfusion/ej2-calendars	FocusEventArgs	model	property	false	false	false	object
 type	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model
+chain	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	calendars.TimePicker base.Component base.Base
 member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	allowEdit	property	false	false	false	boolean
 member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	cssClass	property	false	true	false	null
 member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	enableMask	property	false	false	false	boolean
@@ -106,6 +115,7 @@ member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	value	property	
 member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	width	property	false	true	false	null
 member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	zIndex	property	false	false	false	number
 member	@syncfusion/ej2-calendars	FocusEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-calendars	ItemEventArgs
 member	@syncfusion/ej2-calendars	ItemEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-calendars	ItemEventArgs	isDisabled	property	false	false	false	boolean
 member	@syncfusion/ej2-calendars	ItemEventArgs	name	property	false	false	false	string

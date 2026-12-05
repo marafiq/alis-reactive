@@ -60,6 +60,7 @@ interface EnumValue {
 export interface ContractTable {
   readonly types: ReadonlyMap<string, TableType>;
   readonly names: ReadonlyMap<string, readonly string[]>;
+  readonly namespaces: ReadonlyMap<string, string>;
   readonly bases: ReadonlyMap<string, readonly string[]>;
   readonly members: ReadonlyMap<string, readonly TableMember[]>;
   readonly holds: ReadonlyMap<string, readonly TableHold[]>;
@@ -73,6 +74,7 @@ export interface ContractTable {
 }
 
 const digits = "0123456789";
+const vendorPrefix = "@syncfusion/ej2-";
 
 function unescaped(text: string): string {
   let result = "";
@@ -103,6 +105,7 @@ function pushed<Value>(map: Map<string, Value[]>, key: string, value: Value): vo
 export function parseTable(text: string): ContractTable {
   const types = new Map<string, TableType>();
   const names = new Map<string, string[]>();
+  const namespaces = new Map<string, string>();
   const bases = new Map<string, string[]>();
   const members = new Map<string, TableMember[]>();
   const holds = new Map<string, TableHold[]>();
@@ -119,6 +122,7 @@ export function parseTable(text: string): ContractTable {
       case "type":
         types.set(c1, { id: c1, module: c2, name: c3, bare: bareName(c3), kind: c4, text: c5 });
         pushed(names, c2 + "|" + c3, c1);
+        namespaces.set(c2.startsWith(vendorPrefix) ? c2.slice(vendorPrefix.length).split("-").join("") : c2, c2);
         break;
       case "base": {
         const list = bases.get(c1) ?? [];
@@ -156,7 +160,7 @@ export function parseTable(text: string): ContractTable {
     }
   }
   const ordered = new Map([...bases].map(([id, list]) => [id, list.filter((base) => base.length > 0)]));
-  return { types, names, bases: ordered, members, holds, signatures, parameters, parameterNames, documented, enums, promised, defaultNull };
+  return { types, names, namespaces, bases: ordered, members, holds, signatures, parameters, parameterNames, documented, enums, promised, defaultNull };
 }
 
 export function typeId(table: ContractTable, module: string, name: string): string {
@@ -164,6 +168,13 @@ export function typeId(table: ContractTable, module: string, name: string): stri
   const [only] = ids;
   if (ids.length !== 1 || only === undefined) throw refusal("typeCount", module, name, ids.length);
   return only;
+}
+
+export function exportedClasses(table: ContractTable, exported: string): readonly string[] {
+  const dot = exported.indexOf(".");
+  const module = dot < 0 ? undefined : table.namespaces.get(exported.slice(0, dot));
+  if (module === undefined) return [];
+  return (table.names.get(module + "|" + exported.slice(dot + 1)) ?? []).filter((id) => table.types.get(id)?.kind === "class");
 }
 
 function membersFrom(table: ContractTable, id: string, seen: Set<string>): readonly TableMember[] {

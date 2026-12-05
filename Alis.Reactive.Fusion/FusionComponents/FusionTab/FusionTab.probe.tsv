@@ -19,12 +19,15 @@ observed	selected
 argument	selected	0	object	false
 observed	selecting
 argument	selecting	0	object	false
+plain	@syncfusion/ej2-navigations	AddEventArgs
 member	@syncfusion/ej2-navigations	AddEventArgs	addedItems	property	false	false	false	array
 member	@syncfusion/ej2-navigations	AddEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-navigations	AddEventArgs	name	property	false	false	false	string
 type	@syncfusion/ej2-navigations	Tab.destroyed
+plain	@syncfusion/ej2-navigations	Tab.destroyed
 member	@syncfusion/ej2-navigations	Tab.destroyed	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	Tab.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-navigations	DragEventArgs
 member	@syncfusion/ej2-navigations	DragEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-navigations	DragEventArgs	clonedElement	property	false	true	false	element
 member	@syncfusion/ej2-navigations	DragEventArgs	draggedItem	property	false	false	false	element
@@ -33,10 +36,12 @@ member	@syncfusion/ej2-navigations	DragEventArgs	event	property	false	false	fals
 member	@syncfusion/ej2-navigations	DragEventArgs	index	property	false	false	false	number
 member	@syncfusion/ej2-navigations	DragEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-navigations	DragEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-navigations	RemoveEventArgs
 member	@syncfusion/ej2-navigations	RemoveEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	RemoveEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-navigations	RemoveEventArgs	removedIndex	property	false	false	false	number
 member	@syncfusion/ej2-navigations	RemoveEventArgs	removedItem	property	false	false	false	element
+plain	@syncfusion/ej2-navigations	SelectEventArgs
 member	@syncfusion/ej2-navigations	SelectEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	SelectEventArgs	isSwiped	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	SelectEventArgs	name	property	false	false	false	string
@@ -46,6 +51,7 @@ member	@syncfusion/ej2-navigations	SelectEventArgs	previousItem	property	false	f
 member	@syncfusion/ej2-navigations	SelectEventArgs	selectedContent	property	false	false	false	element
 member	@syncfusion/ej2-navigations	SelectEventArgs	selectedIndex	property	false	false	false	number
 member	@syncfusion/ej2-navigations	SelectEventArgs	selectedItem	property	false	false	false	element
+plain	@syncfusion/ej2-navigations	SelectingEventArgs
 member	@syncfusion/ej2-navigations	SelectingEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	SelectingEventArgs	event	property	false	false	false	event:PointerEvent
 member	@syncfusion/ej2-navigations	SelectingEventArgs	isInteracted	property	false	false	false	boolean

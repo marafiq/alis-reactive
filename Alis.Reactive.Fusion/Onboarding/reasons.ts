@@ -2,6 +2,7 @@ import { HIDDEN_LIVE, TWIN } from "./ej2.ts";
 
 export const skipTexts = {
   hidden: "@hidden",
+  notPublic: "no public declaration on its EJ2 class",
   deprecated: "@deprecated",
   plumbing: "EJ2 base plumbing",
   notIdentifier: "not a C# identifier",

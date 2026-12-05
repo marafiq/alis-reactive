@@ -2261,21 +2261,21 @@ HTMLElement	title	door	Property<string>
 CrudAction	isCrudAction	door	Property<bool>
 CrudAction	sourceEvent	door	LiveObjects<TdData>
 CrudAction	targetEvent	door	LiveObjects<TdData>
-ReturnTypeQuery	dataManager	skip	the probe saw null
-ReturnTypeQuery	distincts	skip	the probe saw array
-ReturnTypeQuery	expands	skip	the probe saw array
-ReturnTypeQuery	fKey	door	Property<string>
-ReturnTypeQuery	fromTable	skip	the probe saw null
-ReturnTypeQuery	groupedColumns	skip	the probe saw array
-ReturnTypeQuery	isChild	door	Property<bool>
-ReturnTypeQuery	isCountRequired	skip	the probe saw null
-ReturnTypeQuery	key	door	Property<string>
-ReturnTypeQuery	lazyLoad	skip	the probe saw array
-ReturnTypeQuery	params	skip	the probe saw array
-ReturnTypeQuery	queries	skip	the probe saw array
-ReturnTypeQuery	sortedColumns	skip	the probe saw array
-ReturnTypeQuery	subQuery	skip	the probe saw null
-ReturnTypeQuery	subQuerySelector	skip	the probe saw null
+ReturnTypeQuery	dataManager	skip	@hidden
+ReturnTypeQuery	distincts	skip	@hidden
+ReturnTypeQuery	expands	skip	@hidden
+ReturnTypeQuery	fKey	skip	@hidden
+ReturnTypeQuery	fromTable	skip	@hidden
+ReturnTypeQuery	groupedColumns	skip	@hidden
+ReturnTypeQuery	isChild	skip	@hidden
+ReturnTypeQuery	isCountRequired	skip	@hidden
+ReturnTypeQuery	key	skip	@hidden
+ReturnTypeQuery	lazyLoad	skip	@hidden
+ReturnTypeQuery	params	skip	@hidden
+ReturnTypeQuery	queries	skip	@hidden
+ReturnTypeQuery	sortedColumns	skip	@hidden
+ReturnTypeQuery	subQuery	skip	@hidden
+ReturnTypeQuery	subQuerySelector	skip	@hidden
 CallbackFunction	__@hasInstance@5198	skip	not a C# identifier
 CallbackFunction	apply	skip	parameter thisArg has no usable type
 CallbackFunction	arguments	skip	untyped (any or Object), not observed by the probe

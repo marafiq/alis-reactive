@@ -488,32 +488,32 @@ MouseEvent	preventDefault	door	1 overload
 MouseEvent	shiftKey	door	ReadOnly<bool>
 MouseEvent	stopPropagation	door	1 overload
 MouseEvent	type	door	ReadOnly<string>
-ColumnDragEventArgsColumn	allowDrag	door	Property<bool>
-ColumnDragEventArgsColumn	allowDrop	door	Property<bool>
-ColumnDragEventArgsColumn	allowToggle	door	Property<bool>
-ColumnDragEventArgsColumn	headerText	door	Property<string>
-ColumnDragEventArgsColumn	keyField	door	Property<string>
-ColumnDragEventArgsColumn	maxCount	skip	the probe saw null
-ColumnDragEventArgsColumn	minCount	skip	the probe saw null
-ColumnDragEventArgsColumn	showAddButton	door	Property<bool>
-ColumnDragEventArgsColumn	showItemCount	door	Property<bool>
-ColumnDragEventArgsColumn	template	skip	the probe saw null
-ColumnDragEventArgsColumn	transitionColumns	skip	the probe saw array
-ReturnTypeQuery	dataManager	skip	the probe saw null
-ReturnTypeQuery	distincts	skip	the probe saw array
-ReturnTypeQuery	expands	skip	the probe saw array
-ReturnTypeQuery	fKey	door	Property<string>
-ReturnTypeQuery	fromTable	skip	the probe saw null
-ReturnTypeQuery	groupedColumns	skip	the probe saw array
-ReturnTypeQuery	isChild	door	Property<bool>
-ReturnTypeQuery	isCountRequired	skip	the probe saw null
-ReturnTypeQuery	key	door	Property<string>
-ReturnTypeQuery	lazyLoad	skip	the probe saw array
-ReturnTypeQuery	params	skip	the probe saw array
-ReturnTypeQuery	queries	skip	the probe saw array
-ReturnTypeQuery	sortedColumns	skip	the probe saw array
-ReturnTypeQuery	subQuery	skip	the probe saw null
-ReturnTypeQuery	subQuerySelector	skip	the probe saw null
+ColumnDragEventArgsColumn	allowDrag	skip	no public declaration on its EJ2 class
+ColumnDragEventArgsColumn	allowDrop	skip	no public declaration on its EJ2 class
+ColumnDragEventArgsColumn	allowToggle	skip	no public declaration on its EJ2 class
+ColumnDragEventArgsColumn	headerText	skip	no public declaration on its EJ2 class
+ColumnDragEventArgsColumn	keyField	skip	no public declaration on its EJ2 class
+ColumnDragEventArgsColumn	maxCount	skip	no public declaration on its EJ2 class
+ColumnDragEventArgsColumn	minCount	skip	no public declaration on its EJ2 class
+ColumnDragEventArgsColumn	showAddButton	skip	no public declaration on its EJ2 class
+ColumnDragEventArgsColumn	showItemCount	skip	no public declaration on its EJ2 class
+ColumnDragEventArgsColumn	template	skip	no public declaration on its EJ2 class
+ColumnDragEventArgsColumn	transitionColumns	skip	no public declaration on its EJ2 class
+ReturnTypeQuery	dataManager	skip	@hidden
+ReturnTypeQuery	distincts	skip	@hidden
+ReturnTypeQuery	expands	skip	@hidden
+ReturnTypeQuery	fKey	skip	@hidden
+ReturnTypeQuery	fromTable	skip	@hidden
+ReturnTypeQuery	groupedColumns	skip	@hidden
+ReturnTypeQuery	isChild	skip	@hidden
+ReturnTypeQuery	isCountRequired	skip	@hidden
+ReturnTypeQuery	key	skip	@hidden
+ReturnTypeQuery	lazyLoad	skip	@hidden
+ReturnTypeQuery	params	skip	@hidden
+ReturnTypeQuery	queries	skip	@hidden
+ReturnTypeQuery	sortedColumns	skip	@hidden
+ReturnTypeQuery	subQuery	skip	@hidden
+ReturnTypeQuery	subQuerySelector	skip	@hidden
 ReturnTypeState	action	door	LiveObject<ReturnTypeStateAction>
 PendingState	isDataChanged	door	Property<bool>
 PendingState	isPending	door	Property<bool>

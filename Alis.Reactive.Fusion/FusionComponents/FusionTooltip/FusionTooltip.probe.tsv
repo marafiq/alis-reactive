@@ -18,6 +18,7 @@ argument	content	0	object	false
 argument	content	1	object	false
 argument	content	2	string	false
 argument	content	3	element	false
+plain	@syncfusion/ej2-popups	TooltipEventArgs
 member	@syncfusion/ej2-popups	TooltipEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-popups	TooltipEventArgs	collidedPosition	property	true	false	false	string
 member	@syncfusion/ej2-popups	TooltipEventArgs	element	property	false	true	false	element
@@ -27,6 +28,8 @@ member	@syncfusion/ej2-popups	TooltipEventArgs	name	property	false	false	false	s
 member	@syncfusion/ej2-popups	TooltipEventArgs	target	property	false	false	false	element
 member	@syncfusion/ej2-popups	TooltipEventArgs	type	property	false	true	false	string
 type	@syncfusion/ej2-popups	Tooltip.destroyed
+plain	@syncfusion/ej2-popups	Tooltip.destroyed
 member	@syncfusion/ej2-popups	Tooltip.destroyed	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-popups	Tooltip.destroyed	name	property	false	false	false	string
 type	@syncfusion/ej2-popups	Tooltip.content
+plain	@syncfusion/ej2-popups	Tooltip.content

@@ -6,6 +6,7 @@ argument	end	0	object	false
 unraised	fail
 observed	progress
 argument	progress	0	object	false
+plain	@syncfusion/ej2-splitbuttons	ProgressEventArgs
 member	@syncfusion/ej2-splitbuttons	ProgressEventArgs	currentDuration	property	false	false	false	number
 member	@syncfusion/ej2-splitbuttons	ProgressEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-splitbuttons	ProgressEventArgs	percent	property	false	false	false	number

@@ -21,12 +21,15 @@ argument	template	1	object	false
 argument	template	2	string	false
 type	@syncfusion/ej2-lists	ListView.actionBegin
 type	@syncfusion/ej2-lists	ListView.actionComplete
+plain	@syncfusion/ej2-lists	ListView.actionComplete
 member	@syncfusion/ej2-lists	ListView.actionComplete	data	property	false	false	false	rows
 member	@syncfusion/ej2-lists	ListView.actionComplete	name	property	false	false	false	string
+plain	@syncfusion/ej2-lists	ScrolledEventArgs
 member	@syncfusion/ej2-lists	ScrolledEventArgs	distanceY	property	false	false	false	number
 member	@syncfusion/ej2-lists	ScrolledEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-lists	ScrolledEventArgs	originalEvent	property	false	false	false	event:Event
 member	@syncfusion/ej2-lists	ScrolledEventArgs	scrollDirection	property	false	false	false	string
+plain	@syncfusion/ej2-lists	SelectEventArgs
 member	@syncfusion/ej2-lists	SelectEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-lists	SelectEventArgs	data	property	false	false	false	row
 member	@syncfusion/ej2-lists	SelectEventArgs	event	property	false	false	false	event:PointerEvent
@@ -37,10 +40,12 @@ member	@syncfusion/ej2-lists	SelectEventArgs	item	property	false	false	false	ele
 member	@syncfusion/ej2-lists	SelectEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-lists	SelectEventArgs	text	property	false	false	false	string
 type	@syncfusion/ej2-lists	ListView.groupTemplate
+plain	@syncfusion/ej2-lists	ListView.groupTemplate
 member	@syncfusion/ej2-lists	ListView.groupTemplate	isHeader	property	false	false	false	boolean
 member	@syncfusion/ej2-lists	ListView.groupTemplate	items	property	false	false	false	rows
 member	@syncfusion/ej2-lists	ListView.groupTemplate	text	property	false	false	false	string
 type	@syncfusion/ej2-lists	ListView.headerTemplate
+plain	@syncfusion/ej2-lists	ListView.headerTemplate
 type	@syncfusion/ej2-lists	ListView.template
 fluent	@syncfusion/ej2-data	Query	addParams	true
 fluent	@syncfusion/ej2-data	Query	aggregate	true

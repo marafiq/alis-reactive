@@ -16,15 +16,18 @@ argument	itemTemplate	0	object	false
 argument	itemTemplate	1	object	false
 argument	itemTemplate	2	string	false
 argument	itemTemplate	3	element	false
+plain	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs
 member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	event	property	false	false	false	event:MouseEvent
 member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	items	property	false	false	false	array
 member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-splitbuttons	MenuEventArgs
 member	@syncfusion/ej2-splitbuttons	MenuEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-splitbuttons	MenuEventArgs	event	property	true	false	false	event:PointerEvent
 member	@syncfusion/ej2-splitbuttons	MenuEventArgs	item	property	false	false	false	object
 type	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item
+chain	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item	splitbuttons.Item base.ChildProperty
 member	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item	disabled	property	false	false	false	boolean
 member	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item	iconCss	property	false	false	false	string
 member	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item	id	property	false	false	false	string
@@ -32,10 +35,12 @@ member	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item	separator	
 member	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item	text	property	false	false	false	string
 member	@syncfusion/ej2-splitbuttons	DropDownButton.MenuEventArgs.item	url	property	false	false	false	string
 member	@syncfusion/ej2-splitbuttons	MenuEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-splitbuttons	OpenCloseMenuEventArgs
 member	@syncfusion/ej2-splitbuttons	OpenCloseMenuEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-splitbuttons	OpenCloseMenuEventArgs	items	property	false	false	false	array
 member	@syncfusion/ej2-splitbuttons	OpenCloseMenuEventArgs	name	property	false	false	false	string
 type	@syncfusion/ej2-splitbuttons	DropDownButton.itemTemplate
+chain	@syncfusion/ej2-splitbuttons	DropDownButton.itemTemplate	splitbuttons.Item base.ChildProperty
 member	@syncfusion/ej2-splitbuttons	DropDownButton.itemTemplate	iconCss	property	true	false	false	string
 member	@syncfusion/ej2-splitbuttons	DropDownButton.itemTemplate	id	property	false	false	false	string
 member	@syncfusion/ej2-splitbuttons	DropDownButton.itemTemplate	separator	property	false	false	false	boolean

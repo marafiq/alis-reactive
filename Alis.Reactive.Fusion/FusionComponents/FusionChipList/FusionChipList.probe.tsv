@@ -13,6 +13,7 @@ observed	dragStop
 argument	dragStop	0	object	false
 observed	dragging
 argument	dragging	0	object	false
+plain	@syncfusion/ej2-buttons	ClickEventArgs
 member	@syncfusion/ej2-buttons	ClickEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-buttons	ClickEventArgs	data	property	false	false	false	string
 member	@syncfusion/ej2-buttons	ClickEventArgs	element	property	false	false	false	element
@@ -21,6 +22,7 @@ member	@syncfusion/ej2-buttons	ClickEventArgs	index	property	false	false	false	n
 member	@syncfusion/ej2-buttons	ClickEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-buttons	ClickEventArgs	selected	property	true	false	false	boolean
 member	@syncfusion/ej2-buttons	ClickEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-buttons	DeleteEventArgs
 member	@syncfusion/ej2-buttons	DeleteEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-buttons	DeleteEventArgs	data	property	false	false	false	string
 member	@syncfusion/ej2-buttons	DeleteEventArgs	element	property	false	false	false	element
@@ -28,15 +30,18 @@ member	@syncfusion/ej2-buttons	DeleteEventArgs	event	property	false	false	false	
 member	@syncfusion/ej2-buttons	DeleteEventArgs	index	property	false	false	false	number
 member	@syncfusion/ej2-buttons	DeleteEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-buttons	DeleteEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-buttons	ChipDeletedEventArgs
 member	@syncfusion/ej2-buttons	ChipDeletedEventArgs	data	property	false	false	false	string
 member	@syncfusion/ej2-buttons	ChipDeletedEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-buttons	ChipDeletedEventArgs	index	property	false	false	false	number
 member	@syncfusion/ej2-buttons	ChipDeletedEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-buttons	ChipDeletedEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-buttons	DragAndDropEventArgs
 member	@syncfusion/ej2-buttons	DragAndDropEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-buttons	DragAndDropEventArgs	draggedItem	property	false	false	false	element
 member	@syncfusion/ej2-buttons	DragAndDropEventArgs	draggedItemData	property	false	false	false	object
 type	@syncfusion/ej2-buttons	ChipList.DragAndDropEventArgs.draggedItemData
+plain	@syncfusion/ej2-buttons	ChipList.DragAndDropEventArgs.draggedItemData
 member	@syncfusion/ej2-buttons	ChipList.DragAndDropEventArgs.draggedItemData	data	property	false	false	false	string
 member	@syncfusion/ej2-buttons	ChipList.DragAndDropEventArgs.draggedItemData	element	property	false	false	false	element
 member	@syncfusion/ej2-buttons	ChipList.DragAndDropEventArgs.draggedItemData	index	property	false	false	false	number

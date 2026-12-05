@@ -45,6 +45,8 @@ interface RecordArgument {
 
 export interface ProbeRecord {
   readonly types: Set<string>;
+  readonly plain: Set<string>;
+  readonly chains: Map<string, string[]>;
   readonly members: Map<string, RecordMember[]>;
   readonly unraised: Set<string>;
   readonly arguments: Map<string, RecordArgument[]>;
@@ -103,6 +105,8 @@ export function recordRows(input: RecordInput): readonly string[] {
       types.add(module + "|" + mirror);
       rows.push(["type", module, mirror].join("\t"));
     }
+    if (calls.length > 0 && calls.every((call) => call.plain === true)) rows.push(["plain", module, mirror].join("\t"));
+    for (const chain of [...new Set(calls.flatMap((call) => (call.chain === undefined ? [] : [call.chain.join(" ")])))].sort()) rows.push(["chain", module, mirror, chain].join("\t"));
     for (const [key, values] of [...membersOfCalls(calls)].sort((left, right) => (left[0] < right[0] ? -1 : 1))) {
       if (!plainName(key)) continue;
       const observed = observedKind(values);
@@ -145,7 +149,7 @@ export function recordRows(input: RecordInput): readonly string[] {
 }
 
 export function emptyRecord(): ProbeRecord {
-  return { types: new Set(), members: new Map(), unraised: new Set(), arguments: new Map(), takesNull: new Set(), fluent: new Set(), threw: new Set(), answersNull: new Set() };
+  return { types: new Set(), plain: new Set(), chains: new Map(), members: new Map(), unraised: new Set(), arguments: new Map(), takesNull: new Set(), fluent: new Set(), threw: new Set(), answersNull: new Set() };
 }
 
 export function readRecord(text: string): ProbeRecord {
@@ -155,6 +159,8 @@ export function readRecord(text: string): ProbeRecord {
   for (const line of lines.slice(1)) {
     const [kind = "", first = "", second = "", third = "", fourth = "", fifth = "", sixth = "", seventh = "", eighth = ""] = line.split("\t");
     if (kind === "type") record.types.add(first + "|" + second);
+    if (kind === "plain") record.plain.add(first + "|" + second);
+    if (kind === "chain") record.chains.set(first + "|" + second, [...(record.chains.get(first + "|" + second) ?? []), ...third.split(" ")]);
     if (kind === "member") {
       const key = first + "|" + second;
       const list = record.members.get(key) ?? [];

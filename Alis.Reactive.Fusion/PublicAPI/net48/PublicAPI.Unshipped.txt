@@ -7132,7 +7132,6 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.CurrentPag
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.Data<TRow>() -> Alis.Reactive.Declarations.Property<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.Direction.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.FilterModel.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.ForeignKeyData.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsForeignKeyData!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.Form.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.FromIndex.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.Index.get -> Alis.Reactive.Declarations.Property<int>!
@@ -7144,7 +7143,6 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.PreviousPa
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.Query.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsQuery!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.RequestType.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.Row.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.RowData<TRow>() -> Alis.Reactive.Declarations.Property<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.RowIndex.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.SelectedRow.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.Target.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
@@ -7153,76 +7151,8 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.ToIndex.ge
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgs.Type.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.ActionBeginEventArgsFilterModel() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.CBox.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.CBoxFalse.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.CBoxTrue.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.CustomFilterOperators.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelCustomFilterOperators!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.CustomQuery.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.DialogObj.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelDialogObj!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.Dlg.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.EventHandlers.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelEventHandlers!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.ExistingPredicate.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelExistingPredicate!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.FilterState.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.ForeignKeyQuery.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelForeignKeyQuery!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.Id.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.InfiniteDataCount.get -> Alis.Reactive.Declarations.Property<int>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.InfiniteInitialLoad.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.InfiniteLocalSelectAll.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.InfiniteQueryExecutionPending.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.InfiniteRenderMod.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.InfiniteScrollAppendDiff.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.InfiniteSearchValChange.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.InfiniteSkipCnt.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.IsCheckboxFilterTemplate.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.IsDevice.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.IsExcel.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.IsFiltered.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.LocaleObj.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelLocaleObj!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.LocalInfiniteSelectAllClicked.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.LocalInfiniteSelectionInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.Options.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelOptions!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.Parent.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelParent!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.PrevInfiniteScrollDirection.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.RenderEmpty.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.SBox.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.SearchBox.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.SearchHandler() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.SearchInputArgs.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelSearchInputArgs!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.SIcon.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.SInput.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.Spinner.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.ValueFormatter.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelValueFormatter!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModel.Values.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelValues!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelCustomFilterOperators
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelCustomFilterOperators.ActionBeginEventArgsFilterModelCustomFilterOperators() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelDialogObj
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelDialogObj.ActionBeginEventArgsFilterModelDialogObj() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelEventHandlers
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelEventHandlers.ActionBeginEventArgsFilterModelEventHandlers() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelExistingPredicate
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelExistingPredicate.ActionBeginEventArgsFilterModelExistingPredicate() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelForeignKeyQuery
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelForeignKeyQuery.ActionBeginEventArgsFilterModelForeignKeyQuery() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelLocaleObj
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelLocaleObj.ActionBeginEventArgsFilterModelLocaleObj() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelOptions
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelOptions.ActionBeginEventArgsFilterModelOptions() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelParent
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelParent.ActionBeginEventArgsFilterModelParent() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelSearchInputArgs
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelSearchInputArgs.ActionBeginEventArgsFilterModelSearchInputArgs() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelValueFormatter
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelValueFormatter.ActionBeginEventArgsFilterModelValueFormatter() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelValues
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsFilterModelValues.ActionBeginEventArgsFilterModelValues() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsForeignKeyData
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsForeignKeyData.ActionBeginEventArgsForeignKeyData() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsQuery
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsQuery.ActionBeginEventArgsQuery() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsQuery.FKey.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsQuery.IsChild.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsQuery.IsCountRequired.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionBeginEventArgsQuery.Key.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionComplete.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.ActionCompleteEventArgs() -> void
@@ -7232,7 +7162,6 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.ColumnT
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.Data<TRow>() -> Alis.Reactive.Declarations.Property<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.Direction.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.FilterModel.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.ForeignKeyData.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsForeignKeyData!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.Form.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.FromIndex.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.Index.get -> Alis.Reactive.Declarations.Property<int>!
@@ -7240,7 +7169,6 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.IsScrol
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.RequestType.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.Row.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.RowData<TRow>() -> Alis.Reactive.Declarations.Property<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.RowIndex.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.SelectedRow.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.Target.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
@@ -7249,78 +7177,6 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.ToIndex
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgs.Type.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.ActionCompleteEventArgsFilterModel() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.CBox.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.CBoxFalse.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.CBoxTrue.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.Cmenu.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.CustomFilterOperators.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelCustomFilterOperators!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.CustomQuery.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.DialogObj.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelDialogObj!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.Dlg.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.EventHandlers.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelEventHandlers!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.ExistingPredicate.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelExistingPredicate!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.FilterState.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.ForeignKeyQuery.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelForeignKeyQuery!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.FullData<TRow>() -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<TRow>!>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.Id.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.InfiniteDataCount.get -> Alis.Reactive.Declarations.Property<int>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.InfiniteInitialLoad.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.InfiniteLocalSelectAll.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.InfiniteQueryExecutionPending.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.InfiniteRenderMod.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.InfiniteScrollAppendDiff.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.InfiniteSearchValChange.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.InfiniteSkipCnt.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.IsCheckboxFilterTemplate.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.IsCMenuOpen.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.IsDevice.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.IsExcel.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.IsFiltered.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.ItemsCnt.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.LocaleObj.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelLocaleObj!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.LocalInfiniteSelectAllClicked.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.LocalInfiniteSelectionInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.Menu.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.Options.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelOptions!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.Parent.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelParent!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.PrevInfiniteScrollDirection.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.RenderEmpty.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.Result.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelResult!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.SBox.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.SearchBox.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.SearchHandler() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.SearchInputArgs.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelSearchInputArgs!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.SIcon.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.SInput.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.Spinner.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.HTMLElement!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.ValueFormatter.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelValueFormatter!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModel.Values.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelValues!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelCustomFilterOperators
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelCustomFilterOperators.ActionCompleteEventArgsFilterModelCustomFilterOperators() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelDialogObj
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelDialogObj.ActionCompleteEventArgsFilterModelDialogObj() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelEventHandlers
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelEventHandlers.ActionCompleteEventArgsFilterModelEventHandlers() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelExistingPredicate
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelExistingPredicate.ActionCompleteEventArgsFilterModelExistingPredicate() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelForeignKeyQuery
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelForeignKeyQuery.ActionCompleteEventArgsFilterModelForeignKeyQuery() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelLocaleObj
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelLocaleObj.ActionCompleteEventArgsFilterModelLocaleObj() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelOptions
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelOptions.ActionCompleteEventArgsFilterModelOptions() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelParent
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelParent.ActionCompleteEventArgsFilterModelParent() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelResult
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelResult.ActionCompleteEventArgsFilterModelResult() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelSearchInputArgs
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelSearchInputArgs.ActionCompleteEventArgsFilterModelSearchInputArgs() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelValueFormatter
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelValueFormatter.ActionCompleteEventArgsFilterModelValueFormatter() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelValues
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsFilterModelValues.ActionCompleteEventArgsFilterModelValues() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsForeignKeyData
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionCompleteEventArgsForeignKeyData.ActionCompleteEventArgsForeignKeyData() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionFailure.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.FailureEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.AdaptiveDialogEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.AdaptiveDialogEventArgs.AdaptiveDialogEventArgs() -> void
@@ -7383,14 +7239,6 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgsRowData.AggregateQueryCellInfoEventArgsRowData() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgsStyle
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgsStyle.AggregateQueryCellInfoEventArgsStyle() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgsStyle.GridRow.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgsStyleGridRow!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgsStyle.Index.get -> Alis.Reactive.Declarations.Property<int>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgsStyle.Style.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgsStyleStyle!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgsStyle.Value.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgsStyleGridRow
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgsStyleGridRow.AggregateQueryCellInfoEventArgsStyleGridRow() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgsStyleStyle
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateQueryCellInfoEventArgsStyleStyle.AggregateQueryCellInfoEventArgsStyleStyle() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateRowModel
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateRowModel.AggregateRowModel() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateRowModel.Columns.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionGrid.AggregateColumnModel!>!
@@ -8829,33 +8677,13 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgs.N
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgs.Row.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgs.Value.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.DetailTemplateProperties!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.BColumnSpanExists.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.ExportDetailTemplateEventArgsRow() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.GridCells.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRowGridCells!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.GridRowOverflowIndex.get -> Alis.Reactive.Declarations.Property<int>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.Grouping.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRowGrouping!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.Index.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.IsHeaderRow.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.IsPageBreakRowSpanApplied.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.IsrowFinish.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.IsRowHeightSet.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.IsRowMergeComplete.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.IsRowSpanRowHeightSet.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.NoOfPageCount.get -> Alis.Reactive.Declarations.Property<int>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.PdfGrid.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRowPdfGrid!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.RepeatFlag.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.RowFontSplit.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.RowHeight.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.RowStyle.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRowRowStyle!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRow.RowWidth.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRowGridCells
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRowGridCells.ExportDetailTemplateEventArgsRowGridCells() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRowGrouping
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRowGrouping.ExportDetailTemplateEventArgsRowGrouping() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRowPdfGrid
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRowPdfGrid.ExportDetailTemplateEventArgsRowPdfGrid() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRowRowStyle
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportDetailTemplateEventArgsRowRowStyle.ExportDetailTemplateEventArgsRowRowStyle() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportGrids.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<string!>?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportGroupCaption.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportGroupCaptionEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ExportGroupCaptionEventArgs
@@ -9611,17 +9439,12 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.EnableRowSp
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.Field.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.Filter.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumnFilter!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.ForeignKeyField.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.GetEditTemplate() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.GetFilterTemplate() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.HeaderText.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.Index.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.MenuEventArgsColumn() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.Parent.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumnParent!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.ShowColumnMenu.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.ShowInColumnChooser.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.SortDirection.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.TemplateOptions.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumnTemplateOptions!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.ToJSON() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.Type.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.Uid.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumn.ValueAccessor() -> void
@@ -9631,8 +9454,6 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumnEdit
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumnEdit.MenuEventArgsColumnEdit() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumnFilter
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumnFilter.MenuEventArgsColumnFilter() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumnParent
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumnParent.MenuEventArgsColumnParent() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumnTemplateOptions
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuEventArgsColumnTemplateOptions.MenuEventArgsColumnTemplateOptions() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.MenuItem
@@ -9885,26 +9706,9 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgs.PdfHeaderQueryCellInfoEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgs.Style.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfStyle!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.CellHeight.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.CellStyle.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCellCellStyle!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.CellWidth.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.ColSpan.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.Finsh.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.FontSpilt.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.GridRow.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCellGridRow!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.GridRowSpan.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.HasColSpan.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.HasRowSpan.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.IsFinish.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.ObjectValue.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.PdfHeaderQueryCellInfoEventArgsCell() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.Present.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.RowSpanRemainingHeight.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCell.Tempval.get -> Alis.Reactive.Declarations.Property<double>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCellCellStyle
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCellCellStyle.PdfHeaderQueryCellInfoEventArgsCellCellStyle() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCellGridRow
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsCellGridRow.PdfHeaderQueryCellInfoEventArgsCellGridRow() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsGridCell
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsGridCell.CellType.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsGridCell.Column.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.PdfHeaderQueryCellInfoEventArgsGridCellColumn!
@@ -11937,14 +11741,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgs.FromIndex
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgs.ToIndex.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn
-Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.AllowDrag.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.AllowDrop.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.AllowToggle.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.ColumnDragEventArgsColumn() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.HeaderText.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.KeyField.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.ShowAddButton.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.ShowItemCount.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragStart.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDrop.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.Columns.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnsModel!>!
@@ -12918,9 +12715,6 @@ Alis.Reactive.Fusion.FusionComponents.FusionKanban.ReturnType.Result<TRow>() -> 
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ReturnType.ReturnType() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ReturnType.State.get -> Alis.Reactive.Fusion.FusionComponents.FusionKanban.ReturnTypeState!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ReturnTypeQuery
-Alis.Reactive.Fusion.FusionComponents.FusionKanban.ReturnTypeQuery.FKey.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionKanban.ReturnTypeQuery.IsChild.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionKanban.ReturnTypeQuery.Key.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ReturnTypeQuery.ReturnTypeQuery() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ReturnTypeState
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ReturnTypeState.Action.get -> Alis.Reactive.Fusion.FusionComponents.FusionKanban.ReturnTypeStateAction!
@@ -13492,9 +13286,6 @@ Alis.Reactive.Fusion.FusionComponents.FusionListBox.ActionBeginEventArgs.Name.ge
 Alis.Reactive.Fusion.FusionComponents.FusionListBox.ActionBeginEventArgs.Query.get -> Alis.Reactive.Fusion.FusionComponents.FusionListBox.ActionBeginEventArgsQuery!
 Alis.Reactive.Fusion.FusionComponents.FusionListBox.ActionBeginEventArgsQuery
 Alis.Reactive.Fusion.FusionComponents.FusionListBox.ActionBeginEventArgsQuery.ActionBeginEventArgsQuery() -> void
-Alis.Reactive.Fusion.FusionComponents.FusionListBox.ActionBeginEventArgsQuery.FKey.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionListBox.ActionBeginEventArgsQuery.IsChild.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionListBox.ActionBeginEventArgsQuery.Key.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionListBox.ActionCompleteEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionListBox.ActionCompleteEventArgs.ActionCompleteEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionListBox.ActionCompleteEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
@@ -31663,9 +31454,6 @@ Alis.Reactive.Fusion.FusionComponents.FusionSchedule.ReturnType.Query.get -> Ali
 Alis.Reactive.Fusion.FusionComponents.FusionSchedule.ReturnType.Result<TRow>() -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<TRow>!>!
 Alis.Reactive.Fusion.FusionComponents.FusionSchedule.ReturnType.ReturnType() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionSchedule.ReturnTypeQuery
-Alis.Reactive.Fusion.FusionComponents.FusionSchedule.ReturnTypeQuery.FKey.get -> Alis.Reactive.Declarations.Property<string!>!
-Alis.Reactive.Fusion.FusionComponents.FusionSchedule.ReturnTypeQuery.IsChild.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionSchedule.ReturnTypeQuery.Key.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionSchedule.ReturnTypeQuery.ReturnTypeQuery() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionSchedule.Row
 Alis.Reactive.Fusion.FusionComponents.FusionSchedule.Row.Cells.get -> Alis.Reactive.Fusion.FusionComponents.FusionSchedule.Cells!
@@ -34277,7 +34065,6 @@ Alis.Reactive.Fusion.FusionComponents.FusionSwitch.BeforeChangeEventArgs.BeforeC
 Alis.Reactive.Fusion.FusionComponents.FusionSwitch.BeforeChangeEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionSwitch.BeforeChangeEventArgs.Checked.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionSwitch.BeforeChangeEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionSwitch.EventObject!
-Alis.Reactive.Fusion.FusionComponents.FusionSwitch.BeforeChangeEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionSwitch.Change.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionSwitch.ChangeEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionSwitch.ChangeEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionSwitch.ChangeEventArgs.ChangeEventArgs() -> void

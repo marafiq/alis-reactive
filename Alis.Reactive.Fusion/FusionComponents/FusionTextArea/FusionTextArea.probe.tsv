@@ -17,10 +17,12 @@ observed	prependTemplate
 argument	prependTemplate	1	object	false
 argument	prependTemplate	2	string	false
 argument	prependTemplate	3	element	false
+plain	@syncfusion/ej2-inputs	FocusOutEventArgs
 member	@syncfusion/ej2-inputs	FocusOutEventArgs	container	property	false	false	false	element
 member	@syncfusion/ej2-inputs	FocusOutEventArgs	event	property	false	false	false	event:FocusEvent
 member	@syncfusion/ej2-inputs	FocusOutEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	FocusOutEventArgs	value	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	ChangedEventArgs
 member	@syncfusion/ej2-inputs	ChangedEventArgs	container	property	false	false	false	element
 member	@syncfusion/ej2-inputs	ChangedEventArgs	event	property	false	true	false	event:Event
 member	@syncfusion/ej2-inputs	ChangedEventArgs	isInteracted	property	false	false	false	boolean
@@ -29,12 +31,15 @@ member	@syncfusion/ej2-inputs	ChangedEventArgs	name	property	false	false	false	s
 member	@syncfusion/ej2-inputs	ChangedEventArgs	previousValue	property	false	true	false	string
 member	@syncfusion/ej2-inputs	ChangedEventArgs	value	property	false	true	false	string
 type	@syncfusion/ej2-inputs	TextArea.destroyed
+plain	@syncfusion/ej2-inputs	TextArea.destroyed
 member	@syncfusion/ej2-inputs	TextArea.destroyed	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	TextArea.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	FocusInEventArgs
 member	@syncfusion/ej2-inputs	FocusInEventArgs	container	property	false	false	false	element
 member	@syncfusion/ej2-inputs	FocusInEventArgs	event	property	false	false	false	event:FocusEvent
 member	@syncfusion/ej2-inputs	FocusInEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	FocusInEventArgs	value	property	false	true	false	string
+plain	@syncfusion/ej2-inputs	InputEventArgs
 member	@syncfusion/ej2-inputs	InputEventArgs	container	property	false	false	false	element
 member	@syncfusion/ej2-inputs	InputEventArgs	event	property	false	false	false	event:InputEvent
 member	@syncfusion/ej2-inputs	InputEventArgs	name	property	false	false	false	string

@@ -39,6 +39,7 @@ observed	tooltipTemplate
 argument	tooltipTemplate	0	row	false
 argument	tooltipTemplate	1	object	false
 argument	tooltipTemplate	2	string	false
+plain	@syncfusion/ej2-kanban	ActionEventArgs
 member	@syncfusion/ej2-kanban	ActionEventArgs	addedRecords	property	false	false	false	array
 member	@syncfusion/ej2-kanban	ActionEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-kanban	ActionEventArgs	cancelEdit	method	true	false	true	function
@@ -51,20 +52,25 @@ member	@syncfusion/ej2-kanban	ActionEventArgs	promise	property	true	false	false	
 member	@syncfusion/ej2-kanban	ActionEventArgs	requestType	property	false	false	false	string
 member	@syncfusion/ej2-kanban	ActionEventArgs	state	property	true	false	false	object
 type	@syncfusion/ej2-kanban	Kanban.ActionEventArgs.state
+plain	@syncfusion/ej2-kanban	Kanban.ActionEventArgs.state
 member	@syncfusion/ej2-kanban	Kanban.ActionEventArgs.state	action	property	false	false	false	object
 type	@syncfusion/ej2-kanban	Kanban.ActionEventArgs.state.action
+plain	@syncfusion/ej2-kanban	CardClickEventArgs
 member	@syncfusion/ej2-kanban	CardClickEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-kanban	CardClickEventArgs	data	property	false	false	false	row
 member	@syncfusion/ej2-kanban	CardClickEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-kanban	CardClickEventArgs	event	property	false	false	false	event:MouseEvent
 member	@syncfusion/ej2-kanban	CardClickEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-kanban	CardRenderedEventArgs
 member	@syncfusion/ej2-kanban	CardRenderedEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-kanban	CardRenderedEventArgs	data	property	false	false	false	row
 member	@syncfusion/ej2-kanban	CardRenderedEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-kanban	CardRenderedEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-kanban	ColumnDragEventArgs
 member	@syncfusion/ej2-kanban	ColumnDragEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-kanban	ColumnDragEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.column
+chain	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.column	unexported base.ChildProperty
 member	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.column	allowDrag	property	false	false	false	boolean
 member	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.column	allowDrop	property	false	false	false	boolean
 member	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.column	allowToggle	property	false	false	false	boolean
@@ -80,6 +86,7 @@ member	@syncfusion/ej2-kanban	ColumnDragEventArgs	dropIndex	property	true	false	
 member	@syncfusion/ej2-kanban	ColumnDragEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-kanban	ColumnDragEventArgs	event	property	false	false	false	object
 type	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.event
+plain	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.event
 member	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.event	bindEvents	property	true	true	false	null
 member	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.event	dragElement	property	true	false	false	element
 member	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.event	element	property	false	false	false	element
@@ -90,6 +97,7 @@ member	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.event	target	property	f
 member	@syncfusion/ej2-kanban	ColumnDragEventArgs	fromIndex	property	false	false	false	number
 member	@syncfusion/ej2-kanban	ColumnDragEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-kanban	ColumnDragEventArgs	toIndex	property	true	false	false	number
+plain	@syncfusion/ej2-kanban	ReturnType
 member	@syncfusion/ej2-kanban	ReturnType	addedRecords	property	true	false	false	array
 member	@syncfusion/ej2-kanban	ReturnType	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-kanban	ReturnType	cancelEdit	method	true	false	true	function
@@ -106,6 +114,7 @@ member	@syncfusion/ej2-kanban	ReturnType	name	property	false	false	false	string
 member	@syncfusion/ej2-kanban	ReturnType	promise	property	true	false	false	promise
 member	@syncfusion/ej2-kanban	ReturnType	query	property	true	false	false	object
 type	@syncfusion/ej2-kanban	Kanban.ReturnType.query
+chain	@syncfusion/ej2-kanban	Kanban.ReturnType.query	data.Query
 member	@syncfusion/ej2-kanban	Kanban.ReturnType.query	dataManager	property	false	true	false	null
 member	@syncfusion/ej2-kanban	Kanban.ReturnType.query	distincts	property	false	false	false	array
 member	@syncfusion/ej2-kanban	Kanban.ReturnType.query	expands	property	false	false	false	array
@@ -125,8 +134,10 @@ member	@syncfusion/ej2-kanban	ReturnType	requestType	property	true	false	false	s
 member	@syncfusion/ej2-kanban	ReturnType	result	property	true	false	false	rows
 member	@syncfusion/ej2-kanban	ReturnType	state	property	true	false	false	object
 type	@syncfusion/ej2-kanban	Kanban.ReturnType.state
+plain	@syncfusion/ej2-kanban	Kanban.ReturnType.state
 member	@syncfusion/ej2-kanban	Kanban.ReturnType.state	action	property	false	false	false	object
 type	@syncfusion/ej2-kanban	Kanban.ReturnType.state.action
+plain	@syncfusion/ej2-kanban	DataSourceChangedEventArgs
 member	@syncfusion/ej2-kanban	DataSourceChangedEventArgs	addedRecords	property	false	false	false	array
 member	@syncfusion/ej2-kanban	DataSourceChangedEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-kanban	DataSourceChangedEventArgs	cancelEdit	method	false	false	true	function
@@ -139,20 +150,24 @@ member	@syncfusion/ej2-kanban	DataSourceChangedEventArgs	promise	property	false	
 member	@syncfusion/ej2-kanban	DataSourceChangedEventArgs	requestType	property	false	false	false	string
 member	@syncfusion/ej2-kanban	DataSourceChangedEventArgs	state	property	false	false	false	object
 type	@syncfusion/ej2-kanban	Kanban.DataSourceChangedEventArgs.state
+plain	@syncfusion/ej2-kanban	Kanban.DataSourceChangedEventArgs.state
 member	@syncfusion/ej2-kanban	Kanban.DataSourceChangedEventArgs.state	action	property	false	false	false	object
 type	@syncfusion/ej2-kanban	Kanban.DataSourceChangedEventArgs.state.action
+plain	@syncfusion/ej2-kanban	DialogEventArgs
 member	@syncfusion/ej2-kanban	DialogEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-kanban	DialogEventArgs	data	property	false	false	false	row
 member	@syncfusion/ej2-kanban	DialogEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-kanban	DialogEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-kanban	DialogEventArgs	requestType	property	false	false	false	string
 member	@syncfusion/ej2-kanban	DialogEventArgs	target	property	true	false	false	element
+plain	@syncfusion/ej2-kanban	DragEventArgs
 member	@syncfusion/ej2-kanban	DragEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-kanban	DragEventArgs	data	property	false	false	false	rows
 member	@syncfusion/ej2-kanban	DragEventArgs	dropIndex	property	true	false	false	number
 member	@syncfusion/ej2-kanban	DragEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-kanban	DragEventArgs	event	property	false	false	false	object
 type	@syncfusion/ej2-kanban	Kanban.DragEventArgs.event
+plain	@syncfusion/ej2-kanban	Kanban.DragEventArgs.event
 member	@syncfusion/ej2-kanban	Kanban.DragEventArgs.event	bindEvents	property	true	true	false	null
 member	@syncfusion/ej2-kanban	Kanban.DragEventArgs.event	dragElement	property	true	false	false	element
 member	@syncfusion/ej2-kanban	Kanban.DragEventArgs.event	element	property	false	false	false	element
@@ -161,6 +176,7 @@ member	@syncfusion/ej2-kanban	Kanban.DragEventArgs.event	helper	property	true	fa
 member	@syncfusion/ej2-kanban	Kanban.DragEventArgs.event	name	property	false	false	false	string
 member	@syncfusion/ej2-kanban	Kanban.DragEventArgs.event	target	property	false	false	false	element
 member	@syncfusion/ej2-kanban	DragEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-kanban	QueryCellInfoEventArgs
 member	@syncfusion/ej2-kanban	QueryCellInfoEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-kanban	QueryCellInfoEventArgs	data	property	false	false	false	array
 member	@syncfusion/ej2-kanban	QueryCellInfoEventArgs	element	property	false	false	false	element

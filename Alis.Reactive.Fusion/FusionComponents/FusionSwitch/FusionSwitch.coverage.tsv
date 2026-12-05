@@ -39,7 +39,7 @@ FusionSwitch	value	door	Property<string>
 BeforeChangeEventArgs	cancel	door	Property<bool>
 BeforeChangeEventArgs	checked	door	Property<bool>
 BeforeChangeEventArgs	event	door	LiveObject<EventObject>
-BeforeChangeEventArgs	name	door	Property<string>
+BeforeChangeEventArgs	name	skip	no public declaration on its EJ2 class
 ChangeEventArgs	checked	door	Property<bool>
 ChangeEventArgs	event	door	LiveObject<EventObject>
 ChangeEventArgs	name	door	Property<string>

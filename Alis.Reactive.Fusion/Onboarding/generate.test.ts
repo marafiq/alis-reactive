@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
 import { scalarCalls } from "./checks.ts";
-import { describe, licenseNotice } from "./describe.ts";
+import { describe, exportedNames, licenseNotice } from "./describe.ts";
 import { summary } from "./docs.ts";
 import { TWIN } from "./ej2.ts";
 import { coverage, declaration } from "./emit.ts";
@@ -11,7 +13,8 @@ import { generate } from "./generate.ts";
 import type { SliceModel } from "./ir.ts";
 import { camel, enumMember } from "./names.ts";
 import { skipTexts } from "./reasons.ts";
-import { filesProblems, readRecord, recordRows, unraisedProblems } from "./record.ts";
+import { filesProblems, readRecord, recordRows, unraisedProblems, type Call, type RecordInput } from "./record.ts";
+import { repository, work } from "./repository.ts";
 import { integer } from "./shapes.ts";
 import { parseTable } from "./table.ts";
 
@@ -80,6 +83,24 @@ function gauge(build: (t: Table) => unknown, probe = "probe\t1", extra: Partial<
   return generate(model, { slice: "FusionGauge", root: { module: "api", name: "Gauge" }, summary: "A gauge.", generic: null, input: null, ...extra }, readRecord(probe));
 }
 
+function extracted(source: readonly string[], packages: Readonly<Record<string, readonly string[]>>): string {
+  mkdirSync(work, { recursive: true });
+  const folder = mkdtempSync(path.join(work, "extracted-"));
+  try {
+    const declared = Object.keys(packages).map((name) => "node_modules/" + name + "/index.d.ts");
+    writeFileSync(path.join(folder, "tsconfig.json"), JSON.stringify({ compilerOptions: { lib: ["ES5"], types: [], strict: true, noEmit: true }, files: ["api.ts", ...declared] }));
+    writeFileSync(path.join(folder, "api.ts"), source.join("\n") + "\n");
+    for (const [name, lines] of Object.entries(packages)) {
+      mkdirSync(path.join(folder, "node_modules", name), { recursive: true });
+      writeFileSync(path.join(folder, "node_modules", name, "index.d.ts"), lines.join("\n") + "\n");
+    }
+    execFileSync(process.execPath, [path.join(repository, "Alis.Reactive.Analyzers", "Vendors", "vendor-contract.mjs"), path.join(folder, "tsconfig.json"), path.join(folder, "contract.tsv"), "--onboarding"]);
+    return readFileSync(path.join(folder, "contract.tsv"), "utf8");
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+}
+
 const lines = (result: SliceModel): readonly string[] =>
   declaration(result)
     .split("\n")
@@ -109,6 +130,107 @@ invariant("A member EJ2 marks @hidden or @deprecated, or a member of PLUMBING, g
     t.holds(t.member("api:Gauge", "old", "property", { deprecated: true }), "read", "other", "", "string");
   });
   assert.deepEqual([skipped(result, "appendTo"), skipped(result, "secret"), skipped(result, "old")], ["EJ2 base plumbing", "@hidden", "@deprecated"]);
+});
+
+invariant("A member the probe saw keeps its door where EJ2 declares it public on its declared owner or on a class of its object's recorded chain, or where its object was recorded plain and is typed as no EJ2 class; it gets none where that declaration is @hidden or none stands.", () => {
+  const table = extracted(
+    [
+      "export declare class Visibility {",
+      "  change: (state: VisibilityState | string) => void;",
+      "  select: (args: SelectArgs) => void;",
+      "}",
+      "",
+      "export interface SelectArgs {",
+      "  index: number;",
+      "}",
+      "",
+      "export declare class VisibilityState {",
+      "  private draftLabel: string;",
+      "  protected pendingLabel: string;",
+      "  /** @hidden */",
+      "  public internalLabel: string;",
+      "  public currentLabel: string;",
+      "  public details: object;",
+      "  public filterModel: object;",
+      "  public model: Object;",
+      "  public handle: object;",
+      "}",
+    ],
+    {
+      "@syncfusion/ej2-grids": ["export declare class CheckBoxFilterBase {", "  private searchHandler;", "  searchBox: string;", "}"],
+      "@syncfusion/ej2-calendars": ["export declare class DatePicker {", "  private inputWrapper;", "  /** @hidden */", "  today: string;", "  enabled: boolean;", "}"],
+    },
+  );
+  const probe = [
+    "probe\t1",
+    "observed\tchange",
+    "argument\tchange\t0\tobject\tfalse",
+    "observed\tselect",
+    "argument\tselect\t0\tobject\tfalse",
+    "type\tapi\tVisibility.change",
+    "plain\tapi\tVisibility.change",
+    "member\tapi\tVisibility.change\tcurrentLabel\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tVisibility.change\tdetails\tproperty\tfalse\tfalse\tfalse\tobject",
+    "type\tapi\tVisibility.change.details",
+    "plain\tapi\tVisibility.change.details",
+    "member\tapi\tVisibility.change.details\tcaption\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tVisibility.change\tdraftLabel\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tVisibility.change\tfilterModel\tproperty\tfalse\tfalse\tfalse\tobject",
+    "type\tapi\tVisibility.change.filterModel",
+    "chain\tapi\tVisibility.change.filterModel\tgrids.CheckBoxFilterBase",
+    "member\tapi\tVisibility.change.filterModel\tsearchBox\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tVisibility.change.filterModel\tsearchHandler\tmethod\tfalse\tfalse\ttrue\tfunction",
+    "member\tapi\tVisibility.change\thandle\tproperty\tfalse\tfalse\tfalse\tobject",
+    "type\tapi\tVisibility.change.handle",
+    "chain\tapi\tVisibility.change.handle\tunexported unexported",
+    "member\tapi\tVisibility.change.handle\ttoken\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tVisibility.change\tinternalLabel\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tVisibility.change\tmodel\tproperty\tfalse\tfalse\tfalse\tobject",
+    "type\tapi\tVisibility.change.model",
+    "chain\tapi\tVisibility.change.model\tcalendars.DatePicker",
+    "member\tapi\tVisibility.change.model\tenabled\tproperty\tfalse\tfalse\tfalse\tboolean",
+    "member\tapi\tVisibility.change.model\tinputWrapper\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tVisibility.change.model\ttoday\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tVisibility.change\tpendingLabel\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tSelectArgs\tindex\tproperty\tfalse\tfalse\tfalse\tnumber",
+    "member\tapi\tSelectArgs\tsessionKey\tproperty\tfalse\tfalse\tfalse\tstring",
+  ].join("\n");
+  const result = generate(parseTable(table), { slice: "FusionVisibility", root: { module: "api", name: "Visibility" }, summary: "Visibility.", generic: null }, readRecord(probe));
+  assert.deepEqual(lines(result), [
+    "public Event<ChangeEventArgs> Change => Event<ChangeEventArgs>();",
+    "public Event<SelectArgs> Select => Event<SelectArgs>();",
+    "public Property<string> CurrentLabel => Property<string>();",
+    "public ChangeEventArgsDetails Details => LiveObject<ChangeEventArgsDetails>();",
+    "public ChangeEventArgsFilterModel FilterModel => LiveObject<ChangeEventArgsFilterModel>();",
+    "public ChangeEventArgsHandle Handle => LiveObject<ChangeEventArgsHandle>();",
+    "public ChangeEventArgsModel Model => LiveObject<ChangeEventArgsModel>();",
+    "public Property<int> Index => Property<int>();",
+    "public Property<string> Caption => Property<string>();",
+    "public Property<string> SearchBox => Property<string>();",
+    "public Property<bool> Enabled => Property<bool>();",
+  ]);
+  assert.deepEqual(
+    [
+      skipped(result, "draftLabel"),
+      skipped(result, "pendingLabel"),
+      skipped(result, "internalLabel"),
+      skipped(result, "searchHandler"),
+      skipped(result, "token"),
+      skipped(result, "inputWrapper"),
+      skipped(result, "today"),
+      skipped(result, "sessionKey"),
+    ],
+    [
+      "no public declaration on its EJ2 class",
+      "no public declaration on its EJ2 class",
+      "@hidden",
+      "no public declaration on its EJ2 class",
+      "no public declaration on its EJ2 class",
+      "no public declaration on its EJ2 class",
+      "@hidden",
+      "no public declaration on its EJ2 class",
+    ],
+  );
 });
 
 invariant("A name that clashes with a declaration door takes the suffix Value and writes its JavaScript name.", () => {
@@ -319,7 +441,7 @@ invariant("A member under a ROWS name holds the caller's row where EJ2 declares 
       t.holds(signature, "returns", "other", "", "void");
       t.holds(t.parameter(signature, "args", 0), "value", "object", "api:ChangeArgs", "");
     },
-    "probe\t1\nmember\tapi\tChangeArgs\titemData\tproperty\tfalse\tfalse\tfalse\tmixed:object|row\nmember\tapi\tChangeArgs\tdata\tproperty\tfalse\tfalse\tfalse\tmixed:object|row\nmember\tapi\tChangeArgs\trecord\tproperty\tfalse\tfalse\tfalse\tobject\ntype\tapi\tGauge.ChangeArgs.record\nmember\tapi\tGauge.ChangeArgs.record\tname\tproperty\tfalse\tfalse\tfalse\tstring",
+    "probe\t1\nplain\tapi\tChangeArgs\nmember\tapi\tChangeArgs\titemData\tproperty\tfalse\tfalse\tfalse\tmixed:object|row\nmember\tapi\tChangeArgs\tdata\tproperty\tfalse\tfalse\tfalse\tmixed:object|row\nmember\tapi\tChangeArgs\trecord\tproperty\tfalse\tfalse\tfalse\tobject\ntype\tapi\tGauge.ChangeArgs.record\nplain\tapi\tGauge.ChangeArgs.record\nmember\tapi\tGauge.ChangeArgs.record\tname\tproperty\tfalse\tfalse\tfalse\tstring",
   );
   assert.deepEqual(lines(result).filter((line) => line.includes("ItemData") || line.includes(" Data") || line.includes(" Record") || line.includes(" Name ")), [
     "public Property<TRow> Data<TRow>() => Property<TRow>();",
@@ -938,13 +1060,93 @@ invariant("An EJ2 model object is read by its properties, never by EJ2's plumbin
   }
   Object.assign(globalThis, { ej: { base: { ChildProperty, Base } } });
   try {
-    const seeded = { held: [], rows: [] };
-    assert.deepEqual(describe(new ChildProperty({ text: "Edit", id: "edit" }), 0, seeded), { type: "object", members: { text: { type: "string" }, id: { type: "string" } } });
-    assert.deepEqual(describe({ parentObj: {}, propName: "items" }, 0, seeded), { type: "object", members: { parentObj: { type: "object", members: {} }, propName: { type: "string" } } });
-    assert.deepEqual(describe(new Base({ enabled: true, placeholder: "Stay", blur: () => undefined }), 0, seeded), { type: "object", members: { enabled: { type: "boolean" }, placeholder: { type: "string" } } });
+    const seeded = { held: [], rows: [], exported: exportedNames((globalThis as unknown as { readonly ej: Readonly<Record<string, unknown>> }).ej) };
+    assert.deepEqual(describe(new ChildProperty({ text: "Edit", id: "edit" }), 0, seeded), { type: "object", members: { text: { type: "string" }, id: { type: "string" } }, plain: false, chain: ["base.ChildProperty"] });
+    assert.deepEqual(describe({ parentObj: {}, propName: "items" }, 0, seeded), { type: "object", members: { parentObj: { type: "object", members: {}, plain: true }, propName: { type: "string" } }, plain: true });
+    assert.deepEqual(describe(new Base({ enabled: true, placeholder: "Stay", blur: () => undefined }), 0, seeded), { type: "object", members: { enabled: { type: "boolean" }, placeholder: { type: "string" } }, plain: false, chain: ["base.Base"] });
   } finally {
     Reflect.deleteProperty(globalThis, "ej");
   }
+});
+
+invariant("The probe marks an object plain only when its prototype is Object's or null, records each constructor along any other object's prototype chain by the name window.ej exports it under, or as unexported, and records a mirror plain only when every object it saw there was, with each chain it saw there once.", () => {
+  class ChildProperty {
+    readonly properties: object;
+
+    constructor(properties: object) {
+      this.properties = properties;
+    }
+  }
+  class Base {
+    readonly properties: object;
+
+    constructor(properties: object) {
+      this.properties = properties;
+    }
+  }
+  class CheckBoxFilterBase {
+    readonly searchBox = "Search";
+  }
+  class ExcelFilterBase extends CheckBoxFilterBase {}
+  class Unlisted {
+    readonly token = "t";
+  }
+  class UnlistedChild extends Unlisted {}
+  Object.assign(globalThis, { ej: { base: { ChildProperty, Base }, grids: { CheckBoxFilterBase, ExcelFilterBase } } });
+  try {
+    const seeded = { held: [], rows: [], exported: exportedNames((globalThis as unknown as { readonly ej: Readonly<Record<string, unknown>> }).ej) };
+    const described = [
+      describe({ caption: "Ward" }, 0, seeded),
+      describe(Object.assign(Object.create(null) as object, { caption: "Ward" }), 0, seeded),
+      describe(new ChildProperty({ caption: "Ward" }), 0, seeded),
+      describe(new Base({ caption: "Ward" }), 0, seeded),
+      describe(new ExcelFilterBase(), 0, seeded),
+      describe(new UnlistedChild(), 0, seeded),
+    ];
+    assert.deepEqual(
+      described.map((value) => [value.plain, value.chain]),
+      [
+        [true, undefined],
+        [true, undefined],
+        [false, ["base.ChildProperty"]],
+        [false, ["base.Base"]],
+        [false, ["grids.ExcelFilterBase", "grids.CheckBoxFilterBase"]],
+        [false, ["unexported", "unexported"]],
+      ],
+    );
+  } finally {
+    Reflect.deleteProperty(globalThis, "ej");
+  }
+  const call = (plain: boolean, chain?: readonly string[]): Call => ({ name: "change", value: { type: "object", members: { caption: { type: "string" } }, plain, ...(chain === undefined ? {} : { chain }) }, rest: [] });
+  const input = (seen: readonly Call[]): RecordInput => ({
+    root: { module: "api", name: "Gauge" },
+    watched: [{ name: "change", target: { module: "api", mirror: "Gauge.change", named: false } }],
+    seen,
+    input: "",
+    reads: [],
+    takesNull: [],
+    fluent: [],
+    answersNull: [],
+  });
+  assert.deepEqual(recordRows(input([call(true), call(true)])), [
+    "probe\t1",
+    "observed\tchange",
+    "argument\tchange\t0\tobject\tfalse",
+    "type\tapi\tGauge.change",
+    "plain\tapi\tGauge.change",
+    "member\tapi\tGauge.change\tcaption\tproperty\tfalse\tfalse\tfalse\tstring",
+  ]);
+  const chained = recordRows(input([call(true), call(false, ["grids.ExcelFilterBase", "grids.CheckBoxFilterBase"]), call(false, ["unexported"]), call(false, ["grids.ExcelFilterBase", "grids.CheckBoxFilterBase"])]));
+  assert.deepEqual(chained, [
+    "probe\t1",
+    "observed\tchange",
+    "argument\tchange\t0\tobject\tfalse",
+    "type\tapi\tGauge.change",
+    "chain\tapi\tGauge.change\tgrids.ExcelFilterBase grids.CheckBoxFilterBase",
+    "chain\tapi\tGauge.change\tunexported",
+    "member\tapi\tGauge.change\tcaption\tproperty\tfalse\tfalse\tfalse\tstring",
+  ]);
+  assert.deepEqual(readRecord(chained.join("\n")).chains.get("api|Gauge.change"), ["grids.ExcelFilterBase", "grids.CheckBoxFilterBase", "unexported"]);
 });
 
 invariant("Two members of one class never share a C# name: the generator stops and names both.", () => {
@@ -955,7 +1157,7 @@ invariant("Two members of one class never share a C# name: the generator stops a
     t.holds(id, "read", "object", "lib:Function", "", 1);
   };
   const probe = (name: string): string =>
-    "probe\t1\nargument\titemTemplate\t0\tobject\tfalse\nargument\titemTemplate\t2\tstring\tfalse\ntype\tapi\tGauge.itemTemplate\nmember\tapi\tGauge.itemTemplate\t" + name + "\tproperty\tfalse\tfalse\tfalse\tstring";
+    "probe\t1\nargument\titemTemplate\t0\tobject\tfalse\nargument\titemTemplate\t2\tstring\tfalse\ntype\tapi\tGauge.itemTemplate\nplain\tapi\tGauge.itemTemplate\nmember\tapi\tGauge.itemTemplate\t" + name + "\tproperty\tfalse\tfalse\tfalse\tstring";
   assert.throws(() => gauge(build, probe("propName")), { id: "clash", message: "ItemTemplateArgs would hold two members named PropName: propName as Argument and propName as Property" });
   assert.deepEqual(lines(gauge(build, probe("label"))).slice(2), ["public ReadOnly<string> PropName => Argument<string>(2);", "public ReadOnly<TRow> Data<TRow>() => Argument<TRow>(0);", "public Property<string> Label => Property<string>();"]);
 });
@@ -1084,7 +1286,7 @@ invariant("The probe fills a payload member EJ2's type lacks, and a seeded row o
       t.holds(signature, "returns", "other", "", "void");
       t.holds(t.parameter(signature, "args", 0), "value", "object", "api:SelectArgs");
     },
-    "probe\t1\nmember\tapi\tSelectArgs\titemData\tproperty\tfalse\tfalse\tfalse\trow\nmember\tapi\tSelectArgs\tname\tproperty\tfalse\tfalse\tfalse\tstring",
+    "probe\t1\nplain\tapi\tSelectArgs\nmember\tapi\tSelectArgs\titemData\tproperty\tfalse\tfalse\tfalse\trow\nmember\tapi\tSelectArgs\tname\tproperty\tfalse\tfalse\tfalse\tstring",
   );
   assert.deepEqual(lines(result), ["public Event<SelectArgs> Select => Event<SelectArgs>();", "public Property<TRow> ItemData<TRow>() => Property<TRow>();", "public Property<string> Name => Property<string>();"]);
 });
@@ -1102,7 +1304,7 @@ invariant("A generic component reads its held value as TValue and keeps value-fr
     row("holds", "c/s/r", "signature", "c/s", "returns", 0, "other", "", "void");
     row("parameter", "c/s/p", "c/s", 0, false, false);
     row("holds", "c/s/p/v", "parameter", "c/s/p", "value", 0, "object", "api:ChangeArgs", "");
-  }, "probe\t1\nmember\tapi\tChangeArgs\tvalue\tproperty\tfalse\tfalse\tfalse\tvalue");
+  }, "probe\t1\nplain\tapi\tChangeArgs\nmember\tapi\tChangeArgs\tvalue\tproperty\tfalse\tfalse\tfalse\tvalue");
   const text = declaration(result);
   assert.deepEqual(unfound(text, ["public sealed class FusionPick<TValue> : FusionComponent, IInputComponent"]), []);
   assert.deepEqual(unfound(text, ["public Property<TValue?> Value => Property<TValue?>();"]), []);
@@ -1312,7 +1514,7 @@ invariant("A Function is a template only beside a string or under a Template nam
 });
 
 invariant("A payload value holding every key of a seeded row is a row, edited or not and with EJ2's own keys beside them or not, and a list of them is rows.", () => {
-  const seeded = { held: [], rows: [{ id: 1, name: "Ada" }] };
+  const seeded = { held: [], rows: [{ id: 1, name: "Ada" }], exported: new Map() };
   assert.deepEqual(
     [
       describe({ id: 1, name: "Ada" }, 0, seeded).type,
@@ -1333,7 +1535,7 @@ invariant("A payload value holding every key of a seeded row is a row, edited or
 });
 
 invariant("A value whose key holds value and equals a value the component held is TValue.", () => {
-  const seeded = { held: ["apple"], rows: [] };
+  const seeded = { held: ["apple"], rows: [], exported: new Map() };
   assert.deepEqual([describe("apple", 1, seeded, "itemValue").type, describe("apple", 1, seeded, "text").type, describe("pear", 1, seeded, "value").type], ["value", "string", "string"]);
 });
 
@@ -1346,7 +1548,7 @@ invariant("An event or template the probe saw no call of needs its reason under 
 });
 
 invariant("An object deeper than two levels is recorded as an object with no members.", () => {
-  assert.deepEqual(describe({ a: { b: { c: 1 } } }, 0, { held: [], rows: [] }), { type: "object", members: { a: { type: "object", members: { b: { type: "object" } } } } });
+  assert.deepEqual(describe({ a: { b: { c: 1 } } }, 0, { held: [], rows: [], exported: new Map() }), { type: "object", members: { a: { type: "object", members: { b: { type: "object" } }, plain: true } }, plain: true });
 });
 
 invariant("A slice that names a hand part has its class written partial, so a hand part beside it declares what EJ2 does not.", () => {
@@ -1370,7 +1572,7 @@ invariant("A member the slice names under files that EJ2 types Blob or File read
 });
 
 invariant("The probe records a value that is the browser's File as a file, and a member it saw hold one reads as the core's BrowserFile.", () => {
-  assert.deepEqual(describe(new File(["Care plan"], "care-plan.txt"), 0, { held: [], rows: [] }), { type: "file" });
+  assert.deepEqual(describe(new File(["Care plan"], "care-plan.txt"), 0, { held: [], rows: [], exported: new Map() }), { type: "file" });
   const result = gauge(
     (t) => {
       t.type("api:SelectArgs", "SelectArgs");
@@ -1381,7 +1583,7 @@ invariant("The probe records a value that is the browser's File as a file, and a
       t.holds(signature, "returns", "other", "", "void");
       t.holds(t.parameter(signature, "args", 0), "value", "object", "api:SelectArgs");
     },
-    "probe\t1\nmember\tapi\tSelectArgs\trawFile\tproperty\tfalse\tfalse\tfalse\tfile",
+    "probe\t1\nplain\tapi\tSelectArgs\nmember\tapi\tSelectArgs\trawFile\tproperty\tfalse\tfalse\tfalse\tfile",
   );
   assert.deepEqual(lines(result), ["public Event<SelectArgs> Select => Event<SelectArgs>();", "public Property<string> Name => Property<string>();", "public BrowserFile RawFile => LiveObject<BrowserFile>();"]);
 });

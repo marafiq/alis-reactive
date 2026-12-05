@@ -23,6 +23,7 @@ observed	previousButtonTemplate
 argument	previousButtonTemplate	0	object	false
 argument	previousButtonTemplate	1	object	false
 argument	previousButtonTemplate	2	string	false
+plain	@syncfusion/ej2-navigations	SlideChangedEventArgs
 member	@syncfusion/ej2-navigations	SlideChangedEventArgs	currentIndex	property	false	false	false	number
 member	@syncfusion/ej2-navigations	SlideChangedEventArgs	currentSlide	property	false	false	false	element
 member	@syncfusion/ej2-navigations	SlideChangedEventArgs	isSwiped	property	false	false	false	boolean
@@ -30,6 +31,7 @@ member	@syncfusion/ej2-navigations	SlideChangedEventArgs	name	property	false	fal
 member	@syncfusion/ej2-navigations	SlideChangedEventArgs	previousIndex	property	false	false	false	number
 member	@syncfusion/ej2-navigations	SlideChangedEventArgs	previousSlide	property	false	false	false	element
 member	@syncfusion/ej2-navigations	SlideChangedEventArgs	slideDirection	property	false	false	false	string
+plain	@syncfusion/ej2-navigations	SlideChangingEventArgs
 member	@syncfusion/ej2-navigations	SlideChangingEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	SlideChangingEventArgs	currentIndex	property	false	false	false	number
 member	@syncfusion/ej2-navigations	SlideChangingEventArgs	currentSlide	property	false	false	false	element
@@ -39,11 +41,15 @@ member	@syncfusion/ej2-navigations	SlideChangingEventArgs	nextIndex	property	fal
 member	@syncfusion/ej2-navigations	SlideChangingEventArgs	nextSlide	property	false	false	false	element
 member	@syncfusion/ej2-navigations	SlideChangingEventArgs	slideDirection	property	false	false	false	string
 type	@syncfusion/ej2-navigations	Carousel.indicatorsTemplate
+plain	@syncfusion/ej2-navigations	Carousel.indicatorsTemplate
 member	@syncfusion/ej2-navigations	Carousel.indicatorsTemplate	index	property	false	false	false	number
 member	@syncfusion/ej2-navigations	Carousel.indicatorsTemplate	selectedIndex	property	false	false	false	number
 type	@syncfusion/ej2-navigations	Carousel.itemTemplate
 type	@syncfusion/ej2-navigations	Carousel.nextButtonTemplate
+plain	@syncfusion/ej2-navigations	Carousel.nextButtonTemplate
 member	@syncfusion/ej2-navigations	Carousel.nextButtonTemplate	type	property	false	false	false	string
 type	@syncfusion/ej2-navigations	Carousel.playButtonTemplate
+plain	@syncfusion/ej2-navigations	Carousel.playButtonTemplate
 type	@syncfusion/ej2-navigations	Carousel.previousButtonTemplate
+plain	@syncfusion/ej2-navigations	Carousel.previousButtonTemplate
 member	@syncfusion/ej2-navigations	Carousel.previousButtonTemplate	type	property	false	false	false	string

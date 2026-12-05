@@ -15,11 +15,13 @@ observed	prependTemplate
 argument	prependTemplate	1	object	false
 argument	prependTemplate	2	string	false
 argument	prependTemplate	3	element	false
+plain	@syncfusion/ej2-inputs	MaskBlurEventArgs
 member	@syncfusion/ej2-inputs	MaskBlurEventArgs	container	property	false	false	false	element
 member	@syncfusion/ej2-inputs	MaskBlurEventArgs	event	property	false	false	false	event:FocusEvent
 member	@syncfusion/ej2-inputs	MaskBlurEventArgs	maskedValue	property	false	false	false	string
 member	@syncfusion/ej2-inputs	MaskBlurEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	MaskBlurEventArgs	value	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	MaskChangeEventArgs
 member	@syncfusion/ej2-inputs	MaskChangeEventArgs	event	property	true	false	false	event:KeyboardEvent
 member	@syncfusion/ej2-inputs	MaskChangeEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	MaskChangeEventArgs	isInteraction	property	false	false	false	boolean
@@ -27,8 +29,10 @@ member	@syncfusion/ej2-inputs	MaskChangeEventArgs	maskedValue	property	false	fal
 member	@syncfusion/ej2-inputs	MaskChangeEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	MaskChangeEventArgs	value	property	false	false	false	string
 type	@syncfusion/ej2-inputs	MaskedTextBox.destroyed
+plain	@syncfusion/ej2-inputs	MaskedTextBox.destroyed
 member	@syncfusion/ej2-inputs	MaskedTextBox.destroyed	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	MaskedTextBox.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	MaskFocusEventArgs
 member	@syncfusion/ej2-inputs	MaskFocusEventArgs	container	property	false	false	false	element
 member	@syncfusion/ej2-inputs	MaskFocusEventArgs	event	property	false	false	false	event:FocusEvent
 member	@syncfusion/ej2-inputs	MaskFocusEventArgs	maskedValue	property	false	false	false	string

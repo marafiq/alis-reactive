@@ -1,11 +1,14 @@
 export interface Seeded {
   readonly held: unknown[];
   readonly rows: readonly unknown[];
+  readonly exported: ReadonlyMap<unknown, string>;
 }
 
 export interface Described {
   readonly type: string;
   readonly members?: Readonly<Record<string, Described>>;
+  readonly plain?: boolean;
+  readonly chain?: readonly string[];
 }
 
 interface Notice {
@@ -30,14 +33,17 @@ export function describe(value: unknown, depth: number, seeded: Seeded, key = ""
       return rowKeys.length > 0 && rowKeys.every((key) => held.includes(key));
     });
   };
+  const chainOf = (prototype: unknown): readonly string[] =>
+    prototype === null || prototype === Object.prototype ? [] : [seeded.exported.get((prototype as { readonly constructor: unknown }).constructor) ?? "unexported", ...chainOf(Object.getPrototypeOf(prototype))];
+  const instance = (described: Described, of: unknown): Described => (described.members === undefined ? described : { ...described, plain: false, chain: chainOf(Object.getPrototypeOf(of)) });
   if (value === null) return { type: "null" };
   if (value === undefined) return { type: "undefined" };
   if (typeof value === "function") return { type: "function" };
   const base = (globalThis as { readonly ej?: { readonly base?: Ej2Base } }).ej?.base;
-  if (base?.ChildProperty !== undefined && value instanceof base.ChildProperty) return describe((value as { readonly properties: unknown }).properties, depth, seeded, key);
+  if (base?.ChildProperty !== undefined && value instanceof base.ChildProperty) return instance(describe((value as { readonly properties: unknown }).properties, depth, seeded, key), value);
   if (base?.Base !== undefined && value instanceof base.Base) {
     const properties = Object.entries((value as { readonly properties: object }).properties).filter(([, member]) => typeof member !== "function");
-    return describe(Object.fromEntries(properties), depth, seeded, key);
+    return instance(describe(Object.fromEntries(properties), depth, seeded, key), value);
   }
   const held = key.toLowerCase().includes("value") && seeded.held.some((other) => same(value, other));
   if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") return { type: held ? "value" : typeof value };
@@ -61,7 +67,17 @@ export function describe(value: unknown, depth: number, seeded: Seeded, key = ""
   if (depth >= 2) return { type: "object" };
   const members: Record<string, Described> = {};
   for (const [name, member] of Object.entries(value)) members[name] = describe(member, depth + 1, seeded, name);
-  return { type: "object", members };
+  const prototype: unknown = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null ? { type: "object", members, plain: true } : { type: "object", members, plain: false, chain: chainOf(prototype) };
+}
+
+export function exportedNames(namespace: Readonly<Record<string, unknown>>): ReadonlyMap<unknown, string> {
+  const names = new Map<unknown, string>();
+  for (const [module, listed] of Object.entries(namespace).toSorted((left, right) => (left[0] < right[0] ? -1 : 1))) {
+    if (listed === null || typeof listed !== "object") continue;
+    for (const [name, value] of Object.entries(listed).toSorted((left, right) => (left[0] < right[0] ? -1 : 1))) if (typeof value === "function" && !names.has(value)) names.set(value, module + "." + name);
+  }
+  return names;
 }
 
 export function licenseNotice(element: Notice): boolean {

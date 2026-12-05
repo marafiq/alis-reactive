@@ -91,9 +91,6 @@ public sealed class FusionSwitch : FusionComponent, IInputComponent
 
         /// <summary>The original event object that triggered the state change.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
-
-        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Name => Property<string>();
     }
 
     /// <summary>Interface for change event arguments.</summary>

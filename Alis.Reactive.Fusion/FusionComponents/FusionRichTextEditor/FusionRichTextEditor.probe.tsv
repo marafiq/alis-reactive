@@ -97,10 +97,12 @@ observed	valueTemplate
 argument	valueTemplate	0	string	false
 argument	valueTemplate	1	object	false
 argument	valueTemplate	2	string	false
+plain	@syncfusion/ej2-richtexteditor	ActionBeginEventArgs
 member	@syncfusion/ej2-richtexteditor	ActionBeginEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	ActionBeginEventArgs	exportValue	property	true	false	false	string
 member	@syncfusion/ej2-richtexteditor	ActionBeginEventArgs	item	property	true	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionBeginEventArgs.item
+chain	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionBeginEventArgs.item	navigations.Item base.ChildProperty
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionBeginEventArgs.item	align	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionBeginEventArgs.item	click	property	false	true	false	null
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionBeginEventArgs.item	cssClass	property	false	false	false	string
@@ -121,6 +123,7 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionBeginEventArgs.item	v
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionBeginEventArgs.item	width	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	ActionBeginEventArgs	itemCollection	property	true	true	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionBeginEventArgs.itemCollection
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionBeginEventArgs.itemCollection
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionBeginEventArgs.itemCollection	captionClass	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionBeginEventArgs.itemCollection	selectNode	property	false	false	false	elements
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionBeginEventArgs.itemCollection	subCommand	property	false	false	false	string
@@ -128,6 +131,7 @@ member	@syncfusion/ej2-richtexteditor	ActionBeginEventArgs	name	property	false	f
 member	@syncfusion/ej2-richtexteditor	ActionBeginEventArgs	originalEvent	property	true	false	false	event:Event
 member	@syncfusion/ej2-richtexteditor	ActionBeginEventArgs	requestType	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	ActionBeginEventArgs	selectType	property	true	false	false	string
+plain	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs
 member	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs	editorMode	property	true	false	false	string
 member	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs	elements	property	true	false	false	array
 member	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs	event	property	true	false	false	mixed:event:ClipboardEvent|event:KeyboardEvent|event:PointerEvent|object
@@ -137,17 +141,22 @@ member	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs	name	property	fals
 member	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs	pasteTableSource	property	true	false	false	string
 member	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs	range	property	true	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionCompleteEventArgs.range
+chain	@syncfusion/ej2-richtexteditor	RichTextEditor.ActionCompleteEventArgs.range	unexported unexported unexported
 member	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs	requestType	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	AfterImageDeleteEventArgs
 member	@syncfusion/ej2-richtexteditor	AfterImageDeleteEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-richtexteditor	AfterImageDeleteEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	AfterImageDeleteEventArgs	src	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	AfterMediaDeleteEventArgs
 member	@syncfusion/ej2-richtexteditor	AfterMediaDeleteEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-richtexteditor	AfterMediaDeleteEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	AfterMediaDeleteEventArgs	src	property	false	false	false	string
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.afterPasteCleanup
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.afterPasteCleanup
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.afterPasteCleanup	filesData	property	false	false	false	array
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.afterPasteCleanup	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.afterPasteCleanup	value	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	AIAssistantPromptRequestArgs
 member	@syncfusion/ej2-richtexteditor	AIAssistantPromptRequestArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	AIAssistantPromptRequestArgs	html	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	AIAssistantPromptRequestArgs	name	property	false	false	false	string
@@ -155,15 +164,18 @@ member	@syncfusion/ej2-richtexteditor	AIAssistantPromptRequestArgs	prompt	proper
 member	@syncfusion/ej2-richtexteditor	AIAssistantPromptRequestArgs	promptSuggestions	property	false	false	false	array
 member	@syncfusion/ej2-richtexteditor	AIAssistantPromptRequestArgs	responseToolbarItems	property	false	false	false	array
 member	@syncfusion/ej2-richtexteditor	AIAssistantPromptRequestArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	AIAssistantStopRespondingArgs
 member	@syncfusion/ej2-richtexteditor	AIAssistantStopRespondingArgs	dataIndex	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	AIAssistantStopRespondingArgs	event	property	false	false	false	event:PointerEvent
 member	@syncfusion/ej2-richtexteditor	AIAssistantStopRespondingArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	AIAssistantStopRespondingArgs	prompt	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	AIAssitantToolbarClickEventArgs
 member	@syncfusion/ej2-richtexteditor	AIAssitantToolbarClickEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	AIAssitantToolbarClickEventArgs	dataIndex	property	true	true	false	null
 member	@syncfusion/ej2-richtexteditor	AIAssitantToolbarClickEventArgs	event	property	true	false	false	event:PointerEvent
 member	@syncfusion/ej2-richtexteditor	AIAssitantToolbarClickEventArgs	item	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.AIAssitantToolbarClickEventArgs.item
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.AIAssitantToolbarClickEventArgs.item
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.AIAssitantToolbarClickEventArgs.item	align	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.AIAssitantToolbarClickEventArgs.item	cssClass	property	false	true	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.AIAssitantToolbarClickEventArgs.item	disabled	property	false	true	false	boolean
@@ -177,39 +189,47 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.AIAssitantToolbarClickEvent
 member	@syncfusion/ej2-richtexteditor	AIAssitantToolbarClickEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	AIAssitantToolbarClickEventArgs	originalEvent	property	true	false	false	event:PointerEvent
 member	@syncfusion/ej2-richtexteditor	AIAssitantToolbarClickEventArgs	requestType	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	ClipboardWriteEventArgs
 member	@syncfusion/ej2-richtexteditor	ClipboardWriteEventArgs	htmlContent	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	ClipboardWriteEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	ClipboardWriteEventArgs	operation	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	ClipboardWriteEventArgs	plainTextContent	property	false	false	false	string
+plain	@syncfusion/ej2-popups	BeforeCloseEventArgs
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	closedBy	property	false	false	false	string
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	container	property	false	false	false	element
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	event	property	false	false	false	object
 type	@syncfusion/ej2-popups	RichTextEditor.BeforeCloseEventArgs.event
+plain	@syncfusion/ej2-popups	RichTextEditor.BeforeCloseEventArgs.event
 member	@syncfusion/ej2-popups	RichTextEditor.BeforeCloseEventArgs.event	returnValue	property	false	false	false	boolean
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	preventFocus	property	false	false	false	boolean
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-popups	BeforeOpenEventArgs
 member	@syncfusion/ej2-popups	BeforeOpenEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-popups	BeforeOpenEventArgs	container	property	false	false	false	element
 member	@syncfusion/ej2-popups	BeforeOpenEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-popups	BeforeOpenEventArgs	maxHeight	property	false	false	false	string
 member	@syncfusion/ej2-popups	BeforeOpenEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-popups	BeforeOpenEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-inputs	BeforeUploadEventArgs
 member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	currentRequest	property	false	true	false	null
 member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	customFormData	property	false	false	false	array
 member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	PasteCleanupArgs
 member	@syncfusion/ej2-richtexteditor	PasteCleanupArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	PasteCleanupArgs	value	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	BeforePopupOpenCloseEventArgs
 member	@syncfusion/ej2-richtexteditor	BeforePopupOpenCloseEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	BeforePopupOpenCloseEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-richtexteditor	BeforePopupOpenCloseEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	BeforePopupOpenCloseEventArgs	originalEvent	property	false	false	false	event:PointerEvent
 member	@syncfusion/ej2-richtexteditor	BeforePopupOpenCloseEventArgs	popup	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforePopupOpenCloseEventArgs.popup
+chain	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforePopupOpenCloseEventArgs.popup	popups.Popup base.Component base.Base
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforePopupOpenCloseEventArgs.popup	actionOnScroll	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforePopupOpenCloseEventArgs.popup	collision	property	true	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforePopupOpenCloseEventArgs.popup.collision
@@ -228,10 +248,12 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforePopupOpenCloseEventAr
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforePopupOpenCloseEventArgs.popup	width	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforePopupOpenCloseEventArgs.popup	zIndex	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	BeforePopupOpenCloseEventArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	BeforeQuickToolbarOpenArgs
 member	@syncfusion/ej2-richtexteditor	BeforeQuickToolbarOpenArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	BeforeQuickToolbarOpenArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	BeforeQuickToolbarOpenArgs	popup	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeQuickToolbarOpenArgs.popup
+chain	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeQuickToolbarOpenArgs.popup	popups.Popup base.Component base.Base
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeQuickToolbarOpenArgs.popup	actionOnScroll	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeQuickToolbarOpenArgs.popup	collision	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeQuickToolbarOpenArgs.popup.collision
@@ -253,27 +275,34 @@ member	@syncfusion/ej2-richtexteditor	BeforeQuickToolbarOpenArgs	positionX	prope
 member	@syncfusion/ej2-richtexteditor	BeforeQuickToolbarOpenArgs	positionY	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	BeforeQuickToolbarOpenArgs	targetElement	property	false	false	false	element
 member	@syncfusion/ej2-richtexteditor	BeforeQuickToolbarOpenArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	BeforeSanitizeHtmlArgs
 member	@syncfusion/ej2-richtexteditor	BeforeSanitizeHtmlArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	BeforeSanitizeHtmlArgs	helper	property	false	true	false	null
 member	@syncfusion/ej2-richtexteditor	BeforeSanitizeHtmlArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	BeforeSanitizeHtmlArgs	selectors	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeSanitizeHtmlArgs.selectors
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeSanitizeHtmlArgs.selectors
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeSanitizeHtmlArgs.selectors	attributes	property	false	false	false	array
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeSanitizeHtmlArgs.selectors	tags	property	false	false	false	array
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.blur
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.blur
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.blur	event	property	false	false	false	event:FocusEvent
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.blur	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.blur	name	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	ChangeEventArgs
 member	@syncfusion/ej2-richtexteditor	ChangeEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	ChangeEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	ChangeEventArgs	value	property	false	false	false	string
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.destroyed
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.destroyed
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.destroyed	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.destroyed	name	property	false	false	false	string
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose
+chain	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose	popups.Dialog base.Component base.Base
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose	allowDragging	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose	animationSettings	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose.animationSettings
+chain	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose.animationSettings	popups.AnimationSettings base.ChildProperty
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose.animationSettings	delay	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose.animationSettings	duration	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose.animationSettings	effect	property	false	false	false	string
@@ -293,6 +322,7 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose	locale	property
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose	minHeight	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose	position	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose.position
+chain	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose.position	popups.PositionData base.ChildProperty
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose.position	X	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose.position	Y	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose	showCloseIcon	property	false	false	false	boolean
@@ -301,15 +331,19 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose	visible	propert
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose	width	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogClose	zIndex	property	false	false	false	number
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogOpen
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogOpen
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogOpen	container	property	false	false	false	element
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogOpen	element	property	false	false	false	element
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogOpen	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogOpen	preventFocus	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.dialogOpen	target	property	false	false	false	element
+plain	@syncfusion/ej2-richtexteditor	ExportingEventArgs
 member	@syncfusion/ej2-richtexteditor	ExportingEventArgs	exportType	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	ExportingEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	RemovingEventArgs
 member	@syncfusion/ej2-inputs	RemovingEventArgs	args	property	true	false	false	object
 type	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.args
+plain	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.args
 member	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.args	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.args	item	property	false	false	false	object
 type	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.args.item
@@ -318,6 +352,7 @@ member	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.args	originalEven
 member	@syncfusion/ej2-inputs	RemovingEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-inputs	RemovingEventArgs	currentRequest	property	true	true	false	object
 type	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.currentRequest
+chain	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.currentRequest	unexported unexported unexported
 member	@syncfusion/ej2-inputs	RemovingEventArgs	customFormData	property	true	false	false	array
 member	@syncfusion/ej2-inputs	RemovingEventArgs	event	property	true	false	false	event:PointerEvent
 member	@syncfusion/ej2-inputs	RemovingEventArgs	filesData	property	true	false	false	array
@@ -328,6 +363,7 @@ member	@syncfusion/ej2-inputs	RemovingEventArgs	selectNode	property	true	false	f
 member	@syncfusion/ej2-inputs	RemovingEventArgs	selectParent	property	true	false	false	elements
 member	@syncfusion/ej2-inputs	RemovingEventArgs	selection	property	true	false	false	object
 type	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.selection
+chain	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.selection	richtexteditor.NodeSelection
 member	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.selection	body	property	false	false	false	element
 member	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.selection	editableElement	property	false	true	false	null
 member	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.selection	endContainer	property	false	false	false	array
@@ -341,6 +377,7 @@ type	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.selection.rootNode
 member	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.selection	startContainer	property	false	false	false	array
 member	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.selection	startNodeName	property	false	false	false	array
 member	@syncfusion/ej2-inputs	RichTextEditor.RemovingEventArgs.selection	startOffset	property	false	false	false	number
+plain	@syncfusion/ej2-inputs	SelectedEventArgs
 member	@syncfusion/ej2-inputs	SelectedEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	SelectedEventArgs	currentRequest	property	false	true	false	null
 member	@syncfusion/ej2-inputs	SelectedEventArgs	customFormData	property	false	true	false	null
@@ -352,9 +389,11 @@ member	@syncfusion/ej2-inputs	SelectedEventArgs	modifiedFilesData	property	false
 member	@syncfusion/ej2-inputs	SelectedEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	SelectedEventArgs	progressInterval	property	false	false	false	string
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed	e	property	false	false	false	event:ProgressEvent
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed	file	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file	id	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.file	rawFile	property	false	false	false	file
@@ -368,6 +407,7 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed	name	prope
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed	operation	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed	response	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.response
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.response
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.response	headers	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.response	readyState	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.response	statusCode	property	false	false	false	number
@@ -375,9 +415,11 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.response	s
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed.response	withCredentials	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadFailed	statusText	property	false	false	false	string
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess	e	property	false	false	false	event:ProgressEvent
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess	file	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file	id	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.file	rawFile	property	false	false	false	file
@@ -391,18 +433,22 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess	name	prop
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess	operation	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess	response	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.response
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.response
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.response	headers	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.response	readyState	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.response	statusCode	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.response	statusText	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess.response	withCredentials	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.fileUploadSuccess	statusText	property	true	false	false	string
+plain	@syncfusion/ej2-inputs	UploadingEventArgs
 member	@syncfusion/ej2-inputs	UploadingEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	UploadingEventArgs	currentRequest	property	false	false	false	object
 type	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.currentRequest
+chain	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.currentRequest	unexported unexported unexported
 member	@syncfusion/ej2-inputs	UploadingEventArgs	customFormData	property	false	false	false	array
 member	@syncfusion/ej2-inputs	UploadingEventArgs	fileData	property	false	false	false	object
 type	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData
+plain	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData
 member	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData	id	property	false	false	false	string
 member	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData	rawFile	property	false	false	false	file
@@ -414,12 +460,15 @@ member	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData	validat
 type	@syncfusion/ej2-inputs	RichTextEditor.UploadingEventArgs.fileData.validationMessages
 member	@syncfusion/ej2-inputs	UploadingEventArgs	name	property	false	false	false	string
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.focus
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.focus
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.focus	event	property	false	false	false	event:FocusEvent
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.focus	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.focus	name	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	ImageFailedEventArgs
 member	@syncfusion/ej2-richtexteditor	ImageFailedEventArgs	e	property	false	false	false	event:ProgressEvent
 member	@syncfusion/ej2-richtexteditor	ImageFailedEventArgs	file	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file	id	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.file	rawFile	property	false	false	false	file
@@ -433,16 +482,19 @@ member	@syncfusion/ej2-richtexteditor	ImageFailedEventArgs	name	property	false	f
 member	@syncfusion/ej2-richtexteditor	ImageFailedEventArgs	operation	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	ImageFailedEventArgs	response	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.response
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.response
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.response	headers	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.response	readyState	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.response	statusCode	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.response	statusText	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageFailedEventArgs.response	withCredentials	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	ImageFailedEventArgs	statusText	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	ImageSuccessEventArgs
 member	@syncfusion/ej2-richtexteditor	ImageSuccessEventArgs	detectImageSource	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	ImageSuccessEventArgs	e	property	false	false	false	event:ProgressEvent
 member	@syncfusion/ej2-richtexteditor	ImageSuccessEventArgs	file	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file	id	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.file	rawFile	property	false	false	false	file
@@ -456,6 +508,7 @@ member	@syncfusion/ej2-richtexteditor	ImageSuccessEventArgs	name	property	false	
 member	@syncfusion/ej2-richtexteditor	ImageSuccessEventArgs	operation	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	ImageSuccessEventArgs	response	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.response
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.response
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.response	headers	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.response	readyState	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.response	statusCode	property	false	false	false	number
@@ -463,9 +516,11 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.respo
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ImageSuccessEventArgs.response	withCredentials	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	ImageSuccessEventArgs	statusText	property	true	false	false	string
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose
+chain	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose	popups.Popup base.Component base.Base
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose	actionOnScroll	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose	collision	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose.collision
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose.collision
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose.collision	X	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose.collision	Y	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose	content	property	false	true	false	null
@@ -477,6 +532,7 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose	offsetX	p
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose	offsetY	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose	position	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose.position
+chain	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose.position	popups.PositionData base.ChildProperty
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose.position	X	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose.position	Y	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose	relateTo	property	false	false	false	element
@@ -485,9 +541,11 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose	viewPortE
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose	width	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarClose	zIndex	property	false	false	false	number
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen
+chain	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen	popups.Popup base.Component base.Base
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen	actionOnScroll	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen	collision	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen.collision
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen.collision
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen.collision	X	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen.collision	Y	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen	content	property	false	true	false	null
@@ -499,6 +557,7 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen	offsetX	pr
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen	offsetY	property	false	false	false	number
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen	position	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen.position
+chain	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen.position	popups.PositionData base.ChildProperty
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen.position	X	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen.position	Y	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen	relateTo	property	false	false	false	element
@@ -506,19 +565,24 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen	showAnimat
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen	viewPortElement	property	false	false	false	element
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen	width	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.quickToolbarOpen	zIndex	property	false	false	false	number
+plain	@syncfusion/ej2-richtexteditor	ResizeArgs
 member	@syncfusion/ej2-richtexteditor	ResizeArgs	event	property	false	false	false	event:MouseEvent
 member	@syncfusion/ej2-richtexteditor	ResizeArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	ResizeArgs	requestType	property	false	false	false	string
+plain	@syncfusion/ej2-richtexteditor	SelectionChangedEventArgs
 member	@syncfusion/ej2-richtexteditor	SelectionChangedEventArgs	editorMode	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	SelectionChangedEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	SelectionChangedEventArgs	selectedContent	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	SelectionChangedEventArgs	selection	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.SelectionChangedEventArgs.selection
+chain	@syncfusion/ej2-richtexteditor	RichTextEditor.SelectionChangedEventArgs.selection	unexported
+plain	@syncfusion/ej2-richtexteditor	SlashMenuItemSelectArgs
 member	@syncfusion/ej2-richtexteditor	SlashMenuItemSelectArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	SlashMenuItemSelectArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	SlashMenuItemSelectArgs	item	property	false	false	false	element
 member	@syncfusion/ej2-richtexteditor	SlashMenuItemSelectArgs	itemData	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.SlashMenuItemSelectArgs.itemData
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.SlashMenuItemSelectArgs.itemData
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.SlashMenuItemSelectArgs.itemData	command	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.SlashMenuItemSelectArgs.itemData	description	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.SlashMenuItemSelectArgs.itemData	iconCss	property	false	false	false	string
@@ -529,9 +593,11 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.SlashMenuItemSelectArgs.ite
 member	@syncfusion/ej2-richtexteditor	SlashMenuItemSelectArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	SlashMenuItemSelectArgs	originalEvent	property	false	false	false	event:PointerEvent
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.toolbarClick
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.toolbarClick
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.toolbarClick	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.toolbarClick	item	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.toolbarClick.item
+chain	@syncfusion/ej2-richtexteditor	RichTextEditor.toolbarClick.item	navigations.Item base.ChildProperty
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.toolbarClick.item	align	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.toolbarClick.item	click	property	false	true	false	null
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.toolbarClick.item	cssClass	property	false	false	false	string
@@ -552,8 +618,10 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.toolbarClick.item	visible	p
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.toolbarClick.item	width	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.toolbarClick	name	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.toolbarClick	originalEvent	property	false	false	false	event:PointerEvent
+plain	@syncfusion/ej2-richtexteditor	ToolbarStatusEventArgs
 member	@syncfusion/ej2-richtexteditor	ToolbarStatusEventArgs	html	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.ToolbarStatusEventArgs.html
+plain	@syncfusion/ej2-richtexteditor	RichTextEditor.ToolbarStatusEventArgs.html
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ToolbarStatusEventArgs.html	alignments	property	false	true	false	null
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ToolbarStatusEventArgs.html	backgroundcolor	property	false	true	false	null
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.ToolbarStatusEventArgs.html	blockquote	property	false	false	false	boolean
