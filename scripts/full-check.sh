@@ -8,6 +8,8 @@ test -n "$(git status --porcelain --untracked-files=no -- . ':!spec/STATE.json' 
 sha="$(git rev-parse --short=9 HEAD)"
 log="$W/spec-check-$sha.log"
 test -f "$log" && mv "$log" "$W/spec-check-$sha.$(date +%H%M%S).log"
-caffeinate -i python3 spec/tools/check.py > "$log" 2>&1
+checked=0
+caffeinate -i python3 spec/tools/check.py > "$log" 2>&1 || checked=$?
 echo "log $log"
 head -1 "$log"
+exit "$checked"

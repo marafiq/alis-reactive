@@ -35,7 +35,11 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/setup-toolchain
       - name: Every probe
-        run: python3 spec/tools/check.py --check probes
+        shell: bash
+        run: |
+          probes="$(python3 spec/tools/check.py --check probes)"
+          printf '%s\n' "$probes"
+          grep -q -F '"pass": true' <<< "$probes"
 
   latest:
     name: every tool against its registry's latest

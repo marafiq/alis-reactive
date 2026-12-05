@@ -34,7 +34,11 @@ jobs:
       - name: The pin agrees in NuGet, npm and the lock
         run: node scripts/pin-syncfusion.mjs --check
       - name: The probes, EJ2's browser probes among them
-        run: python3 spec/tools/check.py --check probes
+        shell: bash
+        run: |
+          probes="$(python3 spec/tools/check.py --check probes)"
+          printf '%s\n' "$probes"
+          grep -q -F '"pass": true' <<< "$probes"
       - name: The fusion pool
         env:
           SYNCFUSION_LICENSE_KEY: ${{ secrets.SYNCFUSION_LICENSE_KEY }}

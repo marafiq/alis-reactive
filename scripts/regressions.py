@@ -66,6 +66,7 @@ for key, carrier in retired.items():
         retired_now[key] = f"its promise carried by {carrier}"
 passed_before = sorted(key for key, outcome in before.items() if outcome == "Passed" and key not in retired_now)
 failing = [key for key in passed_before if key in after and after[key] != "Passed"]
+new_failing = sorted(key for key, outcome in after.items() if key not in before and outcome != "Passed")
 
 
 def unhosted(key):
@@ -89,6 +90,8 @@ for key, landed in moved.items():
     print(f"passed at {before_sha}, moved to another host and passes there: {key} -> {', '.join(landed)}")
 for key in failing:
     print(f"passed at {before_sha}, {after[key].lower()} now: {key}")
+for key in new_failing:
+    print(f"new and failing: {key}")
 for key in gone:
     print(f"passed at {before_sha}, gone now: {key}")
 for key, said in retired_now.items():
@@ -97,7 +100,7 @@ for line in refused:
     print(line)
 newly = sorted(key for key, outcome in after.items() if outcome == "Passed" and before.get(key) != "Passed")
 print(f"{len(passed_before)} passed at {before_sha}; {len(newly)} pass now that did not")
-if failing or gone or refused:
-    print(f"{len(failing)} that passed at {before_sha} fail now, {len(gone)} are gone and {len(refused)} retired lines are refused")
+if failing or new_failing or gone or refused:
+    print(f"{len(failing)} that passed at {before_sha} fail now, {len(new_failing)} are new and fail, {len(gone)} are gone and {len(refused)} retired lines are refused")
     sys.exit(1)
 print(f"no test that passed at {before_sha} fails or is gone")

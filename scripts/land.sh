@@ -55,7 +55,9 @@ if [ "$path" != full ]; then
   python3 -I "$T/stamp.py" "$msg" "$W/stamped-$n.txt" "$path" "$W/gate-$n.log" || { echo "[land] the message could not be stamped"; exit 1; }
 else
   read -r last_run last_sha < .work/last-run.txt
-  caffeinate -i scripts/playwright.sh --all > "$W/pw-all-$n.log" 2>&1
+  browser=0
+  caffeinate -i scripts/playwright.sh --all > "$W/pw-all-$n.log" 2>&1 || browser=$?
+  test "$browser" -eq 0 || { grep -E '^\[playwright:result\]' "$W/pw-all-$n.log"; echo "[land] the browser run exited $browser; not committed. Its log: $W/pw-all-$n.log"; exit 1; }
   grep -E '^\[playwright:result\] all ' "$W/pw-all-$n.log" | tail -1
   run="$(command ls -1dt "$R"/[0-9]*/ | head -1)"
   run="${run%/}"
@@ -65,7 +67,7 @@ else
   test -f "$retired" || : > "$retired"
   python3 -I "$T/regressions.py" "$R/$last_run" "$run" "$last_sha" "$retired" > "$W/regress-$n.txt"
   cat "$W/regress-$n.txt"
-  grep -q -x "no test that passed at $last_sha fails or is gone" "$W/regress-$n.txt" || { echo "[land] a test that passed before fails; not committed"; exit 1; }
+  grep -q -x "no test that passed at $last_sha fails or is gone" "$W/regress-$n.txt" || { echo "[land] the compare with the run before refused the run; not committed"; exit 1; }
   test -z "$(git diff --name-only -- . ':!HANDOFF.md')" || { echo "[land] the browser run left unstaged changes:"; git diff --name-only -- . ':!HANDOFF.md'; exit 1; }
   python3 -I "$T/stamp.py" "$msg" "$W/stamped-$n.txt" full "$W/pw-all-$n.log" "$W/regress-$n.txt" || { echo "[land] the message could not be stamped"; exit 1; }
 fi

@@ -11,8 +11,40 @@ public class WhenALandingRetiresATest
     private const string Kept = "Rounds.WhenARoundStarts(\"net10\").the_round_is_listed";
     private const string Retired = "Rounds.WhenARoundIsPosted(\"net10\").its_paper_form_holds_every_control";
     private const string Carrier = "Rounds.WhenARoundIsSent(\"net10\").its_container_sends_its_inputs";
+    private const string Added = "Rounds.WhenARoundCloses(\"net10\").the_round_is_closed";
     private const string RetiredLine = Retired + " | M1_F1.X1_1_0 | " + Carrier + "\n";
     private const string DroppedLine = Retired + " | M1_F1.X1_1_0 | dropped by the owner, 2026-12-01\n";
+
+    [AcceptedCase]
+    public void a_new_test_that_passes_lands()
+    {
+        using var written = new WrittenFolder();
+
+        var read = Read(written, [(Kept, "Passed")], [(Kept, "Passed"), (Added, "Passed")], "");
+
+        Assert.That(read.Said, Is.EqualTo(new[]
+        {
+            $"1 passed at {Sha}; 1 pass now that did not",
+            $"no test that passed at {Sha} fails or is gone",
+        }));
+        Assert.That(read.ExitCode, Is.Zero);
+    }
+
+    [RefusedCase]
+    public void a_new_test_that_fails_is_refused_by_name()
+    {
+        using var written = new WrittenFolder();
+
+        var read = Read(written, [(Kept, "Passed")], [(Kept, "Passed"), (Added, "Failed")], "");
+
+        Assert.That(read.Said, Is.EqualTo(new[]
+        {
+            $"new and failing: {Added}",
+            $"1 passed at {Sha}; 0 pass now that did not",
+            $"0 that passed at {Sha} fail now, 1 are new and fail, 0 are gone and 0 retired lines are refused",
+        }));
+        Assert.That(read.ExitCode, Is.EqualTo(1));
+    }
 
     [AcceptedCase]
     public void a_gone_test_its_line_retires_lands_when_its_carrier_is_new_and_passes()
@@ -57,7 +89,7 @@ public class WhenALandingRetiresATest
         {
             $"passed at {Sha}, gone now: {Retired}",
             $"2 passed at {Sha}; 1 pass now that did not",
-            $"0 that passed at {Sha} fail now, 1 are gone and 0 retired lines are refused",
+            $"0 that passed at {Sha} fail now, 0 are new and fail, 1 are gone and 0 retired lines are refused",
         }));
         Assert.That(read.ExitCode, Is.EqualTo(1));
     }
@@ -73,7 +105,7 @@ public class WhenALandingRetiresATest
         {
             $"retired and still run: {Retired}",
             $"2 passed at {Sha}; 1 pass now that did not",
-            $"0 that passed at {Sha} fail now, 0 are gone and 1 retired lines are refused",
+            $"0 that passed at {Sha} fail now, 0 are new and fail, 0 are gone and 1 retired lines are refused",
         }));
         Assert.That(read.ExitCode, Is.EqualTo(1));
     }
@@ -89,7 +121,7 @@ public class WhenALandingRetiresATest
         {
             $"retired and still run: {Retired}",
             $"2 passed at {Sha}; 0 pass now that did not",
-            $"0 that passed at {Sha} fail now, 0 are gone and 1 retired lines are refused",
+            $"0 that passed at {Sha} fail now, 0 are new and fail, 0 are gone and 1 retired lines are refused",
         }));
         Assert.That(read.ExitCode, Is.EqualTo(1));
     }
@@ -103,10 +135,11 @@ public class WhenALandingRetiresATest
 
         Assert.That(read.Said, Is.EqualTo(new[]
         {
+            $"new and failing: {Carrier}",
             $"passed at {Sha}, gone now: {Retired}",
             $"retired, and its carrier did not pass: {Retired} -> {Carrier}",
             $"2 passed at {Sha}; 0 pass now that did not",
-            $"0 that passed at {Sha} fail now, 1 are gone and 1 retired lines are refused",
+            $"0 that passed at {Sha} fail now, 1 are new and fail, 1 are gone and 1 retired lines are refused",
         }));
         Assert.That(read.ExitCode, Is.EqualTo(1));
     }
@@ -123,7 +156,7 @@ public class WhenALandingRetiresATest
             $"passed at {Sha}, gone now: {Retired}",
             $"retired, and its carrier ran at {Sha}: {Retired} -> {Carrier}",
             $"3 passed at {Sha}; 0 pass now that did not",
-            $"0 that passed at {Sha} fail now, 1 are gone and 1 retired lines are refused",
+            $"0 that passed at {Sha} fail now, 0 are new and fail, 1 are gone and 1 retired lines are refused",
         }));
         Assert.That(read.ExitCode, Is.EqualTo(1));
     }
