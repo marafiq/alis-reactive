@@ -44,7 +44,7 @@ export class Lane {
 
   #replaces(context: Raised): void {
     for (const run of this.#inFlight) run.cut("replace");
-    const [inItsOwnStep] = this.#inFlight.filter((run) => run.status === "running");
+    const [inItsOwnStep] = this.#inFlight.filter((run) => run.inItsStep);
     if (inItsOwnStep === undefined) {
       this.#begins(context);
       return;

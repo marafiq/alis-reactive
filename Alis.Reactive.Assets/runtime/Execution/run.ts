@@ -69,6 +69,9 @@ export class Run {
   readonly #frames: Frame[] = [];
   readonly #afterItReturns: (() => void)[] = [];
   readonly #afterItEnds: (() => void)[] = [];
+  readonly #parent: Run | undefined;
+  readonly #root: Run;
+  #driving = 0;
   #status: Status = "idle";
   #cut: Cut | "none";
   #cutsInItsStep: Cut[] = [];
@@ -77,21 +80,27 @@ export class Run {
   #waited = 0;
   #outcome: SpanOutcome = "completed";
 
-  private constructor(block: Block, context: Context, trace: Traced, ownSignals: readonly AbortController[], cut: Cut | "none") {
+  private constructor(block: Block, context: Context, trace: Traced, ownSignals: readonly AbortController[], cut: Cut | "none", parent: Run | undefined) {
     this.#block = block;
     this.#context = within(context, trace);
     this.#trace = trace;
     this.#ownSignals = ownSignals;
     this.#cut = cut;
+    this.#parent = parent;
+    this.#root = parent === undefined ? this : parent.#root;
   }
 
   static ofAHandler(block: Block, context: Context): Run {
     const own = new AbortController();
-    return new Run(block, under(context, own.signal), context.trace.run(), [own], "none");
+    return new Run(block, under(context, own.signal), context.trace.run(), [own], "none", undefined);
   }
 
   get status(): Status {
     return this.#status;
+  }
+
+  get inItsStep(): boolean {
+    return this.#root.#driving > 0;
   }
 
   get owner(): Owner {
@@ -108,6 +117,7 @@ export class Run {
     this.#cut = cause;
     if (this.#status === "running") {
       this.#cutsInItsStep = [cause];
+      if (!this.#goesOnInItsFinally(cause)) for (const branch of this.#branches) branch.cut(cause);
       return;
     }
     this.#lands(cause);
@@ -115,7 +125,7 @@ export class Run {
   }
 
   afterItReturns(returned: () => void): void {
-    this.#afterItReturns.push(returned);
+    this.#root.#afterItReturns.push(returned);
   }
 
   afterItEnds(ended: () => void): void {
@@ -130,7 +140,9 @@ export class Run {
   }
 
   #drive(): void {
+    const root = this.#root;
     this.#status = "running";
+    root.#driving += 1;
     inTheirStep.push(this);
     try {
       while (this.#isRunning()) {
@@ -139,8 +151,9 @@ export class Run {
       }
     } finally {
       inTheirStep.pop();
+      root.#driving -= 1;
     }
-    for (const returned of this.#afterItReturns.splice(0)) returned();
+    if (root.#driving === 0) for (const returned of root.#afterItReturns.splice(0)) returned();
   }
 
   #isRunning(): boolean {
@@ -191,13 +204,14 @@ export class Run {
   }
 
   #forks(blocks: readonly Block[], context: Context): void {
-    const branches: Run[] = [];
+    this.#branches = [];
     for (const block of blocks) {
-      const branch = new Run(block, context, context.trace.span("alis.all", {}), [], this.#cut === "dispose" ? "dispose" : "none");
-      branches.push(branch);
+      if (this.#cutsInItsStep.some((cause) => !this.#goesOnInItsFinally(cause))) break;
+      const branch = new Run(block, context, context.trace.span("alis.all", {}), [], this.#cut === "dispose" ? "dispose" : "none", this);
+      this.#branches.push(branch);
       branch.begin();
     }
-    this.#branches = branches.filter(isInFlight);
+    this.#branches = this.#branches.filter(isInFlight);
     if (this.#branches.length === 0) return;
     this.#waits(Promise.all(this.#branches.map((branch) => branch.#whenItEnds())), runsNothing);
   }
@@ -234,11 +248,21 @@ export class Run {
   #settles(wait: number, goesOn: () => void): void {
     if (wait !== this.#waited) return;
     this.#branches = [];
-    if (this.#unwindsAtItsJoin) {
-      this.#unwindsAtItsJoin = false;
-      this.#unwinds();
-    } else goesOn();
+    goesOn();
     this.#drive();
+  }
+
+  #aBranchEnded(): void {
+    if (!this.#unwindsAtItsJoin || this.#branches.some(isInFlight)) return;
+    this.#leavesItsJoin();
+    this.#drive();
+  }
+
+  #leavesItsJoin(): void {
+    this.#waited += 1;
+    this.#branches = [];
+    this.#unwindsAtItsJoin = false;
+    this.#unwinds();
   }
 
   #stops(reason: string, recorded: Recorded): void {
@@ -262,10 +286,8 @@ export class Run {
     if (this.#outcome === "completed") this.#outcome = outcomeOf(cause);
     for (const own of this.#ownSignals) own.abort();
     if (cause === "dispose") for (const layer of this.#layerSignals) layer.abort();
-    const outermostFinally = this.#frames.findIndex((frame) => frame.kind === "block" && frame.isAFinally);
-    const goesOnInItsFinally = outermostFinally >= 0 && (cause === "replace" || this.#isRunning());
-    if (goesOnInItsFinally) {
-      for (const frame of this.#frames.slice(0, outermostFinally)) if (frame.kind === "request") frame.marksAbrupt();
+    if (this.#goesOnInItsFinally(cause)) {
+      for (const frame of this.#frames.slice(0, this.#outermostFinally())) if (frame.kind === "request") frame.marksAbrupt();
       return;
     }
     for (const branch of this.#branches) branch.cut(cause);
@@ -273,17 +295,23 @@ export class Run {
       this.#unwindsAtItsJoin = true;
       return;
     }
-    this.#waited += 1;
-    this.#branches = [];
-    this.#unwindsAtItsJoin = false;
-    this.#unwinds();
+    this.#leavesItsJoin();
     this.#status = "running";
+  }
+
+  #goesOnInItsFinally(cause: Cut): boolean {
+    return this.#outermostFinally() >= 0 && (cause === "replace" || this.#isRunning());
+  }
+
+  #outermostFinally(): number {
+    return this.#frames.findIndex((frame) => frame.kind === "block" && frame.isAFinally);
   }
 
   #ends(): void {
     this.#status = "ended";
     this.#trace.end(this.#outcome);
     for (const ended of this.#afterItEnds.splice(0)) ended();
+    if (this.#parent !== undefined) this.#parent.#aBranchEnded();
   }
 }
 

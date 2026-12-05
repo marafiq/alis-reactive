@@ -1,0 +1,29 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model WardBell
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Ward bell";
+    var plan = Html.ReactivePlan<WardBell>();
+}
+<h1>Ward bell of @Model.Ward</h1>
+<button type="button" @Html.Raises(plan, WardBells.Rang, new WardRing { Round = 1 })>Ring the ward bell</button>
+<p>Log: <output id="ward-bell-log"></output></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(WardBells.Rang, Model.Policy, (ring, pipeline) =>
+    {
+        pipeline.Element("ward-bell-log").Text.Append(pipeline.Concat("rang ", ring.Read(rung => rung.Round), " "));
+        pipeline.Get(WardBellEndpoints.Desk)
+            .OnSuccess(Content.None, (answered, pipeline) => pipeline.Parallel(
+                pipeline => pipeline.Get(WardBellEndpoints.Desk)
+                    .OnSuccess(Content.None, (paged, pipeline) => pipeline.When(ring.Read(rung => rung.Round).Eq(1))
+                        .Then(pipeline => pipeline.Dispatch(WardBells.Rang, new WardRing { Round = 2 }))),
+                pipeline => pipeline.Element("ward-bell-log").Text.Append(pipeline.Concat("ward ", ring.Read(rung => rung.Round), " "))))
+            .Finally(pipeline => pipeline.Element("ward-bell-log").Text.Append(pipeline.Concat("finally ", ring.Read(rung => rung.Round), " ")));
+        pipeline.Element("ward-bell-log").Text.Append(pipeline.Concat("after ", ring.Read(rung => rung.Round), " "));
+    }));
+}
+@Html.RenderPlan(plan)

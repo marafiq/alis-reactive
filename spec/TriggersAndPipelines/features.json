@@ -144,6 +144,14 @@
           "rung": "behavior"
         },
         {
+          "id": "X11.26",
+          "rung": "behavior"
+        },
+        {
+          "id": "X11.27",
+          "rung": "behavior"
+        },
+        {
           "id": "X11.1",
           "rung": "analyzer"
         },
@@ -201,6 +209,24 @@
           "outcome": "The log reads rang 1 finally 1 rang 2 finally 2 after 2.",
           "opposite": "Under overlap the log reads rang 1 rang 2 finally 1 after 1 finally 2 after 2.",
           "defect": "The new run starts before the old Finally, so the log reads rang 1 rang 2 finally 1, or the old run's after-step runs.",
+          "observes": "Run.tla:CutInItsStep"
+        },
+        {
+          "for": "X11.26",
+          "page": "A ward bell whose click handler, under replace, logs rang and its round, then sends a request whose route pages the desk and the ward at once: the desk's page sends a request whose route rings the bell again on round 1, the ward's logs ward and the round; the request's Finally logs finally and the round, then the handler logs after and the round.",
+          "gesture": "Click the ward bell once.",
+          "outcome": "The log reads rang 1 ward 1 finally 1 rang 2 ward 2 finally 2 after 2.",
+          "opposite": "Under overlap the log reads rang 1 ward 1 rang 2 finally 1 after 1 ward 2 finally 2 after 2.",
+          "defect": "The run waiting at its join is taken as out of its step, so the new run starts in the desk page's raise and the log reads rang 1 ward 1 rang 2 finally 1; or the old run unwinds only when its join settles, after the new run started.",
+          "observes": "Lanes.tla:BranchRaises"
+        },
+        {
+          "for": "X11.27",
+          "page": "The same ward bell under replace, whose desk's page rings the bell again at once on round 1 and then logs desk and the round, beside the ward's page that logs ward and the round.",
+          "gesture": "Click the ward bell once.",
+          "outcome": "The log reads rang 1 finally 1 rang 2 desk 2 ward 2 finally 2 after 2.",
+          "opposite": "Under overlap the log reads rang 1 rang 2 desk 1 ward 1 finally 1 after 1 desk 2 ward 2 finally 2 after 2.",
+          "defect": "The cut waits for the step that started the pages, so the desk's page logs desk 1 after its raise and the ward's page starts and logs ward 1 before finally 1.",
           "observes": "Run.tla:CutInItsStep"
         },
         {

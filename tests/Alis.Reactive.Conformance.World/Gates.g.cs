@@ -37,6 +37,8 @@ public enum LanesGate
     Finally,
     After,
     Settle,
+    BranchRaises,
+    BranchReleases,
 }
 
 public enum OwnershipGate

@@ -466,6 +466,10 @@
           "rung": "behavior"
         },
         {
+          "id": "X12.19",
+          "rung": "behavior"
+        },
+        {
           "id": "M9.X2",
           "rung": "behavior",
           "defect": "Content a load puts in a slot runs none of its scripts, since fragment parsing marks each as already started, so a widget its vendor's script builds stays unbuilt in a slot while the same partial builds it on the page; or a script runs again at each later load of other content (M9.D1). Main runs them only through Syncfusion's append, which evaluates the scripts when its third argument is true, and only when the page holds Syncfusion (Alis.Reactive.Assets/runtime/execution/partials/inject.ts:31-36 at 623dd4a27)."
@@ -1415,6 +1419,15 @@
           "opposite": "With a radio whose unsubscribe returns normally, the same clicks show status 1 and no console error.",
           "defect": "The release runs before the Finally, so its write into the card's note finds no element, the Finally stops and status stays empty; or the release's throw stops the unload and the card stays on the page.",
           "observes": "Lanes.tla:Release"
+        },
+        {
+          "for": "X12.19",
+          "page": "A card page holding a tally; Open the card loads a card whose Save posts and, on success, signs the card off and files it at once: the sign-off posts and, on its success, unloads the card's own slot, and the filing writes Filed into the card; Save's Finally writes Saved into the card's note, then adds one to the page's tally and writes the tally into status. The card's Save and keep runs the same steps with a sign-off that writes Signed off into the card in place of the unload.",
+          "gesture": "Click Open the card and Save.",
+          "outcome": "status reads 1 and the card slot empties.",
+          "opposite": "Open the card and Save and keep leave the card on the page, its note reading Saved and its sign-off line Signed off, and status reads 1.",
+          "defect": "The release runs when the sign-off's step returns, before the save's Finally, so the Finally's write into the card's note finds no element, the Finally stops and status stays empty.",
+          "observes": "Lanes.tla:BranchReleases"
         },
         {
           "for": "M9.X2",

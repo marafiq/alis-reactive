@@ -12,6 +12,8 @@ public static class Promises
         [Holds(LanesGate.Respond)]
         public const string X11_7_0 = "M1.F1 X11.7 0";
         public const string X11_24_0 = "M1.F1 X11.24 0";
+        public const string X11_26_0 = "M1.F1 X11.26 0";
+        public const string X11_27_0 = "M1.F1 X11.27 0";
         public const string M1_X1_0 = "M1.F1 M1.X1 0";
     }
 
@@ -366,6 +368,7 @@ public static class Promises
         public const string X12_14_0 = "M9.F2 X12.14 0";
         public const string X12_15_0 = "M9.F2 X12.15 0";
         public const string X12_17_0 = "M9.F2 X12.17 0";
+        public const string X12_19_0 = "M9.F2 X12.19 0";
         public const string M9_X2_0 = "M9.F2 M9.X2 0";
         public const string M9_X3_0 = "M9.F2 M9.X3 0";
         public const string M9_X4_0 = "M9.F2 M9.X4 0";

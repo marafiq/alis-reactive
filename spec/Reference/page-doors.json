@@ -31,6 +31,20 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M1.F1 X11.26 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/WardBell.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M1.F1 X11.27 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/WardBellRungAtOnce.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M1.F1 X11.6 0": {
     "modules": [],
     "views": [
@@ -19379,6 +19393,14 @@
     "views": [
       "/Care/Record/ShiftCard.cshtml",
       "/Care/Record/ShiftCardSheet.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M9.F2 X12.19 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/SignOffCard.cshtml",
+      "/Care/Record/SignOffCardSheet.cshtml",
       "/Care/Record/_ScriptedLayout.cshtml"
     ]
   },

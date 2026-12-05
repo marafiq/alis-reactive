@@ -3016,8 +3016,16 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     under `replace` it goes on to its end (X11.22): an element an app shows in `WhileLoading` and hides in `Finally`
     after an await is hidden by the old run while the new one loads, and the door for that is the busy indicator,
     which the core counts per target (D10.21, `spec/RequestsAndResponses/Composition.tla`). A hide before the old
-    `Finally`'s first await runs before the new run starts. Neither TLA+ spec models the second run, so the order is
-    X11.24's, a Playwright promise of the rewrite's run unit.
+    `Finally`'s first await runs before the new run starts. Neither TLA+ spec models the new run's `WhileLoading`, so
+    that order is X11.24's, a Playwright promise of the rewrite's run unit.
+  - A step of a block of `all` is its run's own step (D10.10). An abort it causes lands on each block of the run as on
+    a run, so no later step of that block runs and no block of the `all` after it starts, and a run whose abort waits
+    for its blocks unwinds from its join in the turn its last block ends, not at the join's next settling
+    (`Run.tla:NothingRunsAfterAnAbort`, `Run.tla:DisposedRunNeverWaits`; X11.27). The run returns when none of its
+    blocks is in its step: the new run a block's raise of its handler's own event starts under `replace` starts after
+    the run's `Finally` layers have run to their first awaited step (`Run.tla:TheOldFinallyRunsBeforeTheNewRun`,
+    `Lanes.tla:TheOldFinallyRunsBeforeTheNewRun`; X11.26), and the slot a block unloads, its owner's, is released
+    after them (`Lanes.tla:FinallyRunsBeforeRelease`; X12.19).
   - `all` ends when each of its blocks ended (D10.10, `Lanes.tla:JoinAfterEveryBranchTail`).
 - D11.12 The core's state machines are closed, each held in one place, its transitions its TLA+ spec's actions:
   - a run (D11.11, `spec/Execution/Run.tla`), under its handler's policy and its owner's dispose (`spec/Execution/Lanes.tla`);
@@ -3063,6 +3071,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
 - `Lanes.tla:BranchStopEndsOnlyItself`
 - `Lanes.tla:JoinAfterEveryBranchTail`
 - `Lanes.tla:ErrorRunsNothingAfter`
+- `Lanes.tla:TheOldFinallyRunsBeforeTheNewRun`
 - `Run.tla:WritesAfterTheTurnAreRefused`
 - `Run.tla:NothingRunsWhileItWaits`
 - `Run.tla:SyncRunEndsInItsTurn`
@@ -3188,6 +3197,15 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
 - `X11.25` behavior (D4.8, D11.7): a route calls a method that throws, an item at a position its holder lacks: the
   console holds that one error, the request's `Finally` runs and its busy target hides, and the handler's next raise
   runs it again, under `skip` and under `replace` (`Run.tla:RunningHasADriver`, `Run.tla:FinallyRunsWhenLoaded`).
+- `X11.26` behavior (D11.11): under `replace`, a ward bell's handler logs "rang" and its round, then sends a request
+  whose route pages the desk and the ward at once, the desk's page sending a request whose route rings the same bell
+  on round 1 and the ward's logging "ward" and the round, and whose `Finally` logs "finally" and the round, then logs
+  "after" and the round: the log reads "rang 1 ward 1 finally 1 rang 2 ward 2 finally 2 after 2", the old run's
+  `Finally` before the new run's first step (`Run.tla:TheOldFinallyRunsBeforeTheNewRun`,
+  `Lanes.tla:TheOldFinallyRunsBeforeTheNewRun`).
+- `X11.27` behavior (D11.11): under `replace`, the same ward bell whose desk's page rings it at once on round 1 and
+  then logs "desk" and the round: the log reads "rang 1 finally 1 rang 2 desk 2 ward 2 finally 2 after 2", no later
+  step of the page that rang and no page after it run (`Run.tla:NothingRunsAfterAnAbort`).
 - `X11.17` analyzer (D11.10): C#'s own branching (`if`, `?:`, `switch`, `try`, `return`) in any block: ALIS004,
   new:N18.6.
 
@@ -3484,6 +3502,10 @@ plans name.
 - `X12.18` behavior (D12.8): a payload's object a slot's `listen` step listened to, dropped by its host and collected,
   is let go: the page's own weak hold of it reads collected, and the slot's unload calls nothing on it
   (`Ownership.tla:NoRemoveOnCollected`).
+- `X12.19` behavior (D12.4, D11.11): a card's save whose success route signs the card off and files it at once, the
+  sign-off's success route unloading the card: the save's `Finally`, which writes a note in the card and then the
+  page's status, writes the status once, so it ran while the card was on the page, and the card empties
+  (`Lanes.tla:FinallyRunsBeforeRelease`, `Run.tla:DisposedRunNeverWaits`).
 
 ## Q13. Where state lives
 
