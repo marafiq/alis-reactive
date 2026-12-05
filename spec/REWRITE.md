@@ -182,6 +182,8 @@ tests/
                                               WhenADocShowsAnExample (section 2.9), and over the runner's selection
                                               and result WhenAPlaywrightRunStarts and WhenAPlaywrightRunEnds (section
                                               2.5), over the land's reading of a retired test WhenALandingRetiresATest, over
+                                              the land's guard of the notes WhenAUnitLands, over the state script's
+                                              guards WhenTheStateIsRead, over
                                               the reader of the doors a test's pages call
                                               WhenAPagesDoorsAreRead (section 4), over the net48 time zone table
                                               WhenTheWindowsZoneTableIsWritten (section 2.7), over the lint's rules

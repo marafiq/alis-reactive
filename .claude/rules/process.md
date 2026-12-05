@@ -77,14 +77,14 @@ python3 scripts/ci.py --require-proof
 | Guard | What the script checks |
 |---|---|
 | always | nothing: the last row of a track |
-| note-lacks-a-part | an entry of the notes block of `HANDOFF.md` holds fewer than five parts, or "?" as its kind, home or follow-up |
+| note-lacks-a-part | an entry of the notes block of `HANDOFF.md` holds fewer than five parts, "?" as its kind, home or follow-up, or a kind no row of the kinds of note names |
 | note-follow-up-landed | the entry's follow-up is a unit the script reads as landed |
 | landed-on-the-lane | "paths.txt" and "message.txt" stand, and every path of "paths.txt" equals the lane's HEAD, or a commit since the unit's base holds the first line of "message.txt" as a line of its message |
 | brief-six-parts | "brief.md" holds the headings Scope, Rules, Outcome, Done, Commands and Reply |
 | rules-name-files | the brief's "Rules" name a file, and every file they name is in the unit's worktree |
 | base-line | the brief's "Done" holds a line "At the base:", what each proof command printed at the base before any work |
 | verdict-drop | "read.md" holds a line that opens "verdict: drop" |
-| verdict-back | "read.md" holds a line that opens "verdict: back" |
+| verdict-back | "read.md" holds a line that opens "verdict: back", or no verdict while the first line of "reply.md" that holds text cites no file by path and line |
 | reply-unread | "reply.md" stands and "read.md" holds no line "verdict: land" |
 | after-unlanded | the brief names, on a line "After:", a unit the script reads as not landed |
 | built | "paths.txt" and "message.txt" stand |
@@ -101,7 +101,7 @@ python3 scripts/ci.py --require-proof
 | ci-unread | no reading of the remote head's jobs is kept under ".work" |
 | ci-failed | the reading names a failed job |
 | ci-running | the reading names a job that has not ended |
-| file-over-its-limit | a file of the last table holds more lines than its limit |
+| file-over-its-limit | a file of the last table holds more lines than its limit, or `spec/MISTAKES.md` more than ten kinds |
 | ten-units-since-a-change | ten commits that are no STATE commit have landed since this file last changed |
 
 ## The files of a unit
@@ -111,7 +111,7 @@ Each unit has its own worktree and ".landing/<Name>/" folder. A consult reads an
 | File | Written by | In state | What it holds |
 |---|---|---|---|
 | "brief.md" | the lead | unit: unbriefed | six parts. Scope: the note or queue item it answers, the base commit, the worktree, who builds it, what it changes and leaves alone, and a line "After:" with a unit its proof needs. Rules: by path, the rule file of each kind of file it touches, the decisions of its module and the TLA+ spec of each ordering it meets. Outcome: what stands when it is done. Done: each exit line a command prints, and the line "At the base:". Commands: every command it runs. Reply: its size and what it opens with |
-| "reply.md" | an agent | unit: building | the rule lines it applied, by file and line; each line of "Done" as its command printed it; what did not run |
+| "reply.md" | an agent | unit: building | the rule lines the guard verdict-back reads; each line of "Done" as its command printed it; what did not run |
 | "read.md" | the lead | unit: returned | what it read, in order: the reply's rule lines at their source; the change against its base, never the reply's account; each line of "Done" against the line the reply quotes; each fault held against the brief first, the lead's where the brief gave no instruction; then one line, "verdict: land", "verdict: back: " or "verdict: drop: ", a round's line rewritten in words once the next round's verdict is written, since the script reads the first line that opens one (the lead's mistake, 2026-11-26) |
 
 ## The kinds of note
@@ -129,7 +129,7 @@ Each unit has its own worktree and ".landing/<Name>/" folder. A consult reads an
 
 | Reader | Reaches it without asking | Is named to read | What shows it was read |
 |---|---|---|---|
-| a Claude agent | the same files, the same way, in its worktree | its definition under `.claude/agents/`, then the brief | "reply.md" opens with the rule lines it applied |
+| a Claude agent | the same files, the same way, in its worktree | its definition under `.claude/agents/`, then the brief | its "reply.md", whose first line the guard verdict-back reads |
 | Codex | nothing the lead relies on | the brief, whose first line names `AGENTS.md` and this file | its reply cites file and line |
 
 ## The files a reader is given

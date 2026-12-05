@@ -28,7 +28,7 @@ python3 scripts/state.py
 python3 scripts/open.py
 ```
 Builds run one at a time, with a read-only consult beside the build (the owner, 2026-11-17).
-Commands on this Mac: zsh ties the variable path to PATH and stops a command whose glob matches no file; BSD sed's in-place edit takes ''; a tool that reads its input is started with < /dev/null.
+Commands on this Mac: zsh stops a command whose glob matches no file; BSD sed's in-place edit takes ''; a tool that reads its input is started with < /dev/null.
 A script bash is running is never edited; a planted file is restored by cp and touch, since mv keeps the old time.
 
 ## Vision: typed access to JavaScript objects
@@ -111,9 +111,9 @@ prose alone is a gap to close; a guard for a defect nobody met is not built.
 | Forbidden | Refused by |
 |---|---|
 | A comment in any language; an XML doc off a shipped package's public surface | `WhenCodeIsWritten` |
-| A rule file that names code the repo does not hold | `tests/Alis.Reactive.ArchitectureTests/WhenARuleNamesTheCode.cs` |
+| A rule file that names code the repo does not hold, cites a section in prose or calls a mistake by a softer word | `tests/Alis.Reactive.ArchitectureTests/WhenARuleNamesTheCode.cs` |
 | A hand edit of the generated contract | `.claude/hooks/protect-generated.mjs`, held by `WhenClaudeRunsAHook` |
-| A command in a shape this machine gets wrong: a `git grep` extended expression with a class it lacks or an option after its pattern, a private index handed to the spec check, the browser runner by a filter, `grep --include`, Codex started with its input open, a variable split into words as bash splits it, a letter after a bare variable and a colon, which zsh reads as a modifier, a file restored from the index where HEAD was meant (git checkout or git restore with no commit named), a backtick outside single quotes, which runs its text as a command | `.claude/hooks/refuse-known-traps.mjs`, held by `WhenClaudeRunsAHook` |
+| A command in a shape this machine gets wrong: a `git grep` extended expression with a class it lacks or an option after its pattern, a private index handed to the spec check, the browser runner by a filter, `grep --include`, Codex started with its input open, a variable split into words as bash splits it, a letter after a bare variable and a colon, which zsh reads as a modifier, a file restored from the index where HEAD was meant (git checkout or git restore with no commit named), a backtick outside single quotes, which runs its text as a command, an assignment to the variable path, which zsh ties to PATH, a read of a machine's NuGet or npm configuration | `.claude/hooks/refuse-known-traps.mjs`, held by `WhenClaudeRunsAHook` |
 | A commit the landing script did not make, where `scripts/land.sh` stands | the pre-commit hook `scripts/install-git-hooks.sh` installs |
 | An untyped public door; a door handed `dynamic` as a type argument, a plan opened over `object`, or a call bound at run time by a `dynamic` argument; a slice that uses a later row; a namespace off its folder; an open public class; a table off its project | `ALIS009`, `ALIS044`, `ALIS010`, `ALIS011`, `ALIS012`, `ALIS013` |
 | A project that holds folders, or a shipped package, built without its slice table; a friend assembly, an internal opened to a test or to a consumer | `WhenAProjectHoldsFolders`, `WhenAPackageShips`, `WhenAnInternalIsExposed` |
@@ -127,13 +127,12 @@ prose alone is a gap to close; a guard for a defect nobody met is not built.
 | C# off the formatter; a private member nothing uses or reads; an unread parameter | `dotnet format --verify-no-changes` and the build, in `scripts/check.sh` |
 | A package off its lock, a tool off its pin, a package with a known vulnerability | the locked restore, `scripts/doctor.sh` and both audits, npm's past the advisories the owner excuses (`WhenThePackagesAreAudited`) |
 | A browser run that ran other than the spec selected, retried a test, ran one over the measured budget or left a server alive | `scripts/playwright.sh`, held by `WhenAPlaywrightRunStarts` and `WhenAPlaywrightRunEnds` |
-| A raw `dotnet test` of a Playwright project or the solution; `git stash`; a listing of user secrets; a commit on `main` | the deny rules of `.claude/settings.json`; the pre-commit hook `scripts/install-git-hooks.sh` installs |
+| A raw `dotnet test` of a Playwright project or the solution; `git stash`; a listing of user secrets or a read of a machine's NuGet or npm configuration; a commit on `main` | the deny rules of `.claude/settings.json`; the pre-commit hook `scripts/install-git-hooks.sh` installs |
 
 Kept by the loop, with no tool: a new direction without the owner's yes; a gap worked around by an invented member,
 syntax or runtime behavior, where the gap is raised with its use case and a member's real shape is read from the
 installed package; a patch where the symptom shows; a meaning decided by analogy, where no real case and no matrix of
-`spec/Reference/` raises it; a gate, coverage map, checklist or proof artifact outside `spec/`; reading a file that
-holds a credential, a machine's NuGet or npm configuration among them.
+`spec/Reference/` raises it; a gate, coverage map, checklist or proof artifact outside `spec/`.
 
 ## Confidence
 

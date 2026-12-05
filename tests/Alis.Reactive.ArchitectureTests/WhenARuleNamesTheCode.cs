@@ -39,6 +39,10 @@ public class WhenARuleNamesTheCode
     private static readonly Regex EnvironmentAssignment = new(@"^([A-Z][A-Z0-9_]*)=", RegexOptions.Compiled);
     private static readonly Regex Heading = new(@"^#{1,6}\s+(.+?)\s*#*\s*$", RegexOptions.Compiled);
     private static readonly Regex Identifier = new(@"^[A-Za-z_]\w*$", RegexOptions.Compiled);
+    private static readonly Regex SectionInProse = new(@"[\w./-]+\.md(?:'s section(?!s? \d)| section(?!s? \d)|, [A-Z][A-Za-z -]*\))", RegexOptions.Compiled);
+    private static readonly Regex SofterWord = new(
+        @"\b(?:lead|agent|builder|designer|writer|fork|reviewer|Codex)'s (?<word>slips?|oversights?|missteps?)\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex QuotedText = new(@"""[^""]*""|`[^`]*`", RegexOptions.Compiled);
 
     private static readonly Lazy<IReadOnlyList<RuleFile>> Rules = new(ReadRules);
     private static readonly Lazy<(HashSet<string> Files, HashSet<string> Folders)> Tree = new(ReadTree);
@@ -73,6 +77,43 @@ public class WhenARuleNamesTheCode
     [Test]
     public void every_option_a_rule_passes_to_a_script_is_one_the_script_reads()
         => AssertNone(Findings.Value.Options, "A rule passes an option or names an npm script the repo does not have:");
+
+    [Test]
+    public void every_section_a_rule_cites_is_cited_by_its_anchor()
+        => AssertNone(Findings.Value.Sections, "A rule cites a section of a file in prose, which no guard reads, so it goes stale unseen. Cite it by its anchor, as `CLAUDE.md#spec-first`, whose heading this guard checks:");
+
+    [Test]
+    public void every_mistake_a_rule_names_is_called_a_mistake()
+        => AssertNone(Findings.Value.Words, "A rule calls a mistake by a softer word. Call it a mistake (the owner, 2026-11-13):");
+
+    [RefusedCase]
+    public void a_section_cited_in_prose_is_refused_at_its_line()
+        => Assert.That(
+            AuditOf(Rule("CASE.md", "Read root CLAUDE.md's section on forks.", "Read the CLAUDE.md section on forks.", "Fork it (root `CLAUDE.md`, Rules)."), NotInTheRepo).Sections,
+            Is.EqualTo(new[]
+            {
+                "CASE.md:1: \"CLAUDE.md's section\" cites a section in prose",
+                "CASE.md:2: \"CLAUDE.md section\" cites a section in prose",
+                "CASE.md:3: \"CLAUDE.md, Rules)\" cites a section in prose",
+            }));
+
+    [AcceptedCase]
+    public void a_section_cited_by_its_anchor_or_its_number_is_accepted()
+        => Assert.That(
+            AuditOf(Rule("CASE.md", "Read root `CLAUDE.md#spec-first`.", "Read `spec/REWRITE.md` section 2.6 and `spec/REWRITE.md`'s sections 1 and 4."), NotInTheRepo).Sections,
+            Is.Empty);
+
+    [RefusedCase]
+    public void a_softer_word_for_a_mistake_is_refused_at_its_line()
+        => Assert.That(
+            AuditOf(Rule("CASE.md", "Run `scripts/playwright.sh`.", "A plant restored by mv proves nothing (the lead's slip, 2026-11-11)."), NotInTheRepo).Words,
+            Is.EqualTo(new[] { "CASE.md:2: \"slip\" calls a mistake a softer word" }));
+
+    [AcceptedCase]
+    public void a_mistake_called_a_mistake_and_a_slip_of_the_domain_are_accepted()
+        => Assert.That(
+            AuditOf(Rule("CASE.md", "Run `scripts/playwright.sh`.", "A plant restored by mv proves nothing (the lead's mistake, 2026-11-11); the word slip is a page.", "The owner: \"the lead's slip\"."), NotInTheRepo).Words,
+            Is.Empty);
 
     [Test]
     public void every_listed_exception_is_cited_and_needed()
@@ -209,7 +250,8 @@ public class WhenARuleNamesTheCode
                 "```csharp illustration", "public int NoSuchMember => 0;", "```"),
             listed);
 
-        Assert.That(audit.Unread.Concat(audit.Paths).Concat(audit.Scopes).Concat(audit.Names).Concat(audit.Texts).Concat(audit.Members).Concat(audit.Options), Is.Empty);
+        Assert.That(audit.Unread.Concat(audit.Paths).Concat(audit.Scopes).Concat(audit.Names).Concat(audit.Texts).Concat(audit.Members).Concat(audit.Options)
+            .Concat(audit.Sections).Concat(audit.Words), Is.Empty);
         Assert.That(ListProblems(audit, listed, []), Is.Empty);
     }
 
@@ -230,13 +272,13 @@ public class WhenARuleNamesTheCode
     private sealed record QuotedMember(string At, string Text);
 
     private sealed record RuleFile(string Path, string Folder, IReadOnlyList<string> Globs, IReadOnlyList<Citation> Citations,
-        IReadOnlyList<QuotedMember> QuotedMembers, IReadOnlyList<string> UnreadFences);
+        IReadOnlyList<QuotedMember> QuotedMembers, IReadOnlyList<string> UnreadFences, IReadOnlyList<string> SectionsInProse, IReadOnlyList<string> SofterWords);
 
     private sealed record CodeIndex(HashSet<string> Names, Dictionary<string, HashSet<string>> Members, string Source);
 
     private sealed class Audit(IReadOnlyList<string> notInTheRepo)
     {
-        public readonly List<string> Unread = [], Paths = [], Scopes = [], Names = [], Texts = [], Members = [], Options = [];
+        public readonly List<string> Unread = [], Paths = [], Scopes = [], Names = [], Texts = [], Members = [], Options = [], Sections = [], Words = [];
         public readonly HashSet<string> Listed = new(StringComparer.Ordinal);
 
         public bool IsListed(string cited)
@@ -262,6 +304,8 @@ public class WhenARuleNamesTheCode
         var citations = new List<Citation>();
         var quoted = new List<QuotedMember>();
         var unread = new List<string>();
+        var sections = new List<string>();
+        var softer = new List<string>();
         var prose = new string[lines.Length];
         var body = 0;
         if (lines.Length > 0 && lines[0] == "---")
@@ -291,6 +335,13 @@ public class WhenARuleNamesTheCode
             else if (fence == "csharp") quoted.Add(new QuotedMember(at, line.Trim()));
         }
 
+        for (var index = 0; index < prose.Length; index++)
+        {
+            var at = $"{path}:{index + 1}";
+            sections.AddRange(SectionInProse.Matches(prose[index].Replace("`", "", StringComparison.Ordinal)).Select(cite => $"{at}: \"{cite.Value}\" cites a section in prose"));
+            softer.AddRange(SofterWord.Matches(QuotedText.Replace(prose[index], "")).Select(word => $"{at}: \"{word.Groups["word"].Value}\" calls a mistake a softer word"));
+        }
+
         var text = string.Join('\n', prose);
         foreach (Match span in Span.Matches(text))
         {
@@ -300,7 +351,7 @@ public class WhenARuleNamesTheCode
 
         if (citations.Count == 0 && quoted.Count == 0) unread.Add($"{path}: no code span or block was found in it");
         var folder = path.StartsWith(".claude/", StringComparison.Ordinal) ? "" : (Path.GetDirectoryName(path) ?? "").Replace('\\', '/');
-        return new RuleFile(path, folder, globs, citations, quoted, unread);
+        return new RuleFile(path, folder, globs, citations, quoted, unread, sections, softer);
     }
 
     private static (HashSet<string> Files, HashSet<string> Folders) ReadTree()
@@ -416,6 +467,8 @@ public class WhenARuleNamesTheCode
         foreach (var rule in rules)
         {
             audit.Unread.AddRange(rule.UnreadFences);
+            audit.Sections.AddRange(rule.SectionsInProse);
+            audit.Words.AddRange(rule.SofterWords);
             foreach (var glob in rule.Globs.Where(glob => !MatchesATrackedFile(glob)))
                 audit.Scopes.Add($"{rule.Path}: \"{glob}\" matches no tracked file");
             foreach (var citation in rule.Citations) Check(citation, rule.Folder, audit);

@@ -55,8 +55,10 @@ def always(item):
 @guard("note-lacks-a-part")
 def note_lacks_a_part(note):
     parts = note["parts"]
-    lacks = len(parts) < 5 or any(not text or text == "?" for text in parts[1:4])
-    return lacks, "it names no kind, home or follow-up" if lacks else ""
+    if len(parts) < 5 or any(not text or text == "?" for text in parts[1:4]):
+        return True, "it names no kind, home or follow-up"
+    kinds = [row[0] for row in table("The kinds of note")]
+    return parts[1] not in kinds, f"its kind {parts[1]} is none of {', '.join(kinds)}" if parts[1] not in kinds else ""
 
 
 @guard("note-follow-up-landed")
@@ -95,7 +97,8 @@ def verdict_drop(unit):
 
 @guard("verdict-back")
 def verdict_back(unit):
-    return unit["verdict"].startswith("verdict: back"), unit["verdict"]
+    unruled = unit["files"]["reply.md"] and not unit["verdict"] and re.search(r"[\w./-]+\.[A-Za-z]+:\d+", unit["reply"]) is None
+    return unit["verdict"].startswith("verdict: back") or unruled, "reply.md opens with no rule line by file and line" if unruled else unit["verdict"]
 
 
 @guard("reply-unread")
@@ -198,7 +201,9 @@ def ci_running(ci):
 
 @guard("file-over-its-limit")
 def file_over_its_limit(file):
-    return file["lines"] > file["limit"], f"holds {file['lines']} lines, its limit {file['limit']}"
+    over = [f"holds {file['lines']} lines, its limit {file['limit']}"] if file["lines"] > file["limit"] else []
+    over += [f"holds {file['kinds']} kinds, ten at most"] if file["kinds"] > 10 else []
+    return bool(over), "; ".join(over)
 
 
 @guard("ten-units-since-a-change")
@@ -251,7 +256,9 @@ def units():
             verdict = ""
             if files["read.md"]:
                 verdict = next((line for line in (folder / "read.md").read_text().splitlines() if line.startswith("verdict: ")), "")
+            reply = (folder / "reply.md").read_text().splitlines() if files["reply.md"] else []
             found.append({"tree": tree, "worktree": os.path.relpath(tree, root), "name": folder.name, "files": files, "equal": equal, "verdict": verdict,
+                          "reply": next((line for line in reply if line.strip()), ""),
                           "brief": (folder / "brief.md").read_text() if files["brief.md"] else "",
                           "base": git("rev-parse", "--short=9", "HEAD", cwd=tree),
                           "title": (folder / "message.txt").read_text().splitlines()[0] if files["message.txt"] else ""})
@@ -304,9 +311,11 @@ for line in (block.group(1).splitlines() if block else []):
         note = {"parts": [text.strip() for text in line[2:].split(" | ")], "landed": landed}
         row, why = state_of("note", note)
         show(row, line[2:110], why, note, seen)
-for unit in built_units:
-    row, why = state_of("unit", unit)
-    show(row, f"{unit['worktree']} {unit['name']}", why, unit, seen)
+states = [(unit, *state_of("unit", unit)) for unit in built_units]
+print(f"unit: landed: {sum(1 for _, row, _ in states if row[0] == 'unit: landed')}")
+for unit, row, why in states:
+    if row[0] != "unit: landed":
+        show(row, f"{unit['worktree']} {unit['name']}", why, unit, seen)
 branch = git("branch", "--show-current") or "detached HEAD"
 lane = lane_at(git("rev-parse", "-q", "--verify", f"refs/remotes/origin/{branch}"))
 head = lane["head"]
@@ -319,7 +328,9 @@ show(row, f"at {lane['remote']}", why, ci, seen)
 for name, _, limit in table("The files a reader is given"):
     path = Path(name.strip("`"))
     if path.is_file():
-        file = {"lines": len(path.read_text().splitlines()), "limit": int(limit)}
+        text = path.read_text().splitlines()
+        kinds = sum(1 for line in text if line.startswith("| ") and line != "| Kind | What stops it |") if path.as_posix() == "spec/MISTAKES.md" else 0
+        file = {"lines": len(text), "limit": int(limit), "kinds": kinds}
         if GUARDS["file-over-its-limit"](file)[0]:
             row, why = state_of("file", file)
             show(row, path.as_posix(), why, file, seen)

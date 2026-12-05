@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Microsoft.Extensions.FileSystemGlobbing;
 using NUnit.Framework;
 
 namespace Alis.Reactive.ArchitectureTests;
@@ -9,6 +10,8 @@ namespace Alis.Reactive.ArchitectureTests;
 public class WhenClaudeRunsAHook
 {
     private static readonly Regex ProjectPath = new(@"\$CLAUDE_PROJECT_DIR/([^""\s]+)", RegexOptions.Compiled);
+    private static readonly Regex ReadRule = new(@"^Read\((?<pattern>.+)\)$", RegexOptions.Compiled);
+    private static readonly string Home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
     private const string ContractFolder = "Alis.Reactive.Assets/runtime/Schema/";
     private static readonly string[] GeneratedContract = [ContractFolder + "plan.ts", ContractFolder + "plan.schema.json"];
     private static readonly string[] OneFactFromTheContract =
@@ -38,6 +41,11 @@ public class WhenClaudeRunsAHook
         "git -C ../core-leads grep foo -n -- spec",
         "GIT_INDEX_FILE=obj/rules.index scripts/check.sh --no-spec",
         "export GIT_INDEX_FILE=\"$PWD/obj/rules.index\"; python3 spec/tools/check.py",
+        "path=/usr/local/bin; ls",
+        "for path in $(git ls-files); do wc -l \"$path\"; done",
+        "git ls-files | while IFS= read -r path; do echo \"$path\"; done",
+        "cat ~/.nuget/NuGet/NuGet.Config",
+        "grep -n token \"$HOME/.npmrc\"",
     ];
 
     private static readonly string[] OneFactFromACommandThisMachineGetsWrong =
@@ -68,7 +76,16 @@ public class WhenClaudeRunsAHook
         "git grep -n \"a -b\" -- spec",
         "GIT_INDEX_FILE=obj/rules.index git add -N tests/X.cs",
         "scripts/check.sh --no-spec",
+        "for file in $(git ls-files); do wc -l \"$file\"; done",
+        "file_path=x; git log --format=%H -- src/path=odd",
+        "echo \"we read the path\"; echo 'path=x'",
+        "ls ~/.nuget/packages/fluentvalidation/12.1.1",
+        "cat nuget.config",
     ];
+
+    private static readonly string[] AMachinesConfiguration = [".nuget/NuGet/NuGet.Config", ".config/NuGet/NuGet.Config", ".npmrc"];
+    private static readonly string[] OneFactFromAMachinesConfiguration =
+        [".nuget/packages/fluentvalidation/12.1.1/fluentvalidation.nuspec", ".config/git/config", ".npm/_logs/debug.log"];
 
     [Test]
     public void every_file_a_hook_command_runs_is_in_the_repo()
@@ -128,6 +145,22 @@ public class WhenClaudeRunsAHook
         Assert.That(refused, Is.Empty, "A hook refused a command this machine runs as written:\n" + string.Join("\n", refused));
     }
 
+    [RefusedCase]
+    public void a_read_of_a_machines_nuget_or_npm_configuration_is_denied()
+    {
+        var allowed = AMachinesConfiguration.Where(file => !ReadIsDenied(Path.Combine(Home, file))).ToList();
+
+        Assert.That(allowed, Is.Empty, "No deny rule of .claude/settings.json refuses a read of a machine's NuGet or npm configuration:\n" + string.Join("\n", allowed));
+    }
+
+    [AcceptedCase]
+    public void a_read_beside_a_machines_configuration_is_allowed()
+    {
+        var denied = OneFactFromAMachinesConfiguration.Where(file => ReadIsDenied(Path.Combine(Home, file))).ToList();
+
+        Assert.That(denied, Is.Empty, "A deny rule of .claude/settings.json refused a read beside a machine's configuration:\n" + string.Join("\n", denied));
+    }
+
     [Test]
     public void the_generated_plan_contract_is_tracked_where_a_hook_refuses_an_edit()
         => Assert.That(
@@ -148,6 +181,25 @@ public class WhenClaudeRunsAHook
     private static List<string> ContractFilesNotTracked(IReadOnlyList<string> tracked) => GeneratedContract.Except(tracked).ToList();
 
     private static string TheRepositorysSettings() => File.ReadAllText(Path.Combine(Repository.Root, ".claude/settings.json"));
+
+    private static bool ReadIsDenied(string file)
+    {
+        using var settings = JsonDocument.Parse(TheRepositorysSettings());
+        return settings.RootElement.GetProperty("permissions").GetProperty("deny").EnumerateArray()
+            .Select(rule => ReadRule.Match(rule.GetString() ?? ""))
+            .Where(rule => rule.Success)
+            .Any(rule => Covers(rule.Groups["pattern"].Value, file));
+    }
+
+    private static bool Covers(string pattern, string file)
+    {
+        var (root, glob) = pattern.StartsWith("~/", StringComparison.Ordinal) ? (Home, pattern[2..])
+            : pattern.StartsWith("//", StringComparison.Ordinal) ? ("/", pattern[2..])
+            : (Repository.Root, pattern.TrimStart('/'));
+        var matcher = new Matcher(StringComparison.Ordinal);
+        matcher.AddInclude(glob);
+        return matcher.Match(root, [file]).HasMatches;
+    }
 
     private static string SettingsRunning(string file)
         => JsonSerializer.Serialize(new

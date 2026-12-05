@@ -15,6 +15,8 @@ process.stdin.on("end", () => {
     readsAModifierAfterABareName,
     restoresAFileFromTheIndex,
     substitutesABacktickedText,
+    assignsTheVariablePath,
+    readsAMachinesCredentials,
   ]
     .map((trap) => trap(command))
     .find((reason) => reason !== undefined);
@@ -175,6 +177,24 @@ function restoresAFileFromTheIndex(command) {
 function substitutesABacktickedText(command) {
   return outsideHeredocsAndSingleQuotes(command).replace(/\\`/g, "").includes("`")
     ? "A backtick outside single quotes runs the text it holds as a command. Write $(...) for a substitution, and put Markdown with backticks in single quotes or a file (CLAUDE.md, What is forbidden)."
+    : undefined;
+}
+
+function assignsTheVariablePath(command) {
+  const shell = outsideHeredocsAndSingleQuotes(command);
+  const start = String.raw`(^|[;&|(]\s*|\n\s*|\b(do|then|else|while|until)\s+)`;
+  const assigns =
+    new RegExp(start + String.raw`((export|local|typeset|declare|readonly)\s+)?path=`).test(shell) ||
+    new RegExp(start + String.raw`for\s+path\s+in(\s|$)`).test(shell) ||
+    new RegExp(start + String.raw`(IFS=\S*\s+)?read(\s+-[A-Za-z]+)*(\s+[A-Za-z_][A-Za-z0-9_]*)*\s+path(\s|;|$)`).test(shell);
+  return assigns
+    ? "zsh ties the variable path to PATH: an assignment to path, a loop over it or a read into it leaves the shell finding no command. Name the variable file or entry (CLAUDE.md, What is forbidden)."
+    : undefined;
+}
+
+function readsAMachinesCredentials(command) {
+  return /(~|\$\{?HOME\}?|\/Users\/[^/\s'"]+)\/(\.nuget\/NuGet\/|\.config\/NuGet\/|\.npmrc([^A-Za-z0-9_-]|$))/.test(command)
+    ? "A machine's NuGet and npm configuration hold clear-text tokens, and an agent read one into its transcript on 2026-11-11 (spec/NOTES.md). Read the repository's nuget.config instead (CLAUDE.md, What is forbidden)."
     : undefined;
 }
 

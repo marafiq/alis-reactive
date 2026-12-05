@@ -7,6 +7,8 @@ T=scripts
 mkdir -p "$W" || exit 1
 R=tests/Alis.Reactive.Conformance.PlaywrightTests/TestResults
 test "$(git branch --show-current)" != main || { echo "[land] main is refused"; exit 1; }
+removed="$(git diff --cached --numstat --no-renames -- spec/NOTES.md | cut -f2)"
+test "${removed:-0}" = 0 || { echo "[land] spec/NOTES.md is append-only: the staged change removes $removed of its lines"; exit 1; }
 test -f "$msg" || { echo "[land] no message at $msg"; exit 1; }
 test -n "$(git diff --cached --name-only)" || { echo "[land] nothing staged"; exit 1; }
 other="$(git diff --cached --name-only --no-renames | grep -v -E '\.md$' | head -1)"
