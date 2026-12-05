@@ -39,6 +39,29 @@ Future agents on this Mac can read the full record behind every line here.
   `~/.claude/projects/-Users-muhammadadnanrafiq-Documents-Code-alis-reactive-framework-1-0-Alis-Reactive/memory/feedback-fallback-is-a-code-smell.md`.
 - **Cleared each night:** the CI logs and test results the lead downloaded, and one reviewer's notes, under
   `/private/tmp/claude-501/s/479419546655/scratchpad/`.
+- **The text ablation of 2026-12-05:** session `819f87d3-e17e-4471-b63d-dd4b1e045242`; its record is the lane's
+  `.work/ablation/` on this Mac: `preregistration.md`, each run's transcript, patch and result under `runs/`, the
+  blinded judge's answer `judge-out.json`, its key `runs-key.json` and `scores.json`. Three conditions at 3fdf64571:
+  A, the tree whole; B, A without `.claude/skills`, `.claude/agents`, `HANDOFF.md`, the 30 decisions files and the
+  resume hook; C, B without `.claude/rules`, `spec/MISTAKES.md`, the 21 project CLAUDE.md files and root CLAUDE.md's
+  table of what is forbidden. Two tasks, fix 6 and fix 1 of the table below, three fresh `claude -p` runs a condition a
+  task, scored 0 to 10: hidden test 4, tsc and eslint 2, scope 1, spec line 1, a Codex judge on the rules 0 to 2.
+
+  | Condition | Fix 6, three runs | Fix 1, three runs | Median |
+  |---|---|---|---|
+  | A | 8, 8, 8 | 4, 3, 4 | 6 |
+  | B | 8, 8, 8 | 4, 4, 4 | 6 |
+  | C | 8, 8, 8 | 4, 4, 4 | 6 |
+
+  Every fix 6 run passed its hidden test, changed a file outside `runtime/RequestsAndResponses` and wrote no browser
+  test (the judge, against CLAUDE.md's line on Playwright proof). Every fix 1 run failed its hidden test: a member EJ2
+  declares `private` or `protected` keeps its door. A beat B by 0 and B beat C by 0, under the 2 points the rule asks,
+  so the rule sends the text A holds beyond B, and B beyond C, out. What the runs opened: the onboard-component skill in
+  3 of A's 6 runs, 4 of the 30 decisions files, `spec/MISTAKES.md` in 10 of 12 runs of A and B, a project CLAUDE.md in
+  12, a rule file in 4, and `.claude/agents` and `HANDOFF.md` in none. No run read the lane, another run's tree or a
+  ref other than HEAD; each run had the owner's auto-memory index in its context, since a worktree of this repository
+  maps to it, so all three conditions shared it, and two runs read memory files. The hidden tests separated no
+  condition, and no task delegated, resumed or onboarded a component, the uses the skills, agents and handoff serve.
 
 ## Verdicts
 
