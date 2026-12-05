@@ -11243,6 +11243,24 @@
     },
     {
       "feature": "M8.F3",
+      "for": "X16.4",
+      "index": 1,
+      "screen": "round",
+      "hosts": [
+        "net10",
+        "net48"
+      ],
+      "parts": [
+        "doses",
+        "roundEndpoint",
+        "doseInputs"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M8.F3",
       "for": "X16.6",
       "index": 0,
       "screen": "admission",
@@ -20027,6 +20045,23 @@
       "feature": "M8.F3",
       "for": "X16.47",
       "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "inputs",
+        "intakeEndpoint",
+        "intakeValidator"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M8.F3",
+      "for": "X16.47",
+      "index": 1,
       "screen": "admission",
       "hosts": [
         "net10"

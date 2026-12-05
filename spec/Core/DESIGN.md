@@ -1877,10 +1877,12 @@ Terms used throughout:
   and its C# name. The browser sends the C# name of the row whose form it holds. A held form no row lists stops the
   request, naming the member; a combination of an enum `[Flags]` does not mark is among them (X9.19). Two
   values written in one form the browser cannot tell apart (`probe:core-json-enum-held-alike`), and a value written as
-  anything but a JSON text, number or boolean, are refused where the view renders. In a JSON body an enum is the form
-  its endpoint binds: on net10 the request member's System.Text.Json form under MVC's `JsonOptions`
-  (`probe:core-frombody-enum-forms`), on net48 its C# name, since MVC 5 binds a JSON body through its model binder
-  (`probe:mvc5-json-binds-through-binder`); C# writes the rows from the held form to it, with the JSON body's door.
+  anything but a JSON text, number or boolean, are refused where the view renders: where a source or an input holds
+  the enum, and, input or no input, where a view writes a browser check whose model holds the enum as a member
+  (D16.7). In a JSON body an enum is the form its endpoint binds: on net10 the request member's System.Text.Json
+  form under MVC's `JsonOptions` (`probe:core-frombody-enum-forms`), on net48 its C# name, since MVC 5 binds a JSON
+  body through its model binder (`probe:mvc5-json-binds-through-binder`); C# writes the rows from the held form to
+  it, with the JSON body's door.
   An enum input is sent by the rows C# writes into its binding's `sent` from the live form its conversion reads into
   (N3.3): its C# name in a query or form data (X9.36), the form its endpoint binds in a JSON body (X9.38). A text the
   input holds that no row of its conversion lists reads the member's start (D3.6), so a check fails it with the binder's

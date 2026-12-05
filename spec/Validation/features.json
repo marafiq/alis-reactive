@@ -1464,6 +1464,14 @@
           "defect": "The text reads nothing and is left out of the body, so the browser checks the start, 0, and shows \"'Count' must be greater than '0'.\", or sends and the endpoint saves 0."
         },
         {
+          "for": "X16.4",
+          "page": "A restock page whose form holds an Item input and a Count input bound to an int, under a validator whose one rule is RuleFor(r => r.Item).NotEmpty(), so no rule names Count; Save posts the form, the endpoint checks it with the validator and answers the item and the count it saved, and the page writes the answer into saved.",
+          "gesture": "Type Gloves in Item and 12a in Count and click Save.",
+          "outcome": "\"The value '12a' is not valid for Count.\" shows beside Count, saved stays empty, and no request reaches the endpoint.",
+          "opposite": "Typing Gloves in Item and 12 in Count and clicking Save shows Gloves: 12 in saved with no message.",
+          "defect": "Only a member a rule names is checked for a text its type cannot hold, so 12a reads nothing, is left out of the body, and the endpoint saves the start: saved reads Gloves: 0."
+        },
+        {
           "for": "X16.6",
           "page": "An intake page whose intake container holds a Name input, with Save intake sending the container and Mark arrived sending no container and setting Status to Arrived; the model starts Name at Unnamed; the validator holds RuleFor(i => i.Status).NotEmpty() and RuleFor(i => i.Name).MinimumLength(2).WithMessage(\"Write the resident's full name.\"); the page writes the endpoint's answer, the name and the status, comma separated, into status.",
           "gesture": "Type A in Name and click Mark arrived.",
@@ -1478,6 +1486,14 @@
           "outcome": "\"The value 'agency' is not valid for Cover.\" shows beside Cover and in the form's summary, and saved-cover stays empty.",
           "opposite": "Choosing Two carers and clicking Save cover shows Ada: TwoCarers in saved-cover and no message.",
           "defect": "No check names an enum its live form writes as text, so the start is checked and sent, and saved-cover reads Ada: OneCarer."
+        },
+        {
+          "for": "X16.47",
+          "page": "A cover change page whose form holds a Resident input and a Cover drop-down over the night cover's rows, Agency cover among them, which no value of the enum names, under a validator whose one rule is RuleFor(s => s.Resident).NotEmpty(), so no rule names Cover; Change cover posts the form and the page writes the endpoint's answer, the resident and the cover, into saved-cover.",
+          "gesture": "Type Ada in Resident, choose Agency cover in Cover and click Change cover.",
+          "outcome": "\"The value 'agency' is not valid for Cover.\" shows beside Cover and in the form's summary, saved-cover stays empty, and no request reaches the endpoint.",
+          "opposite": "Typing Ada in Resident, choosing Two carers and clicking Change cover shows Ada: TwoCarers in saved-cover and no message.",
+          "defect": "Only an enum a rule names is checked for a text no value names, so agency reads nothing, is left out of the body, and the endpoint saves the start: saved-cover reads Ada: OneCarer."
         }
       ],
       "verdicts": [

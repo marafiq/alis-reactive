@@ -4,6 +4,7 @@ public static partial class CarePages
 {
     public const string NightCover = Admission + "night-cover";
     public const string QuickCover = Admission + "quick-cover";
+    public const string CoverChange = Admission + "cover-change";
     public const string ShiftHandover = Admission + "shift-handover";
     public const string CareReview = Admission + "care-review";
     public const string VisitPlan = Admission + "visit-plan";

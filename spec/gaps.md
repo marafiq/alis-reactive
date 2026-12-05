@@ -48,3 +48,14 @@ leaves this file with the unit that closes it, or with the owner's decision that
    the page 336 ms and 228 ms of the 704. M9.X265 failed there, "Timeout 740ms exceeded" at that click, in two of the
    local full runs of 2026-12-03 and in CI's hosts job at a1963567a, and M9.X120 once at a click. It closes with the
    waits measured again over the tests a run holds now (`scripts/playwright.sh --measure`).
+
+## Validation
+
+9. **A text a list's one-value item cannot hold shows no message.** A browser check names a bound scalar for each
+   one-value member whose shape is not text, a rule or none (D16.7, fix 4 of `spec/HIGHEST-PRIORITY.md`), and none
+   for an item of a list of one-value items. On LeastDoseRound, "12a" typed in Amounts[0], an item of a `List<int>`,
+   is dropped with no message: the registration's walk names no scalar there, and no browser test reads it. A
+   `BoundScalar`'s message is fixed text before and after the typed text, and the validator names the item
+   "Amounts[0]", so a message per index is a new production, the owner's call. The two choices: a scalar whose
+   message carries the item's index, or one message that names the list. It closes with each host's binder message
+   for Amounts[0]=12a probed first (the recommendation), then the owner's choice built and proved.

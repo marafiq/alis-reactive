@@ -117,7 +117,6 @@ internal abstract class ValidationRule<T>(IReadOnlyList<string> sets)
 
     internal IReadOnlyList<RuleGroup> BrowserGroups(BrowserScope<T> scope)
     {
-        NameScalars(scope);
         var decidedOnTheServer = Guards.Any(guard => guard.DecidedOnTheServer);
         if (!scope.Selects(Sets, this is IncludeRule<T>) || decidedOnTheServer) return [];
         var rules = BrowserRules(scope);
@@ -128,10 +127,6 @@ internal abstract class ValidationRule<T>(IReadOnlyList<string> sets)
     protected virtual bool Refused(ValidationContext<T> context) => false;
     protected abstract Task Check(ValidationContext<T> context);
     private protected abstract bool HoldsARule(ValidationRun run);
-
-    private protected virtual void NameScalars(BrowserScope<T> scope)
-    {
-    }
 
     private protected abstract IReadOnlyList<RuleGroup> BrowserRules(BrowserScope<T> scope);
 }
@@ -235,11 +230,6 @@ internal sealed class MemberRule<T, TValue> : ValidationRule<T>, IRuleBuilderOpt
     protected override bool Refused(ValidationContext<T> context) => context.Run.Refused(context.Prefix + _path);
 
     private protected override bool HoldsARule(ValidationRun run) => _parts.Any(part => part.RunsARule(run)) || _dependents.Any(dependent => dependent.RunsARule(run));
-
-    private protected override void NameScalars(BrowserScope<T> scope)
-    {
-        if (!_each) scope.NameScalar<TValue>(_member, _path);
-    }
 
     private protected override IReadOnlyList<RuleGroup> BrowserRules(BrowserScope<T> scope)
     {

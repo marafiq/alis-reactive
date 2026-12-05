@@ -6,7 +6,6 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text.Json;
 using Alis.Reactive.ArrayLambdas;
-using Alis.Reactive.InputsAndIds;
 using Alis.Reactive.PathsAndWire;
 using Alis.Reactive.Schema;
 using Alis.Reactive.TypeKnowledge;
@@ -38,37 +37,16 @@ internal static class BrowserTerms
     internal static PlanExpression Matches(PlanExpression value, string pattern) => new OpExpression(Operator.Matches, [value, Literals.Text(pattern)]);
 }
 
-internal sealed class BrowserScalars(AppJson json)
-{
-    private const string Before = "The value '";
-    private readonly List<BoundScalar> _named = [];
-    private readonly HashSet<string> _paths = new(StringComparer.Ordinal);
-
-    internal IReadOnlyList<BoundScalar> Named => _named;
-
-    internal void Name<TValue>(IReadOnlyList<RegistrationStep> path, string clrPath)
-    {
-        var contract = json.LiveForm.GetTypeInfo(typeof(TValue));
-        if (contract.Kind != System.Text.Json.Serialization.Metadata.JsonTypeInfoKind.None || !_paths.Add(clrPath)) return;
-        var shape = InputShapes.Of(contract, JsonSerializer.SerializeToElement(default(TValue), contract), clrPath, json);
-        if (shape is StringShape) return;
-        var member = clrPath.Substring(clrPath.LastIndexOf('.') + 1);
-        _named.Add(new BoundScalar(path, shape, Before, "' is not valid for " + member + "."));
-    }
-}
-
 internal sealed class BrowserScope<T>
 {
     private readonly ValidationRun _selection;
 
-    internal BrowserScope(ValidationRun selection, AppJson json, HeldForm form, BrowserScalars scalars, CarriedMembers carried, IReadOnlyList<RegistrationStep> path, MemberPath holder, string prefix, bool each, Func<T> start)
+    internal BrowserScope(ValidationRun selection, AppJson json, HeldForm form, CarriedMembers carried, MemberPath holder, string prefix, bool each, Func<T> start)
     {
         _selection = selection;
         Json = json;
         Form = form;
-        Scalars = scalars;
         Carried = carried;
-        Path = path;
         Holder = holder;
         Prefix = prefix;
         Each = each;
@@ -77,9 +55,7 @@ internal sealed class BrowserScope<T>
 
     internal AppJson Json { get; }
     internal HeldForm Form { get; }
-    internal BrowserScalars Scalars { get; }
     internal CarriedMembers Carried { get; }
-    internal IReadOnlyList<RegistrationStep> Path { get; }
     internal MemberPath Holder { get; }
     internal string Prefix { get; }
     internal bool Each { get; }
@@ -95,30 +71,11 @@ internal sealed class BrowserScope<T>
         return new FnExpression(conditions[0].Read.Params, body);
     }
 
-    internal void NameScalar<TValue>(LambdaExpression member, string path)
-    {
-        if (BodyPathOf(member, Json) is { } body) Scalars.Name<TValue>([.. Path, .. body], Prefix + path);
-    }
-
-    private static IReadOnlyList<PathStep>? BodyPathOf(LambdaExpression member, AppJson json)
-    {
-        var read = member.Body;
-        while (read is UnaryExpression { NodeType: ExpressionType.Convert } conversion) read = conversion.Operand;
-        try
-        {
-            return MemberPath.TryOf(read, member.Parameters[0], member, json.App, out var members) ? members.BodyPath : null;
-        }
-        catch (InvalidOperationException)
-        {
-            return null;
-        }
-    }
-
     internal BrowserMember<T, TValue> Member<TValue>(LambdaExpression member, string path, bool each, bool stops, string displayName, Func<TValue> start)
         => new(this, member, path, each, stops, displayName, start);
 
-    internal BrowserScope<TChild> Child<TChild>(IReadOnlyList<RegistrationStep> path, MemberPath holder, string prefix, bool each, Func<TChild> start)
-        => new(_selection, Json, Form, Scalars, Carried, path, holder, prefix, each, start);
+    internal BrowserScope<TChild> Child<TChild>(MemberPath holder, string prefix, bool each, Func<TChild> start)
+        => new(_selection, Json, Form, Carried, holder, prefix, each, start);
 
     private static PlanExpression Term((FnExpression Read, bool Negated) condition)
         => condition.Negated ? new OpExpression(Operator.Not, [condition.Read.Body]) : condition.Read.Body;
@@ -320,7 +277,7 @@ internal sealed class BrowserMember<T, TValue>
         var members = carried is null ? ItsMemberPath() : null;
         var path = members is null ? Each(carried!) : FieldPath(members);
         var holder = members is null ? _scope.Holder : _scope.Holder.Then(members);
-        var scope = _scope.Child([.. _scope.Path, .. path], holder, _scope.Prefix + _path + ".", _each || _scope.Each, ChildStart);
+        var scope = _scope.Child(holder, _scope.Prefix + _path + ".", _each || _scope.Each, ChildStart);
         var group = new RuleGroup(path, BrowserTerms.HoldsAValue, [], reactive.BrowserGroups(scope));
         if (!_stops || _earlier.Count == 0) return group;
         var instance = new RefExpression(BrowserTerms.Instance);

@@ -6,4 +6,5 @@ public static partial class CarePages
     public const string SupplyCodes = Round + "supply-codes";
     public const string SupplyCodesWithAFrameworkInput = Round + "supply-codes/framework-input";
     public const string RoundDosing = Round + "round-dosing";
+    public const string SupplyRestock = Round + "supply-restock";
 }

@@ -6004,10 +6004,24 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M8.F3 X16.4 1": {
+    "modules": [],
+    "views": [
+      "/Care/Round/SupplyRestock.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M8.F3 X16.47 0": {
     "modules": [],
     "views": [
       "/Care/Admission/NightCover.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M8.F3 X16.47 1": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/CoverChange.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
