@@ -411,7 +411,9 @@ function pathText(part: PathPart, zone: TimeZone, request: object): string {
     case "member": {
       const value = held(part.value);
       const text = value === undefined || value === null ? "" : scalarText(value, part.form, part.name, zone, invariantPlace);
-      if (text === "" || text.includes("/")) throw new Stop("The request's path member '" + part.name + "' must hold nonempty text with no '/'.");
+      if (text === "" || text.includes("/") || text === "." || text === "..") {
+        throw new Stop("The request's path member '" + part.name + "' must hold nonempty text with no '/' and be neither '.' nor '..'.");
+      }
       write(request, [part.name], snapshot(value));
       try {
         return encodeURIComponent(text).replace(/[!'()*]/gu, character => "%" + character.charCodeAt(0).toString(16).toUpperCase());

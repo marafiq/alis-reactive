@@ -505,6 +505,10 @@
         {
           "id": "X9.48",
           "rung": "refusal"
+        },
+        {
+          "id": "X9.49",
+          "rung": "behavior"
         }
       ],
       "promises": [
@@ -884,6 +888,22 @@
           "outcome": "The page is refused where it renders with \"'r => r.Daughter' holds 'given', which MVC 5 binds by its C# name GivenName, and a JSON body sends an object's members by their JSON names; give it a JSON name that differs from GivenName by case alone.\"",
           "opposite": "The page whose daughter carries the JSON name givenName renders, and Save the next of kin posts the daughter, which the endpoint binds, and saved reads Ada.",
           "defect": "The page renders, and the body sends the daughter's given name under given, which MVC 5 binds to no member of the contact, so the endpoint binds the daughter with no given name and saved reads no given name."
+        },
+        {
+          "for": "X9.49",
+          "page": "A room button whose GET goes to /Rooms/{code}, its code read from a text box, with an error route that sets the room to No such room and a Finally that sets the status to Done.",
+          "gesture": "Type . into the code and click Open room.",
+          "outcome": "The status reads Done and the room keeps its dash, since no request is sent.",
+          "opposite": "With the code B.12, a dot inside the code, the network log holds GET /Rooms/B.12 and the room reads Room B.12 is ready.",
+          "defect": "The dot sent as written, which the URL Standard removes, so the GET goes to /Rooms/, which no route answers, and the room reads No such room; or Finally skipped, so the status keeps its dash."
+        },
+        {
+          "for": "X9.49",
+          "page": "The same room button, its GET to /Rooms/{code} with its error route and its Finally.",
+          "gesture": "Type .. into the code and click Open room.",
+          "outcome": "The status reads Done and the room keeps its dash, since no request is sent.",
+          "opposite": "With the code ..., three dots, the network log holds GET /Rooms/... and the room reads Room ... is ready.",
+          "defect": "The dots sent as written, which the URL Standard removes with the segment before them, so the GET goes to the app's root, which no route answers, and the room reads No such room; or a refusal of every text that starts with a dot, so the three dots send nothing and the room keeps its dash."
         }
       ],
       "verdicts": [

@@ -183,7 +183,7 @@ describe("when a request holds busy targets, Composition.tla counts every pipeli
   test("WireGuardBeforeHold: an invalid path never shows busy", () => {
     const busy = indicator();
     const request: Send = { ...send({ kind: "page" }), url: { parts: [{ kind: "member", name: "Id", value: { kind: "nothing" }, form: { kind: "text" } }], query: "" } };
-    expect(() => prepareWith(request, captureBusy(request.busy), busy)).toThrow("The request's path member 'Id' must hold nonempty text with no '/'.");
+    expect(() => prepareWith(request, captureBusy(request.busy), busy)).toThrow("The request's path member 'Id' must hold nonempty text with no '/' and be neither '.' nor '..'.");
     expect(busy.show.mock.calls).toStrictEqual([]);
   });
 

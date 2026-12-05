@@ -5500,6 +5500,20 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M6.F1 X9.49 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/OpenRoom.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F1 X9.49 1": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/OpenRoom.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M6.F1 X9.8 0": {
     "modules": [],
     "views": [

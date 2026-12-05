@@ -65,11 +65,17 @@ internal sealed class RowAddress
     {
         var value = member.Value(id, row);
         var text = value is { } held ? Text(id, member, held) : "";
-        var refused = value is null ? "nothing" : text.Length == 0 ? "empty text" : text.IndexOf('/') >= 0 ? $"'{text}', which holds '/'" : "";
+        var refused = value is null ? "nothing" : text switch
+        {
+            "" => "empty text",
+            "." or ".." => $"'{text}', a dot segment",
+            _ when text.IndexOf('/') >= 0 => $"'{text}', which holds '/'",
+            _ => "",
+        };
         if (refused.Length > 0)
         {
             throw new InvalidOperationException(
-                $"Row link '{id}' fills '{member.Sent.Written}' of '{_request}' with {refused}, and a path segment holds nonempty text with no '/': give the row a value there, or send the member in the query.");
+                $"Row link '{id}' fills '{member.Sent.Written}' of '{_request}' with {refused}, and a path segment holds nonempty text with no '/' and is neither '.' nor '..': give the row a value there, or send the member in the query.");
         }
 
         return Encoded(text, PathKeeps, false);

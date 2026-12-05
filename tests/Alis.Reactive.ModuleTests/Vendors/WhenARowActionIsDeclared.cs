@@ -236,6 +236,7 @@ public sealed class WhenARowActionIsDeclared
         var parentheses = open.Render(new ResidentRow(4, "Unit (2)", "North", room), "Unit (2)");
         var tilde = open.Render(new ResidentRow(5, "~north", "North", room), "~north");
         var accented = open.Render(new ResidentRow(6, "Zoé", "North", room), "Zoé");
+        var dotted = open.Render(new ResidentRow(8, "...", "North", room), "...");
         var queried = wing.Render(new ResidentRow(7, "Ada", "a b+c", room), "Ada");
         var byId = numbered.Render(new ResidentRow(42, "Ada", "North", room), "Ada");
         var nursing = leveled.Render(new LeveledRow("Ada", CareLevel.Nursing), "Ada");
@@ -246,6 +247,7 @@ public sealed class WhenARowActionIsDeclared
         Assert.That(parentheses, Is.EqualTo("""<a id="residents-0-3" href="/Residents/Unit%20%282%29">Unit (2)</a>"""));
         Assert.That(tilde, Is.EqualTo("""<a id="residents-0-4" href="/Residents/~north">~north</a>"""));
         Assert.That(accented, Is.EqualTo("""<a id="residents-0-5" href="/Residents/Zo%C3%A9">Zoé</a>"""));
+        Assert.That(dotted, Is.EqualTo("""<a id="residents-0-6" href="/Residents/...">...</a>"""));
         Assert.That(queried, Is.EqualTo("""<a id="residents-1-0" href="/Residents?tab=care&Wing=a+b%2Bc">Ada</a>"""));
         Assert.That(byId, Is.EqualTo("""<a id="residents-2-0" href="/Residents/42">Ada</a>"""));
         Assert.That(nursing, Is.EqualTo("""<a id="levels-0-0" href="/Residents?Level=Nursing">Ada</a>"""));
@@ -342,11 +344,15 @@ public sealed class WhenARowActionIsDeclared
             Throws.InvalidOperationException.With.Message.EqualTo(
                 "'r => r.Weight' of the row link on 'residents' holds a fraction, which a link's address does not write: render a button for the action, or send the value as text the view formats."));
         Assert.That(() => open.Render(new ResidentRow(8, null!, "North", room), "Nobody"), Throws.InvalidOperationException.With.Message.EqualTo(
-            "Row link 'residents-1-0' fills 'r => r.Name' of 'GET /Residents/{name}' with nothing, and a path segment holds nonempty text with no '/': give the row a value there, or send the member in the query."));
+            "Row link 'residents-1-0' fills 'r => r.Name' of 'GET /Residents/{name}' with nothing, and a path segment holds nonempty text with no '/' and is neither '.' nor '..': give the row a value there, or send the member in the query."));
         Assert.That(() => open.Render(new ResidentRow(9, "", "North", room), "Empty"), Throws.InvalidOperationException.With.Message.EqualTo(
-            "Row link 'residents-1-1' fills 'r => r.Name' of 'GET /Residents/{name}' with empty text, and a path segment holds nonempty text with no '/': give the row a value there, or send the member in the query."));
+            "Row link 'residents-1-1' fills 'r => r.Name' of 'GET /Residents/{name}' with empty text, and a path segment holds nonempty text with no '/' and is neither '.' nor '..': give the row a value there, or send the member in the query."));
         Assert.That(() => open.Render(new ResidentRow(10, "a/b", "North", room), "a/b"), Throws.InvalidOperationException.With.Message.EqualTo(
-            "Row link 'residents-1-2' fills 'r => r.Name' of 'GET /Residents/{name}' with 'a/b', which holds '/', and a path segment holds nonempty text with no '/': give the row a value there, or send the member in the query."));
+            "Row link 'residents-1-2' fills 'r => r.Name' of 'GET /Residents/{name}' with 'a/b', which holds '/', and a path segment holds nonempty text with no '/' and is neither '.' nor '..': give the row a value there, or send the member in the query."));
+        Assert.That(() => open.Render(new ResidentRow(11, ".", "North", room), "One dot"), Throws.InvalidOperationException.With.Message.EqualTo(
+            "Row link 'residents-1-3' fills 'r => r.Name' of 'GET /Residents/{name}' with '.', a dot segment, and a path segment holds nonempty text with no '/' and is neither '.' nor '..': give the row a value there, or send the member in the query."));
+        Assert.That(() => open.Render(new ResidentRow(12, "..", "North", room), "Two dots"), Throws.InvalidOperationException.With.Message.EqualTo(
+            "Row link 'residents-1-4' fills 'r => r.Name' of 'GET /Residents/{name}' with '..', a dot segment, and a path segment holds nonempty text with no '/' and is neither '.' nor '..': give the row a value there, or send the member in the query."));
         Assert.That(() => levels.Render(new LeveledRow("Ada", (CareLevel)7), "Ada"), Throws.InvalidOperationException.With.Message.EqualTo(
             "Row link 'levels-0-0' fills 'r => r.Level' with 7, which its form 'enum' writes no text for: give the row a value of that form, or render a button for the action."));
         Assert.That(() => tallies.Render(new CountRow(9007199254740993, "Ada"), "Count"), Throws.InvalidOperationException.With.Message.EqualTo(

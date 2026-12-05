@@ -2024,7 +2024,11 @@ Terms used throughout:
   - A path value fills one path segment, percent-encoded as UTF-8 outside RFC 3986's unreserved characters
     (`probe:js-path-segment-encoding`). A path value whose text holds `/` stops its request, as one that reads
     nothing does (D9.5): net10 hands the action `%2F` still encoded (`probe:core-route-segment-decoding`), so the
-    value cannot reach the endpoint as it was.
+    value cannot reach the endpoint as it was. So does one whose text is `.` or `..`, whose dots are unreserved and
+    sent as written: the URL Standard removes such a segment, and `..` the segment before it too, so the request,
+    with the page's cookies and its antiforgery token, would reach another route (X9.49). A row link (D17.15) whose
+    row fills a path segment of its address with nothing, empty text, text that holds `/`, `.` or `..` is refused
+    where the view renders, which writes its address.
   - The query is `application/x-www-form-urlencoded` by the URL Standard, written by the browser's
     `URLSearchParams`, so `+` is a space and a `+` in a value is `%2B` (`probe:js-query-encoding`). Both hosts read
     it back as written (`probe:core-query-decoding`, `probe:net48-query-plus-space`).
@@ -2257,6 +2261,8 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
   C# name {declared}, and a JSON body sends an object's members by their JSON names; give it a JSON name that differs from
   {declared} by case alone."; beside a JSON name that differs by case alone the page renders and the endpoint binds the
   member, and on net10 the same view renders.
+- `X9.49` behavior (D9.23): a path value read as "." sends no request and runs its `Finally`, and so does one read as
+  "..".
 
 ## Q10. The request's flow and its response
 

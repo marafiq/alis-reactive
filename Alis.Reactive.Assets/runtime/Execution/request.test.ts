@@ -131,7 +131,7 @@ describe("when a request frame runs, it keeps Request.tla's order and its own re
     new Lane("overlap", [request({ send: { kind: "lit", value: noPath } }), log("after")], owner).raise(raised(chart));
     expect(chart.lines).toStrictEqual(["defaults loading", "loading", "finally", "defaults finally"]);
     expect(fetch.mock.calls.length).toBe(0);
-    expect(logged.mock.calls).toStrictEqual([["The request's path member 'Code' must hold nonempty text with no '/'."]]);
+    expect(logged.mock.calls).toStrictEqual([["The request's path member 'Code' must hold nonempty text with no '/' and be neither '.' nor '..'."]]);
   });
 
   test("FailedCheckSendsNothing: a stopped check runs no loading or finally and no later step", () => {

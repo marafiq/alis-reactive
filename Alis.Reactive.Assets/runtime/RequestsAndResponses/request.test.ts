@@ -162,9 +162,14 @@ describe("when a bodyless request reaches Guard, its wire follows D9 and schema.
     expect([...prepared.headers]).toStrictEqual([["x-count", "2.5"], ["x-name", "Ada"]]);
   });
 
-  test.each([undefined, null, "", "a/b"])("MissingPathValueStops: a path with %s stops before the send", value => {
+  test.each([undefined, null, "", "a/b", ".", ".."])("MissingPathValueStops: a path with %s stops before the send", value => {
     const send: Send = { ...get(), url: { parts: [{ kind: "text", text: "/Rooms/" }, { kind: "member", name: "Code", value: value === undefined ? { kind: "nothing" } : { kind: "held", value }, form: { kind: "text" } }], query: "" } };
-    expect(() => prepare(send, clock, enUs)).toThrow("The request's path member 'Code' must hold nonempty text with no '/'.");
+    expect(() => prepare(send, clock, enUs)).toThrow("The request's path member 'Code' must hold nonempty text with no '/' and be neither '.' nor '..'.");
+  });
+
+  test.each([["...", "/Rooms/..."], ["B.12", "/Rooms/B.12"], [".a", "/Rooms/.a"]])("DotsInsideAPathValueAreSent: a path with %s fills its segment as written", (value, url) => {
+    const send: Send = { ...get(), url: { parts: [{ kind: "text", text: "/Rooms/" }, { kind: "member", name: "Code", value: { kind: "held", value }, form: { kind: "text" } }], query: "" } };
+    expect(prepare(send, clock, enUs).url).toBe(url);
   });
 
   test.each(["Zoë", "Ada\nHart", "Ada\rHart", "Ada\u007f"])("HeaderGuard: rejects %s outside the HTTP field value", value => {
