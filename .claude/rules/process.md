@@ -29,7 +29,7 @@ Each row gives the hand-off, and the builder owns the work inside the state. An 
 | unit: briefed | not built | the brief; each file its "Rules" names; the kinds of `spec/MISTAKES.md` | its builder starts: the lead, or the agent handed the brief | none | unit: building | none |
 | unit: ready | always | nothing | `scripts/land-unit.sh {worktree} {base} "{title}" ".landing/{name}"`, while the lane is pushed; a unit whose every staged path ends in .md takes the Markdown path of `scripts/land.sh`, the checks that read Markdown and no browser run (the owner, 2026-11-24: "for md file changes u do not need whole flow to run") | "landed", with the browser run's result line, or for Markdown alone the gate's `"[gate] the Markdown path: every check passed."` | unit: landed | unit: building |
 
-For an isolated Fusion component, set ALIS_FUSION_TESTS to its slice and consuming fixtures and review the staged care views, spec and manifests; the gate builds both hosts and runs those selections.
+For an isolated Fusion component, set ALIS_FUSION_TESTS to its slice and consuming fixtures and review the staged care views, spec and manifests; the path takes the component folder's C#, coverage and record, and the gate holds each slice to its record by `Alis.Reactive.Fusion/Onboarding/slices.test.ts`, builds both hosts and runs those selections.
 Before merging the rewrite, require the printed commit below, and make "proof" mandatory on main at cutover (the owner, 2026-11-28).
 
 ```bash

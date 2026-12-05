@@ -75,6 +75,14 @@ gesture can raise it. A build error placed on the slice is a fact of the slice s
 A slice is proved by its primitives: the analyzers against EJ2's contract and the probe's record, the drift test and
 the tool's invariants, never by a page test of its own (the owner, 2026-12-02).
 
+## How does a regenerated slice land?
+
+On the Fusion path of `scripts/land.sh`, with ALIS_FUSION_TESTS set to the component and the fixtures of the pages that
+use it. The path takes the slice's regenerated files: the component folder's C#, its `FusionRating.coverage.tsv` and
+`FusionRating.probe.tsv`, and the PublicAPI files. Its gate holds each slice to what its record generates, by
+`Alis.Reactive.Fusion/Onboarding/slices.test.ts`, then builds both hosts and runs those fixtures. A slice script or a
+file of the tool takes the full path, whose gate onboards every slice in a fresh checkout.
+
 ## What about a plugin or an app object?
 
 A plugin, a native object or an app service has no EJ2 types to generate from: write its declaration with the same

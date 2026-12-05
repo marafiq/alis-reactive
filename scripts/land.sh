@@ -9,7 +9,6 @@ R=tests/Alis.Reactive.Conformance.PlaywrightTests/TestResults
 test "$(git branch --show-current)" != main || { echo "[land] main is refused"; exit 1; }
 removed="$(git diff --cached --numstat --no-renames -- spec/NOTES.md | cut -f2)"
 test "${removed:-0}" = 0 || { echo "[land] spec/NOTES.md is append-only: the staged change removes $removed of its lines"; exit 1; }
-test -f "$msg" || { echo "[land] no message at $msg"; exit 1; }
 test -n "$(git diff --cached --name-only)" || { echo "[land] nothing staged"; exit 1; }
 other="$(git diff --cached --name-only --no-renames | grep -v -E '\.md$' | head -1)"
 if [ -z "$other" ]; then
@@ -23,6 +22,7 @@ elif [ -n "${ALIS_FUSION_TESTS:-}" ]; then
   while IFS= read -r file; do
     case "$file" in
       "Alis.Reactive.Fusion/FusionComponents/$component/"*.cs|Alis.Reactive.Fusion/PublicAPI/*/PublicAPI.Unshipped.txt) ;;
+      "Alis.Reactive.Fusion/FusionComponents/$component/$component.coverage.tsv"|"Alis.Reactive.Fusion/FusionComponents/$component/$component.probe.tsv") ;;
       "tests/Alis.Reactive.Conformance.PlaywrightTests/FusionComponents/$component/"*.cs|tests/Alis.Reactive.Conformance.App/Care/*.cshtml) ;;
       spec/FusionComponents/features.json|spec/FusionComponents/module.md|spec/FusionComponents/audit/*.md|spec/Reference/app.json|spec/Reference/page-doors.json|tests/Alis.Reactive.Conformance.World/Promises.g.cs) ;;
       *) echo "[land] $file needs the full path; run without ALIS_FUSION_TESTS"; exit 1 ;;
@@ -42,6 +42,7 @@ else
     exit 1
   }
 fi
+test -f "$msg" || { echo "[land] no message at $msg"; exit 1; }
 paused="$(pgrep -f 'tlc2.TL[C]' | tr '\n' ' ')"
 resume() {
   test -n "$paused" && kill -CONT $paused 2>/dev/null

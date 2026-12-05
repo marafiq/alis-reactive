@@ -74,6 +74,11 @@ if [ "$path" = markdown ]; then
 fi
 if [ "$path" = fusion ]; then
   read -r -a selections <<< "${ALIS_FUSION_TESTS:?name the component and its consuming fixtures}"
+  slices="$W/fusion-slices-$n.log"
+  node --test Alis.Reactive.Fusion/Onboarding/slices.test.ts < /dev/null > "$slices" 2>&1
+  code=$?
+  say "node --test Alis.Reactive.Fusion/Onboarding/slices.test.ts: $(awk '/^[^ ]+ (tests|pass|fail) [0-9]+$/ { printf "%s%s %s", sep, $2, $3; sep = ", " }' "$slices")"
+  test "$code" -eq 0 || { echo "gate not run: a slice is not what the generator writes from its record; its log is $slices"; exit 1; }
   dotnet build Alis.Reactive.Fusion -c Release -p:RestoreLockedMode=true > "$W/fusion-build-$n.log" 2>&1 || { tail -15 "$W/fusion-build-$n.log"; exit 1; }
   say "Fusion Release build passed for net10.0 and net48."
   for selection in "${selections[@]}"; do
