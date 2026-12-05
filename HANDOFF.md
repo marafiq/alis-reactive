@@ -1,36 +1,36 @@
 # Handoff
 
-Written at `date`: Sat Dec  5 08:26:45 EST 2026
+Written at `date`: Sat Dec  5 10:57:02 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 58, each in the notes block below
-unit: returned (7): EChecksScripts, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
-unit: building (3): Fix7SmartPaste, MoveInOwners, FusionSwitchLunaExperiment
-unit: sent back (1): Fix1PublicDoorsOnly
+unit: returned (8): Fix5NativeDateStart, EChecksScripts, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: unbriefed (23): SlicesViews, SlicesInputs, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
+unit: building (4): Fix8FusionUnmount, Fix4NumberText, MoveInOwners, FusionSwitchLunaExperiment
 unit: briefed (1): EChecksScripts
 unit: ready (4): FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-unit: landed: 148
-lane: pushed at f1da13bfd on feature/rewrite: equal to the remote
+unit: landed: 150
+lane: pushed at 7606e5ce2 on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at f1da13bfd
+ci: unread at 7606e5ce2
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: f1da13bfd Log a hub's refused start and an unreadable X-Responded-JSON header, and stop a download whose name does not decode
-- Full check: spec check at f1da13bfd: 40 of 40 checks pass
-- .work/last-run.txt: 20261205-080405-13403 f1da13bfd
+- HEAD: 7606e5ce2 Give a probe-seen member a door only where EJ2 declares it public on its owner or its live class, or its object is plain
+- Full check: spec check at 7606e5ce2: 40 of 40 checks pass
+- .work/last-run.txt: 20261205-100206-14447 7606e5ce2
 
 ## Landed since the commit before the last spec: STATE commit
-f1da13bfd Log a hub's refused start and an unreadable X-Responded-JSON header, and stop a download whose name does not decode
-dbddad62b spec: STATE and handoff at d7178f809
+7606e5ce2 Give a probe-seen member a door only where EJ2 declares it public on its owner or its live class, or its object is plain
+84ac82f12 Log a Smart Paste whose AI request fails, naming the button, the endpoint and the status or the network's message
+44ab9ff1f spec: STATE and handoff at f1da13bfd
 
 ## Open
 open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
