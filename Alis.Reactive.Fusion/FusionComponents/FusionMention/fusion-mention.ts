@@ -20,7 +20,7 @@ function handsOver(bridge: HTMLSpanElement): void {
   if (!Array.isArray(instances) || instances.length === 0) {
     throw new Error("The mention '" + bridge.id + "' finds no EJ2 Mention on '" + hostId + "': link ej2.min.js and EJ2's script manager before alis-reactive-fusion.js.");
   }
-  Reflect.set(bridge, "ej2_instances", instances);
+  Object.defineProperty(bridge, "ej2_instances", { configurable: true, get: (): unknown => Reflect.get(host, "ej2_instances") });
 }
 
 export function mountsMentions(): void {

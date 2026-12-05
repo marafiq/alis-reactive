@@ -2032,6 +2032,14 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F2 M21.X4 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/BedMenuCard.cshtml",
+      "/Care/BedBoard/BedMenus.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F20 M21.X1800 0": {
     "modules": [],
     "views": [

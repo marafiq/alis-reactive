@@ -717,7 +717,7 @@ Each name is gate 2's; each door is the capability it carries.
   33.1.47's public member (`@syncfusion/ej2-popups/src/tooltip/tooltip.d.ts:541`, `:548`, `:555`, `:350`, `:361`,
   `:369`, `:377`, `:385`, `:76`, `:96`).
 
-The meaning `M21.D1` and the defects `M21.X1` to `M21.X3` are in `spec/FusionComponents/features.json`, on the
+The meaning `M21.D1` and the defects `M21.X1` to `M21.X4` are in `spec/FusionComponents/features.json`, on the
 features they give.
 
 ## Improvements

@@ -622,6 +622,11 @@
      "id": "M21.X3",
      "rung": "behavior",
      "defect": "AddReactiveFusion sets Newtonsoft's JsonConvert.DefaultSettings to camel case for the whole process on both lines (Alis.Reactive.Fusion/ReactiveFusionServiceCollectionExtensions.cs:67 at 623dd4a27, :63 at 65fdf118d), so every JsonConvert call the app makes without settings of its own writes camel case names, a choice the app never made. The rewrite writes no Newtonsoft setting (M21.D1)."
+    },
+    {
+     "id": "M21.X4",
+     "rung": "behavior",
+     "defect": "Across Fusion only the confirm, the toast and the smart paste button destroy their EJ2 object on alis:unmount (Alis.Reactive.Fusion/FusionAppLevelObjects/FusionConfirm/fusion-confirm.ts:149, Alis.Reactive.Fusion/FusionAppLevelObjects/FusionToast/fusion-toast.ts:42, Alis.Reactive.Fusion/FusionComponents/FusionSmartPasteButton/fusion-smart-paste-button.ts:67 at 44ab9ff1f), so every other component a slot's content builds outlives the unmount D12.3 states. EJ2 moves a context menu's element into a wrapper it appends to the body (@syncfusion/ej2-navigations/src/common/menu-base.js:261-279), so a card loaded again appends its menu after the first card's, the plan's lookup of the id both give reaches the first card's menu, and the second card's handler never runs. The rewrite's Fusion bundle destroys, at each alis:unmount, every EJ2 component whose element is below the root and every one the content's scripts built outside it, and none built before the content loaded."
     }
    ],
    "promises": [
@@ -632,6 +637,14 @@
      "outcome": "The preview shows {\"ResidentId\":7,\"GivenName\":\"Rose\"}.",
      "opposite": "The same endpoint written under the app's own camel-case JsonSerializerSettings shows {\"residentId\":7,\"givenName\":\"Rose\"}: the app's settings decide.",
      "defect": "A Fusion door sets Newtonsoft's process-wide default to camel case, so the app's own call writes residentId and givenName although the app chose nothing."
+    },
+    {
+     "for": "M21.X4",
+     "page": "A bed menus page under the bed board: a wing area with the page's own FusionContextMenu, whose BeforeOpen handler sets the wing status to Opened, and the buttons Bed 4 and Bed 5, each loading its bed's card into the bed card slot by a GET; a card holds its bed's area, an opening status and the bed's FusionContextMenu on that area, whose BeforeOpen handler sets the opening status to Opened for and the bed.",
+     "gesture": "Click Bed 4, then Bed 5 once Bed 4's card shows, then right-click Bed 5's area once its card shows.",
+     "outcome": "The opening status reads Opened for Bed 5, North wing.",
+     "opposite": "After the same two cards, a right-click on the wing area sets the wing status to Opened: the page's own menu, built before either card, is kept.",
+     "defect": "Nothing of Bed 4's card is destroyed, so the plan finds Bed 4's menu by the id both cards give it and the opening status stays empty; or every menu outside the card is destroyed, the page's own among them, and the wing status stays empty."
     }
    ],
    "verdicts": [

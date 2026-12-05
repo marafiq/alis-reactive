@@ -819,6 +819,7 @@ public static class Promises
     public static class M21_F2
     {
         public const string M21_X3_0 = "M21.F2 M21.X3 0";
+        public const string M21_X4_0 = "M21.F2 M21.X4 0";
     }
 
     public static class M21_F3

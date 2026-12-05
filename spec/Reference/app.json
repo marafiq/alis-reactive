@@ -254,6 +254,16 @@
           "role": "the bed area's FusionContextMenu"
         },
         {
+          "id": "bedCardSlot",
+          "kind": "slot",
+          "role": "the slot a bed's card loads into, with the card's own context menu"
+        },
+        {
+          "id": "bedCardEndpoint",
+          "kind": "endpoint",
+          "role": "the bed board's endpoints that answer a bed's card"
+        },
+        {
           "id": "wardTour",
           "kind": "fusion",
           "role": "the ward tour slides, FusionCarousel"
@@ -20498,6 +20508,23 @@
       "parts": [
         "inputs",
         "intakeEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F2",
+      "for": "M21.X4",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "bedMenu",
+        "bedCardSlot",
+        "bedCardEndpoint"
       ],
       "harness": [
         "seed"

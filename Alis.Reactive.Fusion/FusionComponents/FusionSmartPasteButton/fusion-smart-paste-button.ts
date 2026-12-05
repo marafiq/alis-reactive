@@ -77,7 +77,6 @@ function mountButton(button: HTMLButtonElement): void {
   document.addEventListener("alis:unmount", (event) => {
     if (!announcedRoot(event).contains(button)) return;
     lifetime.abort();
-    instance.destroy();
   }, { signal: lifetime.signal });
 }
 

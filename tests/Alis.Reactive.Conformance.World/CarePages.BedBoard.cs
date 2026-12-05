@@ -8,6 +8,8 @@ public static partial class CarePages
 
     public const string BedActions = BedBoard + "bed-actions";
 
+    public const string BedMenus = BedBoard + "bed-menus";
+
     public const string StatusCorrections = BedBoard + "status-corrections";
 
     public const string ChargeCorrections = BedBoard + "charge-corrections";
