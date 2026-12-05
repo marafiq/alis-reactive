@@ -1469,6 +1469,11 @@
           "id": "M24.X2",
           "rung": "behavior",
           "defect": "Main's hidden field has no browser code: its Changed listens for the DOM's change on the hidden input (Alis.Reactive.Native/Components/NativeHiddenField/NativeHiddenFieldEvents.cs:21-23 at 623dd4a27), which a script's write never raises (probe:dom-hidden-write-no-change), and nothing else writes a hidden input, so a handler on it never runs. The rewrite's hidden field code raises change on a write that changes the value (M24.D3), as the redesign's does (Alis.Reactive.Assets/components/native/hidden-field.ts:9-16 at 65fdf118d)."
+        },
+        {
+          "id": "M24.X17",
+          "rung": "behavior",
+          "defect": "A NativeHiddenField bound to a DateTime, a DateTimeOffset or the nullable form of either renders MVC's HiddenFor, which writes the member's value in MVC's current culture. The plan's declared date and instant reads take ISO text alone (D3.9), so an untouched hidden date binds as the member's start after a Reactive save. D17.13 gives the helper the plan's live literal: ISO 8601 text without an offset for a DateTime, RFC 3339 text with its offset for a DateTimeOffset, and an empty field for a date that holds nothing."
         }
       ],
       "promises": [
@@ -1479,6 +1484,14 @@
           "outcome": "bed-echo shows B-12.",
           "opposite": "Open the page and click nothing: bed-echo is empty, since the field's starting value raises no change.",
           "defect": "On main the write raises no change, so the Changed handler never runs and bed-echo stays empty."
+        },
+        {
+          "for": "M24.X17",
+          "page": "A stay in de-DE whose NativeHiddenField inputs hold an admission date and time of 2026-11-18T14:35:08.123, a last change at the instant 2026-11-18T09:15:08.123+01:00 and a nullable discharge date with no value. An existing Reactive Form request saves the fields, and the MVC endpoint answers with the values it bound, the instant in UTC.",
+          "gesture": "Click Save.",
+          "outcome": "The receipt shows Admitted 2026-11-18 14:35:08.123; changed 2026-11-18 08:15:08.123 UTC; discharged not set.",
+          "opposite": "The empty discharge date binds as null.",
+          "defect": "The fields start in MVC's culture text, which the plan's date and instant reads refuse, so the admission date and the last change bind as their members' start; or the empty discharge date starts as the type's start and binds a date."
         }
       ],
       "verdicts": [
@@ -2131,6 +2144,11 @@
           "id": "M24.X9",
           "rung": "behavior",
           "defect": "Both lines render the text area by MVC's TextAreaFor (Alis.Reactive.Native/Components/NativeTextArea/NativeTextAreaBuilder.cs:118 at 623dd4a27; Alis.Reactive.Native/Components/NativeTextArea/NativeTextAreaBuilder.cs:110 at 65fdf118d), holding the member's text. A helper that writes no text shows an empty area over a member that holds a note, against D17.13."
+        },
+        {
+          "id": "M24.X18",
+          "rung": "behavior",
+          "defect": "A NativeTextArea bound to a DateTime, a DateTimeOffset or the nullable form of either renders MVC's TextAreaFor, which writes the member's value in MVC's current culture. The plan's declared date and instant reads take ISO text alone (D3.9), so an untouched date area binds as the member's start after a Reactive save. D17.13 gives the helper the plan's live literal: ISO 8601 text without an offset for a DateTime, RFC 3339 text with its offset for a DateTimeOffset, and an empty area for a date that holds nothing; MVC's attempted text still comes first on redisplay."
         }
       ],
       "promises": [
@@ -2141,6 +2159,14 @@
           "outcome": "The note area shows Prefers tea at seven.",
           "opposite": "A model whose CareNotes is null shows an empty area.",
           "defect": "The area is rendered with no text, so it shows empty though the model holds the note."
+        },
+        {
+          "for": "M24.X18",
+          "page": "A signed note in de-DE whose NativeTextArea fields hold a writing time of 2026-11-18T14:35:08.123, a signature at the instant 2026-11-18T09:15:08.123+01:00 and a nullable review date with no value. An existing Reactive Form request saves the unchanged fields, and the MVC endpoint answers with the values it bound, the instant in UTC.",
+          "gesture": "Click Save without editing the saved fields.",
+          "outcome": "The receipt shows Written 2026-11-18 14:35:08.123; signed 2026-11-18 08:15:08.123 UTC; reviewed not set.",
+          "opposite": "The empty review date binds as null.",
+          "defect": "The areas start in MVC's culture text, which the plan's date and instant reads refuse, so the writing time and the signature bind as their members' start; or the empty review date starts as the type's start and binds a date."
         }
       ],
       "verdicts": [
@@ -2417,6 +2443,11 @@
           "id": "M24.X15",
           "rung": "behavior",
           "defect": "A NativeTextBox bound to a DateTime uses MVC's current culture for the initial model text. The plan's declared date input reads ISO text, so an untouched saved date binds as the member's start after a Reactive save. D17.13 gives the helper the plan's live literal for the initial value and keeps MVC's attempted text on redisplay."
+        },
+        {
+          "id": "M24.X16",
+          "rung": "behavior",
+          "defect": "A NativeTextBox bound to a DateTimeOffset or its nullable form is handed the plan's text only where the member is a DateTime, so MVC writes the instant in its current culture. The plan's declared instant input reads ISO text alone (D3.9), so an untouched saved instant binds as the member's start after a Reactive save. D17.13 gives the helper the plan's live literal, RFC 3339 text with its offset, and keeps MVC's attempted text on redisplay."
         }
       ],
       "promises": [
@@ -2435,6 +2466,14 @@
           "outcome": "The receipt shows Moving in 2026-11-18; orientation 2026-11-18 14:35:08.123; discharge not set.",
           "opposite": "The unfilled discharge date binds as null.",
           "defect": "The initial MVC culture text is passed to the plan's ISO date read, so the actual saved move-in day or orientation time is lost."
+        },
+        {
+          "for": "M24.X16",
+          "page": "A saved arrival in de-DE has NativeTextBox inputs holding an arrival at the instant 2026-11-18T09:15:08.123+01:00 and a nullable departure instant with no value. An existing Reactive Form request saves the unchanged fields, and the MVC endpoint answers with the instants it bound, in UTC.",
+          "gesture": "Click Save without editing the saved fields.",
+          "outcome": "The receipt shows Arrived 2026-11-18 08:15:08.123 UTC; departed not set.",
+          "opposite": "The unfilled departure instant binds as null.",
+          "defect": "The box starts in MVC's culture text, which the plan's instant read refuses, so the saved arrival binds as the member's start; or it starts in the arrival's wall time without its offset, which the browser reads on its own clock."
         }
       ],
       "verdicts": [

@@ -36,12 +36,15 @@
     <Compile Include="$(ConformanceApp)Care/Record/ShiftRoster.cs" Link="ConformanceApp/Care/Record/ShiftRoster.cs" />
     <Compile Include="$(ConformanceApp)Care/Record/CarePlanReview.cs" Link="ConformanceApp/Care/Record/CarePlanReview.cs" />
     <Compile Include="$(ConformanceApp)Care/Record/HandoverNotes.cs" Link="ConformanceApp/Care/Record/HandoverNotes.cs" />
+    <Compile Include="$(ConformanceApp)Care/Record/SignedNote.cs" Link="ConformanceApp/Care/Record/SignedNote.cs" />
     <Compile Include="$(ConformanceApp)Care/Admission/AdmitResident.cs" Link="ConformanceApp/Care/Admission/AdmitResident.cs" />
     <Compile Include="$(ConformanceApp)Care/Admission/IntakeDocuments.cs" Link="ConformanceApp/Care/Admission/IntakeDocuments.cs" />
     <Compile Include="$(ConformanceApp)Care/Admission/IntakeDocumentFile.cs" Link="ConformanceApp/Care/Admission/IntakeDocumentFile.cs" />
     <Compile Include="$(ConformanceApp)Care/Admission/RoomNumbering.cs" Link="ConformanceApp/Care/Admission/RoomNumbering.cs" />
     <Compile Include="$(ConformanceApp)Care/Admission/RoomIntake.cs" Link="ConformanceApp/Care/Admission/RoomIntake.cs" />
     <Compile Include="$(ConformanceApp)Care/Admission/SavedIntake.cs" Link="ConformanceApp/Care/Admission/SavedIntake.cs" />
+    <Compile Include="$(ConformanceApp)Care/Admission/SavedArrival.cs" Link="ConformanceApp/Care/Admission/SavedArrival.cs" />
+    <Compile Include="$(ConformanceApp)Care/Admission/SavedStay.cs" Link="ConformanceApp/Care/Admission/SavedStay.cs" />
     <Compile Include="$(ConformanceApp)Care/Admission/ContactMoveIn.cs" Link="ConformanceApp/Care/Admission/ContactMoveIn.cs" />
     <Compile Include="$(ConformanceApp)Care/Admission/BedNotes.cs" Link="ConformanceApp/Care/Admission/BedNotes.cs" />
     <Compile Include="$(ConformanceApp)Care/Admission/ResidentDetails.cs" Link="ConformanceApp/Care/Admission/ResidentDetails.cs" />
@@ -57,11 +60,14 @@
     <TwinView Include="$(ConformanceApp)Care/Record/ShiftSheet.cshtml" />
     <TwinView Include="$(ConformanceApp)Care/Record/CarePlanReview.cshtml" />
     <TwinView Include="$(ConformanceApp)Care/Record/HandoverNotes.cshtml" />
+    <TwinView Include="$(ConformanceApp)Care/Record/SignedNote.cshtml" />
     <TwinView Include="$(ConformanceApp)Care/Admission/AdmitResident.cshtml" />
     <TwinView Include="$(ConformanceApp)Care/Admission/IntakeDocuments.cshtml" />
     <TwinView Include="$(ConformanceApp)Care/Admission/RoomNumbering.cshtml" />
     <TwinView Include="$(ConformanceApp)Care/Admission/RoomIntake.cshtml" />
     <TwinView Include="$(ConformanceApp)Care/Admission/SavedIntake.cshtml" />
+    <TwinView Include="$(ConformanceApp)Care/Admission/SavedArrival.cshtml" />
+    <TwinView Include="$(ConformanceApp)Care/Admission/SavedStay.cshtml" />
     <TwinView Include="$(ConformanceApp)Care/Admission/ContactMoveInKinCard.cshtml" />
     <TwinView Include="$(ConformanceApp)Care/Admission/BedNotes.cshtml" />
     <TwinView Include="$(ConformanceApp)Care/Admission/ResidentDetails.cshtml" />

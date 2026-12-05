@@ -4,16 +4,15 @@ using System.Collections.Generic;
 using System.Linq.Expressions;
 using Alis.Reactive.RenderingAndDelivery;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Alis.Reactive.Native.NativeComponents;
 
-/// <summary>
-/// The door of a view to a hidden field bound to a member of its model.
-/// </summary>
-public static class NativeHiddenFieldHtml
+public static partial class NativeHiddenFieldHtml
 {
     /// <summary>Renders a hidden field for a member of the view's model, holding the member's value.</summary>
-    /// <remarks>The field renders alone: no label, no required marker and no message element.</remarks>
+    /// <remarks>The field renders alone: no label, no required marker and no message element. A <see cref="DateTime"/> starts as ISO 8601 text without an offset, and a <see cref="DateTimeOffset"/> as RFC 3339 text with its offset.</remarks>
     /// <param name="html">The view's HTML helper.</param>
     /// <param name="plan">The view's plan.</param>
     /// <param name="member">The member the field binds, as a member path.</param>
@@ -22,7 +21,12 @@ public static class NativeHiddenFieldHtml
     {
         var field = html.InputField(plan, member, options => options.Hidden());
         var attributes = new Dictionary<string, object> { ["id"] = field.Id, ["data-native-hidden-field"] = "" };
-        return field.Render<NativeHiddenField>(field.Html.HiddenFor(field.Member, attributes));
+        var dateStart = DateStart(field);
+        var input = dateStart is null ? field.Html.HiddenFor(field.Member, attributes) : field.Html.Hidden(MvcExpression(field), dateStart, attributes);
+        return field.Render<NativeHiddenField>(input);
     }
+
+    private static partial string MvcExpression<TModel, TValue>(InputField<TModel, TValue> field)
+        => field.Html.ViewContext.HttpContext.RequestServices.GetRequiredService<ModelExpressionProvider>().GetExpressionText(field.Member);
 }
 #endif

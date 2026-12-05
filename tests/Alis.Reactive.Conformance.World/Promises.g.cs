@@ -1499,6 +1499,7 @@ public static class Promises
     public static class M24_F6
     {
         public const string M24_X2_0 = "M24.F6 M24.X2 0";
+        public const string M24_X17_0 = "M24.F6 M24.X17 0";
     }
 
     public static class M24_F7
@@ -1511,12 +1512,14 @@ public static class Promises
     public static class M24_F8
     {
         public const string M24_X9_0 = "M24.F8 M24.X9 0";
+        public const string M24_X18_0 = "M24.F8 M24.X18 0";
     }
 
     public static class M24_F9
     {
         public const string M24_X10_0 = "M24.F9 M24.X10 0";
         public const string M24_X15_0 = "M24.F9 M24.X15 0";
+        public const string M24_X16_0 = "M24.F9 M24.X16 0";
     }
 
     public static class M25_F1

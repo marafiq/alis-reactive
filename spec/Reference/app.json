@@ -7346,6 +7346,23 @@
       ]
     },
     {
+      "feature": "M24.F6",
+      "for": "M24.X17",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "net10",
+        "net48"
+      ],
+      "parts": [
+        "nativeInputs",
+        "intakeForm"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M24.F7",
       "for": "M24.X3",
       "index": 0,
@@ -12981,6 +12998,23 @@
       ]
     },
     {
+      "feature": "M24.F8",
+      "for": "M24.X18",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10",
+        "net48"
+      ],
+      "parts": [
+        "noteInputs",
+        "tabForm"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M24.F9",
       "for": "M24.X10",
       "index": 0,
@@ -12999,6 +13033,23 @@
     {
       "feature": "M24.F9",
       "for": "M24.X15",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "net10",
+        "net48"
+      ],
+      "parts": [
+        "inputs",
+        "intakeForm"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M24.F9",
+      "for": "M24.X16",
       "index": 0,
       "screen": "admission",
       "hosts": [

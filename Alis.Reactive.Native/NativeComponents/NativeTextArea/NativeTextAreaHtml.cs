@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text.Json;
 using Alis.Reactive.RenderingAndDelivery;
 
 namespace Alis.Reactive.Native.NativeComponents;
@@ -11,12 +12,14 @@ namespace Alis.Reactive.Native.NativeComponents;
 public static partial class NativeTextAreaHtml
 {
     /// <summary>Renders a text area for the field's member, holding the member's text.</summary>
+    /// <remarks>A <see cref="DateTime"/> starts as ISO 8601 text without an offset, and a <see cref="DateTimeOffset"/> as RFC 3339 text with its offset.</remarks>
     /// <param name="field">The input field the area is rendered for.</param>
     /// <returns>The rendered text area, which writes its markup where the view puts it.</returns>
     public static Rendered<NativeTextArea, TModel> NativeTextArea<TModel, TValue>(this InputField<TModel, TValue> field)
         => field.NativeTextArea(_ => { });
 
     /// <summary>Renders a text area for the field's member, holding the member's text, with what the view sets on it.</summary>
+    /// <remarks>A <see cref="DateTime"/> starts as ISO 8601 text without an offset, and a <see cref="DateTimeOffset"/> as RFC 3339 text with its offset.</remarks>
     /// <param name="field">The input field the area is rendered for.</param>
     /// <param name="build">What the view sets on the area.</param>
     /// <returns>The rendered text area, which writes its markup where the view puts it.</returns>
@@ -28,6 +31,12 @@ public static partial class NativeTextAreaHtml
     }
 
     private static partial Rendered<NativeTextArea, TModel> MvcTextArea<TModel, TValue>(InputField<TModel, TValue> field, Dictionary<string, object> attributes);
+
+    private static string? DateStart<TModel, TValue>(InputField<TModel, TValue> field)
+    {
+        var isADate = typeof(TValue) == typeof(DateTime) || typeof(TValue) == typeof(DateTime?) || typeof(TValue) == typeof(DateTimeOffset) || typeof(TValue) == typeof(DateTimeOffset?);
+        return isADate ? JsonSerializer.Deserialize<string>(field.ValueJson) : null;
+    }
 }
 
 /// <summary>

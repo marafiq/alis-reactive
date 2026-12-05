@@ -1,0 +1,24 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.TriggersAndPipelines
+@model SignedNote
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Review a signed note";
+    var plan = Html.ReactivePlan<SignedNote>();
+}
+<h1>Review a signed note</h1>
+@using (var note = Html.BeginRequestContainer(plan, "signed-note"))
+{
+    @(Html.InputField(plan, m => m.WrittenAt, options => options.Label("Written at")).NativeTextArea(area => area.Rows(1)))
+    @(Html.InputField(plan, m => m.SignedAt, options => options.Label("Signed at")).NativeTextArea(area => area.Rows(1)))
+    @(Html.InputField(plan, m => m.ReviewedOn, options => options.Label("Reviewed on")).NativeTextArea(area => area.Rows(1)))
+    @(Html.NativeButton("save-note", "Save").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<SignedNote>(CarePages.SignedNoteInGerman, request => request.Inputs(note.Container))
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("note-receipt").Text.Set(saved.Body))))
+}
+<output id="note-receipt" aria-label="Note receipt"></output>
+@Html.RenderPlan(plan)

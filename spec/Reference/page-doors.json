@@ -4291,6 +4291,13 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M24.F6 M24.X17 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/SavedStay.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M24.F6 M24.X2 0": {
     "modules": [],
     "views": [
@@ -4319,6 +4326,13 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M24.F8 M24.X18 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/SignedNote.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M24.F8 M24.X9 0": {
     "modules": [],
     "views": [
@@ -4337,6 +4351,13 @@
     "modules": [],
     "views": [
       "/Care/Admission/SavedIntake.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M24.F9 M24.X16 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/SavedArrival.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
