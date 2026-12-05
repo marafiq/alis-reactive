@@ -1,0 +1,181 @@
+probe	1
+observed	blur
+argument	blur	0	object	false
+observed	change
+argument	change	0	object	false
+observed	cleared
+argument	cleared	0	object	false
+observed	close
+argument	close	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	focus
+argument	focus	0	object	false
+observed	navigated
+argument	navigated	0	object	false
+observed	open
+argument	open	0	object	false
+observed	renderDayCell
+argument	renderDayCell	0	object	false
+plain	@syncfusion/ej2-calendars	BlurEventArgs
+member	@syncfusion/ej2-calendars	BlurEventArgs	model	property	false	false	false	object
+type	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model
+chain	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	calendars.DatePicker calendars.Calendar calendars.CalendarBase base.Component base.Base
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	allowEdit	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	calendarMode	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	cssClass	property	false	true	false	null
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	dayHeaderFormat	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	depth	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	enableMask	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	enabled	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	firstDayOfWeek	property	false	false	false	number
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	floatLabelType	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	format	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	fullScreenMode	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	htmlAttributes	property	false	false	false	object
+type	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model.htmlAttributes
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	inputFormats	property	false	true	false	null
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	isMultiSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	keyConfigs	property	false	true	false	null
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	locale	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	max	property	false	false	false	date
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	min	property	false	false	false	date
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	openOnFocus	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	placeholder	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	readonly	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	serverTimezoneOffset	property	false	true	false	null
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	showClearButton	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	showTodayButton	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	start	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	strictMode	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	value	property	false	false	false	date
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	values	property	false	true	false	null
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	weekNumber	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	width	property	false	true	false	null
+member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	zIndex	property	false	false	false	number
+member	@syncfusion/ej2-calendars	BlurEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-calendars	ChangedEventArgs
+member	@syncfusion/ej2-calendars	ChangedEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-calendars	ChangedEventArgs	event	property	false	true	false	event:MouseEvent
+member	@syncfusion/ej2-calendars	ChangedEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	ChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-calendars	ChangedEventArgs	value	property	false	true	false	date
+member	@syncfusion/ej2-calendars	ChangedEventArgs	values	property	true	true	false	null
+plain	@syncfusion/ej2-calendars	ClearedEventArgs
+member	@syncfusion/ej2-calendars	ClearedEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-calendars	ClearedEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-calendars	DatePicker.close
+plain	@syncfusion/ej2-calendars	DatePicker.close
+member	@syncfusion/ej2-calendars	DatePicker.close	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.close	event	property	false	true	false	event:Event
+member	@syncfusion/ej2-calendars	DatePicker.close	name	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.close	popup	property	false	false	false	object
+type	@syncfusion/ej2-calendars	DatePicker.close.popup
+chain	@syncfusion/ej2-calendars	DatePicker.close.popup	popups.Popup base.Component base.Base
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	actionOnScroll	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	collision	property	false	false	false	object
+type	@syncfusion/ej2-calendars	DatePicker.close.popup.collision
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	content	property	false	false	false	element
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	height	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	locale	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	offsetX	property	false	false	false	number
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	offsetY	property	false	false	false	number
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	position	property	false	false	false	object
+type	@syncfusion/ej2-calendars	DatePicker.close.popup.position
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	relateTo	property	false	false	false	element
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	targetType	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	viewPortElement	property	false	true	false	null
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	width	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.close.popup	zIndex	property	false	false	false	number
+member	@syncfusion/ej2-calendars	DatePicker.close	preventDefault	method	false	false	true	function
+type	@syncfusion/ej2-calendars	DatePicker.destroyed
+plain	@syncfusion/ej2-calendars	DatePicker.destroyed
+member	@syncfusion/ej2-calendars	DatePicker.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-calendars	FocusEventArgs
+member	@syncfusion/ej2-calendars	FocusEventArgs	model	property	false	false	false	object
+type	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model
+chain	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	calendars.DatePicker calendars.Calendar calendars.CalendarBase base.Component base.Base
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	allowEdit	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	calendarMode	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	cssClass	property	false	true	false	null
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	dayHeaderFormat	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	depth	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	enableMask	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	enabled	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	firstDayOfWeek	property	false	false	false	number
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	floatLabelType	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	format	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	fullScreenMode	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	htmlAttributes	property	false	false	false	object
+type	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model.htmlAttributes
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	inputFormats	property	false	true	false	null
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	isMultiSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	keyConfigs	property	false	true	false	null
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	locale	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	max	property	false	false	false	date
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	min	property	false	false	false	date
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	openOnFocus	property	true	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	placeholder	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	readonly	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	serverTimezoneOffset	property	false	true	false	null
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	showClearButton	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	showTodayButton	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	start	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	strictMode	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	value	property	false	false	false	date
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	values	property	false	true	false	null
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	weekNumber	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	width	property	false	true	false	null
+member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	zIndex	property	true	false	false	number
+member	@syncfusion/ej2-calendars	FocusEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-calendars	NavigatedEventArgs
+member	@syncfusion/ej2-calendars	NavigatedEventArgs	date	property	false	false	false	date
+member	@syncfusion/ej2-calendars	NavigatedEventArgs	event	property	false	true	false	event:PointerEvent
+member	@syncfusion/ej2-calendars	NavigatedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-calendars	NavigatedEventArgs	view	property	false	false	false	string
+type	@syncfusion/ej2-calendars	DatePicker.open
+plain	@syncfusion/ej2-calendars	DatePicker.open
+member	@syncfusion/ej2-calendars	DatePicker.open	appendTo	property	false	false	false	element
+member	@syncfusion/ej2-calendars	DatePicker.open	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.open	event	property	false	true	false	event:Event
+member	@syncfusion/ej2-calendars	DatePicker.open	name	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.open	popup	property	false	false	false	object
+type	@syncfusion/ej2-calendars	DatePicker.open.popup
+chain	@syncfusion/ej2-calendars	DatePicker.open.popup	popups.Popup base.Component base.Base
+member	@syncfusion/ej2-calendars	DatePicker.open.popup	collision	property	false	false	false	object
+type	@syncfusion/ej2-calendars	DatePicker.open.popup.collision
+member	@syncfusion/ej2-calendars	DatePicker.open.popup	content	property	false	false	false	element
+member	@syncfusion/ej2-calendars	DatePicker.open.popup	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.open.popup	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	DatePicker.open.popup	height	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.open.popup	locale	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.open.popup	offsetX	property	false	false	false	number
+member	@syncfusion/ej2-calendars	DatePicker.open.popup	offsetY	property	false	false	false	number
+member	@syncfusion/ej2-calendars	DatePicker.open.popup	position	property	false	false	false	object
+type	@syncfusion/ej2-calendars	DatePicker.open.popup.position
+member	@syncfusion/ej2-calendars	DatePicker.open.popup	relateTo	property	false	false	false	element
+member	@syncfusion/ej2-calendars	DatePicker.open.popup	targetType	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.open.popup	width	property	false	false	false	string
+member	@syncfusion/ej2-calendars	DatePicker.open.popup	zIndex	property	false	false	false	number
+member	@syncfusion/ej2-calendars	DatePicker.open	preventDefault	method	false	false	true	function
+plain	@syncfusion/ej2-calendars	RenderDayCellEventArgs
+member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	currentView	property	false	false	false	string
+member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	date	property	false	false	false	date
+member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	isDisabled	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	isOutOfRange	property	false	false	false	boolean
+member	@syncfusion/ej2-calendars	RenderDayCellEventArgs	name	property	false	false	false	string
+takes-null	@syncfusion/ej2-calendars	DatePicker	format
+takes-null	@syncfusion/ej2-calendars	DatePicker	inputFormats
+takes-null	@syncfusion/ej2-calendars	DatePicker	keyConfigs
+takes-null	@syncfusion/ej2-calendars	DatePicker	width
+takes-null	@syncfusion/ej2-calendars	DatePicker	placeholder
+takes-null	@syncfusion/ej2-calendars	DatePicker	firstDayOfWeek
+answers-null	@syncfusion/ej2-calendars	DatePicker	currentView

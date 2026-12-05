@@ -1,0 +1,37 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model SignOffCardSheet
+@{
+    var plan = Html.ReactivePlan<SignOffCardSheet>();
+}
+<h2>@Model.Title</h2>
+<p id="sign-off-note">Not saved</p>
+<p>Filed: <span id="sign-off-filed">No</span></p>
+<p>Sign-off: <span id="sign-off-signed">Open</span></p>
+<button type="button" @Html.Raises(plan, SignOffCardButtons.SaveTheCard)>Save</button>
+<button type="button" @Html.Raises(plan, SignOffCardButtons.SaveAndKeepTheCard)>Save and keep</button>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(SignOffCardButtons.SaveTheCard, pipeline => pipeline
+            .Post(SignOffCardEndpoints.Save)
+            .OnSuccess(pipeline => pipeline.Parallel(
+                pipeline => pipeline.Post(SignOffCardEndpoints.SignOff).OnSuccess(pipeline => pipeline.Unload("sign-off-card-slot")),
+                pipeline => pipeline.Element("sign-off-filed").Text.Set("Filed")))
+            .Finally(pipeline =>
+            {
+                pipeline.Element("sign-off-note").Text.Set("Saved");
+                pipeline.Element("status").Text.Set(pipeline.Plugin<CardTally>().AddOne());
+            }))
+        .CustomEvent(SignOffCardButtons.SaveAndKeepTheCard, pipeline => pipeline
+            .Post(SignOffCardEndpoints.Save)
+            .OnSuccess(pipeline => pipeline.Parallel(
+                pipeline => pipeline.Post(SignOffCardEndpoints.SignOff).OnSuccess(pipeline => pipeline.Element("sign-off-signed").Text.Set("Signed off")),
+                pipeline => pipeline.Element("sign-off-filed").Text.Set("Filed")))
+            .Finally(pipeline =>
+            {
+                pipeline.Element("sign-off-note").Text.Set("Saved");
+                pipeline.Element("status").Text.Set(pipeline.Plugin<CardTally>().AddOne());
+            })));
+}
+@Html.RenderPlan(plan)

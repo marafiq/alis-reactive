@@ -1,0 +1,119 @@
+# The onboarding invariants
+
+Each line below the title is the name of the test in `generate.test.ts` that holds it, and that file's last test fails
+when a line here and a test there differ. The lines under the last heading are held by a run, named beside them.
+
+## Which members get a door?
+
+- A member EJ2 marks @hidden or @deprecated, or a member of `PLUMBING`, gets no door and a coverage line that names why.
+- A member the probe saw keeps its door where EJ2 declares it public on its declared owner or on a class of its object's recorded chain, or where its object was recorded plain and is typed as no EJ2 class; it gets none where that declaration is @hidden or none stands.
+- A name that clashes with a declaration door takes the suffix `Value` and writes its JavaScript name.
+- A JavaScript name is written when camel case of the C# name differs from it.
+- The shared DataManager gets no door on a component.
+- A slice that names a hand part has its class written partial, so a hand part beside it declares what EJ2 does not.
+
+## What type does a value take?
+
+- A number is an int when its name counts or indexes, and a double otherwise.
+- Two or more string literals are an enum named by EJ2's alias, else by the member.
+- Two unions that would share an enum name are told apart by their owner, never by a number.
+- A TypeScript enum is an enum named by the slice and the enum.
+- A member that reads null takes a nullable type, and one that refuses a null write is read only.
+- A union of scalars with a string is written once per branch.
+- A payload member EJ2 types as a union keeps a door per branch when the probe saw more than one kind.
+- Untyped data is the caller's rows under a `ROWS` name as a property and an argument, and as any return.
+- A member EJ2 types as one row or a list of them gets a door for each, the list's named with Rows.
+- A type EJ2 marks @hidden with a method or a function member gets no live mirror, and one of plain data keeps its record and its mirror.
+- An untyped member the probe did not observe gets no door.
+- A member that holds a promise has no door.
+- A null write the types refuse needs the slice to name it and the probe to see it kept.
+- A summary is the first sentence of EJ2's text, escaped.
+- A name that is no C# identifier gets no door.
+- A member the slice names under `files` that EJ2 types Blob or File reads as the core's BrowserFile, nullable where EJ2 declares another branch beside it, and one EJ2 types neither is refused.
+
+## What does an object become?
+
+- An object a component holds is a nested mirror of its type, read as a live object.
+- A union of DOM event types is one mirror of Event holding the closed list.
+- A union of one enum's members is that enum, and a list of string literals a list of an enum.
+- A list EJ2 writes as text is a list of its type.
+- A union of two forms is a door for each, the second named by its form: Number, Boolean, Date, List, Element, Elements, Object or Objects.
+- A nested object is mirrored at any depth, each type once.
+- A member the probe saw in a payload EJ2 types as a union of objects takes the object type a branch declares for it.
+- A member or argument under a ROWS name that EJ2 types as its component's fields model holds the caller's row, as an untyped one does.
+- EJ2's Record of string keys reads as the untyped object it is, so under a ROWS name it holds the caller's row.
+- A string member whose declared text joins string with one EJ2 enum, or with literals EJ2 declares under that name alone, is that enum.
+- A DOM element mirror reads nodeName and nodeType, as a page that walks ancestors to the document reads them.
+- An object type of only an index signature whose values are a scalar is a dictionary of that scalar.
+- A union member's object branch of plain data is written as its record, as each branch of a union of scalars is written.
+- A member under a ROWS name holds the caller's row where EJ2 declares its fields model or the probe saw that row beside another object, and the object the probe saw where it saw only that.
+- A live member whose type a method of the component takes is also read as a source, so a page passes it: its door is the member's name with Source, nullable where the member reads null.
+- A parameter EJ2 declares with null takes the nullable form, as does an object one EJ2 marks optional, so a source that reads null passes to it; an optional value keeps its type, its omission being the shorter overload.
+- An argument's DOM event branches are one mirror of Event, as a member's are, never a record, so an event a payload holds passes to a method that takes one.
+- A member the slice names under valueTyped holds the component's value type.
+- A record member whose EJ2 name is no C# identifier is left out, and a required one leaves its type no record.
+- A class takes its EJ2 type's name in PascalCase, and its Mirrors keeps EJ2's.
+- A type EJ2 also names by an alias takes its declaration's name, a type only a file-local alias names is read as the anonymous type it is, and a type only an exported alias names takes the alias's.
+- A type EJ2 declares twice under one name in one module gets no mirror, and a member or a payload that holds it gets no door.
+- The input names a readable door and an event door of the component, or the generator stops.
+- An input value EJ2 types as a union of scalars takes the type the probe read.
+- A member the probe saw hold null reads null, though EJ2 types it without null.
+- A row that reads null and refuses a null write is read-only, like a value.
+- An EJ2 model object is read by its properties, never by EJ2's plumbing around them.
+- Two members of one class never share a C# name: the generator stops and names both.
+- The probe removes EJ2's license notice alone, never an element EJ2 renders, a fixed one among them.
+- A DOM element is a mirror of its DOM type holding only the closed list.
+- A member EJ2 types as a union of DOM elements is one mirror of HTMLElement holding the closed list.
+- A class name that clashes takes `Object`, then its EJ2 module, never a number.
+- A record name that clashes takes its EJ2 module, never a number.
+- A plain-data argument or return is a record the page builds, and a member of that type stays a live mirror.
+- An object argument that is not plain data is a typed source, never a live handle.
+- A method the probe saw return its receiver is read as a value.
+- A method whose sample call threw in the probe gets no door.
+- A generic component reads its held value as `TValue` and keeps value-free types in a non-generic twin.
+
+## What does a method become?
+
+- A method writes one overload per usable branch and per optional arity.
+- A method EJ2 types as returning a promise uses `MethodAsync`.
+- An async return keeps values, row lists and records, and never a single untyped row.
+- A parameter that names fields takes one `Field`, never a list of strings.
+- The slice names an untyped or a union return's EJ2 type under `returns`.
+- The slice states an enum for a string parameter under `literals`, from EJ2's own table.
+- The slice pins a trailing parameter under `fixed`, and the door no longer takes it.
+- A method the probe saw answer null or undefined returns its scalar's nullable form.
+
+## What do events, callbacks and templates become?
+
+- An event's payload is its named type, else what the probe saw, else no door.
+- An event door never takes optional.
+- A callback that answers with a promise gets no door.
+- A function that answers a value is a callback when its argument and answer have one type each.
+- A template is text, and a callback once the probe saw it called.
+- A Function is a template only beside a string or under a Template name.
+- An event whose argument is a DOM event takes the DOM event's mirror.
+
+## What does the probe record?
+
+- The probe fills a payload member EJ2's type lacks, and a seeded row overrides EJ2's type.
+- A payload value holding every key of a seeded row is a row, edited or not and with EJ2's own keys beside them or not, and a list of them is rows.
+- A value whose key holds value and equals a value the component held is `TValue`.
+- An event or template the probe saw no call of needs its reason under `unraisable`, and a reason for one it saw is refused.
+- An object deeper than two levels is recorded as an object with no members.
+- The probe marks an object plain only when its prototype is Object's or null, records each constructor along any other object's prototype chain by the name `window.ej` exports it under, or as unexported, and records a mirror plain only when every object it saw there was, with each chain it saw there once.
+- The probe calls each method the generator declares on the root as a zero-argument MethodResult of a scalar, and no other.
+- The probe records each method that answered null or undefined once, in the order of its name, as an answers-null row.
+- The probe records a value that is the browser's File as a file, and a member it saw hold one reads as the core's BrowserFile.
+- A member the slice names under `files` needs the probe to see it hold a File, and a name it saw hold none is refused.
+
+## What does a probe run hold?
+
+- Every onboarded slice is what the generator writes from its committed probe: `slices.test.ts`.
+- Two runs of the probe write the same file: probe the slice twice and compare the files.
+- Void events share one page, and a gesture with its own options or modules runs on a page of its own; a template, or a callback that answers a value, is probed alone, page by page, until it is called.
+- The seeded rows are the page's `dataSource` or `eventSettings.dataSource`, or its `result` where the page binds one page of rows.
+- A recorded template answers one empty element, the shape EJ2's compile returns.
+- The probe refuses a stated literal EJ2's table lacks, and a stated return that answers no member on any page it opens or a member its type does not hold.
+- A member in `takesNull` is declared nullable only when the probe saw EJ2 keep the null it wrote.
+- The probe calls each of those methods with no argument on its first page, which holds no listener, before it writes a null there, and on each shared page before its gestures and after each one; a call that throws answers nothing.
+- A run restores `Alis.Reactive.Fusion` from its lock before it probes or writes a file, so a fresh checkout onboards as a built one does: `scripts/onboard-fresh.sh`.

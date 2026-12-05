@@ -1,0 +1,55 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Grids
+@model ContactLinks
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Family links";
+    var plan = Html.ReactivePlan<ContactLinks>();
+    var columns = FusionGridColumns.Of<ContactLink>();
+    const string gridId = "contact-link-grid";
+    const string status = "contact-link-status";
+}
+<h1>Family links</h1>
+<p>Double-click a link's address to correct it, then save the links together.</p>
+@using (var edits = Html.BeginRequestContainer(plan, "contact-links"))
+{
+    Html.On(plan, trigger => trigger.CustomEvent(ContactLinksActions.Save, HandlerPolicy.Skip, pipeline =>
+    {
+        var grid = pipeline.Component<FusionGrid>(gridId);
+        pipeline.Post<ContactLinks>(CareEndpoints.ContactLinks, request =>
+            request.Json(edits.Container, body => body.Set(batch => batch.Changes, grid.GetBatchChanges<ContactLink>().Read(changes => changes.ChangedRecords!))))
+            .OnSuccess<ContactLinkReceipt>((saved, pipeline) =>
+            {
+                var current = pipeline.Component<FusionGrid>(gridId);
+                current.CloseEdit();
+                current.DataSource<ContactLink>().Set(saved.Body.Read(receipt => receipt.Rows));
+                current.Refresh();
+                pipeline.Element(status).Text.Set(saved.Body.Read(receipt => receipt.Message));
+            })
+            .OnError<ValidationProblem>(400, (refused, pipeline) => pipeline.ShowValidationErrors(refused.Body));
+    }));
+    <legend>Family links</legend>
+    @(Html.FusionGrid(plan, gridId, Model.Rows, build => build
+        .EditSettings(new GridEditSettings { AllowEditing = true, Mode = EditMode.Batch, ShowConfirmDialog = false })
+        .Columns(new List<GridColumn>
+        {
+            new() { Field = columns.Field(link => link.Id), HeaderText = "Link id", IsPrimaryKey = true, Visible = false },
+            new() { Field = columns.Field(link => link.Name), HeaderText = "Link", AllowEditing = false },
+            new() { Field = columns.Field(link => link.Address), HeaderText = "Address" },
+        }))
+        .Reactive(grid => grid.BeforeBatchSave, (saving, pipeline) =>
+        {
+            saving.Cancel.Set(true);
+            pipeline.Dispatch(ContactLinksActions.Save);
+        }))
+    @(Html.NativeButton("save-links", "Save links").Reactive(plan, button => button.Click, (clicked, pipeline) =>
+        pipeline.Component<FusionGrid>(gridId).EndEdit()))
+    <p id="@status" role="status" aria-label="Link status">No links saved</p>
+}
+@Html.RenderPlan(plan)

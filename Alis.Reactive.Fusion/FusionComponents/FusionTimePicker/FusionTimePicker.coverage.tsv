@@ -1,0 +1,276 @@
+coverage	1
+FusionTimePicker	addEventListener	skip	EJ2 base plumbing
+FusionTimePicker	allowEdit	door	Property<bool>
+FusionTimePicker	allowServerDataBinding	skip	EJ2 base plumbing
+FusionTimePicker	appendTo	skip	EJ2 base plumbing
+FusionTimePicker	blur	door	Event<BlurEventArgs>
+FusionTimePicker	change	door	Event<ChangeEventArgs>
+FusionTimePicker	cleared	door	Event<ClearedEventArgs>
+FusionTimePicker	close	door	Event<PopupEventArgs>
+FusionTimePicker	created	skip	EJ2 base plumbing
+FusionTimePicker	cssClass	door	Property<string?>
+FusionTimePicker	currentContext	skip	EJ2 base plumbing
+FusionTimePicker	dataBind	door	1 overload
+FusionTimePicker	destroy	door	1 overload
+FusionTimePicker	destroyed	door	Event<DestroyedEventArgs>
+FusionTimePicker	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionTimePicker	element	door	LiveObject<HTMLElement>
+FusionTimePicker	enableMask	door	Property<bool>
+FusionTimePicker	enablePersistence	door	Property<bool>
+FusionTimePicker	enableRtl	door	Property<bool>
+FusionTimePicker	enabled	door	Property<bool>
+FusionTimePicker	floatLabelType	door	Property<FusionTimePickerFloatLabelType>
+FusionTimePicker	focus	door	Event<FocusEventArgs>
+FusionTimePicker	focusIn	door	1 overload
+FusionTimePicker	focusOut	door	1 overload
+FusionTimePicker	format	door	Property<string?>
+FusionTimePicker	format	door	WriteOnly<FusionTimePickerTimeFormatObject?>
+FusionTimePicker	fullScreenMode	door	Property<bool>
+FusionTimePicker	getPersistData	door	1 overload
+FusionTimePicker	getRootElement	door	1 overload
+FusionTimePicker	hide	door	1 overload
+FusionTimePicker	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+FusionTimePicker	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionTimePicker	isAngular	skip	EJ2 base plumbing
+FusionTimePicker	isDestroyed	door	Property<bool>
+FusionTimePicker	isReact	skip	EJ2 base plumbing
+FusionTimePicker	isServerRendered	skip	EJ2 base plumbing
+FusionTimePicker	isVue	skip	EJ2 base plumbing
+FusionTimePicker	itemRender	door	Event<ItemEventArgs>
+FusionTimePicker	keyConfigs	door	Property<IReadOnlyDictionary<string, string>?>
+FusionTimePicker	locale	door	Property<string>
+FusionTimePicker	maskPlaceholder	door	LiveObject<TimeMaskPlaceholderModel>
+FusionTimePicker	max	door	Property<TValue>
+FusionTimePicker	min	door	Property<TValue>
+FusionTimePicker	open	door	Event<PopupEventArgs>
+FusionTimePicker	openOnFocus	door	Property<bool>
+FusionTimePicker	placeholder	door	Property<string?>
+FusionTimePicker	portals	skip	EJ2 base plumbing
+FusionTimePicker	readonly	door	Property<bool>
+FusionTimePicker	refresh	door	1 overload
+FusionTimePicker	removeEventListener	skip	EJ2 base plumbing
+FusionTimePicker	requiredModules	door	1 overload
+FusionTimePicker	root	skip	EJ2 base plumbing
+FusionTimePicker	scrollTo	door	Property<DateTime?>
+FusionTimePicker	serverDataBind	skip	EJ2 base plumbing
+FusionTimePicker	serverTimezoneOffset	door	Property<double?>
+FusionTimePicker	show	door	2 overloads
+FusionTimePicker	showClearButton	door	Property<bool>
+FusionTimePicker	step	door	Property<double>
+FusionTimePicker	strictMode	door	Property<bool>
+FusionTimePicker	value	door	Property<TValue?>
+FusionTimePicker	width	door	WriteOnly<double>
+FusionTimePicker	width	door	WriteOnly<string>
+FusionTimePicker	zIndex	door	Property<int>
+BlurEventArgs	model	door	LiveObject<BlurEventArgsModel>
+BlurEventArgs	name	door	Property<string>
+ChangeEventArgs	element	door	LiveObject<HTMLElement>
+ChangeEventArgs	event	door	LiveObject<MouseEvent>
+ChangeEventArgs	isInteracted	door	Property<bool>
+ChangeEventArgs	text	door	Property<string>
+ChangeEventArgs	value	door	ReadOnly<DateTime?>
+ChangeEventArgs	name	door	Property<string>
+ClearedEventArgs	event	door	LiveObject<EventObject>
+ClearedEventArgs	name	door	Property<string>
+PopupEventArgs	appendTo	door	LiveObject<HTMLElement>
+PopupEventArgs	cancel	door	Property<bool>
+PopupEventArgs	event	door	LiveObject<EventObject>
+PopupEventArgs	name	door	Property<string>
+PopupEventArgs	popup	door	LiveObject<Popup>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+FocusEventArgs	model	door	LiveObject<FocusEventArgsModel>
+FocusEventArgs	name	door	Property<string>
+ItemEventArgs	element	door	LiveObject<HTMLElement>
+ItemEventArgs	isDisabled	door	Property<bool>
+ItemEventArgs	name	door	Property<string>
+ItemEventArgs	text	door	Property<string>
+ItemEventArgs	value	door	Property<DateTime>
+TimeMaskPlaceholderModel	day	door	Property<string>
+TimeMaskPlaceholderModel	dayOfTheWeek	door	Property<string>
+TimeMaskPlaceholderModel	hour	door	Property<string>
+TimeMaskPlaceholderModel	minute	door	Property<string>
+TimeMaskPlaceholderModel	month	door	Property<string>
+TimeMaskPlaceholderModel	second	door	Property<string>
+TimeMaskPlaceholderModel	year	door	Property<string>
+ModuleDeclaration	args	skip	untyped (any or Object), not observed by the probe
+ModuleDeclaration	isProperty	door	Property<bool>
+ModuleDeclaration	member	door	Property<string>
+ModuleDeclaration	name	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+BlurEventArgsModel	allowEdit	door	Property<bool>
+BlurEventArgsModel	cssClass	skip	the probe saw null
+BlurEventArgsModel	enableMask	door	Property<bool>
+BlurEventArgsModel	enablePersistence	door	Property<bool>
+BlurEventArgsModel	enableRtl	door	Property<bool>
+BlurEventArgsModel	enabled	door	Property<bool>
+BlurEventArgsModel	floatLabelType	door	Property<string>
+BlurEventArgsModel	format	door	Property<string>
+BlurEventArgsModel	fullScreenMode	door	Property<bool>
+BlurEventArgsModel	htmlAttributes	door	LiveObject<BlurEventArgsModelHtmlAttributes>
+BlurEventArgsModel	keyConfigs	skip	the probe saw null
+BlurEventArgsModel	locale	door	Property<string>
+BlurEventArgsModel	max	skip	the probe saw null
+BlurEventArgsModel	min	skip	the probe saw null
+BlurEventArgsModel	openOnFocus	door	Property<bool>
+BlurEventArgsModel	placeholder	door	Property<string>
+BlurEventArgsModel	readonly	door	Property<bool>
+BlurEventArgsModel	scrollTo	skip	the probe saw null
+BlurEventArgsModel	serverTimezoneOffset	skip	the probe saw null
+BlurEventArgsModel	showClearButton	door	Property<bool>
+BlurEventArgsModel	step	door	Property<double>
+BlurEventArgsModel	strictMode	door	Property<bool>
+BlurEventArgsModel	value	skip	the probe saw date
+BlurEventArgsModel	width	skip	the probe saw null
+BlurEventArgsModel	zIndex	door	Property<int>
+MouseEvent	altKey	door	ReadOnly<bool>
+MouseEvent	button	door	ReadOnly<double>
+MouseEvent	clientX	door	ReadOnly<double>
+MouseEvent	clientY	door	ReadOnly<double>
+MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
+MouseEvent	metaKey	door	ReadOnly<bool>
+MouseEvent	pageX	door	ReadOnly<double>
+MouseEvent	pageY	door	ReadOnly<double>
+MouseEvent	preventDefault	door	1 overload
+MouseEvent	shiftKey	door	ReadOnly<bool>
+MouseEvent	stopPropagation	door	1 overload
+MouseEvent	type	door	ReadOnly<string>
+Popup	actionOnScroll	door	Property<FusionTimePickerActionOnScrollType>
+Popup	addEventListener	skip	parameter handler has no usable type
+Popup	allowServerDataBinding	door	Property<bool>
+Popup	appendTo	door	3 overloads
+Popup	close	skip	its payload has no type and the probe saw none
+Popup	collision	door	LiveObject<CollisionAxis>
+Popup	content	door	Property<string?>
+Popup	content	door	LiveObject<HTMLElement>
+Popup	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+Popup	dataBind	door	1 overload
+Popup	destroy	door	1 overload
+Popup	ej2StatePersistenceVersion	door	Property<string>
+Popup	element	door	LiveObject<HTMLElement>
+Popup	enablePersistence	door	Property<bool>
+Popup	enableRtl	door	Property<bool>
+Popup	getRootElement	door	1 overload
+Popup	getScrollableParent	door	1 overload
+Popup	height	door	WriteOnly<double>
+Popup	height	door	WriteOnly<string>
+Popup	hide	door	2 overloads
+Popup	hideAnimation	door	LiveObject<AnimationModel>
+Popup	ignoreCollectionWatch	door	Property<bool>
+Popup	isAngular	door	Property<bool>
+Popup	isDestroyed	door	Property<bool>
+Popup	isReact	door	Property<bool>
+Popup	isServerRendered	door	Property<bool>
+Popup	isVue	door	Property<bool>
+Popup	locale	door	Property<string>
+Popup	offsetX	door	Property<double>
+Popup	offsetY	door	Property<double>
+Popup	open	skip	its payload has no type and the probe saw none
+Popup	portals	skip	untyped (any or Object), not observed by the probe
+Popup	position	door	LiveObject<PositionDataModel>
+Popup	refresh	door	1 overload
+Popup	refreshPosition	door	3 overloads
+Popup	relateTo	door	Property<string>
+Popup	relateTo	door	LiveObject<HTMLElement>
+Popup	removeEventListener	skip	parameter handler has no usable type
+Popup	resolveCollision	door	1 overload
+Popup	root	skip	untyped (any or Object), not observed by the probe
+Popup	serverDataBind	door	1 overload
+Popup	show	door	3 overloads
+Popup	showAnimation	door	LiveObject<AnimationModel>
+Popup	targetExitViewport	skip	its payload has no type and the probe saw none
+Popup	targetType	door	Property<FusionTimePickerTargetType>
+Popup	unwireScrollEvents	door	1 overload
+Popup	viewPortElement	door	LiveObject<HTMLElement>
+Popup	width	door	WriteOnly<double>
+Popup	width	door	WriteOnly<string>
+Popup	wireScrollEvents	door	1 overload
+Popup	zIndex	door	Property<int>
+FocusEventArgsModel	allowEdit	door	Property<bool>
+FocusEventArgsModel	cssClass	skip	the probe saw null
+FocusEventArgsModel	enableMask	door	Property<bool>
+FocusEventArgsModel	enablePersistence	door	Property<bool>
+FocusEventArgsModel	enableRtl	door	Property<bool>
+FocusEventArgsModel	enabled	door	Property<bool>
+FocusEventArgsModel	floatLabelType	door	Property<string>
+FocusEventArgsModel	format	door	Property<string>
+FocusEventArgsModel	fullScreenMode	door	Property<bool>
+FocusEventArgsModel	htmlAttributes	door	LiveObject<FocusEventArgsModelHtmlAttributes>
+FocusEventArgsModel	keyConfigs	skip	the probe saw null
+FocusEventArgsModel	locale	door	Property<string>
+FocusEventArgsModel	max	skip	the probe saw null
+FocusEventArgsModel	min	skip	the probe saw null
+FocusEventArgsModel	placeholder	door	Property<string>
+FocusEventArgsModel	readonly	door	Property<bool>
+FocusEventArgsModel	scrollTo	skip	the probe saw null
+FocusEventArgsModel	serverTimezoneOffset	skip	the probe saw null
+FocusEventArgsModel	showClearButton	door	Property<bool>
+FocusEventArgsModel	step	door	Property<double>
+FocusEventArgsModel	strictMode	door	Property<bool>
+FocusEventArgsModel	value	skip	the probe saw date
+FocusEventArgsModel	width	skip	the probe saw null
+FocusEventArgsModel	zIndex	door	Property<int>
+CollisionAxis	X	door	Property<FusionTimePickerCollisionType>
+CollisionAxis	Y	door	Property<FusionTimePickerCollisionType>
+AnimationModel	begin	door	Event<AnimationOptions>
+AnimationModel	delay	door	Property<double>
+AnimationModel	duration	door	Property<double>
+AnimationModel	end	door	Event<AnimationOptions>
+AnimationModel	fail	door	Event<AnimationOptions>
+AnimationModel	name	door	Property<FusionTimePickerEffect>
+AnimationModel	progress	door	Event<AnimationOptions>
+AnimationModel	timingFunction	door	Property<string>
+PositionDataModel	X	door	WriteOnly<double>
+PositionDataModel	X	door	WriteOnly<string>
+PositionDataModel	Y	door	WriteOnly<double>
+PositionDataModel	Y	door	WriteOnly<string>
+AnimationOptions	begin	door	Event<AnimationOptions>
+AnimationOptions	delay	door	Property<double>
+AnimationOptions	duration	door	Property<double>
+AnimationOptions	element	door	LiveObject<HTMLElement>
+AnimationOptions	end	door	Event<AnimationOptions>
+AnimationOptions	fail	door	Event<AnimationOptions>
+AnimationOptions	name	door	Property<FusionTimePickerEffect>
+AnimationOptions	progress	door	Event<AnimationOptions>
+AnimationOptions	timeStamp	door	Property<double>
+AnimationOptions	timingFunction	door	Property<string>
+FusionTimePicker	element	door	ReadOnly<HTMLElement>
+ChangeEventArgs	element	door	ReadOnly<HTMLElement>
+ClearedEventArgs	event	door	ReadOnly<EventObject?>
+PopupEventArgs	appendTo	door	ReadOnly<HTMLElement?>
+PopupEventArgs	event	door	ReadOnly<EventObject?>
+ItemEventArgs	element	door	ReadOnly<HTMLElement>
+Popup	content	door	ReadOnly<HTMLElement?>
+Popup	element	door	ReadOnly<HTMLElement>
+Popup	hideAnimation	door	ReadOnly<AnimationModel>
+Popup	relateTo	door	ReadOnly<HTMLElement>
+Popup	showAnimation	door	ReadOnly<AnimationModel>
+Popup	viewPortElement	door	ReadOnly<HTMLElement?>
+AnimationOptions	element	door	ReadOnly<HTMLElement?>

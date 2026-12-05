@@ -1,0 +1,189 @@
+probe	1
+observed	actionBegin
+argument	actionBegin	0	object	false
+observed	actionComplete
+argument	actionComplete	0	object	false
+unraised	actionFailure
+observed	beforeOpen
+argument	beforeOpen	0	object	false
+observed	blur
+observed	change
+argument	change	0	object	false
+observed	close
+argument	close	0	object	false
+observed	customValueSpecifier
+argument	customValueSpecifier	0	object	false
+observed	dataBound
+argument	dataBound	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	filtering
+argument	filtering	0	object	false
+observed	focus
+argument	focus	0	object	false
+observed	open
+argument	open	0	object	false
+observed	resizeStart
+argument	resizeStart	0	event:MouseEvent	false
+observed	resizeStop
+argument	resizeStop	0	event:MouseEvent	false
+observed	resizing
+argument	resizing	0	event:MouseEvent	false
+observed	select
+argument	select	0	object	false
+unraised	actionFailureTemplate
+observed	footerTemplate
+argument	footerTemplate	0	object	false
+argument	footerTemplate	1	object	false
+argument	footerTemplate	2	string	false
+argument	footerTemplate	3	element	false
+observed	groupTemplate
+argument	groupTemplate	0	object	false
+argument	groupTemplate	1	object	false
+argument	groupTemplate	2	string	false
+argument	groupTemplate	3	element	false
+observed	headerTemplate
+argument	headerTemplate	0	object	false
+argument	headerTemplate	1	object	false
+argument	headerTemplate	2	string	false
+argument	headerTemplate	3	element	false
+observed	itemTemplate
+argument	itemTemplate	0	row	false
+argument	itemTemplate	1	object	false
+argument	itemTemplate	2	string	false
+argument	itemTemplate	3	element	false
+observed	noRecordsTemplate
+argument	noRecordsTemplate	0	object	false
+argument	noRecordsTemplate	1	object	false
+argument	noRecordsTemplate	2	string	false
+argument	noRecordsTemplate	3	element	false
+observed	valueTemplate
+argument	valueTemplate	0	row	false
+argument	valueTemplate	1	object	false
+argument	valueTemplate	2	string	false
+argument	valueTemplate	3	element	false
+type	@syncfusion/ej2-dropdowns	ComboBox.actionBegin
+plain	@syncfusion/ej2-dropdowns	ComboBox.actionBegin
+member	@syncfusion/ej2-dropdowns	ComboBox.actionBegin	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	ComboBox.actionBegin	data	property	false	false	false	rows
+member	@syncfusion/ej2-dropdowns	ComboBox.actionBegin	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	ComboBox.actionBegin	query	property	false	true	false	null
+type	@syncfusion/ej2-dropdowns	ComboBox.actionComplete
+plain	@syncfusion/ej2-dropdowns	ComboBox.actionComplete
+member	@syncfusion/ej2-dropdowns	ComboBox.actionComplete	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	ComboBox.actionComplete	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	ComboBox.actionComplete	result	property	false	false	false	rows
+type	@syncfusion/ej2-dropdowns	ComboBox.beforeOpen
+plain	@syncfusion/ej2-dropdowns	ComboBox.beforeOpen
+member	@syncfusion/ej2-dropdowns	ComboBox.beforeOpen	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	ComboBox.beforeOpen	name	property	false	false	false	string
+type	@syncfusion/ej2-dropdowns	ComboBox.blur
+plain	@syncfusion/ej2-dropdowns	ChangeEventArgs
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	e	property	false	true	false	event:MouseEvent
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	event	property	false	true	false	event:MouseEvent
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	item	property	false	true	false	element
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	itemData	property	false	true	false	mixed:object|row
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	previousItem	property	false	true	false	element
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	previousItemData	property	false	true	false	row
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	value	property	false	true	false	value
+plain	@syncfusion/ej2-dropdowns	PopupEventArgs
+member	@syncfusion/ej2-dropdowns	PopupEventArgs	animation	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.animation
+plain	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.animation
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.animation	delay	property	true	false	false	number
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.animation	duration	property	false	false	false	number
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.animation	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	PopupEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	PopupEventArgs	event	property	false	true	false	event:MouseEvent
+member	@syncfusion/ej2-dropdowns	PopupEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	PopupEventArgs	popup	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup
+chain	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	popups.Popup base.Component base.Base
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	actionOnScroll	property	true	false	false	string
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	collision	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup.collision
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	content	property	false	true	false	null
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	height	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	locale	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	offsetX	property	false	false	false	number
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	offsetY	property	false	false	false	number
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	position	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup.position
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	relateTo	property	false	false	false	element
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	targetType	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	viewPortElement	property	false	true	false	null
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	width	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	ComboBox.PopupEventArgs.popup	zIndex	property	false	false	false	number
+plain	@syncfusion/ej2-dropdowns	CustomValueSpecifierEventArgs
+member	@syncfusion/ej2-dropdowns	CustomValueSpecifierEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-dropdowns	ComboBox.CustomValueSpecifierEventArgs.item
+plain	@syncfusion/ej2-dropdowns	ComboBox.CustomValueSpecifierEventArgs.item
+member	@syncfusion/ej2-dropdowns	CustomValueSpecifierEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	CustomValueSpecifierEventArgs	text	property	false	false	false	string
+type	@syncfusion/ej2-dropdowns	ComboBox.dataBound
+plain	@syncfusion/ej2-dropdowns	ComboBox.dataBound
+member	@syncfusion/ej2-dropdowns	ComboBox.dataBound	e	property	false	true	false	null
+member	@syncfusion/ej2-dropdowns	ComboBox.dataBound	items	property	false	false	false	rows
+member	@syncfusion/ej2-dropdowns	ComboBox.dataBound	name	property	false	false	false	string
+type	@syncfusion/ej2-dropdowns	ComboBox.destroyed
+plain	@syncfusion/ej2-dropdowns	ComboBox.destroyed
+member	@syncfusion/ej2-dropdowns	ComboBox.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	ComboBox.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-dropdowns	FilteringEventArgs
+member	@syncfusion/ej2-dropdowns	FilteringEventArgs	baseEventArgs	property	false	false	false	event:KeyboardEvent
+member	@syncfusion/ej2-dropdowns	FilteringEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	FilteringEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	FilteringEventArgs	preventDefaultAction	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	FilteringEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-dropdowns	FilteringEventArgs	updateData	method	false	false	true	function
+type	@syncfusion/ej2-dropdowns	ComboBox.focus
+plain	@syncfusion/ej2-dropdowns	ComboBox.focus
+member	@syncfusion/ej2-dropdowns	ComboBox.focus	event	property	false	false	false	event:FocusEvent
+member	@syncfusion/ej2-dropdowns	ComboBox.focus	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	ComboBox.focus	name	property	false	false	false	string
+type	@syncfusion/ej2-dropdowns	ComboBox.resizeStart
+type	@syncfusion/ej2-dropdowns	ComboBox.resizeStop
+type	@syncfusion/ej2-dropdowns	ComboBox.resizing
+plain	@syncfusion/ej2-dropdowns	SelectEventArgs
+member	@syncfusion/ej2-dropdowns	SelectEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	SelectEventArgs	e	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-dropdowns	SelectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-dropdowns	SelectEventArgs	item	property	false	false	false	element
+member	@syncfusion/ej2-dropdowns	SelectEventArgs	itemData	property	false	false	false	row
+member	@syncfusion/ej2-dropdowns	SelectEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-dropdowns	ComboBox.footerTemplate
+plain	@syncfusion/ej2-dropdowns	ComboBox.footerTemplate
+type	@syncfusion/ej2-dropdowns	ComboBox.groupTemplate
+plain	@syncfusion/ej2-dropdowns	ComboBox.groupTemplate
+member	@syncfusion/ej2-dropdowns	ComboBox.groupTemplate	kind	property	false	false	false	string
+type	@syncfusion/ej2-dropdowns	ComboBox.headerTemplate
+plain	@syncfusion/ej2-dropdowns	ComboBox.headerTemplate
+type	@syncfusion/ej2-dropdowns	ComboBox.itemTemplate
+type	@syncfusion/ej2-dropdowns	ComboBox.noRecordsTemplate
+plain	@syncfusion/ej2-dropdowns	ComboBox.noRecordsTemplate
+type	@syncfusion/ej2-dropdowns	ComboBox.valueTemplate
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

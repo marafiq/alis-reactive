@@ -1,0 +1,164 @@
+probe	1
+observed	attachmentRemoved
+argument	attachmentRemoved	0	object	false
+observed	attachmentUploadFailure
+argument	attachmentUploadFailure	0	object	false
+observed	attachmentUploadSuccess
+argument	attachmentUploadSuccess	0	object	false
+observed	beforeAttachmentUpload
+argument	beforeAttachmentUpload	0	object	false
+observed	promptChanged
+argument	promptChanged	0	object	false
+observed	promptRequest
+argument	promptRequest	0	object	false
+observed	stopRespondingClick
+argument	stopRespondingClick	0	object	false
+observed	bannerTemplate
+argument	bannerTemplate	0	object	false
+argument	bannerTemplate	1	object	false
+observed	footerTemplate
+argument	footerTemplate	0	object	false
+argument	footerTemplate	1	object	false
+observed	promptItemTemplate
+argument	promptItemTemplate	0	object	false
+argument	promptItemTemplate	1	object	false
+observed	promptSuggestionItemTemplate
+argument	promptSuggestionItemTemplate	0	object	false
+argument	promptSuggestionItemTemplate	1	object	false
+observed	responseItemTemplate
+argument	responseItemTemplate	0	object	false
+argument	responseItemTemplate	1	object	false
+type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved	e	property	false	false	false	event:ProgressEvent
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved	file	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	id	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	name	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	size	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	status	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	type	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.file.validationMessages
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved	name	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved	operation	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved	response	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.response
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.response
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.response	headers	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.response	readyState	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.response	statusCode	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.response	statusText	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentRemoved.response	withCredentials	property	false	false	false	boolean
+type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure	e	property	false	false	false	event:ProgressEvent
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure	file	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	id	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	name	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	size	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	status	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	type	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.file.validationMessages
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure	name	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure	operation	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure	response	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.response
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.response
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.response	headers	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.response	readyState	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.response	statusCode	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.response	statusText	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure.response	withCredentials	property	false	false	false	boolean
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadFailure	statusText	property	false	false	false	string
+type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess	e	property	false	false	false	event:ProgressEvent
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess	file	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	id	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	name	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	size	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	status	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	type	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.file.validationMessages
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess	name	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess	operation	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess	response	property	false	false	false	object
+type	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.response
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.response
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.response	headers	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.response	readyState	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.response	statusCode	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.response	statusText	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess.response	withCredentials	property	false	false	false	boolean
+member	@syncfusion/ej2-interactive-chat	AIAssistView.attachmentUploadSuccess	statusText	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	BeforeUploadEventArgs
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	currentRequest	property	false	false	false	object
+type	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.currentRequest
+chain	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.currentRequest	unexported unexported unexported
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	customFormData	property	false	false	false	array
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	fileData	property	false	false	false	object
+type	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData
+plain	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData
+member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	AIAssistView.BeforeUploadEventArgs.fileData.validationMessages
+member	@syncfusion/ej2-inputs	BeforeUploadEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-interactive-chat	PromptChangedEventArgs
+member	@syncfusion/ej2-interactive-chat	PromptChangedEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-interactive-chat	PromptChangedEventArgs	event	property	false	false	false	event:InputEvent
+member	@syncfusion/ej2-interactive-chat	PromptChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	PromptChangedEventArgs	previousValue	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	PromptChangedEventArgs	value	property	false	false	false	string
+plain	@syncfusion/ej2-interactive-chat	PromptRequestEventArgs
+member	@syncfusion/ej2-interactive-chat	PromptRequestEventArgs	attachedFiles	property	false	false	false	array
+member	@syncfusion/ej2-interactive-chat	PromptRequestEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-interactive-chat	PromptRequestEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	PromptRequestEventArgs	prompt	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	PromptRequestEventArgs	promptSuggestions	property	false	false	false	array
+member	@syncfusion/ej2-interactive-chat	PromptRequestEventArgs	responseToolbarItems	property	false	false	false	array
+plain	@syncfusion/ej2-interactive-chat	StopRespondingEventArgs
+member	@syncfusion/ej2-interactive-chat	StopRespondingEventArgs	dataIndex	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	StopRespondingEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-interactive-chat	StopRespondingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	StopRespondingEventArgs	prompt	property	false	false	false	string
+type	@syncfusion/ej2-interactive-chat	AIAssistView.bannerTemplate
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.bannerTemplate
+type	@syncfusion/ej2-interactive-chat	AIAssistView.footerTemplate
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.footerTemplate
+type	@syncfusion/ej2-interactive-chat	AIAssistView.promptItemTemplate
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.promptItemTemplate
+member	@syncfusion/ej2-interactive-chat	AIAssistView.promptItemTemplate	attachedFiles	property	false	false	false	array
+member	@syncfusion/ej2-interactive-chat	AIAssistView.promptItemTemplate	index	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	AIAssistView.promptItemTemplate	prompt	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.promptItemTemplate	toolbarItems	property	false	false	false	array
+type	@syncfusion/ej2-interactive-chat	AIAssistView.promptSuggestionItemTemplate
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.promptSuggestionItemTemplate
+member	@syncfusion/ej2-interactive-chat	AIAssistView.promptSuggestionItemTemplate	index	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	AIAssistView.promptSuggestionItemTemplate	promptSuggestion	property	false	false	false	string
+type	@syncfusion/ej2-interactive-chat	AIAssistView.responseItemTemplate
+plain	@syncfusion/ej2-interactive-chat	AIAssistView.responseItemTemplate
+member	@syncfusion/ej2-interactive-chat	AIAssistView.responseItemTemplate	index	property	false	false	false	number
+member	@syncfusion/ej2-interactive-chat	AIAssistView.responseItemTemplate	prompt	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.responseItemTemplate	response	property	false	false	false	string
+member	@syncfusion/ej2-interactive-chat	AIAssistView.responseItemTemplate	toolbarItems	property	false	false	false	array

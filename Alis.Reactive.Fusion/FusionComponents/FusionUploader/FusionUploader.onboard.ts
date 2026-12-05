@@ -1,0 +1,83 @@
+import { slice } from "../../Onboarding/slice.ts";
+import type { Gesture, OwnPage } from "../../Onboarding/facts.ts";
+
+const choose: Gesture = (page) => page.locator("#subject").setInputFiles({ name: "care-plan.txt", mimeType: "text/plain", buffer: Buffer.from("Care plan for the morning round") });
+
+const remove: Gesture = async (page, probe) => {
+  await choose(page, probe);
+  await page.getByTitle("Remove").first().click();
+};
+
+const upload: OwnPage = {
+  options: { asyncSettings: { saveUrl: "http://probe.test/", removeUrl: "http://probe.test/" } },
+  act: async (page, probe) => {
+    await choose(page, probe);
+    await page.getByRole("button", { name: "Upload", exact: true }).click();
+    await probe.seen("actionComplete");
+    await page.getByTitle("Remove").first().click();
+    await page.locator(".e-upload-file-list").waitFor({ state: "detached" });
+  },
+};
+
+const chunked: OwnPage = {
+  options: { asyncSettings: { saveUrl: "http://probe.test/", chunkSize: 64 } },
+  act: async (page, probe) => {
+    await page.locator("#subject").setInputFiles({ name: "chart.txt", mimeType: "text/plain", buffer: Buffer.alloc(640, "a") });
+    await page.getByRole("button", { name: "Upload", exact: true }).click();
+    await probe.seen("actionComplete");
+  },
+};
+
+const failed: OwnPage = {
+  options: { asyncSettings: { saveUrl: "http://probe.test/upload" } },
+  act: async (page, probe) => {
+    await choose(page, probe);
+    await page.getByRole("button", { name: "Upload", exact: true }).click();
+    await probe.seen("failure");
+  },
+};
+
+const unanswered = "and Chromium fires no upload progress for a request the probe page answers itself, as the run shows: success arrives with no progress";
+
+export default slice(import.meta, {
+  root: { module: "@syncfusion/ej2-inputs", name: "Uploader", global: "ej.inputs.Uploader" },
+  summary: "A file uploader: EJ2's Uploader, which lists the files a person chose, sent with its request container and not uploaded on its own.",
+  generic: null,
+  html: "<input id=\"subject\" type=\"file\" name=\"documents\" />",
+  options: { autoUpload: false, multiple: true },
+  handPart: "FusionUploader.Input.cs",
+  files: ["rawFile"],
+  gestures: {
+    selected: choose,
+    rendering: choose,
+    fileListRendering: choose,
+    beforeRemove: remove,
+    removing: remove,
+    clearing: async (page, probe) => {
+      await choose(page, probe);
+      await page.getByRole("button", { name: "Clear" }).click();
+    },
+    beforeUpload: upload,
+    uploading: upload,
+    success: upload,
+    change: upload,
+    actionComplete: upload,
+    failure: failed,
+    chunkUploading: chunked,
+    chunkSuccess: chunked,
+    chunkFailure: {
+      options: { asyncSettings: { saveUrl: "http://probe.test/upload", chunkSize: 64 } },
+      act: async (page, probe) => {
+        await page.locator("#subject").setInputFiles({ name: "chart.txt", mimeType: "text/plain", buffer: Buffer.alloc(640, "a") });
+        await page.getByRole("button", { name: "Upload", exact: true }).click();
+        await probe.seen("chunkFailure");
+      },
+    },
+  },
+  unraisable: {
+    progress: "EJ2 raises it in uploadInProgress, the handler of the upload request's progress event, " + unanswered,
+    pausing: "EJ2 raises it in abortUpload, from pauseUpload, which the pause icon and pause() reach only for a file chunkUploadInProgress marked in progress, the handler of the chunk request's progress event, " + unanswered,
+    resuming: "EJ2 raises it in resumeUpload, which the resume icon and resume() reach only for a file pauseUpload paused, and pausing needs the chunk request's progress event, " + unanswered,
+    canceling: "EJ2 raises it in cancelUploadingFile and chunkUploadComplete for a file the abort icon or cancel() marked canceled, and both reach only a file uploadInProgress or chunkUploadInProgress marked in progress, " + unanswered,
+  },
+});

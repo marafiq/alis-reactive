@@ -1,0 +1,66 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Grids
+@model ShiftHandoff
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Shift handoff";
+    var plan = Html.ReactivePlan<ShiftHandoff>();
+    var columns = FusionGridColumns.Of<HandoffResident>();
+}
+<link rel="stylesheet" href="~/grid-showcase.css" asp-append-version="true">
+<section class="grid-showcase">
+    <h1>Shift handoff</h1>
+    <nav aria-label="Handoff mode">
+        <a href="@CarePages.GridDirectory">Resident directory</a>
+        <a href="@CarePages.GridSelection">Team review</a>
+        <a href="@(CarePages.GridSelection + "?individual=true")">Individual follow-up</a>
+    </nav>
+    <h2>@(Model.Individual ? "Individual follow-up" : "Team review")</h2>
+    @(Html.FusionGrid(plan, "handoff-roster", Model.Residents, build => build
+        .SelectionSettings(new GridSelectionSettings { Type = Model.Individual ? SelectionType.Single : SelectionType.Multiple })
+        .Columns(new List<GridColumn>
+        {
+            new() { Field = columns.Field(r => r.ResidentId), IsPrimaryKey = true, Visible = false },
+            new() { Field = columns.Field(r => r.Name), HeaderText = "Resident" },
+            new() { Field = columns.Field(r => r.ReviewStatus), HeaderText = "Care review" },
+        })))
+    @if (Model.Individual)
+    {
+        @(Html.NativeButton("follow-up", "Include or remove " + Model.NextFollowUp.Name).Reactive(plan, b => b.Click, (clicked, pipeline) =>
+        {
+            var grid = pipeline.Component<FusionGrid>("handoff-roster");
+            grid.SelectRow(grid.GetRowIndexByPrimaryKey(Model.NextFollowUp.ResidentId), true);
+        }))
+    }
+    else
+    {
+        @(Html.NativeButton("due-for-review", "Select residents due for review").Reactive(plan, b => b.Click, (clicked, pipeline) =>
+            pipeline.Component<FusionGrid>("handoff-roster").SelectRows(Model.DuePositions)))
+    }
+    @(Html.NativeButton("pin-reviews", "Pin overdue reviews").Reactive(plan, button => button.Click, (clicked, pipeline) =>
+    {
+        var roster = pipeline.Component<FusionGrid>("handoff-roster");
+        roster.PinRows<HandoffResident>(roster.GetCurrentViewRecords<HandoffResident>().Where(resident => resident.ReviewDue));
+    }))
+    @(Html.NativeButton("unpin-reviews", "Clear review pins").Reactive(plan, button => button.Click, (clicked, pipeline) =>
+    {
+        var roster = pipeline.Component<FusionGrid>("handoff-roster");
+        roster.UnpinRows<HandoffResident>(roster.GetCurrentViewRecords<HandoffResident>().Where(resident => resident.ReviewDue));
+    }))
+    @(Html.NativeButton("preview-handoff", "Prepare handoff preview").Reactive(plan, b => b.Click, (clicked, pipeline) =>
+    {
+        var selected = pipeline.Component<FusionGrid>("handoff-roster").GetSelectedRecords<HandoffResident>();
+        pipeline.When(selected.Any())
+            .Then(pipeline => pipeline.Element("handoff-preview").Text.Set(selected.Select(resident => resident.Name)))
+            .Else(pipeline => pipeline.Element("handoff-preview").Text.Set("No residents selected"));
+    }))
+    <p>Handoff preview: <output id="handoff-preview">Awaiting selection</output></p>
+</section>
+@Html.RenderPlan(plan)

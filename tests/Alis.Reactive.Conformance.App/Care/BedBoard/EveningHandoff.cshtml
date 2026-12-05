@@ -1,0 +1,69 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Grids
+@model EveningHandoff
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Evening handoff";
+    var plan = Html.ReactivePlan<EveningHandoff>();
+    var columns = FusionGridColumns.Of<HandoffEntry>();
+}
+<link rel="stylesheet" href="~/bed-board/evening-handoff.css" asp-append-version="true">
+<article class="handoff">
+    <header>
+        <p class="handoff-community">@Model.Community</p>
+        <h1>Evening handoff</h1>
+        <p>Take the resident service schedule to the shift briefing.</p>
+        <nav aria-label="Care directory">
+            <a href="@CarePages.GridDirectory">Resident directory</a>
+        </nav>
+    </header>
+    <section aria-labelledby="schedule-title">
+        <div class="handoff-section">
+            <h2 id="schedule-title">Service schedule</h2>
+            <p>@Model.Entries.Count assignments</p>
+        </div>
+        @(Html.FusionGrid(plan, "handoff-roster", Model.Entries, build => build
+            .AllowExcelExport(true)
+            .AllowPdfExport(true)
+            .AllowTextWrap(true)
+            .Columns(new List<GridColumn>
+            {
+                new() { Field = columns.Field(e => e.Time), HeaderText = "Time", Width = "80" },
+                new() { Field = columns.Field(e => e.Resident), HeaderText = "Resident", Width = "140" },
+                new() { Field = columns.Field(e => e.Room), HeaderText = "Room", Width = "100" },
+                new() { Field = columns.Field(e => e.Task), HeaderText = "Assignment", Width = "220" },
+                new() { Field = columns.Field(e => e.Team), HeaderText = "Assigned team", Width = "150" },
+            })))
+    </section>
+    <section class="handoff-export" aria-labelledby="export-title">
+        <div>
+            <h2 id="export-title">Export schedule</h2>
+            <p>Spreadsheet for coordination, CSV for import, or PDF for the briefing table.</p>
+            <div class="handoff-formats">
+                <button type="button" @Html.Raises(plan, HandoffExports.Requested, new HandoffExport(HandoffFormat.Excel))>Export to Excel</button>
+                <button type="button" @Html.Raises(plan, HandoffExports.Requested, new HandoffExport(HandoffFormat.Csv))>Export to CSV</button>
+                <button type="button" @Html.Raises(plan, HandoffExports.Requested, new HandoffExport(HandoffFormat.Pdf))>Export to PDF</button>
+            </div>
+        </div>
+        <p class="handoff-status">Export status <output id="export-status" aria-label="Export status">Ready</output></p>
+    </section>
+</article>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(HandoffExports.Requested, HandlerPolicy.Skip, (requested, pipeline) =>
+    {
+        var format = requested.Read(export => export.Format);
+        pipeline.Element("export-status").Text.Set("Exporting");
+        pipeline.When(format.Eq(HandoffFormat.Excel))
+            .Then(pipeline => pipeline.Component<FusionGrid>("handoff-roster").ExcelExport())
+            .ElseIf(format.Eq(HandoffFormat.Csv))
+            .Then(pipeline => pipeline.Component<FusionGrid>("handoff-roster").CsvExport())
+            .Else(pipeline => pipeline.Component<FusionGrid>("handoff-roster").PdfExport());
+        pipeline.Element("export-status").Text.Set("Export command finished");
+    }));
+}
+@Html.RenderPlan(plan)

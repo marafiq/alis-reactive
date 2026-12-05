@@ -1,0 +1,118 @@
+probe	1
+observed	beforeClose
+argument	beforeClose	0	object	false
+observed	beforeOpen
+argument	beforeOpen	0	object	false
+observed	beforeSanitizeHtml
+argument	beforeSanitizeHtml	0	object	false
+observed	close
+argument	close	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	drag
+argument	drag	0	object	false
+observed	dragStart
+argument	dragStart	0	object	false
+observed	dragStop
+argument	dragStop	0	object	false
+observed	open
+argument	open	0	object	false
+observed	overlayClick
+argument	overlayClick	0	event:PointerEvent	false
+observed	resizeStart
+argument	resizeStart	0	event:MouseEvent	false
+observed	resizeStop
+argument	resizeStop	0	event:MouseEvent	false
+observed	resizing
+argument	resizing	0	event:MouseEvent	false
+observed	content
+argument	content	0	object	false
+argument	content	1	object	false
+argument	content	2	string	false
+observed	footerTemplate
+argument	footerTemplate	0	object	false
+argument	footerTemplate	1	object	false
+argument	footerTemplate	2	string	false
+observed	header
+argument	header	0	object	false
+argument	header	1	object	false
+argument	header	2	string	false
+plain	@syncfusion/ej2-popups	BeforeCloseEventArgs
+member	@syncfusion/ej2-popups	BeforeCloseEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-popups	BeforeCloseEventArgs	closedBy	property	false	false	false	string
+member	@syncfusion/ej2-popups	BeforeCloseEventArgs	container	property	false	false	false	element
+member	@syncfusion/ej2-popups	BeforeCloseEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-popups	BeforeCloseEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-popups	BeforeCloseEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-popups	BeforeCloseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-popups	BeforeCloseEventArgs	preventFocus	property	false	false	false	boolean
+member	@syncfusion/ej2-popups	BeforeCloseEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-popups	BeforeOpenEventArgs
+member	@syncfusion/ej2-popups	BeforeOpenEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-popups	BeforeOpenEventArgs	container	property	false	false	false	element
+member	@syncfusion/ej2-popups	BeforeOpenEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-popups	BeforeOpenEventArgs	maxHeight	property	false	false	false	string
+member	@syncfusion/ej2-popups	BeforeOpenEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-popups	BeforeOpenEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-popups	BeforeSanitizeHtmlArgs
+member	@syncfusion/ej2-popups	BeforeSanitizeHtmlArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-popups	BeforeSanitizeHtmlArgs	helper	property	false	true	false	null
+member	@syncfusion/ej2-popups	BeforeSanitizeHtmlArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-popups	BeforeSanitizeHtmlArgs	selectors	property	false	false	false	object
+type	@syncfusion/ej2-popups	Dialog.BeforeSanitizeHtmlArgs.selectors
+plain	@syncfusion/ej2-popups	Dialog.BeforeSanitizeHtmlArgs.selectors
+member	@syncfusion/ej2-popups	Dialog.BeforeSanitizeHtmlArgs.selectors	attributes	property	false	false	false	array
+member	@syncfusion/ej2-popups	Dialog.BeforeSanitizeHtmlArgs.selectors	tags	property	false	false	false	array
+type	@syncfusion/ej2-popups	Dialog.close
+plain	@syncfusion/ej2-popups	Dialog.close
+member	@syncfusion/ej2-popups	Dialog.close	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-popups	Dialog.close	closedBy	property	false	false	false	string
+member	@syncfusion/ej2-popups	Dialog.close	container	property	false	false	false	element
+member	@syncfusion/ej2-popups	Dialog.close	element	property	false	false	false	element
+member	@syncfusion/ej2-popups	Dialog.close	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-popups	Dialog.close	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-popups	Dialog.close	name	property	false	false	false	string
+member	@syncfusion/ej2-popups	Dialog.close	preventFocus	property	false	false	false	boolean
+member	@syncfusion/ej2-popups	Dialog.close	target	property	false	false	false	element
+type	@syncfusion/ej2-popups	Dialog.destroyed
+plain	@syncfusion/ej2-popups	Dialog.destroyed
+member	@syncfusion/ej2-popups	Dialog.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-popups	Dialog.destroyed	name	property	false	false	false	string
+type	@syncfusion/ej2-popups	Dialog.drag
+plain	@syncfusion/ej2-popups	Dialog.drag
+member	@syncfusion/ej2-popups	Dialog.drag	element	property	false	false	false	element
+member	@syncfusion/ej2-popups	Dialog.drag	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-popups	Dialog.drag	name	property	false	false	false	string
+member	@syncfusion/ej2-popups	Dialog.drag	target	property	false	false	false	element
+type	@syncfusion/ej2-popups	Dialog.dragStart
+plain	@syncfusion/ej2-popups	Dialog.dragStart
+member	@syncfusion/ej2-popups	Dialog.dragStart	bindEvents	property	false	true	false	null
+member	@syncfusion/ej2-popups	Dialog.dragStart	dragElement	property	false	false	false	element
+member	@syncfusion/ej2-popups	Dialog.dragStart	element	property	false	false	false	element
+member	@syncfusion/ej2-popups	Dialog.dragStart	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-popups	Dialog.dragStart	name	property	false	false	false	string
+member	@syncfusion/ej2-popups	Dialog.dragStart	target	property	false	false	false	element
+type	@syncfusion/ej2-popups	Dialog.dragStop
+plain	@syncfusion/ej2-popups	Dialog.dragStop
+member	@syncfusion/ej2-popups	Dialog.dragStop	element	property	false	false	false	element
+member	@syncfusion/ej2-popups	Dialog.dragStop	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-popups	Dialog.dragStop	helper	property	false	false	false	element
+member	@syncfusion/ej2-popups	Dialog.dragStop	name	property	false	false	false	string
+member	@syncfusion/ej2-popups	Dialog.dragStop	target	property	false	false	false	element
+type	@syncfusion/ej2-popups	Dialog.open
+plain	@syncfusion/ej2-popups	Dialog.open
+member	@syncfusion/ej2-popups	Dialog.open	container	property	false	false	false	element
+member	@syncfusion/ej2-popups	Dialog.open	element	property	false	false	false	element
+member	@syncfusion/ej2-popups	Dialog.open	name	property	false	false	false	string
+member	@syncfusion/ej2-popups	Dialog.open	preventFocus	property	false	false	false	boolean
+member	@syncfusion/ej2-popups	Dialog.open	target	property	false	false	false	element
+type	@syncfusion/ej2-popups	Dialog.overlayClick
+type	@syncfusion/ej2-popups	Dialog.resizeStart
+type	@syncfusion/ej2-popups	Dialog.resizeStop
+type	@syncfusion/ej2-popups	Dialog.resizing
+type	@syncfusion/ej2-popups	Dialog.content
+plain	@syncfusion/ej2-popups	Dialog.content
+type	@syncfusion/ej2-popups	Dialog.footerTemplate
+plain	@syncfusion/ej2-popups	Dialog.footerTemplate
+type	@syncfusion/ej2-popups	Dialog.header
+plain	@syncfusion/ej2-popups	Dialog.header

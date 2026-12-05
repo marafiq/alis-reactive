@@ -1,0 +1,107 @@
+coverage	1
+FusionTooltip	addEventListener	skip	EJ2 base plumbing
+FusionTooltip	afterClose	door	Event<TooltipEventArgs>
+FusionTooltip	afterOpen	door	Event<TooltipEventArgs>
+FusionTooltip	allowServerDataBinding	skip	EJ2 base plumbing
+FusionTooltip	animation	door	LiveObject<AnimationModel>
+FusionTooltip	appendTo	skip	EJ2 base plumbing
+FusionTooltip	beforeClose	door	Event<TooltipEventArgs>
+FusionTooltip	beforeCollision	door	Event<TooltipEventArgs>
+FusionTooltip	beforeOpen	door	Event<TooltipEventArgs>
+FusionTooltip	beforeRender	door	Event<TooltipEventArgs>
+FusionTooltip	close	door	2 overloads
+FusionTooltip	closeDelay	door	Property<double>
+FusionTooltip	container	door	Property<string>
+FusionTooltip	container	door	LiveObject<HTMLElement>
+FusionTooltip	content	door	WriteOnly<string>
+ContentArgs	propName	door	Argument
+ContentArgs	data	door	Argument
+FusionTooltip	content	door	Callback<ContentArgs, string>
+FusionTooltip	created	skip	EJ2 base plumbing
+FusionTooltip	cssClass	door	Property<string?>
+FusionTooltip	currentContext	skip	EJ2 base plumbing
+FusionTooltip	dataBind	door	1 overload
+FusionTooltip	destroy	door	1 overload
+FusionTooltip	destroyed	door	Event<DestroyedEventArgs>
+FusionTooltip	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionTooltip	element	door	LiveObject<HTMLElement>
+FusionTooltip	enableHtmlParse	door	Property<bool>
+FusionTooltip	enableHtmlSanitizer	door	Property<bool>
+FusionTooltip	enablePersistence	door	Property<bool>
+FusionTooltip	enableRtl	door	Property<bool>
+FusionTooltip	getRootElement	door	1 overload
+FusionTooltip	height	door	WriteOnly<double>
+FusionTooltip	height	door	WriteOnly<string>
+FusionTooltip	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+FusionTooltip	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionTooltip	isAngular	skip	EJ2 base plumbing
+FusionTooltip	isDestroyed	door	Property<bool>
+FusionTooltip	isReact	skip	EJ2 base plumbing
+FusionTooltip	isServerRendered	skip	EJ2 base plumbing
+FusionTooltip	isSticky	door	Property<bool>
+FusionTooltip	isVue	skip	EJ2 base plumbing
+FusionTooltip	locale	door	Property<string>
+FusionTooltip	mouseTrail	door	Property<bool>
+FusionTooltip	offsetX	door	Property<double>
+FusionTooltip	offsetY	door	Property<double>
+FusionTooltip	open	door	3 overloads
+FusionTooltip	openDelay	door	Property<double>
+FusionTooltip	opensOn	door	Property<string>
+FusionTooltip	portals	skip	EJ2 base plumbing
+FusionTooltip	position	door	Property<FusionTooltipPosition>
+FusionTooltip	refresh	door	2 overloads
+FusionTooltip	removeEventListener	skip	EJ2 base plumbing
+FusionTooltip	root	skip	EJ2 base plumbing
+FusionTooltip	serverDataBind	skip	EJ2 base plumbing
+FusionTooltip	showTipPointer	door	Property<bool>
+FusionTooltip	target	door	Property<string>
+FusionTooltip	tipPointerPosition	door	Property<FusionTooltipTipPointerPosition>
+FusionTooltip	width	door	WriteOnly<double>
+FusionTooltip	width	door	WriteOnly<string>
+FusionTooltip	windowCollision	door	Property<bool>
+TooltipEventArgs	cancel	door	Property<bool>
+TooltipEventArgs	collidedPosition	door	Property<string>
+TooltipEventArgs	element	door	LiveObject<HTMLElement>
+TooltipEventArgs	event	door	LiveObject<EventObject>
+TooltipEventArgs	isInteracted	door	Property<bool>
+TooltipEventArgs	name	door	Property<string>
+TooltipEventArgs	target	door	LiveObject<HTMLElement>
+TooltipEventArgs	type	door	ReadOnly<string?>
+AnimationModel	close	door	LiveObject<TooltipAnimationSettings>
+AnimationModel	open	door	LiveObject<TooltipAnimationSettings>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+TooltipAnimationSettings	delay	door	Property<double>
+TooltipAnimationSettings	duration	door	Property<double>
+TooltipAnimationSettings	effect	door	Property<FusionTooltipEffect>
+FusionTooltip	container	door	ReadOnly<HTMLElement>
+FusionTooltip	element	door	ReadOnly<HTMLElement>
+TooltipEventArgs	element	door	ReadOnly<HTMLElement?>
+TooltipEventArgs	target	door	ReadOnly<HTMLElement>

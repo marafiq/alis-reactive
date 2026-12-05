@@ -1,0 +1,178 @@
+coverage	1
+FusionMenu	addEventListener	skip	EJ2 base plumbing
+FusionMenu	allowServerDataBinding	skip	EJ2 base plumbing
+FusionMenu	animationSettings	door	LiveObject<MenuAnimationSettingsModel>
+FusionMenu	appendTo	skip	EJ2 base plumbing
+FusionMenu	beforeClose	door	Event<BeforeOpenCloseMenuEventArgs>
+FusionMenu	beforeItemRender	door	Event<MenuEventArgs>
+FusionMenu	beforeOpen	door	Event<BeforeOpenCloseMenuEventArgs>
+FusionMenu	close	door	1 overload
+FusionMenu	created	skip	EJ2 base plumbing
+FusionMenu	cssClass	door	Property<string>
+FusionMenu	currentContext	skip	EJ2 base plumbing
+FusionMenu	dataBind	door	1 overload
+FusionMenu	destroy	door	1 overload
+FusionMenu	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionMenu	element	door	LiveObject<HTMLUListElement>
+FusionMenu	enableHtmlSanitizer	door	Property<bool>
+FusionMenu	enableItems	door	3 overloads
+FusionMenu	enablePersistence	door	Property<bool>
+FusionMenu	enableRtl	door	Property<bool>
+FusionMenu	enableScrolling	door	Property<bool>
+FusionMenu	fields	door	LiveObject<FieldSettingsModel>
+FusionMenu	getItemIndex	door	4 overloads
+FusionMenu	getMenuWidth	door	1 overload
+FusionMenu	getRootElement	door	1 overload
+FusionMenu	hamburgerMode	door	Property<bool>
+FusionMenu	hideItems	door	2 overloads
+FusionMenu	hoverDelay	door	Property<double>
+FusionMenu	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionMenu	insertAfter	door	2 overloads
+FusionMenu	insertBefore	door	2 overloads
+FusionMenu	isAngular	skip	EJ2 base plumbing
+FusionMenu	isDestroyed	door	Property<bool>
+FusionMenu	isReact	skip	EJ2 base plumbing
+FusionMenu	isServerRendered	skip	EJ2 base plumbing
+FusionMenu	isVue	skip	EJ2 base plumbing
+FusionMenu	items	door	Property<IReadOnlyList<TRow>>
+FusionMenu	locale	door	Property<string>
+FusionMenu	onClose	door	Event<OpenCloseMenuEventArgs>
+FusionMenu	onOpen	door	Event<OpenCloseMenuEventArgs>
+FusionMenu	open	door	1 overload
+FusionMenu	orientation	door	Property<FusionMenuOrientation>
+FusionMenu	portals	skip	EJ2 base plumbing
+FusionMenu	refresh	door	1 overload
+FusionMenu	removeEventListener	skip	EJ2 base plumbing
+FusionMenu	removeItems	door	2 overloads
+FusionMenu	root	skip	EJ2 base plumbing
+FusionMenu	select	door	Event<MenuEventArgs>
+FusionMenu	serverDataBind	skip	EJ2 base plumbing
+FusionMenu	setItem	door	3 overloads
+FusionMenu	showItemOnClick	door	Property<bool>
+FusionMenu	showItems	door	2 overloads
+FusionMenu	target	door	Property<string>
+FusionMenu	template	door	WriteOnly<string>
+TemplateArgs	propName	door	Argument
+TemplateArgs	data	door	Argument
+FusionMenu	template	door	Callback<TemplateArgs, string>
+FusionMenu	title	door	Property<string>
+MenuAnimationSettingsModel	duration	door	Property<double>
+MenuAnimationSettingsModel	easing	door	Property<string>
+MenuAnimationSettingsModel	effect	door	Property<FusionMenuMenuEffect>
+BeforeOpenCloseMenuEventArgs	cancel	door	Property<bool>
+BeforeOpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
+BeforeOpenCloseMenuEventArgs	event	door	LiveObject<EventObject>
+BeforeOpenCloseMenuEventArgs	isFocused	door	Property<bool>
+BeforeOpenCloseMenuEventArgs	items	door	LiveObjects<MenuItemModel>
+BeforeOpenCloseMenuEventArgs	left	door	Property<double>
+BeforeOpenCloseMenuEventArgs	name	door	Property<string>
+BeforeOpenCloseMenuEventArgs	parentItem	door	LiveObject<MenuItemModel>
+BeforeOpenCloseMenuEventArgs	showSubMenuOn	door	Property<FusionMenuMenuOpenType>
+BeforeOpenCloseMenuEventArgs	top	door	Property<double>
+MenuEventArgs	element	door	LiveObject<HTMLElement>
+MenuEventArgs	event	door	LiveObject<EventObject>
+MenuEventArgs	item	door	LiveObject<MenuItemModel>
+MenuEventArgs	name	door	Property<string>
+HTMLUListElement	blur	door	1 overload
+HTMLUListElement	className	door	Property<string>
+HTMLUListElement	click	door	1 overload
+HTMLUListElement	clientHeight	door	ReadOnly<double>
+HTMLUListElement	clientWidth	door	ReadOnly<double>
+HTMLUListElement	focus	door	1 overload
+HTMLUListElement	getAttribute	door	1 overload
+HTMLUListElement	hasAttribute	door	1 overload
+HTMLUListElement	id	door	Property<string>
+HTMLUListElement	innerText	door	Property<string>
+HTMLUListElement	nodeName	door	ReadOnly<string>
+HTMLUListElement	nodeType	door	ReadOnly<double>
+HTMLUListElement	offsetHeight	door	ReadOnly<double>
+HTMLUListElement	offsetLeft	door	ReadOnly<double>
+HTMLUListElement	offsetTop	door	ReadOnly<double>
+HTMLUListElement	offsetWidth	door	ReadOnly<double>
+HTMLUListElement	scrollHeight	door	ReadOnly<double>
+HTMLUListElement	scrollLeft	door	Property<double>
+HTMLUListElement	scrollTop	door	Property<double>
+HTMLUListElement	scrollWidth	door	ReadOnly<double>
+HTMLUListElement	tagName	door	ReadOnly<string>
+HTMLUListElement	textContent	door	Property<string>
+HTMLUListElement	title	door	Property<string>
+FieldSettingsModel	children	door	Property<string>
+FieldSettingsModel	children	door	Property<IReadOnlyList<string>>
+FieldSettingsModel	iconCss	door	Property<string>
+FieldSettingsModel	iconCss	door	Property<IReadOnlyList<string>>
+FieldSettingsModel	itemId	door	Property<string>
+FieldSettingsModel	itemId	door	Property<IReadOnlyList<string>>
+FieldSettingsModel	parentId	door	Property<string>
+FieldSettingsModel	parentId	door	Property<IReadOnlyList<string>>
+FieldSettingsModel	separator	door	Property<string>
+FieldSettingsModel	separator	door	Property<IReadOnlyList<string>>
+FieldSettingsModel	text	door	Property<string>
+FieldSettingsModel	text	door	Property<IReadOnlyList<string>>
+FieldSettingsModel	url	door	Property<string>
+FieldSettingsModel	url	door	Property<IReadOnlyList<string>>
+MenuItem	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+MenuItem	iconCss	door	Property<string?>
+MenuItem	id	door	Property<string>
+MenuItem	items	door	LiveObjects<MenuItemModel>
+MenuItem	separator	door	Property<bool>
+MenuItem	text	door	Property<string>
+MenuItem	url	door	Property<string>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+OpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
+OpenCloseMenuEventArgs	items	skip	the probe saw array
+OpenCloseMenuEventArgs	name	door	Property<string>
+OpenCloseMenuEventArgs	parentItem	door	LiveObject<MenuItemModel>
+TemplateArgs	htmlAttributes	skip	the probe saw null
+TemplateArgs	iconCss	skip	the probe saw null
+TemplateArgs	id	door	Property<string>
+TemplateArgs	items	skip	the probe saw array
+TemplateArgs	separator	door	Property<bool>
+TemplateArgs	text	door	Property<string>
+TemplateArgs	url	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+MenuItemModel	htmlAttributes	skip	untyped (any or Object), not observed by the probe
+MenuItemModel	iconCss	door	Property<string?>
+MenuItemModel	id	door	Property<string>
+MenuItemModel	items	door	LiveObjects<MenuItemModel>
+MenuItemModel	separator	door	Property<bool>
+MenuItemModel	text	door	Property<string>
+MenuItemModel	url	door	Property<string>

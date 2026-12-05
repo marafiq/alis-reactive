@@ -1,0 +1,3290 @@
+coverage	1
+FusionSchedule	actionBegin	door	Event<ActionEventArgs>
+FusionSchedule	actionComplete	door	Event<ActionEventArgs>
+FusionSchedule	actionFailure	door	Event<ActionEventArgs>
+FusionSchedule	activeCellsData	door	LiveObject<CellClickEventArgs>
+FusionSchedule	activeEventData	door	LiveObject<EventClickArgs>
+FusionSchedule	activeEventTemplates	door	Property<IReadOnlyList<string>>
+FusionSchedule	activeView	door	LiveObject<IRenderer>
+FusionSchedule	activeViewOptions	door	LiveObject<ViewsData>
+FusionSchedule	adaptiveGroupIndex	door	Property<int>
+FusionSchedule	addEvent	door	2 overloads
+FusionSchedule	addEventListener	skip	EJ2 base plumbing
+FusionSchedule	addResource	skip	parameter resources has no usable type
+FusionSchedule	agendaDaysCount	door	Property<int>
+FusionSchedule	agendaModule	door	LiveObject<Agenda>
+FusionSchedule	allowClipboard	door	Property<bool>
+FusionSchedule	allowDragAndDrop	door	Property<bool>
+FusionSchedule	allowInline	door	Property<bool>
+FusionSchedule	allowKeyboardInteraction	door	Property<bool>
+FusionSchedule	allowMultiCellSelection	door	Property<bool>
+FusionSchedule	allowMultiDrag	door	Property<bool>
+FusionSchedule	allowMultiRowSelection	door	Property<bool>
+FusionSchedule	allowOverlap	door	Property<bool>
+FusionSchedule	allowResizing	door	Property<bool>
+FusionSchedule	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSchedule	allowSwiping	door	Property<bool>
+FusionSchedule	appendTo	skip	EJ2 base plumbing
+FusionSchedule	beforePaste	door	Event<BeforePasteEventArgs>
+FusionSchedule	beforePrint	door	Event<BeforePrintEventArgs>
+FusionSchedule	blockData	skip	untyped (any or Object), not observed by the probe
+FusionSchedule	blockProcessed	skip	untyped (any or Object), not observed by the probe
+FusionSchedule	calendarMode	door	Property<FusionScheduleCalendarType>
+FusionSchedule	calendarUtil	door	LiveObject<CalendarUtilObject>
+FusionSchedule	cellClick	door	Event<CellClickEventArgs>
+FusionSchedule	cellDoubleClick	door	Event<CellClickEventArgs>
+FusionSchedule	cellHeaderTemplate	door	WriteOnly<string>
+CellHeaderTemplateArgs	propName	door	Argument
+CellHeaderTemplateArgs	data	door	Argument
+FusionSchedule	cellHeaderTemplate	door	Callback<CellHeaderTemplateArgs, string>
+FusionSchedule	cellTemplate	door	WriteOnly<string>
+CellTemplateArgs	propName	door	Argument
+CellTemplateArgs	data	door	Argument
+FusionSchedule	cellTemplate	door	Callback<CellTemplateArgs, string>
+FusionSchedule	changeCurrentView	door	2 overloads
+FusionSchedule	closeEditor	door	1 overload
+FusionSchedule	closeOverlapAlert	door	1 overload
+FusionSchedule	closeQuickInfoPopup	door	1 overload
+FusionSchedule	closeTooltip	door	1 overload
+FusionSchedule	collapseResource	door	2 overloads
+FusionSchedule	copy	skip	parameter elements has no usable type
+FusionSchedule	created	skip	EJ2 base plumbing
+FusionSchedule	crudModule	door	LiveObject<Crud>
+FusionSchedule	cssClass	door	Property<string?>
+FusionSchedule	currentAction	door	Property<FusionScheduleCurrentAction>
+FusionSchedule	currentContext	skip	EJ2 base plumbing
+FusionSchedule	currentTimezoneDate	door	Property<DateTime>
+FusionSchedule	currentView	door	Property<FusionScheduleView>
+FusionSchedule	cut	skip	parameter elements has no usable type
+FusionSchedule	dataBind	door	1 overload
+FusionSchedule	dataBinding	door	Event<ReturnType>
+FusionSchedule	dataBound	door	Event<ReturnType>
+FusionSchedule	dataModule	door	LiveObject<Data>
+FusionSchedule	dateFormat	door	Property<string?>
+FusionSchedule	dateHeaderTemplate	door	WriteOnly<string>
+DateHeaderTemplateArgs	propName	door	Argument
+DateHeaderTemplateArgs	data	door	Argument
+FusionSchedule	dateHeaderTemplate	door	Callback<DateHeaderTemplateArgs, string>
+FusionSchedule	dateRangeTemplate	door	WriteOnly<string>
+DateRangeTemplateArgs	propName	door	Argument
+DateRangeTemplateArgs	data	door	Argument
+FusionSchedule	dateRangeTemplate	door	Callback<DateRangeTemplateArgs, string>
+FusionSchedule	dayHeaderTemplate	door	WriteOnly<string>
+DayHeaderTemplateArgs	propName	door	Argument
+DayHeaderTemplateArgs	data	door	Argument
+FusionSchedule	dayHeaderTemplate	door	Callback<DayHeaderTemplateArgs, string>
+FusionSchedule	dayModule	door	LiveObject<Day>
+FusionSchedule	deleteEvent	door	4 overloads
+FusionSchedule	destroy	door	1 overload
+FusionSchedule	destroyed	door	Event<DestroyedEventArgs>
+FusionSchedule	drag	door	Event<DragEventArgs>
+FusionSchedule	dragAndDropModule	door	LiveObject<DragAndDrop>
+FusionSchedule	dragStart	door	Event<DragEventArgs>
+FusionSchedule	dragStop	door	Event<DragEventArgs>
+FusionSchedule	editorFooterTemplate	door	WriteOnly<string>
+EditorFooterTemplateArgs	propName	door	Argument
+EditorFooterTemplateArgs	data	door	Argument
+FusionSchedule	editorFooterTemplate	door	Callback<EditorFooterTemplateArgs, string>
+FusionSchedule	editorHeaderTemplate	door	WriteOnly<string>
+EditorHeaderTemplateArgs	propName	door	Argument
+EditorHeaderTemplateArgs	data	door	Argument
+FusionSchedule	editorHeaderTemplate	door	Callback<EditorHeaderTemplateArgs, string>
+FusionSchedule	editorTemplate	door	WriteOnly<string>
+EditorTemplateArgs	propName	door	Argument
+EditorTemplateArgs	data	door	Argument
+FusionSchedule	editorTemplate	door	Callback<EditorTemplateArgs, string>
+FusionSchedule	editorTitles	door	LiveObject<EventFieldsMapping>
+FusionSchedule	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSchedule	element	door	LiveObject<HTMLElement>
+FusionSchedule	enableAdaptiveUI	door	Property<bool>
+FusionSchedule	enableAllDayScroll	door	Property<bool>
+FusionSchedule	enableHtmlSanitizer	door	Property<bool>
+FusionSchedule	enablePersistence	door	Property<bool>
+FusionSchedule	enableRecurrenceValidation	door	Property<bool>
+FusionSchedule	enableRtl	door	Property<bool>
+FusionSchedule	endHour	door	Property<string>
+FusionSchedule	eventBase	door	LiveObject<EventBaseObject>
+FusionSchedule	eventClick	door	Event<EventClickArgs>
+FusionSchedule	eventDoubleClick	door	Event<EventClickArgs>
+FusionSchedule	eventDragArea	door	Property<string?>
+FusionSchedule	eventFields	door	LiveObject<EventFieldsMapping>
+FusionSchedule	eventRendered	door	Event<EventRenderedArgs>
+FusionSchedule	eventSettings	door	LiveObject<EventSettingsModel>
+FusionSchedule	eventTooltip	door	LiveObject<EventTooltipObject>
+FusionSchedule	eventWindow	door	LiveObject<EventWindowObject>
+FusionSchedule	eventsData	skip	untyped (any or Object), not observed by the probe
+FusionSchedule	eventsProcessed	skip	untyped (any or Object), not observed by the probe
+FusionSchedule	excelExport	door	Event<ExcelExportEventArgs>
+FusionSchedule	excelExportModule	door	LiveObject<ExcelExportObject>
+FusionSchedule	expandResource	door	2 overloads
+FusionSchedule	exportToExcel	door	2 overloads
+FusionSchedule	exportToICalendar	door	2 overloads
+FusionSchedule	firstDayOfWeek	door	Property<double>
+FusionSchedule	firstMonthOfYear	door	Property<double>
+FusionSchedule	generateEventOccurrences	skip	parameter event has no usable type
+FusionSchedule	getBlockEvents	door	4 overloads
+FusionSchedule	getCellDetails	door	1 overload
+FusionSchedule	getCurrentViewDates	door	1 overload
+FusionSchedule	getCurrentViewEvents	door	1 overload
+FusionSchedule	getCurrentViewIndex	door	1 overload
+FusionSchedule	getDateRangeText	door	1 overload
+FusionSchedule	getDeletedOccurrences	door	2 overloads
+FusionSchedule	getEventDetails	door	1 overload
+FusionSchedule	getEventMaxID	skip	a return that is a union
+FusionSchedule	getEventTemplateName	door	1 overload
+FusionSchedule	getEvents	door	4 overloads
+FusionSchedule	getIndexFromResourceId	door	4 overloads
+FusionSchedule	getOccurrencesByID	door	2 overloads
+FusionSchedule	getOccurrencesByRange	door	1 overload
+FusionSchedule	getResourceCollections	door	1 overload
+FusionSchedule	getResourcesByIndex	door	1 overload
+FusionSchedule	getRootElement	door	1 overload
+FusionSchedule	getSelectedElements	door	1 overload
+FusionSchedule	getViewDates	door	2 overloads
+FusionSchedule	globalize	door	LiveObject<Internationalization>
+FusionSchedule	group	door	LiveObject<GroupModel>
+FusionSchedule	headerIndentTemplate	door	WriteOnly<string>
+HeaderIndentTemplateArgs	propName	door	Argument
+HeaderIndentTemplateArgs	data	door	Argument
+FusionSchedule	headerIndentTemplate	door	Callback<HeaderIndentTemplateArgs, string>
+FusionSchedule	headerModule	door	LiveObject<HeaderRenderer>
+FusionSchedule	headerRows	door	LiveObjects<HeaderRowsModel>
+FusionSchedule	height	door	WriteOnly<double>
+FusionSchedule	height	door	WriteOnly<string>
+FusionSchedule	hideEmptyAgendaDays	door	Property<bool>
+FusionSchedule	hideSpinner	door	1 overload
+FusionSchedule	hover	door	Event<HoverEventArgs>
+FusionSchedule	iCalendarExportModule	door	LiveObject<ICalendarExport>
+FusionSchedule	iCalendarImportModule	door	LiveObject<ICalendarImport>
+FusionSchedule	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSchedule	importICalendar	door	1 overload
+FusionSchedule	inlineModule	door	LiveObject<InlineEdit>
+FusionSchedule	internalTimeFormat	door	Property<string>
+FusionSchedule	isAdaptive	door	Property<bool>
+FusionSchedule	isAngular	skip	EJ2 base plumbing
+FusionSchedule	isDestroyed	door	Property<bool>
+FusionSchedule	isPrinting	door	Property<bool>
+FusionSchedule	isReact	skip	EJ2 base plumbing
+FusionSchedule	isServerRendered	skip	EJ2 base plumbing
+FusionSchedule	isSlotAvailable	door	3 overloads
+FusionSchedule	isVue	skip	EJ2 base plumbing
+FusionSchedule	keyboardInteractionModule	door	LiveObject<KeyboardInteraction>
+FusionSchedule	locale	door	Property<string>
+FusionSchedule	localeObj	door	LiveObject<L10n>
+FusionSchedule	maxDate	door	Property<DateTime>
+FusionSchedule	minDate	door	Property<DateTime>
+FusionSchedule	monthAgendaModule	door	LiveObject<MonthAgenda>
+FusionSchedule	monthHeaderTemplate	door	WriteOnly<string>
+MonthHeaderTemplateArgs	propName	door	Argument
+MonthHeaderTemplateArgs	data	door	Argument
+FusionSchedule	monthHeaderTemplate	door	Callback<MonthHeaderTemplateArgs, string>
+FusionSchedule	monthModule	door	LiveObject<Month>
+FusionSchedule	monthsCount	door	Property<int>
+FusionSchedule	moreEventsClick	door	Event<MoreEventsClickArgs>
+FusionSchedule	navigating	door	Event<NavigatingEventArgs>
+FusionSchedule	openEditor	door	3 overloads
+FusionSchedule	openOverlapAlert	door	1 overload
+FusionSchedule	openQuickInfoPopup	door	1 overload
+FusionSchedule	overlapAppointments	skip	untyped (any or Object), not observed by the probe
+FusionSchedule	overscanCount	door	Property<int>
+FusionSchedule	paste	door	1 overload
+FusionSchedule	popupClose	door	Event<PopupCloseEventArgs>
+FusionSchedule	popupOpen	door	Event<PopupOpenEventArgs>
+FusionSchedule	portals	skip	EJ2 base plumbing
+FusionSchedule	prerenderDialogs	door	Property<bool>
+FusionSchedule	print	door	2 overloads
+FusionSchedule	printModule	door	LiveObject<PrintObject>
+FusionSchedule	quickInfoOnSelectionEnd	door	Property<bool>
+FusionSchedule	quickInfoTemplates	door	LiveObject<QuickInfoTemplatesModel>
+FusionSchedule	quickPopup	door	LiveObject<QuickPopups>
+FusionSchedule	readonly	door	Property<bool>
+FusionSchedule	refresh	door	1 overload
+FusionSchedule	refreshEvents	door	2 overloads
+FusionSchedule	refreshLayout	door	1 overload
+FusionSchedule	refreshTemplates	door	2 overloads
+FusionSchedule	registeredTemplate	skip	untyped (any or Object), not observed by the probe
+FusionSchedule	removeEventListener	skip	EJ2 base plumbing
+FusionSchedule	removeResource	door	4 overloads
+FusionSchedule	renderCell	door	Event<RenderCellEventArgs>
+FusionSchedule	renderModule	door	LiveObject<Render>
+FusionSchedule	resetWorkHours	door	5 overloads
+FusionSchedule	resizeModule	door	LiveObject<Resize>
+FusionSchedule	resizeStart	door	Event<ResizeEventArgs>
+FusionSchedule	resizeStop	door	Event<ResizeEventArgs>
+FusionSchedule	resizing	door	Event<ResizeEventArgs>
+FusionSchedule	resourceBase	door	LiveObject<ResourceBaseObject>
+FusionSchedule	resourceCollection	door	LiveObjects<ResourcesModel>
+FusionSchedule	resourceHeaderTemplate	door	WriteOnly<string>
+ResourceHeaderTemplateArgs	propName	door	Argument
+ResourceHeaderTemplateArgs	data	door	Argument
+FusionSchedule	resourceHeaderTemplate	door	Callback<ResourceHeaderTemplateArgs, string>
+FusionSchedule	resources	door	LiveObjects<ResourcesModel>
+FusionSchedule	root	skip	EJ2 base plumbing
+FusionSchedule	rowAutoHeight	door	Property<bool>
+FusionSchedule	saveEvent	door	4 overloads
+FusionSchedule	scheduleTouchModule	door	LiveObject<ScheduleTouch>
+FusionSchedule	scrollLeft	door	Property<double>
+FusionSchedule	scrollModule	door	LiveObject<Scroll>
+FusionSchedule	scrollTo	door	2 overloads
+FusionSchedule	scrollToResource	door	4 overloads
+FusionSchedule	scrollTop	door	Property<double>
+FusionSchedule	select	door	Event<SelectEventArgs>
+FusionSchedule	selectResourceByIndex	door	1 overload
+FusionSchedule	selectedDate	door	Property<DateTime>
+FusionSchedule	selectedElements	door	LiveObjects<ElementObject>
+FusionSchedule	serverDataBind	skip	EJ2 base plumbing
+FusionSchedule	setRecurrenceEditor	door	1 overload
+FusionSchedule	setResourceCollections	door	2 overloads
+FusionSchedule	setWorkHours	door	2 overloads
+FusionSchedule	showHeaderBar	door	Property<bool>
+FusionSchedule	showQuickInfo	door	Property<bool>
+FusionSchedule	showSpinner	door	1 overload
+FusionSchedule	showTimeIndicator	door	Property<bool>
+FusionSchedule	showWeekNumber	door	Property<bool>
+FusionSchedule	showWeekend	door	Property<bool>
+FusionSchedule	startHour	door	Property<string>
+FusionSchedule	timeFormat	door	Property<string?>
+FusionSchedule	timeScale	door	LiveObject<TimeScaleModel>
+FusionSchedule	timelineMonthModule	door	LiveObject<TimelineMonth>
+FusionSchedule	timelineViewsModule	door	LiveObject<TimelineViews>
+FusionSchedule	timelineYearModule	door	LiveObject<TimelineYear>
+FusionSchedule	timezone	door	Property<string?>
+FusionSchedule	timezoneDataSource	door	LiveObjects<TimezoneFields>
+FusionSchedule	toolbarItems	door	LiveObjects<ToolbarItemModel>
+FusionSchedule	tooltipOpen	door	Event<TooltipOpenEventArgs>
+FusionSchedule	tzModule	door	LiveObject<TimezoneObject>
+FusionSchedule	uiStateValues	door	LiveObject<UIStateArgs>
+FusionSchedule	viewCollections	door	LiveObjects<ViewsData>
+FusionSchedule	viewIndex	door	Property<int>
+FusionSchedule	viewOptions	skip	untyped (any or Object), not observed by the probe
+FusionSchedule	views	door	Property<IReadOnlyList<FusionScheduleView>>
+FusionSchedule	views	door	LiveObjects<ViewsModel>
+FusionSchedule	virtualScrollModule	door	LiveObject<VirtualScroll>
+FusionSchedule	virtualScrollStart	door	Event<ScrollEventArgs>
+FusionSchedule	virtualScrollStop	door	Event<ScrollEventArgs>
+FusionSchedule	weekModule	door	LiveObject<Week>
+FusionSchedule	weekRule	door	Property<FusionScheduleWeekRule>
+FusionSchedule	width	door	WriteOnly<double>
+FusionSchedule	width	door	WriteOnly<string>
+FusionSchedule	workCellAction	door	LiveObject<WorkCellInteraction>
+FusionSchedule	workDays	door	Property<IReadOnlyList<double>>
+FusionSchedule	workHours	door	LiveObject<WorkHoursModel>
+FusionSchedule	workWeekModule	door	LiveObject<WorkWeek>
+FusionSchedule	yearModule	door	LiveObject<Year>
+ActionEventArgs	addedRecords	door	Property<IReadOnlyList<TRow>>
+ActionEventArgs	cancel	door	Property<bool>
+ActionEventArgs	changedRecords	door	Property<IReadOnlyList<TRow>>
+ActionEventArgs	data	door	Property<TRow>
+ActionEventArgs	data	door	Property<IReadOnlyList<TRow>>
+ActionEventArgs	deletedRecords	skip	the probe saw array
+ActionEventArgs	event	door	LiveObject<EventObject>
+ActionEventArgs	groupIndex	door	Property<int>
+ActionEventArgs	items	door	LiveObjects<ItemModel>
+ActionEventArgs	name	door	Property<string>
+ActionEventArgs	promise	skip	holds a promise: a member that holds a promise is not supported
+ActionEventArgs	requestType	door	Property<string>
+CellClickEventArgs	cancel	door	Property<bool>
+CellClickEventArgs	element	door	LiveObject<HTMLElement>
+CellClickEventArgs	element	door	LiveObjects<HTMLElement>
+CellClickEventArgs	endTime	door	Property<DateTime>
+CellClickEventArgs	event	door	LiveObject<EventObject>
+CellClickEventArgs	groupIndex	door	Property<int>
+CellClickEventArgs	isAllDay	door	Property<bool>
+CellClickEventArgs	name	door	Property<string>
+CellClickEventArgs	startTime	door	Property<DateTime>
+EventClickArgs	cancel	door	Property<bool>
+EventClickArgs	date	door	Property<DateTime>
+EventClickArgs	element	door	LiveObject<HTMLElement>
+EventClickArgs	element	door	LiveObjects<HTMLElement>
+EventClickArgs	event	door	Property<TRow>
+EventClickArgs	name	door	Property<string>
+EventClickArgs	originalEvent	door	LiveObject<MouseEvent>
+IRenderer	addEventListener	door	1 overload
+IRenderer	colLevels	door	LiveObjects<TdData>
+IRenderer	createTableLayout	door	2 overloads
+IRenderer	destroy	door	1 overload
+IRenderer	element	door	LiveObject<HTMLElement>
+IRenderer	endDate	door	1 overload
+IRenderer	generateColumnLevels	door	1 overload
+IRenderer	getAdjustedDate	door	1 overload
+IRenderer	getColumnLevels	door	1 overload
+IRenderer	getContentRows	door	1 overload
+IRenderer	getDateRangeText	door	3 overloads
+IRenderer	getDateSlots	door	1 overload
+IRenderer	getEndDate	door	1 overload
+IRenderer	getEndDateFromStartDate	door	1 overload
+IRenderer	getEndHour	door	1 overload
+IRenderer	getEventRows	door	1 overload
+IRenderer	getGroupIndices	door	2 overloads
+IRenderer	getLabelText	door	1 overload
+IRenderer	getNextPreviousDate	door	1 overload
+IRenderer	getPanel	door	1 overload
+IRenderer	getRenderDates	door	3 overloads
+IRenderer	getStartDate	door	1 overload
+IRenderer	getStartHour	door	1 overload
+IRenderer	highlightCurrentTime	door	1 overload
+IRenderer	isCurrentDate	door	1 overload
+IRenderer	isInverseTableSelect	door	Property<bool>
+IRenderer	isTimelineView	door	1 overload
+IRenderer	refreshHeader	door	1 overload
+IRenderer	refreshResourceHeader	door	1 overload
+IRenderer	removeEventListener	door	1 overload
+IRenderer	renderDates	door	Property<IReadOnlyList<DateTime>>
+IRenderer	renderLayout	door	1 overload
+IRenderer	renderResourceMobileLayout	door	1 overload
+IRenderer	resetColWidth	door	1 overload
+IRenderer	scrollToDate	door	2 overloads
+IRenderer	scrollToHour	door	2 overloads
+IRenderer	setColWidth	door	1 overload
+IRenderer	setPanel	door	1 overload
+IRenderer	setResourceHeaderContent	door	1 overload
+IRenderer	startDate	door	1 overload
+IRenderer	viewClass	door	Property<string>
+IRenderer	viewIndex	door	Property<int>
+ViewsData	allowOverlap	door	Property<bool>
+ViewsData	allowVirtualScrolling	door	Property<bool>
+ViewsData	cellHeaderTemplate	door	WriteOnly<string>
+ViewsData	cellHeaderTemplate	door	Callback<CellHeaderTemplateArgs, string>
+ViewsData	cellHeaderTemplateName	door	Property<string>
+ViewsData	cellTemplate	door	WriteOnly<string>
+ViewsData	cellTemplate	door	Callback<CellTemplateArgs, string>
+ViewsData	cellTemplateName	door	Property<string>
+ViewsData	dateFormat	door	Property<string?>
+ViewsData	dateHeaderTemplate	door	WriteOnly<string>
+ViewsData	dateHeaderTemplate	door	Callback<DateHeaderTemplateArgs, string>
+ViewsData	dateHeaderTemplateName	door	Property<string>
+ViewsData	dateRangeTemplate	door	WriteOnly<string>
+ViewsData	dateRangeTemplate	door	Callback<DateRangeTemplateArgs, string>
+ViewsData	dateRangeTemplateName	door	Property<string>
+ViewsData	dayHeaderTemplate	door	WriteOnly<string>
+ViewsData	dayHeaderTemplate	door	Callback<DayHeaderTemplateArgs, string>
+ViewsData	dayHeaderTemplateName	door	Property<string>
+ViewsData	displayDate	door	Property<DateTime?>
+ViewsData	displayName	door	Property<string?>
+ViewsData	enableLazyLoading	door	Property<bool>
+ViewsData	endHour	door	Property<string>
+ViewsData	eventTemplate	door	WriteOnly<string>
+ViewsData	eventTemplate as a function	skip	a template the probe never saw called
+ViewsData	eventTemplateName	door	Property<string>
+ViewsData	firstDayOfWeek	door	Property<double>
+ViewsData	firstMonthOfYear	door	Property<double>
+ViewsData	group	door	LiveObject<GroupModel>
+ViewsData	headerIndentTemplate	door	WriteOnly<string>
+ViewsData	headerIndentTemplate	door	Callback<HeaderIndentTemplateArgs, string>
+ViewsData	headerIndentTemplateName	door	Property<string>
+ViewsData	headerRows	door	LiveObjects<HeaderRowsModel>
+ViewsData	interval	door	Property<double>
+ViewsData	isSelected	door	Property<bool>
+ViewsData	maxEventsPerRow	door	Property<double?>
+ViewsData	monthHeaderTemplate	door	WriteOnly<string>
+ViewsData	monthHeaderTemplate	door	Callback<MonthHeaderTemplateArgs, string>
+ViewsData	monthHeaderTemplateName	door	Property<string>
+ViewsData	monthsCount	door	Property<int>
+ViewsData	numberOfWeeks	door	Property<double>
+ViewsData	option	door	Property<FusionScheduleView?>
+ViewsData	orientation	door	Property<FusionScheduleOrientation>
+ViewsData	overscanCount	door	Property<int>
+ViewsData	readonly	door	Property<bool>
+ViewsData	resourceHeaderTemplate	door	WriteOnly<string>
+ViewsData	resourceHeaderTemplate	door	Callback<ResourceHeaderTemplateArgs, string>
+ViewsData	resourceHeaderTemplateName	door	Property<string>
+ViewsData	showWeekNumber	door	Property<bool>
+ViewsData	showWeekend	door	Property<bool>
+ViewsData	startHour	door	Property<string>
+ViewsData	timeFormat	door	Property<string?>
+ViewsData	timeScale	door	LiveObject<TimeScaleModel>
+ViewsData	workDays	door	Property<IReadOnlyList<double>>
+Agenda	addAttributes	door	1 overload
+Agenda	addAutoHeightClass	door	1 overload
+Agenda	addEventListener	door	1 overload
+Agenda	agendaDates	skip	untyped (any or Object), not observed by the probe
+Agenda	calculateResourceTableElement	door	2 overloads
+Agenda	colLevels	door	LiveObjects<TdData>
+Agenda	collapseRows	door	1 overload
+Agenda	createAgendaContentElement	skip	parameter listData has no usable type
+Agenda	createAppointment	skip	parameter event has no usable type
+Agenda	createColGroup	door	1 overload
+Agenda	createDateHeaderElement	door	2 overloads
+Agenda	createEventTable	door	1 overload
+Agenda	createTableLayout	door	2 overloads
+Agenda	createTableRowElement	door	1 overload
+Agenda	dataSource	door	Property<IReadOnlyList<TRow>>
+Agenda	dayNavigationClick	door	1 overload
+Agenda	destroy	door	1 overload
+Agenda	element	door	LiveObject<HTMLElement>
+Agenda	endDate	door	1 overload
+Agenda	formatDateRange	door	2 overloads
+Agenda	formatViewLabel	door	1 overload
+Agenda	generateColumnLevels	door	1 overload
+Agenda	getAdjustedDate	door	1 overload
+Agenda	getColumnLevels	door	1 overload
+Agenda	getContentAreaElement	door	1 overload
+Agenda	getContentRows	door	1 overload
+Agenda	getDate	door	1 overload
+Agenda	getDateRangeText	door	2 overloads
+Agenda	getDateSlots	door	1 overload
+Agenda	getDatesHeaderElement	door	1 overload
+Agenda	getDayName	door	1 overload
+Agenda	getEndDate	door	1 overload
+Agenda	getEndDateFromStartDate	door	1 overload
+Agenda	getEndHour	door	1 overload
+Agenda	getEventRows	door	1 overload
+Agenda	getGroupIndices	door	2 overloads
+Agenda	getHeaderBarHeight	door	1 overload
+Agenda	getLabelText	door	1 overload
+Agenda	getMobileDateElement	door	2 overloads
+Agenda	getNextPreviousDate	door	1 overload
+Agenda	getPanel	door	1 overload
+Agenda	getRenderDates	door	3 overloads
+Agenda	getRenderedDate	door	2 overloads
+Agenda	getScrollXIndent	door	1 overload
+Agenda	getStartDate	door	1 overload
+Agenda	getStartDateFromEndDate	door	1 overload
+Agenda	getStartHour	door	1 overload
+Agenda	getTime	door	1 overload
+Agenda	getTimelineDate	door	1 overload
+Agenda	getViewEndDate	door	1 overload
+Agenda	getViewStartDate	door	1 overload
+Agenda	highlightCurrentTime	door	1 overload
+Agenda	isCurrentDate	door	1 overload
+Agenda	isCurrentMonth	door	1 overload
+Agenda	isInverseTableSelect	door	Property<bool>
+Agenda	isScrolledBottom	door	Property<bool>
+Agenda	isTimelineView	door	1 overload
+Agenda	isWorkDay	door	2 overloads
+Agenda	isWorkHour	door	1 overload
+Agenda	parent	skip	the component itself
+Agenda	previousNextAction	door	Property<FusionScheduleNavigationDirection>
+Agenda	processAgendaEvents	skip	parameter events has no usable type
+Agenda	refreshHeader	door	1 overload
+Agenda	refreshResourceHeader	door	1 overload
+Agenda	removeEventListener	door	1 overload
+Agenda	renderContent	door	1 overload
+Agenda	renderDates	door	Property<IReadOnlyList<DateTime>>
+Agenda	renderEmptyContent	door	2 overloads
+Agenda	renderLayout	door	1 overload
+Agenda	renderPanel	door	1 overload
+Agenda	renderResourceMobileLayout	door	1 overload
+Agenda	resetColLevels	door	1 overload
+Agenda	resetColWidth	door	1 overload
+Agenda	retainScrollPosition	door	1 overload
+Agenda	scrollHeaderLabels	door	1 overload
+Agenda	scrollToDate	door	1 overload
+Agenda	scrollTopPanel	door	1 overload
+Agenda	setAriaAttributes	door	1 overload
+Agenda	setColWidth	door	1 overload
+Agenda	setPanel	door	1 overload
+Agenda	setPersistence	door	1 overload
+Agenda	setResourceHeaderContent	door	2 overloads
+Agenda	skipPersistenceSave	door	Property<bool>
+Agenda	startDate	door	1 overload
+Agenda	viewClass	door	Property<string>
+Agenda	viewIndex	door	Property<int>
+Agenda	virtualScrollTop	door	Property<double>
+Agenda	wireEventActions	door	1 overload
+Agenda	wireExpandCollapseIconEvents	door	1 overload
+BeforePasteEventArgs	cancel	door	Property<bool>
+BeforePasteEventArgs	data	door	Property<IReadOnlyList<TRow>>
+BeforePasteEventArgs	target	door	LiveObject<ElementObject>
+BeforePasteEventArgs	element	door	LiveObjects<HTMLElement>
+BeforePasteEventArgs	name	door	Property<string>
+BeforePrintEventArgs	cancel	door	Property<bool>
+BeforePrintEventArgs	printElement	door	LiveObject<HTMLElement>
+BeforePrintEventArgs	name	door	Property<string>
+CalendarUtilObject	addYears	door	1 overload
+CalendarUtilObject	checkMonth	door	1 overload
+CalendarUtilObject	compareMonth	door	1 overload
+CalendarUtilObject	firstDateOfMonth	door	1 overload
+CalendarUtilObject	getDate	door	1 overload
+CalendarUtilObject	getExpectedDays	door	1 overload
+CalendarUtilObject	getFullYear	door	1 overload
+CalendarUtilObject	getLeapYearDaysCount	door	1 overload
+CalendarUtilObject	getMonth	door	1 overload
+CalendarUtilObject	getMonthDaysCount	door	1 overload
+CalendarUtilObject	getMonthEndDate	door	1 overload
+CalendarUtilObject	getMonthStartDate	door	1 overload
+CalendarUtilObject	getYearDaysCount	door	1 overload
+CalendarUtilObject	getYearLastDate	door	1 overload
+CalendarUtilObject	isLastMonth	door	1 overload
+CalendarUtilObject	isLeapYear	door	1 overload
+CalendarUtilObject	isMonthStart	door	1 overload
+CalendarUtilObject	isSameMonth	door	1 overload
+CalendarUtilObject	isSameYear	door	1 overload
+CalendarUtilObject	lastDateOfMonth	door	1 overload
+CalendarUtilObject	setDate	door	1 overload
+CalendarUtilObject	setMonth	door	1 overload
+CalendarUtilObject	setValidDate	door	3 overloads
+CellHeaderTemplateArgs	date	skip	the probe saw date
+CellHeaderTemplateArgs	type	door	Property<string>
+CellTemplateArgs	date	skip	the probe saw date
+CellTemplateArgs	groupIndex	skip	the probe saw null
+CellTemplateArgs	type	door	Property<string>
+Crud	addEvent	skip	parameter eventData has no usable type
+Crud	crudObj	door	LiveObject<CrudAction>
+Crud	dataManagerFailure	door	1 overload
+Crud	deleteEvent	door	2 overloads
+Crud	refreshDataManager	door	1 overload
+Crud	refreshProcessedData	door	2 overloads
+Crud	saveEvent	skip	parameter eventData has no usable type
+ReturnType	aggregates	skip	untyped (any or Object), not observed by the probe
+ReturnType	cancel	door	Property<bool>
+ReturnType	count	door	Property<int>
+ReturnType	result	door	Property<IReadOnlyList<TRow>>
+ReturnType	name	door	Property<string>
+ReturnType	query	door	LiveObject<ReturnTypeQuery>
+Data	dataManager	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+DateHeaderTemplateArgs	date	skip	the probe saw date
+DateHeaderTemplateArgs	groupIndex	skip	the probe saw null
+DateHeaderTemplateArgs	type	door	Property<string>
+DateRangeTemplateArgs	currentView	door	Property<string>
+DateRangeTemplateArgs	endDate	skip	the probe saw date
+DateRangeTemplateArgs	startDate	skip	the probe saw date
+DayHeaderTemplateArgs	date	skip	the probe saw date
+DayHeaderTemplateArgs	type	door	Property<string>
+Day	addAttributes	door	1 overload
+Day	addAutoHeightClass	door	1 overload
+Day	addEventListener	door	1 overload
+Day	baseCssClass	door	Property<string>
+Day	changeCurrentTimePosition	door	1 overload
+Day	colLevels	door	LiveObjects<TdData>
+Day	collapseRows	door	1 overload
+Day	createAllDayRow	door	1 overload
+Day	createColGroup	door	1 overload
+Day	createContentTd	door	1 overload
+Day	createEventTable	door	1 overload
+Day	createTableLayout	door	2 overloads
+Day	createTd	door	1 overload
+Day	currentTimeIndicatorTimer	door	Property<double>
+Day	destroy	door	1 overload
+Day	element	door	LiveObject<HTMLElement>
+Day	endDate	door	1 overload
+Day	formatDateRange	door	2 overloads
+Day	formatViewLabel	door	1 overload
+Day	generateColumnLevels	door	1 overload
+Day	getAdjustedDate	door	1 overload
+Day	getColumnLevels	door	1 overload
+Day	getContentAreaElement	door	1 overload
+Day	getContentRows	door	1 overload
+Day	getContentTdClass	door	1 overload
+Day	getCurrentTimeIndicatorIndex	door	1 overload
+Day	getDate	door	1 overload
+Day	getDateRangeText	door	3 overloads
+Day	getDateSlots	door	3 overloads
+Day	getDatesHeaderElement	door	1 overload
+Day	getDayName	door	1 overload
+Day	getEndDate	door	1 overload
+Day	getEndDateFromStartDate	door	1 overload
+Day	getEndHour	door	1 overload
+Day	getEventRows	door	1 overload
+Day	getGroupIndices	door	2 overloads
+Day	getHeaderBarHeight	door	1 overload
+Day	getLabelText	door	1 overload
+Day	getLeftPanelElement	door	1 overload
+Day	getMobileDateElement	door	2 overloads
+Day	getNextPreviousDate	door	1 overload
+Day	getPanel	door	1 overload
+Day	getRenderDates	door	3 overloads
+Day	getRenderedDate	door	2 overloads
+Day	getScrollXIndent	door	1 overload
+Day	getScrollableElement	door	1 overload
+Day	getStartDate	door	1 overload
+Day	getStartHour	door	1 overload
+Day	getTime	door	1 overload
+Day	getTimeSlotRows	door	2 overloads
+Day	getTimelineDate	door	1 overload
+Day	getTopFromDateTime	door	1 overload
+Day	getViewEndDate	door	1 overload
+Day	getViewStartDate	door	1 overload
+Day	highlightCurrentTime	door	1 overload
+Day	isCurrentDate	door	1 overload
+Day	isCurrentMonth	door	1 overload
+Day	isInverseTableSelect	door	Property<bool>
+Day	isScrolledBottom	door	Property<bool>
+Day	isTimelineView	door	1 overload
+Day	isWorkDay	door	2 overloads
+Day	isWorkHour	door	1 overload
+Day	parent	skip	the component itself
+Day	previousNextAction	door	Property<FusionScheduleNavigationDirection>
+Day	refreshHeader	door	1 overload
+Day	refreshResourceHeader	door	1 overload
+Day	removeCurrentTimeIndicatorElements	door	1 overload
+Day	removeEventListener	door	1 overload
+Day	renderContent	door	1 overload
+Day	renderContentArea	door	1 overload
+Day	renderContentTable	door	1 overload
+Day	renderDates	door	Property<IReadOnlyList<DateTime>>
+Day	renderDatesHeader	door	1 overload
+Day	renderEvents	door	1 overload
+Day	renderHeader	door	1 overload
+Day	renderLayout	door	1 overload
+Day	renderPanel	door	1 overload
+Day	renderResourceMobileLayout	door	1 overload
+Day	resetColLevels	door	1 overload
+Day	resetColWidth	door	1 overload
+Day	retainScrollPosition	door	1 overload
+Day	scrollHeaderLabels	door	1 overload
+Day	scrollLeftPanel	door	1 overload
+Day	scrollToDate	door	1 overload
+Day	scrollToHour	door	2 overloads
+Day	scrollToWorkHour	door	1 overload
+Day	scrollTopPanel	door	1 overload
+Day	setAriaAttributes	door	1 overload
+Day	setColWidth	door	1 overload
+Day	setContentHeight	door	1 overload
+Day	setPanel	door	1 overload
+Day	setPersistence	door	1 overload
+Day	setResourceHeaderContent	door	2 overloads
+Day	skipPersistenceSave	door	Property<bool>
+Day	startDate	door	1 overload
+Day	viewClass	door	Property<string>
+Day	viewIndex	door	Property<int>
+Day	wireExpandCollapseIconEvents	door	1 overload
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+DragEventArgs	cancel	door	Property<bool>
+DragEventArgs	data	door	Property<TRow>
+DragEventArgs	dragWithinRange	door	Property<bool>
+DragEventArgs	element	door	LiveObject<HTMLElement>
+DragEventArgs	endTime	door	Property<DateTime>
+DragEventArgs	event	door	LiveObject<MouseEvent>
+DragEventArgs	excludeSelectors	door	ReadOnly<string?>
+DragEventArgs	groupIndex	door	Property<int>
+DragEventArgs	interval	door	Property<double>
+DragEventArgs	name	door	Property<string>
+DragEventArgs	navigation	door	LiveObject<NavigateOptions>
+DragEventArgs	scroll	door	LiveObject<ScrollOptions>
+DragEventArgs	selectedData	skip	the probe saw array
+DragEventArgs	startTime	door	Property<DateTime>
+DragEventArgs	target	door	LiveObject<HTMLElement>
+DragAndDrop	actionClass	door	1 overload
+DragAndDrop	actionObj	door	LiveObject<ActionBaseArgs>
+DragAndDrop	autoScroll	door	1 overload
+DragAndDrop	autoScrollValidation	door	1 overload
+DragAndDrop	calculateIntervalTime	door	1 overload
+DragAndDrop	createAppointmentElement	door	1 overload
+DragAndDrop	createCloneElement	door	1 overload
+DragAndDrop	daysVariation	door	Property<double>
+DragAndDrop	destroy	door	1 overload
+DragAndDrop	dynamicEventsRendering	skip	parameter event has no usable type
+DragAndDrop	dynamicYearlyEventsRendering	skip	parameter event has no usable type
+DragAndDrop	getChangedData	door	1 overload
+DragAndDrop	getContentAreaDimension	door	1 overload
+DragAndDrop	getCursorElement	skip	parameter e has no usable type
+DragAndDrop	getIndex	door	1 overload
+DragAndDrop	getOriginalElement	door	1 overload
+DragAndDrop	getResourceElements	skip	parameter table has no usable type
+DragAndDrop	getSelectedData	door	1 overload
+DragAndDrop	getUpdatedEvent	skip	parameter eventObj has no usable type
+DragAndDrop	monthEvent	door	LiveObject<MonthEvent>
+DragAndDrop	navigationWrapper	door	1 overload
+DragAndDrop	parent	skip	the component itself
+DragAndDrop	removeCloneElement	door	1 overload
+DragAndDrop	removeCloneElementClasses	door	1 overload
+DragAndDrop	removeDragResizeClones	door	1 overload
+DragAndDrop	renderDynamicElement	door	4 overloads
+DragAndDrop	resizeEdges	door	LiveObject<ResizeEdges>
+DragAndDrop	saveChangedData	door	4 overloads
+DragAndDrop	scrollArgs	door	LiveObject<ActionBaseArgs>
+DragAndDrop	scrollEdges	door	LiveObject<ResizeEdges>
+DragAndDrop	setDragArea	door	1 overload
+DragAndDrop	updateDraggingDateTime	skip	parameter e has no usable type
+DragAndDrop	updateNavigatingPosition	skip	parameter e has no usable type
+DragAndDrop	updateOriginalElement	door	1 overload
+DragAndDrop	updateScrollPosition	skip	parameter e has no usable type
+DragAndDrop	updateTimePosition	door	1 overload
+DragAndDrop	verticalEvent	door	LiveObject<VerticalEvent>
+DragAndDrop	wireDragEvent	door	1 overload
+DragAndDrop	yearEvent	door	LiveObject<YearEvent>
+EditorFooterTemplateArgs	EndTime	skip	the probe saw date
+EditorFooterTemplateArgs	IsAllDay	door	Property<bool>
+EditorFooterTemplateArgs	StartTime	skip	the probe saw date
+EditorHeaderTemplateArgs	EndTime	skip	the probe saw date
+EditorHeaderTemplateArgs	IsAllDay	door	Property<bool>
+EditorHeaderTemplateArgs	StartTime	skip	the probe saw date
+EventFieldsMapping	description	door	Property<string>
+EventFieldsMapping	endTime	door	Property<string>
+EventFieldsMapping	endTimezone	door	Property<string>
+EventFieldsMapping	followingID	door	Property<string>
+EventFieldsMapping	id	door	Property<string>
+EventFieldsMapping	isAllDay	door	Property<string>
+EventFieldsMapping	isBlock	door	Property<string>
+EventFieldsMapping	isReadonly	door	Property<string>
+EventFieldsMapping	location	door	Property<string>
+EventFieldsMapping	recurrenceException	door	Property<string>
+EventFieldsMapping	recurrenceID	door	Property<string>
+EventFieldsMapping	recurrenceRule	door	Property<string>
+EventFieldsMapping	startTime	door	Property<string>
+EventFieldsMapping	startTimezone	door	Property<string>
+EventFieldsMapping	subject	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+EventBaseObject	addCellHeight	door	2 overloads
+EventBaseObject	addEventListener	door	1 overload
+EventBaseObject	addSelectedAppointments	skip	parameter cells has no usable type
+EventBaseObject	allDayExpandScroll	door	1 overload
+EventBaseObject	applyResourceColor	door	3 overloads
+EventBaseObject	checkOverlap	skip	parameter eventData has no usable type
+EventBaseObject	cloneEventObject	skip	parameter event has no usable type
+EventBaseObject	createBlockAppointmentElement	door	1 overload
+EventBaseObject	createEventWrapper	door	3 overloads
+EventBaseObject	cssClass	door	Property<string>
+EventBaseObject	destroy	door	1 overload
+EventBaseObject	filterBlockEvents	skip	parameter eventObj has no usable type
+EventBaseObject	filterEvents	door	1 overload
+EventBaseObject	filterEventsByRange	skip	parameter eventCollection has no usable type
+EventBaseObject	filterEventsByResource	door	1 overload
+EventBaseObject	focusElement	door	2 overloads
+EventBaseObject	generateGuid	door	1 overload
+EventBaseObject	generateOccurrence	skip	parameter event has no usable type
+EventBaseObject	getDeletedOccurrences	door	2 overloads
+EventBaseObject	getEditedOccurrences	skip	parameter deleteFutureEditEventList has no usable type
+EventBaseObject	getEventByGuid	door	1 overload
+EventBaseObject	getEventById	door	2 overloads
+EventBaseObject	getEventCollections	skip	parameter parentObj has no usable type
+EventBaseObject	getEventIDType	door	1 overload
+EventBaseObject	getEventMaxID	skip	a return that is a union
+EventBaseObject	getFilterEventsList	door	1 overload
+EventBaseObject	getFollowingEvent	skip	parameter parentObj has no usable type
+EventBaseObject	getGroupIndexFromEvent	skip	parameter eventData has no usable type
+EventBaseObject	getOccurrenceEvent	skip	parameter eventObj has no usable type
+EventBaseObject	getOccurrencesByID	door	2 overloads
+EventBaseObject	getOccurrencesByRange	door	1 overload
+EventBaseObject	getPageCoordinates	skip	a return that is a union
+EventBaseObject	getParentEvent	skip	parameter eventObj has no usable type
+EventBaseObject	getProcessedEvents	door	1 overload
+EventBaseObject	getReadonlyAttribute	skip	parameter event has no usable type
+EventBaseObject	getRenderedDates	door	1 overload
+EventBaseObject	getSelectedAppointments	door	1 overload
+EventBaseObject	getSelectedEventElements	door	1 overload
+EventBaseObject	getSelectedEvents	door	1 overload
+EventBaseObject	getSeriesEvents	skip	parameter parentEvent has no usable type
+EventBaseObject	getSmallestMissingNumber	door	1 overload
+EventBaseObject	groupOrder	door	Property<IReadOnlyList<string>>
+EventBaseObject	isAllDayAppointment	skip	parameter event has no usable type
+EventBaseObject	isBlockRange	skip	parameter eventData has no usable type
+EventBaseObject	isFollowingEvent	skip	parameter parentObj has no usable type
+EventBaseObject	isValidEvent	skip	parameter eventObj has no usable type
+EventBaseObject	parent	skip	the component itself
+EventBaseObject	processData	skip	parameter events has no usable type
+EventBaseObject	processTimezone	skip	parameter event has no usable type
+EventBaseObject	processedData	skip	untyped (any or Object), not observed by the probe
+EventBaseObject	removeEventListener	door	1 overload
+EventBaseObject	removeSelectedAppointmentClass	door	1 overload
+EventBaseObject	renderResizeHandler	skip	parameter spanEvent has no usable type
+EventBaseObject	renderSpannedIcon	skip	parameter spanEvent has no usable type
+EventBaseObject	selectWorkCellByTime	skip	parameter eventsData has no usable type
+EventBaseObject	setWrapperAttributes	door	1 overload
+EventBaseObject	slots	door	Property<IReadOnlyList<double>>
+EventBaseObject	sortByDateTime	skip	parameter appointments has no usable type
+EventBaseObject	sortByTime	skip	parameter appointmentsCollection has no usable type
+EventBaseObject	splitEvent	skip	parameter event has no usable type
+EventBaseObject	splitEventByDay	skip	parameter event has no usable type
+EventBaseObject	timezoneConvert	skip	parameter eventData has no usable type
+EventBaseObject	timezonePropertyChange	door	1 overload
+EventBaseObject	updateEventDateTime	skip	parameter eventData has no usable type
+EventBaseObject	updateEventMinimumDuration	skip	parameter startEndHours has no usable type
+EventBaseObject	wireAppointmentEvents	door	1 overload
+EventRenderedArgs	cancel	door	Property<bool>
+EventRenderedArgs	data	door	Property<TRow>
+EventRenderedArgs	element	door	LiveObject<HTMLElement>
+EventRenderedArgs	name	door	Property<string>
+EventRenderedArgs	type	door	Property<string>
+EventSettingsModel	allowAdding	door	Property<bool>
+EventSettingsModel	allowDeleting	door	Property<bool>
+EventSettingsModel	allowEditing	door	Property<bool>
+EventSettingsModel	dataSource	door	Property<IReadOnlyList<TRow>>
+EventSettingsModel	editFollowingEvents	door	Property<bool>
+EventSettingsModel	enableIndicator	door	Property<bool>
+EventSettingsModel	enableMaxHeight	door	Property<bool>
+EventSettingsModel	enableTooltip	door	Property<bool>
+EventSettingsModel	fields	door	LiveObject<FieldModel>
+EventSettingsModel	ignoreWhitespace	door	Property<bool>
+EventSettingsModel	includeFiltersInQuery	door	Property<bool>
+EventSettingsModel	minimumEventDuration	door	Property<double>
+EventSettingsModel	query	door	LiveObject<Query>
+EventSettingsModel	resourceColorField	door	Property<string?>
+EventSettingsModel	sortComparer	skip	a callback whose answer or argument has no single type
+EventSettingsModel	spannedEventPlacement	door	Property<FusionScheduleSpannedEventPlacement>
+EventSettingsModel	template	door	WriteOnly<string>
+EventSettingsModel	template as a function	skip	a template the probe never saw called
+EventSettingsModel	tooltipTemplate	door	WriteOnly<string>
+EventSettingsModel	tooltipTemplate as a function	skip	a template the probe never saw called
+EventTooltipObject	close	door	1 overload
+EventTooltipObject	destroy	door	1 overload
+EventWindowObject	convertToEventData	skip	parameter cellsData has no usable type
+EventWindowObject	destroy	door	2 overloads
+EventWindowObject	dialogClose	door	2 overloads
+EventWindowObject	dialogObject	door	LiveObject<Dialog>
+EventWindowObject	editOccurrenceValidation	skip	parameter currentData has no usable type
+EventWindowObject	eventSave	door	2 overloads
+EventWindowObject	getEventDataFromEditor	door	1 overload
+EventWindowObject	getObjectFromFormData	door	1 overload
+EventWindowObject	getRecurrenceEditorInstance	door	1 overload
+EventWindowObject	openEditor	door	3 overloads
+EventWindowObject	refresh	door	1 overload
+EventWindowObject	refreshDateTimePicker	door	2 overloads
+EventWindowObject	refreshRecurrenceEditor	door	1 overload
+EventWindowObject	renderEventWindow	door	1 overload
+EventWindowObject	setDefaultValueToObject	skip	parameter eventObj has no usable type
+EventWindowObject	setDialogContent	door	1 overload
+EventWindowObject	setDialogFooter	door	1 overload
+EventWindowObject	setDialogHeader	door	1 overload
+EventWindowObject	setRecurrenceEditor	door	1 overload
+EventWindowObject	updateMinMaxDateToEditor	door	1 overload
+ExcelExportEventArgs	cancel	door	Property<bool>
+ExcelExportEventArgs	worksheets	door	LiveObject<Worksheets>
+ExcelExportEventArgs	name	door	Property<string>
+ExcelExportObject	destroy	door	1 overload
+ExcelExportObject	initializeExcelExport	door	2 overloads
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+ResourceDetails	date	door	Property<DateTime>
+ResourceDetails	groupData	skip	untyped (any or Object), not observed by the probe
+ResourceDetails	resource	door	LiveObject<ResourcesModel>
+ResourceDetails	resourceChild	door	LiveObjects<ResourceDetails>
+ResourceDetails	resourceData	skip	untyped (any or Object), not observed by the probe
+ResourceDetails	resourceId	door	Property<string>
+ResourceDetails	resourceName	door	Property<string>
+Internationalization	culture	door	Property<string>
+Internationalization	formatDate	door	2 overloads
+Internationalization	formatNumber	door	2 overloads
+Internationalization	getDateFormat	door	2 overloads
+Internationalization	getDateParser	door	2 overloads
+Internationalization	getFirstDayOfWeek	door	1 overload
+Internationalization	getNumberFormat	door	2 overloads
+Internationalization	getNumberParser	door	2 overloads
+Internationalization	parseDate	door	2 overloads
+Internationalization	parseNumber	door	2 overloads
+GroupModel	allowGroupEdit	door	Property<bool>
+GroupModel	byDate	door	Property<bool>
+GroupModel	byGroupID	door	Property<bool>
+GroupModel	enableCompactView	door	Property<bool>
+GroupModel	headerTooltipTemplate	door	WriteOnly<string>
+GroupModel	headerTooltipTemplate as a function	skip	a template the probe never saw called
+GroupModel	hideNonWorkingDays	door	Property<bool>
+GroupModel	resources	door	Property<IReadOnlyList<string>>
+HeaderIndentTemplateArgs	className	skip	the probe saw array
+HeaderIndentTemplateArgs	type	door	Property<string>
+HeaderRenderer	addEventListener	door	1 overload
+HeaderRenderer	destroy	door	1 overload
+HeaderRenderer	element	door	LiveObject<HTMLElement>
+HeaderRenderer	getCalendarView	door	1 overload
+HeaderRenderer	getHeaderElement	door	1 overload
+HeaderRenderer	getPopUpRelativeElement	door	1 overload
+HeaderRenderer	hideHeaderPopup	door	1 overload
+HeaderRenderer	previousNextIconHandler	door	1 overload
+HeaderRenderer	refresh	door	1 overload
+HeaderRenderer	removeEventListener	door	1 overload
+HeaderRenderer	renderHeader	door	1 overload
+HeaderRenderer	setCalendarDate	door	1 overload
+HeaderRenderer	setCalendarMinMaxDate	door	1 overload
+HeaderRenderer	setCalendarTimezone	door	1 overload
+HeaderRenderer	setCalendarView	door	1 overload
+HeaderRenderer	setDayOfWeek	door	1 overload
+HeaderRenderer	updateActiveView	door	1 overload
+HeaderRenderer	updateAddIcon	door	1 overload
+HeaderRenderer	updateDateRange	door	2 overloads
+HeaderRenderer	updateHeaderItems	door	1 overload
+HeaderRenderer	updateItems	door	1 overload
+HeaderRowsModel	option	door	Property<FusionScheduleHeaderRowType?>
+HeaderRowsModel	template	door	WriteOnly<string>
+HeaderRowsModel	template as a function	skip	a template the probe never saw called
+HoverEventArgs	element	door	LiveObject<HTMLElement>
+HoverEventArgs	event	door	LiveObject<MouseEvent>
+HoverEventArgs	name	door	Property<string>
+ICalendarExport	destroy	door	1 overload
+ICalendarExport	getCalendarString	door	2 overloads
+ICalendarExport	initializeCalendarExport	skip	parameter customData has no usable type
+ICalendarImport	destroy	door	1 overload
+ICalendarImport	initializeCalendarImport	door	1 overload
+InlineEdit	createInlineAppointmentElement	door	1 overload
+InlineEdit	destroy	door	1 overload
+InlineEdit	documentClick	door	1 overload
+InlineEdit	getInlineElement	door	1 overload
+InlineEdit	inlineCrudActions	door	1 overload
+InlineEdit	removeInlineAppointmentElement	door	1 overload
+KeyboardInteraction	onMouseSelection	door	1 overload
+KeyboardInteraction	pasteHandler	door	2 overloads
+KeyboardInteraction	processClipboardAction	door	1 overload
+KeyboardInteraction	selectedCells	door	LiveObjects<HTMLTableCellElement>
+L10n	getConstant	door	1 overload
+L10n	setLocale	door	1 overload
+MonthAgenda	addAttributes	door	1 overload
+MonthAgenda	addAutoHeightClass	door	1 overload
+MonthAgenda	addEventListener	door	1 overload
+MonthAgenda	agendaBase	door	LiveObject<AgendaBase>
+MonthAgenda	colLevels	door	LiveObjects<TdData>
+MonthAgenda	collapseRows	door	1 overload
+MonthAgenda	createColGroup	door	1 overload
+MonthAgenda	createContentTd	door	1 overload
+MonthAgenda	createEventTable	door	1 overload
+MonthAgenda	createTableLayout	door	2 overloads
+MonthAgenda	dayNameFormat	door	Property<string>
+MonthAgenda	destroy	door	1 overload
+MonthAgenda	element	door	LiveObject<HTMLElement>
+MonthAgenda	endDate	door	1 overload
+MonthAgenda	formatDateRange	door	2 overloads
+MonthAgenda	formatViewLabel	door	1 overload
+MonthAgenda	generateColumnLevels	door	1 overload
+MonthAgenda	getAdjustedDate	door	1 overload
+MonthAgenda	getColumnLevels	door	1 overload
+MonthAgenda	getContentAreaElement	door	1 overload
+MonthAgenda	getContentRows	door	1 overload
+MonthAgenda	getContentSlots	door	1 overload
+MonthAgenda	getDate	door	1 overload
+MonthAgenda	getDateRangeText	door	3 overloads
+MonthAgenda	getDateSlots	door	1 overload
+MonthAgenda	getDatesHeaderElement	door	1 overload
+MonthAgenda	getDayName	door	1 overload
+MonthAgenda	getDayNameFormat	door	1 overload
+MonthAgenda	getEndDate	door	1 overload
+MonthAgenda	getEndDateFromStartDate	door	1 overload
+MonthAgenda	getEndHour	door	1 overload
+MonthAgenda	getEventRows	door	1 overload
+MonthAgenda	getGroupIndices	door	2 overloads
+MonthAgenda	getHeaderBarHeight	door	1 overload
+MonthAgenda	getLabelText	door	1 overload
+MonthAgenda	getLeftPanelElement	door	1 overload
+MonthAgenda	getMobileDateElement	door	2 overloads
+MonthAgenda	getMonthEnd	door	1 overload
+MonthAgenda	getMonthStart	door	1 overload
+MonthAgenda	getNextPreviousDate	door	1 overload
+MonthAgenda	getPanel	door	1 overload
+MonthAgenda	getRenderDates	door	3 overloads
+MonthAgenda	getRenderedDate	door	2 overloads
+MonthAgenda	getScrollXIndent	door	1 overload
+MonthAgenda	getStartDate	door	1 overload
+MonthAgenda	getStartHour	door	1 overload
+MonthAgenda	getTime	door	1 overload
+MonthAgenda	getTimelineDate	door	1 overload
+MonthAgenda	getViewEndDate	door	1 overload
+MonthAgenda	getViewStartDate	door	1 overload
+MonthAgenda	highlightCurrentTime	door	1 overload
+MonthAgenda	isCurrentDate	door	1 overload
+MonthAgenda	isCurrentMonth	door	1 overload
+MonthAgenda	isInverseTableSelect	door	Property<bool>
+MonthAgenda	isScrolledBottom	door	Property<bool>
+MonthAgenda	isTimelineView	door	1 overload
+MonthAgenda	isWorkDay	door	2 overloads
+MonthAgenda	isWorkHour	door	1 overload
+MonthAgenda	monthAgendaDate	door	Property<DateTime>
+MonthAgenda	onCellClick	door	1 overload
+MonthAgenda	onContentScroll	door	1 overload
+MonthAgenda	onDataReady	door	1 overload
+MonthAgenda	onScrollUIUpdate	door	1 overload
+MonthAgenda	parent	skip	the component itself
+MonthAgenda	previousNextAction	door	Property<FusionScheduleNavigationDirection>
+MonthAgenda	refreshHeader	door	1 overload
+MonthAgenda	refreshResourceHeader	door	1 overload
+MonthAgenda	removeEventListener	door	1 overload
+MonthAgenda	renderAppointmentContainer	door	1 overload
+MonthAgenda	renderContent	door	1 overload
+MonthAgenda	renderContentArea	door	1 overload
+MonthAgenda	renderDates	door	Property<IReadOnlyList<DateTime>>
+MonthAgenda	renderDatesHeader	door	1 overload
+MonthAgenda	renderHeader	door	1 overload
+MonthAgenda	renderLayout	door	1 overload
+MonthAgenda	renderLeftIndent	door	1 overload
+MonthAgenda	renderPanel	door	1 overload
+MonthAgenda	renderResourceMobileLayout	door	1 overload
+MonthAgenda	resetColLevels	door	1 overload
+MonthAgenda	resetColWidth	door	1 overload
+MonthAgenda	retainScrollPosition	door	1 overload
+MonthAgenda	scrollHeaderLabels	door	1 overload
+MonthAgenda	scrollLeftPanel	door	1 overload
+MonthAgenda	scrollToDate	door	1 overload
+MonthAgenda	scrollTopPanel	door	1 overload
+MonthAgenda	setAriaAttributes	door	1 overload
+MonthAgenda	setColWidth	door	1 overload
+MonthAgenda	setContentHeight	door	1 overload
+MonthAgenda	setPanel	door	1 overload
+MonthAgenda	setPersistence	door	1 overload
+MonthAgenda	setResourceHeaderContent	door	2 overloads
+MonthAgenda	skipPersistenceSave	door	Property<bool>
+MonthAgenda	startDate	door	1 overload
+MonthAgenda	unWireEvents	door	1 overload
+MonthAgenda	updateClassList	door	1 overload
+MonthAgenda	updateSelectedCellClass	door	1 overload
+MonthAgenda	viewClass	door	Property<string>
+MonthAgenda	viewIndex	door	Property<int>
+MonthAgenda	wireExpandCollapseIconEvents	door	1 overload
+MonthHeaderTemplateArgs	date	skip	the probe saw date
+MonthHeaderTemplateArgs	type	door	Property<string>
+Month	addAttributes	door	1 overload
+Month	addAutoHeightClass	door	1 overload
+Month	addEventListener	door	1 overload
+Month	colLevels	door	LiveObjects<TdData>
+Month	collapseRows	door	1 overload
+Month	createColGroup	door	1 overload
+Month	createContentTd	door	1 overload
+Month	createEventTable	door	1 overload
+Month	createTableLayout	door	2 overloads
+Month	dayNameFormat	door	Property<string>
+Month	destroy	door	1 overload
+Month	element	door	LiveObject<HTMLElement>
+Month	endDate	door	1 overload
+Month	formatDateRange	door	2 overloads
+Month	formatViewLabel	door	1 overload
+Month	generateColumnLevels	door	1 overload
+Month	getAdjustedDate	door	1 overload
+Month	getColumnLevels	door	1 overload
+Month	getContentAreaElement	door	1 overload
+Month	getContentRows	door	1 overload
+Month	getContentSlots	door	1 overload
+Month	getDate	door	1 overload
+Month	getDateRangeText	door	3 overloads
+Month	getDateSlots	door	1 overload
+Month	getDatesHeaderElement	door	1 overload
+Month	getDayName	door	1 overload
+Month	getDayNameFormat	door	1 overload
+Month	getEndDate	door	1 overload
+Month	getEndDateFromStartDate	door	1 overload
+Month	getEndHour	door	1 overload
+Month	getEventRows	door	1 overload
+Month	getGroupIndices	door	2 overloads
+Month	getHeaderBarHeight	door	1 overload
+Month	getLabelText	door	1 overload
+Month	getLeftPanelElement	door	1 overload
+Month	getMobileDateElement	door	2 overloads
+Month	getMonthEnd	door	1 overload
+Month	getMonthStart	door	1 overload
+Month	getNextPreviousDate	door	1 overload
+Month	getPanel	door	1 overload
+Month	getRenderDates	door	3 overloads
+Month	getRenderedDate	door	2 overloads
+Month	getScrollXIndent	door	1 overload
+Month	getStartDate	door	1 overload
+Month	getStartHour	door	1 overload
+Month	getTime	door	1 overload
+Month	getTimelineDate	door	1 overload
+Month	getViewEndDate	door	1 overload
+Month	getViewStartDate	door	1 overload
+Month	highlightCurrentTime	door	1 overload
+Month	isCurrentDate	door	1 overload
+Month	isCurrentMonth	door	1 overload
+Month	isInverseTableSelect	door	Property<bool>
+Month	isScrolledBottom	door	Property<bool>
+Month	isTimelineView	door	1 overload
+Month	isWorkDay	door	2 overloads
+Month	isWorkHour	door	1 overload
+Month	onCellClick	door	1 overload
+Month	onContentScroll	door	1 overload
+Month	onDataReady	door	1 overload
+Month	onScrollUIUpdate	door	1 overload
+Month	parent	skip	the component itself
+Month	previousNextAction	door	Property<FusionScheduleNavigationDirection>
+Month	refreshHeader	door	1 overload
+Month	refreshResourceHeader	door	1 overload
+Month	removeEventListener	door	1 overload
+Month	renderAppointmentContainer	door	1 overload
+Month	renderContent	door	1 overload
+Month	renderContentArea	door	1 overload
+Month	renderDates	door	Property<IReadOnlyList<DateTime>>
+Month	renderDatesHeader	door	1 overload
+Month	renderHeader	door	1 overload
+Month	renderLayout	door	1 overload
+Month	renderLeftIndent	door	1 overload
+Month	renderPanel	door	1 overload
+Month	renderResourceMobileLayout	door	1 overload
+Month	resetColLevels	door	1 overload
+Month	resetColWidth	door	1 overload
+Month	retainScrollPosition	door	1 overload
+Month	scrollHeaderLabels	door	1 overload
+Month	scrollLeftPanel	door	1 overload
+Month	scrollToDate	door	1 overload
+Month	scrollTopPanel	door	1 overload
+Month	setAriaAttributes	door	1 overload
+Month	setColWidth	door	1 overload
+Month	setContentHeight	door	1 overload
+Month	setPanel	door	1 overload
+Month	setPersistence	door	1 overload
+Month	setResourceHeaderContent	door	2 overloads
+Month	skipPersistenceSave	door	Property<bool>
+Month	startDate	door	1 overload
+Month	unWireEvents	door	1 overload
+Month	updateClassList	door	1 overload
+Month	updateSelectedCellClass	door	1 overload
+Month	viewClass	door	Property<string>
+Month	viewIndex	door	Property<int>
+Month	wireExpandCollapseIconEvents	door	1 overload
+MoreEventsClickArgs	cancel	door	Property<bool>
+MoreEventsClickArgs	element	door	LiveObject<ElementObject>
+MoreEventsClickArgs	endTime	door	Property<DateTime>
+MoreEventsClickArgs	event	door	LiveObject<EventObject>
+MoreEventsClickArgs	groupIndex	door	Property<int>
+MoreEventsClickArgs	isPopupOpen	door	Property<bool>
+MoreEventsClickArgs	name	door	Property<string>
+MoreEventsClickArgs	startTime	door	Property<DateTime>
+MoreEventsClickArgs	viewName	door	Property<FusionScheduleView>
+NavigatingEventArgs	action	door	Property<string>
+NavigatingEventArgs	cancel	door	Property<bool>
+NavigatingEventArgs	currentDate	door	Property<DateTime>
+NavigatingEventArgs	currentView	door	Property<string>
+NavigatingEventArgs	name	door	Property<string>
+NavigatingEventArgs	previousDate	door	Property<DateTime>
+NavigatingEventArgs	previousView	door	Property<string>
+NavigatingEventArgs	viewIndex	door	Property<int>
+PopupOpenEventArgs	cancel	door	Property<bool>
+PopupOpenEventArgs	data	door	Property<TRow>
+PopupOpenEventArgs	duration	door	Property<double>
+PopupOpenEventArgs	element	door	LiveObject<ElementObject>
+PopupOpenEventArgs	name	door	Property<string>
+PopupOpenEventArgs	overlapEvents	skip	untyped (any or Object), not observed by the probe
+PopupOpenEventArgs	target	door	LiveObject<ElementObject>
+PopupOpenEventArgs	type	door	Property<FusionSchedulePopupType>
+PopupCloseEventArgs	cancel	door	Property<bool>
+PopupCloseEventArgs	data	door	ReadOnly<TRow?>
+PopupCloseEventArgs	element	door	LiveObject<ElementObject>
+PopupCloseEventArgs	event	door	LiveObject<EventObject>
+PopupCloseEventArgs	name	door	Property<string>
+PopupCloseEventArgs	target	door	LiveObject<ElementObject>
+PopupCloseEventArgs	type	door	Property<FusionSchedulePopupType>
+ScheduleModel	actionBegin	door	Event<ActionEventArgs>
+ScheduleModel	actionComplete	door	Event<ActionEventArgs>
+ScheduleModel	actionFailure	door	Event<ActionEventArgs>
+ScheduleModel	agendaDaysCount	door	Property<int>
+ScheduleModel	allowClipboard	door	Property<bool>
+ScheduleModel	allowDragAndDrop	door	Property<bool>
+ScheduleModel	allowInline	door	Property<bool>
+ScheduleModel	allowKeyboardInteraction	door	Property<bool>
+ScheduleModel	allowMultiCellSelection	door	Property<bool>
+ScheduleModel	allowMultiDrag	door	Property<bool>
+ScheduleModel	allowMultiRowSelection	door	Property<bool>
+ScheduleModel	allowOverlap	door	Property<bool>
+ScheduleModel	allowResizing	door	Property<bool>
+ScheduleModel	allowSwiping	door	Property<bool>
+ScheduleModel	beforePaste	door	Event<BeforePasteEventArgs>
+ScheduleModel	beforePrint	door	Event<BeforePrintEventArgs>
+ScheduleModel	calendarMode	door	Property<FusionScheduleCalendarType>
+ScheduleModel	cellClick	door	Event<CellClickEventArgs>
+ScheduleModel	cellDoubleClick	door	Event<CellClickEventArgs>
+ScheduleModel	cellHeaderTemplate	door	WriteOnly<string>
+ScheduleModel	cellHeaderTemplate	door	Callback<CellHeaderTemplateArgs, string>
+ScheduleModel	cellTemplate	door	WriteOnly<string>
+ScheduleModel	cellTemplate	door	Callback<CellTemplateArgs, string>
+ScheduleModel	created	skip	its payload has no type and the probe saw none
+ScheduleModel	cssClass	door	Property<string?>
+ScheduleModel	currentView	door	Property<FusionScheduleView>
+ScheduleModel	dataBinding	door	Event<ReturnType>
+ScheduleModel	dataBound	door	Event<ReturnType>
+ScheduleModel	dateFormat	door	Property<string?>
+ScheduleModel	dateHeaderTemplate	door	WriteOnly<string>
+ScheduleModel	dateHeaderTemplate	door	Callback<DateHeaderTemplateArgs, string>
+ScheduleModel	dateRangeTemplate	door	WriteOnly<string>
+ScheduleModel	dateRangeTemplate	door	Callback<DateRangeTemplateArgs, string>
+ScheduleModel	dayHeaderTemplate	door	WriteOnly<string>
+ScheduleModel	dayHeaderTemplate	door	Callback<DayHeaderTemplateArgs, string>
+ScheduleModel	destroyed	door	Event<DestroyedEventArgs>
+ScheduleModel	drag	door	Event<DragEventArgs>
+ScheduleModel	dragStart	door	Event<DragEventArgs>
+ScheduleModel	dragStop	door	Event<DragEventArgs>
+ScheduleModel	editorFooterTemplate	door	WriteOnly<string>
+ScheduleModel	editorFooterTemplate	door	Callback<EditorFooterTemplateArgs, string>
+ScheduleModel	editorHeaderTemplate	door	WriteOnly<string>
+ScheduleModel	editorHeaderTemplate	door	Callback<EditorHeaderTemplateArgs, string>
+ScheduleModel	editorTemplate	door	WriteOnly<string>
+ScheduleModel	editorTemplate	door	Callback<EditorTemplateArgs, string>
+ScheduleModel	enableAdaptiveUI	door	Property<bool>
+ScheduleModel	enableAllDayScroll	door	Property<bool>
+ScheduleModel	enableHtmlSanitizer	door	Property<bool>
+ScheduleModel	enablePersistence	door	Property<bool>
+ScheduleModel	enableRecurrenceValidation	door	Property<bool>
+ScheduleModel	enableRtl	door	Property<bool>
+ScheduleModel	endHour	door	Property<string>
+ScheduleModel	eventClick	door	Event<EventClickArgs>
+ScheduleModel	eventDoubleClick	door	Event<EventClickArgs>
+ScheduleModel	eventDragArea	door	Property<string?>
+ScheduleModel	eventRendered	door	Event<EventRenderedArgs>
+ScheduleModel	eventSettings	door	LiveObject<EventSettingsModel>
+ScheduleModel	excelExport	door	Event<ExcelExportEventArgs>
+ScheduleModel	firstDayOfWeek	door	Property<double>
+ScheduleModel	firstMonthOfYear	door	Property<double>
+ScheduleModel	group	door	LiveObject<GroupModel>
+ScheduleModel	headerIndentTemplate	door	WriteOnly<string>
+ScheduleModel	headerIndentTemplate	door	Callback<HeaderIndentTemplateArgs, string>
+ScheduleModel	headerRows	door	LiveObjects<HeaderRowsModel>
+ScheduleModel	height	door	WriteOnly<double>
+ScheduleModel	height	door	WriteOnly<string>
+ScheduleModel	hideEmptyAgendaDays	door	Property<bool>
+ScheduleModel	hover	door	Event<HoverEventArgs>
+ScheduleModel	locale	door	Property<string>
+ScheduleModel	maxDate	door	Property<DateTime>
+ScheduleModel	minDate	door	Property<DateTime>
+ScheduleModel	monthHeaderTemplate	door	WriteOnly<string>
+ScheduleModel	monthHeaderTemplate	door	Callback<MonthHeaderTemplateArgs, string>
+ScheduleModel	monthsCount	door	Property<int>
+ScheduleModel	moreEventsClick	door	Event<MoreEventsClickArgs>
+ScheduleModel	navigating	door	Event<NavigatingEventArgs>
+ScheduleModel	overscanCount	door	Property<int>
+ScheduleModel	popupClose	door	Event<PopupCloseEventArgs>
+ScheduleModel	popupOpen	door	Event<PopupOpenEventArgs>
+ScheduleModel	prerenderDialogs	door	Property<bool>
+ScheduleModel	quickInfoOnSelectionEnd	door	Property<bool>
+ScheduleModel	quickInfoTemplates	door	LiveObject<QuickInfoTemplatesModel>
+ScheduleModel	readonly	door	Property<bool>
+ScheduleModel	renderCell	door	Event<RenderCellEventArgs>
+ScheduleModel	resizeStart	door	Event<ResizeEventArgs>
+ScheduleModel	resizeStop	door	Event<ResizeEventArgs>
+ScheduleModel	resizing	door	Event<ResizeEventArgs>
+ScheduleModel	resourceHeaderTemplate	door	WriteOnly<string>
+ScheduleModel	resourceHeaderTemplate	door	Callback<ResourceHeaderTemplateArgs, string>
+ScheduleModel	resources	door	LiveObjects<ResourcesModel>
+ScheduleModel	rowAutoHeight	door	Property<bool>
+ScheduleModel	select	door	Event<SelectEventArgs>
+ScheduleModel	selectedDate	door	Property<DateTime>
+ScheduleModel	showHeaderBar	door	Property<bool>
+ScheduleModel	showQuickInfo	door	Property<bool>
+ScheduleModel	showTimeIndicator	door	Property<bool>
+ScheduleModel	showWeekNumber	door	Property<bool>
+ScheduleModel	showWeekend	door	Property<bool>
+ScheduleModel	startHour	door	Property<string>
+ScheduleModel	timeFormat	door	Property<string?>
+ScheduleModel	timeScale	door	LiveObject<TimeScaleModel>
+ScheduleModel	timezone	door	Property<string?>
+ScheduleModel	timezoneDataSource	door	LiveObjects<TimezoneFields>
+ScheduleModel	toolbarItems	door	LiveObjects<ToolbarItemModel>
+ScheduleModel	tooltipOpen	door	Event<TooltipOpenEventArgs>
+ScheduleModel	views	door	Property<IReadOnlyList<FusionScheduleView>>
+ScheduleModel	views	door	LiveObjects<ViewsModel>
+ScheduleModel	virtualScrollStart	door	Event<ScrollEventArgs>
+ScheduleModel	virtualScrollStop	door	Event<ScrollEventArgs>
+ScheduleModel	weekRule	door	Property<FusionScheduleWeekRule>
+ScheduleModel	width	door	WriteOnly<double>
+ScheduleModel	width	door	WriteOnly<string>
+ScheduleModel	workDays	door	Property<IReadOnlyList<double>>
+ScheduleModel	workHours	door	LiveObject<WorkHoursModel>
+PrintObject	destroy	door	1 overload
+PrintObject	print	door	2 overloads
+QuickInfoTemplatesModel	content	door	WriteOnly<string>
+QuickInfoTemplatesModel	content as a function	skip	a template the probe never saw called
+QuickInfoTemplatesModel	footer	door	WriteOnly<string>
+QuickInfoTemplatesModel	footer as a function	skip	a template the probe never saw called
+QuickInfoTemplatesModel	header	door	WriteOnly<string>
+QuickInfoTemplatesModel	header as a function	skip	a template the probe never saw called
+QuickInfoTemplatesModel	templateType	door	Property<FusionScheduleTemplateType>
+QuickPopups	deleteClick	door	1 overload
+QuickPopups	destroy	door	1 overload
+QuickPopups	destroyQuickDialog	door	1 overload
+QuickPopups	getResourceText	door	2 overloads
+QuickPopups	lastEvent	skip	untyped (any or Object), not observed by the probe
+QuickPopups	moreEventClick	door	2 overloads
+QuickPopups	morePopup	door	LiveObject<Popup>
+QuickPopups	onClosePopup	door	2 overloads
+QuickPopups	openDeleteAlert	door	1 overload
+QuickPopups	openRecurrenceAlert	door	1 overload
+QuickPopups	openRecurrenceValidationAlert	door	1 overload
+QuickPopups	openValidationError	door	1 overload
+QuickPopups	quickDialog	door	LiveObject<Dialog>
+QuickPopups	quickPopup	door	LiveObject<Popup>
+QuickPopups	quickPopupHide	door	2 overloads
+QuickPopups	refreshMorePopup	door	1 overload
+QuickPopups	refreshQuickDialog	door	1 overload
+QuickPopups	refreshQuickPopup	door	1 overload
+QuickPopups	renderQuickDialog	door	1 overload
+QuickPopups	tapHoldEventPopup	door	1 overload
+RenderCellEventArgs	date	door	ReadOnly<DateTime?>
+RenderCellEventArgs	element	door	LiveObject<ElementObject>
+RenderCellEventArgs	elementType	door	Property<string>
+RenderCellEventArgs	groupIndex	door	ReadOnly<int?>
+RenderCellEventArgs	name	door	Property<string>
+Render	parent	skip	the component itself
+Render	render	door	2 overloads
+Render	updateHeader	door	1 overload
+Render	updateLabelText	door	1 overload
+Resize	actionClass	door	1 overload
+Resize	actionObj	door	LiveObject<ActionBaseArgs>
+Resize	autoScroll	door	1 overload
+Resize	autoScrollValidation	door	1 overload
+Resize	calculateIntervalTime	door	1 overload
+Resize	createAppointmentElement	door	1 overload
+Resize	createCloneElement	door	1 overload
+Resize	daysVariation	door	Property<double>
+Resize	destroy	door	1 overload
+Resize	dynamicEventsRendering	skip	parameter event has no usable type
+Resize	dynamicYearlyEventsRendering	skip	parameter event has no usable type
+Resize	getChangedData	door	1 overload
+Resize	getContentAreaDimension	door	1 overload
+Resize	getCursorElement	skip	parameter e has no usable type
+Resize	getIndex	door	1 overload
+Resize	getOriginalElement	door	1 overload
+Resize	getResourceElements	skip	parameter table has no usable type
+Resize	getUpdatedEvent	skip	parameter eventObj has no usable type
+Resize	monthEvent	door	LiveObject<MonthEvent>
+Resize	parent	skip	the component itself
+Resize	removeCloneElement	door	1 overload
+Resize	removeCloneElementClasses	door	1 overload
+Resize	removeDragResizeClones	door	1 overload
+Resize	renderDynamicElement	door	4 overloads
+Resize	resizeEdges	door	LiveObject<ResizeEdges>
+Resize	resizeStart	skip	parameter e has no usable type
+Resize	saveChangedData	door	4 overloads
+Resize	scrollArgs	door	LiveObject<ActionBaseArgs>
+Resize	scrollEdges	door	LiveObject<ResizeEdges>
+Resize	updateOriginalElement	door	1 overload
+Resize	updateResizingDirection	skip	parameter e has no usable type
+Resize	updateScrollPosition	skip	parameter e has no usable type
+Resize	updateTimePosition	door	1 overload
+Resize	verticalEvent	door	LiveObject<VerticalEvent>
+Resize	wireResizeEvent	door	1 overload
+Resize	yearEvent	door	LiveObject<YearEvent>
+ResizeEventArgs	cancel	door	Property<bool>
+ResizeEventArgs	data	door	Property<TRow>
+ResizeEventArgs	element	door	LiveObject<HTMLElement>
+ResizeEventArgs	endTime	door	Property<DateTime>
+ResizeEventArgs	event	door	LiveObject<MouseEvent>
+ResizeEventArgs	groupIndex	door	Property<int>
+ResizeEventArgs	interval	door	Property<double>
+ResizeEventArgs	name	door	Property<string>
+ResizeEventArgs	scroll	door	LiveObject<ScrollOptions>
+ResizeEventArgs	startTime	door	Property<DateTime>
+ResourceBaseObject	addResource	skip	parameter resources has no usable type
+ResourceBaseObject	bindResourcesData	door	1 overload
+ResourceBaseObject	createResourceColumn	door	1 overload
+ResourceBaseObject	destroy	door	1 overload
+ResourceBaseObject	expandedResources	door	LiveObjects<TdData>
+ResourceBaseObject	generateCustomHours	door	2 overloads
+ResourceBaseObject	generateResourceLevels	door	2 overloads
+ResourceBaseObject	getContentRows	door	2 overloads
+ResourceBaseObject	getCssClass	skip	parameter eventObj has no usable type
+ResourceBaseObject	getIndexFromResourceId	door	6 overloads
+ResourceBaseObject	getResourceColor	skip	parameter eventObj has no usable type
+ResourceBaseObject	getResourceData	skip	parameter eventObj has no usable type
+ResourceBaseObject	getResourceRenderDates	door	1 overload
+ResourceBaseObject	hideResourceRows	door	1 overload
+ResourceBaseObject	lastResourceLevel	door	LiveObjects<TdData>
+ResourceBaseObject	onTreeIconClick	door	1 overload
+ResourceBaseObject	refreshLayout	door	1 overload
+ResourceBaseObject	removeResource	door	4 overloads
+ResourceBaseObject	renderResourceHeader	door	1 overload
+ResourceBaseObject	renderResourceHeaderIndent	door	1 overload
+ResourceBaseObject	renderResourceTree	door	1 overload
+ResourceBaseObject	renderedResources	door	LiveObjects<TdData>
+ResourceBaseObject	resourceCollection	door	LiveObjects<ResourcesModel>
+ResourceBaseObject	resourceDateTree	door	LiveObjects<TdData>
+ResourceBaseObject	resourceExpand	door	2 overloads
+ResourceBaseObject	resourceScroll	door	2 overloads
+ResourceBaseObject	selectResourceByIndex	door	1 overload
+ResourceBaseObject	setExpandedResources	door	1 overload
+ResourceBaseObject	setRenderedResources	door	1 overload
+ResourceBaseObject	setResourceCollection	door	1 overload
+ResourceBaseObject	setResourceValues	skip	parameter eventObj has no usable type
+ResourceBaseObject	updateContent	door	1 overload
+ResourceBaseObject	updateVirtualContent	door	1 overload
+ResourcesModel	allowMultiple	door	Property<bool>
+ResourcesModel	colorField	door	Property<string>
+ResourcesModel	cssClassField	door	Property<string>
+ResourcesModel	dataSource	door	Property<IReadOnlyList<TRow>>
+ResourcesModel	endHourField	door	Property<string>
+ResourcesModel	expandedField	door	Property<string>
+ResourcesModel	field	door	Property<string?>
+ResourcesModel	groupIDField	door	Property<string>
+ResourcesModel	idField	door	Property<string>
+ResourcesModel	name	door	Property<string?>
+ResourcesModel	query	door	LiveObject<Query>
+ResourcesModel	startHourField	door	Property<string>
+ResourcesModel	textField	door	Property<string>
+ResourcesModel	title	door	Property<string?>
+ResourcesModel	workDaysField	door	Property<string>
+ResourceHeaderTemplateArgs	date	skip	the probe saw date
+ResourceHeaderTemplateArgs	resource	door	LiveObject<ResourceHeaderTemplateArgsResource>
+ResourceHeaderTemplateArgs	resourceData	door	LiveObject<ResourceHeaderTemplateArgsResourceData>
+ScheduleTouch	destroy	door	1 overload
+ScheduleTouch	resetValues	door	1 overload
+SelectEventArgs	allowMultipleRow	door	Property<bool>
+SelectEventArgs	data	door	Property<TRow>
+SelectEventArgs	data	door	Property<IReadOnlyList<TRow>>
+SelectEventArgs	element	door	LiveObject<HTMLElement>
+SelectEventArgs	element	door	LiveObjects<HTMLElement>
+SelectEventArgs	event	door	LiveObject<EventObject>
+SelectEventArgs	groupIndex	door	Property<int>
+SelectEventArgs	name	door	Property<string>
+SelectEventArgs	requestType	door	Property<string>
+SelectEventArgs	showQuickPopup	door	Property<bool>
+RecurrenceEditor	addEventListener	skip	parameter handler has no usable type
+RecurrenceEditor	allowServerDataBinding	door	Property<bool>
+RecurrenceEditor	appendTo	door	3 overloads
+RecurrenceEditor	calendarMode	door	Property<FusionScheduleCalendarType>
+RecurrenceEditor	change	door	Event<RecurrenceEditorChangeEventArgs>
+RecurrenceEditor	created	skip	its payload has no type and the probe saw none
+RecurrenceEditor	cssClass	door	Property<string?>
+RecurrenceEditor	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+RecurrenceEditor	dataBind	door	1 overload
+RecurrenceEditor	dateFormat	door	Property<string?>
+RecurrenceEditor	destroy	door	1 overload
+RecurrenceEditor	destroyed	door	Event<DestroyedEventArgs>
+RecurrenceEditor	ej2StatePersistenceVersion	door	Property<string>
+RecurrenceEditor	element	door	LiveObject<HTMLElement>
+RecurrenceEditor	enablePersistence	door	Property<bool>
+RecurrenceEditor	enableRtl	door	Property<bool>
+RecurrenceEditor	endTypes	door	Property<IReadOnlyList<FusionScheduleEndTypes>>
+RecurrenceEditor	firstDayOfWeek	door	Property<double>
+RecurrenceEditor	frequencies	door	Property<IReadOnlyList<FusionScheduleFrequencies>>
+RecurrenceEditor	getPersistData	door	1 overload
+RecurrenceEditor	getRecurrenceDates	door	4 overloads
+RecurrenceEditor	getRecurrenceRule	door	1 overload
+RecurrenceEditor	getRootElement	door	1 overload
+RecurrenceEditor	getRuleSummary	door	2 overloads
+RecurrenceEditor	ignoreCollectionWatch	door	Property<bool>
+RecurrenceEditor	isAngular	door	Property<bool>
+RecurrenceEditor	isDestroyed	door	Property<bool>
+RecurrenceEditor	isReact	door	Property<bool>
+RecurrenceEditor	isServerRendered	door	Property<bool>
+RecurrenceEditor	isVue	door	Property<bool>
+RecurrenceEditor	locale	door	Property<string>
+RecurrenceEditor	localeObj	door	LiveObject<L10n>
+RecurrenceEditor	maxDate	door	Property<DateTime>
+RecurrenceEditor	minDate	door	Property<DateTime>
+RecurrenceEditor	portals	skip	untyped (any or Object), not observed by the probe
+RecurrenceEditor	refresh	door	1 overload
+RecurrenceEditor	removeEventListener	skip	parameter handler has no usable type
+RecurrenceEditor	resetFields	door	1 overload
+RecurrenceEditor	root	skip	untyped (any or Object), not observed by the probe
+RecurrenceEditor	selectedType	door	Property<double>
+RecurrenceEditor	serverDataBind	door	1 overload
+RecurrenceEditor	setRecurrenceRule	door	2 overloads
+RecurrenceEditor	startDate	door	Property<DateTime>
+RecurrenceEditor	updateRuleUntilDate	door	1 overload
+RecurrenceEditor	value	door	Property<string?>
+TimeScaleModel	enable	door	Property<bool>
+TimeScaleModel	interval	door	Property<double>
+TimeScaleModel	majorSlotTemplate	door	WriteOnly<string>
+TimeScaleModel	majorSlotTemplate as a function	skip	a template the probe never saw called
+TimeScaleModel	minorSlotTemplate	door	WriteOnly<string>
+TimeScaleModel	minorSlotTemplate as a function	skip	a template the probe never saw called
+TimeScaleModel	slotCount	door	Property<int>
+TimelineMonth	addAttributes	door	1 overload
+TimelineMonth	addAutoHeightClass	door	1 overload
+TimelineMonth	addEventListener	door	1 overload
+TimelineMonth	colLevels	door	LiveObjects<TdData>
+TimelineMonth	collapseRows	door	1 overload
+TimelineMonth	createColGroup	door	1 overload
+TimelineMonth	createContentTd	door	1 overload
+TimelineMonth	createEventTable	door	1 overload
+TimelineMonth	createTableLayout	door	2 overloads
+TimelineMonth	dayNameFormat	door	Property<string>
+TimelineMonth	destroy	door	1 overload
+TimelineMonth	element	door	LiveObject<HTMLElement>
+TimelineMonth	endDate	door	1 overload
+TimelineMonth	formatDateRange	door	2 overloads
+TimelineMonth	formatViewLabel	door	1 overload
+TimelineMonth	generateColumnLevels	door	1 overload
+TimelineMonth	getAdjustedDate	door	1 overload
+TimelineMonth	getColumnLevels	door	1 overload
+TimelineMonth	getContentAreaElement	door	1 overload
+TimelineMonth	getContentRows	door	1 overload
+TimelineMonth	getContentSlots	door	1 overload
+TimelineMonth	getDate	door	1 overload
+TimelineMonth	getDateRangeText	door	3 overloads
+TimelineMonth	getDateSlots	door	1 overload
+TimelineMonth	getDatesHeaderElement	door	1 overload
+TimelineMonth	getDayName	door	1 overload
+TimelineMonth	getDayNameFormat	door	1 overload
+TimelineMonth	getEndDate	door	1 overload
+TimelineMonth	getEndDateFromStartDate	door	1 overload
+TimelineMonth	getEndHour	door	1 overload
+TimelineMonth	getEventRows	door	1 overload
+TimelineMonth	getGroupIndices	door	2 overloads
+TimelineMonth	getHeaderBarHeight	door	1 overload
+TimelineMonth	getLabelText	door	1 overload
+TimelineMonth	getLeftPanelElement	door	1 overload
+TimelineMonth	getMobileDateElement	door	2 overloads
+TimelineMonth	getMonthEnd	door	1 overload
+TimelineMonth	getMonthStart	door	1 overload
+TimelineMonth	getNextPreviousDate	door	1 overload
+TimelineMonth	getPanel	door	1 overload
+TimelineMonth	getRenderDates	door	3 overloads
+TimelineMonth	getRenderedDate	door	2 overloads
+TimelineMonth	getScrollXIndent	door	1 overload
+TimelineMonth	getStartDate	door	1 overload
+TimelineMonth	getStartHour	door	1 overload
+TimelineMonth	getTime	door	1 overload
+TimelineMonth	getTimelineDate	door	1 overload
+TimelineMonth	getViewEndDate	door	1 overload
+TimelineMonth	getViewStartDate	door	1 overload
+TimelineMonth	highlightCurrentTime	door	1 overload
+TimelineMonth	isCurrentDate	door	1 overload
+TimelineMonth	isCurrentMonth	door	1 overload
+TimelineMonth	isInverseTableSelect	door	Property<bool>
+TimelineMonth	isScrolledBottom	door	Property<bool>
+TimelineMonth	isTimelineView	door	1 overload
+TimelineMonth	isWorkDay	door	2 overloads
+TimelineMonth	isWorkHour	door	1 overload
+TimelineMonth	onCellClick	door	1 overload
+TimelineMonth	onContentScroll	door	1 overload
+TimelineMonth	onDataReady	door	1 overload
+TimelineMonth	onScrollUIUpdate	door	1 overload
+TimelineMonth	parent	skip	the component itself
+TimelineMonth	previousNextAction	door	Property<FusionScheduleNavigationDirection>
+TimelineMonth	refreshHeader	door	1 overload
+TimelineMonth	refreshResourceHeader	door	1 overload
+TimelineMonth	removeEventListener	door	1 overload
+TimelineMonth	renderAppointmentContainer	door	1 overload
+TimelineMonth	renderContent	door	1 overload
+TimelineMonth	renderContentArea	door	1 overload
+TimelineMonth	renderDates	door	Property<IReadOnlyList<DateTime>>
+TimelineMonth	renderDatesHeader	door	1 overload
+TimelineMonth	renderHeader	door	1 overload
+TimelineMonth	renderLayout	door	1 overload
+TimelineMonth	renderLeftIndent	door	1 overload
+TimelineMonth	renderPanel	door	1 overload
+TimelineMonth	renderResourceMobileLayout	door	1 overload
+TimelineMonth	resetColLevels	door	1 overload
+TimelineMonth	resetColWidth	door	1 overload
+TimelineMonth	retainScrollPosition	door	1 overload
+TimelineMonth	scrollHeaderLabels	door	1 overload
+TimelineMonth	scrollLeftPanel	door	1 overload
+TimelineMonth	scrollToDate	door	1 overload
+TimelineMonth	scrollTopPanel	door	1 overload
+TimelineMonth	setAriaAttributes	door	1 overload
+TimelineMonth	setColWidth	door	1 overload
+TimelineMonth	setContentHeight	door	1 overload
+TimelineMonth	setPanel	door	1 overload
+TimelineMonth	setPersistence	door	1 overload
+TimelineMonth	setResourceHeaderContent	door	2 overloads
+TimelineMonth	skipPersistenceSave	door	Property<bool>
+TimelineMonth	startDate	door	1 overload
+TimelineMonth	unWireEvents	door	1 overload
+TimelineMonth	updateClassList	door	1 overload
+TimelineMonth	updateSelectedCellClass	door	1 overload
+TimelineMonth	viewClass	door	Property<string>
+TimelineMonth	viewIndex	door	Property<int>
+TimelineMonth	wireExpandCollapseIconEvents	door	1 overload
+TimelineViews	addAttributes	door	1 overload
+TimelineViews	addAutoHeightClass	door	1 overload
+TimelineViews	addEventListener	door	1 overload
+TimelineViews	baseCssClass	door	Property<string>
+TimelineViews	changeCurrentTimePosition	door	1 overload
+TimelineViews	colLevels	door	LiveObjects<TdData>
+TimelineViews	collapseRows	door	1 overload
+TimelineViews	createAllDayRow	door	1 overload
+TimelineViews	createColGroup	door	1 overload
+TimelineViews	createContentTd	door	1 overload
+TimelineViews	createEventTable	door	1 overload
+TimelineViews	createTableLayout	door	2 overloads
+TimelineViews	createTd	door	1 overload
+TimelineViews	currentTimeIndicatorTimer	door	Property<double>
+TimelineViews	destroy	door	1 overload
+TimelineViews	element	door	LiveObject<HTMLElement>
+TimelineViews	endDate	door	1 overload
+TimelineViews	formatDateRange	door	2 overloads
+TimelineViews	formatViewLabel	door	1 overload
+TimelineViews	generateColumnLevels	door	1 overload
+TimelineViews	getAdjustedDate	door	1 overload
+TimelineViews	getColumnLevels	door	1 overload
+TimelineViews	getContentAreaElement	door	1 overload
+TimelineViews	getContentRows	door	1 overload
+TimelineViews	getContentTdClass	door	1 overload
+TimelineViews	getCurrentTimeIndicatorIndex	door	1 overload
+TimelineViews	getDate	door	1 overload
+TimelineViews	getDateRangeText	door	3 overloads
+TimelineViews	getDateSlots	door	3 overloads
+TimelineViews	getDatesHeaderElement	door	1 overload
+TimelineViews	getDayName	door	1 overload
+TimelineViews	getEndDate	door	1 overload
+TimelineViews	getEndDateFromStartDate	door	1 overload
+TimelineViews	getEndHour	door	1 overload
+TimelineViews	getEventRows	door	1 overload
+TimelineViews	getGroupIndices	door	2 overloads
+TimelineViews	getHeaderBarHeight	door	1 overload
+TimelineViews	getLabelText	door	1 overload
+TimelineViews	getLeftPanelElement	door	1 overload
+TimelineViews	getMobileDateElement	door	2 overloads
+TimelineViews	getNextPreviousDate	door	1 overload
+TimelineViews	getPanel	door	1 overload
+TimelineViews	getRenderDates	door	3 overloads
+TimelineViews	getRenderedDate	door	2 overloads
+TimelineViews	getScrollXIndent	door	1 overload
+TimelineViews	getScrollableElement	door	1 overload
+TimelineViews	getStartDate	door	1 overload
+TimelineViews	getStartHour	door	1 overload
+TimelineViews	getTime	door	1 overload
+TimelineViews	getTimeSlotRows	door	2 overloads
+TimelineViews	getTimelineDate	door	1 overload
+TimelineViews	getTopFromDateTime	door	1 overload
+TimelineViews	getViewEndDate	door	1 overload
+TimelineViews	getViewStartDate	door	1 overload
+TimelineViews	highlightCurrentTime	door	1 overload
+TimelineViews	isCurrentDate	door	1 overload
+TimelineViews	isCurrentMonth	door	1 overload
+TimelineViews	isInverseTableSelect	door	Property<bool>
+TimelineViews	isScrolledBottom	door	Property<bool>
+TimelineViews	isTimelineView	door	1 overload
+TimelineViews	isWorkDay	door	2 overloads
+TimelineViews	isWorkHour	door	1 overload
+TimelineViews	parent	skip	the component itself
+TimelineViews	previousNextAction	door	Property<FusionScheduleNavigationDirection>
+TimelineViews	refreshHeader	door	1 overload
+TimelineViews	refreshResourceHeader	door	1 overload
+TimelineViews	removeCurrentTimeIndicatorElements	door	1 overload
+TimelineViews	removeEventListener	door	1 overload
+TimelineViews	renderContent	door	1 overload
+TimelineViews	renderContentArea	door	1 overload
+TimelineViews	renderContentTable	door	1 overload
+TimelineViews	renderDates	door	Property<IReadOnlyList<DateTime>>
+TimelineViews	renderDatesHeader	door	1 overload
+TimelineViews	renderEvents	door	1 overload
+TimelineViews	renderHeader	door	1 overload
+TimelineViews	renderLayout	door	1 overload
+TimelineViews	renderPanel	door	1 overload
+TimelineViews	renderResourceMobileLayout	door	1 overload
+TimelineViews	resetColLevels	door	1 overload
+TimelineViews	resetColWidth	door	1 overload
+TimelineViews	retainScrollPosition	door	1 overload
+TimelineViews	scrollHeaderLabels	door	1 overload
+TimelineViews	scrollLeftPanel	door	1 overload
+TimelineViews	scrollToDate	door	1 overload
+TimelineViews	scrollToHour	door	1 overload
+TimelineViews	scrollToWorkHour	door	1 overload
+TimelineViews	scrollTopPanel	door	1 overload
+TimelineViews	setAriaAttributes	door	1 overload
+TimelineViews	setColWidth	door	1 overload
+TimelineViews	setContentHeight	door	1 overload
+TimelineViews	setPanel	door	1 overload
+TimelineViews	setPersistence	door	1 overload
+TimelineViews	setResourceHeaderContent	door	2 overloads
+TimelineViews	skipPersistenceSave	door	Property<bool>
+TimelineViews	startDate	door	1 overload
+TimelineViews	viewClass	door	Property<string>
+TimelineViews	viewIndex	door	Property<int>
+TimelineViews	wireExpandCollapseIconEvents	door	1 overload
+TimelineYear	addAttributes	door	1 overload
+TimelineYear	addAutoHeightClass	door	1 overload
+TimelineYear	addEventListener	door	1 overload
+TimelineYear	colLevels	door	LiveObjects<TdData>
+TimelineYear	collapseRows	door	1 overload
+TimelineYear	columnCount	door	Property<int>
+TimelineYear	createColGroup	door	1 overload
+TimelineYear	createEventTable	door	1 overload
+TimelineYear	createTableColGroup	door	1 overload
+TimelineYear	createTableLayout	door	2 overloads
+TimelineYear	destroy	door	1 overload
+TimelineYear	element	door	LiveObject<HTMLElement>
+TimelineYear	endDate	door	1 overload
+TimelineYear	formatDateRange	door	2 overloads
+TimelineYear	formatViewLabel	door	1 overload
+TimelineYear	generateColumnLevels	door	1 overload
+TimelineYear	getAdjustedDate	door	1 overload
+TimelineYear	getColumnLevels	door	1 overload
+TimelineYear	getContentAreaElement	door	1 overload
+TimelineYear	getContentRows	door	1 overload
+TimelineYear	getDate	door	1 overload
+TimelineYear	getDateRangeText	door	3 overloads
+TimelineYear	getDateSlots	door	3 overloads
+TimelineYear	getDatesHeaderElement	door	1 overload
+TimelineYear	getDayName	door	1 overload
+TimelineYear	getEndDate	door	1 overload
+TimelineYear	getEndDateFromStartDate	door	1 overload
+TimelineYear	getEndHour	door	1 overload
+TimelineYear	getEventRows	door	1 overload
+TimelineYear	getGroupIndices	door	2 overloads
+TimelineYear	getHeaderBarHeight	door	1 overload
+TimelineYear	getLabelText	door	1 overload
+TimelineYear	getMobileDateElement	door	2 overloads
+TimelineYear	getMonthDates	door	1 overload
+TimelineYear	getMonthName	door	1 overload
+TimelineYear	getMonths	door	1 overload
+TimelineYear	getNextPreviousDate	door	1 overload
+TimelineYear	getPanel	door	1 overload
+TimelineYear	getRenderDates	door	3 overloads
+TimelineYear	getRenderedDate	door	2 overloads
+TimelineYear	getRowColumnCount	door	1 overload
+TimelineYear	getScrollXIndent	door	1 overload
+TimelineYear	getScrollableElement	door	1 overload
+TimelineYear	getStartDate	door	1 overload
+TimelineYear	getStartHour	door	1 overload
+TimelineYear	getTime	door	1 overload
+TimelineYear	getTimelineDate	door	1 overload
+TimelineYear	getViewEndDate	door	1 overload
+TimelineYear	getViewStartDate	door	1 overload
+TimelineYear	highlightCurrentTime	door	1 overload
+TimelineYear	isCurrentDate	door	1 overload
+TimelineYear	isCurrentMonth	door	1 overload
+TimelineYear	isInverseTableSelect	door	Property<bool>
+TimelineYear	isScrolledBottom	door	Property<bool>
+TimelineYear	isTimelineView	door	1 overload
+TimelineYear	isWorkDay	door	2 overloads
+TimelineYear	isWorkHour	door	1 overload
+TimelineYear	onContentScroll	door	1 overload
+TimelineYear	onDataReady	door	1 overload
+TimelineYear	onScrollUiUpdate	door	1 overload
+TimelineYear	parent	skip	the component itself
+TimelineYear	previousNextAction	door	Property<FusionScheduleNavigationDirection>
+TimelineYear	refreshHeader	door	1 overload
+TimelineYear	refreshResourceHeader	door	1 overload
+TimelineYear	removeEventListener	door	1 overload
+TimelineYear	renderCalendarContent	door	1 overload
+TimelineYear	renderCalendarHeader	door	1 overload
+TimelineYear	renderContent	door	1 overload
+TimelineYear	renderDates	door	Property<IReadOnlyList<DateTime>>
+TimelineYear	renderHeader	door	1 overload
+TimelineYear	renderLayout	door	1 overload
+TimelineYear	renderPanel	door	1 overload
+TimelineYear	renderResourceContent	door	1 overload
+TimelineYear	renderResourceMobileLayout	door	1 overload
+TimelineYear	resetColLevels	door	1 overload
+TimelineYear	resetColWidth	door	1 overload
+TimelineYear	retainScrollPosition	door	1 overload
+TimelineYear	rowCount	door	Property<int>
+TimelineYear	scrollHeaderLabels	door	1 overload
+TimelineYear	scrollToDate	door	1 overload
+TimelineYear	scrollTopPanel	door	1 overload
+TimelineYear	setAriaAttributes	door	1 overload
+TimelineYear	setColWidth	door	1 overload
+TimelineYear	setPanel	door	1 overload
+TimelineYear	setPersistence	door	1 overload
+TimelineYear	setResourceHeaderContent	door	2 overloads
+TimelineYear	skipPersistenceSave	door	Property<bool>
+TimelineYear	startDate	door	1 overload
+TimelineYear	viewClass	door	Property<string>
+TimelineYear	viewIndex	door	Property<int>
+TimelineYear	wireExpandCollapseIconEvents	door	1 overload
+TimezoneFields	Text	door	Property<string>
+TimezoneFields	Value	door	Property<string>
+ToolbarItemModel	align	door	Property<FusionScheduleItemAlign>
+ToolbarItemModel	click	door	Event<ClickEventArgs>
+ToolbarItemModel	cssClass	door	Property<string>
+ToolbarItemModel	disabled	door	Property<bool>
+ToolbarItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
+ToolbarItemModel	id	door	Property<string>
+ToolbarItemModel	name	door	Property<FusionScheduleToolbarName>
+ToolbarItemModel	overflow	door	Property<FusionScheduleOverflowOption>
+ToolbarItemModel	prefixIcon	door	Property<string>
+ToolbarItemModel	showAlwaysInPopup	door	Property<bool>
+ToolbarItemModel	showTextOn	door	Property<FusionScheduleDisplayMode>
+ToolbarItemModel	suffixIcon	door	Property<string>
+ToolbarItemModel	tabIndex	door	Property<int>
+ToolbarItemModel	template	door	WriteOnly<string>
+ToolbarItemModel	template as a function	skip	a template the probe never saw called
+ToolbarItemModel	text	door	Property<string>
+ToolbarItemModel	tooltipText	door	Property<string>
+ToolbarItemModel	type	door	Property<FusionScheduleItemType>
+ToolbarItemModel	visible	door	Property<bool>
+ToolbarItemModel	width	door	WriteOnly<double>
+ToolbarItemModel	width	door	WriteOnly<string>
+TooltipOpenEventArgs	cancel	door	Property<bool>
+TooltipOpenEventArgs	content	door	LiveObject<HTMLElement>
+TooltipOpenEventArgs	data	door	Property<TRow>
+TooltipOpenEventArgs	target	door	LiveObject<HTMLElement>
+TooltipOpenEventArgs	name	door	Property<string>
+TimezoneObject	add	door	1 overload
+TimezoneObject	convert	door	4 overloads
+TimezoneObject	getLocalTimezoneName	door	1 overload
+TimezoneObject	offset	door	1 overload
+TimezoneObject	remove	door	1 overload
+TimezoneObject	removeLocalOffset	door	1 overload
+TimezoneObject	timezoneData	door	LiveObjects<TimezoneFields>
+UIStateArgs	action	door	Property<bool>
+UIStateArgs	expand	door	Property<bool>
+UIStateArgs	groupIndex	door	Property<int>
+UIStateArgs	isBlock	door	Property<bool>
+UIStateArgs	isCustomMonth	door	Property<bool>
+UIStateArgs	isGroupAdaptive	door	Property<bool>
+UIStateArgs	isIgnoreOccurrence	door	Property<bool>
+UIStateArgs	isInitial	door	Property<bool>
+UIStateArgs	isPreventEventRefresh	door	Property<bool>
+UIStateArgs	isPreventTimezone	door	Property<bool>
+UIStateArgs	isSwipeScroll	door	Property<bool>
+UIStateArgs	isTapHold	door	Property<bool>
+UIStateArgs	isTouchScroll	door	Property<bool>
+UIStateArgs	isTransformed	door	Property<bool>
+UIStateArgs	left	door	Property<double>
+UIStateArgs	scheduleHeight	door	Property<double>
+UIStateArgs	top	door	Property<double>
+ViewsModel	allowOverlap	door	Property<bool>
+ViewsModel	allowVirtualScrolling	door	Property<bool>
+ViewsModel	cellHeaderTemplate	door	WriteOnly<string>
+ViewsModel	cellHeaderTemplate	door	Callback<CellHeaderTemplateArgs, string>
+ViewsModel	cellTemplate	door	WriteOnly<string>
+ViewsModel	cellTemplate	door	Callback<CellTemplateArgs, string>
+ViewsModel	dateFormat	door	Property<string?>
+ViewsModel	dateHeaderTemplate	door	WriteOnly<string>
+ViewsModel	dateHeaderTemplate	door	Callback<DateHeaderTemplateArgs, string>
+ViewsModel	dateRangeTemplate	door	WriteOnly<string>
+ViewsModel	dateRangeTemplate	door	Callback<DateRangeTemplateArgs, string>
+ViewsModel	dayHeaderTemplate	door	WriteOnly<string>
+ViewsModel	dayHeaderTemplate	door	Callback<DayHeaderTemplateArgs, string>
+ViewsModel	displayDate	door	Property<DateTime?>
+ViewsModel	displayName	door	Property<string?>
+ViewsModel	enableLazyLoading	door	Property<bool>
+ViewsModel	endHour	door	Property<string>
+ViewsModel	eventTemplate	door	WriteOnly<string>
+ViewsModel	eventTemplate as a function	skip	a template the probe never saw called
+ViewsModel	firstDayOfWeek	door	Property<double>
+ViewsModel	firstMonthOfYear	door	Property<double>
+ViewsModel	group	door	LiveObject<GroupModel>
+ViewsModel	headerIndentTemplate	door	WriteOnly<string>
+ViewsModel	headerIndentTemplate	door	Callback<HeaderIndentTemplateArgs, string>
+ViewsModel	headerRows	door	LiveObjects<HeaderRowsModel>
+ViewsModel	interval	door	Property<double>
+ViewsModel	isSelected	door	Property<bool>
+ViewsModel	maxEventsPerRow	door	Property<double?>
+ViewsModel	monthHeaderTemplate	door	WriteOnly<string>
+ViewsModel	monthHeaderTemplate	door	Callback<MonthHeaderTemplateArgs, string>
+ViewsModel	monthsCount	door	Property<int>
+ViewsModel	numberOfWeeks	door	Property<double>
+ViewsModel	option	door	Property<FusionScheduleView?>
+ViewsModel	orientation	door	Property<FusionScheduleOrientation>
+ViewsModel	overscanCount	door	Property<int>
+ViewsModel	readonly	door	Property<bool>
+ViewsModel	resourceHeaderTemplate	door	WriteOnly<string>
+ViewsModel	resourceHeaderTemplate	door	Callback<ResourceHeaderTemplateArgs, string>
+ViewsModel	showWeekNumber	door	Property<bool>
+ViewsModel	showWeekend	door	Property<bool>
+ViewsModel	startHour	door	Property<string>
+ViewsModel	timeFormat	door	Property<string?>
+ViewsModel	timeScale	door	LiveObject<TimeScaleModel>
+ViewsModel	workDays	door	Property<IReadOnlyList<double>>
+VirtualScroll	bufferCount	door	Property<int>
+VirtualScroll	destroy	door	1 overload
+VirtualScroll	enableTransition	door	Property<bool>
+VirtualScroll	existingDataCollection	door	LiveObjects<TdData>
+VirtualScroll	getRenderedCount	door	1 overload
+VirtualScroll	isHorizontalScroll	door	Property<bool>
+VirtualScroll	isRemoteRefresh	door	Property<bool>
+VirtualScroll	refreshLayout	door	1 overload
+VirtualScroll	renderVirtualTrack	door	1 overload
+VirtualScroll	setItemSize	door	1 overload
+VirtualScroll	setRenderedDates	door	1 overload
+VirtualScroll	updateContent	door	1 overload
+VirtualScroll	updateFocusedWorkCell	door	1 overload
+VirtualScroll	updateVirtualScrollHeight	door	1 overload
+VirtualScroll	updateVirtualTrackHeight	door	1 overload
+VirtualScroll	virtualScrolling	door	1 overload
+ScrollEventArgs	endDate	door	Property<DateTime>
+ScrollEventArgs	endIndex	door	Property<int>
+ScrollEventArgs	eventData	skip	untyped (any or Object), not observed by the probe
+ScrollEventArgs	name	door	Property<string>
+ScrollEventArgs	resourceData	skip	the probe saw array
+ScrollEventArgs	startDate	door	Property<DateTime>
+ScrollEventArgs	startIndex	door	Property<int>
+Week	addAttributes	door	1 overload
+Week	addAutoHeightClass	door	1 overload
+Week	addEventListener	door	1 overload
+Week	baseCssClass	door	Property<string>
+Week	changeCurrentTimePosition	door	1 overload
+Week	colLevels	door	LiveObjects<TdData>
+Week	collapseRows	door	1 overload
+Week	createAllDayRow	door	1 overload
+Week	createColGroup	door	1 overload
+Week	createContentTd	door	1 overload
+Week	createEventTable	door	1 overload
+Week	createTableLayout	door	2 overloads
+Week	createTd	door	1 overload
+Week	currentTimeIndicatorTimer	door	Property<double>
+Week	destroy	door	1 overload
+Week	element	door	LiveObject<HTMLElement>
+Week	endDate	door	1 overload
+Week	formatDateRange	door	2 overloads
+Week	formatViewLabel	door	1 overload
+Week	generateColumnLevels	door	1 overload
+Week	getAdjustedDate	door	1 overload
+Week	getColumnLevels	door	1 overload
+Week	getContentAreaElement	door	1 overload
+Week	getContentRows	door	1 overload
+Week	getContentTdClass	door	1 overload
+Week	getCurrentTimeIndicatorIndex	door	1 overload
+Week	getDate	door	1 overload
+Week	getDateRangeText	door	3 overloads
+Week	getDateSlots	door	3 overloads
+Week	getDatesHeaderElement	door	1 overload
+Week	getDayName	door	1 overload
+Week	getEndDate	door	1 overload
+Week	getEndDateFromStartDate	door	1 overload
+Week	getEndHour	door	1 overload
+Week	getEventRows	door	1 overload
+Week	getGroupIndices	door	2 overloads
+Week	getHeaderBarHeight	door	1 overload
+Week	getLabelText	door	1 overload
+Week	getLeftPanelElement	door	1 overload
+Week	getMobileDateElement	door	2 overloads
+Week	getNextPreviousDate	door	1 overload
+Week	getPanel	door	1 overload
+Week	getRenderDates	door	3 overloads
+Week	getRenderedDate	door	2 overloads
+Week	getScrollXIndent	door	1 overload
+Week	getScrollableElement	door	1 overload
+Week	getStartDate	door	1 overload
+Week	getStartHour	door	1 overload
+Week	getTime	door	1 overload
+Week	getTimeSlotRows	door	2 overloads
+Week	getTimelineDate	door	1 overload
+Week	getTopFromDateTime	door	1 overload
+Week	getViewEndDate	door	1 overload
+Week	getViewStartDate	door	1 overload
+Week	highlightCurrentTime	door	1 overload
+Week	isCurrentDate	door	1 overload
+Week	isCurrentMonth	door	1 overload
+Week	isInverseTableSelect	door	Property<bool>
+Week	isScrolledBottom	door	Property<bool>
+Week	isTimelineView	door	1 overload
+Week	isWorkDay	door	2 overloads
+Week	isWorkHour	door	1 overload
+Week	parent	skip	the component itself
+Week	previousNextAction	door	Property<FusionScheduleNavigationDirection>
+Week	refreshHeader	door	1 overload
+Week	refreshResourceHeader	door	1 overload
+Week	removeCurrentTimeIndicatorElements	door	1 overload
+Week	removeEventListener	door	1 overload
+Week	renderContent	door	1 overload
+Week	renderContentArea	door	1 overload
+Week	renderContentTable	door	1 overload
+Week	renderDates	door	Property<IReadOnlyList<DateTime>>
+Week	renderDatesHeader	door	1 overload
+Week	renderEvents	door	1 overload
+Week	renderHeader	door	1 overload
+Week	renderLayout	door	1 overload
+Week	renderPanel	door	1 overload
+Week	renderResourceMobileLayout	door	1 overload
+Week	resetColLevels	door	1 overload
+Week	resetColWidth	door	1 overload
+Week	retainScrollPosition	door	1 overload
+Week	scrollHeaderLabels	door	1 overload
+Week	scrollLeftPanel	door	1 overload
+Week	scrollToDate	door	1 overload
+Week	scrollToHour	door	2 overloads
+Week	scrollToWorkHour	door	1 overload
+Week	scrollTopPanel	door	1 overload
+Week	setAriaAttributes	door	1 overload
+Week	setColWidth	door	1 overload
+Week	setContentHeight	door	1 overload
+Week	setPanel	door	1 overload
+Week	setPersistence	door	1 overload
+Week	setResourceHeaderContent	door	2 overloads
+Week	skipPersistenceSave	door	Property<bool>
+Week	startDate	door	1 overload
+Week	viewClass	door	Property<string>
+Week	viewIndex	door	Property<int>
+Week	wireExpandCollapseIconEvents	door	1 overload
+WorkCellInteraction	cellClick	skip	parameter e has no usable type
+WorkCellInteraction	cellDblClick	door	1 overload
+WorkCellInteraction	cellMouseDown	door	1 overload
+WorkCellInteraction	destroy	door	1 overload
+WorkHoursModel	end	door	Property<string>
+WorkHoursModel	highlight	door	Property<bool>
+WorkHoursModel	start	door	Property<string>
+WorkWeek	addAttributes	door	1 overload
+WorkWeek	addAutoHeightClass	door	1 overload
+WorkWeek	addEventListener	door	1 overload
+WorkWeek	baseCssClass	door	Property<string>
+WorkWeek	changeCurrentTimePosition	door	1 overload
+WorkWeek	colLevels	door	LiveObjects<TdData>
+WorkWeek	collapseRows	door	1 overload
+WorkWeek	createAllDayRow	door	1 overload
+WorkWeek	createColGroup	door	1 overload
+WorkWeek	createContentTd	door	1 overload
+WorkWeek	createEventTable	door	1 overload
+WorkWeek	createTableLayout	door	2 overloads
+WorkWeek	createTd	door	1 overload
+WorkWeek	currentTimeIndicatorTimer	door	Property<double>
+WorkWeek	destroy	door	1 overload
+WorkWeek	element	door	LiveObject<HTMLElement>
+WorkWeek	endDate	door	1 overload
+WorkWeek	formatDateRange	door	2 overloads
+WorkWeek	formatViewLabel	door	1 overload
+WorkWeek	generateColumnLevels	door	1 overload
+WorkWeek	getAdjustedDate	door	1 overload
+WorkWeek	getColumnLevels	door	1 overload
+WorkWeek	getContentAreaElement	door	1 overload
+WorkWeek	getContentRows	door	1 overload
+WorkWeek	getContentTdClass	door	1 overload
+WorkWeek	getCurrentTimeIndicatorIndex	door	1 overload
+WorkWeek	getDate	door	1 overload
+WorkWeek	getDateRangeText	door	3 overloads
+WorkWeek	getDateSlots	door	3 overloads
+WorkWeek	getDatesHeaderElement	door	1 overload
+WorkWeek	getDayName	door	1 overload
+WorkWeek	getEndDate	door	1 overload
+WorkWeek	getEndDateFromStartDate	door	1 overload
+WorkWeek	getEndHour	door	1 overload
+WorkWeek	getEventRows	door	1 overload
+WorkWeek	getGroupIndices	door	2 overloads
+WorkWeek	getHeaderBarHeight	door	1 overload
+WorkWeek	getLabelText	door	1 overload
+WorkWeek	getLeftPanelElement	door	1 overload
+WorkWeek	getMobileDateElement	door	2 overloads
+WorkWeek	getNextPreviousDate	door	1 overload
+WorkWeek	getPanel	door	1 overload
+WorkWeek	getRenderDates	door	3 overloads
+WorkWeek	getRenderedDate	door	2 overloads
+WorkWeek	getScrollXIndent	door	1 overload
+WorkWeek	getScrollableElement	door	1 overload
+WorkWeek	getStartDate	door	1 overload
+WorkWeek	getStartHour	door	1 overload
+WorkWeek	getTime	door	1 overload
+WorkWeek	getTimeSlotRows	door	2 overloads
+WorkWeek	getTimelineDate	door	1 overload
+WorkWeek	getTopFromDateTime	door	1 overload
+WorkWeek	getViewEndDate	door	1 overload
+WorkWeek	getViewStartDate	door	1 overload
+WorkWeek	highlightCurrentTime	door	1 overload
+WorkWeek	isCurrentDate	door	1 overload
+WorkWeek	isCurrentMonth	door	1 overload
+WorkWeek	isInverseTableSelect	door	Property<bool>
+WorkWeek	isScrolledBottom	door	Property<bool>
+WorkWeek	isTimelineView	door	1 overload
+WorkWeek	isWorkDay	door	2 overloads
+WorkWeek	isWorkHour	door	1 overload
+WorkWeek	parent	skip	the component itself
+WorkWeek	previousNextAction	door	Property<FusionScheduleNavigationDirection>
+WorkWeek	refreshHeader	door	1 overload
+WorkWeek	refreshResourceHeader	door	1 overload
+WorkWeek	removeCurrentTimeIndicatorElements	door	1 overload
+WorkWeek	removeEventListener	door	1 overload
+WorkWeek	renderContent	door	1 overload
+WorkWeek	renderContentArea	door	1 overload
+WorkWeek	renderContentTable	door	1 overload
+WorkWeek	renderDates	door	Property<IReadOnlyList<DateTime>>
+WorkWeek	renderDatesHeader	door	1 overload
+WorkWeek	renderEvents	door	1 overload
+WorkWeek	renderHeader	door	1 overload
+WorkWeek	renderLayout	door	1 overload
+WorkWeek	renderPanel	door	1 overload
+WorkWeek	renderResourceMobileLayout	door	1 overload
+WorkWeek	resetColLevels	door	1 overload
+WorkWeek	resetColWidth	door	1 overload
+WorkWeek	retainScrollPosition	door	1 overload
+WorkWeek	scrollHeaderLabels	door	1 overload
+WorkWeek	scrollLeftPanel	door	1 overload
+WorkWeek	scrollToDate	door	1 overload
+WorkWeek	scrollToHour	door	2 overloads
+WorkWeek	scrollToWorkHour	door	1 overload
+WorkWeek	scrollTopPanel	door	1 overload
+WorkWeek	setAriaAttributes	door	1 overload
+WorkWeek	setColWidth	door	1 overload
+WorkWeek	setContentHeight	door	1 overload
+WorkWeek	setPanel	door	1 overload
+WorkWeek	setPersistence	door	1 overload
+WorkWeek	setResourceHeaderContent	door	2 overloads
+WorkWeek	skipPersistenceSave	door	Property<bool>
+WorkWeek	startDate	door	1 overload
+WorkWeek	viewClass	door	Property<string>
+WorkWeek	viewIndex	door	Property<int>
+WorkWeek	wireExpandCollapseIconEvents	door	1 overload
+Year	addAttributes	door	1 overload
+Year	addAutoHeightClass	door	1 overload
+Year	addEventListener	door	1 overload
+Year	colLevels	door	LiveObjects<TdData>
+Year	collapseRows	door	1 overload
+Year	columnCount	door	Property<int>
+Year	createColGroup	door	1 overload
+Year	createEventTable	door	1 overload
+Year	createTableColGroup	door	1 overload
+Year	createTableLayout	door	2 overloads
+Year	destroy	door	1 overload
+Year	element	door	LiveObject<HTMLElement>
+Year	endDate	door	1 overload
+Year	formatDateRange	door	2 overloads
+Year	formatViewLabel	door	1 overload
+Year	generateColumnLevels	door	1 overload
+Year	getAdjustedDate	door	1 overload
+Year	getColumnLevels	door	1 overload
+Year	getContentAreaElement	door	1 overload
+Year	getContentRows	door	1 overload
+Year	getDate	door	1 overload
+Year	getDateRangeText	door	3 overloads
+Year	getDateSlots	door	3 overloads
+Year	getDatesHeaderElement	door	1 overload
+Year	getDayName	door	1 overload
+Year	getEndDate	door	1 overload
+Year	getEndDateFromStartDate	door	1 overload
+Year	getEndHour	door	1 overload
+Year	getEventRows	door	1 overload
+Year	getGroupIndices	door	2 overloads
+Year	getHeaderBarHeight	door	1 overload
+Year	getLabelText	door	1 overload
+Year	getMobileDateElement	door	2 overloads
+Year	getMonthDates	door	1 overload
+Year	getMonthName	door	1 overload
+Year	getMonths	door	1 overload
+Year	getNextPreviousDate	door	1 overload
+Year	getPanel	door	1 overload
+Year	getRenderDates	door	3 overloads
+Year	getRenderedDate	door	2 overloads
+Year	getRowColumnCount	door	1 overload
+Year	getScrollXIndent	door	1 overload
+Year	getStartDate	door	1 overload
+Year	getStartHour	door	1 overload
+Year	getTime	door	1 overload
+Year	getTimelineDate	door	1 overload
+Year	getViewEndDate	door	1 overload
+Year	getViewStartDate	door	1 overload
+Year	highlightCurrentTime	door	1 overload
+Year	isCurrentDate	door	1 overload
+Year	isCurrentMonth	door	1 overload
+Year	isInverseTableSelect	door	Property<bool>
+Year	isScrolledBottom	door	Property<bool>
+Year	isTimelineView	door	1 overload
+Year	isWorkDay	door	2 overloads
+Year	isWorkHour	door	1 overload
+Year	onContentScroll	door	1 overload
+Year	onDataReady	door	1 overload
+Year	onScrollUiUpdate	door	1 overload
+Year	parent	skip	the component itself
+Year	previousNextAction	door	Property<FusionScheduleNavigationDirection>
+Year	refreshHeader	door	1 overload
+Year	refreshResourceHeader	door	1 overload
+Year	removeEventListener	door	1 overload
+Year	renderCalendarContent	door	1 overload
+Year	renderCalendarHeader	door	1 overload
+Year	renderContent	door	1 overload
+Year	renderDates	door	Property<IReadOnlyList<DateTime>>
+Year	renderHeader	door	1 overload
+Year	renderLayout	door	1 overload
+Year	renderPanel	door	1 overload
+Year	renderResourceMobileLayout	door	1 overload
+Year	resetColLevels	door	1 overload
+Year	resetColWidth	door	1 overload
+Year	retainScrollPosition	door	1 overload
+Year	rowCount	door	Property<int>
+Year	scrollHeaderLabels	door	1 overload
+Year	scrollToDate	door	1 overload
+Year	scrollTopPanel	door	1 overload
+Year	setAriaAttributes	door	1 overload
+Year	setColWidth	door	1 overload
+Year	setPanel	door	1 overload
+Year	setPersistence	door	1 overload
+Year	setResourceHeaderContent	door	2 overloads
+Year	skipPersistenceSave	door	Property<bool>
+Year	startDate	door	1 overload
+Year	viewClass	door	Property<string>
+Year	viewIndex	door	Property<int>
+Year	wireExpandCollapseIconEvents	door	1 overload
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+ItemModel	align	door	Property<FusionScheduleItemAlign>
+ItemModel	click	door	Event<ClickEventArgs>
+ItemModel	cssClass	door	Property<string>
+ItemModel	disabled	door	Property<bool>
+ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
+ItemModel	id	door	Property<string>
+ItemModel	overflow	door	Property<FusionScheduleOverflowOption>
+ItemModel	prefixIcon	door	Property<string>
+ItemModel	showAlwaysInPopup	door	Property<bool>
+ItemModel	showTextOn	door	Property<FusionScheduleDisplayMode>
+ItemModel	suffixIcon	door	Property<string>
+ItemModel	tabIndex	door	Property<int>
+ItemModel	template	door	WriteOnly<string>
+ItemModel	template as a function	skip	a template the probe never saw called
+ItemModel	text	door	Property<string>
+ItemModel	tooltipText	door	Property<string>
+ItemModel	type	door	Property<FusionScheduleItemType>
+ItemModel	visible	door	Property<bool>
+ItemModel	width	door	WriteOnly<double>
+ItemModel	width	door	WriteOnly<string>
+MouseEvent	altKey	door	ReadOnly<bool>
+MouseEvent	button	door	ReadOnly<double>
+MouseEvent	clientX	door	ReadOnly<double>
+MouseEvent	clientY	door	ReadOnly<double>
+MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
+MouseEvent	metaKey	door	ReadOnly<bool>
+MouseEvent	pageX	door	ReadOnly<double>
+MouseEvent	pageY	door	ReadOnly<double>
+MouseEvent	preventDefault	door	1 overload
+MouseEvent	shiftKey	door	ReadOnly<bool>
+MouseEvent	stopPropagation	door	1 overload
+MouseEvent	type	door	ReadOnly<string>
+TdData	className	door	Property<IReadOnlyList<string>>
+TdData	colSpan	door	Property<double>
+TdData	cssClass	door	Property<string>
+TdData	date	door	Property<DateTime>
+TdData	endHour	door	Property<DateTime>
+TdData	groupIndex	door	Property<int>
+TdData	groupOrder	door	Property<IReadOnlyList<string>>
+TdData	renderDates	door	Property<IReadOnlyList<DateTime>>
+TdData	resource	door	LiveObject<ResourcesModel>
+TdData	resourceData	skip	untyped (any or Object), not observed by the probe
+TdData	resourceLevelIndex	door	Property<int>
+TdData	rowSpan	door	Property<double>
+TdData	startHour	door	Property<DateTime>
+TdData	template	skip	a union of elements lib.dom:Element@1, other NodeList
+TdData	type	door	Property<string>
+TdData	workDays	door	Property<IReadOnlyList<double>>
+CrudAction	isCrudAction	door	Property<bool>
+CrudAction	sourceEvent	door	LiveObjects<TdData>
+CrudAction	targetEvent	door	LiveObjects<TdData>
+ReturnTypeQuery	dataManager	skip	@hidden
+ReturnTypeQuery	distincts	skip	@hidden
+ReturnTypeQuery	expands	skip	@hidden
+ReturnTypeQuery	fKey	skip	@hidden
+ReturnTypeQuery	fromTable	skip	@hidden
+ReturnTypeQuery	groupedColumns	skip	@hidden
+ReturnTypeQuery	isChild	skip	@hidden
+ReturnTypeQuery	isCountRequired	skip	@hidden
+ReturnTypeQuery	key	skip	@hidden
+ReturnTypeQuery	lazyLoad	skip	@hidden
+ReturnTypeQuery	params	skip	@hidden
+ReturnTypeQuery	queries	skip	@hidden
+ReturnTypeQuery	sortedColumns	skip	@hidden
+ReturnTypeQuery	subQuery	skip	@hidden
+ReturnTypeQuery	subQuerySelector	skip	@hidden
+CallbackFunction	__@hasInstance@5198	skip	not a C# identifier
+CallbackFunction	apply	skip	parameter thisArg has no usable type
+CallbackFunction	arguments	skip	untyped (any or Object), not observed by the probe
+CallbackFunction	bind	skip	parameter thisArgs has no usable type
+CallbackFunction	call	skip	parameter thisArg has no usable type
+CallbackFunction	caller	skip	a Function EJ2 gives no signature
+CallbackFunction	length	door	ReadOnly<int>
+CallbackFunction	name	door	ReadOnly<string>
+CallbackFunction	prototype	skip	untyped (any or Object), not observed by the probe
+CallbackFunction	toString	door	1 overload
+NavigateOptions	enable	door	Property<bool>
+NavigateOptions	timeDelay	door	Property<double>
+ScrollOptions	enable	door	Property<bool>
+ScrollOptions	scrollBy	door	Property<double>
+ScrollOptions	timeDelay	door	Property<double>
+ActionBaseArgs	X	door	Property<double>
+ActionBaseArgs	Y	door	Property<double>
+ActionBaseArgs	action	door	Property<string>
+ActionBaseArgs	actionIndex	door	Property<int>
+ActionBaseArgs	cellHeight	door	Property<double>
+ActionBaseArgs	cellWidth	door	Property<double>
+ActionBaseArgs	clone	door	LiveObject<HTMLElement>
+ActionBaseArgs	cloneElement	door	LiveObjects<HTMLElement>
+ActionBaseArgs	element	door	LiveObject<HTMLElement>
+ActionBaseArgs	end	door	Property<DateTime>
+ActionBaseArgs	event	skip	untyped (any or Object), not observed by the probe
+ActionBaseArgs	excludeSelectors	door	Property<string>
+ActionBaseArgs	groupIndex	door	Property<int>
+ActionBaseArgs	height	door	Property<double>
+ActionBaseArgs	index	door	Property<int>
+ActionBaseArgs	interval	door	Property<double>
+ActionBaseArgs	isAllDay	door	Property<bool>
+ActionBaseArgs	navigation	door	LiveObject<NavigateOptions>
+ActionBaseArgs	navigationInterval	door	Property<double>
+ActionBaseArgs	originalElement	door	LiveObjects<HTMLElement>
+ActionBaseArgs	pageX	door	Property<double>
+ActionBaseArgs	pageY	door	Property<double>
+ActionBaseArgs	scroll	door	LiveObject<ScrollOptions>
+ActionBaseArgs	scrollInterval	door	Property<double>
+ActionBaseArgs	slotInterval	door	Property<double>
+ActionBaseArgs	start	door	Property<DateTime>
+ActionBaseArgs	target	door	LiveObject<EventTarget>
+ActionBaseArgs	width	door	Property<double>
+MonthEvent	addCellHeight	door	2 overloads
+MonthEvent	addEventListener	door	1 overload
+MonthEvent	addSelectedAppointments	skip	parameter cells has no usable type
+MonthEvent	adjustAppointments	door	1 overload
+MonthEvent	allDayExpandScroll	door	1 overload
+MonthEvent	applyResourceColor	door	3 overloads
+MonthEvent	cellHeight	door	Property<double>
+MonthEvent	cellWidth	door	Property<double>
+MonthEvent	checkOverlap	skip	parameter eventData has no usable type
+MonthEvent	cloneEventObject	skip	parameter event has no usable type
+MonthEvent	createAppointmentElement	door	2 overloads
+MonthEvent	createBlockAppointmentElement	door	1 overload
+MonthEvent	createEventWrapper	door	3 overloads
+MonthEvent	cssClass	door	Property<string>
+MonthEvent	dateRender	door	Property<IReadOnlyList<DateTime>>
+MonthEvent	destroy	door	1 overload
+MonthEvent	element	door	LiveObject<HTMLElement>
+MonthEvent	eventHeight	door	Property<double>
+MonthEvent	fields	door	LiveObject<EventFieldsMapping>
+MonthEvent	filterBlockEvents	skip	parameter eventObj has no usable type
+MonthEvent	filterEvents	door	1 overload
+MonthEvent	filterEventsByRange	skip	parameter eventCollection has no usable type
+MonthEvent	filterEventsByResource	door	1 overload
+MonthEvent	focusElement	door	2 overloads
+MonthEvent	generateGuid	door	1 overload
+MonthEvent	generateOccurrence	skip	parameter event has no usable type
+MonthEvent	getCellTd	door	1 overload
+MonthEvent	getDeletedOccurrences	door	2 overloads
+MonthEvent	getEditedOccurrences	skip	parameter deleteFutureEditEventList has no usable type
+MonthEvent	getEndTime	skip	parameter event has no usable type
+MonthEvent	getEventByGuid	door	1 overload
+MonthEvent	getEventById	door	2 overloads
+MonthEvent	getEventCollections	skip	parameter parentObj has no usable type
+MonthEvent	getEventData	skip	parameter event has no usable type
+MonthEvent	getEventIDType	door	1 overload
+MonthEvent	getEventMaxID	skip	a return that is a union
+MonthEvent	getEventWidth	door	1 overload
+MonthEvent	getFilterEventsList	door	1 overload
+MonthEvent	getFilteredEvents	door	1 overload
+MonthEvent	getFollowingEvent	skip	parameter parentObj has no usable type
+MonthEvent	getGroupIndexFromEvent	skip	parameter eventData has no usable type
+MonthEvent	getIndex	door	1 overload
+MonthEvent	getMoreIndicatorElement	door	1 overload
+MonthEvent	getOccurrenceEvent	skip	parameter eventObj has no usable type
+MonthEvent	getOccurrencesByID	door	2 overloads
+MonthEvent	getOccurrencesByRange	door	1 overload
+MonthEvent	getOverlapEvents	skip	parameter appointments has no usable type
+MonthEvent	getPageCoordinates	skip	a return that is a union
+MonthEvent	getParentEvent	skip	parameter eventObj has no usable type
+MonthEvent	getPosition	door	1 overload
+MonthEvent	getProcessedEvents	door	1 overload
+MonthEvent	getReadonlyAttribute	skip	parameter event has no usable type
+MonthEvent	getRenderedDates	door	1 overload
+MonthEvent	getRowTop	door	1 overload
+MonthEvent	getSelectedAppointments	door	1 overload
+MonthEvent	getSelectedEventElements	door	1 overload
+MonthEvent	getSelectedEvents	door	1 overload
+MonthEvent	getSeriesEvents	skip	parameter parentEvent has no usable type
+MonthEvent	getSlotDates	door	2 overloads
+MonthEvent	getSmallestMissingNumber	door	1 overload
+MonthEvent	getStartTime	skip	parameter event has no usable type
+MonthEvent	groupOrder	door	Property<IReadOnlyList<string>>
+MonthEvent	inlineValue	door	Property<bool>
+MonthEvent	isAllDayAppointment	skip	parameter event has no usable type
+MonthEvent	isBlockRange	skip	parameter eventData has no usable type
+MonthEvent	isFollowingEvent	skip	parameter parentObj has no usable type
+MonthEvent	isValidEvent	skip	parameter eventObj has no usable type
+MonthEvent	maxHeight	door	Property<bool>
+MonthEvent	maxOrIndicator	door	Property<bool>
+MonthEvent	moreIndicatorClick	door	1 overload
+MonthEvent	moreIndicatorHeight	door	Property<double>
+MonthEvent	parent	skip	the component itself
+MonthEvent	processData	skip	parameter events has no usable type
+MonthEvent	processTimezone	skip	parameter event has no usable type
+MonthEvent	processedData	skip	untyped (any or Object), not observed by the probe
+MonthEvent	removeEventListener	door	1 overload
+MonthEvent	removeHeightProperty	door	1 overload
+MonthEvent	removeSelectedAppointmentClass	door	1 overload
+MonthEvent	renderAppointments	door	1 overload
+MonthEvent	renderBlockEvents	skip	parameter event has no usable type
+MonthEvent	renderBlockIndicator	door	1 overload
+MonthEvent	renderElement	door	4 overloads
+MonthEvent	renderEventElement	skip	parameter event has no usable type
+MonthEvent	renderEvents	skip	parameter event has no usable type
+MonthEvent	renderEventsHandler	door	2 overloads
+MonthEvent	renderResizeHandler	skip	parameter spanEvent has no usable type
+MonthEvent	renderResourceEvents	door	1 overload
+MonthEvent	renderSpannedIcon	skip	parameter spanEvent has no usable type
+MonthEvent	renderType	door	Property<string>
+MonthEvent	renderedEvents	skip	untyped (any or Object), not observed by the probe
+MonthEvent	selectWorkCellByTime	skip	parameter eventsData has no usable type
+MonthEvent	setMaxEventHeight	door	1 overload
+MonthEvent	setWrapperAttributes	door	1 overload
+MonthEvent	slots	door	Property<IReadOnlyList<double>>
+MonthEvent	sortByDateTime	skip	parameter appointments has no usable type
+MonthEvent	sortByTime	skip	parameter appointmentsCollection has no usable type
+MonthEvent	splitEvent	skip	parameter event has no usable type
+MonthEvent	splitEventByDay	skip	parameter event has no usable type
+MonthEvent	timezoneConvert	skip	parameter eventData has no usable type
+MonthEvent	timezonePropertyChange	door	1 overload
+MonthEvent	updateBlockElements	door	1 overload
+MonthEvent	updateCellHeight	door	1 overload
+MonthEvent	updateEventDateTime	skip	parameter eventData has no usable type
+MonthEvent	updateEventMinimumDuration	skip	parameter startEndHours has no usable type
+MonthEvent	updateIndicatorIcon	skip	parameter event has no usable type
+MonthEvent	wireAppointmentEvents	door	1 overload
+MonthEvent	withIndicator	door	Property<bool>
+MonthEvent	workCells	door	LiveObjects<HTMLElement>
+ResizeEdges	bottom	door	Property<bool>
+ResizeEdges	left	door	Property<bool>
+ResizeEdges	right	door	Property<bool>
+ResizeEdges	top	door	Property<bool>
+VerticalEvent	addCellHeight	door	2 overloads
+VerticalEvent	addEventListener	door	1 overload
+VerticalEvent	addSelectedAppointments	skip	parameter cells has no usable type
+VerticalEvent	allDayElement	door	LiveObjects<HTMLElement>
+VerticalEvent	allDayExpandScroll	door	1 overload
+VerticalEvent	allDayLevel	door	Property<double>
+VerticalEvent	applyResourceColor	door	3 overloads
+VerticalEvent	cellHeight	door	Property<double>
+VerticalEvent	checkOverlap	skip	parameter eventData has no usable type
+VerticalEvent	cloneEventObject	skip	parameter event has no usable type
+VerticalEvent	createAppointmentElement	door	1 overload
+VerticalEvent	createBlockAppointmentElement	door	1 overload
+VerticalEvent	createEventWrapper	door	3 overloads
+VerticalEvent	cssClass	door	Property<string>
+VerticalEvent	dateRender	door	Property<IReadOnlyList<DateTime>>
+VerticalEvent	destroy	door	1 overload
+VerticalEvent	fields	door	LiveObject<EventFieldsMapping>
+VerticalEvent	filterBlockEvents	skip	parameter eventObj has no usable type
+VerticalEvent	filterEvents	door	1 overload
+VerticalEvent	filterEventsByRange	skip	parameter eventCollection has no usable type
+VerticalEvent	filterEventsByResource	door	1 overload
+VerticalEvent	focusElement	door	2 overloads
+VerticalEvent	generateGuid	door	1 overload
+VerticalEvent	generateOccurrence	skip	parameter event has no usable type
+VerticalEvent	getDeletedOccurrences	door	2 overloads
+VerticalEvent	getEditedOccurrences	skip	parameter deleteFutureEditEventList has no usable type
+VerticalEvent	getEventByGuid	door	1 overload
+VerticalEvent	getEventById	door	2 overloads
+VerticalEvent	getEventCollections	skip	parameter parentObj has no usable type
+VerticalEvent	getEventIDType	door	1 overload
+VerticalEvent	getEventMaxID	skip	a return that is a union
+VerticalEvent	getFilterEventsList	door	1 overload
+VerticalEvent	getFollowingEvent	skip	parameter parentObj has no usable type
+VerticalEvent	getGroupIndexFromEvent	skip	parameter eventData has no usable type
+VerticalEvent	getHeight	door	1 overload
+VerticalEvent	getOccurrenceEvent	skip	parameter eventObj has no usable type
+VerticalEvent	getOccurrencesByID	door	2 overloads
+VerticalEvent	getOccurrencesByRange	door	1 overload
+VerticalEvent	getPageCoordinates	skip	a return that is a union
+VerticalEvent	getParentEvent	skip	parameter eventObj has no usable type
+VerticalEvent	getProcessedEvents	door	1 overload
+VerticalEvent	getReadonlyAttribute	skip	parameter event has no usable type
+VerticalEvent	getRenderedDates	door	1 overload
+VerticalEvent	getSelectedAppointments	door	1 overload
+VerticalEvent	getSelectedEventElements	door	1 overload
+VerticalEvent	getSelectedEvents	door	1 overload
+VerticalEvent	getSeriesEvents	skip	parameter parentEvent has no usable type
+VerticalEvent	getSmallestMissingNumber	door	1 overload
+VerticalEvent	getStartCount	door	1 overload
+VerticalEvent	getTopValue	door	1 overload
+VerticalEvent	groupOrder	door	Property<IReadOnlyList<string>>
+VerticalEvent	initializeValues	door	1 overload
+VerticalEvent	isAllDayAppointment	skip	parameter event has no usable type
+VerticalEvent	isBlockRange	skip	parameter eventData has no usable type
+VerticalEvent	isFollowingEvent	skip	parameter parentObj has no usable type
+VerticalEvent	isSpannedEvent	door	1 overload
+VerticalEvent	isValidEvent	skip	parameter eventObj has no usable type
+VerticalEvent	parent	skip	the component itself
+VerticalEvent	processData	skip	parameter events has no usable type
+VerticalEvent	processTimezone	skip	parameter event has no usable type
+VerticalEvent	processedData	skip	untyped (any or Object), not observed by the probe
+VerticalEvent	removeEventListener	door	1 overload
+VerticalEvent	removeSelectedAppointmentClass	door	1 overload
+VerticalEvent	renderAllDayEvents	skip	parameter eventObj has no usable type
+VerticalEvent	renderAppointments	door	1 overload
+VerticalEvent	renderNormalEvents	skip	parameter eventObj has no usable type
+VerticalEvent	renderResizeHandler	skip	parameter spanEvent has no usable type
+VerticalEvent	renderSpannedIcon	skip	parameter spanEvent has no usable type
+VerticalEvent	resources	door	LiveObjects<TdData>
+VerticalEvent	selectWorkCellByTime	skip	parameter eventsData has no usable type
+VerticalEvent	setWrapperAttributes	door	1 overload
+VerticalEvent	slots	door	Property<IReadOnlyList<double>>
+VerticalEvent	sortByDateTime	skip	parameter appointments has no usable type
+VerticalEvent	sortByTime	skip	parameter appointmentsCollection has no usable type
+VerticalEvent	splitEvent	skip	parameter event has no usable type
+VerticalEvent	splitEventByDay	skip	parameter event has no usable type
+VerticalEvent	timezoneConvert	skip	parameter eventData has no usable type
+VerticalEvent	timezonePropertyChange	door	1 overload
+VerticalEvent	updateEventDateTime	skip	parameter eventData has no usable type
+VerticalEvent	updateEventMinimumDuration	skip	parameter startEndHours has no usable type
+VerticalEvent	wireAppointmentEvents	door	1 overload
+YearEvent	addCellHeight	door	2 overloads
+YearEvent	addEventListener	door	1 overload
+YearEvent	addSelectedAppointments	skip	parameter cells has no usable type
+YearEvent	adjustAppointments	door	1 overload
+YearEvent	allDayExpandScroll	door	1 overload
+YearEvent	applyResourceColor	door	3 overloads
+YearEvent	cellHeader	door	Property<double>
+YearEvent	cellHeight	door	Property<double>
+YearEvent	cellWidth	door	Property<double>
+YearEvent	checkOverlap	skip	parameter eventData has no usable type
+YearEvent	cloneEventObject	skip	parameter event has no usable type
+YearEvent	createAppointmentElement	door	2 overloads
+YearEvent	createBlockAppointmentElement	door	1 overload
+YearEvent	createEventWrapper	door	3 overloads
+YearEvent	cssClass	door	Property<string>
+YearEvent	dateRender	door	Property<IReadOnlyList<DateTime>>
+YearEvent	destroy	door	1 overload
+YearEvent	element	door	LiveObject<HTMLElement>
+YearEvent	eventContainers	door	LiveObjects<HTMLElement>
+YearEvent	eventHeight	door	Property<double>
+YearEvent	fields	door	LiveObject<EventFieldsMapping>
+YearEvent	filterBlockEvents	skip	parameter eventObj has no usable type
+YearEvent	filterEvents	door	1 overload
+YearEvent	filterEventsByRange	skip	parameter eventCollection has no usable type
+YearEvent	filterEventsByResource	door	1 overload
+YearEvent	focusElement	door	2 overloads
+YearEvent	generateGuid	door	1 overload
+YearEvent	generateOccurrence	skip	parameter event has no usable type
+YearEvent	getCellTd	door	1 overload
+YearEvent	getDeletedOccurrences	door	2 overloads
+YearEvent	getEditedOccurrences	skip	parameter deleteFutureEditEventList has no usable type
+YearEvent	getEndTime	skip	parameter event has no usable type
+YearEvent	getEventByGuid	door	1 overload
+YearEvent	getEventById	door	2 overloads
+YearEvent	getEventCollections	skip	parameter parentObj has no usable type
+YearEvent	getEventData	skip	parameter event has no usable type
+YearEvent	getEventIDType	door	1 overload
+YearEvent	getEventMaxID	skip	a return that is a union
+YearEvent	getEventWidth	door	1 overload
+YearEvent	getFilterEventsList	door	1 overload
+YearEvent	getFilteredEvents	door	1 overload
+YearEvent	getFollowingEvent	skip	parameter parentObj has no usable type
+YearEvent	getGroupIndexFromEvent	skip	parameter eventData has no usable type
+YearEvent	getIndex	door	1 overload
+YearEvent	getMoreIndicatorElement	door	1 overload
+YearEvent	getOccurrenceEvent	skip	parameter eventObj has no usable type
+YearEvent	getOccurrencesByID	door	2 overloads
+YearEvent	getOccurrencesByRange	door	1 overload
+YearEvent	getOverlapEvents	skip	parameter appointments has no usable type
+YearEvent	getOverlapSortComparerEvents	skip	parameter appointmentsCollection has no usable type
+YearEvent	getPageCoordinates	skip	a return that is a union
+YearEvent	getParentEvent	skip	parameter eventObj has no usable type
+YearEvent	getPosition	door	1 overload
+YearEvent	getProcessedEvents	door	1 overload
+YearEvent	getReadonlyAttribute	skip	parameter event has no usable type
+YearEvent	getRenderedDates	door	1 overload
+YearEvent	getRowTop	door	1 overload
+YearEvent	getSelectedAppointments	door	1 overload
+YearEvent	getSelectedEventElements	door	1 overload
+YearEvent	getSelectedEvents	door	1 overload
+YearEvent	getSeriesEvents	skip	parameter parentEvent has no usable type
+YearEvent	getSlotDates	door	1 overload
+YearEvent	getSmallestMissingNumber	door	1 overload
+YearEvent	getSortComparerIndex	door	1 overload
+YearEvent	getStartTime	skip	parameter event has no usable type
+YearEvent	groupOrder	door	Property<IReadOnlyList<string>>
+YearEvent	inlineValue	door	Property<bool>
+YearEvent	isAllDayAppointment	skip	parameter event has no usable type
+YearEvent	isBlockRange	skip	parameter eventData has no usable type
+YearEvent	isFollowingEvent	skip	parameter parentObj has no usable type
+YearEvent	isSpannedEvent	skip	parameter eventObj has no usable type
+YearEvent	isValidEvent	skip	parameter eventObj has no usable type
+YearEvent	maxHeight	door	Property<bool>
+YearEvent	maxOrIndicator	door	Property<bool>
+YearEvent	moreIndicatorClick	door	1 overload
+YearEvent	moreIndicatorHeight	door	Property<double>
+YearEvent	parent	skip	the component itself
+YearEvent	processData	skip	parameter events has no usable type
+YearEvent	processTimezone	skip	parameter event has no usable type
+YearEvent	processedData	skip	untyped (any or Object), not observed by the probe
+YearEvent	removeEventListener	door	1 overload
+YearEvent	removeHeightProperty	door	1 overload
+YearEvent	removeSelectedAppointmentClass	door	1 overload
+YearEvent	renderAppointments	door	1 overload
+YearEvent	renderBlockEvents	skip	parameter event has no usable type
+YearEvent	renderBlockIndicator	door	1 overload
+YearEvent	renderElement	door	4 overloads
+YearEvent	renderEventElement	skip	parameter event has no usable type
+YearEvent	renderEvents	skip	parameter event has no usable type
+YearEvent	renderEventsHandler	door	2 overloads
+YearEvent	renderResizeHandler	skip	parameter spanEvent has no usable type
+YearEvent	renderResourceEvents	door	1 overload
+YearEvent	renderSpannedIcon	skip	parameter spanEvent has no usable type
+YearEvent	renderType	door	Property<string>
+YearEvent	renderedEvents	skip	untyped (any or Object), not observed by the probe
+YearEvent	selectWorkCellByTime	skip	parameter eventsData has no usable type
+YearEvent	setMaxEventHeight	door	1 overload
+YearEvent	setWrapperAttributes	door	1 overload
+YearEvent	slotCount	door	Property<int>
+YearEvent	slots	door	Property<IReadOnlyList<double>>
+YearEvent	slotsPerDay	door	Property<double>
+YearEvent	sortByDateTime	skip	parameter appointments has no usable type
+YearEvent	sortByTime	skip	parameter appointmentsCollection has no usable type
+YearEvent	splitEvent	skip	parameter event has no usable type
+YearEvent	splitEventByDay	skip	parameter event has no usable type
+YearEvent	timezoneConvert	skip	parameter eventData has no usable type
+YearEvent	timezonePropertyChange	door	1 overload
+YearEvent	updateBlockElements	door	1 overload
+YearEvent	updateCellHeight	door	1 overload
+YearEvent	updateEventDateTime	skip	parameter eventData has no usable type
+YearEvent	updateEventMinimumDuration	skip	parameter startEndHours has no usable type
+YearEvent	updateIndicatorIcon	skip	parameter event has no usable type
+YearEvent	wireAppointmentEvents	door	1 overload
+YearEvent	withIndicator	door	Property<bool>
+YearEvent	workCells	door	LiveObjects<HTMLElement>
+Predicate	[index]	skip	not a C# identifier
+Predicate	and	door	28 overloads
+Predicate	andnot	door	28 overloads
+Predicate	comparer	skip	@hidden
+Predicate	condition	skip	@hidden
+Predicate	field	skip	@hidden
+Predicate	ignoreAccent	skip	@hidden
+Predicate	ignoreCase	skip	@hidden
+Predicate	isComplex	skip	@hidden
+Predicate	matchCase	skip	@hidden
+Predicate	operator	skip	@hidden
+Predicate	or	door	28 overloads
+Predicate	ornot	door	28 overloads
+Predicate	predicates	skip	@hidden
+Predicate	toJson	door	1 overload
+Predicate	validate	door	1 overload
+Predicate	value	skip	@hidden
+FieldModel	description	door	LiveObject<FieldOptionsModel>
+FieldModel	endTime	door	LiveObject<FieldOptionsModel>
+FieldModel	endTimezone	door	LiveObject<FieldOptionsModel>
+FieldModel	followingID	door	Property<string?>
+FieldModel	id	door	Property<string?>
+FieldModel	isAllDay	door	LiveObject<FieldOptionsModel>
+FieldModel	isBlock	door	Property<string?>
+FieldModel	isReadonly	door	Property<string?>
+FieldModel	location	door	LiveObject<FieldOptionsModel>
+FieldModel	recurrenceException	door	LiveObject<FieldOptionsModel>
+FieldModel	recurrenceID	door	LiveObject<FieldOptionsModel>
+FieldModel	recurrenceRule	door	LiveObject<FieldOptionsModel>
+FieldModel	startTime	door	LiveObject<FieldOptionsModel>
+FieldModel	startTimezone	door	LiveObject<FieldOptionsModel>
+FieldModel	subject	door	LiveObject<FieldOptionsModel>
+Query	addParams	door	1 overload
+Query	aggregate	door	1 overload
+Query	clone	door	1 overload
+Query	dataManager	skip	@hidden
+Query	distinct	skip	@hidden
+Query	distincts	skip	@hidden
+Query	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	expand	door	1 overload
+Query	expands	skip	@hidden
+Query	fKey	skip	@hidden
+Query	foreignKey	door	1 overload
+Query	from	door	1 overload
+Query	fromTable	skip	@hidden
+Query	group	door	1 overload
+Query	groupedColumns	skip	@hidden
+Query	hierarchy	skip	parameter selectorFn has no usable type
+Query	isChild	skip	@hidden
+Query	isCountRequired	skip	@hidden
+Query	key	skip	@hidden
+Query	lazyLoad	skip	@hidden
+Query	lookups	skip	@hidden
+Query	moduleName	skip	@hidden
+Query	page	door	1 overload
+Query	params	skip	@hidden
+Query	queries	skip	@hidden
+Query	range	door	1 overload
+Query	requiresCount	door	1 overload
+Query	search	door	15 overloads
+Query	select	door	1 overload
+Query	setKey	door	1 overload
+Query	skip	door	1 overload
+Query	sortBy	door	3 overloads
+Query	sortByDesc	door	1 overload
+Query	sortByForeignKey	door	5 overloads
+Query	sortedColumns	skip	@hidden
+Query	subQuery	skip	@hidden
+Query	subQuerySelector	skip	@hidden
+Query	take	door	1 overload
+Query	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	where	door	36 overloads
+Dialog	addEventListener	skip	parameter handler has no usable type
+Dialog	allowDragging	door	Property<bool>
+Dialog	allowServerDataBinding	door	Property<bool>
+Dialog	animationSettings	door	LiveObject<AnimationSettingsModel>
+Dialog	appendTo	door	3 overloads
+Dialog	beforeClose	door	Event<BeforeCloseEventArgs>
+Dialog	beforeOpen	door	Event<BeforeOpenEventArgs>
+Dialog	beforeSanitizeHtml	door	Event<BeforeSanitizeHtmlArgs>
+Dialog	buttons	door	LiveObjects<ButtonPropsModel>
+Dialog	close	skip	its payload has no type and the probe saw none
+Dialog	closeOnEscape	door	Property<bool>
+Dialog	content	door	WriteOnly<string>
+Dialog	content as a function	skip	a template the probe never saw called
+Dialog	created	skip	its payload has no type and the probe saw none
+Dialog	cssClass	door	Property<string>
+Dialog	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+Dialog	dataBind	door	1 overload
+Dialog	destroy	door	1 overload
+Dialog	destroyed	door	Event<EventObject>
+Dialog	drag	skip	its payload has no type and the probe saw none
+Dialog	dragStart	skip	its payload has no type and the probe saw none
+Dialog	dragStop	skip	its payload has no type and the probe saw none
+Dialog	ej2StatePersistenceVersion	door	Property<string>
+Dialog	element	door	LiveObject<HTMLElement>
+Dialog	enableHtmlSanitizer	door	Property<bool>
+Dialog	enablePersistence	door	Property<bool>
+Dialog	enableResize	door	Property<bool>
+Dialog	enableRtl	door	Property<bool>
+Dialog	footerTemplate	door	WriteOnly<string>
+Dialog	footerTemplate as a function	skip	a template the probe never saw called
+Dialog	getButtons	skip	a return that is a union
+Dialog	getDimension	door	1 overload
+Dialog	getRootElement	door	1 overload
+Dialog	header	door	WriteOnly<string>
+Dialog	header as a function	skip	a template the probe never saw called
+Dialog	height	door	WriteOnly<double>
+Dialog	height	door	WriteOnly<string>
+Dialog	hide	door	2 overloads
+Dialog	ignoreCollectionWatch	door	Property<bool>
+Dialog	isAngular	door	Property<bool>
+Dialog	isDestroyed	door	Property<bool>
+Dialog	isModal	door	Property<bool>
+Dialog	isReact	door	Property<bool>
+Dialog	isServerRendered	door	Property<bool>
+Dialog	isVue	door	Property<bool>
+Dialog	locale	door	Property<string>
+Dialog	minHeight	door	WriteOnly<double>
+Dialog	minHeight	door	WriteOnly<string>
+Dialog	open	skip	its payload has no type and the probe saw none
+Dialog	overlayClick	skip	its payload has no type and the probe saw none
+Dialog	portals	skip	untyped (any or Object), not observed by the probe
+Dialog	position	door	LiveObject<PositionDataModel>
+Dialog	refresh	door	1 overload
+Dialog	refreshPosition	door	1 overload
+Dialog	removeEventListener	skip	parameter handler has no usable type
+Dialog	resizeHandles	door	Property<IReadOnlyList<FusionScheduleResizeHandles>>
+Dialog	resizeStart	skip	its payload has no type and the probe saw none
+Dialog	resizeStop	skip	its payload has no type and the probe saw none
+Dialog	resizing	skip	its payload has no type and the probe saw none
+Dialog	root	skip	untyped (any or Object), not observed by the probe
+Dialog	sanitizeHelper	door	1 overload
+Dialog	serverDataBind	door	1 overload
+Dialog	show	door	2 overloads
+Dialog	showCloseIcon	door	Property<bool>
+Dialog	target	door	Property<string?>
+Dialog	target	door	LiveObject<HTMLElement>
+Dialog	visible	door	Property<bool>
+Dialog	width	door	WriteOnly<double>
+Dialog	width	door	WriteOnly<string>
+Dialog	zIndex	door	Property<int>
+Worksheets	[Symbol.iterator]	skip	not a C# identifier
+Worksheets	__@unscopables@7821	skip	not a C# identifier
+Worksheets	at	door	1 overload
+Worksheets	concat	skip	parameter items has no usable type
+Worksheets	concat	skip	parameter items has no usable type
+Worksheets	copyWithin	door	2 overloads
+Worksheets	entries	door	1 overload
+Worksheets	every	skip	parameter predicate has no usable type
+Worksheets	every	skip	parameter predicate has no usable type
+Worksheets	fill	door	3 overloads
+Worksheets	filter	skip	parameter predicate has no usable type
+Worksheets	filter	skip	parameter predicate has no usable type
+Worksheets	find	skip	parameter predicate has no usable type
+Worksheets	find	skip	parameter predicate has no usable type
+Worksheets	findIndex	skip	parameter predicate has no usable type
+Worksheets	flat	door	1 overload
+Worksheets	flatMap	skip	parameter callback has no usable type
+Worksheets	forEach	skip	parameter callbackfn has no usable type
+Worksheets	includes	door	2 overloads
+Worksheets	indexOf	door	2 overloads
+Worksheets	join	door	2 overloads
+Worksheets	keys	door	1 overload
+Worksheets	lastIndexOf	door	2 overloads
+Worksheets	length	door	Property<int>
+Worksheets	map	skip	parameter callbackfn has no usable type
+Worksheets	pop	door	1 overload
+Worksheets	push	skip	parameter items has no usable type
+Worksheets	reduce	skip	parameter callbackfn has no usable type
+Worksheets	reduce	skip	parameter callbackfn has no usable type
+Worksheets	reduce	skip	parameter callbackfn has no usable type
+Worksheets	reduceRight	skip	parameter callbackfn has no usable type
+Worksheets	reduceRight	skip	parameter callbackfn has no usable type
+Worksheets	reduceRight	skip	parameter callbackfn has no usable type
+Worksheets	reverse	door	1 overload
+Worksheets	shift	door	1 overload
+Worksheets	slice	door	3 overloads
+Worksheets	some	skip	parameter predicate has no usable type
+Worksheets	sort	door	1 overload
+Worksheets	splice	skip	parameter items has no usable type
+Worksheets	splice	door	2 overloads
+Worksheets	toLocaleString	door	3 overloads
+Worksheets	toString	door	1 overload
+Worksheets	unshift	skip	parameter items has no usable type
+Worksheets	values	door	1 overload
+HTMLInputElement	blur	door	1 overload
+HTMLInputElement	className	door	Property<string>
+HTMLInputElement	click	door	1 overload
+HTMLInputElement	clientHeight	door	ReadOnly<double>
+HTMLInputElement	clientWidth	door	ReadOnly<double>
+HTMLInputElement	focus	door	1 overload
+HTMLInputElement	getAttribute	door	1 overload
+HTMLInputElement	hasAttribute	door	1 overload
+HTMLInputElement	id	door	Property<string>
+HTMLInputElement	innerText	door	Property<string>
+HTMLInputElement	nodeName	door	ReadOnly<string>
+HTMLInputElement	nodeType	door	ReadOnly<double>
+HTMLInputElement	offsetHeight	door	ReadOnly<double>
+HTMLInputElement	offsetLeft	door	ReadOnly<double>
+HTMLInputElement	offsetTop	door	ReadOnly<double>
+HTMLInputElement	offsetWidth	door	ReadOnly<double>
+HTMLInputElement	scrollHeight	door	ReadOnly<double>
+HTMLInputElement	scrollLeft	door	Property<double>
+HTMLInputElement	scrollTop	door	Property<double>
+HTMLInputElement	scrollWidth	door	ReadOnly<double>
+HTMLInputElement	tagName	door	ReadOnly<string>
+HTMLInputElement	textContent	door	Property<string>
+HTMLInputElement	title	door	Property<string>
+HTMLTableCellElement	blur	door	1 overload
+HTMLTableCellElement	className	door	Property<string>
+HTMLTableCellElement	click	door	1 overload
+HTMLTableCellElement	clientHeight	door	ReadOnly<double>
+HTMLTableCellElement	clientWidth	door	ReadOnly<double>
+HTMLTableCellElement	focus	door	1 overload
+HTMLTableCellElement	getAttribute	door	1 overload
+HTMLTableCellElement	hasAttribute	door	1 overload
+HTMLTableCellElement	id	door	Property<string>
+HTMLTableCellElement	innerText	door	Property<string>
+HTMLTableCellElement	nodeName	door	ReadOnly<string>
+HTMLTableCellElement	nodeType	door	ReadOnly<double>
+HTMLTableCellElement	offsetHeight	door	ReadOnly<double>
+HTMLTableCellElement	offsetLeft	door	ReadOnly<double>
+HTMLTableCellElement	offsetTop	door	ReadOnly<double>
+HTMLTableCellElement	offsetWidth	door	ReadOnly<double>
+HTMLTableCellElement	scrollHeight	door	ReadOnly<double>
+HTMLTableCellElement	scrollLeft	door	Property<double>
+HTMLTableCellElement	scrollTop	door	Property<double>
+HTMLTableCellElement	scrollWidth	door	ReadOnly<double>
+HTMLTableCellElement	tagName	door	ReadOnly<string>
+HTMLTableCellElement	textContent	door	Property<string>
+HTMLTableCellElement	title	door	Property<string>
+ClipboardEvent	isTrusted	door	ReadOnly<bool>
+ClipboardEvent	preventDefault	door	1 overload
+ClipboardEvent	stopPropagation	door	1 overload
+ClipboardEvent	type	door	ReadOnly<string>
+KeyboardEventArgs	AT_TARGET	skip	not a C# identifier
+KeyboardEventArgs	BUBBLING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	CAPTURING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_LEFT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_NUMPAD	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_RIGHT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_STANDARD	skip	not a C# identifier
+KeyboardEventArgs	NONE	door	ReadOnly<double>
+KeyboardEventArgs	action	door	Property<string>
+KeyboardEventArgs	altKey	door	ReadOnly<bool>
+KeyboardEventArgs	bubbles	door	ReadOnly<bool>
+KeyboardEventArgs	cancelBubble	skip	@deprecated
+KeyboardEventArgs	cancelable	door	ReadOnly<bool>
+KeyboardEventArgs	charCode	skip	@deprecated
+KeyboardEventArgs	code	door	ReadOnly<string>
+KeyboardEventArgs	composed	door	ReadOnly<bool>
+KeyboardEventArgs	composedPath	door	1 overload
+KeyboardEventArgs	ctrlKey	door	ReadOnly<bool>
+KeyboardEventArgs	currentTarget	door	LiveObject<EventTarget>
+KeyboardEventArgs	defaultPrevented	door	ReadOnly<bool>
+KeyboardEventArgs	detail	door	ReadOnly<double>
+KeyboardEventArgs	eventPhase	door	ReadOnly<double>
+KeyboardEventArgs	getModifierState	door	1 overload
+KeyboardEventArgs	initEvent	skip	@deprecated
+KeyboardEventArgs	initKeyboardEvent	skip	@deprecated
+KeyboardEventArgs	initUIEvent	skip	@deprecated
+KeyboardEventArgs	isComposing	door	ReadOnly<bool>
+KeyboardEventArgs	isTrusted	door	ReadOnly<bool>
+KeyboardEventArgs	key	door	ReadOnly<string>
+KeyboardEventArgs	keyCode	skip	@deprecated
+KeyboardEventArgs	location	door	ReadOnly<double>
+KeyboardEventArgs	metaKey	door	ReadOnly<bool>
+KeyboardEventArgs	preventDefault	door	1 overload
+KeyboardEventArgs	repeat	door	ReadOnly<bool>
+KeyboardEventArgs	returnValue	skip	@deprecated
+KeyboardEventArgs	shiftKey	door	ReadOnly<bool>
+KeyboardEventArgs	srcElement	skip	@deprecated
+KeyboardEventArgs	stopImmediatePropagation	door	1 overload
+KeyboardEventArgs	stopPropagation	door	1 overload
+KeyboardEventArgs	target	door	LiveObject<EventTarget>
+KeyboardEventArgs	timeStamp	door	ReadOnly<double>
+KeyboardEventArgs	type	door	ReadOnly<string>
+KeyboardEventArgs	view	skip	holds other Window
+KeyboardEventArgs	which	skip	@deprecated
+AgendaBase	addAttributes	door	1 overload
+AgendaBase	addAutoHeightClass	door	1 overload
+AgendaBase	calculateResourceTableElement	door	2 overloads
+AgendaBase	colLevels	door	LiveObjects<TdData>
+AgendaBase	collapseRows	door	1 overload
+AgendaBase	createAgendaContentElement	skip	parameter listData has no usable type
+AgendaBase	createAppointment	skip	parameter event has no usable type
+AgendaBase	createColGroup	door	1 overload
+AgendaBase	createDateHeaderElement	door	2 overloads
+AgendaBase	createEventTable	door	1 overload
+AgendaBase	createTableLayout	door	2 overloads
+AgendaBase	createTableRowElement	door	1 overload
+AgendaBase	destroy	door	1 overload
+AgendaBase	element	door	LiveObject<HTMLElement>
+AgendaBase	endDate	door	1 overload
+AgendaBase	formatDateRange	door	2 overloads
+AgendaBase	formatViewLabel	door	1 overload
+AgendaBase	generateColumnLevels	door	1 overload
+AgendaBase	getAdjustedDate	door	1 overload
+AgendaBase	getColumnLevels	door	1 overload
+AgendaBase	getContentAreaElement	door	1 overload
+AgendaBase	getContentRows	door	1 overload
+AgendaBase	getDate	door	1 overload
+AgendaBase	getDateRangeText	door	3 overloads
+AgendaBase	getDateSlots	door	1 overload
+AgendaBase	getDatesHeaderElement	door	1 overload
+AgendaBase	getDayName	door	1 overload
+AgendaBase	getEndDate	door	1 overload
+AgendaBase	getEndHour	door	1 overload
+AgendaBase	getEventRows	door	1 overload
+AgendaBase	getGroupIndices	door	2 overloads
+AgendaBase	getHeaderBarHeight	door	1 overload
+AgendaBase	getLabelText	door	1 overload
+AgendaBase	getMobileDateElement	door	2 overloads
+AgendaBase	getNextPreviousDate	door	1 overload
+AgendaBase	getPanel	door	1 overload
+AgendaBase	getRenderDates	door	3 overloads
+AgendaBase	getRenderedDate	door	2 overloads
+AgendaBase	getScrollXIndent	door	1 overload
+AgendaBase	getStartDate	door	1 overload
+AgendaBase	getStartHour	door	1 overload
+AgendaBase	getTime	door	1 overload
+AgendaBase	getTimelineDate	door	1 overload
+AgendaBase	getViewEndDate	door	1 overload
+AgendaBase	getViewStartDate	door	1 overload
+AgendaBase	highlightCurrentTime	door	1 overload
+AgendaBase	isCurrentDate	door	1 overload
+AgendaBase	isCurrentMonth	door	1 overload
+AgendaBase	isScrolledBottom	door	Property<bool>
+AgendaBase	isTimelineView	door	1 overload
+AgendaBase	isWorkDay	door	2 overloads
+AgendaBase	isWorkHour	door	1 overload
+AgendaBase	parent	skip	the component itself
+AgendaBase	previousNextAction	door	Property<FusionScheduleNavigationDirection>
+AgendaBase	processAgendaEvents	skip	parameter events has no usable type
+AgendaBase	refreshHeader	door	1 overload
+AgendaBase	refreshResourceHeader	door	1 overload
+AgendaBase	renderDates	door	Property<IReadOnlyList<DateTime>>
+AgendaBase	renderEmptyContent	door	2 overloads
+AgendaBase	renderPanel	door	1 overload
+AgendaBase	renderResourceMobileLayout	door	1 overload
+AgendaBase	resetColLevels	door	1 overload
+AgendaBase	resetColWidth	door	1 overload
+AgendaBase	retainScrollPosition	door	1 overload
+AgendaBase	scrollHeaderLabels	door	1 overload
+AgendaBase	scrollToDate	door	1 overload
+AgendaBase	scrollTopPanel	door	1 overload
+AgendaBase	setAriaAttributes	door	1 overload
+AgendaBase	setColWidth	door	1 overload
+AgendaBase	setPanel	door	1 overload
+AgendaBase	setPersistence	door	1 overload
+AgendaBase	setResourceHeaderContent	door	2 overloads
+AgendaBase	skipPersistenceSave	door	Property<bool>
+AgendaBase	startDate	door	1 overload
+AgendaBase	viewIndex	door	Property<int>
+AgendaBase	wireEventActions	door	1 overload
+AgendaBase	wireExpandCollapseIconEvents	door	1 overload
+Popup	actionOnScroll	door	Property<FusionScheduleActionOnScrollType>
+Popup	addEventListener	skip	parameter handler has no usable type
+Popup	allowServerDataBinding	door	Property<bool>
+Popup	appendTo	door	3 overloads
+Popup	close	skip	its payload has no type and the probe saw none
+Popup	collision	door	LiveObject<CollisionAxis>
+Popup	content	door	Property<string?>
+Popup	content	door	LiveObject<HTMLElement>
+Popup	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+Popup	dataBind	door	1 overload
+Popup	destroy	door	1 overload
+Popup	ej2StatePersistenceVersion	door	Property<string>
+Popup	element	door	LiveObject<HTMLElement>
+Popup	enablePersistence	door	Property<bool>
+Popup	enableRtl	door	Property<bool>
+Popup	getRootElement	door	1 overload
+Popup	getScrollableParent	door	1 overload
+Popup	height	door	WriteOnly<double>
+Popup	height	door	WriteOnly<string>
+Popup	hide	door	2 overloads
+Popup	hideAnimation	door	LiveObject<AnimationModel>
+Popup	ignoreCollectionWatch	door	Property<bool>
+Popup	isAngular	door	Property<bool>
+Popup	isDestroyed	door	Property<bool>
+Popup	isReact	door	Property<bool>
+Popup	isServerRendered	door	Property<bool>
+Popup	isVue	door	Property<bool>
+Popup	locale	door	Property<string>
+Popup	offsetX	door	Property<double>
+Popup	offsetY	door	Property<double>
+Popup	open	skip	its payload has no type and the probe saw none
+Popup	portals	skip	untyped (any or Object), not observed by the probe
+Popup	position	door	LiveObject<PositionDataModel>
+Popup	refresh	door	1 overload
+Popup	refreshPosition	door	3 overloads
+Popup	relateTo	door	Property<string>
+Popup	relateTo	door	LiveObject<HTMLElement>
+Popup	removeEventListener	skip	parameter handler has no usable type
+Popup	resolveCollision	door	1 overload
+Popup	root	skip	untyped (any or Object), not observed by the probe
+Popup	serverDataBind	door	1 overload
+Popup	show	door	3 overloads
+Popup	showAnimation	door	LiveObject<AnimationModel>
+Popup	targetExitViewport	skip	its payload has no type and the probe saw none
+Popup	targetType	door	Property<FusionScheduleTargetType>
+Popup	unwireScrollEvents	door	1 overload
+Popup	viewPortElement	door	LiveObject<HTMLElement>
+Popup	width	door	WriteOnly<double>
+Popup	width	door	WriteOnly<string>
+Popup	wireScrollEvents	door	1 overload
+Popup	zIndex	door	Property<int>
+ResourceHeaderTemplateArgsResource	allowMultiple	door	Property<bool>
+ResourceHeaderTemplateArgsResource	colorField	door	Property<string>
+ResourceHeaderTemplateArgsResource	cssClassField	door	Property<string>
+ResourceHeaderTemplateArgsResource	dataSource	skip	the probe saw array
+ResourceHeaderTemplateArgsResource	endHourField	door	Property<string>
+ResourceHeaderTemplateArgsResource	expandedField	door	Property<string>
+ResourceHeaderTemplateArgsResource	field	door	Property<string>
+ResourceHeaderTemplateArgsResource	groupIDField	door	Property<string>
+ResourceHeaderTemplateArgsResource	idField	door	Property<string>
+ResourceHeaderTemplateArgsResource	name	door	Property<string>
+ResourceHeaderTemplateArgsResource	startHourField	door	Property<string>
+ResourceHeaderTemplateArgsResource	textField	door	Property<string>
+ResourceHeaderTemplateArgsResource	title	door	Property<string>
+ResourceHeaderTemplateArgsResource	workDaysField	door	Property<string>
+ResourceHeaderTemplateArgsResourceData	Id	door	Property<double>
+ResourceHeaderTemplateArgsResourceData	Text	door	Property<string>
+RecurrenceEditorChangeEventArgs	value	door	Property<string>
+HTMLTableSectionElement	blur	door	1 overload
+HTMLTableSectionElement	className	door	Property<string>
+HTMLTableSectionElement	click	door	1 overload
+HTMLTableSectionElement	clientHeight	door	ReadOnly<double>
+HTMLTableSectionElement	clientWidth	door	ReadOnly<double>
+HTMLTableSectionElement	focus	door	1 overload
+HTMLTableSectionElement	getAttribute	door	1 overload
+HTMLTableSectionElement	hasAttribute	door	1 overload
+HTMLTableSectionElement	id	door	Property<string>
+HTMLTableSectionElement	innerText	door	Property<string>
+HTMLTableSectionElement	nodeName	door	ReadOnly<string>
+HTMLTableSectionElement	nodeType	door	ReadOnly<double>
+HTMLTableSectionElement	offsetHeight	door	ReadOnly<double>
+HTMLTableSectionElement	offsetLeft	door	ReadOnly<double>
+HTMLTableSectionElement	offsetTop	door	ReadOnly<double>
+HTMLTableSectionElement	offsetWidth	door	ReadOnly<double>
+HTMLTableSectionElement	scrollHeight	door	ReadOnly<double>
+HTMLTableSectionElement	scrollLeft	door	Property<double>
+HTMLTableSectionElement	scrollTop	door	Property<double>
+HTMLTableSectionElement	scrollWidth	door	ReadOnly<double>
+HTMLTableSectionElement	tagName	door	ReadOnly<string>
+HTMLTableSectionElement	textContent	door	Property<string>
+HTMLTableSectionElement	title	door	Property<string>
+ClickEventArgs	cancel	door	Property<bool>
+ClickEventArgs	item	door	LiveObject<ItemModel>
+ClickEventArgs	name	door	Property<string>
+ClickEventArgs	originalEvent	door	LiveObject<EventObject>
+FieldOptionsModel	default	door	Property<string?>
+FieldOptionsModel	name	door	Property<string?>
+FieldOptionsModel	title	door	Property<string?>
+FieldOptionsModel	validation	skip	untyped (any or Object), not observed by the probe
+AnimationSettingsModel	delay	door	Property<double>
+AnimationSettingsModel	duration	door	Property<double>
+AnimationSettingsModel	effect	door	Property<FusionScheduleDialogEffect>
+BeforeCloseEventArgs	cancel	door	Property<bool>
+BeforeCloseEventArgs	closedBy	door	Property<string>
+BeforeCloseEventArgs	container	door	LiveObject<HTMLElement>
+BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
+BeforeCloseEventArgs	event	door	LiveObject<EventObject>
+BeforeCloseEventArgs	isInteracted	door	Property<bool>
+BeforeCloseEventArgs	preventFocus	door	Property<bool>
+BeforeCloseEventArgs	target	door	Property<string>
+BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
+BeforeOpenEventArgs	cancel	door	Property<bool>
+BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
+BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
+BeforeOpenEventArgs	maxHeight	door	Property<string>
+BeforeOpenEventArgs	target	door	Property<string>
+BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
+BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
+BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
+BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
+ButtonPropsModel	buttonModel	door	LiveObject<ButtonModel>
+ButtonPropsModel	click	skip	its payload has no type and the probe saw none
+ButtonPropsModel	isFlat	door	Property<bool>
+ButtonPropsModel	type	door	Property<string>
+PositionDataModel	X	door	WriteOnly<double>
+PositionDataModel	X	door	WriteOnly<string>
+PositionDataModel	Y	door	WriteOnly<double>
+PositionDataModel	Y	door	WriteOnly<string>
+Worksheet	autoFilters	door	LiveObject<AutoFilters>
+Worksheet	columns	door	LiveObjects<Column>
+Worksheet	enableRtl	door	Property<bool>
+Worksheet	freezePanes	door	LiveObject<FreezePane>
+Worksheet	hyperLinks	door	LiveObjects<HyperLink>
+Worksheet	images	door	LiveObjects<Image>
+Worksheet	index	door	Property<int>
+Worksheet	isSummaryRowBelow	door	Property<bool>
+Worksheet	mergeCells	door	LiveObject<MergeCells>
+Worksheet	name	door	Property<string>
+Worksheet	rows	door	LiveObject<Rows>
+Worksheet	showGridLines	door	Property<bool>
+CollisionAxis	X	door	Property<FusionScheduleCollisionType>
+CollisionAxis	Y	door	Property<FusionScheduleCollisionType>
+AnimationModel	begin	door	Event<AnimationOptions>
+AnimationModel	delay	door	Property<double>
+AnimationModel	duration	door	Property<double>
+AnimationModel	end	door	Event<AnimationOptions>
+AnimationModel	fail	door	Event<AnimationOptions>
+AnimationModel	name	door	Property<FusionScheduleEffect>
+AnimationModel	progress	door	Event<AnimationOptions>
+AnimationModel	timingFunction	door	Property<string>
+SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
+SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
+ButtonModel	content	door	Property<string>
+ButtonModel	created	door	Event<EventObject>
+ButtonModel	cssClass	door	Property<string>
+ButtonModel	disabled	door	Property<bool>
+ButtonModel	enableHtmlSanitizer	door	Property<bool>
+ButtonModel	enablePersistence	door	Property<bool>
+ButtonModel	enableRtl	door	Property<bool>
+ButtonModel	iconCss	door	Property<string>
+ButtonModel	iconPosition	door	Property<FusionScheduleIconPosition>
+ButtonModel	isPrimary	door	Property<bool>
+ButtonModel	isToggle	door	Property<bool>
+ButtonModel	locale	door	Property<string>
+AutoFilters	column	door	Property<double>
+AutoFilters	lastColumn	door	Property<double>
+AutoFilters	lastRow	door	Property<double>
+AutoFilters	row	door	Property<double>
+Column	index	door	Property<int>
+Column	width	door	Property<double>
+FreezePane	column	door	Property<double>
+FreezePane	leftCell	door	Property<string>
+FreezePane	row	door	Property<double>
+HyperLink	display	door	Property<string>
+HyperLink	location	door	Property<string>
+HyperLink	rId	door	Property<double>
+HyperLink	ref	door	Property<string>
+HyperLink	target	door	Property<string>
+HyperLink	toolTip	door	Property<string>
+HyperLink	type	door	Property<FusionScheduleHyperLinkType>
+Image	column	door	Property<double>
+Image	firstColumnOffset	door	Property<double>
+Image	firstRowOffset	door	Property<double>
+Image	height	door	Property<double>
+Image	horizontalFlip	door	Property<bool>
+Image	image	door	Property<string>
+Image	lastColOffset	door	Property<double>
+Image	lastColumn	door	Property<double>
+Image	lastRow	door	Property<double>
+Image	lastRowOffset	door	Property<double>
+Image	rotation	door	Property<double>
+Image	row	door	Property<double>
+Image	verticalFlip	door	Property<bool>
+Image	width	door	Property<double>
+MergeCells	add	skip	a callback whose answer or argument has no single type
+Rows	add	door	Event<Row>
+AnimationOptions	begin	door	Event<AnimationOptions>
+AnimationOptions	delay	door	Property<double>
+AnimationOptions	duration	door	Property<double>
+AnimationOptions	element	door	LiveObject<HTMLElement>
+AnimationOptions	end	door	Event<AnimationOptions>
+AnimationOptions	fail	door	Event<AnimationOptions>
+AnimationOptions	name	door	Property<FusionScheduleEffect>
+AnimationOptions	progress	door	Event<AnimationOptions>
+AnimationOptions	timeStamp	door	Property<double>
+AnimationOptions	timingFunction	door	Property<string>
+SanitizeRemoveAttrs	attribute	door	Property<string>
+SanitizeRemoveAttrs	selector	door	Property<string>
+MergeCell	height	door	Property<double>
+MergeCell	ref	door	Property<string>
+MergeCell	width	door	Property<double>
+MergeCell	x	door	Property<double>
+MergeCell	y	door	Property<double>
+Row	cells	door	LiveObject<Cells>
+Row	grouping	door	LiveObject<Grouping>
+Row	height	door	Property<double>
+Row	index	door	Property<int>
+Row	spans	door	Property<string>
+Cells	add	door	Event<Cell>
+Grouping	isCollapsed	door	Property<bool>
+Grouping	isHidden	door	Property<bool>
+Grouping	outlineLevel	door	Property<double>
+Cell	cellStyle	door	LiveObject<CellStyle>
+Cell	colSpan	door	Property<double>
+Cell	formula	door	Property<string>
+Cell	index	door	Property<int>
+Cell	refName	door	Property<string>
+Cell	rowSpan	door	Property<double>
+Cell	saveType	door	Property<string>
+Cell	sharedStringIndex	door	Property<int>
+Cell	styleIndex	door	Property<int>
+Cell	type	door	Property<string>
+Cell	value	door	WriteOnly<bool>
+Cell	value	door	WriteOnly<double>
+Cell	value	door	WriteOnly<string>
+CellStyle	backColor	door	Property<string>
+CellStyle	bold	door	Property<bool>
+CellStyle	borders	door	LiveObject<Borders>
+CellStyle	fontColor	door	Property<string>
+CellStyle	fontName	door	Property<string>
+CellStyle	fontSize	door	Property<double>
+CellStyle	hAlign	door	Property<FusionScheduleHAlignType>
+CellStyle	indent	door	Property<double>
+CellStyle	index	door	Property<int>
+CellStyle	isGlobalStyle	door	Property<bool>
+CellStyle	italic	door	Property<bool>
+CellStyle	name	door	Property<string>
+CellStyle	numFmtId	door	Property<double>
+CellStyle	numberFormat	door	Property<string>
+CellStyle	rotation	door	Property<double>
+CellStyle	strikeThrough	door	Property<bool>
+CellStyle	type	door	Property<string>
+CellStyle	underline	door	Property<bool>
+CellStyle	vAlign	door	Property<FusionScheduleVAlignType>
+CellStyle	wrapText	door	Property<bool>
+Borders	all	door	LiveObject<Border>
+Borders	bottom	door	LiveObject<Border>
+Borders	left	door	LiveObject<Border>
+Borders	right	door	LiveObject<Border>
+Borders	top	door	LiveObject<Border>
+Border	color	door	Property<string>
+Border	lineStyle	door	Property<FusionScheduleLineStyle>
+FusionSchedule	activeEventData	door	ReadOnly<EventClickArgs>
+FusionSchedule	element	door	ReadOnly<HTMLElement>
+ActionEventArgs	event	door	ReadOnly<EventObject?>
+CellClickEventArgs	element	door	ReadOnly<HTMLElement?>
+CellClickEventArgs	event	door	ReadOnly<EventObject?>
+EventClickArgs	element	door	ReadOnly<HTMLElement>
+EventClickArgs	originalEvent	door	ReadOnly<MouseEvent>
+IRenderer	element	door	ReadOnly<HTMLElement>
+Agenda	element	door	ReadOnly<HTMLElement>
+BeforePasteEventArgs	target	door	ReadOnly<ElementObject?>
+BeforePrintEventArgs	printElement	door	ReadOnly<HTMLElement?>
+Day	element	door	ReadOnly<HTMLElement>
+DragEventArgs	element	door	ReadOnly<HTMLElement>
+DragEventArgs	event	door	ReadOnly<MouseEvent>
+DragEventArgs	target	door	ReadOnly<HTMLElement?>
+EventRenderedArgs	element	door	ReadOnly<HTMLElement>
+HeaderRenderer	element	door	ReadOnly<HTMLElement>
+HoverEventArgs	element	door	ReadOnly<HTMLElement>
+HoverEventArgs	event	door	ReadOnly<MouseEvent>
+MonthAgenda	element	door	ReadOnly<HTMLElement>
+Month	element	door	ReadOnly<HTMLElement>
+MoreEventsClickArgs	element	door	ReadOnly<ElementObject>
+MoreEventsClickArgs	event	door	ReadOnly<EventObject>
+PopupOpenEventArgs	element	door	ReadOnly<ElementObject>
+PopupOpenEventArgs	target	door	ReadOnly<ElementObject?>
+PopupCloseEventArgs	element	door	ReadOnly<ElementObject>
+PopupCloseEventArgs	event	door	ReadOnly<EventObject?>
+PopupCloseEventArgs	target	door	ReadOnly<ElementObject?>
+RenderCellEventArgs	element	door	ReadOnly<ElementObject>
+ResizeEventArgs	element	door	ReadOnly<HTMLElement>
+ResizeEventArgs	event	door	ReadOnly<MouseEvent>
+SelectEventArgs	element	door	ReadOnly<HTMLElement>
+SelectEventArgs	event	door	ReadOnly<EventObject?>
+RecurrenceEditor	element	door	ReadOnly<HTMLElement>
+TimelineMonth	element	door	ReadOnly<HTMLElement>
+TimelineViews	element	door	ReadOnly<HTMLElement>
+TimelineYear	element	door	ReadOnly<HTMLElement>
+TooltipOpenEventArgs	content	door	ReadOnly<HTMLElement?>
+TooltipOpenEventArgs	target	door	ReadOnly<HTMLElement?>
+Week	element	door	ReadOnly<HTMLElement>
+WorkWeek	element	door	ReadOnly<HTMLElement>
+Year	element	door	ReadOnly<HTMLElement>
+ActionBaseArgs	clone	door	ReadOnly<HTMLElement?>
+ActionBaseArgs	element	door	ReadOnly<HTMLElement?>
+MonthEvent	element	door	ReadOnly<HTMLElement>
+YearEvent	element	door	ReadOnly<HTMLElement>
+Dialog	element	door	ReadOnly<HTMLElement>
+Dialog	target	door	ReadOnly<HTMLElement?>
+AgendaBase	element	door	ReadOnly<HTMLElement>
+Popup	content	door	ReadOnly<HTMLElement?>
+Popup	element	door	ReadOnly<HTMLElement>
+Popup	hideAnimation	door	ReadOnly<AnimationModel>
+Popup	relateTo	door	ReadOnly<HTMLElement>
+Popup	showAnimation	door	ReadOnly<AnimationModel>
+Popup	viewPortElement	door	ReadOnly<HTMLElement?>
+ClickEventArgs	originalEvent	door	ReadOnly<EventObject>
+BeforeCloseEventArgs	container	door	ReadOnly<HTMLElement>
+BeforeCloseEventArgs	element	door	ReadOnly<ElementObject>
+BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
+BeforeCloseEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforeOpenEventArgs	container	door	ReadOnly<HTMLElement>
+BeforeOpenEventArgs	element	door	ReadOnly<ElementObject>
+BeforeOpenEventArgs	target	door	ReadOnly<HTMLElement?>
+AnimationOptions	element	door	ReadOnly<HTMLElement?>

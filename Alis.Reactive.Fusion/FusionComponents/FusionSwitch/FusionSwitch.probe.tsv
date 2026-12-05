@@ -1,0 +1,15 @@
+probe	1
+observed	beforeChange
+argument	beforeChange	0	object	false
+observed	change
+argument	change	0	object	false
+plain	@syncfusion/ej2-buttons	BeforeChangeEventArgs
+member	@syncfusion/ej2-buttons	BeforeChangeEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-buttons	BeforeChangeEventArgs	checked	property	false	false	false	boolean
+member	@syncfusion/ej2-buttons	BeforeChangeEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-buttons	BeforeChangeEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-buttons	ChangeEventArgs
+member	@syncfusion/ej2-buttons	ChangeEventArgs	checked	property	false	false	false	boolean
+member	@syncfusion/ej2-buttons	ChangeEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-buttons	ChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-buttons	Switch	checked	property	false	false	false	boolean

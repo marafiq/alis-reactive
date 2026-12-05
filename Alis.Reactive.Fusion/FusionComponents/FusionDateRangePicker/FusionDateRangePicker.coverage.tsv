@@ -1,0 +1,417 @@
+coverage	1
+FusionDateRangePicker	addEventListener	skip	EJ2 base plumbing
+FusionDateRangePicker	allowEdit	door	Property<bool>
+FusionDateRangePicker	allowServerDataBinding	skip	EJ2 base plumbing
+FusionDateRangePicker	appendTo	skip	EJ2 base plumbing
+FusionDateRangePicker	blur	door	Event<BlurEventArgs>
+FusionDateRangePicker	calendarMode	door	Property<FusionDateRangePickerCalendarType>
+FusionDateRangePicker	change	door	Event<RangeEventArgs>
+FusionDateRangePicker	cleared	door	Event<ClearedEventArgs>
+FusionDateRangePicker	close	door	Event<CloseEventArgs>
+FusionDateRangePicker	created	skip	EJ2 base plumbing
+FusionDateRangePicker	cssClass	door	Property<string>
+FusionDateRangePicker	currentContext	skip	EJ2 base plumbing
+FusionDateRangePicker	currentView	door	1 overload
+FusionDateRangePicker	dataBind	door	1 overload
+FusionDateRangePicker	dayHeaderFormat	door	Property<FusionDateRangePickerDayHeaderFormats>
+FusionDateRangePicker	depth	door	Property<FusionDateRangePickerCalendarView>
+FusionDateRangePicker	destroy	door	1 overload
+FusionDateRangePicker	destroyed	door	Event<DestroyedEventArgs>
+FusionDateRangePicker	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionDateRangePicker	element	door	LiveObject<HTMLElement>
+FusionDateRangePicker	enablePersistence	door	Property<bool>
+FusionDateRangePicker	enableRtl	door	Property<bool>
+FusionDateRangePicker	enabled	door	Property<bool>
+FusionDateRangePicker	endDate	door	Property<DateTime?>
+FusionDateRangePicker	firstDayOfWeek	door	Property<double?>
+FusionDateRangePicker	floatLabelType	door	Property<FusionDateRangePickerFloatLabelType>
+FusionDateRangePicker	focus	door	Event<FocusEventArgs>
+FusionDateRangePicker	focusIn	door	1 overload
+FusionDateRangePicker	focusOut	door	1 overload
+FusionDateRangePicker	format	door	Property<string?>
+FusionDateRangePicker	format	door	WriteOnly<FusionDateRangePickerRangeFormatObject?>
+FusionDateRangePicker	fullScreenMode	door	Property<bool>
+FusionDateRangePicker	getPersistData	door	1 overload
+FusionDateRangePicker	getRootElement	door	1 overload
+FusionDateRangePicker	getSelectedRange	door	1 overload
+FusionDateRangePicker	hide	door	3 overloads
+FusionDateRangePicker	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+FusionDateRangePicker	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionDateRangePicker	inputFormats	door	Property<IReadOnlyList<string>?>
+FusionDateRangePicker	inputFormats	door	WriteOnly<IReadOnlyList<FusionDateRangePickerRangeFormatObject>?>
+FusionDateRangePicker	isAngular	skip	EJ2 base plumbing
+FusionDateRangePicker	isDestroyed	door	Property<bool>
+FusionDateRangePicker	isReact	skip	EJ2 base plumbing
+FusionDateRangePicker	isServerRendered	skip	EJ2 base plumbing
+FusionDateRangePicker	isVue	skip	EJ2 base plumbing
+FusionDateRangePicker	islamicModule	door	LiveObject<Islamic>
+FusionDateRangePicker	keyConfigs	door	Property<IReadOnlyDictionary<string, string>?>
+FusionDateRangePicker	locale	door	Property<string>
+FusionDateRangePicker	max	door	Property<DateTime>
+FusionDateRangePicker	maxDays	door	Property<double?>
+FusionDateRangePicker	min	door	Property<DateTime>
+FusionDateRangePicker	minDays	door	Property<double?>
+FusionDateRangePicker	navigateTo	skip	@hidden
+FusionDateRangePicker	navigated	door	Event<NavigatedEventArgs>
+FusionDateRangePicker	open	door	Event<OpenEventArgs>
+FusionDateRangePicker	openOnFocus	door	Property<bool>
+FusionDateRangePicker	placeholder	door	Property<string?>
+FusionDateRangePicker	portals	skip	EJ2 base plumbing
+FusionDateRangePicker	presets	door	LiveObjects<PresetsModel>
+FusionDateRangePicker	readonly	door	Property<bool>
+FusionDateRangePicker	refresh	door	1 overload
+FusionDateRangePicker	removeEventListener	skip	EJ2 base plumbing
+FusionDateRangePicker	renderDayCell	door	Event<RenderDayCellEventArgs>
+FusionDateRangePicker	requiredModules	door	1 overload
+FusionDateRangePicker	root	skip	EJ2 base plumbing
+FusionDateRangePicker	select	door	Event<SelectEventArgs>
+FusionDateRangePicker	separator	door	Property<string>
+FusionDateRangePicker	serverDataBind	skip	EJ2 base plumbing
+FusionDateRangePicker	serverTimezoneOffset	door	Property<double?>
+FusionDateRangePicker	show	door	4 overloads
+FusionDateRangePicker	showClearButton	door	Property<bool>
+FusionDateRangePicker	showTodayButton	skip	@hidden
+FusionDateRangePicker	start	door	Property<FusionDateRangePickerCalendarView>
+FusionDateRangePicker	startDate	door	Property<DateTime?>
+FusionDateRangePicker	strictMode	door	Property<bool>
+FusionDateRangePicker	value	door	Property<IReadOnlyList<DateTime>?>
+FusionDateRangePicker	value	door	WriteOnly<FusionDateRangePickerDateRange?>
+FusionDateRangePicker	weekNumber	door	Property<bool>
+FusionDateRangePicker	weekRule	door	Property<FusionDateRangePickerWeekRule>
+FusionDateRangePicker	width	door	WriteOnly<double>
+FusionDateRangePicker	width	door	WriteOnly<string>
+FusionDateRangePicker	zIndex	door	Property<int>
+BlurEventArgs	model	door	LiveObject<BlurEventArgsModel>
+BlurEventArgs	name	door	Property<string>
+RangeEventArgs	daySpan	door	Property<double>
+RangeEventArgs	element	door	LiveObject<HTMLElement>
+RangeEventArgs	endDate	door	ReadOnly<DateTime?>
+RangeEventArgs	event	door	LiveObject<EventObject>
+RangeEventArgs	isInteracted	door	Property<bool>
+RangeEventArgs	name	door	Property<string>
+RangeEventArgs	startDate	door	ReadOnly<DateTime?>
+RangeEventArgs	text	door	Property<string>
+RangeEventArgs	value	door	ReadOnly<IReadOnlyList<DateTime>?>
+RangeEventArgs	value	door	WriteOnly<FusionDateRangePickerDateRange>
+ClearedEventArgs	event	door	LiveObject<EventObject>
+ClearedEventArgs	name	door	Property<string>
+CloseEventArgs	cancel	door	Property<bool>
+CloseEventArgs	date	door	Property<string>
+CloseEventArgs	event	door	LiveObject<EventObject>
+CloseEventArgs	model	door	LiveObject<CloseEventArgsModel>
+CloseEventArgs	name	door	Property<string>
+CloseEventArgs	popup	door	LiveObject<CloseEventArgsPopup>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+FocusEventArgs	model	door	LiveObject<FocusEventArgsModel>
+FocusEventArgs	name	door	Property<string>
+KeyboardEventArgs	AT_TARGET	skip	not a C# identifier
+KeyboardEventArgs	BUBBLING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	CAPTURING_PHASE	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_LEFT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_NUMPAD	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_RIGHT	skip	not a C# identifier
+KeyboardEventArgs	DOM_KEY_LOCATION_STANDARD	skip	not a C# identifier
+KeyboardEventArgs	NONE	door	ReadOnly<double>
+KeyboardEventArgs	action	door	Property<string>
+KeyboardEventArgs	altKey	door	ReadOnly<bool>
+KeyboardEventArgs	bubbles	door	ReadOnly<bool>
+KeyboardEventArgs	cancelBubble	skip	@deprecated
+KeyboardEventArgs	cancelable	door	ReadOnly<bool>
+KeyboardEventArgs	charCode	skip	@deprecated
+KeyboardEventArgs	code	door	ReadOnly<string>
+KeyboardEventArgs	composed	door	ReadOnly<bool>
+KeyboardEventArgs	composedPath	door	1 overload
+KeyboardEventArgs	ctrlKey	door	ReadOnly<bool>
+KeyboardEventArgs	currentTarget	door	LiveObject<EventTarget>
+KeyboardEventArgs	defaultPrevented	door	ReadOnly<bool>
+KeyboardEventArgs	detail	door	ReadOnly<double>
+KeyboardEventArgs	eventPhase	door	ReadOnly<double>
+KeyboardEventArgs	getModifierState	door	1 overload
+KeyboardEventArgs	initEvent	skip	@deprecated
+KeyboardEventArgs	initKeyboardEvent	skip	@deprecated
+KeyboardEventArgs	initUIEvent	skip	@deprecated
+KeyboardEventArgs	isComposing	door	ReadOnly<bool>
+KeyboardEventArgs	isTrusted	door	ReadOnly<bool>
+KeyboardEventArgs	key	door	ReadOnly<string>
+KeyboardEventArgs	keyCode	skip	@deprecated
+KeyboardEventArgs	location	door	ReadOnly<double>
+KeyboardEventArgs	metaKey	door	ReadOnly<bool>
+KeyboardEventArgs	preventDefault	door	1 overload
+KeyboardEventArgs	repeat	door	ReadOnly<bool>
+KeyboardEventArgs	returnValue	skip	@deprecated
+KeyboardEventArgs	shiftKey	door	ReadOnly<bool>
+KeyboardEventArgs	srcElement	skip	@deprecated
+KeyboardEventArgs	stopImmediatePropagation	door	1 overload
+KeyboardEventArgs	stopPropagation	door	1 overload
+KeyboardEventArgs	target	door	LiveObject<EventTarget>
+KeyboardEventArgs	timeStamp	door	ReadOnly<double>
+KeyboardEventArgs	type	door	ReadOnly<string>
+KeyboardEventArgs	view	skip	holds other Window
+KeyboardEventArgs	which	skip	@deprecated
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+Islamic	destroy	door	1 overload
+Islamic	getIslamicDate	door	1 overload
+Islamic	getModuleName	door	1 overload
+Islamic	hijriCompareDecade	door	1 overload
+Islamic	hijriCompareYear	door	1 overload
+Islamic	islamicCompare	door	1 overload
+Islamic	islamicCompareMonth	door	1 overload
+Islamic	islamicDayCell	door	1 overload
+Islamic	islamicIconHandler	door	1 overload
+Islamic	islamicNext	door	1 overload
+Islamic	islamicPrevious	door	1 overload
+Islamic	islamicRenderDays	door	4 overloads
+Islamic	islamicRenderDecade	door	3 overloads
+Islamic	islamicRenderTemplate	skip	parameter elements has no usable type
+Islamic	islamicRenderYears	door	3 overloads
+Islamic	islamicTitleUpdate	door	1 overload
+Islamic	toGregorian	door	1 overload
+NavigatedEventArgs	date	door	Property<DateTime>
+NavigatedEventArgs	event	door	LiveObject<EventObject>
+NavigatedEventArgs	name	door	Property<string>
+NavigatedEventArgs	view	door	Property<string>
+OpenEventArgs	appendTo	door	LiveObject<HTMLElement>
+OpenEventArgs	cancel	door	Property<bool>
+OpenEventArgs	date	door	Property<string>
+OpenEventArgs	event	door	LiveObject<EventObject>
+OpenEventArgs	model	door	LiveObject<OpenEventArgsModel>
+OpenEventArgs	name	door	Property<string>
+OpenEventArgs	popup	door	LiveObject<OpenEventArgsPopup>
+PresetsModel	end	door	Property<DateTime>
+PresetsModel	label	door	Property<string>
+PresetsModel	start	door	Property<DateTime>
+RenderDayCellEventArgs	currentView	door	Property<string>
+RenderDayCellEventArgs	date	door	Property<DateTime>
+RenderDayCellEventArgs	element	door	LiveObject<HTMLElement>
+RenderDayCellEventArgs	isDisabled	door	Property<bool>
+RenderDayCellEventArgs	isOutOfRange	door	Property<bool>
+RenderDayCellEventArgs	name	door	Property<string>
+ModuleDeclaration	args	skip	untyped (any or Object), not observed by the probe
+ModuleDeclaration	isProperty	door	Property<bool>
+ModuleDeclaration	member	door	Property<string>
+ModuleDeclaration	name	door	Property<string>
+SelectEventArgs	daySpan	door	Property<double>
+SelectEventArgs	element	door	LiveObject<HTMLElement>
+SelectEventArgs	endDate	skip	the probe saw date
+SelectEventArgs	event	door	LiveObject<MouseEvent>
+SelectEventArgs	isInteracted	door	Property<bool>
+SelectEventArgs	name	door	Property<string>
+SelectEventArgs	startDate	skip	the probe saw date
+SelectEventArgs	text	door	Property<string>
+SelectEventArgs	value	skip	the probe saw null
+BlurEventArgsModel	allowEdit	door	Property<bool>
+BlurEventArgsModel	calendarMode	door	Property<string>
+BlurEventArgsModel	cssClass	door	Property<string>
+BlurEventArgsModel	dayHeaderFormat	door	Property<string>
+BlurEventArgsModel	depth	door	Property<string>
+BlurEventArgsModel	enablePersistence	door	Property<bool>
+BlurEventArgsModel	enableRtl	door	Property<bool>
+BlurEventArgsModel	enabled	door	Property<bool>
+BlurEventArgsModel	endDate	skip	the probe saw date
+BlurEventArgsModel	firstDayOfWeek	door	Property<double>
+BlurEventArgsModel	floatLabelType	door	Property<string>
+BlurEventArgsModel	format	door	Property<string>
+BlurEventArgsModel	fullScreenMode	door	Property<bool>
+BlurEventArgsModel	htmlAttributes	door	LiveObject<BlurEventArgsModelHtmlAttributes>
+BlurEventArgsModel	inputFormats	skip	the probe saw null
+BlurEventArgsModel	keyConfigs	skip	the probe saw null
+BlurEventArgsModel	locale	door	Property<string>
+BlurEventArgsModel	max	skip	the probe saw date
+BlurEventArgsModel	maxDays	skip	the probe saw null
+BlurEventArgsModel	min	skip	the probe saw date
+BlurEventArgsModel	minDays	skip	the probe saw null
+BlurEventArgsModel	openOnFocus	door	Property<bool>
+BlurEventArgsModel	placeholder	door	Property<string>
+BlurEventArgsModel	presets	skip	the probe saw array
+BlurEventArgsModel	readonly	door	Property<bool>
+BlurEventArgsModel	separator	door	Property<string>
+BlurEventArgsModel	showClearButton	door	Property<bool>
+BlurEventArgsModel	showTodayButton	door	Property<bool>
+BlurEventArgsModel	start	door	Property<string>
+BlurEventArgsModel	startDate	skip	the probe saw date
+BlurEventArgsModel	strictMode	door	Property<bool>
+BlurEventArgsModel	value	skip	the probe saw array
+BlurEventArgsModel	weekNumber	door	Property<bool>
+BlurEventArgsModel	width	door	Property<string>
+BlurEventArgsModel	zIndex	door	Property<int>
+CloseEventArgsModel	allowEdit	door	Property<bool>
+CloseEventArgsModel	calendarMode	door	Property<string>
+CloseEventArgsModel	cssClass	door	Property<string>
+CloseEventArgsModel	dayHeaderFormat	door	Property<string>
+CloseEventArgsModel	depth	door	Property<string>
+CloseEventArgsModel	enablePersistence	door	Property<bool>
+CloseEventArgsModel	enableRtl	door	Property<bool>
+CloseEventArgsModel	enabled	door	Property<bool>
+CloseEventArgsModel	endDate	skip	the probe saw date
+CloseEventArgsModel	firstDayOfWeek	door	Property<double>
+CloseEventArgsModel	floatLabelType	door	Property<string>
+CloseEventArgsModel	format	door	Property<string>
+CloseEventArgsModel	fullScreenMode	door	Property<bool>
+CloseEventArgsModel	htmlAttributes	door	LiveObject<CloseEventArgsModelHtmlAttributes>
+CloseEventArgsModel	inputFormats	skip	the probe saw null
+CloseEventArgsModel	keyConfigs	skip	the probe saw null
+CloseEventArgsModel	locale	door	Property<string>
+CloseEventArgsModel	max	skip	the probe saw date
+CloseEventArgsModel	maxDays	skip	the probe saw null
+CloseEventArgsModel	min	skip	the probe saw date
+CloseEventArgsModel	minDays	skip	the probe saw null
+CloseEventArgsModel	openOnFocus	door	Property<bool>
+CloseEventArgsModel	placeholder	door	Property<string>
+CloseEventArgsModel	presets	skip	the probe saw array
+CloseEventArgsModel	readonly	door	Property<bool>
+CloseEventArgsModel	separator	door	Property<string>
+CloseEventArgsModel	showClearButton	door	Property<bool>
+CloseEventArgsModel	showTodayButton	door	Property<bool>
+CloseEventArgsModel	start	door	Property<string>
+CloseEventArgsModel	startDate	skip	the probe saw date
+CloseEventArgsModel	strictMode	door	Property<bool>
+CloseEventArgsModel	value	skip	the probe saw array
+CloseEventArgsModel	weekNumber	door	Property<bool>
+CloseEventArgsModel	width	door	Property<string>
+CloseEventArgsModel	zIndex	door	Property<int>
+CloseEventArgsPopup	actionOnScroll	door	Property<string>
+CloseEventArgsPopup	collision	door	LiveObject<CloseEventArgsPopupCollision>
+CloseEventArgsPopup	content	skip	the probe saw null
+CloseEventArgsPopup	enablePersistence	door	Property<bool>
+CloseEventArgsPopup	enableRtl	door	Property<bool>
+CloseEventArgsPopup	height	door	Property<string>
+CloseEventArgsPopup	locale	door	Property<string>
+CloseEventArgsPopup	offsetX	door	Property<double>
+CloseEventArgsPopup	offsetY	door	Property<double>
+CloseEventArgsPopup	position	door	LiveObject<CloseEventArgsPopupPosition>
+CloseEventArgsPopup	relateTo	door	LiveObject<HTMLElement>
+CloseEventArgsPopup	showAnimation	skip	the probe saw null
+CloseEventArgsPopup	targetType	door	Property<string>
+CloseEventArgsPopup	viewPortElement	skip	the probe saw null
+CloseEventArgsPopup	width	door	Property<string>
+CloseEventArgsPopup	zIndex	door	Property<int>
+FocusEventArgsModel	allowEdit	door	Property<bool>
+FocusEventArgsModel	calendarMode	door	Property<string>
+FocusEventArgsModel	cssClass	door	Property<string>
+FocusEventArgsModel	depth	door	Property<string>
+FocusEventArgsModel	enablePersistence	door	Property<bool>
+FocusEventArgsModel	enableRtl	door	Property<bool>
+FocusEventArgsModel	enabled	door	Property<bool>
+FocusEventArgsModel	endDate	skip	the probe saw date
+FocusEventArgsModel	firstDayOfWeek	door	Property<double>
+FocusEventArgsModel	floatLabelType	door	Property<string>
+FocusEventArgsModel	format	door	Property<string>
+FocusEventArgsModel	fullScreenMode	door	Property<bool>
+FocusEventArgsModel	htmlAttributes	door	LiveObject<FocusEventArgsModelHtmlAttributes>
+FocusEventArgsModel	inputFormats	skip	the probe saw null
+FocusEventArgsModel	keyConfigs	skip	the probe saw null
+FocusEventArgsModel	locale	door	Property<string>
+FocusEventArgsModel	max	skip	the probe saw date
+FocusEventArgsModel	maxDays	skip	the probe saw null
+FocusEventArgsModel	min	skip	the probe saw date
+FocusEventArgsModel	minDays	skip	the probe saw null
+FocusEventArgsModel	placeholder	door	Property<string>
+FocusEventArgsModel	presets	skip	the probe saw array
+FocusEventArgsModel	readonly	door	Property<bool>
+FocusEventArgsModel	separator	door	Property<string>
+FocusEventArgsModel	showClearButton	door	Property<bool>
+FocusEventArgsModel	start	door	Property<string>
+FocusEventArgsModel	startDate	skip	the probe saw date
+FocusEventArgsModel	strictMode	door	Property<bool>
+FocusEventArgsModel	value	skip	the probe saw array
+FocusEventArgsModel	width	door	Property<string>
+OpenEventArgsModel	allowEdit	door	Property<bool>
+OpenEventArgsModel	calendarMode	door	Property<string>
+OpenEventArgsModel	cssClass	door	Property<string>
+OpenEventArgsModel	dayHeaderFormat	door	Property<string>
+OpenEventArgsModel	depth	door	Property<string>
+OpenEventArgsModel	enablePersistence	door	Property<bool>
+OpenEventArgsModel	enableRtl	door	Property<bool>
+OpenEventArgsModel	enabled	door	Property<bool>
+OpenEventArgsModel	endDate	skip	the probe saw null
+OpenEventArgsModel	firstDayOfWeek	door	Property<double>
+OpenEventArgsModel	floatLabelType	door	Property<string>
+OpenEventArgsModel	format	door	Property<string>
+OpenEventArgsModel	fullScreenMode	door	Property<bool>
+OpenEventArgsModel	htmlAttributes	door	LiveObject<OpenEventArgsModelHtmlAttributes>
+OpenEventArgsModel	inputFormats	skip	the probe saw null
+OpenEventArgsModel	keyConfigs	skip	the probe saw null
+OpenEventArgsModel	locale	door	Property<string>
+OpenEventArgsModel	max	skip	the probe saw date
+OpenEventArgsModel	maxDays	skip	the probe saw null
+OpenEventArgsModel	min	skip	the probe saw date
+OpenEventArgsModel	minDays	skip	the probe saw null
+OpenEventArgsModel	openOnFocus	door	Property<bool>
+OpenEventArgsModel	placeholder	door	Property<string>
+OpenEventArgsModel	presets	skip	the probe saw array
+OpenEventArgsModel	readonly	door	Property<bool>
+OpenEventArgsModel	separator	door	Property<string>
+OpenEventArgsModel	showClearButton	door	Property<bool>
+OpenEventArgsModel	showTodayButton	door	Property<bool>
+OpenEventArgsModel	start	door	Property<string>
+OpenEventArgsModel	startDate	skip	the probe saw null
+OpenEventArgsModel	strictMode	door	Property<bool>
+OpenEventArgsModel	value	skip	the probe saw null
+OpenEventArgsModel	weekNumber	door	Property<bool>
+OpenEventArgsModel	width	door	Property<string>
+OpenEventArgsModel	zIndex	door	Property<int>
+OpenEventArgsPopup	collision	door	LiveObject<OpenEventArgsPopupCollision>
+OpenEventArgsPopup	content	skip	the probe saw null
+OpenEventArgsPopup	enablePersistence	door	Property<bool>
+OpenEventArgsPopup	enableRtl	door	Property<bool>
+OpenEventArgsPopup	height	door	Property<string>
+OpenEventArgsPopup	locale	door	Property<string>
+OpenEventArgsPopup	offsetX	door	Property<double>
+OpenEventArgsPopup	offsetY	door	Property<double>
+OpenEventArgsPopup	position	door	LiveObject<OpenEventArgsPopupPosition>
+OpenEventArgsPopup	relateTo	door	LiveObject<HTMLElement>
+OpenEventArgsPopup	targetType	door	Property<string>
+OpenEventArgsPopup	width	door	Property<string>
+OpenEventArgsPopup	zIndex	door	Property<int>
+MouseEvent	altKey	door	ReadOnly<bool>
+MouseEvent	button	door	ReadOnly<double>
+MouseEvent	clientX	door	ReadOnly<double>
+MouseEvent	clientY	door	ReadOnly<double>
+MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
+MouseEvent	metaKey	door	ReadOnly<bool>
+MouseEvent	pageX	door	ReadOnly<double>
+MouseEvent	pageY	door	ReadOnly<double>
+MouseEvent	preventDefault	door	1 overload
+MouseEvent	shiftKey	door	ReadOnly<bool>
+MouseEvent	stopPropagation	door	1 overload
+MouseEvent	type	door	ReadOnly<string>
+FusionDateRangePicker	element	door	ReadOnly<HTMLElement>
+RangeEventArgs	element	door	ReadOnly<HTMLElement?>
+RangeEventArgs	event	door	ReadOnly<EventObject?>
+ClearedEventArgs	event	door	ReadOnly<EventObject?>
+CloseEventArgs	event	door	ReadOnly<EventObject?>
+NavigatedEventArgs	event	door	ReadOnly<EventObject?>
+OpenEventArgs	appendTo	door	ReadOnly<HTMLElement>
+OpenEventArgs	event	door	ReadOnly<EventObject?>
+RenderDayCellEventArgs	element	door	ReadOnly<HTMLElement?>
+SelectEventArgs	element	door	ReadOnly<HTMLElement>
+CloseEventArgsPopup	relateTo	door	ReadOnly<HTMLElement>
+OpenEventArgsPopup	relateTo	door	ReadOnly<HTMLElement>

@@ -1,0 +1,89 @@
+coverage	1
+FusionOtpInput	addEventListener	skip	EJ2 base plumbing
+FusionOtpInput	allowServerDataBinding	skip	EJ2 base plumbing
+FusionOtpInput	appendTo	skip	EJ2 base plumbing
+FusionOtpInput	ariaLabels	door	Property<IReadOnlyList<string>>
+FusionOtpInput	autoFocus	door	Property<bool>
+FusionOtpInput	blur	door	Event<OtpFocusEventArgs>
+FusionOtpInput	created	skip	EJ2 base plumbing
+FusionOtpInput	cssClass	door	Property<string>
+FusionOtpInput	currentContext	skip	EJ2 base plumbing
+FusionOtpInput	dataBind	door	1 overload
+FusionOtpInput	destroy	door	1 overload
+FusionOtpInput	disabled	door	Property<bool>
+FusionOtpInput	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionOtpInput	element	door	LiveObject<HTMLElement>
+FusionOtpInput	enablePersistence	door	Property<bool>
+FusionOtpInput	enableRtl	door	Property<bool>
+FusionOtpInput	focus	door	Event<OtpFocusEventArgs>
+FusionOtpInput	focusIn	door	1 overload
+FusionOtpInput	focusOut	door	1 overload
+FusionOtpInput	getRootElement	door	1 overload
+FusionOtpInput	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+FusionOtpInput	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionOtpInput	input	door	Event<OtpInputEventArgs>
+FusionOtpInput	isAngular	skip	EJ2 base plumbing
+FusionOtpInput	isDestroyed	door	Property<bool>
+FusionOtpInput	isReact	skip	EJ2 base plumbing
+FusionOtpInput	isServerRendered	skip	EJ2 base plumbing
+FusionOtpInput	isVue	skip	EJ2 base plumbing
+FusionOtpInput	length	door	Property<int>
+FusionOtpInput	locale	door	Property<string>
+FusionOtpInput	placeholder	door	Property<string>
+FusionOtpInput	portals	skip	EJ2 base plumbing
+FusionOtpInput	refresh	door	1 overload
+FusionOtpInput	removeEventListener	skip	EJ2 base plumbing
+FusionOtpInput	render	door	1 overload
+FusionOtpInput	root	skip	EJ2 base plumbing
+FusionOtpInput	separator	door	Property<string>
+FusionOtpInput	serverDataBind	skip	EJ2 base plumbing
+FusionOtpInput	stylingMode	door	Property<FusionOtpInputOtpInputStyle>
+FusionOtpInput	textTransform	door	Property<FusionOtpInputTextTransform>
+FusionOtpInput	type	door	Property<FusionOtpInputOtpInputType>
+FusionOtpInput	value	door	Property<string>
+FusionOtpInput	valueChanged	door	Event<OtpChangedEventArgs>
+OtpFocusEventArgs	element	door	LiveObject<HTMLElement>
+OtpFocusEventArgs	event	door	LiveObject<EventObject>
+OtpFocusEventArgs	index	door	Property<int>
+OtpFocusEventArgs	isInteracted	door	Property<bool>
+OtpFocusEventArgs	value	door	Property<string>
+OtpFocusEventArgs	name	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+OtpInputEventArgs	element	door	LiveObject<HTMLElement>
+OtpInputEventArgs	event	door	LiveObject<EventObject>
+OtpInputEventArgs	index	door	Property<int>
+OtpInputEventArgs	previousValue	door	Property<string>
+OtpInputEventArgs	value	door	Property<string>
+OtpInputEventArgs	name	door	Property<string>
+OtpChangedEventArgs	element	door	LiveObject<HTMLElement>
+OtpChangedEventArgs	event	door	LiveObject<EventObject>
+OtpChangedEventArgs	isInteracted	door	Property<bool>
+OtpChangedEventArgs	previousValue	door	Property<string>
+OtpChangedEventArgs	value	door	Property<string>
+OtpChangedEventArgs	name	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>

@@ -1,0 +1,82 @@
+coverage	1
+FusionSmartPasteButton	addEventListener	skip	EJ2 base plumbing
+FusionSmartPasteButton	aiAssistHandler	skip	a Function EJ2 gives no signature
+FusionSmartPasteButton	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSmartPasteButton	appendTo	skip	EJ2 base plumbing
+FusionSmartPasteButton	click	door	1 overload
+FusionSmartPasteButton	content	door	Property<string>
+FusionSmartPasteButton	created	skip	EJ2 base plumbing
+FusionSmartPasteButton	cssClass	door	Property<string>
+FusionSmartPasteButton	currentContext	skip	EJ2 base plumbing
+FusionSmartPasteButton	dataBind	door	1 overload
+FusionSmartPasteButton	destroy	door	1 overload
+FusionSmartPasteButton	disabled	door	Property<bool>
+FusionSmartPasteButton	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSmartPasteButton	element	door	LiveObject<HTMLButtonElement>
+FusionSmartPasteButton	enableHtmlSanitizer	door	Property<bool>
+FusionSmartPasteButton	enablePersistence	door	Property<bool>
+FusionSmartPasteButton	enableRtl	door	Property<bool>
+FusionSmartPasteButton	focusIn	door	1 overload
+FusionSmartPasteButton	getRootElement	door	1 overload
+FusionSmartPasteButton	iconCss	door	Property<string>
+FusionSmartPasteButton	iconPosition	door	Property<FusionSmartPasteButtonIconPosition>
+FusionSmartPasteButton	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSmartPasteButton	isAngular	skip	EJ2 base plumbing
+FusionSmartPasteButton	isDestroyed	door	Property<bool>
+FusionSmartPasteButton	isPrimary	door	Property<bool>
+FusionSmartPasteButton	isReact	skip	EJ2 base plumbing
+FusionSmartPasteButton	isServerRendered	skip	EJ2 base plumbing
+FusionSmartPasteButton	isToggle	door	Property<bool>
+FusionSmartPasteButton	isVue	skip	EJ2 base plumbing
+FusionSmartPasteButton	locale	door	Property<string>
+FusionSmartPasteButton	portals	skip	EJ2 base plumbing
+FusionSmartPasteButton	refresh	door	1 overload
+FusionSmartPasteButton	removeEventListener	skip	EJ2 base plumbing
+FusionSmartPasteButton	root	skip	EJ2 base plumbing
+FusionSmartPasteButton	serverDataBind	skip	EJ2 base plumbing
+HTMLButtonElement	blur	door	1 overload
+HTMLButtonElement	className	door	Property<string>
+HTMLButtonElement	click	door	1 overload
+HTMLButtonElement	clientHeight	door	ReadOnly<double>
+HTMLButtonElement	clientWidth	door	ReadOnly<double>
+HTMLButtonElement	focus	door	1 overload
+HTMLButtonElement	getAttribute	door	1 overload
+HTMLButtonElement	hasAttribute	door	1 overload
+HTMLButtonElement	id	door	Property<string>
+HTMLButtonElement	innerText	door	Property<string>
+HTMLButtonElement	nodeName	door	ReadOnly<string>
+HTMLButtonElement	nodeType	door	ReadOnly<double>
+HTMLButtonElement	offsetHeight	door	ReadOnly<double>
+HTMLButtonElement	offsetLeft	door	ReadOnly<double>
+HTMLButtonElement	offsetTop	door	ReadOnly<double>
+HTMLButtonElement	offsetWidth	door	ReadOnly<double>
+HTMLButtonElement	scrollHeight	door	ReadOnly<double>
+HTMLButtonElement	scrollLeft	door	Property<double>
+HTMLButtonElement	scrollTop	door	Property<double>
+HTMLButtonElement	scrollWidth	door	ReadOnly<double>
+HTMLButtonElement	tagName	door	ReadOnly<string>
+HTMLButtonElement	textContent	door	Property<string>
+HTMLButtonElement	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>

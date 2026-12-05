@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.TriggersAndPipelines
+@model SavedArrival
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Review arrival times";
+    var plan = Html.ReactivePlan<SavedArrival>();
+}
+<h1>Review arrival times</h1>
+@using (var arrival = Html.BeginRequestContainer(plan, "arrival-times"))
+{
+    @(Html.InputField(plan, m => m.ArrivedAt, options => options.Label("Arrival time")).NativeTextBox())
+    @(Html.InputField(plan, m => m.DepartedAt, options => options.Label("Departure time")).NativeTextBox())
+    @(Html.NativeButton("save-arrival", "Save").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<SavedArrival>(CarePages.SavedArrivalInGerman, request => request.Inputs(arrival.Container))
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("arrival-receipt").Text.Set(saved.Body))))
+}
+<output id="arrival-receipt" aria-label="Arrival receipt"></output>
+@Html.RenderPlan(plan)

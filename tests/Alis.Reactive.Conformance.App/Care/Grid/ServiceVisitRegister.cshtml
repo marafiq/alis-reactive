@@ -1,0 +1,101 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Declarations
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Alis.Reactive.ValuesAndSources
+@using Syncfusion.EJ2.Grids
+@model ServiceVisitRegister
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Service visit register";
+    var plan = Html.ReactivePlan<ServiceVisitRegister>();
+    var fields = FusionGridColumns.Of<RegisterVisit>();
+    var service = Field.Of((RegisterVisit visit) => visit.Service);
+    var ward = Field.Of((RegisterVisit visit) => visit.Ward);
+    TypedSource<string> FirstVisit(FusionGrid grid) =>
+        grid.GetCurrentViewRecords<RegisterVisit>().Find(visit => true, visit => visit.Resident);
+    List<GridColumn> VisitColumns() => [
+        new() { Field = fields.Field(v => v.Resident), HeaderText = "Resident" },
+        new() { Field = fields.Field(v => v.Ward), HeaderText = "Ward" },
+        new() { Field = fields.Field(v => v.Service), HeaderText = "Service" },
+        new() { Field = fields.Field(v => v.Minutes), HeaderText = "Minutes" },
+    ];
+}
+<article>
+    <h1>Service visit register</h1>
+    <section aria-label="Visit register">
+        <h2>Individual visits</h2>
+        @(Html.FusionGrid(plan, "individual-visits", Model.Visits, build => build
+            .AllowPaging(true).PageSettings(new GridPageSettings { PageSize = 2 })
+            .AllowFiltering(true).FilterSettings(new GridFilterSettings { Type = FilterType.Menu })
+            .AllowSorting(true).Columns(VisitColumns()))
+            .Reactive(grid => grid.ActionComplete, (action, pipeline) =>
+                pipeline.When(action.RequestType.Eq("sorting"))
+                    .Then(pipeline => pipeline.Element("restore-sort").Show())))
+        <span id="restore-sort" hidden>
+            @(Html.NativeButton("booking-order", "Restore booking order").Reactive(plan, button => button.Click, (_, pipeline) =>
+            {
+                var grid = pipeline.Component<FusionGrid>("individual-visits");
+                grid.ClearSortingAsync();
+                pipeline.Element("visit-handoff").Text.Set(pipeline.Concat("Next visit: ", FirstVisit(grid), "."));
+                pipeline.Element("restore-sort").Hide();
+            }))
+        </span>
+        <span id="nursing-filter">
+            @(Html.NativeButton("nursing", "Nursing visits").Reactive(plan, button => button.Click, (_, pipeline) =>
+            {
+                var grid = pipeline.Component<FusionGrid>("individual-visits");
+                grid.FilterByColumnAsync(service, FusionGridFilterOperator.Equal, "Nursing");
+                var visits = grid.GetFilteredRecords<RegisterVisit>();
+                pipeline.Element("visit-handoff").Text.Set(pipeline.Concat(visits.Count(), " nursing visits, ", visits.Sum(v => v.Minutes), " minutes. First visit: ", FirstVisit(grid), "."));
+                pipeline.Element("nursing-filter").Hide();
+                pipeline.Element("clear-filter").Show();
+            }))
+        </span>
+        <span id="clear-filter" hidden>
+            @(Html.NativeButton("all-services", "Show all visits").Reactive(plan, button => button.Click, (_, pipeline) =>
+            {
+                var grid = pipeline.Component<FusionGrid>("individual-visits");
+                grid.ClearFilteringAsync();
+                var matches = grid.GetFilteredRecords<RegisterVisit>();
+                pipeline.When(matches.IsEmpty()).Then(pipeline => pipeline.Element("visit-handoff").Text.Set(
+                    pipeline.Concat(grid.DataSource<RegisterVisit>().Count(), " visits across all services. First visit: ", FirstVisit(grid), ".")));
+                pipeline.Element("nursing-filter").Show();
+                pipeline.Element("clear-filter").Hide();
+            }))
+        </span>
+        <p id="visit-handoff" aria-live="polite">Choose a service to review its workload.</p>
+    </section>
+    <section aria-label="Staffing breakdown">
+        <h2>Staffing breakdown</h2>
+        @(Html.FusionGrid(plan, "staffing", Model.Visits, build => build
+            .AllowGrouping(true).GroupSettings(new GridGroupSettings { ShowDropArea = false })
+            .Columns(VisitColumns())))
+        @(Html.NativeButton("group-visits", "Group by ward and service").Reactive(plan, button => button.Click, (_, pipeline) =>
+        {
+            var grid = pipeline.Component<FusionGrid>("staffing");
+            pipeline.When(grid.GetColumnByField(ward).Visible).Then(pipeline => pipeline.Component<FusionGrid>("staffing").GroupColumnAsync(ward));
+            pipeline.When(grid.GetColumnByField(service).Visible).Then(pipeline => pipeline.Component<FusionGrid>("staffing").GroupColumnAsync(service));
+            pipeline.Element("staffing-handoff").Text.Set(pipeline.Concat("Ward and service rounds. First visit: ", FirstVisit(grid), "."));
+        }))
+        @(Html.NativeButton("ward-totals", "Keep ward totals").Reactive(plan, button => button.Click, (_, pipeline) =>
+        {
+            var grid = pipeline.Component<FusionGrid>("staffing");
+            pipeline.When(grid.GetColumnByField(ward).Visible).Then(pipeline => pipeline.Component<FusionGrid>("staffing").GroupColumnAsync(ward));
+            pipeline.When(grid.GetColumnByField(service).Visible.Eq(false)).Then(pipeline => pipeline.Component<FusionGrid>("staffing").UngroupColumnAsync(service));
+            pipeline.Element("staffing-handoff").Text.Set(pipeline.Concat("Ward rounds. First visit: ", FirstVisit(grid), "."));
+        }))
+        @(Html.NativeButton("ungroup-visits", "Return to individual visits").Reactive(plan, button => button.Click, (_, pipeline) =>
+        {
+            var grid = pipeline.Component<FusionGrid>("staffing");
+            pipeline.When(grid.GetColumnByField(ward).Visible.Eq(false)).Then(pipeline => pipeline.Component<FusionGrid>("staffing").ClearGroupingAsync());
+            pipeline.Element("staffing-handoff").Text.Set(pipeline.Concat("Individual visits. First visit: ", FirstVisit(grid), "."));
+        }))
+        <p id="staffing-handoff" aria-live="polite">Individual visits in booking order.</p>
+    </section>
+</article>
+@Html.RenderPlan(plan)

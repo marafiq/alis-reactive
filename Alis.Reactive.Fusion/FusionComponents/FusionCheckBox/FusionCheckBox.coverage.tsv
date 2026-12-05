@@ -1,0 +1,91 @@
+coverage	1
+FusionCheckBox	addEventListener	skip	EJ2 base plumbing
+FusionCheckBox	allowServerDataBinding	skip	EJ2 base plumbing
+FusionCheckBox	appendTo	skip	EJ2 base plumbing
+FusionCheckBox	change	door	Event<ChangeEventArgs>
+FusionCheckBox	checked	door	Property<bool>
+FusionCheckBox	click	door	1 overload
+FusionCheckBox	created	skip	EJ2 base plumbing
+FusionCheckBox	cssClass	door	Property<string>
+FusionCheckBox	currentContext	skip	EJ2 base plumbing
+FusionCheckBox	dataBind	door	1 overload
+FusionCheckBox	destroy	door	1 overload
+FusionCheckBox	disabled	door	Property<bool>
+FusionCheckBox	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionCheckBox	element	door	LiveObject<HTMLInputElement>
+FusionCheckBox	enableHtmlSanitizer	door	Property<bool>
+FusionCheckBox	enablePersistence	door	Property<bool>
+FusionCheckBox	enableRtl	door	Property<bool>
+FusionCheckBox	focusIn	door	1 overload
+FusionCheckBox	getRootElement	door	1 overload
+FusionCheckBox	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+FusionCheckBox	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionCheckBox	indeterminate	door	Property<bool>
+FusionCheckBox	isAngular	skip	EJ2 base plumbing
+FusionCheckBox	isDestroyed	door	Property<bool>
+FusionCheckBox	isReact	skip	EJ2 base plumbing
+FusionCheckBox	isServerRendered	skip	EJ2 base plumbing
+FusionCheckBox	isVue	skip	EJ2 base plumbing
+FusionCheckBox	label	door	Property<string>
+FusionCheckBox	labelPosition	door	Property<FusionCheckBoxLabelPosition>
+FusionCheckBox	locale	door	Property<string>
+FusionCheckBox	name	door	Property<string>
+FusionCheckBox	portals	skip	EJ2 base plumbing
+FusionCheckBox	refresh	door	1 overload
+FusionCheckBox	removeEventListener	skip	EJ2 base plumbing
+FusionCheckBox	root	skip	EJ2 base plumbing
+FusionCheckBox	serverDataBind	skip	EJ2 base plumbing
+FusionCheckBox	value	door	Property<string>
+ChangeEventArgs	checked	door	Property<bool>
+ChangeEventArgs	event	door	LiveObject<EventObject>
+ChangeEventArgs	name	door	Property<string>
+HTMLInputElement	blur	door	1 overload
+HTMLInputElement	className	door	Property<string>
+HTMLInputElement	click	door	1 overload
+HTMLInputElement	clientHeight	door	ReadOnly<double>
+HTMLInputElement	clientWidth	door	ReadOnly<double>
+HTMLInputElement	focus	door	1 overload
+HTMLInputElement	getAttribute	door	1 overload
+HTMLInputElement	hasAttribute	door	1 overload
+HTMLInputElement	id	door	Property<string>
+HTMLInputElement	innerText	door	Property<string>
+HTMLInputElement	nodeName	door	ReadOnly<string>
+HTMLInputElement	nodeType	door	ReadOnly<double>
+HTMLInputElement	offsetHeight	door	ReadOnly<double>
+HTMLInputElement	offsetLeft	door	ReadOnly<double>
+HTMLInputElement	offsetTop	door	ReadOnly<double>
+HTMLInputElement	offsetWidth	door	ReadOnly<double>
+HTMLInputElement	scrollHeight	door	ReadOnly<double>
+HTMLInputElement	scrollLeft	door	Property<double>
+HTMLInputElement	scrollTop	door	Property<double>
+HTMLInputElement	scrollWidth	door	ReadOnly<double>
+HTMLInputElement	tagName	door	ReadOnly<string>
+HTMLInputElement	textContent	door	Property<string>
+HTMLInputElement	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>

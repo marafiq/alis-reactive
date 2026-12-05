@@ -1,0 +1,81 @@
+coverage	1
+FusionButton	addEventListener	skip	EJ2 base plumbing
+FusionButton	allowServerDataBinding	skip	EJ2 base plumbing
+FusionButton	appendTo	skip	EJ2 base plumbing
+FusionButton	click	door	1 overload
+FusionButton	content	door	Property<string>
+FusionButton	created	skip	EJ2 base plumbing
+FusionButton	cssClass	door	Property<string>
+FusionButton	currentContext	skip	EJ2 base plumbing
+FusionButton	dataBind	door	1 overload
+FusionButton	destroy	door	1 overload
+FusionButton	disabled	door	Property<bool>
+FusionButton	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionButton	element	door	LiveObject<HTMLButtonElement>
+FusionButton	enableHtmlSanitizer	door	Property<bool>
+FusionButton	enablePersistence	door	Property<bool>
+FusionButton	enableRtl	door	Property<bool>
+FusionButton	focusIn	door	1 overload
+FusionButton	getRootElement	door	1 overload
+FusionButton	iconCss	door	Property<string>
+FusionButton	iconPosition	door	Property<FusionButtonIconPosition>
+FusionButton	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionButton	isAngular	skip	EJ2 base plumbing
+FusionButton	isDestroyed	door	Property<bool>
+FusionButton	isPrimary	door	Property<bool>
+FusionButton	isReact	skip	EJ2 base plumbing
+FusionButton	isServerRendered	skip	EJ2 base plumbing
+FusionButton	isToggle	door	Property<bool>
+FusionButton	isVue	skip	EJ2 base plumbing
+FusionButton	locale	door	Property<string>
+FusionButton	portals	skip	EJ2 base plumbing
+FusionButton	refresh	door	1 overload
+FusionButton	removeEventListener	skip	EJ2 base plumbing
+FusionButton	root	skip	EJ2 base plumbing
+FusionButton	serverDataBind	skip	EJ2 base plumbing
+HTMLButtonElement	blur	door	1 overload
+HTMLButtonElement	className	door	Property<string>
+HTMLButtonElement	click	door	1 overload
+HTMLButtonElement	clientHeight	door	ReadOnly<double>
+HTMLButtonElement	clientWidth	door	ReadOnly<double>
+HTMLButtonElement	focus	door	1 overload
+HTMLButtonElement	getAttribute	door	1 overload
+HTMLButtonElement	hasAttribute	door	1 overload
+HTMLButtonElement	id	door	Property<string>
+HTMLButtonElement	innerText	door	Property<string>
+HTMLButtonElement	nodeName	door	ReadOnly<string>
+HTMLButtonElement	nodeType	door	ReadOnly<double>
+HTMLButtonElement	offsetHeight	door	ReadOnly<double>
+HTMLButtonElement	offsetLeft	door	ReadOnly<double>
+HTMLButtonElement	offsetTop	door	ReadOnly<double>
+HTMLButtonElement	offsetWidth	door	ReadOnly<double>
+HTMLButtonElement	scrollHeight	door	ReadOnly<double>
+HTMLButtonElement	scrollLeft	door	Property<double>
+HTMLButtonElement	scrollTop	door	Property<double>
+HTMLButtonElement	scrollWidth	door	ReadOnly<double>
+HTMLButtonElement	tagName	door	ReadOnly<string>
+HTMLButtonElement	textContent	door	Property<string>
+HTMLButtonElement	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
