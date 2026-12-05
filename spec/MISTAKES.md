@@ -1,9 +1,6 @@
 # Mistakes
 
-Each kind of mistake the rewrite has met, and what stops it. A mistake is fixed where it is found and wherever its
-cause is shared, and a kind no row names gets a row; no count and no rule line is written for each mistake (the owner,
-2026-11-26: "drop the count nonsense, it has not helped"). A kind that recurs is stopped by a tool that refuses it
-before it runs. The counted rows are in git at 8f12a2fb3.
+Each kind of mistake the rewrite has met, and what stops it. The counted rows are in git at 8f12a2fb3.
 
 | Kind | What stops it |
 |---|---|
@@ -15,5 +12,4 @@ before it runs. The counted rows are in git at 8f12a2fb3.
 | Said to the owner in a way that blurs what holds | what ran, by its line, apart from what was assumed and what did not run; a tool called stable only from a fresh checkout, `scripts/onboard-fresh.sh` in the gate |
 | A costly agent run before its environment ran the brief's commands | a low-effort probe of those commands first (`.claude/skills/delegate/SKILL.md`) |
 | A fault in an agent's work that its brief gave no instruction for | the brief names the instruction; a fault it did not name is the lead's |
-| The toolchain kept where the system deletes it | `scripts/toolchain-env.sh` and `scripts/doctor.sh` |
 | The lead's own process put before the product | the Markdown path for Markdown alone; one push per unit |

@@ -1,31 +1,15 @@
 # Alis.Reactive.Conformance.PlaywrightTests
 
-The browser tests: each is one promise of the spec, proven by a gesture and its visible outcome in Chromium, on a
-screen of the conformance app, or for a delivery test on a fresh app's page (`tests/Alis.Reactive.Consumer.Net10`).
-`.claude/rules/tests.md` holds the ten rules and loads with any file here. A test is
-written once, at the full bar, from its promise and before its code: it fails until the code lands, proves the
-behavior when it turns green, and then fails on its planted defect (`scripts/plant-defect.sh`).
+`.claude/rules/tests.md` holds the ten rules and loads with any file here.
 
 ## What this project adds
 
-- It compiles against Playwright, NUnit and the world contract (`tests/Alis.Reactive.Conformance.World`) and against
-  no assembly of the framework or of the app, so a test finds an element as a user does, by its role, label or text,
-  or by an id written as a literal, and expects a literal.
 - A test carries one `[FailsFor]` naming its constant in `tests/Alis.Reactive.Conformance.World/Promises.g.cs`. Its
   fixture is `When` and its situation, takes its hosts by `TestFixtureSource`, and sits in the folder of the module
-  whose test it is, under the screen it runs on. `Harness/` holds what every module's tests use, and `SliceTree.txt`
-  orders the folders: `Harness/`, then one row of module folders, each entry a module's screens (`Schema/*`), so no
-  module's tests use another's helpers.
-- The build holds a test to `.claude/rules/tests.md`: the project imports
-  `tests/Alis.Reactive.TestRules/Alis.Reactive.TestRules.targets`, and each test rule, `TEST001` to `TEST013`, refuses
-  its defect where the test is written, with the cure in its message (`spec/REWRITE.md`, section 2.10). Until U3
-  writes the last test the project says its tests are still being written; after that a promise no test carries
-  fails the build.
-- Each test runs in a world of its own: `ConformanceFixture` opens it, and `TestWorld` seeds it through the world
-  contract's typed builders and keeps the errors its page's console holds, which a test reads with `Assert.That`.
-  Teardown ends the world and fails a gate still parked. An opposite case that holds under another host's options
-  opens its world by `NewWorldUnder` with that host's name of `Hosts`, its variable named in the promise's words, and
-  the fixture keeps the hosts its placement lists (`Harness/WhenAWorldOpensUnderAnotherHost.cs`). A world whose
+  whose test it is, under the screen it runs on.
+- An opposite case that holds under another host's options opens its world by `NewWorldUnder` with that host's name
+  of `Hosts`, its variable named in the promise's words, and the fixture keeps the hosts its placement lists
+  (`Harness/WhenAWorldOpensUnderAnotherHost.cs`). A world whose
   browser runs in the zone a promise names opens by `NewWorldInZone`, the zone a constant of `Zones`; every other
   world's browser runs in America/Los_Angeles (`Harness/WhenAWorldOpensInAnotherZone.cs`).
   A fixture placed under two hosts takes `Hosts.Net10AndNet48`, whose data carries each host as the category of its
@@ -50,7 +34,7 @@ behavior when it turns green, and then fails on its planted defect (`scripts/pla
   "Took 25"), or the value alone where the promise states the value alone. What the component lists is a list named for
   what it lists, found inside the component's element by its id and read item by item, whole and in order: its
   records' names are the list Records, which stands beside the status Records, the records line
-  (`Declarations/Bench/WhenAFieldNamesAMemberUnderTheAppsNaming.cs`). A name that opens another's is matched whole. An outcome
+  (`Declarations/Bench/WhenAFieldNamesAMemberUnderTheAppsNaming.cs`). An outcome
   that an element stays empty is read after the status that shows the handler returned, and stands beside the
   opposite case that fills it (`Vendors/Bench/WhenAnEventsPayloadHoldsAPromiseWhereAValueWasDeclared.cs`). A cell that holds the settle gate
   arms it before its gesture and reads the held state before its release; its refused case runs ungated and reads
@@ -100,19 +84,6 @@ behavior when it turns green, and then fails on its planted defect (`scripts/pla
   (`FusionComponents/FusionMultiSelect/WhenAMultiSelectsItemsAreLoadedFromAnEndpoint.cs`). A module 22 test sits in a
   folder named for its screen under `FusionTemplates/`, in that folder's namespace, and its module folder is its
   shard unit (`FusionTemplates/BedBoard/WhenARowsWardIsNullOrMissing.cs`).
-- A run opens one browser for every fixture of the assembly and closes it, with every host, at its end:
-  `Harness/Run.cs` applies a test action of NUnit's to the assembly, since a setup fixture covers its own namespace
-  alone and a module's tests sit in the module's. On Windows, `scripts/playwright-windows.ps1` starts the selected MVC 5
-  site and hands its address to the test process. A fixture opening a net10 world still starts its own Kestrel server.
-  For each net10 or admissions host whose move-in cases the selected shard takes, the assembly first reads the D100
-  page from that server in a separate HTTP world, checks its heading and ends the world with zero parked gates. Each test opens its own world.
-- A test whose page asks for Syncfusion's script, an address that ends in `"/ej2.min.js"`, fails at its teardown,
-  which names the address: a core test's page holds no component library, and `ConformanceFixture` reads every
-  request of a world's page and of a person's. The last command below plants that script's link on the World area's
-  pages and reads the refusal; the same plant with another script's name passes. A test of a Fusion slice or of a
-  Fusion screen is the one that takes the script: its fixture derives from `FusionFixture`, the only fixture
-  `ConformanceFixture` does not refuse it to, and every fixture under `FusionComponents/` and `FusionTemplates/` does
-  (U25, section 2.5 of `spec/REWRITE.md`).
 - A test of an async lane holds the machine at one named TLA+ action: it arms the gate before its gesture, waits until
   the harness reports it held, asserts the held state, and releases the held gate that wait returned. It never
   provokes an ordering by timing, by a stubbed network or by a control on the page. A test that holds one action at
@@ -124,27 +95,5 @@ behavior when it turns green, and then fails on its planted defect (`scripts/pla
 - A tracing test (`Tracing/`) reads the spans on the collector's page, `WorldPages.Collector`, after its page's last
   outcome shows, by its list items as a whole array of literals, then the echo, `WorldPages.Echo`, whose lines name
   the spans the collector holds, so the echo is read after the collector's lines stand.
-- `Harness/measured.json` holds what 20 green runs measured, the budget of one test, the two waits and the count of
-  tests a run takes at once; `Harness/CLAUDE.md` says how the runner measures and refuses each.
-- `shard-weights.json` holds the seconds each shard unit took in one run, which `--measure` writes: a module folder,
-  a slice under FusionComponents, and the host variants' tests as one unit. CI runs a pool in shards (`--pool`,
-  `--shard`), its units placed longest first, each on the lightest shard; a unit with no weight is placed last.
 - `Harness/WhenAGateHoldsAnAnswer.cs` is the pattern: the page, the gesture and the outcome are in the test's body,
   and the opposite case stands beside it.
-
-## Commands
-
-```bash
-scripts/playwright.sh --unit U2
-scripts/playwright.sh --unit U3
-scripts/playwright.sh WhenTwoWorldsRun
-scripts/playwright.sh --measure-parallelism --all
-scripts/playwright.sh --measure --all
-scripts/playwright.sh --pool core --shard "1/1"
-scripts/playwright.sh --test M19_F1.M19_X5_0 --host consumerNet10
-scripts/plant-defect.sh --test Harness.WhenTwoWorldsRun_each_world_lists_only_the_residents_it_seeded --in tests/Alis.Reactive.Conformance.App/World/WorldArea.cs --replace "Of(key)" --with "Of(string.Empty)"
-scripts/plant-defect.sh --test M19_F1.M19_X5_0 --host consumerNet10 --in Alis.Reactive/Alis.Reactive.csproj --replace 'Sdk="Microsoft.NET.Sdk.Razor"' --with 'Sdk="Microsoft.NET.Sdk"'
-scripts/plant-defect.sh --test M14_F1.X19_3_0 --in Alis.Reactive.Assets/runtime/Schema/read-plan.ts --replace "plan.version === pageVersion" --with "plan.version > 0"
-scripts/plant-defect.sh --test Harness.WhenAGateIsHeldAtTwoEndpoints_each_endpoints_answer_waits_for_its_own_release --in tests/Alis.Reactive.Conformance.App/World/WorldData.cs --replace 'GetOrAdd((order.Gate, order.At)' --with 'GetOrAdd((order.Gate, Anywhere)'
-scripts/plant-defect.sh --test Harness.WhenTwoWorldsRun_each_world_lists_only_the_residents_it_seeded --in tests/Alis.Reactive.Conformance.App/World/WorldArea.cs --replace '<title>{Text(title)}</title>' --with '<title>{Text(title)}</title><script src=\"/js/ej2.min.js\"></script>'
-```

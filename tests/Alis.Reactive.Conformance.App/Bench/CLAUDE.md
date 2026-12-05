@@ -22,8 +22,8 @@ The conformance app's own standard is `tests/Alis.Reactive.Conformance.App/CLAUD
   `../Care/` is a slice of its own (ALIS010), and the layout links the conformance script, then the scripts the page
   names, then the framework's. A page's plugin script sits beside the page, a TypeScript file named as its address
   names it (`Plugins/visitor-desk.ts`, at the address `DeskScripts` gives it), imports nothing, and provides its
-  plugins on `window.__alisPlugins`; `build.mjs` bundles each into the app's wwwroot, at its path in lower case, where
-  git ignores it. `Schema/` holds the bench's page of module 14, two plans that handle one element's events.
+  plugins on `window.__alisPlugins`. `Schema/` holds the bench's page of module 14, two plans that handle one element's
+  events.
   `Validation/` holds the validation cells: their forms, their validators (`Validation/ValidationRules.cs`; a request
   names its validator by `Validate<TValidator>()`) and the form endpoints, which answer what they bound.
   `../AppHost.cs` registers each validator a page's request names, an endpoint resolves or a promise of the condensed
