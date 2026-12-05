@@ -2467,7 +2467,9 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
   of RFC 6266, section 4.3, before its `filename`, since MVC 5 writes a non-ASCII name as `filename*` alone
   (`probe:mvc5-file-name-rfc2231`) and net10 writes both, the `filename` with underscores
   (`probe:core-file-disposition`); a response with neither is named by the last segment of the request's path, as a
-  browser names a link's download.
+  browser names a link's download. A `filename*` outside RFC 8187's UTF-8 form, and a `filename*` or a path segment
+  that does not decode, stop the request naming its address, as a response with no name does: a name changed in
+  decoding is not the name the server wrote.
 - D10.21 The defaults name a busy indicator and a notice, each a contract the core owns and a component fulfils: the
   busy indicator is the plugin `busy`, with `show(target)` and `hide(target)`, which set a state on one target and never
   hide by themselves; the notice is the plugin `notice`, with `show(text, kind)`, its kind one of success, error, warning

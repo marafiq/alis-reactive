@@ -192,6 +192,27 @@ describe("a SignalR hub", () => {
     expect(line.offer).toEqual(["show"]);
   });
 
+  test("a start the server refuses logs its cause naming the hub, while an accepted start and one its release cut log nothing", async () => {
+    const line = page();
+    line.hubs.holds(planNaming("/line"), new SlotOwner());
+    await settles();
+    line.connection("/line").refuses();
+    await settles();
+    line.connection("/line").accepts("second");
+    await settles();
+    expect(line.errors).toEqual(["The hub '/line' did not start: Failed to complete negotiation with the server: Error: Service Unavailable: Status code '503'"]);
+    expect(line.hubs.of("/line").state).toBe("open");
+
+    const cut = page();
+    const card = new SlotOwner();
+    cut.hubs.holds(planNaming("/line"), card);
+    await settles();
+    card.release();
+    cut.connection("/line").refuses();
+    await settles();
+    expect(cut.errors).toEqual([]);
+  });
+
   test("a retry that opens a hub that gave up runs its reconnected steps with the connection id and hides the offer", async () => {
     const line = page();
     line.hubs.holds(planNaming("/line"), new SlotOwner());

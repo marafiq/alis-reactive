@@ -145,7 +145,9 @@ export class LiveHub {
     if (link.kind === "none") return false;
     try {
       await link.connection.start();
-    } catch {
+    } catch (error) {
+      if (generation !== this.#generation) return true;
+      this.#page.ports.logs("The hub '" + this.#hold.url + "' did not start: " + messageOf(error));
       return false;
     }
     if (generation !== this.#generation) return true;

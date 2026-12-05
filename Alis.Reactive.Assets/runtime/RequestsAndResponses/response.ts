@@ -17,6 +17,8 @@ export interface Answer {
 
 const dispositionParameter = /;\s*([^\s;=]+)\s*=\s*(?:"((?:[^"\\]|\\.)*)"|([^\s;]*))/gu;
 
+const extendedWithNoName = "its filename* holds no name RFC 8187 encodes in UTF-8";
+
 export function routeFor(reply: HttpResponse, routes: Routes): Route {
   switch (reply.outcome) {
     case "ok":
@@ -73,7 +75,7 @@ async function sendOnce(request: PreparedRequest, routes: Routes, signal: AbortS
   } catch {
     return answerOf(networkFailure(request));
   }
-  const status = statusOf(response, request.respondedJson);
+  const status = statusOf(response, request);
   const reply: HttpResponse = {
     status, outcome: status >= 200 && status < 300 ? "ok" : "status",
     headers: response.headers, request: request.request, inputs: request.inputs, body: { kind: "none" },
@@ -119,21 +121,26 @@ function networkFailure(request: PreparedRequest): HttpResponse {
   return { status: 0, outcome: "network", headers: new Headers(), request: request.request, inputs: request.inputs, body: { kind: "none" } };
 }
 
-function statusOf(response: Response, respondedJson: boolean): number {
-  if (!respondedJson) return response.status;
+function statusOf(response: Response, request: PreparedRequest): number {
+  if (!request.respondedJson) return response.status;
   const header = response.headers.get("X-Responded-JSON");
   if (header === null) return response.status;
+  const status = katanasStatus(header);
+  if (status !== undefined) return status;
+  console.error("Request '" + request.method + " " + request.url + "' answered an X-Responded-JSON header that holds no HTTP status from 100 to 599, so its own status " + String(response.status) + " stands.");
+  return response.status;
+}
+
+function katanasStatus(header: string): number | undefined {
   let parsed: unknown;
   try {
     parsed = JSON.parse(header);
   } catch {
-    return response.status;
+    return undefined;
   }
-  if (typeof parsed === "object" && parsed !== null && Object.hasOwn(parsed, "status")) {
-    const status: unknown = Reflect.get(parsed, "status");
-    if (typeof status === "number" && Number.isInteger(status) && status >= 100 && status <= 599) return status;
-  }
-  return response.status;
+  if (typeof parsed !== "object" || parsed === null || !Object.hasOwn(parsed, "status")) return undefined;
+  const status: unknown = Reflect.get(parsed, "status");
+  return typeof status === "number" && Number.isInteger(status) && status >= 100 && status <= 599 ? status : undefined;
 }
 
 async function readBody(response: Response, kind: SuccessBody, url: URL): Promise<Decoded> {
@@ -214,40 +221,45 @@ function charset(contentType: string | null): string {
 }
 
 function fileName(disposition: string | null, url: URL): string {
-  const named = disposition === null ? "" : nameIn(disposition);
+  const named = disposition === null ? "" : nameIn(disposition, url);
   if (named !== "") return named;
   const segment = url.pathname.slice(url.pathname.lastIndexOf("/") + 1);
-  if (segment === "") throw new Error("The file that '" + url.pathname + "' answered has no name: its Content-Disposition names none, and its path ends with no segment.");
-  return decodedSegment(segment);
+  if (segment === "") throw new Error(noName(url, "its Content-Disposition names none, and its path ends with no segment"));
+  return decodedSegment(segment, url);
 }
 
-function nameIn(disposition: string): string {
+function nameIn(disposition: string, url: URL): string {
   const parameters = new Map<string, string>();
   for (const found of disposition.matchAll(dispositionParameter)) {
     const name = (found[1] ?? "").toLowerCase();
     const quoted = found[2];
     if (!parameters.has(name)) parameters.set(name, quoted === undefined ? found[3] ?? "" : quoted.replace(/\\(.)/gu, "$1"));
   }
-  const extended = extendedValue(parameters.get("filename*") ?? "");
+  const written = parameters.get("filename*");
+  const extended = written === undefined ? "" : extendedValue(written, url);
   return extended === "" ? parameters.get("filename") ?? "" : extended;
 }
 
-function extendedValue(value: string): string {
-  const parts = value.split("'");
-  if (parts.length !== 3 || parts[0]?.toLowerCase() !== "utf-8") return "";
+function extendedValue(value: string, url: URL): string {
+  const [encoding, language, encoded, ...past] = value.split("'");
+  if (encoding?.toLowerCase() !== "utf-8" || language === undefined || encoded === undefined || past.length > 0) throw new Error(noName(url, extendedWithNoName));
   try {
-    return decodeURIComponent(parts[2] ?? "");
-  } catch {
-    return "";
+    return decodeURIComponent(encoded);
+  } catch (error) {
+    throw new Error(noName(url, extendedWithNoName), { cause: error });
   }
 }
 
-function decodedSegment(segment: string): string {
+function decodedSegment(segment: string, url: URL): string {
   try {
     return decodeURIComponent(segment);
-  } catch {
-    return segment;
+  } catch (error) {
+    throw new Error(noName(url, "its Content-Disposition names none, and its path's last segment does not decode"), { cause: error });
   }
+}
+
+function noName(url: URL, why: string): string {
+  return "The file that '" + url.pathname + "' answered has no name: " + why + ".";
 }
 
 function saveAs(file: Blob, name: string): void {

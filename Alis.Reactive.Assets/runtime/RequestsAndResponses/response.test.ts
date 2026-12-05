@@ -209,6 +209,26 @@ describe("when one Attempt reaches fetch, D10 chooses and decodes its answer", (
       "The file that '/Residents/' answered has no name: its Content-Disposition names none, and its path ends with no segment.",
     );
   });
+
+  test.each(["UTF-8''R%E9sum%E9.pdf", "ISO-8859-1''R%E9sum%E9.pdf", "R%C3%A9sum%C3%A9.pdf"])("FileWhoseExtendedNameDoesNotDecode: filename* %s stops the request, where the name in UTF-8 names it", async extended => {
+    fetches(new Response("Ada Hart", { headers: { "Content-Type": "application/pdf", "Content-Disposition": "attachment; filename=\"Resume.pdf\"; filename*=" + extended } }));
+    await expect(attempt(prepared(), routes("file"), signal(), pageUrl, untraced)).rejects.toThrow(
+      "The file that '/Residents' answered has no name: its filename* holds no name RFC 8187 encodes in UTF-8.",
+    );
+    fetches(new Response("Ada Hart", { headers: { "Content-Type": "application/pdf", "Content-Disposition": "attachment; filename=\"Resume.pdf\"; filename*=UTF-8''R%C3%A9sum%C3%A9.pdf" } }));
+    const { reply } = await attempt(prepared(), routes("file"), signal(), pageUrl, untraced);
+    expect(reply.body).toStrictEqual({ kind: "file", value: { name: "Résumé.pdf", size: 8, type: "application/pdf" } });
+  });
+
+  test("FileWhosePathDoesNotDecode: a response that names no file from a path whose last segment does not decode stops the request, where a segment that decodes names it", async () => {
+    fetches(new Response("Name,Ward\n", { headers: { "Content-Type": "text/csv" } }));
+    await expect(attempt(prepared({ ...get, url: { parts: [{ kind: "text", text: "/Residents/Exports/census%E9.csv" }], query: "" } }), routes("file"), signal(), pageUrl, untraced)).rejects.toThrow(
+      "The file that '/Residents/Exports/census%E9.csv' answered has no name: its Content-Disposition names none, and its path's last segment does not decode.",
+    );
+    fetches(new Response("Name,Ward\n", { headers: { "Content-Type": "text/csv" } }));
+    const { reply } = await attempt(prepared({ ...get, url: { parts: [{ kind: "text", text: "/Residents/Exports/census%20North.csv" }], query: "" } }), routes("file"), signal(), pageUrl, untraced);
+    expect(reply.body).toStrictEqual({ kind: "file", value: { name: "census North.csv", size: 10, type: "text/csv" } });
+  });
 });
 
 describe("when response metadata comes from the server boundary", () => {
@@ -216,6 +236,15 @@ describe("when response metadata comes from the server boundary", () => {
     fetches(new Response("{}", { status: 409, headers: { "Content-Type": "application/json", "X-Responded-JSON": header } }));
     const { reply } = await attempt(prepared({ ...get, respondedJson: true }), routes(), signal(), pageUrl, untraced);
     expect([reply.status, reply.outcome]).toStrictEqual([409, "status"]);
+  });
+
+  test.each(["not JSON", '{}', '{"status":"401"}', '{"status":700}'])("UnreadableRespondedJson: %s logs one error naming the request, where Katana's own header logs none", async header => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    fetches(new Response("{}", { status: 409, headers: { "Content-Type": "application/json", "X-Responded-JSON": header } }));
+    await attempt(prepared({ ...get, respondedJson: true }), routes(), signal(), pageUrl, untraced);
+    fetches(new Response("{}", { headers: { "Content-Type": "application/json", "X-Responded-JSON": '{"status":401}' } }));
+    await attempt(prepared({ ...get, respondedJson: true }), routes(), signal(), pageUrl, untraced);
+    expect(logged.mock.calls).toStrictEqual([["Request 'GET /Residents' answered an X-Responded-JSON header that holds no HTTP status from 100 to 599, so its own status 409 stands."]]);
   });
 
   test("AbsentRespondedJson: net48 keeps the HTTP status when Katana writes no override", async () => {

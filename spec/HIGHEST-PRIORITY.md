@@ -198,9 +198,11 @@ whether it fails silently.
 | `fusion-smart-paste-button.ts:51-54` | A failed AI request fills nothing and logs nothing |
 | `response.ts:127-131` | An unreadable `X-Responded-JSON` header falls back to the status, where `Alis.Reactive.Assets/CLAUDE.md:8-11` requires a loud failure for JSON the framework did not write |
 | `response.ts:238-242`, `:245-250` | A file name that fails to decode becomes "" or the raw text |
-| `forms.ts:190` | A failure whose input is not found is named "" |
-| `fusion-confirm.ts:67` | A null message shows an empty dialog, where `native-toast.ts:34-38` throws |
 | `BrowserRules.cs:109-114` | Finding 4's mechanism |
+
+Two rows left this table on 2026-12-05, each read at its D line: `forms.ts:190` shows a failure no sent input
+carries in the summary place (D16.13), and `fusion-confirm.ts:67` shows nothing for a message that reads nothing (D4.5,
+`spec/FusionAppLevelObjects/module.md` Q4); `native-toast.ts` throws only for a value that is not text.
 
 - Scope: diagnosing hub, AI, download and validation failures.
 - Fix: throw or log each. Half a unit.
