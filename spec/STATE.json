@@ -1687,7 +1687,7 @@
         "unrefused": 0
       },
       "detail": "276 refused plants caught and 89 accepted plants kept green; 39 of 39 checks proven both ways",
-      "digest": "6faf7ecb33bd2f7b5710f4495b0a0b8b1a5c96af9eeb9c0a4e3c4b2588643276",
+      "digest": "9a84092d12a9d43faed7af376adf51502d612a2a78eb3d689f3f3b16bae43f4e",
       "pass": true
     },
     "probes": {
@@ -4755,7 +4755,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "d7178f8090d500f8836c5cfeeab35f1bf2b91b24",
+  "read_at_head": "f1da13bfdd03dbaad7a7465717ee0fcd4b218e81",
   "step": {
     "failing": [],
     "name": "End of session",
