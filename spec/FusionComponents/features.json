@@ -23074,7 +23074,7 @@
     },
     {
      "line": "proposed",
-     "text": "A response whose status is outside 200 to 299, or a request the network refuses, hands EJ2 no text, so no field changes and no error page is read as an answer; both lines hand EJ2 the text of any status. An empty AiAssistEndpoint is refused where the view renders (M21.X805), since a button that asks no endpoint fills nothing.",
+     "text": "A response whose status is outside 200 to 299, or a request the network refuses, hands EJ2 no text, so no field changes and no error page is read as an answer, and writes one console error that names the button, the endpoint and the status or the network's message, so the developer reads why nothing filled (M21.X42003); both lines hand EJ2 the text of any status. An empty AiAssistEndpoint is refused where the view renders (M21.X805), since a button that asks no endpoint fills nothing.",
      "doors": [
       "M21.N42"
      ]
@@ -23160,7 +23160,7 @@
    "meanings": [
     {
      "id": "M21.D801",
-     "meaning": "A Smart Paste's AI boundary is a POST the framework's component code sends and one text it receives. It sends EJ2's ChatOptions (@syncfusion/ej2-buttons/src/smart-paste-button/smart-paste-button.d.ts:4-15), built by EJ2 from the form's fields and the clipboard's text (@syncfusion/ej2-buttons/src/smart-paste-button/smart-paste-button.js:112-123), as the request's JSON body, with Content-Type application/json and the page's antiforgery request token in the header RequestVerificationToken when the endpoint is on the page's origin (D9.22). It receives the response's whole text, awaited once the body has arrived, when the status is 200 to 299, and hands EJ2 an empty text otherwise, which EJ2 reads as no answer (@syncfusion/ej2-buttons/src/smart-paste-button/smart-paste-button.js:128); EJ2 alone parses the text into fields (@syncfusion/ej2-buttons/src/smart-paste-button/smart-paste-button.js:161). The endpoint is the app's own and calls the model the app chose; nothing streams in 1.0 (an owner decision), and no plan step runs inside the answer, since an answer the vendor awaits is no expression D17.12 takes."
+     "meaning": "A Smart Paste's AI boundary is a POST the framework's component code sends and one text it receives. It sends EJ2's ChatOptions (@syncfusion/ej2-buttons/src/smart-paste-button/smart-paste-button.d.ts:4-15), built by EJ2 from the form's fields and the clipboard's text (@syncfusion/ej2-buttons/src/smart-paste-button/smart-paste-button.js:112-123), as the request's JSON body, with Content-Type application/json and the page's antiforgery request token in the header RequestVerificationToken when the endpoint is on the page's origin (D9.22). It receives the response's whole text, awaited once the body has arrived, when the status is 200 to 299, and hands EJ2 an empty text otherwise, which EJ2 reads as no answer (@syncfusion/ej2-buttons/src/smart-paste-button/smart-paste-button.js:128). Such a failed answer writes one console error that names the button's id, the endpoint and the status, \"The smart paste button 'intake-paste' fills no field: '/intake/smart-paste' answered 503.\", or, where the network refuses the request or cuts its body, the failure's message after \"did not answer: \" in its place (M21.X42003), so the developer reads why no field filled; a request the page's unmount aborts writes nothing, since its button is gone (the lead, 2026-12-05). EJ2 alone parses the text into fields (@syncfusion/ej2-buttons/src/smart-paste-button/smart-paste-button.js:161). The endpoint is the app's own and calls the model the app chose; nothing streams in 1.0 (an owner decision), and no plan step runs inside the answer, since an answer the vendor awaits is no expression D17.12 takes."
     }
    ],
    "oracle": "Syncfusion EJ2 33.1.47's SmartPasteButton as its TypeScript declares it (@syncfusion/ej2-buttons/src/smart-paste-button/smart-paste-button.d.ts, ChatOptions there, and the Button it extends (@syncfusion/ej2-buttons/src/button/button.d.ts)), as its source builds ChatOptions, asks aiAssistHandler and fills the form from the text it answers (@syncfusion/ej2-buttons/src/smart-paste-button/smart-paste-button.js); and the antiforgery of D9.22, each JavaScript name read there by hand, scratchpad m21/tools/dts.py's flags taken as leads; and the browser, by the facts named and the promises where a defect has them.",
@@ -23198,6 +23198,11 @@
      "id": "M21.X42002",
      "rung": "behavior",
      "defect": "Review mode keeps ordinary momentary button behavior, or acknowledging the review leaves the active marker on the completed referral."
+    },
+    {
+     "id": "M21.X42003",
+     "rung": "behavior",
+     "defect": "The component code hands EJ2 no text when the answer's status is outside 200 to 299 or the network refuses the request, and writes nothing (Alis.Reactive.Fusion/FusionComponents/FusionSmartPasteButton/fusion-smart-paste-button.ts:51-54 at dbddad62b), so a paste whose endpoint failed fills no field and looks the same as a referral that names nobody, and the developer reads no cause. The component code writes one console error that names the button, the endpoint and the status or the network failure's message (M21.D801)."
     }
    ],
    "promises": [
@@ -23248,6 +23253,14 @@
      "outcome": "Pasting marks the assisted button for review and fills the given name with Rose.",
      "opposite": "Acknowledging the review clears the mark, preserves Rose and returns focus to the paste button. The next paste marks the entry again.",
      "defect": "Review mode keeps ordinary momentary button behavior, or acknowledging the review leaves the active marker on the completed referral."
+    },
+    {
+     "for": "M21.X42003",
+     "page": "The resident referral intake, whose Smart Paste button intake-paste asks /intake/smart-paste, an endpoint the world seeds to answer 503.",
+     "gesture": "Copy the referral note and click Smart Paste; the request is held at the answer until the button shows it waits, then released.",
+     "outcome": "Once the button is enabled again, the given name is empty and the console holds the browser's line for the failed load, \"Failed to load resource: the server responded with a status of 503 (Service Unavailable)\", then \"The smart paste button 'intake-paste' fills no field: '/intake/smart-paste' answered 503.\"",
+     "opposite": "With the endpoint answering, the same paste fills the given name with Rose and the console holds no error.",
+     "defect": "The component code hands EJ2 no text and writes nothing, so the console holds the browser's line alone and the developer reads no cause for the empty given name."
     }
    ],
    "verdicts": [

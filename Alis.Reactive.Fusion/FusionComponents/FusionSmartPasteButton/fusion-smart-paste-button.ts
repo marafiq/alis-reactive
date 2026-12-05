@@ -39,7 +39,15 @@ function startOf(button: HTMLButtonElement): SmartPasteStart {
   };
 }
 
-async function answer(start: SmartPasteStart, settings: ChatOptions, signal: AbortSignal): Promise<string | undefined> {
+function messageOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function unanswered(button: HTMLButtonElement, start: SmartPasteStart, failure: string): string {
+  return "The smart paste button '" + button.id + "' fills no field: '" + start.aiAssistEndpoint + "' " + failure;
+}
+
+async function answer(button: HTMLButtonElement, start: SmartPasteStart, settings: ChatOptions, signal: AbortSignal): Promise<string> {
   try {
     const response = await fetch(start.aiAssistEndpoint, {
       method: "POST",
@@ -48,10 +56,12 @@ async function answer(start: SmartPasteStart, settings: ChatOptions, signal: Abo
       body: JSON.stringify(settings),
       signal,
     });
-    return response.ok ? await response.text() : undefined;
-  } catch {
-    return undefined;
+    if (response.ok) return await response.text();
+    console.error(unanswered(button, start, "answered " + String(response.status) + "."));
+  } catch (error) {
+    if (!signal.aborted) console.error(unanswered(button, start, "did not answer: " + messageOf(error)));
   }
+  return "";
 }
 
 function mountButton(button: HTMLButtonElement): void {
@@ -61,7 +71,7 @@ function mountButton(button: HTMLButtonElement): void {
   const instance = new SmartPaste({
     content: start.content,
     isPrimary: start.isPrimary,
-    aiAssistHandler: (settings: ChatOptions) => answer(start, settings, lifetime.signal),
+    aiAssistHandler: (settings: ChatOptions) => answer(button, start, settings, lifetime.signal),
   });
   instance.appendTo(button);
   document.addEventListener("alis:unmount", (event) => {

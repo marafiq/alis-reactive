@@ -943,7 +943,8 @@ features they give.
   (`Alis.Reactive.Assets/components/fusion/smart-paste-button.ts:18` at 65fdf118d), main builds the button in a script
   that waits for DOMContentLoaded, and both read the text of any status as an answer. The rewrite sends EJ2's
   ChatOptions as JSON with the page's request token in the header `RequestVerificationToken`, hands EJ2 the whole text
-  of a 200 to 299 response and nothing otherwise, never a stream, and builds the button when it mounts.
+  of a 200 to 299 response and empty text otherwise, never a stream, logging one console error that names the button,
+  its endpoint and the status or the network failure (M21.X42003), and builds the button when it mounts.
 - An AI Assist view answers from the app's endpoint, whole (M21.D901, M21.X901). Main's methods take literals alone, so
   no response body reaches the view, and its `CancelRequest` writes a cancel EJ2 never reads
   (`@syncfusion/ej2-interactive-chat/src/ai-assistview/ai-assistview.js:1354`), which leaves a declined prompt waiting

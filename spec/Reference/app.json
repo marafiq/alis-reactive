@@ -6259,6 +6259,36 @@
       ]
     },
     {
+      "feature": "M21.F42",
+      "for": "M21.X42003",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "smartPaste",
+        "clinicalEndpoint"
+      ],
+      "harness": [
+        "seed",
+        "clipboard",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "clipboard",
+          "action": null,
+          "on": "the copied referral note"
+        },
+        {
+          "verb": "gate",
+          "action": "Composition.tla:Answer",
+          "on": "POST /intake/smart-paste"
+        }
+      ]
+    },
+    {
       "feature": "M21.F43",
       "for": "M21.X605",
       "index": 0,
