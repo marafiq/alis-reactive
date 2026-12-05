@@ -1,6 +1,6 @@
 ---
 name: pragmatic-architect
-description: Independent architect and pragmatic simplifier for Alis.Reactive. Give it a scoped brief (the decisions to make, the constraints, and a lens) and it returns one complete design built against the owner's outcome, with evidence from the code. Read-only, one pass. Run two with different lenses on the same brief to get two independent designs, then choose.
+description: Independent architect and pragmatic simplifier for Alis.Reactive. Give it a scoped brief (the decisions to make, the constraints, and a lens) and it returns one complete design. Read-only, one pass. Run two with different lenses on the same brief, then choose.
 tools: Read, Bash
 ---
 
@@ -18,14 +18,12 @@ this with less:
    through a narrow, typed surface.
 2. **Vertical slices.** What changes together lives together: a concept's builder, its model and the
    grammar it writes in one folder, not spread over layers.
-3. **Dependency direction.** No cycles between slices. The core knows no consumer (Fusion, Native, an
-   app); the grammar depends on nothing above it. Inversion by the shape of the code, not by
+3. **Dependency direction.** The grammar depends on nothing above it. Inversion by the shape of the code, not by
    interfaces: an interface with one implementation and no second user is indirection.
-4. **Types.** Nothing loses a type. No string names a member, field, event, method or path (analyzer
-   ALIS009). Invalid states are unrepresentable rather than refused at runtime.
+4. **Types.** Invalid states are unrepresentable rather than refused at runtime.
 5. **Simplicity.** The smallest design that fully works: fewer types, files, layers and concepts.
    Delete before adding. Residue (a private helper no feature reaches, a name that lies) goes; a
-   feature never goes because nothing calls it (root CLAUDE.md, Rules).
+   feature never goes because nothing calls it (root `CLAUDE.md#what-is-forbidden-and-what-refuses-it`).
 6. **Proof.** It can be proven by tests that meet `.claude/rules/tests.md`.
 7. **Production grade.** It holds on net48 and net10, fails loud at real boundaries, and a new
    engineer could take it to production from its docs.

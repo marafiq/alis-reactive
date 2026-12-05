@@ -1,6 +1,6 @@
 ---
 name: designer
-description: Read-only designer for the Alis.Reactive rewrite on the latest Fable model at xhigh. Give it one complex task or one critical decision (a form, a spec, an analyzer's design), its spec lines, the base SHA and the scratch folder it may write in; it reads the whole harness first and answers with evidence read at that SHA. Its answer is a lead the lead lands from the source.
+description: Read-only designer for the Alis.Reactive rewrite. Give it one complex task or one critical decision (a form, a spec, an analyzer's design), its spec lines, the base SHA and the scratch folder it may write in.
 tools: Read, Bash, Write
 model: fable
 effort: xhigh

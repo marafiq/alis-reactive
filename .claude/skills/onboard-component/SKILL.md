@@ -1,16 +1,11 @@
 ---
 name: onboard-component
-description: Onboard or regenerate a Syncfusion EJ2 component in Alis.Reactive.Fusion with its slice script and the onboarding tool, and read what the tool refused. Use to onboard a Fusion component, regenerate every slice after an EJ2 upgrade, find why a member has no door, or mirror a plugin or app object by hand.
+description: Onboard or regenerate a Syncfusion EJ2 component in Alis.Reactive.Fusion with its slice script. Use to onboard a Fusion component, regenerate every slice after an EJ2 upgrade, find why a member has no door, or mirror a plugin or app object by hand.
 ---
 
 # Onboard a Fusion component
 
-Each Fusion slice is onboarded by its slice script, `<Slice>.onboard.ts` in its folder under
-`Alis.Reactive.Fusion/FusionComponents`, over one tool, `Alis.Reactive.Fusion/Onboarding`, whose own standard is
-`Alis.Reactive.Fusion/Onboarding/CLAUDE.md`. The script states the facts EJ2's types cannot. The tool probes EJ2 in
-Chromium, generates the declaration and its coverage from EJ2's types and the probe's record, enforces the analyzers
-on the slice, writes its public API lines, builds, and refuses the slice on any error. Nothing generated is edited by
-hand. EJ2's DataManager gets no door on any component (the owner, 2026-12-01).
+The script states the facts EJ2's types cannot. Nothing generated is edited by hand.
 
 ## How do you run it?
 
@@ -22,14 +17,11 @@ scripts/onboard-fresh.sh
 ```
 
 The first onboards one slice, the second every slice, and the third generates every slice from the records committed,
-without the probe. Each run ends on "N of 51 slices onboarded, M without a slice script, K refused" and exits 1 while K
-is above 0. A new Syncfusion version is pinned by `scripts/pin-syncfusion.mjs` and taken by `onboard-all.ts`: every
-slice regenerates and the app moves to its doors, with no previous version kept (the owner, 2026-12-02).
+without the probe. A new Syncfusion version is pinned by `scripts/pin-syncfusion.mjs` and taken by `onboard-all.ts`:
+every slice regenerates and the app moves to its doors, with no previous version kept (the owner, 2026-12-02).
 
-A run restores `Alis.Reactive.Fusion` from its lock before it probes or writes, so a fresh checkout needs the toolchain
-and the npm lock alone: it sources `scripts/toolchain-env.sh` and runs npm ci. The fourth command is the tool's proof: in a
-fresh checkout it runs `onboard-all.ts` twice and ends on its last line only when both print 51 of 51 and neither
-changes a file. The gate runs it for any change to the tool or to a slice script (the owner, 2026-12-04).
+The fourth command is the tool's proof: in a fresh checkout it runs `onboard-all.ts` twice and ends on its last line
+only when both print 51 of 51 and neither changes a file.
 
 ## What does a slice hold?
 
@@ -43,11 +35,9 @@ changes a file. The gate runs it for any change to the tool or to a slice script
 
 ## What does a slice script say?
 
-It default-exports a call of `slice(import.meta, {` with the facts, typed by `SliceFacts` of `Alis.Reactive.Fusion/Onboarding/facts.ts`,
-so tsc and a run refuse a key the tool lacks. `FusionRating.onboard.ts` is the smallest; `FusionDropDownList.onboard.ts`
-adds a generic value, `arguments`, `takesNull` and `unraisable`; `FusionGrid.onboard.ts` adds modules, `returns`,
-`literals`, `fixed` and gestures on pages of their own. A gesture takes the page and the probe: `probe.call` calls a
-public method of the component, `probe.box` reads an element's box, and `probe.seen` waits until EJ2 raised an event.
+`FusionRating.onboard.ts` is the smallest; `FusionDropDownList.onboard.ts` adds a generic value, `arguments`,
+`takesNull` and `unraisable`; `FusionGrid.onboard.ts` adds modules, `returns`, `literals`, `fixed` and gestures on
+pages of their own.
 An event a public method also raises is raised by that method in its gesture as well as by a person: EJ2 passes no
 browser event then, and a payload member the probe only saw filled is declared non-null. `FusionDatePicker.onboard.ts`
 opens, closes and navigates by mouse, by keyboard and by `probe.call` with show, hide and navigateTo.
@@ -83,9 +73,7 @@ gesture can raise it. A build error placed on the slice is a fact of the slice s
 ## How is it proved?
 
 A slice is proved by its primitives: the analyzers against EJ2's contract and the probe's record, the drift test and
-the tool's invariants, never by a page test of its own (the owner, 2026-12-02). The pages that use it keep passing:
-land on the Fusion path with ALIS_FUSION_TESTS set to its consuming fixtures, and a change to the tool takes the full
-run.
+the tool's invariants, never by a page test of its own (the owner, 2026-12-02).
 
 ## What about a plugin or an app object?
 

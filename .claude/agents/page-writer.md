@@ -1,6 +1,6 @@
 ---
 name: page-writer
-description: Writes conformance pages and their browser tests for the Alis.Reactive rewrite, one page a promise, from promises the spec already holds, in the worktree and on the branch its brief names. It reads the whole harness first, writes to the full bar and reads each new test red through the browser runner. Give it the base SHA, the promises, a landed page and test as the pattern, and the files that are its alone.
+description: Writes conformance pages and their browser tests for the Alis.Reactive rewrite, one page a promise, from promises the spec already holds. Give it the base SHA, the promises, a landed page and test as the pattern, and the files that are its alone.
 tools: Read, Bash, Write, Edit
 isolation: worktree
 ---
@@ -37,8 +37,6 @@ these whole, before anything else:
   the folder of its module under its screen, with a gesture and a literal outcome, and the opposite case beside it.
 - Before you write a type, a page address or an endpoint, `git grep -w` its name over the tracked tree, and choose
   another when it is taken.
-- A door a page needs that the core does not declare is a gap you report with its use case; never invent a member,
-  a syntax or a behavior so a page compiles.
 - Build the app and the tests, then read each new test red with `scripts/playwright.sh --test <constant>`, and read
   why it fails.
 
