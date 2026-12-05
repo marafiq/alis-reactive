@@ -1543,7 +1543,7 @@
     },
     "hedges": {
       "counts": {
-        "files": 157,
+        "files": 158,
         "hedges": 0
       },
       "detail": "no hedge word in the spec's prose",
@@ -1637,10 +1637,10 @@
         "modules": 26,
         "problems": 0,
         "slice_rows": 16,
-        "spec_entries": 43,
+        "spec_entries": 44,
         "tla": 17
       },
-      "detail": "each of the module table's 20 core modules is a folder of section 2.1's Alis.Reactive/ and in one of 16 SliceTree rows, each of its 26 modules a folder of section 2.1's projects and spec/<Module>/module.md; each of 17 TLA+ specs in section 2.6 sits at spec/<Owner>/ and TLC runs it; each of spec/'s 43 entries is a module folder or named by section 2.1's spec line",
+      "detail": "each of the module table's 20 core modules is a folder of section 2.1's Alis.Reactive/ and in one of 16 SliceTree rows, each of its 26 modules a folder of section 2.1's projects and spec/<Module>/module.md; each of 17 TLA+ specs in section 2.6 sits at spec/<Owner>/ and TLC runs it; each of spec/'s 44 entries is a module folder or named by section 2.1's spec line",
       "pass": true
     },
     "native_behaviors": {
@@ -1687,7 +1687,7 @@
         "unrefused": 0
       },
       "detail": "276 refused plants caught and 89 accepted plants kept green; 39 of 39 checks proven both ways",
-      "digest": "9963268c637a30db94de78b5af3c5115b3c07753b279741081dcc10438277286",
+      "digest": "15d7ed2caecad07399d9339e3631a423ae36f27cb6e401b9b48c6fdf2343ce83",
       "pass": true
     },
     "probes": {
@@ -4755,7 +4755,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "9fc950a1c0ca5f2015b69aa545c67813cc06300a",
+  "read_at_head": "9525c8c5b765aec998af46cf510675c4f1b741a3",
   "step": {
     "failing": [],
     "name": "End of session",
