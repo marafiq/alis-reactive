@@ -26,7 +26,7 @@ FusionUploader	dataBind	door	1 overload
 FusionUploader	destroy	door	1 overload
 FusionUploader	directoryUpload	door	Property<bool>
 FusionUploader	dropArea	door	Property<string?>
-FusionUploader	dropArea	door	LiveObject<HTEle>
+FusionUploader	dropArea	door	LiveObject<HTMLElement>
 FusionUploader	dropEffect	door	Property<FusionUploaderDropEffect>
 FusionUploader	ej2StatePersistenceVersion	skip	EJ2 base plumbing
 FusionUploader	element	door	LiveObject<HTMLInputElement>
@@ -93,11 +93,11 @@ BeforeUploadEventArgs	currentRequest	door	ReadOnly<IReadOnlyList<IReadOnlyDictio
 BeforeUploadEventArgs	customFormData	skip	the probe saw array
 BeforeUploadEventArgs	name	door	Property<string>
 ButtonsPropsModel	browse	door	Property<string>
-ButtonsPropsModel	browse	door	LiveObject<HTEle>
+ButtonsPropsModel	browse	door	LiveObject<HTMLElement>
 ButtonsPropsModel	clear	door	Property<string>
-ButtonsPropsModel	clear	door	LiveObject<HTEle>
+ButtonsPropsModel	clear	door	LiveObject<HTMLElement>
 ButtonsPropsModel	upload	door	Property<string>
-ButtonsPropsModel	upload	door	LiveObject<HTEle>
+ButtonsPropsModel	upload	door	LiveObject<HTMLElement>
 CancelEventArgs	cancel	door	Property<bool>
 CancelEventArgs	currentRequest	door	Property<IReadOnlyList<IReadOnlyDictionary<string, string>>>
 CancelEventArgs	customFormData	skip	untyped (any or Object), not observed by the probe
@@ -131,29 +131,29 @@ UploadingEventArgs	name	door	Property<string>
 ClearingEventArgs	cancel	door	Property<bool>
 ClearingEventArgs	filesData	door	LiveObjects<FileInfo>
 ClearingEventArgs	name	door	Property<string>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 HTMLInputElement	blur	door	1 overload
 HTMLInputElement	className	door	Property<string>
 HTMLInputElement	click	door	1 overload
@@ -183,7 +183,7 @@ FailureEventArgs	name	door	Property<string>
 FailureEventArgs	operation	door	Property<string>
 FailureEventArgs	response	door	LiveObject<FailureEventArgsResponse>
 FailureEventArgs	statusText	door	Property<string>
-FileListRenderingEventArgs	element	door	LiveObject<HTEle>
+FileListRenderingEventArgs	element	door	LiveObject<HTMLElement>
 FileListRenderingEventArgs	fileInfo	door	LiveObject<FileInfo>
 FileListRenderingEventArgs	index	door	Property<int>
 FileListRenderingEventArgs	isPreload	door	Property<bool>
@@ -194,7 +194,7 @@ FilesPropModel	type	door	Property<string>
 FileInfo	fileSource	door	Property<string>
 FileInfo	id	door	Property<string>
 FileInfo	input	door	LiveObject<HTMLInputElement>
-FileInfo	list	door	LiveObject<HTEle>
+FileInfo	list	door	LiveObject<HTMLElement>
 FileInfo	name	door	Property<string>
 FileInfo	rawFile	door	LiveObject<BrowserFile>
 FileInfo	size	door	Property<double>
@@ -262,7 +262,7 @@ RemovingEventArgs	event	door	LiveObject<PointerEvent>
 RemovingEventArgs	filesData	door	LiveObjects<FileInfo>
 RemovingEventArgs	postRawFile	door	Property<bool>
 RemovingEventArgs	name	door	Property<string>
-RenderingEventArgs	element	door	LiveObject<HTEle>
+RenderingEventArgs	element	door	LiveObject<HTMLElement>
 RenderingEventArgs	fileInfo	door	LiveObject<FileInfo>
 RenderingEventArgs	index	door	Property<int>
 RenderingEventArgs	isPreload	door	Property<bool>

@@ -6,7 +6,7 @@ FusionListBox	actionFailureTemplate	door	WriteOnly<string>
 FusionListBox	actionFailureTemplate as a function	skip	a template the probe never saw called
 FusionListBox	addEventListener	skip	EJ2 base plumbing
 FusionListBox	addItem	door	16 overloads
-FusionListBox	addItems	door	2 overloads
+FusionListBox	addItems	door	4 overloads
 FusionListBox	allowDragAndDrop	door	Property<bool>
 FusionListBox	allowFiltering	door	Property<bool>
 FusionListBox	allowServerDataBinding	skip	EJ2 base plumbing
@@ -26,7 +26,7 @@ FusionListBox	drag	door	Event<DragEventArgs>
 FusionListBox	dragStart	door	Event<DragEventArgs>
 FusionListBox	drop	door	Event<DragEventArgs>
 FusionListBox	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionListBox	element	door	LiveObject<HTEle>
+FusionListBox	element	door	LiveObject<HTMLElement>
 FusionListBox	enableItems	door	3 overloads
 FusionListBox	enablePersistence	door	Property<bool>
 FusionListBox	enableRtl	door	Property<bool>
@@ -78,7 +78,7 @@ FusionListBox	query	door	LiveObject<QueryObject>
 FusionListBox	refresh	door	1 overload
 FusionListBox	removeEventListener	skip	EJ2 base plumbing
 FusionListBox	removeItem	door	17 overloads
-FusionListBox	removeItems	door	3 overloads
+FusionListBox	removeItems	door	5 overloads
 FusionListBox	requiredModules	door	1 overload
 FusionListBox	root	skip	EJ2 base plumbing
 FusionListBox	scope	door	Property<string>
@@ -99,7 +99,6 @@ ActionBeginEventArgs	query	door	LiveObject<ActionBeginEventArgsQuery>
 ActionCompleteEventArgs	cancel	door	Property<bool>
 ActionCompleteEventArgs	name	door	Property<string>
 ActionCompleteEventArgs	result	door	Property<IReadOnlyList<TRow>>
-Obj	[index]	skip	not a C# identifier
 DropEventArgs	cancel	door	Property<bool>
 DropEventArgs	currentIndex	door	Property<int>
 DropEventArgs	droppedElement	door	LiveObject<ElementObject>
@@ -134,29 +133,29 @@ DragEventArgs	previousItem	skip	untyped (any or Object), not observed by the pro
 DragEventArgs	source	door	LiveObject<SourceDestinationModel>
 DragEventArgs	target	door	LiveObject<ElementObject>
 DragEventArgs	name	door	Property<string>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 FieldSettingsModel	disabled	door	Property<string?>
 FieldSettingsModel	groupBy	door	Property<string?>
 FieldSettingsModel	htmlAttributes	door	Property<string?>

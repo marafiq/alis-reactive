@@ -936,6 +936,46 @@ invariant("A class takes its EJ2 type's name in PascalCase, and its Mirrors keep
   );
 });
 
+invariant("A type EJ2 also names by an alias takes its declaration's name, a type only a file-local alias names is read as the anonymous type it is, and a type only an exported alias names takes the alias's.", () => {
+  const table = extracted(
+    [
+      "declare type HTEle = Header;",
+      "declare type obj = {",
+      "  [key: string]: object;",
+      "};",
+      "export declare type Caption = Label;",
+      "export interface Header {",
+      "  id: string;",
+      "}",
+      "export interface Label {",
+      "  text: string;",
+      "}",
+      "export declare type Offsets = {",
+      "  top: number;",
+      "};",
+      "export declare class Tab {",
+      "  readonly caption: Caption;",
+      "  readonly element: HTEle;",
+      "  readonly position: Offsets;",
+      "  addItems(items: obj[] | obj): void;",
+      "}",
+    ],
+    {},
+  );
+  const result = generate(parseTable(table), { slice: "FusionTab", root: { module: "api", name: "Tab" }, summary: "Tab.", generic: null });
+  assert.deepEqual(
+    [result.classes.map((entry) => [entry.name, entry.mirror]), lines(result).filter((line) => line.includes("AddItems"))],
+    [
+      [
+        ["Label", "Label"],
+        ["Header", "Header"],
+        ["Offsets", "Offsets"],
+      ],
+      ["public void AddItems<TRow>(Arg<TRow> items) => Method([items]);", "public void AddItems<TRow>(Arg<IReadOnlyList<TRow>> items) => Method([items]);"],
+    ],
+  );
+});
+
 invariant("A type EJ2 declares twice under one name in one module gets no mirror, and a member or a payload that holds it gets no door.", () => {
   const build =
     (twice: boolean) =>

@@ -86,7 +86,7 @@ FusionPivotView	drillThroughValue	skip	@hidden
 FusionPivotView	editCompleted	door	Event<EditCompletedEventArgs>
 FusionPivotView	editSettings	door	LiveObject<CellEditSettingsModel>
 FusionPivotView	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionPivotView	element	door	LiveObject<HTEle>
+FusionPivotView	element	door	LiveObject<HTMLElement>
 FusionPivotView	enableFieldSearching	door	Property<bool>
 FusionPivotView	enableHtmlSanitizer	door	Property<bool>
 FusionPivotView	enablePaging	door	Property<bool>
@@ -542,29 +542,29 @@ CellEditSettingsModel	allowInlineEditing	door	Property<bool>
 CellEditSettingsModel	mode	door	Property<FusionPivotViewEditMode>
 CellEditSettingsModel	showConfirmDialog	door	Property<bool>
 CellEditSettingsModel	showDeleteConfirmDialog	door	Property<bool>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 EnginePopulatedEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
 EnginePopulatedEventArgs	pivotFieldList	door	LiveObject<IFieldListOptions>
 EnginePopulatedEventArgs	pivotValues	door	LiveObjects<IAxisSet>
@@ -976,7 +976,7 @@ ISort	order	door	Property<FusionPivotViewSorting>
 GridObject	actionBegin	skip	its payload has no type and the probe saw none
 GridObject	actionComplete	skip	its payload has no type and the probe saw none
 GridObject	actionFailure	door	Event<FailureEventArgs>
-GridObject	adaptiveDlgTarget	door	LiveObject<HTEle>
+GridObject	adaptiveDlgTarget	door	LiveObject<HTMLElement>
 GridObject	adaptiveUIMode	door	Property<FusionPivotViewAdaptiveMode>
 GridObject	addEventListener	skip	parameter handler has no usable type
 GridObject	addListener	skip	@hidden
@@ -1120,7 +1120,7 @@ GridObject	editCell	door	1 overload
 GridObject	editModule	door	LiveObject<Edit>
 GridObject	editSettings	door	LiveObject<EditSettingsModel>
 GridObject	ej2StatePersistenceVersion	door	Property<string>
-GridObject	element	door	LiveObject<HTEle>
+GridObject	element	door	LiveObject<HTMLElement>
 GridObject	emptyRecordTemplate	door	WriteOnly<string>
 GridObject	emptyRecordTemplate as a function	skip	a template the probe never saw called
 GridObject	enableAdaptiveUI	door	Property<bool>
@@ -1580,29 +1580,6 @@ CellTemplateArgsCellInfo	showSubTotals	door	Property<bool>
 CellTemplateArgsCellInfo	type	door	Property<string>
 CellTemplateArgsCellInfo	value	door	Property<double>
 CellTemplateArgsCellInfo	valueSort	door	LiveObject<CellTemplateArgsCellInfoValueSort>
-HTMLElement	blur	door	1 overload
-HTMLElement	className	door	Property<string>
-HTMLElement	click	door	1 overload
-HTMLElement	clientHeight	door	ReadOnly<double>
-HTMLElement	clientWidth	door	ReadOnly<double>
-HTMLElement	focus	door	1 overload
-HTMLElement	getAttribute	door	1 overload
-HTMLElement	hasAttribute	door	1 overload
-HTMLElement	id	door	Property<string>
-HTMLElement	innerText	door	Property<string>
-HTMLElement	nodeName	door	ReadOnly<string>
-HTMLElement	nodeType	door	ReadOnly<double>
-HTMLElement	offsetHeight	door	ReadOnly<double>
-HTMLElement	offsetLeft	door	ReadOnly<double>
-HTMLElement	offsetTop	door	ReadOnly<double>
-HTMLElement	offsetWidth	door	ReadOnly<double>
-HTMLElement	scrollHeight	door	ReadOnly<double>
-HTMLElement	scrollLeft	door	Property<double>
-HTMLElement	scrollTop	door	Property<double>
-HTMLElement	scrollWidth	door	ReadOnly<double>
-HTMLElement	tagName	door	ReadOnly<string>
-HTMLElement	textContent	door	Property<string>
-HTMLElement	title	door	Property<string>
 SeriesModel	accessibility	door	LiveObject<SeriesAccessibilityModel>
 SeriesModel	addPoint	skip	parameter dataPoint has no usable type
 SeriesModel	animation	door	LiveObject<AnimationModel>
@@ -2162,12 +2139,12 @@ ColumnDragEventArgs	target	door	LiveObject<ElementObject>
 ColumnRenderEventArgs	columns	door	LiveObjects<PivotColumn>
 ColumnRenderEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
 ColumnRenderEventArgs	stackedColumns	door	LiveObjects<ColumnModel>
-MenuEventArgs	element	door	LiveObject<HTEle>
+MenuEventArgs	element	door	LiveObject<HTMLElement>
 MenuEventArgs	event	door	LiveObject<EventObject>
 MenuEventArgs	item	door	LiveObject<MenuItemModel>
 MenuEventArgs	name	door	Property<string>
 BeforeOpenCloseMenuEventArgs	cancel	door	Property<bool>
-BeforeOpenCloseMenuEventArgs	element	door	LiveObject<HTEle>
+BeforeOpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
 BeforeOpenCloseMenuEventArgs	event	door	LiveObject<EventObject>
 BeforeOpenCloseMenuEventArgs	isFocused	door	Property<bool>
 BeforeOpenCloseMenuEventArgs	items	door	LiveObjects<MenuItemModel>
@@ -2779,7 +2756,7 @@ ColumnDeselectEventArgs	isInteracted	door	Property<bool>
 ColumnDeselectEventArgs	target	door	LiveObject<ElementObject>
 ColumnMenuOpenEventArgs	cancel	door	Property<bool>
 ColumnMenuOpenEventArgs	column	door	LiveObject<Column>
-ColumnMenuOpenEventArgs	element	door	LiveObject<HTEle>
+ColumnMenuOpenEventArgs	element	door	LiveObject<HTMLElement>
 ColumnMenuOpenEventArgs	event	door	LiveObject<EventObject>
 ColumnMenuOpenEventArgs	isFocused	door	Property<bool>
 ColumnMenuOpenEventArgs	items	door	LiveObjects<MenuItemModel>
@@ -2811,10 +2788,10 @@ ColumnSelectingEventArgs	target	door	LiveObject<ElementObject>
 CommandClickEventArgs	cancel	door	Property<bool>
 CommandClickEventArgs	commandColumn	door	LiveObject<CommandModel>
 CommandClickEventArgs	rowData	door	Property<TRow>
-CommandClickEventArgs	target	door	LiveObject<HTEle>
+CommandClickEventArgs	target	door	LiveObject<HTMLElement>
 ContextMenuClickEventArgs	chartType	door	Property<FusionPivotViewChartType>
 ContextMenuClickEventArgs	column	door	LiveObject<Column>
-ContextMenuClickEventArgs	element	door	LiveObject<HTEle>
+ContextMenuClickEventArgs	element	door	LiveObject<HTMLElement>
 ContextMenuClickEventArgs	event	door	LiveObject<EventObject>
 ContextMenuClickEventArgs	gridInstance	skip	a live object of a type EJ2 marks @hidden
 ContextMenuClickEventArgs	item	door	LiveObject<MenuItemModel>
@@ -2823,7 +2800,7 @@ ContextMenuClickEventArgs	records	door	Property<IReadOnlyList<TRow>>
 ContextMenuClickEventArgs	rowInfo	door	LiveObject<RowInfo>
 ContextMenuOpenEventArgs	cancel	door	Property<bool>
 ContextMenuOpenEventArgs	column	door	LiveObject<Column>
-ContextMenuOpenEventArgs	element	door	LiveObject<HTEle>
+ContextMenuOpenEventArgs	element	door	LiveObject<HTMLElement>
 ContextMenuOpenEventArgs	event	door	LiveObject<EventObject>
 ContextMenuOpenEventArgs	isFocused	door	Property<bool>
 ContextMenuOpenEventArgs	items	door	LiveObjects<MenuItemModel>
@@ -3138,7 +3115,7 @@ KeyboardEvents	addEventListener	skip	parameter handler has no usable type
 KeyboardEvents	allowServerDataBinding	door	Property<bool>
 KeyboardEvents	dataBind	door	1 overload
 KeyboardEvents	destroy	door	1 overload
-KeyboardEvents	element	door	LiveObject<HTEle>
+KeyboardEvents	element	door	LiveObject<HTMLElement>
 KeyboardEvents	eventName	door	Property<string>
 KeyboardEvents	ignoreCollectionWatch	door	Property<bool>
 KeyboardEvents	isDestroyed	door	Property<bool>
@@ -3711,7 +3688,7 @@ ChartObject	dragStart	door	Event<IDataEditingEventArgs>
 ChartObject	duration	door	Property<double>
 ChartObject	eMAIndicatorModule	door	LiveObject<EmaIndicator>
 ChartObject	ej2StatePersistenceVersion	door	Property<string>
-ChartObject	element	door	LiveObject<HTEle>
+ChartObject	element	door	LiveObject<HTMLElement>
 ChartObject	enableAnimation	door	Property<bool>
 ChartObject	enableAutoIntervalOnBothAxis	door	Property<bool>
 ChartObject	enableCanvas	door	Property<bool>
@@ -4291,7 +4268,7 @@ Dialog	drag	skip	its payload has no type and the probe saw none
 Dialog	dragStart	skip	its payload has no type and the probe saw none
 Dialog	dragStop	skip	its payload has no type and the probe saw none
 Dialog	ej2StatePersistenceVersion	door	Property<string>
-Dialog	element	door	LiveObject<HTEle>
+Dialog	element	door	LiveObject<HTMLElement>
 Dialog	enableHtmlSanitizer	door	Property<bool>
 Dialog	enablePersistence	door	Property<bool>
 Dialog	enableResize	door	Property<bool>
@@ -4333,7 +4310,7 @@ Dialog	serverDataBind	door	1 overload
 Dialog	show	door	2 overloads
 Dialog	showCloseIcon	door	Property<bool>
 Dialog	target	door	Property<string?>
-Dialog	target	door	LiveObject<HTEle>
+Dialog	target	door	LiveObject<HTMLElement>
 Dialog	visible	door	Property<bool>
 Dialog	width	door	WriteOnly<double>
 Dialog	width	door	WriteOnly<string>
@@ -4515,7 +4492,7 @@ NavigationsToolbar	destroy	door	1 overload
 NavigationsToolbar	destroyed	door	Event<EventObject>
 NavigationsToolbar	disable	door	1 overload
 NavigationsToolbar	ej2StatePersistenceVersion	door	Property<string>
-NavigationsToolbar	element	door	LiveObject<HTEle>
+NavigationsToolbar	element	door	LiveObject<HTMLElement>
 NavigationsToolbar	enableCollision	door	Property<bool>
 NavigationsToolbar	enableHtmlSanitizer	door	Property<bool>
 NavigationsToolbar	enableItems	door	4 overloads
@@ -4623,7 +4600,7 @@ IAfterExportEventArgs	cancel	door	Property<bool>
 IAfterExportEventArgs	dataUrl	door	Property<string>
 IAfterExportEventArgs	name	door	Property<string>
 IAnnotationRenderEventArgs	cancel	door	Property<bool>
-IAnnotationRenderEventArgs	content	door	LiveObject<HTEle>
+IAnnotationRenderEventArgs	content	door	LiveObject<HTMLElement>
 IAnnotationRenderEventArgs	location	door	LiveObject<ChartLocation>
 IAnnotationRenderEventArgs	name	door	Property<string>
 ChartAnnotationSettingsModel	accessibility	door	LiveObject<AccessibilityModel>
@@ -4668,7 +4645,7 @@ IAxisRangeCalculatedEventArgs	interval	door	Property<double>
 IAxisRangeCalculatedEventArgs	maximum	door	Property<double>
 IAxisRangeCalculatedEventArgs	minimum	door	Property<double>
 IAxisRangeCalculatedEventArgs	name	door	Property<string>
-BarSeries	element	door	LiveObject<HTEle>
+BarSeries	element	door	LiveObject<HTMLElement>
 BarSeries	rect	door	LiveObject<Rect>
 BarSeries	renderPoint	skip	parameter sideBySideInfo has no usable type
 BarSeries	sideBySideInfo	skip	a type EJ2 declares twice under one name in one module, which the vendor contract cannot tell apart
@@ -4683,17 +4660,17 @@ IBeforeResizeEventArgs	name	door	Property<string>
 BollingerBands	GetStepLineDirection	door	2 overloads
 BollingerBands	appendPathElement	door	2 overloads
 BollingerBands	chart	door	LiveObject<ChartObject>
-BoxAndWhiskerSeries	element	door	LiveObject<HTEle>
+BoxAndWhiskerSeries	element	door	LiveObject<HTMLElement>
 BubbleSeries	renderPoint	skip	parameter visiblePoints has no usable type
 BubbleSeries	updateDirection	door	1 overload
-CandleSeries	element	door	LiveObject<HTEle>
+CandleSeries	element	door	LiveObject<HTMLElement>
 CandleSeries	renderPoint	skip	parameter sideBySideInfo has no usable type
 CandleSeries	sideBySideInfo	skip	a type EJ2 declares twice under one name in one module, which the vendor contract cannot tell apart
 CandleSeries	updateDirection	door	1 overload
 Category	calculateDateTimeNiceInterval	door	2 overloads
 Category	getActualRange	door	1 overload
 Category	updateActualRange	door	1 overload
-ColumnSeries	element	door	LiveObject<HTEle>
+ColumnSeries	element	door	LiveObject<HTMLElement>
 ColumnSeries	render	door	1 overload
 ColumnSeries	renderPoint	skip	parameter sideBySideInfo has no usable type
 ColumnSeries	sideBySideInfo	skip	a type EJ2 declares twice under one name in one module, which the vendor contract cannot tell apart
@@ -4782,15 +4759,15 @@ Highlight	selectionComplete	door	1 overload
 Highlight	selectionStyle	skip	holds other [string, string, string]
 Highlight	seriesIndex	door	Property<int>
 Highlight	toEquals	door	1 overload
-HiloOpenCloseSeries	element	door	LiveObject<HTEle>
+HiloOpenCloseSeries	element	door	LiveObject<HTMLElement>
 HiloOpenCloseSeries	renderPoint	skip	parameter sideBySideInfo has no usable type
 HiloOpenCloseSeries	sideBySideInfo	skip	a type EJ2 declares twice under one name in one module, which the vendor contract cannot tell apart
 HiloOpenCloseSeries	updateDirection	door	1 overload
-HiloSeries	element	door	LiveObject<HTEle>
+HiloSeries	element	door	LiveObject<HTMLElement>
 HiloSeries	renderPoint	skip	parameter sideBySideInfo has no usable type
 HiloSeries	sideBySideInfo	skip	a type EJ2 declares twice under one name in one module, which the vendor contract cannot tell apart
 HiloSeries	updateDirection	door	1 overload
-HistogramSeries	element	door	LiveObject<HTEle>
+HistogramSeries	element	door	LiveObject<HTMLElement>
 HistogramSeries	render	door	1 overload
 HistogramSeries	renderPoint	skip	parameter sideBySideInfo has no usable type
 HistogramSeries	sideBySideInfo	skip	a type EJ2 declares twice under one name in one module, which the vendor contract cannot tell apart
@@ -4878,7 +4855,7 @@ IMultiLevelLabelClickEventArgs	text	door	Property<string>
 IZoomingEventArgs	axisCollection	door	LiveObjects<IAxisData>
 IZoomingEventArgs	cancel	door	Property<bool>
 IZoomingEventArgs	name	door	Property<string>
-ParetoSeries	element	door	LiveObject<HTEle>
+ParetoSeries	element	door	LiveObject<HTMLElement>
 ParetoSeries	paretoAxes	door	LiveObjects<Axis>
 PolarSeries	GetStepLineDirection	door	2 overloads
 PolarSeries	appendPathElement	door	2 overloads
@@ -4906,7 +4883,7 @@ RangeColorSettingModel	colors	door	Property<IReadOnlyList<string>>
 RangeColorSettingModel	end	door	Property<double>
 RangeColorSettingModel	label	door	Property<string>
 RangeColorSettingModel	start	door	Property<double>
-RangeColumnSeries	element	door	LiveObject<HTEle>
+RangeColumnSeries	element	door	LiveObject<HTMLElement>
 RangeColumnSeries	renderPoint	skip	parameter sideBySideInfo has no usable type
 RangeColumnSeries	sideBySideInfo	skip	a type EJ2 declares twice under one name in one module, which the vendor contract cannot tell apart
 RangeColumnSeries	updateDirection	door	1 overload
@@ -5008,12 +4985,12 @@ StackLabelSettingsModel	visible	door	Property<bool>
 StackingAreaSeries	GetStepLineDirection	door	2 overloads
 StackingAreaSeries	appendPathElement	door	2 overloads
 StackingAreaSeries	chart	door	LiveObject<ChartObject>
-StackingBarSeries	element	door	LiveObject<HTEle>
+StackingBarSeries	element	door	LiveObject<HTMLElement>
 StackingBarSeries	render	door	1 overload
 StackingBarSeries	renderPoint	skip	parameter sideBySideInfo has no usable type
 StackingBarSeries	sideBySideInfo	skip	a type EJ2 declares twice under one name in one module, which the vendor contract cannot tell apart
 StackingBarSeries	updateDirection	door	1 overload
-StackingColumnSeries	element	door	LiveObject<HTEle>
+StackingColumnSeries	element	door	LiveObject<HTMLElement>
 StackingColumnSeries	render	door	1 overload
 StackingColumnSeries	renderPoint	skip	parameter sideBySideInfo has no usable type
 StackingColumnSeries	sideBySideInfo	skip	a type EJ2 declares twice under one name in one module, which the vendor contract cannot tell apart
@@ -5066,7 +5043,7 @@ TooltipObject	commonXvalues	door	Property<IReadOnlyList<double>>
 TooltipObject	control	skip	a union of object %40syncfusion%2Fej2-charts:AccumulationChart@1, object %40syncfusion%2Fej2-charts:Chart@1, object %40syncfusion%2Fej2-charts:Chart3D@1
 TooltipObject	createElement	door	1 overload
 TooltipObject	createTooltip	door	18 overloads
-TooltipObject	element	door	LiveObject<HTEle>
+TooltipObject	element	door	LiveObject<HTMLElement>
 TooltipObject	elementSize	door	LiveObject<Size>
 TooltipObject	fadeOut	skip	parameter data has no usable type
 TooltipObject	formattedText	door	Property<IReadOnlyList<string>>
@@ -5093,7 +5070,7 @@ TooltipObject	textElements	door	LiveObjects<ElementObject>
 TooltipObject	textStyle	door	LiveObject<FontModel>
 TooltipObject	toolTipInterval	door	Property<double>
 TooltipObject	updatePreviousPoint	skip	parameter extraPoints has no usable type
-WaterfallSeries	element	door	LiveObject<HTEle>
+WaterfallSeries	element	door	LiveObject<HTMLElement>
 Zoom	doPan	skip	parameter axes has no usable type
 ZoomSettingsModel	accessibility	door	LiveObject<AccessibilityModel>
 ZoomSettingsModel	enableAnimation	door	Property<bool>
@@ -5178,19 +5155,19 @@ AnimationSettingsModel	duration	door	Property<double>
 AnimationSettingsModel	effect	door	Property<FusionPivotViewDialogEffect>
 BeforeCloseEventArgs	cancel	door	Property<bool>
 BeforeCloseEventArgs	closedBy	door	Property<string>
-BeforeCloseEventArgs	container	door	LiveObject<HTEle>
+BeforeCloseEventArgs	container	door	LiveObject<HTMLElement>
 BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
 BeforeCloseEventArgs	event	door	LiveObject<EventObject>
 BeforeCloseEventArgs	isInteracted	door	Property<bool>
 BeforeCloseEventArgs	preventFocus	door	Property<bool>
 BeforeCloseEventArgs	target	door	Property<string>
-BeforeCloseEventArgs	target	door	LiveObject<HTEle>
+BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	cancel	door	Property<bool>
-BeforeOpenEventArgs	container	door	LiveObject<HTEle>
+BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
 BeforeOpenEventArgs	maxHeight	door	Property<string>
 BeforeOpenEventArgs	target	door	Property<string>
-BeforeOpenEventArgs	target	door	LiveObject<HTEle>
+BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
 BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
 BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
 BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
@@ -5235,7 +5212,7 @@ MenuItem	items	door	LiveObjects<MenuItemModel>
 MenuItem	separator	door	Property<bool>
 MenuItem	text	door	Property<string>
 MenuItem	url	door	Property<string>
-OpenCloseMenuEventArgs	element	door	LiveObject<HTEle>
+OpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
 OpenCloseMenuEventArgs	items	door	Property<IReadOnlyList<TRow>>
 OpenCloseMenuEventArgs	name	door	Property<string>
 OpenCloseMenuEventArgs	parentItem	door	LiveObject<MenuItemModel>
@@ -5278,7 +5255,7 @@ DialogModel	resizeStop	skip	its payload has no type and the probe saw none
 DialogModel	resizing	skip	its payload has no type and the probe saw none
 DialogModel	showCloseIcon	door	Property<bool>
 DialogModel	target	door	Property<string?>
-DialogModel	target	door	LiveObject<HTEle>
+DialogModel	target	door	LiveObject<HTMLElement>
 DialogModel	visible	door	Property<bool>
 DialogModel	width	door	WriteOnly<double>
 DialogModel	width	door	WriteOnly<string>
@@ -5290,9 +5267,9 @@ BeforeCreateArgs	enableCollision	door	Property<bool>
 BeforeCreateArgs	name	door	Property<string>
 BeforeCreateArgs	scrollStep	door	Property<double>
 KeyDownEventArgs	cancel	door	Property<bool>
-KeyDownEventArgs	currentItem	door	LiveObject<HTEle>
+KeyDownEventArgs	currentItem	door	LiveObject<HTMLElement>
 KeyDownEventArgs	name	door	Property<string>
-KeyDownEventArgs	nextItem	door	LiveObject<HTEle>
+KeyDownEventArgs	nextItem	door	LiveObject<HTMLElement>
 KeyDownEventArgs	originalEvent	door	LiveObject<KeyboardEventArgsObject>
 MultiLevelCategoriesModel	customAttributes	skip	untyped (any or Object), not observed by the probe
 MultiLevelCategoriesModel	end	door	WriteOnly<double>
@@ -5378,7 +5355,7 @@ AccumulationChart	dataBind	door	1 overload
 AccumulationChart	dataSource	door	Property<IReadOnlyList<TRow>>
 AccumulationChart	duration	door	Property<double>
 AccumulationChart	ej2StatePersistenceVersion	door	Property<string>
-AccumulationChart	element	door	LiveObject<HTEle>
+AccumulationChart	element	door	LiveObject<HTMLElement>
 AccumulationChart	enableAnimation	door	Property<bool>
 AccumulationChart	enableBorderOnMouseMove	door	Property<bool>
 AccumulationChart	enableExport	door	Property<bool>
@@ -5474,7 +5451,7 @@ Chart3D	description	door	Property<string?>
 Chart3D	destroy	door	1 overload
 Chart3D	duration	door	Property<double>
 Chart3D	ej2StatePersistenceVersion	door	Property<string>
-Chart3D	element	door	LiveObject<HTEle>
+Chart3D	element	door	LiveObject<HTMLElement>
 Chart3D	enableExport	door	Property<bool>
 Chart3D	enablePersistence	door	Property<bool>
 Chart3D	enableRotation	door	Property<bool>
@@ -5573,7 +5550,7 @@ CircularChart3D	dataBind	door	1 overload
 CircularChart3D	dataSource	door	Property<IReadOnlyList<TRow>>
 CircularChart3D	depth	door	Property<double>
 CircularChart3D	ej2StatePersistenceVersion	door	Property<string>
-CircularChart3D	element	door	LiveObject<HTEle>
+CircularChart3D	element	door	LiveObject<HTMLElement>
 CircularChart3D	enableAnimation	door	Property<bool>
 CircularChart3D	enableExport	door	Property<bool>
 CircularChart3D	enablePersistence	door	Property<bool>
@@ -5801,7 +5778,7 @@ SvgBaseTooltip	blazorTemplate	door	LiveObject<IBlazorTemplate>
 SvgBaseTooltip	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 SvgBaseTooltip	dataBind	door	1 overload
 SvgBaseTooltip	ej2StatePersistenceVersion	door	Property<string>
-SvgBaseTooltip	element	door	LiveObject<HTEle>
+SvgBaseTooltip	element	door	LiveObject<HTMLElement>
 SvgBaseTooltip	enablePersistence	door	Property<bool>
 SvgBaseTooltip	enableRtl	door	Property<bool>
 SvgBaseTooltip	fadeOuted	door	Property<bool>
@@ -5863,7 +5840,7 @@ AccumulationTooltip	commonXvalues	door	Property<IReadOnlyList<double>>
 AccumulationTooltip	control	skip	a union of object %40syncfusion%2Fej2-charts:AccumulationChart@1, object %40syncfusion%2Fej2-charts:Chart@1, object %40syncfusion%2Fej2-charts:Chart3D@1
 AccumulationTooltip	createElement	door	1 overload
 AccumulationTooltip	createTooltip	door	18 overloads
-AccumulationTooltip	element	door	LiveObject<HTEle>
+AccumulationTooltip	element	door	LiveObject<HTMLElement>
 AccumulationTooltip	elementSize	door	LiveObject<Size>
 AccumulationTooltip	fadeOut	skip	parameter data has no usable type
 AccumulationTooltip	formattedText	door	Property<IReadOnlyList<string>>
@@ -6260,7 +6237,7 @@ Tooltip3D	commonXvalues	door	Property<IReadOnlyList<double>>
 Tooltip3D	control	skip	a union of object %40syncfusion%2Fej2-charts:AccumulationChart@1, object %40syncfusion%2Fej2-charts:Chart@1, object %40syncfusion%2Fej2-charts:Chart3D@1
 Tooltip3D	createElement	door	1 overload
 Tooltip3D	createTooltip	door	18 overloads
-Tooltip3D	element	door	LiveObject<HTEle>
+Tooltip3D	element	door	LiveObject<HTMLElement>
 Tooltip3D	elementSize	door	LiveObject<Size>
 Tooltip3D	fadeOut	skip	parameter data has no usable type
 Tooltip3D	formattedText	door	Property<IReadOnlyList<string>>
@@ -6687,18 +6664,19 @@ CircularChart3DDataLabelFontModel	fontStyle	door	Property<string>
 CircularChart3DDataLabelFontModel	fontWeight	door	Property<string>
 CircularChart3DDataLabelFontModel	opacity	door	Property<double>
 CircularChart3DDataLabelFontModel	size	door	Property<string>
-FusionPivotView	element	door	ReadOnly<HTEle>
+FusionPivotView	element	door	ReadOnly<HTMLElement>
 BeforeExportEventArgs	workbook	door	ReadOnly<Workbook?>
 CellClickEventArgs	currentCell	door	ReadOnly<ElementObject>
 PivotCellSelectedEventArgs	currentCell	door	ReadOnly<ElementObject?>
 PivotCellSelectedEventArgs	currentTarget	door	ReadOnly<ElementObject?>
 PivotCellSelectedEventArgs	previousRowCell	door	ReadOnly<ElementObject?>
 PivotCellSelectedEventArgs	target	door	ReadOnly<ElementObject?>
+CellTemplateArgs	targetCell	door	ReadOnly<HTMLElement>
 DrillThroughEventArgs	currentTarget	door	ReadOnly<ElementObject>
 HyperCellClickEventArgs	currentCell	door	ReadOnly<ElementObject>
 ClickEventArgs	originalEvent	door	ReadOnly<EventObject>
-GridObject	adaptiveDlgTarget	door	ReadOnly<HTEle>
-GridObject	element	door	ReadOnly<HTEle>
+GridObject	adaptiveDlgTarget	door	ReadOnly<HTMLElement>
+GridObject	element	door	ReadOnly<HTMLElement>
 IAnimationCompleteEventArgs	series	door	ReadOnly<Series>
 IAxisLabelRenderEventArgs	axis	door	ReadOnly<Axis>
 IPrintEventArgs	htmlContent	door	ReadOnly<ElementObject>
@@ -6726,9 +6704,9 @@ CellSelectingEventArgs	currentCell	door	ReadOnly<ElementObject>
 CellSelectingEventArgs	previousRowCell	door	ReadOnly<ElementObject?>
 ColumnDragEventArgs	column	door	ReadOnly<Column?>
 ColumnDragEventArgs	target	door	ReadOnly<ElementObject?>
-MenuEventArgs	element	door	ReadOnly<HTEle>
+MenuEventArgs	element	door	ReadOnly<HTMLElement>
 MenuEventArgs	event	door	ReadOnly<EventObject?>
-BeforeOpenCloseMenuEventArgs	element	door	ReadOnly<HTEle>
+BeforeOpenCloseMenuEventArgs	element	door	ReadOnly<HTMLElement>
 BeforeOpenCloseMenuEventArgs	event	door	ReadOnly<EventObject>
 ExcelQueryCellInfoEventArgs	column	door	ReadOnly<Column>
 HeaderCellInfoEventArgs	node	door	ReadOnly<ElementObject?>
@@ -6761,7 +6739,7 @@ ColumnDeselectEventArgs	column	door	ReadOnly<Column?>
 ColumnDeselectEventArgs	headerCell	door	ReadOnly<ElementObject?>
 ColumnDeselectEventArgs	target	door	ReadOnly<ElementObject?>
 ColumnMenuOpenEventArgs	column	door	ReadOnly<Column?>
-ColumnMenuOpenEventArgs	element	door	ReadOnly<HTEle>
+ColumnMenuOpenEventArgs	element	door	ReadOnly<HTMLElement>
 ColumnMenuOpenEventArgs	event	door	ReadOnly<EventObject>
 ColumnSelectEventArgs	column	door	ReadOnly<Column?>
 ColumnSelectEventArgs	headerCell	door	ReadOnly<ElementObject?>
@@ -6769,12 +6747,12 @@ ColumnSelectEventArgs	target	door	ReadOnly<ElementObject?>
 ColumnSelectingEventArgs	column	door	ReadOnly<Column?>
 ColumnSelectingEventArgs	headerCell	door	ReadOnly<ElementObject?>
 ColumnSelectingEventArgs	target	door	ReadOnly<ElementObject?>
-CommandClickEventArgs	target	door	ReadOnly<HTEle?>
+CommandClickEventArgs	target	door	ReadOnly<HTMLElement?>
 ContextMenuClickEventArgs	column	door	ReadOnly<Column?>
-ContextMenuClickEventArgs	element	door	ReadOnly<HTEle>
+ContextMenuClickEventArgs	element	door	ReadOnly<HTMLElement>
 ContextMenuClickEventArgs	event	door	ReadOnly<EventObject?>
 ContextMenuOpenEventArgs	column	door	ReadOnly<Column?>
-ContextMenuOpenEventArgs	element	door	ReadOnly<HTEle>
+ContextMenuOpenEventArgs	element	door	ReadOnly<HTMLElement>
 ContextMenuOpenEventArgs	event	door	ReadOnly<EventObject>
 ContextMenu	row	door	ReadOnly<HTMLTableRowElement>
 DetailExpandCollapseArgs	detailRow	door	ReadOnly<ElementObject?>
@@ -6782,7 +6760,7 @@ DetailExpandCollapseArgs	parentRow	door	ReadOnly<ElementObject?>
 DetailDataBoundEventArgs	detailElement	door	ReadOnly<ElementObject?>
 KeyboardEventArgs	currentTarget	door	ReadOnly<EventTarget?>
 KeyboardEventArgs	target	door	ReadOnly<EventTarget?>
-KeyboardEvents	element	door	ReadOnly<HTEle>
+KeyboardEvents	element	door	ReadOnly<HTMLElement>
 LazyLoadArgs	captionRowElement	door	ReadOnly<HTMLTableRowElement?>
 RecordClickEventArgs	cell	door	ReadOnly<ElementObject?>
 RecordClickEventArgs	column	door	ReadOnly<Column?>
@@ -6802,20 +6780,20 @@ RowSelectingEventArgs	previousRow	door	ReadOnly<ElementObject?>
 RowSelectingEventArgs	row	door	ReadOnly<ElementObject?>
 RowSelectingEventArgs	target	door	ReadOnly<ElementObject?>
 MarkerSettingsModel	dataLabel	door	ReadOnly<DataLabelSettingsModel?>
-ChartObject	element	door	ReadOnly<HTEle>
+ChartObject	element	door	ReadOnly<HTMLElement>
 ChartObject	lastValueLabelElements	door	ReadOnly<ElementObject>
-Dialog	element	door	ReadOnly<HTEle>
-Dialog	target	door	ReadOnly<HTEle?>
+Dialog	element	door	ReadOnly<HTMLElement>
+Dialog	target	door	ReadOnly<HTMLElement?>
 RowInfo	cell	door	ReadOnly<ElementObject?>
 RowInfo	row	door	ReadOnly<ElementObject?>
 KeyboardEventArgsObject	currentTarget	door	ReadOnly<EventTarget?>
 KeyboardEventArgsObject	target	door	ReadOnly<EventTarget?>
-NavigationsToolbar	element	door	ReadOnly<HTEle>
+NavigationsToolbar	element	door	ReadOnly<HTMLElement>
 ScrollBar	axis	door	ReadOnly<Axis>
 ScrollBar	component	door	ReadOnly<ChartObject>
 ScrollBar	svgObject	door	ReadOnly<ElementObject>
 AccumulationDistributionIndicator	chart	door	ReadOnly<ChartObject>
-IAnnotationRenderEventArgs	content	door	ReadOnly<HTEle>
+IAnnotationRenderEventArgs	content	door	ReadOnly<HTMLElement>
 IAnnotationRenderEventArgs	location	door	ReadOnly<ChartLocation>
 AreaSeries	chart	door	ReadOnly<ChartObject>
 AtrIndicator	chart	door	ReadOnly<ChartObject>
@@ -6824,29 +6802,29 @@ IAxisLabelClickEventArgs	chart	door	ReadOnly<ChartObject>
 IAxisLabelClickEventArgs	location	door	ReadOnly<ChartLocation>
 IAxisMultiLabelRenderEventArgs	axis	door	ReadOnly<Axis>
 IAxisRangeCalculatedEventArgs	axis	door	ReadOnly<Axis>
-BarSeries	element	door	ReadOnly<HTEle>
+BarSeries	element	door	ReadOnly<HTMLElement>
 BarSeries	rect	door	ReadOnly<Rect>
 BollingerBands	chart	door	ReadOnly<ChartObject>
-BoxAndWhiskerSeries	element	door	ReadOnly<HTEle>
-CandleSeries	element	door	ReadOnly<HTEle>
-ColumnSeries	element	door	ReadOnly<HTEle>
+BoxAndWhiskerSeries	element	door	ReadOnly<HTMLElement>
+CandleSeries	element	door	ReadOnly<HTMLElement>
+ColumnSeries	element	door	ReadOnly<HTMLElement>
 IDataEditingEventArgs	point	door	ReadOnly<Points>
 IDataEditingEventArgs	series	door	ReadOnly<Series>
 EmaIndicator	chart	door	ReadOnly<ChartObject>
-HiloOpenCloseSeries	element	door	ReadOnly<HTEle>
-HiloSeries	element	door	ReadOnly<HTEle>
-HistogramSeries	element	door	ReadOnly<HTEle>
+HiloOpenCloseSeries	element	door	ReadOnly<HTMLElement>
+HiloSeries	element	door	ReadOnly<HTMLElement>
+HistogramSeries	element	door	ReadOnly<HTMLElement>
 LineSeries	chart	door	ReadOnly<ChartObject>
 MacdIndicator	chart	door	ReadOnly<ChartObject>
 MomentumIndicator	chart	door	ReadOnly<ChartObject>
 MultiColoredAreaSeries	chart	door	ReadOnly<ChartObject>
 MultiColoredLineSeries	chart	door	ReadOnly<ChartObject>
 IMultiLevelLabelClickEventArgs	axis	door	ReadOnly<Axis>
-ParetoSeries	element	door	ReadOnly<HTEle>
+ParetoSeries	element	door	ReadOnly<HTMLElement>
 PolarSeries	chart	door	ReadOnly<ChartObject>
 RadarSeries	chart	door	ReadOnly<ChartObject>
 RangeAreaSeries	chart	door	ReadOnly<ChartObject>
-RangeColumnSeries	element	door	ReadOnly<HTEle>
+RangeColumnSeries	element	door	ReadOnly<HTMLElement>
 RangeStepAreaSeries	chart	door	ReadOnly<ChartObject>
 RsiIndicator	chart	door	ReadOnly<ChartObject>
 SmaIndicator	chart	door	ReadOnly<ChartObject>
@@ -6855,31 +6833,31 @@ SplineAreaSeries	chart	door	ReadOnly<ChartObject>
 SplineRangeAreaSeries	chart	door	ReadOnly<ChartObject>
 SplineSeries	chart	door	ReadOnly<ChartObject>
 StackingAreaSeries	chart	door	ReadOnly<ChartObject>
-StackingBarSeries	element	door	ReadOnly<HTEle>
-StackingColumnSeries	element	door	ReadOnly<HTEle>
+StackingBarSeries	element	door	ReadOnly<HTMLElement>
+StackingColumnSeries	element	door	ReadOnly<HTMLElement>
 StackingLineSeries	chart	door	ReadOnly<ChartObject>
 StackingStepAreaSeries	chart	door	ReadOnly<ChartObject>
 StepAreaSeries	chart	door	ReadOnly<ChartObject>
 StepLineSeries	chart	door	ReadOnly<ChartObject>
 StochasticIndicator	chart	door	ReadOnly<ChartObject>
 TmaIndicator	chart	door	ReadOnly<ChartObject>
-TooltipObject	element	door	ReadOnly<HTEle>
+TooltipObject	element	door	ReadOnly<HTMLElement>
 TooltipObject	elementSize	door	ReadOnly<Size>
-WaterfallSeries	element	door	ReadOnly<HTEle>
-BeforeCloseEventArgs	container	door	ReadOnly<HTEle>
+WaterfallSeries	element	door	ReadOnly<HTMLElement>
+BeforeCloseEventArgs	container	door	ReadOnly<HTMLElement>
 BeforeCloseEventArgs	element	door	ReadOnly<ElementObject>
 BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
-BeforeCloseEventArgs	target	door	ReadOnly<HTEle?>
-BeforeOpenEventArgs	container	door	ReadOnly<HTEle>
+BeforeCloseEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforeOpenEventArgs	container	door	ReadOnly<HTMLElement>
 BeforeOpenEventArgs	element	door	ReadOnly<ElementObject>
-BeforeOpenEventArgs	target	door	ReadOnly<HTEle?>
-OpenCloseMenuEventArgs	element	door	ReadOnly<HTEle>
-DialogModel	target	door	ReadOnly<HTEle?>
-KeyDownEventArgs	currentItem	door	ReadOnly<HTEle?>
-KeyDownEventArgs	nextItem	door	ReadOnly<HTEle?>
-AccumulationChart	element	door	ReadOnly<HTEle>
-Chart3D	element	door	ReadOnly<HTEle>
-CircularChart3D	element	door	ReadOnly<HTEle>
+BeforeOpenEventArgs	target	door	ReadOnly<HTMLElement?>
+OpenCloseMenuEventArgs	element	door	ReadOnly<HTMLElement>
+DialogModel	target	door	ReadOnly<HTMLElement?>
+KeyDownEventArgs	currentItem	door	ReadOnly<HTMLElement?>
+KeyDownEventArgs	nextItem	door	ReadOnly<HTMLElement?>
+AccumulationChart	element	door	ReadOnly<HTMLElement>
+Chart3D	element	door	ReadOnly<HTMLElement>
+CircularChart3D	element	door	ReadOnly<HTMLElement>
 AccPoints	symbolLocation	door	ReadOnly<ChartLocation>
 PointData	point	door	ReadOnly<Points>
 PointData	series	door	ReadOnly<Series>
@@ -6888,10 +6866,10 @@ AccPointData	point	door	ReadOnly<AccPoints>
 AccPointData	series	door	ReadOnly<AccumulationSeries>
 Point3D	point	door	ReadOnly<Chart3DPoint>
 Point3D	series	door	ReadOnly<Chart3DSeries>
-SvgBaseTooltip	element	door	ReadOnly<HTEle>
+SvgBaseTooltip	element	door	ReadOnly<HTMLElement>
 AccumulationLegend	titleRect	door	ReadOnly<Rect>
 AccumulationTooltip	accumulation	door	ReadOnly<AccumulationChart>
-AccumulationTooltip	element	door	ReadOnly<HTEle>
+AccumulationTooltip	element	door	ReadOnly<HTMLElement>
 AccumulationTooltip	elementSize	door	ReadOnly<Size>
 IAccAnimationCompleteEventArgs	accumulation	door	ReadOnly<AccumulationChart>
 IAccAnimationCompleteEventArgs	chart	door	ReadOnly<AccumulationChart>
@@ -6924,7 +6902,7 @@ Chart3DSeriesModel	dataLabel	door	ReadOnly<Chart3DDataLabelSettingsModel?>
 Chart3DSeriesRenderEventArgs	series	door	ReadOnly<Chart3DSeries>
 Chart3DTextRenderEventArgs	point	door	ReadOnly<Chart3DPoint>
 Tooltip3D	chart3D	door	ReadOnly<Chart3D>
-Tooltip3D	element	door	ReadOnly<HTEle>
+Tooltip3D	element	door	ReadOnly<HTMLElement>
 Tooltip3D	elementSize	door	ReadOnly<Size>
 CircularChart3DPrintEventArgs	htmlContent	door	ReadOnly<ElementObject>
 CircularChart3DLegendClickEventArgs	chart	door	ReadOnly<CircularChart3D>

@@ -22,7 +22,7 @@ FusionMultiColumnComboBox	dataSource	door	WriteOnly<FusionMultiColumnComboBoxDat
 FusionMultiColumnComboBox	destroy	door	1 overload
 FusionMultiColumnComboBox	disabled	door	Property<bool>
 FusionMultiColumnComboBox	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionMultiColumnComboBox	element	door	LiveObject<HTEle>
+FusionMultiColumnComboBox	element	door	LiveObject<HTMLElement>
 FusionMultiColumnComboBox	enablePersistence	door	Property<bool>
 FusionMultiColumnComboBox	enableRtl	door	Property<bool>
 FusionMultiColumnComboBox	enableVirtualization	door	Property<bool>
@@ -93,9 +93,9 @@ ChangeEventArgs	event	door	LiveObject<EventObject>
 ChangeEventArgs	isInteracted	door	Property<bool>
 ChangeEventArgs	item	door	Property<TRow>
 ChangeEventArgs	itemData	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
-ChangeEventArgs	itemElement	door	LiveObject<HTEle>
+ChangeEventArgs	itemElement	door	LiveObject<HTMLElement>
 ChangeEventArgs	previousItemData	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
-ChangeEventArgs	previousItemElement	door	LiveObject<HTEle>
+ChangeEventArgs	previousItemElement	door	LiveObject<HTMLElement>
 ChangeEventArgs	value	door	Property<TValue>
 ChangeEventArgs	name	door	Property<string>
 PopupEventArgs	animation	door	LiveObject<AnimationModel>
@@ -115,29 +115,29 @@ ColumnModel	template as a function	skip	a template the probe never saw called
 ColumnModel	textAlign	door	Property<FusionMultiColumnComboBoxTextAlign>
 ColumnModel	width	door	WriteOnly<double>
 ColumnModel	width	door	WriteOnly<string>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 FieldSettingsModel	groupBy	door	Property<string?>
 FieldSettingsModel	text	door	Property<string?>
 FieldSettingsModel	value	door	Property<string?>
@@ -290,7 +290,7 @@ SelectEventArgs	event	door	LiveObject<EventObject>
 SelectEventArgs	isInteracted	door	Property<bool>
 SelectEventArgs	item	door	Property<TRow>
 SelectEventArgs	itemData	door	Property<TRow>
-SelectEventArgs	itemElement	door	LiveObject<HTEle>
+SelectEventArgs	itemElement	door	LiveObject<HTMLElement>
 SelectEventArgs	name	door	Property<string>
 AnimationModel	begin	door	Event<AnimationOptions>
 AnimationModel	delay	door	Property<double>
@@ -307,12 +307,12 @@ Popup	appendTo	door	3 overloads
 Popup	close	skip	its payload has no type and the probe saw none
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
-Popup	content	door	LiveObject<HTEle>
+Popup	content	door	LiveObject<HTMLElement>
 Popup	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Popup	dataBind	door	1 overload
 Popup	destroy	door	1 overload
 Popup	ej2StatePersistenceVersion	door	Property<string>
-Popup	element	door	LiveObject<HTEle>
+Popup	element	door	LiveObject<HTMLElement>
 Popup	enablePersistence	door	Property<bool>
 Popup	enableRtl	door	Property<bool>
 Popup	getRootElement	door	1 overload
@@ -336,7 +336,7 @@ Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
 Popup	refreshPosition	door	3 overloads
 Popup	relateTo	door	Property<string>
-Popup	relateTo	door	LiveObject<HTEle>
+Popup	relateTo	door	LiveObject<HTMLElement>
 Popup	removeEventListener	skip	parameter handler has no usable type
 Popup	resolveCollision	door	1 overload
 Popup	root	skip	untyped (any or Object), not observed by the probe
@@ -346,7 +346,7 @@ Popup	showAnimation	door	LiveObject<AnimationModel>
 Popup	targetExitViewport	skip	its payload has no type and the probe saw none
 Popup	targetType	door	Property<FusionMultiColumnComboBoxTargetType>
 Popup	unwireScrollEvents	door	1 overload
-Popup	viewPortElement	door	LiveObject<HTEle>
+Popup	viewPortElement	door	LiveObject<HTMLElement>
 Popup	width	door	WriteOnly<double>
 Popup	width	door	WriteOnly<string>
 Popup	wireScrollEvents	door	1 overload
@@ -377,7 +377,7 @@ Predicate	value	skip	@hidden
 AnimationOptions	begin	door	Event<AnimationOptions>
 AnimationOptions	delay	door	Property<double>
 AnimationOptions	duration	door	Property<double>
-AnimationOptions	element	door	LiveObject<HTEle>
+AnimationOptions	element	door	LiveObject<HTMLElement>
 AnimationOptions	end	door	Event<AnimationOptions>
 AnimationOptions	fail	door	Event<AnimationOptions>
 AnimationOptions	name	door	Property<FusionMultiColumnComboBoxEffect>
@@ -390,19 +390,19 @@ PositionDataModel	X	door	WriteOnly<double>
 PositionDataModel	X	door	WriteOnly<string>
 PositionDataModel	Y	door	WriteOnly<double>
 PositionDataModel	Y	door	WriteOnly<string>
-FusionMultiColumnComboBox	element	door	ReadOnly<HTEle>
+FusionMultiColumnComboBox	element	door	ReadOnly<HTMLElement>
 FusionMultiColumnComboBox	query	door	ReadOnly<QueryObject?>
 ChangeEventArgs	event	door	ReadOnly<EventObject>
-ChangeEventArgs	itemElement	door	ReadOnly<HTEle>
-ChangeEventArgs	previousItemElement	door	ReadOnly<HTEle>
+ChangeEventArgs	itemElement	door	ReadOnly<HTMLElement>
+ChangeEventArgs	previousItemElement	door	ReadOnly<HTMLElement>
 PopupEventArgs	animation	door	ReadOnly<AnimationModel?>
 PopupEventArgs	event	door	ReadOnly<EventObject?>
 SelectEventArgs	event	door	ReadOnly<EventObject>
-SelectEventArgs	itemElement	door	ReadOnly<HTEle>
-Popup	content	door	ReadOnly<HTEle?>
-Popup	element	door	ReadOnly<HTEle>
+SelectEventArgs	itemElement	door	ReadOnly<HTMLElement>
+Popup	content	door	ReadOnly<HTMLElement?>
+Popup	element	door	ReadOnly<HTMLElement>
 Popup	hideAnimation	door	ReadOnly<AnimationModel>
-Popup	relateTo	door	ReadOnly<HTEle>
+Popup	relateTo	door	ReadOnly<HTMLElement>
 Popup	showAnimation	door	ReadOnly<AnimationModel>
-Popup	viewPortElement	door	ReadOnly<HTEle?>
-AnimationOptions	element	door	ReadOnly<HTEle?>
+Popup	viewPortElement	door	ReadOnly<HTMLElement?>
+AnimationOptions	element	door	ReadOnly<HTMLElement?>

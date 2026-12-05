@@ -48,7 +48,7 @@ FusionKanban	dragAndDropModule	door	LiveObject<DragAndDrop>
 FusionKanban	dragStart	door	Event<DragEventArgs>
 FusionKanban	dragStop	door	Event<DragEventArgs>
 FusionKanban	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionKanban	element	door	LiveObject<HTEle>
+FusionKanban	element	door	LiveObject<HTMLElement>
 FusionKanban	enableHtmlSanitizer	door	Property<bool>
 FusionKanban	enablePersistence	door	Property<bool>
 FusionKanban	enableRtl	door	Property<bool>
@@ -119,7 +119,7 @@ ActionEventArgs	changedRecords	door	Property<IReadOnlyList<TRow>>
 ActionEventArgs	deletedRecords	skip	the probe saw array
 ActionEventArgs	name	door	Property<string>
 ActionEventArgs	requestType	door	Property<string>
-ActionEventArgs	target	door	LiveObject<HTEle>
+ActionEventArgs	target	door	LiveObject<HTMLElement>
 ActionEventArgs	cancelEdit	door	Method
 ActionEventArgs	endEdit	door	Method
 ActionEventArgs	index	door	Property<int>
@@ -176,7 +176,7 @@ CardSettingsModel	template as a function	skip	a template the probe never saw cal
 ColumnDragEventArgs	cancel	door	Property<bool>
 ColumnDragEventArgs	column	door	LiveObject<ColumnDragEventArgsColumn>
 ColumnDragEventArgs	dropIndex	door	Property<int>
-ColumnDragEventArgs	element	door	LiveObject<HTEle>
+ColumnDragEventArgs	element	door	LiveObject<HTMLElement>
 ColumnDragEventArgs	event	door	LiveObject<EventObject>
 ColumnDragEventArgs	fromIndex	door	Property<int>
 ColumnDragEventArgs	toIndex	door	Property<int>
@@ -244,8 +244,8 @@ DialogSettingsModel	template as a function	skip	a template the probe never saw c
 DragEventArgs	cancel	door	Property<bool>
 DragEventArgs	data	door	Property<IReadOnlyList<TRow>>
 DragEventArgs	dropIndex	door	Property<int>
-DragEventArgs	element	door	LiveObject<HTEle>
-DragEventArgs	element	door	LiveObjects<HTEle>
+DragEventArgs	element	door	LiveObject<HTMLElement>
+DragEventArgs	element	door	LiveObjects<HTMLElement>
 DragEventArgs	event	door	LiveObject<MouseEvent>
 DragEventArgs	name	door	Property<string>
 DragAndDrop	dragObj	door	LiveObject<DragArgs>
@@ -253,29 +253,29 @@ DragAndDrop	isDragging	door	Property<bool>
 DragAndDrop	removeEmptyTrElement	door	1 overload
 DragAndDrop	unWireDragEvents	door	1 overload
 DragAndDrop	wireDragEvents	door	1 overload
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 ElementObject	className	door	Property<string>
 ElementObject	clientHeight	door	ReadOnly<double>
 ElementObject	clientWidth	door	ReadOnly<double>
@@ -299,7 +299,7 @@ LayoutRender	destroy	door	1 overload
 LayoutRender	disableAttributeSelection	door	1 overload
 LayoutRender	frozenOrder	door	Property<double>
 LayoutRender	frozenRows	door	2 overloads
-LayoutRender	frozenSwimlaneRow	door	LiveObject<HTEle>
+LayoutRender	frozenSwimlaneRow	door	LiveObject<HTMLElement>
 LayoutRender	getColumnCards	door	2 overloads
 LayoutRender	getColumnData	door	4 overloads
 LayoutRender	getRows	door	1 overload
@@ -309,7 +309,7 @@ LayoutRender	hidePopup	door	1 overload
 LayoutRender	isSelectedCard	door	Property<bool>
 LayoutRender	kanbanRows	door	LiveObjects<HeaderArgs>
 LayoutRender	parent	skip	the component itself
-LayoutRender	popupOverlay	door	LiveObject<HTEle>
+LayoutRender	popupOverlay	door	LiveObject<HTMLElement>
 LayoutRender	refresh	door	1 overload
 LayoutRender	refreshCards	door	1 overload
 LayoutRender	refreshHeaders	door	1 overload
@@ -410,7 +410,7 @@ VirtualLayoutRender	destroy	door	1 overload
 VirtualLayoutRender	disableAttributeSelection	door	1 overload
 VirtualLayoutRender	ensureColumnNotEmpty	door	1 overload
 VirtualLayoutRender	frozenOrder	door	Property<double>
-VirtualLayoutRender	frozenSwimlaneRow	door	LiveObject<HTEle>
+VirtualLayoutRender	frozenSwimlaneRow	door	LiveObject<HTMLElement>
 VirtualLayoutRender	getColumnCards	door	2 overloads
 VirtualLayoutRender	getColumnData	door	4 overloads
 VirtualLayoutRender	getWidth	door	1 overload
@@ -418,7 +418,7 @@ VirtualLayoutRender	hidePopup	door	1 overload
 VirtualLayoutRender	isSelectedCard	door	Property<bool>
 VirtualLayoutRender	kanbanRows	door	LiveObjects<HeaderArgs>
 VirtualLayoutRender	parent	skip	the component itself
-VirtualLayoutRender	popupOverlay	door	LiveObject<HTEle>
+VirtualLayoutRender	popupOverlay	door	LiveObject<HTMLElement>
 VirtualLayoutRender	refresh	door	1 overload
 VirtualLayoutRender	refreshCards	door	1 overload
 VirtualLayoutRender	refreshColumnData	door	3 overloads
@@ -558,7 +558,7 @@ Dialog	drag	skip	its payload has no type and the probe saw none
 Dialog	dragStart	skip	its payload has no type and the probe saw none
 Dialog	dragStop	skip	its payload has no type and the probe saw none
 Dialog	ej2StatePersistenceVersion	door	Property<string>
-Dialog	element	door	LiveObject<HTEle>
+Dialog	element	door	LiveObject<HTMLElement>
 Dialog	enableHtmlSanitizer	door	Property<bool>
 Dialog	enablePersistence	door	Property<bool>
 Dialog	enableResize	door	Property<bool>
@@ -600,7 +600,7 @@ Dialog	serverDataBind	door	1 overload
 Dialog	show	door	2 overloads
 Dialog	showCloseIcon	door	Property<bool>
 Dialog	target	door	Property<string?>
-Dialog	target	door	LiveObject<HTEle>
+Dialog	target	door	LiveObject<HTMLElement>
 Dialog	visible	door	Property<bool>
 Dialog	width	door	WriteOnly<double>
 Dialog	width	door	WriteOnly<string>
@@ -655,24 +655,24 @@ KanbanDialogModel	minHeight	door	WriteOnly<string>
 KanbanDialogModel	position	door	LiveObject<PositionDataModel>
 KanbanDialogModel	showCloseIcon	door	Property<bool>
 KanbanDialogModel	target	door	Property<string?>
-KanbanDialogModel	target	door	LiveObject<HTEle>
+KanbanDialogModel	target	door	LiveObject<HTMLElement>
 KanbanDialogModel	width	door	WriteOnly<double>
 KanbanDialogModel	width	door	WriteOnly<string>
 KanbanDialogModel	zIndex	door	Property<int>
 DragArgs	cardDetails	skip	untyped (any or Object), not observed by the probe
-DragArgs	cloneElement	door	LiveObject<HTEle>
-DragArgs	draggedClone	door	LiveObject<HTEle>
-DragArgs	element	door	LiveObject<HTEle>
+DragArgs	cloneElement	door	LiveObject<HTMLElement>
+DragArgs	draggedClone	door	LiveObject<HTMLElement>
+DragArgs	element	door	LiveObject<HTMLElement>
 DragArgs	instance	door	LiveObject<Draggable>
 DragArgs	modifiedData	skip	untyped (any or Object), not observed by the probe
 DragArgs	name	door	Property<string>
 DragArgs	navigationInterval	door	Property<double>
 DragArgs	pageX	door	Property<double>
 DragArgs	pageY	door	Property<double>
-DragArgs	selectedCards	door	LiveObject<HTEle>
-DragArgs	selectedCards	door	LiveObjects<HTEle>
-DragArgs	targetClone	door	LiveObject<HTEle>
-DragArgs	targetCloneMulti	door	LiveObject<HTEle>
+DragArgs	selectedCards	door	LiveObject<HTMLElement>
+DragArgs	selectedCards	door	LiveObjects<HTMLElement>
+DragArgs	targetClone	door	LiveObject<HTMLElement>
+DragArgs	targetCloneMulti	door	LiveObject<HTMLElement>
 HeaderArgs	count	door	Property<int>
 HeaderArgs	keyField	door	WriteOnly<double>
 HeaderArgs	keyField	door	WriteOnly<string>
@@ -684,12 +684,12 @@ Popup	appendTo	door	3 overloads
 Popup	close	skip	its payload has no type and the probe saw none
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
-Popup	content	door	LiveObject<HTEle>
+Popup	content	door	LiveObject<HTMLElement>
 Popup	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Popup	dataBind	door	1 overload
 Popup	destroy	door	1 overload
 Popup	ej2StatePersistenceVersion	door	Property<string>
-Popup	element	door	LiveObject<HTEle>
+Popup	element	door	LiveObject<HTMLElement>
 Popup	enablePersistence	door	Property<bool>
 Popup	enableRtl	door	Property<bool>
 Popup	getRootElement	door	1 overload
@@ -713,7 +713,7 @@ Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
 Popup	refreshPosition	door	3 overloads
 Popup	relateTo	door	Property<string>
-Popup	relateTo	door	LiveObject<HTEle>
+Popup	relateTo	door	LiveObject<HTMLElement>
 Popup	removeEventListener	skip	parameter handler has no usable type
 Popup	resolveCollision	door	1 overload
 Popup	root	skip	untyped (any or Object), not observed by the probe
@@ -723,7 +723,7 @@ Popup	showAnimation	door	LiveObject<AnimationModel>
 Popup	targetExitViewport	skip	its payload has no type and the probe saw none
 Popup	targetType	door	Property<FusionKanbanTargetType>
 Popup	unwireScrollEvents	door	1 overload
-Popup	viewPortElement	door	LiveObject<HTEle>
+Popup	viewPortElement	door	LiveObject<HTMLElement>
 Popup	width	door	WriteOnly<double>
 Popup	width	door	WriteOnly<string>
 Popup	wireScrollEvents	door	1 overload
@@ -757,10 +757,10 @@ TreeView	disableHtmlEncode	door	Property<bool>
 TreeView	disableNodes	door	1 overload
 TreeView	disabled	door	Property<bool>
 TreeView	dragArea	door	Property<string?>
-TreeView	dragArea	door	LiveObject<HTEle>
+TreeView	dragArea	door	LiveObject<HTMLElement>
 TreeView	drawNode	door	Event<DrawNodeEventArgs>
 TreeView	ej2StatePersistenceVersion	door	Property<string>
-TreeView	element	door	LiveObject<HTEle>
+TreeView	element	door	LiveObject<HTMLElement>
 TreeView	enableHtmlSanitizer	door	Property<bool>
 TreeView	enableNodes	door	1 overload
 TreeView	enablePersistence	door	Property<bool>
@@ -833,7 +833,7 @@ Tooltip	beforeRender	door	Event<TooltipEventArgs>
 Tooltip	close	door	2 overloads
 Tooltip	closeDelay	door	Property<double>
 Tooltip	container	door	Property<string>
-Tooltip	container	door	LiveObject<HTEle>
+Tooltip	container	door	LiveObject<HTMLElement>
 Tooltip	content	door	WriteOnly<string>
 Tooltip	content as a function	skip	a template the probe never saw called
 Tooltip	created	skip	its payload has no type and the probe saw none
@@ -843,7 +843,7 @@ Tooltip	dataBind	door	1 overload
 Tooltip	destroy	door	1 overload
 Tooltip	destroyed	skip	its payload has no type and the probe saw none
 Tooltip	ej2StatePersistenceVersion	door	Property<string>
-Tooltip	element	door	LiveObject<HTEle>
+Tooltip	element	door	LiveObject<HTMLElement>
 Tooltip	enableHtmlParse	door	Property<bool>
 Tooltip	enableHtmlSanitizer	door	Property<bool>
 Tooltip	enablePersistence	door	Property<bool>
@@ -901,19 +901,19 @@ AnimationSettingsModel	duration	door	Property<double>
 AnimationSettingsModel	effect	door	Property<FusionKanbanDialogEffect>
 BeforeCloseEventArgs	cancel	door	Property<bool>
 BeforeCloseEventArgs	closedBy	door	Property<string>
-BeforeCloseEventArgs	container	door	LiveObject<HTEle>
+BeforeCloseEventArgs	container	door	LiveObject<HTMLElement>
 BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
 BeforeCloseEventArgs	event	door	LiveObject<EventObject>
 BeforeCloseEventArgs	isInteracted	door	Property<bool>
 BeforeCloseEventArgs	preventFocus	door	Property<bool>
 BeforeCloseEventArgs	target	door	Property<string>
-BeforeCloseEventArgs	target	door	LiveObject<HTEle>
+BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	cancel	door	Property<bool>
-BeforeOpenEventArgs	container	door	LiveObject<HTEle>
+BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
 BeforeOpenEventArgs	maxHeight	door	Property<string>
 BeforeOpenEventArgs	target	door	Property<string>
-BeforeOpenEventArgs	target	door	LiveObject<HTEle>
+BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
 BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
 BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
 BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
@@ -984,11 +984,11 @@ Draggable	destroy	door	1 overload
 Draggable	distance	door	Property<double>
 Draggable	drag	skip	a Function EJ2 gives no signature
 Draggable	dragArea	door	Property<string>
-Draggable	dragArea	door	LiveObject<HTEle>
+Draggable	dragArea	door	LiveObject<HTMLElement>
 Draggable	dragStart	skip	a Function EJ2 gives no signature
 Draggable	dragStop	skip	a Function EJ2 gives no signature
 Draggable	droppables	skip	untyped (any or Object), not observed by the probe
-Draggable	element	door	LiveObject<HTEle>
+Draggable	element	door	LiveObject<HTMLElement>
 Draggable	getModuleName	door	1 overload
 Draggable	handle	door	Property<string>
 Draggable	helper	skip	a Function EJ2 gives no signature
@@ -1054,7 +1054,7 @@ NodeExpandEventArgs	isInteracted	door	Property<bool>
 NodeExpandEventArgs	node	door	LiveObject<HTMLLIElement>
 NodeExpandEventArgs	nodeData	skip	untyped (any or Object), not observed by the probe
 DragAndDropEventArgs	cancel	door	Property<bool>
-DragAndDropEventArgs	clonedNode	door	LiveObject<HTEle>
+DragAndDropEventArgs	clonedNode	door	LiveObject<HTMLElement>
 DragAndDropEventArgs	draggedNode	door	LiveObject<HTMLLIElement>
 DragAndDropEventArgs	draggedNodeData	skip	untyped (any or Object), not observed by the probe
 DragAndDropEventArgs	draggedParentNode	door	LiveObject<ElementObject>
@@ -1067,7 +1067,7 @@ DragAndDropEventArgs	droppedNodeData	skip	untyped (any or Object), not observed 
 DragAndDropEventArgs	event	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 DragAndDropEventArgs	position	door	Property<string>
 DragAndDropEventArgs	preventTargetExpand	door	Property<bool>
-DragAndDropEventArgs	target	door	LiveObject<HTEle>
+DragAndDropEventArgs	target	door	LiveObject<HTMLElement>
 NodeEditEventArgs	cancel	door	Property<bool>
 NodeEditEventArgs	innerHtml	door	Property<string>
 NodeEditEventArgs	newText	door	Property<string>
@@ -1081,11 +1081,11 @@ NodeSelectEventArgs	node	door	LiveObject<HTMLLIElement>
 NodeSelectEventArgs	nodeData	skip	untyped (any or Object), not observed by the probe
 TooltipEventArgs	cancel	door	Property<bool>
 TooltipEventArgs	collidedPosition	door	Property<string>
-TooltipEventArgs	element	door	LiveObject<HTEle>
+TooltipEventArgs	element	door	LiveObject<HTMLElement>
 TooltipEventArgs	event	door	LiveObject<EventObject>
 TooltipEventArgs	isInteracted	door	Property<bool>
 TooltipEventArgs	name	door	Property<string>
-TooltipEventArgs	target	door	LiveObject<HTEle>
+TooltipEventArgs	target	door	LiveObject<HTMLElement>
 TooltipEventArgs	type	door	Property<string>
 AnimationModelObject	close	door	LiveObject<TooltipAnimationSettings>
 AnimationModelObject	open	door	LiveObject<TooltipAnimationSettings>
@@ -1113,7 +1113,7 @@ DraggableModel	cursorAt	door	LiveObject<PositionModel>
 DraggableModel	distance	door	Property<double>
 DraggableModel	drag	skip	a Function EJ2 gives no signature
 DraggableModel	dragArea	door	Property<string>
-DraggableModel	dragArea	door	LiveObject<HTEle>
+DraggableModel	dragArea	door	LiveObject<HTMLElement>
 DraggableModel	dragStart	skip	a Function EJ2 gives no signature
 DraggableModel	dragStop	skip	a Function EJ2 gives no signature
 DraggableModel	handle	door	Property<string>
@@ -1123,7 +1123,7 @@ DraggableModel	scope	door	Property<string>
 AnimationOptions	begin	door	Event<AnimationOptions>
 AnimationOptions	delay	door	Property<double>
 AnimationOptions	duration	door	Property<double>
-AnimationOptions	element	door	LiveObject<HTEle>
+AnimationOptions	element	door	LiveObject<HTMLElement>
 AnimationOptions	end	door	Event<AnimationOptions>
 AnimationOptions	fail	door	Event<AnimationOptions>
 AnimationOptions	name	door	Property<FusionKanbanActionSettingsEffect>
@@ -1205,58 +1205,58 @@ TooltipAnimationSettings	duration	door	Property<double>
 TooltipAnimationSettings	effect	door	Property<FusionKanbanTooltipAnimationSettingsEffect>
 SanitizeRemoveAttrs	attribute	door	Property<string>
 SanitizeRemoveAttrs	selector	door	Property<string>
-FusionKanban	element	door	ReadOnly<HTEle>
-ActionEventArgs	target	door	ReadOnly<HTEle?>
+FusionKanban	element	door	ReadOnly<HTMLElement>
+ActionEventArgs	target	door	ReadOnly<HTMLElement?>
 Action	lastCardSelection	door	ReadOnly<ElementObject>
 CardClickEventArgs	element	door	ReadOnly<ElementObject>
 CardClickEventArgs	event	door	ReadOnly<EventObject?>
 CardRenderedEventArgs	element	door	ReadOnly<ElementObject>
-ColumnDragEventArgs	element	door	ReadOnly<HTEle>
+ColumnDragEventArgs	element	door	ReadOnly<HTMLElement>
 ColumnDragEventArgs	event	door	ReadOnly<EventObject>
 DialogEventArgs	element	door	ReadOnly<ElementObject?>
 DialogEventArgs	target	door	ReadOnly<ElementObject?>
-DragEventArgs	element	door	ReadOnly<HTEle>
+DragEventArgs	element	door	ReadOnly<HTMLElement>
 DragEventArgs	event	door	ReadOnly<MouseEvent>
-LayoutRender	frozenSwimlaneRow	door	ReadOnly<HTEle>
-LayoutRender	popupOverlay	door	ReadOnly<HTEle>
+LayoutRender	frozenSwimlaneRow	door	ReadOnly<HTMLElement>
+LayoutRender	popupOverlay	door	ReadOnly<HTMLElement>
 QueryCellInfoEventArgs	element	door	ReadOnly<ElementObject>
-VirtualLayoutRender	frozenSwimlaneRow	door	ReadOnly<HTEle>
-VirtualLayoutRender	popupOverlay	door	ReadOnly<HTEle>
-Dialog	element	door	ReadOnly<HTEle>
-Dialog	target	door	ReadOnly<HTEle?>
-KanbanDialogModel	target	door	ReadOnly<HTEle?>
-DragArgs	cloneElement	door	ReadOnly<HTEle?>
-DragArgs	draggedClone	door	ReadOnly<HTEle?>
-DragArgs	element	door	ReadOnly<HTEle?>
-DragArgs	selectedCards	door	ReadOnly<HTEle?>
-DragArgs	targetClone	door	ReadOnly<HTEle?>
-DragArgs	targetCloneMulti	door	ReadOnly<HTEle?>
-Popup	content	door	ReadOnly<HTEle?>
-Popup	element	door	ReadOnly<HTEle>
+VirtualLayoutRender	frozenSwimlaneRow	door	ReadOnly<HTMLElement>
+VirtualLayoutRender	popupOverlay	door	ReadOnly<HTMLElement>
+Dialog	element	door	ReadOnly<HTMLElement>
+Dialog	target	door	ReadOnly<HTMLElement?>
+KanbanDialogModel	target	door	ReadOnly<HTMLElement?>
+DragArgs	cloneElement	door	ReadOnly<HTMLElement?>
+DragArgs	draggedClone	door	ReadOnly<HTMLElement?>
+DragArgs	element	door	ReadOnly<HTMLElement?>
+DragArgs	selectedCards	door	ReadOnly<HTMLElement?>
+DragArgs	targetClone	door	ReadOnly<HTMLElement?>
+DragArgs	targetCloneMulti	door	ReadOnly<HTMLElement?>
+Popup	content	door	ReadOnly<HTMLElement?>
+Popup	element	door	ReadOnly<HTMLElement>
 Popup	hideAnimation	door	ReadOnly<AnimationModel>
-Popup	relateTo	door	ReadOnly<HTEle>
+Popup	relateTo	door	ReadOnly<HTMLElement>
 Popup	showAnimation	door	ReadOnly<AnimationModel>
-Popup	viewPortElement	door	ReadOnly<HTEle?>
-TreeView	dragArea	door	ReadOnly<HTEle?>
-TreeView	element	door	ReadOnly<HTEle>
-Tooltip	container	door	ReadOnly<HTEle>
-Tooltip	element	door	ReadOnly<HTEle>
-BeforeCloseEventArgs	container	door	ReadOnly<HTEle>
+Popup	viewPortElement	door	ReadOnly<HTMLElement?>
+TreeView	dragArea	door	ReadOnly<HTMLElement?>
+TreeView	element	door	ReadOnly<HTMLElement>
+Tooltip	container	door	ReadOnly<HTMLElement>
+Tooltip	element	door	ReadOnly<HTMLElement>
+BeforeCloseEventArgs	container	door	ReadOnly<HTMLElement>
 BeforeCloseEventArgs	element	door	ReadOnly<ElementObject>
 BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
-BeforeCloseEventArgs	target	door	ReadOnly<HTEle?>
-BeforeOpenEventArgs	container	door	ReadOnly<HTEle>
+BeforeCloseEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforeOpenEventArgs	container	door	ReadOnly<HTMLElement>
 BeforeOpenEventArgs	element	door	ReadOnly<ElementObject>
-BeforeOpenEventArgs	target	door	ReadOnly<HTEle?>
-Draggable	dragArea	door	ReadOnly<HTEle>
-Draggable	element	door	ReadOnly<HTEle>
+BeforeOpenEventArgs	target	door	ReadOnly<HTMLElement?>
+Draggable	dragArea	door	ReadOnly<HTMLElement>
+Draggable	element	door	ReadOnly<HTMLElement>
 NodeClickEventArgs	event	door	ReadOnly<MouseEvent>
-DragAndDropEventArgs	clonedNode	door	ReadOnly<HTEle>
+DragAndDropEventArgs	clonedNode	door	ReadOnly<HTMLElement>
 DragAndDropEventArgs	draggedParentNode	door	ReadOnly<ElementObject>
 DragAndDropEventArgs	dropTarget	door	ReadOnly<ElementObject>
-DragAndDropEventArgs	target	door	ReadOnly<HTEle>
-TooltipEventArgs	element	door	ReadOnly<HTEle>
+DragAndDropEventArgs	target	door	ReadOnly<HTMLElement>
+TooltipEventArgs	element	door	ReadOnly<HTMLElement>
 TooltipEventArgs	event	door	ReadOnly<EventObject>
-TooltipEventArgs	target	door	ReadOnly<HTEle>
-DraggableModel	dragArea	door	ReadOnly<HTEle?>
-AnimationOptions	element	door	ReadOnly<HTEle?>
+TooltipEventArgs	target	door	ReadOnly<HTMLElement>
+DraggableModel	dragArea	door	ReadOnly<HTMLElement?>
+AnimationOptions	element	door	ReadOnly<HTMLElement?>

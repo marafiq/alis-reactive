@@ -52,7 +52,7 @@ public sealed class FusionAIAssistView : FusionComponent
     public void Destroy() => Method();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>Specifies whether the attachments is enabled in the AIAssistView component.</summary>
     public Property<bool> EnableAttachments => Property<bool>();
@@ -82,7 +82,7 @@ public sealed class FusionAIAssistView : FusionComponent
     public FooterToolbarSettingsModel FooterToolbarSettings => LiveObject<FooterToolbarSettingsModel>(nullable: true);
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Specifies the height of the AIAssistView component.</summary>
     public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height");
@@ -291,9 +291,9 @@ public sealed class FusionAIAssistView : FusionComponent
         public Property<string> Name => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -392,7 +392,7 @@ public sealed class FusionAIAssistView : FusionComponent
     public sealed class PromptChangedEventArgs : JsObject
     {
         /// <summary>Specifies the HTML element of the text area container.</summary>
-        public HTEle Element => LiveObject<HTEle>(optional: true);
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Specifies the event object associated with the prompt change.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
@@ -911,7 +911,7 @@ public sealed class FusionAIAssistView : FusionComponent
         public HTMLInputElement InputValue => LiveObject<HTMLInputElement>(name: "input", optional: true);
 
         /// <summary>Returns the respective file list item.</summary>
-        public HTEle List => LiveObject<HTEle>(optional: true);
+        public HTMLElement List => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Returns the upload file name.</summary>
         public Property<string> Name => Property<string>();

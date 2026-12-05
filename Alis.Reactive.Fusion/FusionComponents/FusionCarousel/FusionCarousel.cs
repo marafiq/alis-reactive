@@ -36,7 +36,7 @@ public sealed class FusionCarousel : FusionComponent
     public void Destroy() => Method();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>Enable or disable persisting component's state between page reloads.</summary>
     public Property<bool> EnablePersistence => Property<bool>();
@@ -48,7 +48,7 @@ public sealed class FusionCarousel : FusionComponent
     public Property<bool> EnableTouchSwipe => Property<bool>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Specifies the height of the Carousel in pixels/number/percentage.</summary>
     public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height");
@@ -152,9 +152,9 @@ public sealed class FusionCarousel : FusionComponent
     /// <summary>Specifies the width of the Carousel in pixels/number/percentage.</summary>
     public WriteOnly<string> Width => WriteOnly<string>();
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -428,7 +428,7 @@ public sealed class FusionCarousel : FusionComponent
         public Property<int> CurrentIndex => Property<int>();
 
         /// <summary>Specifies the element of current slide.</summary>
-        public HTEle CurrentSlide => LiveObject<HTEle>();
+        public HTMLElement CurrentSlide => LiveObject<HTMLElement>();
 
         /// <summary>Specifies whether the slide transition done through swiping or not.</summary>
         public Property<bool> IsSwiped => Property<bool>();
@@ -440,7 +440,7 @@ public sealed class FusionCarousel : FusionComponent
         public Property<int> PreviousIndex => Property<int>();
 
         /// <summary>Specifies the element of slide from which it changed.</summary>
-        public HTEle PreviousSlide => LiveObject<HTEle>();
+        public HTMLElement PreviousSlide => LiveObject<HTMLElement>();
 
         /// <summary>Specifies the slide direction in which transition occurred.</summary>
         public Property<FusionCarouselCarouselSlideDirection> SlideDirection => Property<FusionCarouselCarouselSlideDirection>();
@@ -457,7 +457,7 @@ public sealed class FusionCarousel : FusionComponent
         public Property<int> CurrentIndex => Property<int>();
 
         /// <summary>Specifies the element of current slide.</summary>
-        public HTEle CurrentSlide => LiveObject<HTEle>();
+        public HTMLElement CurrentSlide => LiveObject<HTMLElement>();
 
         /// <summary>Specifies whether the slide transition occur through swiping or not.</summary>
         public Property<bool> IsSwiped => Property<bool>();
@@ -469,7 +469,7 @@ public sealed class FusionCarousel : FusionComponent
         public Property<int> NextIndex => Property<int>();
 
         /// <summary>Specifies the element of slide to be changed.</summary>
-        public HTEle NextSlide => LiveObject<HTEle>();
+        public HTMLElement NextSlide => LiveObject<HTMLElement>();
 
         /// <summary>Specifies the slide direction in which transition occurs.</summary>
         public Property<FusionCarouselCarouselSlideDirection> SlideDirection => Property<FusionCarouselCarouselSlideDirection>();

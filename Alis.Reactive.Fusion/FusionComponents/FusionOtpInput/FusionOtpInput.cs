@@ -34,7 +34,7 @@ public sealed class FusionOtpInput : FusionComponent, IInputComponent
     public Property<bool> Disabled => Property<bool>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>Enable or disable persisting component's state between page reloads.</summary>
     public Property<bool> EnablePersistence => Property<bool>();
@@ -52,7 +52,7 @@ public sealed class FusionOtpInput : FusionComponent, IInputComponent
     public void FocusOut() => Method();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Specifies additional HTML attributes to be applied to the Otp (One-Time Password) input component.</summary>
     public Property<IReadOnlyDictionary<string, string>> HtmlAttributes => Property<IReadOnlyDictionary<string, string>>();
@@ -103,7 +103,7 @@ public sealed class FusionOtpInput : FusionComponent, IInputComponent
     public sealed class OtpFocusEventArgs : JsObject
     {
         /// <summary>Provides the Otp input container element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Provides the original event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -121,9 +121,9 @@ public sealed class FusionOtpInput : FusionComponent, IInputComponent
         public Property<string> Name => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -200,7 +200,7 @@ public sealed class FusionOtpInput : FusionComponent, IInputComponent
     public sealed class OtpInputEventArgs : JsObject
     {
         /// <summary>Provides the Otp input container element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Provides the original event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -223,7 +223,7 @@ public sealed class FusionOtpInput : FusionComponent, IInputComponent
     public sealed class OtpChangedEventArgs : JsObject
     {
         /// <summary>Provides the Otp input container element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Provides the original event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");

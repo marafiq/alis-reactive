@@ -160,7 +160,7 @@ public sealed class FusionPivotView : FusionComponent
     public CellEditSettingsModel EditSettings => LiveObject<CellEditSettingsModel>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>It enables the search option in the field list UI, which can be used to search specific fields at runtime.</summary>
     public Property<bool> EnableFieldSearching => Property<bool>();
@@ -241,7 +241,7 @@ public sealed class FusionPivotView : FusionComponent
     public MethodResult<string> GetPersistData() => Method<string>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Allows the set of options to customize rows, columns, values cell and its content in the pivot table.</summary>
     public GridSettingsModel GridSettings => LiveObject<GridSettingsModel>();
@@ -394,7 +394,7 @@ public sealed class FusionPivotView : FusionComponent
     public WriteOnly<string> Width => WriteOnly<string>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+    public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
     /// <summary>The action begins event arguments provide information about the current UI action, such as the action name, current datasource settings, and the selected field information which are configured based on the UI actions like [drill down/up](../../pivotview/drill-down/#drill-down-and-drill-up), [value sorting](../../pivotview/sorting/#value-sorting), built-in [toolbar](../../pivotview/tool-bar/#built-in-toolbar-options) options, [grouping bar](../../pivotview/grouping-bar/) and [field list](../../pivotview/field-list/) buttons actions such as [sorting](../../pivotview/sorting/), [filtering](../../pivotview/filtering/), [editing](../../pivotview/calculated-field/#editing-through-the-field-list-and-the-groupingbar), [aggregate type](../../pivotview/aggregation/#modifying-aggregation-type-for-value-fields-at-runtime) change and so on, CRUD operation in [editing](../../pivotview/editing/) in the Pivot Table.</summary>
     [Mirrors("@syncfusion/ej2-pivotview", "PivotActionBeginEventArgs")]
@@ -774,6 +774,9 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Gets targetCell, which EJ2 passes here at run time (seen by the probe).</summary>
         public HTMLElement TargetCell => LiveObject<HTMLElement>();
+
+        /// <summary>Gets targetCell, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement> TargetCellSource => ReadOnly<HTMLElement>(name: "targetCell");
     }
 
     /// <summary>The chart series created event arguments provide the necessary information about the chart series that used to create the pivot chart.</summary>
@@ -1317,9 +1320,9 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> ShowDeleteConfirmDialog => Property<bool>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -2825,7 +2828,7 @@ public sealed class FusionPivotView : FusionComponent
         public Event<FailureEventArgs> ActionFailure => Event<FailureEventArgs>();
 
         /// <summary>Mirrors EJ2's adaptiveDlgTarget.</summary>
-        public HTEle AdaptiveDlgTarget => LiveObject<HTEle>();
+        public HTMLElement AdaptiveDlgTarget => LiveObject<HTMLElement>();
 
         /// <summary>One of the adaptiveUIMode enumeration that specifies the Adaptive Mode.</summary>
         public Property<FusionPivotViewAdaptiveMode> AdaptiveUIMode => Property<FusionPivotViewAdaptiveMode>();
@@ -2897,7 +2900,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> AllowTextWrap => Property<bool>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -3242,7 +3245,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>The empty record template that renders customized element or text or image instead of displaying the empty record message in the grid.</summary>
         public WriteOnly<string> EmptyRecordTemplate => WriteOnly<string>();
@@ -3782,7 +3785,7 @@ public sealed class FusionPivotView : FusionComponent
         public MethodResult<IReadOnlyList<string>> GetPrimaryKeyFieldNames() => Method<IReadOnlyList<string>>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Gets a row by index.</summary>
         public ElementObject GetRowByIndex(Arg<int> index) => ReturnedObject<ElementObject>([index]);
@@ -4358,10 +4361,10 @@ public sealed class FusionPivotView : FusionComponent
         public WriteOnly<string> Width => WriteOnly<string>();
 
         /// <summary>Mirrors EJ2's adaptiveDlgTarget.</summary>
-        public ReadOnly<HTEle> AdaptiveDlgTargetSource => ReadOnly<HTEle>(name: "adaptiveDlgTarget");
+        public ReadOnly<HTMLElement> AdaptiveDlgTargetSource => ReadOnly<HTMLElement>(name: "adaptiveDlgTarget");
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Allows options to create new calculated fields from the bound data source or using simple formula with basic arithmetic operators in the pivot table.</summary>
@@ -4636,80 +4639,6 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Gets valueSort, which EJ2 passes here at run time (seen by the probe).</summary>
         public CellTemplateArgsCellInfoValueSort ValueSort => LiveObject<CellTemplateArgsCellInfoValueSort>(optional: true);
-    }
-
-    /// <summary>The HTMLElement interface represents any HTML element.</summary>
-    [Mirrors("lib.dom", "HTMLElement")]
-    public sealed class HTMLElement : JsObject
-    {
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
-        public void Blur() => Method();
-
-        /// <summary>The className property of the Element interface gets and sets the value of the class attribute of the specified element.</summary>
-        public Property<string> ClassName => Property<string>();
-
-        /// <summary>The HTMLElement.click() method simulates a mouse click on an element.</summary>
-        public void Click() => Method();
-
-        /// <summary>The clientHeight read-only property of the Element interface is zero for elements with no CSS or inline layout boxes; otherwise, it's the inner height of an element in pixels.</summary>
-        public ReadOnly<double> ClientHeight => ReadOnly<double>();
-
-        /// <summary>The clientWidth read-only property of the Element interface is zero for inline elements and elements with no CSS; otherwise, it's the inner width of an element in pixels.</summary>
-        public ReadOnly<double> ClientWidth => ReadOnly<double>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus).</summary>
-        public void Focus() => Method();
-
-        /// <summary>The getAttribute() method of the Element interface returns the value of a specified attribute on the element.</summary>
-        public MethodResult<string?> GetAttribute(Arg<string> qualifiedName) => Method<string?>([qualifiedName]);
-
-        /// <summary>The Element.hasAttribute() method returns a Boolean value indicating whether the specified element has the specified attribute or not.</summary>
-        public MethodResult<bool> HasAttribute(Arg<string> qualifiedName) => Method<bool>([qualifiedName]);
-
-        /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
-        public Property<string> Id => Property<string>();
-
-        /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
-        public Property<string> InnerText => Property<string>();
-
-        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
-        public ReadOnly<string> NodeName => ReadOnly<string>();
-
-        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
-        public ReadOnly<double> NodeType => ReadOnly<double>();
-
-        /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
-        public ReadOnly<double> OffsetHeight => ReadOnly<double>();
-
-        /// <summary>The offsetLeft read-only property of the HTMLElement interface returns the number of pixels that the upper left corner of the current element is offset to the left within the HTMLElement.offsetParent node.</summary>
-        public ReadOnly<double> OffsetLeft => ReadOnly<double>();
-
-        /// <summary>The offsetTop read-only property of the HTMLElement interface returns the distance from the outer border of the current element (including its margin) to the top padding edge of the offsetParent, the closest positioned ancestor element.</summary>
-        public ReadOnly<double> OffsetTop => ReadOnly<double>();
-
-        /// <summary>The offsetWidth read-only property of the HTMLElement interface returns the layout width of an element as an integer.</summary>
-        public ReadOnly<double> OffsetWidth => ReadOnly<double>();
-
-        /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollHeight => ReadOnly<double>();
-
-        /// <summary>The scrollLeft property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its left edge.</summary>
-        public Property<double> ScrollLeft => Property<double>();
-
-        /// <summary>The scrollTop property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its top edge.</summary>
-        public Property<double> ScrollTop => Property<double>();
-
-        /// <summary>The scrollWidth read-only property of the Element interface is a measurement of the width of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollWidth => ReadOnly<double>();
-
-        /// <summary>The tagName read-only property of the Element interface returns the tag name of the element on which it's called.</summary>
-        public ReadOnly<string> TagName => ReadOnly<string>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
-        public Property<string> TextContent => Property<string>();
-
-        /// <summary>The HTMLElement.title property represents the title of the element: the text usually displayed in a 'tooltip' popup when the mouse is over the node.</summary>
-        public Property<string> Title => Property<string>();
     }
 
     /// <summary>Interface for a class Series.</summary>
@@ -6638,7 +6567,7 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class MenuEventArgs : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
@@ -6650,7 +6579,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's event.</summary>
         public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
@@ -6664,7 +6593,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -6691,7 +6620,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<double> Top => Property<double>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's event.</summary>
         public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
@@ -8734,7 +8663,7 @@ public sealed class FusionPivotView : FusionComponent
         public Column Column => LiveObject<Column>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -8764,7 +8693,7 @@ public sealed class FusionPivotView : FusionComponent
         public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's event.</summary>
         public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
@@ -8872,10 +8801,10 @@ public sealed class FusionPivotView : FusionComponent
         public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
 
         /// <summary>Defines the current target element.</summary>
-        public HTEle Target => LiveObject<HTEle>(optional: true);
+        public HTMLElement Target => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Defines the current target element.</summary>
-        public ReadOnly<HTEle?> TargetSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as ContextMenuClickEventArgs.</summary>
@@ -8889,7 +8818,7 @@ public sealed class FusionPivotView : FusionComponent
         public Column Column => LiveObject<Column>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
@@ -8910,7 +8839,7 @@ public sealed class FusionPivotView : FusionComponent
         public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's event.</summary>
         public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
@@ -8927,7 +8856,7 @@ public sealed class FusionPivotView : FusionComponent
         public Column Column => LiveObject<Column>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -8960,7 +8889,7 @@ public sealed class FusionPivotView : FusionComponent
         public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's event.</summary>
         public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
@@ -9537,7 +9466,7 @@ public sealed class FusionPivotView : FusionComponent
         public PredicateModel PrevFilterObject => LiveObject<PredicateModel>();
 
         /// <summary>Renders checkbox items in Menu filter dialog.</summary>
-        public HTEle RenderCheckboxOnFilterMenu() => ReturnedObject<HTEle>();
+        public HTMLElement RenderCheckboxOnFilterMenu() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's skipStringInput.</summary>
         public Property<IReadOnlyList<string>> SkipStringInput => Property<IReadOnlyList<string>>();
@@ -9794,7 +9723,7 @@ public sealed class FusionPivotView : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Specifies on which event keyboardEvents class should listen for key press.</summary>
         public Property<string> EventName => Property<string>();
@@ -9818,7 +9747,7 @@ public sealed class FusionPivotView : FusionComponent
         public void ServerDataBind() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as LazyLoadArgs.</summary>
@@ -10189,7 +10118,7 @@ public sealed class FusionPivotView : FusionComponent
         public void Refresh() => Method();
 
         /// <summary>Mirrors EJ2's updateFrozenShadow.</summary>
-        public void UpdateFrozenShadow(TypedSource<HTEle?> content) => Method([(Arg<HTEle?>)content]);
+        public void UpdateFrozenShadow(TypedSource<HTMLElement?> content) => Method([(Arg<HTMLElement?>)content]);
 
         /// <summary>Mirrors EJ2's updateFrozenShadow.</summary>
         public void UpdateFrozenShadow() => Method();
@@ -11393,7 +11322,7 @@ public sealed class FusionPivotView : FusionComponent
         public LiveObjects<ChartAnnotationSettingsModel> Annotations => LiveObjects<ChartAnnotationSettingsModel>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -11543,7 +11472,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>If set to true, animation effects will be enabled for chart elements such as axis labels, gridlines, series, markers, and data labels when the legend is clicked, or the data source is updated.</summary>
         public Property<bool> EnableAnimation => Property<bool>();
@@ -11594,7 +11523,7 @@ public sealed class FusionPivotView : FusionComponent
         public MethodResult<string> GetModuleName() => Method<string>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>The height of the chart as a string, accepting input such as '100px' or '100%'.</summary>
         public Property<string?> Height => Property<string?>();
@@ -11969,7 +11898,7 @@ public sealed class FusionPivotView : FusionComponent
         public ZoomSettingsModel ZoomSettings => LiveObject<ZoomSettingsModel>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's lastValueLabelElements.</summary>
         public ReadOnly<ElementObject> LastValueLabelElementsSource => ReadOnly<ElementObject>(name: "lastValueLabelElements");
@@ -13629,7 +13558,7 @@ public sealed class FusionPivotView : FusionComponent
         public AnimationSettingsModel AnimationSettings => LiveObject<AnimationSettingsModel>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -13671,7 +13600,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Defines whether to allow the cross-scripting site or not.</summary>
         public Property<bool> EnableHtmlSanitizer => Property<bool>();
@@ -13692,7 +13621,7 @@ public sealed class FusionPivotView : FusionComponent
         public MethodResult<FusionPivotViewDialogDimension> GetDimension() => Method<FusionPivotViewDialogDimension>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Specifies the value that can be displayed in the dialog's title area that can be configured with plain text or HTML elements.</summary>
         public WriteOnly<string> Header => WriteOnly<string>();
@@ -13770,7 +13699,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string?> Target => Property<string?>();
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", nullable: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", nullable: true);
 
         /// <summary>Specifies the value that represents whether the dialog component is visible.</summary>
         public Property<bool> Visible => Property<bool>();
@@ -13785,10 +13714,10 @@ public sealed class FusionPivotView : FusionComponent
         public Property<int> ZIndex => Property<int>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target");
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target");
     }
 
     /// <summary>Interface for a class Predicate.</summary>
@@ -13928,7 +13857,7 @@ public sealed class FusionPivotView : FusionComponent
         public MenuAnimationSettingsModel AnimationSettings => LiveObject<MenuAnimationSettingsModel>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -14006,7 +13935,7 @@ public sealed class FusionPivotView : FusionComponent
         public MethodResult<double> GetMenuWidth(TypedSource<ElementObject> menuElement, Arg<double> width, Arg<bool> isRtl) => Method<double>([(Arg<ElementObject>)menuElement, width, isRtl]);
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>This method is used to hide the menu items in the Menu based on the items text.</summary>
         public void HideItems(Arg<IReadOnlyList<string>> items, Arg<bool> isUniqueId) => Method([items, isUniqueId]);
@@ -14063,7 +13992,7 @@ public sealed class FusionPivotView : FusionComponent
         public Event<OpenCloseMenuEventArgs> OnOpen => Event<OpenCloseMenuEventArgs>();
 
         /// <summary>This method is used to open the ContextMenu in specified position.</summary>
-        public void Open(Arg<double> top, Arg<double> left, TypedSource<HTEle?> target) => Method([top, left, (Arg<HTEle?>)target]);
+        public void Open(Arg<double> top, Arg<double> left, TypedSource<HTMLElement?> target) => Method([top, left, (Arg<HTMLElement?>)target]);
 
         /// <summary>This method is used to open the ContextMenu in specified position.</summary>
         public void Open(Arg<double> top, Arg<double> left) => Method([top, left]);
@@ -14270,7 +14199,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -14306,7 +14235,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Enable or disable the popup collision.</summary>
         public Property<bool> EnableCollision => Property<bool>();
@@ -14315,13 +14244,13 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> EnableHtmlSanitizer => Property<bool>();
 
         /// <summary>Enables or disables the specified Toolbar item.</summary>
-        public void EnableItems(TypedSource<HTEle> items, Arg<bool> isEnable) => Method([(Arg<HTEle>)items, isEnable]);
+        public void EnableItems(TypedSource<HTMLElement> items, Arg<bool> isEnable) => Method([(Arg<HTMLElement>)items, isEnable]);
 
         /// <summary>Enables or disables the specified Toolbar item.</summary>
         public void EnableItems(Arg<double> items, Arg<bool> isEnable) => Method([items, isEnable]);
 
         /// <summary>Enables or disables the specified Toolbar item.</summary>
-        public void EnableItems(TypedSource<HTEle> items) => Method([(Arg<HTEle>)items]);
+        public void EnableItems(TypedSource<HTMLElement> items) => Method([(Arg<HTMLElement>)items]);
 
         /// <summary>Enables or disables the specified Toolbar item.</summary>
         public void EnableItems(Arg<double> items) => Method([items]);
@@ -14333,7 +14262,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> EnableRtl => Property<bool>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Specifies the height of the Toolbar in pixels/number/percentage.</summary>
         public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height");
@@ -14345,7 +14274,7 @@ public sealed class FusionPivotView : FusionComponent
         public void HideItem(TypedSource<ElementObject> index, Arg<bool> value) => Method([(Arg<ElementObject>)index, value]);
 
         /// <summary>Shows or hides the Toolbar item that is in the specified index.</summary>
-        public void HideItem(TypedSource<HTEle> index, Arg<bool> value) => Method([(Arg<HTEle>)index, value]);
+        public void HideItem(TypedSource<HTMLElement> index, Arg<bool> value) => Method([(Arg<HTMLElement>)index, value]);
 
         /// <summary>Shows or hides the Toolbar item that is in the specified index.</summary>
         public void HideItem(Arg<int> index, Arg<bool> value) => Method([index, value]);
@@ -14354,7 +14283,7 @@ public sealed class FusionPivotView : FusionComponent
         public void HideItem(TypedSource<ElementObject> index) => Method([(Arg<ElementObject>)index]);
 
         /// <summary>Shows or hides the Toolbar item that is in the specified index.</summary>
-        public void HideItem(TypedSource<HTEle> index) => Method([(Arg<HTEle>)index]);
+        public void HideItem(TypedSource<HTMLElement> index) => Method([(Arg<HTMLElement>)index]);
 
         /// <summary>Shows or hides the Toolbar item that is in the specified index.</summary>
         public void HideItem(Arg<int> index) => Method([index]);
@@ -14399,7 +14328,7 @@ public sealed class FusionPivotView : FusionComponent
         public void RemoveItems(TypedSource<ElementObject> args) => Method([(Arg<ElementObject>)args]);
 
         /// <summary>Removes the items from the Toolbar.</summary>
-        public void RemoveItems(TypedSource<HTEle> args) => Method([(Arg<HTEle>)args]);
+        public void RemoveItems(TypedSource<HTMLElement> args) => Method([(Arg<HTMLElement>)args]);
 
         /// <summary>Removes the items from the Toolbar.</summary>
         public void RemoveItems(Arg<double> args) => Method([args]);
@@ -14417,7 +14346,7 @@ public sealed class FusionPivotView : FusionComponent
         public WriteOnly<string> Width => WriteOnly<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Interface for a class ErrorBarCapSettings.</summary>
@@ -14733,7 +14662,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Defines the content of the annotation.</summary>
-        public HTEle Content => LiveObject<HTEle>();
+        public HTMLElement Content => LiveObject<HTMLElement>();
 
         /// <summary>Defines the location of the annotation on the chart.</summary>
         public ChartLocation Location => LiveObject<ChartLocation>();
@@ -14742,7 +14671,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Name => Property<string>();
 
         /// <summary>Defines the content of the annotation.</summary>
-        public ReadOnly<HTEle> ContentSource => ReadOnly<HTEle>(name: "content");
+        public ReadOnly<HTMLElement> ContentSource => ReadOnly<HTMLElement>(name: "content");
 
         /// <summary>Defines the location of the annotation on the chart.</summary>
         public ReadOnly<ChartLocation> LocationSource => ReadOnly<ChartLocation>(name: "location");
@@ -14939,7 +14868,7 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class BarSeries : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's rect.</summary>
         public Rect Rect => LiveObject<Rect>();
@@ -14948,7 +14877,7 @@ public sealed class FusionPivotView : FusionComponent
         public void UpdateDirection(TypedSource<Series> series, Arg<IReadOnlyList<double>> point) => Method([(Arg<Series>)series, point]);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's rect.</summary>
         public ReadOnly<Rect> RectSource => ReadOnly<Rect>(name: "rect");
@@ -15013,10 +14942,10 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class BoxAndWhiskerSeries : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>The BubbleSeries module is used to render the bubble series.</summary>
@@ -15032,13 +14961,13 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class CandleSeries : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's updateDirection.</summary>
         public void UpdateDirection(TypedSource<Series> series, Arg<IReadOnlyList<double>> point) => Method([(Arg<Series>)series, point]);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>The Category module is used to render the category axis in charts.</summary>
@@ -15063,7 +14992,7 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class ColumnSeries : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's render.</summary>
         public void Render(TypedSource<Series> series) => Method([(Arg<Series>)series]);
@@ -15072,7 +15001,7 @@ public sealed class FusionPivotView : FusionComponent
         public void UpdateDirection(TypedSource<Series> series, Arg<IReadOnlyList<double>> point) => Method([(Arg<Series>)series, point]);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Interface for a class Column.</summary>
@@ -15131,19 +15060,19 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class DataLabel : JsObject
     {
         /// <summary>Mirrors EJ2's calculateTemplateLabelSize.</summary>
-        public void CalculateTemplateLabelSize(TypedSource<HTEle> parentElement, TypedSource<HTEle> childElement, TypedSource<Points> point, TypedSource<Series> series, TypedSource<DataLabelSettingsModel> dataLabel, Arg<int> labelIndex, TypedSource<Rect> clip, Arg<bool> redraw, Arg<bool> isReactCallback, Arg<double> angle) => Method([(Arg<HTEle>)parentElement, (Arg<HTEle>)childElement, (Arg<Points>)point, (Arg<Series>)series, (Arg<DataLabelSettingsModel>)dataLabel, labelIndex, (Arg<Rect>)clip, redraw, isReactCallback, angle]);
+        public void CalculateTemplateLabelSize(TypedSource<HTMLElement> parentElement, TypedSource<HTMLElement> childElement, TypedSource<Points> point, TypedSource<Series> series, TypedSource<DataLabelSettingsModel> dataLabel, Arg<int> labelIndex, TypedSource<Rect> clip, Arg<bool> redraw, Arg<bool> isReactCallback, Arg<double> angle) => Method([(Arg<HTMLElement>)parentElement, (Arg<HTMLElement>)childElement, (Arg<Points>)point, (Arg<Series>)series, (Arg<DataLabelSettingsModel>)dataLabel, labelIndex, (Arg<Rect>)clip, redraw, isReactCallback, angle]);
 
         /// <summary>Mirrors EJ2's calculateTemplateLabelSize.</summary>
-        public void CalculateTemplateLabelSize(TypedSource<HTEle> parentElement, TypedSource<HTEle> childElement, TypedSource<Points> point, TypedSource<Series> series, TypedSource<DataLabelSettingsModel> dataLabel, Arg<int> labelIndex, TypedSource<Rect> clip, Arg<bool> redraw, Arg<bool> isReactCallback) => Method([(Arg<HTEle>)parentElement, (Arg<HTEle>)childElement, (Arg<Points>)point, (Arg<Series>)series, (Arg<DataLabelSettingsModel>)dataLabel, labelIndex, (Arg<Rect>)clip, redraw, isReactCallback]);
+        public void CalculateTemplateLabelSize(TypedSource<HTMLElement> parentElement, TypedSource<HTMLElement> childElement, TypedSource<Points> point, TypedSource<Series> series, TypedSource<DataLabelSettingsModel> dataLabel, Arg<int> labelIndex, TypedSource<Rect> clip, Arg<bool> redraw, Arg<bool> isReactCallback) => Method([(Arg<HTMLElement>)parentElement, (Arg<HTMLElement>)childElement, (Arg<Points>)point, (Arg<Series>)series, (Arg<DataLabelSettingsModel>)dataLabel, labelIndex, (Arg<Rect>)clip, redraw, isReactCallback]);
 
         /// <summary>Mirrors EJ2's calculateTemplateLabelSize.</summary>
-        public void CalculateTemplateLabelSize(TypedSource<HTEle> parentElement, TypedSource<HTEle> childElement, TypedSource<Points> point, TypedSource<Series> series, TypedSource<DataLabelSettingsModel> dataLabel, Arg<int> labelIndex, TypedSource<Rect> clip, Arg<bool> redraw) => Method([(Arg<HTEle>)parentElement, (Arg<HTEle>)childElement, (Arg<Points>)point, (Arg<Series>)series, (Arg<DataLabelSettingsModel>)dataLabel, labelIndex, (Arg<Rect>)clip, redraw]);
+        public void CalculateTemplateLabelSize(TypedSource<HTMLElement> parentElement, TypedSource<HTMLElement> childElement, TypedSource<Points> point, TypedSource<Series> series, TypedSource<DataLabelSettingsModel> dataLabel, Arg<int> labelIndex, TypedSource<Rect> clip, Arg<bool> redraw) => Method([(Arg<HTMLElement>)parentElement, (Arg<HTMLElement>)childElement, (Arg<Points>)point, (Arg<Series>)series, (Arg<DataLabelSettingsModel>)dataLabel, labelIndex, (Arg<Rect>)clip, redraw]);
 
         /// <summary>Mirrors EJ2's commonId.</summary>
         public Property<string> CommonId => Property<string>();
 
         /// <summary>Mirrors EJ2's renderDataLabel.</summary>
-        public LiveObjects<ElementObject> RenderDataLabel(TypedSource<Series> series, TypedSource<Points> point, TypedSource<HTEle> element, TypedSource<DataLabelSettingsModel> dataLabel) => ReturnedObjects<ElementObject>([(Arg<Series>)series, (Arg<Points>)point, (Arg<HTEle>)element, (Arg<DataLabelSettingsModel>)dataLabel]);
+        public LiveObjects<ElementObject> RenderDataLabel(TypedSource<Series> series, TypedSource<Points> point, TypedSource<HTMLElement> element, TypedSource<DataLabelSettingsModel> dataLabel) => ReturnedObjects<ElementObject>([(Arg<Series>)series, (Arg<Points>)point, (Arg<HTMLElement>)element, (Arg<DataLabelSettingsModel>)dataLabel]);
 
         /// <summary>Renders the stack labels for the chart.</summary>
         public void RenderStackLabels() => Method();
@@ -15292,10 +15221,10 @@ public sealed class FusionPivotView : FusionComponent
         public void CalculateDragSelectedElements(TypedSource<ChartObject> chart, TypedSource<Rect> dragRect) => Method([(Arg<ChartObject>)chart, (Arg<Rect>)dragRect]);
 
         /// <summary>Calculates the selected elements based on the target element and event type.</summary>
-        public void CalculateSelectedElements(TypedSource<HTEle> targetElement, Arg<string> eventType, Arg<bool> pointClick) => Method([(Arg<HTEle>)targetElement, eventType, pointClick]);
+        public void CalculateSelectedElements(TypedSource<HTMLElement> targetElement, Arg<string> eventType, Arg<bool> pointClick) => Method([(Arg<HTMLElement>)targetElement, eventType, pointClick]);
 
         /// <summary>Calculates the selected elements based on the target element and event type.</summary>
-        public void CalculateSelectedElements(TypedSource<HTEle> targetElement, Arg<string> eventType) => Method([(Arg<HTEle>)targetElement, eventType]);
+        public void CalculateSelectedElements(TypedSource<HTMLElement> targetElement, Arg<string> eventType) => Method([(Arg<HTMLElement>)targetElement, eventType]);
 
         /// <summary>Checks and updates the selection state of elements based on the provided criteria.</summary>
         public void CheckSelectionElements(TypedSource<ElementObject> element, Arg<string> className, Arg<bool> visibility, Arg<bool> isLegend, Arg<double> series, Arg<string> legendStrokeColor) => Method([(Arg<ElementObject>)element, className, visibility, isLegend, series, legendStrokeColor]);
@@ -15313,7 +15242,7 @@ public sealed class FusionPivotView : FusionComponent
         public void ClusterSelection(TypedSource<ChartObject> chart, TypedSource<Index> index) => Method([(Arg<ChartObject>)chart, (Arg<Index>)index]);
 
         /// <summary>Completes the selection process.</summary>
-        public void CompleteSelection(TypedSource<HTEle> target, Arg<string> eventType) => Method([(Arg<HTEle>)target, eventType]);
+        public void CompleteSelection(TypedSource<HTMLElement> target, Arg<string> eventType) => Method([(Arg<HTMLElement>)target, eventType]);
 
         /// <summary>Initiates the drag operation.</summary>
         public void DragStart(TypedSource<ChartObject> chart, TypedSource<Rect> seriesClipRect, Arg<double> mouseDownX, Arg<double> mouseDownY, TypedSource<EventObject> @event) => Method([(Arg<ChartObject>)chart, (Arg<Rect>)seriesClipRect, mouseDownX, mouseDownY, (Arg<EventObject>)@event]);
@@ -15450,13 +15379,13 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class HiloOpenCloseSeries : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's updateDirection.</summary>
         public void UpdateDirection(TypedSource<Series> series, Arg<IReadOnlyList<double>> point) => Method([(Arg<Series>)series, point]);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>The HiloSeries module is used to render the hilo series.</summary>
@@ -15464,13 +15393,13 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class HiloSeries : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's updateDirection.</summary>
         public void UpdateDirection(TypedSource<Series> series, Arg<IReadOnlyList<double>> point) => Method([(Arg<Series>)series, point]);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>The HistogramSeries module is used to render the histogram series.</summary>
@@ -15478,7 +15407,7 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class HistogramSeries : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's render.</summary>
         public void Render(TypedSource<Series> series) => Method([(Arg<Series>)series]);
@@ -15487,7 +15416,7 @@ public sealed class FusionPivotView : FusionComponent
         public void UpdateDirection(TypedSource<Series> series, Arg<IReadOnlyList<double>> point) => Method([(Arg<Series>)series, point]);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Interface for a class TechnicalIndicator.</summary>
@@ -15853,13 +15782,13 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class ParetoSeries : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's paretoAxes.</summary>
         public LiveObjects<Axis> ParetoAxes => LiveObjects<Axis>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>The PolarSeries module is used to render the polar series.</summary>
@@ -15992,13 +15921,13 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class RangeColumnSeries : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's updateDirection.</summary>
         public void UpdateDirection(TypedSource<Series> series, Arg<IReadOnlyList<double>> point) => Method([(Arg<Series>)series, point]);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>The RangeStepAreaSeries module is used to render the range step area series.</summary>
@@ -16120,10 +16049,10 @@ public sealed class FusionPivotView : FusionComponent
         public void CalculateDragSelectedElements(TypedSource<ChartObject> chart, TypedSource<Rect> dragRect) => Method([(Arg<ChartObject>)chart, (Arg<Rect>)dragRect]);
 
         /// <summary>Calculates the selected elements based on the target element and event type.</summary>
-        public void CalculateSelectedElements(TypedSource<HTEle> targetElement, Arg<string> eventType, Arg<bool> pointClick) => Method([(Arg<HTEle>)targetElement, eventType, pointClick]);
+        public void CalculateSelectedElements(TypedSource<HTMLElement> targetElement, Arg<string> eventType, Arg<bool> pointClick) => Method([(Arg<HTMLElement>)targetElement, eventType, pointClick]);
 
         /// <summary>Calculates the selected elements based on the target element and event type.</summary>
-        public void CalculateSelectedElements(TypedSource<HTEle> targetElement, Arg<string> eventType) => Method([(Arg<HTEle>)targetElement, eventType]);
+        public void CalculateSelectedElements(TypedSource<HTMLElement> targetElement, Arg<string> eventType) => Method([(Arg<HTMLElement>)targetElement, eventType]);
 
         /// <summary>Checks and updates the selection state of elements based on the provided criteria.</summary>
         public void CheckSelectionElements(TypedSource<ElementObject> element, Arg<string> className, Arg<bool> visibility, Arg<bool> isLegend, Arg<double> series, Arg<string> legendStrokeColor) => Method([(Arg<ElementObject>)element, className, visibility, isLegend, series, legendStrokeColor]);
@@ -16141,7 +16070,7 @@ public sealed class FusionPivotView : FusionComponent
         public void ClusterSelection(TypedSource<ChartObject> chart, TypedSource<Index> index) => Method([(Arg<ChartObject>)chart, (Arg<Index>)index]);
 
         /// <summary>Completes the selection process.</summary>
-        public void CompleteSelection(TypedSource<HTEle> target, Arg<string> eventType) => Method([(Arg<HTEle>)target, eventType]);
+        public void CompleteSelection(TypedSource<HTMLElement> target, Arg<string> eventType) => Method([(Arg<HTMLElement>)target, eventType]);
 
         /// <summary>Initiates the drag operation.</summary>
         public void DragStart(TypedSource<ChartObject> chart, TypedSource<Rect> seriesClipRect, Arg<double> mouseDownX, Arg<double> mouseDownY, TypedSource<EventObject> @event) => Method([(Arg<ChartObject>)chart, (Arg<Rect>)seriesClipRect, mouseDownX, mouseDownY, (Arg<EventObject>)@event]);
@@ -16452,7 +16381,7 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class StackingBarSeries : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's render.</summary>
         public void Render(TypedSource<Series> series) => Method([(Arg<Series>)series]);
@@ -16461,7 +16390,7 @@ public sealed class FusionPivotView : FusionComponent
         public void UpdateDirection(TypedSource<Series> series, Arg<IReadOnlyList<double>> point) => Method([(Arg<Series>)series, point]);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>The StackingColumnSeries module is used to render the stacking column series.</summary>
@@ -16469,7 +16398,7 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class StackingColumnSeries : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's render.</summary>
         public void Render(TypedSource<Series> series) => Method([(Arg<Series>)series]);
@@ -16478,7 +16407,7 @@ public sealed class FusionPivotView : FusionComponent
         public void UpdateDirection(TypedSource<Series> series, Arg<IReadOnlyList<double>> point) => Method([(Arg<Series>)series, point]);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>The StackingLineSeries module is used to render the stacking line series.</summary>
@@ -16766,7 +16695,7 @@ public sealed class FusionPivotView : FusionComponent
         public void CreateTooltip(TypedSource<Chart3D> chart, Arg<bool> isFirst, TypedSource<ChartLocation> location, TypedSource<ChartLocation> clipLocation, TypedSource<Points> point, Arg<IReadOnlyList<FusionPivotViewChartShape>> shapes, Arg<double> offset, TypedSource<Rect> bounds) => Method([(Arg<Chart3D>)chart, isFirst, (Arg<ChartLocation>)location, (Arg<ChartLocation>)clipLocation, (Arg<Points>)point, shapes, offset, (Arg<Rect>)bounds]);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's elementSize.</summary>
         public Size ElementSize => LiveObject<Size>();
@@ -16781,7 +16710,7 @@ public sealed class FusionPivotView : FusionComponent
         public PointData GetClosestX(TypedSource<ChartObject> chart, TypedSource<Series> series) => ReturnedObject<PointData>([(Arg<ChartObject>)chart, (Arg<Series>)series]);
 
         /// <summary>Mirrors EJ2's getElement.</summary>
-        public HTEle GetElement(Arg<string> id) => ReturnedObject<HTEle>([id]);
+        public HTMLElement GetElement(Arg<string> id) => ReturnedObject<HTMLElement>([id]);
 
         /// <summary>Mirrors EJ2's header.</summary>
         public Property<string> Header => Property<string>();
@@ -16862,7 +16791,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<double> ToolTipInterval => Property<double>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's elementSize.</summary>
         public ReadOnly<Size> ElementSizeSource => ReadOnly<Size>(name: "elementSize");
@@ -16879,10 +16808,10 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class WaterfallSeries : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>The Zooming module handles zooming functionality for charts.</summary>
@@ -17228,7 +17157,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> ClosedBy => Property<string>(optional: true);
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public HTEle Container => LiveObject<HTEle>();
+        public HTMLElement Container => LiveObject<HTMLElement>();
 
         /// <summary>Returns the element of the dialog.</summary>
         public ElementObject Element => LiveObject<ElementObject>();
@@ -17246,10 +17175,10 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Target => Property<string>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTEle> ContainerSource => ReadOnly<HTEle>(name: "container");
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
 
         /// <summary>Returns the element of the dialog.</summary>
         public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
@@ -17258,7 +17187,7 @@ public sealed class FusionPivotView : FusionComponent
         public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>Provides information about a BeforeOpen event.</summary>
@@ -17269,7 +17198,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public HTEle Container => LiveObject<HTEle>();
+        public HTMLElement Container => LiveObject<HTMLElement>();
 
         /// <summary>Returns the element of the dialog.</summary>
         public ElementObject Element => LiveObject<ElementObject>();
@@ -17281,16 +17210,16 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Target => Property<string>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTEle> ContainerSource => ReadOnly<HTEle>(name: "container");
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
 
         /// <summary>Returns the element of the dialog.</summary>
         public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
@@ -17451,7 +17380,7 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class OpenCloseMenuEventArgs : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's items.</summary>
         public Property<IReadOnlyList<TRow>> Items<TRow>() => Property<IReadOnlyList<TRow>>();
@@ -17463,7 +17392,7 @@ public sealed class FusionPivotView : FusionComponent
         public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Interface for a class Dialog.</summary>
@@ -17549,7 +17478,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string?> Target => Property<string?>(optional: true);
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true, nullable: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true, nullable: true);
 
         /// <summary>Specifies the value that represents whether the dialog component is visible.</summary>
         public Property<bool> Visible => Property<bool>(optional: true);
@@ -17564,7 +17493,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<int> ZIndex => Property<int>(optional: true);
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as DetailTemplateRow.</summary>
@@ -17600,22 +17529,22 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>Defines the current Toolbar item.</summary>
-        public HTEle CurrentItem => LiveObject<HTEle>(optional: true);
+        public HTMLElement CurrentItem => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Specifies name of the event.</summary>
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Defines the next Toolbar item.</summary>
-        public HTEle NextItem => LiveObject<HTEle>(optional: true);
+        public HTMLElement NextItem => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Defines the keyboard event arguments.</summary>
         public KeyboardEventArgsObject OriginalEvent => LiveObject<KeyboardEventArgsObject>();
 
         /// <summary>Defines the current Toolbar item.</summary>
-        public ReadOnly<HTEle?> CurrentItemSource => ReadOnly<HTEle?>(name: "currentItem", optional: true);
+        public ReadOnly<HTMLElement?> CurrentItemSource => ReadOnly<HTMLElement?>(name: "currentItem", optional: true);
 
         /// <summary>Defines the next Toolbar item.</summary>
-        public ReadOnly<HTEle?> NextItemSource => ReadOnly<HTEle?>(name: "nextItem", optional: true);
+        public ReadOnly<HTMLElement?> NextItemSource => ReadOnly<HTMLElement?>(name: "nextItem", optional: true);
     }
 
     /// <summary>Interface for a class MultiLevelCategories.</summary>
@@ -17830,7 +17759,7 @@ public sealed class FusionPivotView : FusionComponent
         public LiveObjects<AccumulationAnnotationSettingsModel> Annotations => LiveObjects<AccumulationAnnotationSettingsModel>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -17896,7 +17825,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>If set to true, enables animation for the accumulation chart.</summary>
         public Property<bool> EnableAnimation => Property<bool>();
@@ -17935,7 +17864,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<double> FocusBorderWidth => Property<double>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>The height of the chart as a string, allowing input in formats such as '100px' or '100%'.</summary>
         public Property<string?> Height => Property<string?>();
@@ -18082,7 +18011,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string?> Width => Property<string?>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as Index.</summary>
@@ -18113,7 +18042,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> Animated => Property<bool>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -18191,7 +18120,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Enables or disables the export feature in the 3D chart.</summary>
         public Property<bool> EnableExport => Property<bool>();
@@ -18215,7 +18144,7 @@ public sealed class FusionPivotView : FusionComponent
         public Export3D Export3DModule => LiveObject<Export3D>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>The height of the chart as a string accepts input both as '100px' or '100%'.</summary>
         public Property<string?> Height => Property<string?>();
@@ -18224,7 +18153,7 @@ public sealed class FusionPivotView : FusionComponent
         public Highlight3D Highlight3DModule => LiveObject<Highlight3D>();
 
         /// <summary>Mirrors EJ2's highlightAnimation.</summary>
-        public void HighlightAnimation(TypedSource<HTEle> element, Arg<int> index, Arg<double> duration, Arg<double> startOpacity) => Method([(Arg<HTEle>)element, index, duration, startOpacity]);
+        public void HighlightAnimation(TypedSource<HTMLElement> element, Arg<int> index, Arg<double> duration, Arg<double> startOpacity) => Method([(Arg<HTMLElement>)element, index, duration, startOpacity]);
 
         /// <summary>Defines the color for the highlighted data point.</summary>
         public Property<string> HighlightColor => Property<string>();
@@ -18356,7 +18285,7 @@ public sealed class FusionPivotView : FusionComponent
         public void ServerDataBind() => Method();
 
         /// <summary>Mirrors EJ2's stopElementAnimation.</summary>
-        public void StopElementAnimation(TypedSource<HTEle> element, Arg<int> index) => Method([(Arg<HTEle>)element, index]);
+        public void StopElementAnimation(TypedSource<HTMLElement> element, Arg<int> index) => Method([(Arg<HTMLElement>)element, index]);
 
         /// <summary>SubTitle of the chart.</summary>
         public Property<string> SubTitle => Property<string>();
@@ -18401,7 +18330,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string?> Width => Property<string?>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Represents the circular 3D chart control.</summary>
@@ -18415,7 +18344,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -18487,7 +18416,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>If set true, enables the animation for circular 3D chart.</summary>
         public Property<bool> EnableAnimation => Property<bool>();
@@ -18508,7 +18437,7 @@ public sealed class FusionPivotView : FusionComponent
         public void Export(Arg<FusionPivotViewAccumulationChartExportType> type, Arg<string> fileName) => Method([type, fileName]);
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>The height of the chart as a string, accepting input as both '100px' or '100%'.</summary>
         public Property<string?> Height => Property<string?>();
@@ -18658,7 +18587,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string?> Width => Property<string?>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as IAxisData.</summary>
@@ -19228,7 +19157,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -19246,7 +19175,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Enable or disable persisting component's state between page reloads.</summary>
         public Property<bool> EnablePersistence => Property<bool>();
@@ -19258,7 +19187,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> FadeOuted => Property<bool>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's ignoreCollectionWatch.</summary>
         public Property<bool> IgnoreCollectionWatch => Property<bool>();
@@ -19294,7 +19223,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> ShowNearestTooltip => Property<bool>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Interface for a class ToolbarPosition.</summary>
@@ -19531,7 +19460,7 @@ public sealed class FusionPivotView : FusionComponent
         public void CreateTooltip(TypedSource<Chart3D> chart, Arg<bool> isFirst, TypedSource<ChartLocation> location, TypedSource<ChartLocation> clipLocation, TypedSource<Points> point, Arg<IReadOnlyList<FusionPivotViewChartShape>> shapes, Arg<double> offset, TypedSource<Rect> bounds) => Method([(Arg<Chart3D>)chart, isFirst, (Arg<ChartLocation>)location, (Arg<ChartLocation>)clipLocation, (Arg<Points>)point, shapes, offset, (Arg<Rect>)bounds]);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's elementSize.</summary>
         public Size ElementSize => LiveObject<Size>();
@@ -19546,7 +19475,7 @@ public sealed class FusionPivotView : FusionComponent
         public PointData GetClosestX(TypedSource<ChartObject> chart, TypedSource<Series> series) => ReturnedObject<PointData>([(Arg<ChartObject>)chart, (Arg<Series>)series]);
 
         /// <summary>Mirrors EJ2's getElement.</summary>
-        public HTEle GetElement(Arg<string> id) => ReturnedObject<HTEle>([id]);
+        public HTMLElement GetElement(Arg<string> id) => ReturnedObject<HTMLElement>([id]);
 
         /// <summary>Mirrors EJ2's header.</summary>
         public Property<string> Header => Property<string>();
@@ -19627,7 +19556,7 @@ public sealed class FusionPivotView : FusionComponent
         public ReadOnly<AccumulationChart> AccumulationSource => ReadOnly<AccumulationChart>(name: "accumulation");
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's elementSize.</summary>
         public ReadOnly<Size> ElementSizeSource => ReadOnly<Size>(name: "elementSize");
@@ -20362,7 +20291,7 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class Highlight3D : JsObject
     {
         /// <summary>Calculates the selected elements based on the provided target element and event type.</summary>
-        public void CalculateSelectedElements(TypedSource<HTEle> targetElement, Arg<string> eventType) => Method([(Arg<HTEle>)targetElement, eventType]);
+        public void CalculateSelectedElements(TypedSource<HTMLElement> targetElement, Arg<string> eventType) => Method([(Arg<HTMLElement>)targetElement, eventType]);
 
         /// <summary>Checks the selection status of specified chart elements and updates their appearance.</summary>
         public void CheckSelectionElements(TypedSource<ElementObject> element, Arg<string> className, Arg<bool> visibility, Arg<double> series, Arg<string> legendStrokeColor) => Method([(Arg<ElementObject>)element, className, visibility, series, legendStrokeColor]);
@@ -20686,7 +20615,7 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class Selection3D : JsObject
     {
         /// <summary>Calculates the selected elements based on the provided target element and event type.</summary>
-        public void CalculateSelectedElements(TypedSource<HTEle> targetElement, Arg<string> eventType) => Method([(Arg<HTEle>)targetElement, eventType]);
+        public void CalculateSelectedElements(TypedSource<HTMLElement> targetElement, Arg<string> eventType) => Method([(Arg<HTMLElement>)targetElement, eventType]);
 
         /// <summary>Checks the selection status of specified chart elements and updates their appearance.</summary>
         public void CheckSelectionElements(TypedSource<ElementObject> element, Arg<string> className, Arg<bool> visibility, Arg<double> series, Arg<string> legendStrokeColor) => Method([(Arg<ElementObject>)element, className, visibility, series, legendStrokeColor]);
@@ -21072,7 +21001,7 @@ public sealed class FusionPivotView : FusionComponent
         public void CreateTooltip(TypedSource<Chart3D> chart, Arg<bool> isFirst, TypedSource<ChartLocation> location, TypedSource<ChartLocation> clipLocation, TypedSource<Points> point, Arg<IReadOnlyList<FusionPivotViewChartShape>> shapes, Arg<double> offset, TypedSource<Rect> bounds) => Method([(Arg<Chart3D>)chart, isFirst, (Arg<ChartLocation>)location, (Arg<ChartLocation>)clipLocation, (Arg<Points>)point, shapes, offset, (Arg<Rect>)bounds]);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's elementSize.</summary>
         public Size ElementSize => LiveObject<Size>();
@@ -21087,7 +21016,7 @@ public sealed class FusionPivotView : FusionComponent
         public PointData GetClosestX(TypedSource<ChartObject> chart, TypedSource<Series> series) => ReturnedObject<PointData>([(Arg<ChartObject>)chart, (Arg<Series>)series]);
 
         /// <summary>Mirrors EJ2's getElement.</summary>
-        public HTEle GetElement(Arg<string> id) => ReturnedObject<HTEle>([id]);
+        public HTMLElement GetElement(Arg<string> id) => ReturnedObject<HTMLElement>([id]);
 
         /// <summary>Mirrors EJ2's header.</summary>
         public Property<string> Header => Property<string>();
@@ -21177,7 +21106,7 @@ public sealed class FusionPivotView : FusionComponent
         public ReadOnly<Chart3D> Chart3DSource => ReadOnly<Chart3D>(name: "chart3D");
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's elementSize.</summary>
         public ReadOnly<Size> ElementSizeSource => ReadOnly<Size>(name: "elementSize");

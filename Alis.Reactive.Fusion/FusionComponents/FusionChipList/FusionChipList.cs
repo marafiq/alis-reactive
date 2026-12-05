@@ -60,7 +60,7 @@ public sealed class FusionChipList : FusionComponent
     public Property<string?> DragArea => Property<string?>();
 
     /// <summary>Specifies the target in which the draggable element can be moved and dropped.</summary>
-    public HTEle DragAreaElement => LiveObject<HTEle>(name: "dragArea", nullable: true);
+    public HTMLElement DragAreaElement => LiveObject<HTMLElement>(name: "dragArea", nullable: true);
 
     /// <summary>Fires when a chip item starts moving due to a drag action.</summary>
     public Event<DragAndDropEventArgs> DragStart => Event<DragAndDropEventArgs>();
@@ -72,7 +72,7 @@ public sealed class FusionChipList : FusionComponent
     public Event<DragAndDropEventArgs> Dragging => Event<DragAndDropEventArgs>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>Enables or disables the delete functionality of a chip.</summary>
     public Property<bool> EnableDelete => Property<bool>();
@@ -87,7 +87,7 @@ public sealed class FusionChipList : FusionComponent
     public Property<bool> Enabled => Property<bool>();
 
     /// <summary>A function that finds chip based on given input.</summary>
-    public ChipDataArgs Find(TypedSource<HTEle> fields) => ReturnedObject<ChipDataArgs>([(Arg<HTEle>)fields]);
+    public ChipDataArgs Find(TypedSource<HTMLElement> fields) => ReturnedObject<ChipDataArgs>([(Arg<HTMLElement>)fields]);
 
     /// <summary>A function that finds chip based on given input.</summary>
     public ChipDataArgs Find(Arg<double> fields) => ReturnedObject<ChipDataArgs>([fields]);
@@ -99,7 +99,7 @@ public sealed class FusionChipList : FusionComponent
     public MethodResult<string> GetPersistData() => Method<string>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Returns the selected chip(s) data.</summary>
     public SelectedItems GetSelectedChips() => ReturnedObject<SelectedItems>(nullable: true);
@@ -126,7 +126,7 @@ public sealed class FusionChipList : FusionComponent
     public void Refresh() => Method();
 
     /// <summary>Allows removing the chip item(s) by passing a single or array of string, number, or ChipModel values.</summary>
-    public void Remove(TypedSource<HTEle> fields) => Method([(Arg<HTEle>)fields]);
+    public void Remove(TypedSource<HTMLElement> fields) => Method([(Arg<HTMLElement>)fields]);
 
     /// <summary>Allows removing the chip item(s) by passing a single or array of string, number, or ChipModel values.</summary>
     public void Remove(Arg<double> fields) => Method([fields]);
@@ -135,7 +135,7 @@ public sealed class FusionChipList : FusionComponent
     public void Remove(Arg<IReadOnlyList<double>> fields) => Method([fields]);
 
     /// <summary>Allows selecting the chip item(s) by passing a single or array of string, number, or ChipModel values.</summary>
-    public void Select(TypedSource<HTEle> fields, Arg<FusionChipListSelectionType> selectionType) => Method([(Arg<HTEle>)fields, selectionType]);
+    public void Select(TypedSource<HTMLElement> fields, Arg<FusionChipListSelectionType> selectionType) => Method([(Arg<HTMLElement>)fields, selectionType]);
 
     /// <summary>Allows selecting the chip item(s) by passing a single or array of string, number, or ChipModel values.</summary>
     public void Select(Arg<double> fields, Arg<FusionChipListSelectionType> selectionType) => Method([fields, selectionType]);
@@ -147,7 +147,7 @@ public sealed class FusionChipList : FusionComponent
     public void Select(Arg<IReadOnlyList<string>> fields, Arg<FusionChipListSelectionType> selectionType) => Method([fields, selectionType]);
 
     /// <summary>Allows selecting the chip item(s) by passing a single or array of string, number, or ChipModel values.</summary>
-    public void Select(TypedSource<HTEle> fields) => Method([(Arg<HTEle>)fields]);
+    public void Select(TypedSource<HTMLElement> fields) => Method([(Arg<HTMLElement>)fields]);
 
     /// <summary>Allows selecting the chip item(s) by passing a single or array of string, number, or ChipModel values.</summary>
     public void Select(Arg<double> fields) => Method([fields]);
@@ -171,10 +171,10 @@ public sealed class FusionChipList : FusionComponent
     public Property<string> TrailingIconUrl => Property<string>();
 
     /// <summary>Specifies the target in which the draggable element can be moved and dropped.</summary>
-    public ReadOnly<HTEle?> DragAreaElementSource => ReadOnly<HTEle?>(name: "dragArea");
+    public ReadOnly<HTMLElement?> DragAreaElementSource => ReadOnly<HTMLElement?>(name: "dragArea");
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+    public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
     /// <summary>What EJ2 passes or holds as ChipModel.</summary>
     [Mirrors("@syncfusion/ej2-buttons", "ChipModel")]
@@ -231,7 +231,7 @@ public sealed class FusionChipList : FusionComponent
         public Property<string> Data => Property<string>();
 
         /// <summary>It denotes the clicked item element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Gets event, which EJ2 passes here at run time (seen by the probe).</summary>
         public PointerEvent EventValue => LiveObject<PointerEvent>(name: "event");
@@ -249,7 +249,7 @@ public sealed class FusionChipList : FusionComponent
         public Property<string> Name => Property<string>();
 
         /// <summary>It denotes the clicked item element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as DeleteEventArgs.</summary>
@@ -263,7 +263,7 @@ public sealed class FusionChipList : FusionComponent
         public Property<string> Data => Property<string>();
 
         /// <summary>It denotes the deleted Item element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Gets event, which EJ2 passes here at run time (seen by the probe).</summary>
         public PointerEvent EventValue => LiveObject<PointerEvent>(name: "event");
@@ -278,7 +278,7 @@ public sealed class FusionChipList : FusionComponent
         public Property<string> Name => Property<string>();
 
         /// <summary>It denotes the deleted Item element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as ChipDeletedEventArgs.</summary>
@@ -299,11 +299,14 @@ public sealed class FusionChipList : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Gets element, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -383,22 +386,22 @@ public sealed class FusionChipList : FusionComponent
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>Return the currently dragged chip item.</summary>
-        public HTEle DraggedItem => LiveObject<HTEle>();
+        public HTMLElement DraggedItem => LiveObject<HTMLElement>();
 
         /// <summary>Gets draggedItemData, which EJ2 passes here at run time (seen by the probe).</summary>
         public DragAndDropEventArgsDraggedItemData DraggedItemData => LiveObject<DragAndDropEventArgsDraggedItemData>();
 
         /// <summary>Return the dragged element destination target.</summary>
-        public HTEle DropTarget => LiveObject<HTEle>(nullable: true);
+        public HTMLElement DropTarget => LiveObject<HTMLElement>(nullable: true);
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
 
         /// <summary>Return the currently dragged chip item.</summary>
-        public ReadOnly<HTEle> DraggedItemSource => ReadOnly<HTEle>(name: "draggedItem");
+        public ReadOnly<HTMLElement> DraggedItemSource => ReadOnly<HTMLElement>(name: "draggedItem");
 
         /// <summary>Return the dragged element destination target.</summary>
-        public ReadOnly<HTEle?> DropTargetSource => ReadOnly<HTEle?>(name: "dropTarget");
+        public ReadOnly<HTMLElement?> DropTargetSource => ReadOnly<HTMLElement?>(name: "dropTarget");
     }
 
     /// <summary>What EJ2 passes or holds as ChipDataArgs.</summary>
@@ -406,7 +409,7 @@ public sealed class FusionChipList : FusionComponent
     public sealed class ChipDataArgs : JsObject
     {
         /// <summary>It denotes the item element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>It denotes the Item index.</summary>
         public Property<int> Index => Property<int>();
@@ -415,7 +418,7 @@ public sealed class FusionChipList : FusionComponent
         public ReadOnly<string?> Text => ReadOnly<string?>();
 
         /// <summary>It denotes the item element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as SelectedItems.</summary>
@@ -426,7 +429,7 @@ public sealed class FusionChipList : FusionComponent
         public Property<IReadOnlyList<int>> Indexes => Property<IReadOnlyList<int>>(name: "Indexes");
 
         /// <summary>It denotes the selected items element.</summary>
-        public LiveObjects<HTEle> Elements => LiveObjects<HTEle>();
+        public LiveObjects<HTMLElement> Elements => LiveObjects<HTMLElement>();
 
         /// <summary>It denotes the selected items text.</summary>
         public Property<IReadOnlyList<string>> Texts => Property<IReadOnlyList<string>>();
@@ -476,80 +479,6 @@ public sealed class FusionChipList : FusionComponent
         public ReadOnly<string> Type => ReadOnly<string>();
     }
 
-    /// <summary>The HTMLElement interface represents any HTML element.</summary>
-    [Mirrors("lib.dom", "HTMLElement")]
-    public sealed class HTMLElement : JsObject
-    {
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
-        public void Blur() => Method();
-
-        /// <summary>The className property of the Element interface gets and sets the value of the class attribute of the specified element.</summary>
-        public Property<string> ClassName => Property<string>();
-
-        /// <summary>The HTMLElement.click() method simulates a mouse click on an element.</summary>
-        public void Click() => Method();
-
-        /// <summary>The clientHeight read-only property of the Element interface is zero for elements with no CSS or inline layout boxes; otherwise, it's the inner height of an element in pixels.</summary>
-        public ReadOnly<double> ClientHeight => ReadOnly<double>();
-
-        /// <summary>The clientWidth read-only property of the Element interface is zero for inline elements and elements with no CSS; otherwise, it's the inner width of an element in pixels.</summary>
-        public ReadOnly<double> ClientWidth => ReadOnly<double>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus).</summary>
-        public void Focus() => Method();
-
-        /// <summary>The getAttribute() method of the Element interface returns the value of a specified attribute on the element.</summary>
-        public MethodResult<string?> GetAttribute(Arg<string> qualifiedName) => Method<string?>([qualifiedName]);
-
-        /// <summary>The Element.hasAttribute() method returns a Boolean value indicating whether the specified element has the specified attribute or not.</summary>
-        public MethodResult<bool> HasAttribute(Arg<string> qualifiedName) => Method<bool>([qualifiedName]);
-
-        /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
-        public Property<string> Id => Property<string>();
-
-        /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
-        public Property<string> InnerText => Property<string>();
-
-        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
-        public ReadOnly<string> NodeName => ReadOnly<string>();
-
-        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
-        public ReadOnly<double> NodeType => ReadOnly<double>();
-
-        /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
-        public ReadOnly<double> OffsetHeight => ReadOnly<double>();
-
-        /// <summary>The offsetLeft read-only property of the HTMLElement interface returns the number of pixels that the upper left corner of the current element is offset to the left within the HTMLElement.offsetParent node.</summary>
-        public ReadOnly<double> OffsetLeft => ReadOnly<double>();
-
-        /// <summary>The offsetTop read-only property of the HTMLElement interface returns the distance from the outer border of the current element (including its margin) to the top padding edge of the offsetParent, the closest positioned ancestor element.</summary>
-        public ReadOnly<double> OffsetTop => ReadOnly<double>();
-
-        /// <summary>The offsetWidth read-only property of the HTMLElement interface returns the layout width of an element as an integer.</summary>
-        public ReadOnly<double> OffsetWidth => ReadOnly<double>();
-
-        /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollHeight => ReadOnly<double>();
-
-        /// <summary>The scrollLeft property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its left edge.</summary>
-        public Property<double> ScrollLeft => Property<double>();
-
-        /// <summary>The scrollTop property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its top edge.</summary>
-        public Property<double> ScrollTop => Property<double>();
-
-        /// <summary>The scrollWidth read-only property of the Element interface is a measurement of the width of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollWidth => ReadOnly<double>();
-
-        /// <summary>The tagName read-only property of the Element interface returns the tag name of the element on which it's called.</summary>
-        public ReadOnly<string> TagName => ReadOnly<string>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
-        public Property<string> TextContent => Property<string>();
-
-        /// <summary>The HTMLElement.title property represents the title of the element: the text usually displayed in a 'tooltip' popup when the mouse is over the node.</summary>
-        public Property<string> Title => Property<string>();
-    }
-
     /// <summary>What EJ2 passes or holds as ChipList.DragAndDropEventArgs.draggedItemData.</summary>
     [Mirrors("@syncfusion/ej2-buttons", "ChipList.DragAndDropEventArgs.draggedItemData")]
     public sealed class DragAndDropEventArgsDraggedItemData : JsObject
@@ -565,6 +494,9 @@ public sealed class FusionChipList : FusionComponent
 
         /// <summary>Gets text, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Text => Property<string>();
+
+        /// <summary>Gets element, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 }
 

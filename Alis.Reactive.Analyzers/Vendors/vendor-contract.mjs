@@ -89,6 +89,15 @@ const hidden = (node) =>
   (ts.getCombinedModifierFlags(node) & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected)) !== 0 ||
   (node.name !== undefined && ts.isPrivateIdentifier(node.name)) ||
   ts.getJSDocTags(node).some((tag) => tag.tagName.text === "private");
+const exportsName = (statement, name) =>
+  (ts.isExportDeclaration(statement) && statement.moduleSpecifier === undefined && statement.exportClause !== undefined && ts.isNamedExports(statement.exportClause) && statement.exportClause.elements.some((element) => (element.propertyName ?? element.name).text === name)) ||
+  (ts.isExportAssignment(statement) && ts.isIdentifier(statement.expression) && statement.expression.text === name);
+const fileLocal = (node) =>
+  ts.isTypeAliasDeclaration(node) &&
+  ts.isSourceFile(node.parent) &&
+  ts.isExternalModule(node.parent) &&
+  (ts.getCombinedModifierFlags(node) & ts.ModifierFlags.Export) === 0 &&
+  !node.parent.statements.some((statement) => exportsName(statement, node.name.text));
 const declarations = [];
 const bySymbol = new Map();
 const namedTypes = new Map();
@@ -131,7 +140,8 @@ for (const entry of declaredTypes) {
   bySymbol.set(entry.symbol, entries);
   const type = entry.kind === "function" ? checker.getTypeOfSymbolAtLocation(entry.symbol, entry.node) : checker.getDeclaredTypeOfSymbol(entry.symbol);
   entry.type = type;
-  if (!namedTypes.has(type)) namedTypes.set(type, entry);
+  const named = namedTypes.get(type);
+  if (!fileLocal(entry.node) && (named === undefined || (named.kind === "alias" && entry.kind !== "alias"))) namedTypes.set(type, entry);
 }
 
 const containsFree = (type, seen = new Set()) => {
@@ -154,7 +164,8 @@ const refOf = (type, context, forceFunction = false) => {
   const named = namedTypes.get(type);
   if (named !== undefined && (bySymbol.get(named.symbol)?.length ?? 0) === 1) return named.id;
   if (listed.has(type)) return listed.get(type).id;
-  const symbol = type.aliasSymbol ?? type.getSymbol();
+  const alias = type.aliasSymbol?.declarations?.some(fileLocal) === true ? undefined : type.aliasSymbol;
+  const symbol = alias ?? type.getSymbol();
   const declaration = symbol?.declarations?.[0];
   const module = declaration === undefined ? context.module : moduleOf(declaration.getSourceFile());
   const symbolName = symbol?.getName();

@@ -44,7 +44,7 @@ public sealed class FusionSmartPasteButton : FusionComponent
     public void FocusIn() => Method();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Defines class/multiple classes separated by a space for the Button that is used to include an icon.</summary>
     public Property<string> IconCss => Property<string>();
@@ -141,9 +141,9 @@ public sealed class FusionSmartPasteButton : FusionComponent
         public Property<string> Title => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();

@@ -82,7 +82,7 @@ public sealed class FusionNumericTextBox<TValue> : FusionComponent, IInputCompon
     public MethodResult<string> GetPersistData() => Method<string>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public FusionNumericTextBox.HTEle GetRootElement() => ReturnedObject<FusionNumericTextBox.HTEle>();
+    public FusionNumericTextBox.HTMLElement GetRootElement() => ReturnedObject<FusionNumericTextBox.HTMLElement>();
 
     /// <summary>Returns the value of NumericTextBox with the format applied to the NumericTextBox.</summary>
     public MethodResult<string> GetText() => Method<string>();
@@ -154,7 +154,7 @@ public sealed class FusionNumericTextBox<TValue> : FusionComponent, IInputCompon
     public sealed class NumericBlurEventArgs : JsObject
     {
         /// <summary>Returns the NumericTextBox container element.</summary>
-        public FusionNumericTextBox.HTEle Container => LiveObject<FusionNumericTextBox.HTEle>(optional: true);
+        public FusionNumericTextBox.HTMLElement Container => LiveObject<FusionNumericTextBox.HTMLElement>(optional: true);
 
         /// <summary>Returns the original event arguments.</summary>
         public FusionNumericTextBox.EventObject EventValue => LiveObject<FusionNumericTextBox.EventObject>(name: "event", optional: true);
@@ -194,7 +194,7 @@ public sealed class FusionNumericTextBox<TValue> : FusionComponent, IInputCompon
     public sealed class NumericFocusEventArgs : JsObject
     {
         /// <summary>Returns the NumericTextBox container element.</summary>
-        public FusionNumericTextBox.HTEle Container => LiveObject<FusionNumericTextBox.HTEle>(optional: true);
+        public FusionNumericTextBox.HTMLElement Container => LiveObject<FusionNumericTextBox.HTMLElement>(optional: true);
 
         /// <summary>Returns the original event arguments.</summary>
         public FusionNumericTextBox.EventObject EventValue => LiveObject<FusionNumericTextBox.EventObject>(name: "event", optional: true);
@@ -306,9 +306,9 @@ public static class FusionNumericTextBox
         public Property<string> Title => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();

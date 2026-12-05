@@ -72,7 +72,7 @@ public sealed class FusionDropDownButton : FusionComponent
     public MethodResult<string> GetPersistData() => Method<string>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Defines class/multiple classes separated by a space for the DropDownButton that is used to include an icon.</summary>
     public Property<string> IconCss => Property<string>();
@@ -147,7 +147,7 @@ public sealed class FusionDropDownButton : FusionComponent
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -164,7 +164,7 @@ public sealed class FusionDropDownButton : FusionComponent
     public sealed class MenuEventArgs : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
@@ -181,7 +181,7 @@ public sealed class FusionDropDownButton : FusionComponent
     public sealed class OpenCloseMenuEventArgs : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's items.</summary>
         public LiveObjects<ItemModel> Items => LiveObjects<ItemModel>();
@@ -267,9 +267,9 @@ public sealed class FusionDropDownButton : FusionComponent
         public Property<string> Title => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();

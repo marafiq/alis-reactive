@@ -36,7 +36,7 @@ public sealed class FusionToolbar : FusionComponent
     public void Disable(Arg<bool> value) => Method([value]);
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>Enable or disable the popup collision.</summary>
     public Property<bool> EnableCollision => Property<bool>();
@@ -45,13 +45,13 @@ public sealed class FusionToolbar : FusionComponent
     public Property<bool> EnableHtmlSanitizer => Property<bool>();
 
     /// <summary>Enables or disables the specified Toolbar item.</summary>
-    public void EnableItems(TypedSource<HTEle> items, Arg<bool> isEnable) => Method([(Arg<HTEle>)items, isEnable]);
+    public void EnableItems(TypedSource<HTMLElement> items, Arg<bool> isEnable) => Method([(Arg<HTMLElement>)items, isEnable]);
 
     /// <summary>Enables or disables the specified Toolbar item.</summary>
     public void EnableItems(Arg<double> items, Arg<bool> isEnable) => Method([items, isEnable]);
 
     /// <summary>Enables or disables the specified Toolbar item.</summary>
-    public void EnableItems(TypedSource<HTEle> items) => Method([(Arg<HTEle>)items]);
+    public void EnableItems(TypedSource<HTMLElement> items) => Method([(Arg<HTMLElement>)items]);
 
     /// <summary>Enables or disables the specified Toolbar item.</summary>
     public void EnableItems(Arg<double> items) => Method([items]);
@@ -63,7 +63,7 @@ public sealed class FusionToolbar : FusionComponent
     public Property<bool> EnableRtl => Property<bool>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Specifies the height of the Toolbar in pixels/number/percentage.</summary>
     public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height");
@@ -75,7 +75,7 @@ public sealed class FusionToolbar : FusionComponent
     public void HideItem(TypedSource<ElementObject> index, Arg<bool> value) => Method([(Arg<ElementObject>)index, value]);
 
     /// <summary>Shows or hides the Toolbar item that is in the specified index.</summary>
-    public void HideItem(TypedSource<HTEle> index, Arg<bool> value) => Method([(Arg<HTEle>)index, value]);
+    public void HideItem(TypedSource<HTMLElement> index, Arg<bool> value) => Method([(Arg<HTMLElement>)index, value]);
 
     /// <summary>Shows or hides the Toolbar item that is in the specified index.</summary>
     public void HideItem(Arg<int> index, Arg<bool> value) => Method([index, value]);
@@ -84,7 +84,7 @@ public sealed class FusionToolbar : FusionComponent
     public void HideItem(TypedSource<ElementObject> index) => Method([(Arg<ElementObject>)index]);
 
     /// <summary>Shows or hides the Toolbar item that is in the specified index.</summary>
-    public void HideItem(TypedSource<HTEle> index) => Method([(Arg<HTEle>)index]);
+    public void HideItem(TypedSource<HTMLElement> index) => Method([(Arg<HTMLElement>)index]);
 
     /// <summary>Shows or hides the Toolbar item that is in the specified index.</summary>
     public void HideItem(Arg<int> index) => Method([index]);
@@ -114,7 +114,7 @@ public sealed class FusionToolbar : FusionComponent
     public void RemoveItems(TypedSource<ElementObject> args) => Method([(Arg<ElementObject>)args]);
 
     /// <summary>Removes the items from the Toolbar.</summary>
-    public void RemoveItems(TypedSource<HTEle> args) => Method([(Arg<HTEle>)args]);
+    public void RemoveItems(TypedSource<HTMLElement> args) => Method([(Arg<HTMLElement>)args]);
 
     /// <summary>Removes the items from the Toolbar.</summary>
     public void RemoveItems(Arg<double> args) => Method([args]);
@@ -129,7 +129,7 @@ public sealed class FusionToolbar : FusionComponent
     public WriteOnly<string> Width => WriteOnly<string>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+    public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
     /// <summary>An interface that holds options to control before the toolbar create.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "BeforeCreateArgs")]
@@ -212,9 +212,9 @@ public sealed class FusionToolbar : FusionComponent
         public ReadOnly<string> Type => ReadOnly<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -403,22 +403,22 @@ public sealed class FusionToolbar : FusionComponent
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>Defines the current Toolbar item.</summary>
-        public HTEle CurrentItem => LiveObject<HTEle>(optional: true);
+        public HTMLElement CurrentItem => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Specifies name of the event.</summary>
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Defines the next Toolbar item.</summary>
-        public HTEle NextItem => LiveObject<HTEle>(optional: true);
+        public HTMLElement NextItem => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Defines the keyboard event arguments.</summary>
         public KeyboardEventArgs OriginalEvent => LiveObject<KeyboardEventArgs>();
 
         /// <summary>Defines the current Toolbar item.</summary>
-        public ReadOnly<HTEle?> CurrentItemSource => ReadOnly<HTEle?>(name: "currentItem", optional: true);
+        public ReadOnly<HTMLElement?> CurrentItemSource => ReadOnly<HTMLElement?>(name: "currentItem", optional: true);
 
         /// <summary>Defines the next Toolbar item.</summary>
-        public ReadOnly<HTEle?> NextItemSource => ReadOnly<HTEle?>(name: "nextItem", optional: true);
+        public ReadOnly<HTMLElement?> NextItemSource => ReadOnly<HTMLElement?>(name: "nextItem", optional: true);
     }
 
     /// <summary>The EventTarget interface is implemented by objects that can receive events and may have listeners for them.</summary>

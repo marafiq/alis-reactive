@@ -2,7 +2,7 @@ coverage	1
 FusionGrid	actionBegin	door	Event<ActionBeginEventArgs>
 FusionGrid	actionComplete	door	Event<ActionCompleteEventArgs>
 FusionGrid	actionFailure	door	Event<FailureEventArgs>
-FusionGrid	adaptiveDlgTarget	door	LiveObject<HTEle>
+FusionGrid	adaptiveDlgTarget	door	LiveObject<HTMLElement>
 FusionGrid	adaptiveUIMode	door	Property<FusionGridAdaptiveMode>
 FusionGrid	addEventListener	skip	EJ2 base plumbing
 FusionGrid	addListener	skip	@hidden
@@ -149,7 +149,7 @@ FusionGrid	editCell	door	1 overload
 FusionGrid	editModule	door	LiveObject<Edit>
 FusionGrid	editSettings	door	LiveObject<EditSettingsModel>
 FusionGrid	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionGrid	element	door	LiveObject<HTEle>
+FusionGrid	element	door	LiveObject<HTMLElement>
 FusionGrid	emptyRecordTemplate	door	WriteOnly<string>
 EmptyRecordTemplateArgs	data	skip	argument 0 holds rows
 EmptyRecordTemplateArgs	propName	door	Argument
@@ -593,29 +593,29 @@ ActionCompleteEventArgs	toColumnUid	door	Property<string>
 ActionCompleteEventArgs	toIndex	door	Property<int>
 ActionCompleteEventArgs	type	door	Property<string>
 FailureEventArgs	error	skip	holds other Error
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 AggregateRowModel	columns	door	LiveObjects<AggregateColumnModel>
 BatchAddArgs	cancel	door	Property<bool>
 BatchAddArgs	cell	door	LiveObject<HTMLElement>
@@ -999,14 +999,14 @@ ColumnDragEventArgs	column	door	LiveObject<Column>
 ColumnDragEventArgs	draggableType	door	Property<string>
 ColumnDragEventArgs	target	door	LiveObject<ElementObject>
 ColumnDragEventArgs	name	door	Property<string>
-MenuEventArgs	element	door	LiveObject<HTEle>
+MenuEventArgs	element	door	LiveObject<HTMLElement>
 MenuEventArgs	event	door	LiveObject<EventObject>
 MenuEventArgs	item	door	LiveObject<MenuItemModel>
 MenuEventArgs	name	door	Property<string>
 MenuEventArgs	column	door	LiveObject<MenuEventArgsColumn>
 ColumnMenuOpenEventArgs	cancel	door	Property<bool>
 ColumnMenuOpenEventArgs	column	door	LiveObject<Column>
-ColumnMenuOpenEventArgs	element	door	LiveObject<HTEle>
+ColumnMenuOpenEventArgs	element	door	LiveObject<HTMLElement>
 ColumnMenuOpenEventArgs	event	door	LiveObject<EventObject>
 ColumnMenuOpenEventArgs	isFocused	door	Property<bool>
 ColumnMenuOpenEventArgs	items	door	LiveObjects<MenuItemModel>
@@ -1040,11 +1040,11 @@ ColumnSelectingEventArgs	name	door	Property<string>
 CommandClickEventArgs	cancel	door	Property<bool>
 CommandClickEventArgs	commandColumn	door	LiveObject<CommandModel>
 CommandClickEventArgs	rowData	door	Property<TRow>
-CommandClickEventArgs	target	door	LiveObject<HTEle>
+CommandClickEventArgs	target	door	LiveObject<HTMLElement>
 CommandClickEventArgs	name	door	Property<string>
 ContextMenuClickEventArgs	chartType	door	Property<FusionGridChartType>
 ContextMenuClickEventArgs	column	door	LiveObject<Column>
-ContextMenuClickEventArgs	element	door	LiveObject<HTEle>
+ContextMenuClickEventArgs	element	door	LiveObject<HTMLElement>
 ContextMenuClickEventArgs	event	door	LiveObject<EventObject>
 ContextMenuClickEventArgs	gridInstance	skip	a live object of a type EJ2 marks @hidden
 ContextMenuClickEventArgs	item	door	LiveObject<MenuItemModel>
@@ -1053,7 +1053,7 @@ ContextMenuClickEventArgs	records	door	Property<IReadOnlyList<TRow>>
 ContextMenuClickEventArgs	rowInfo	door	LiveObject<RowInfo>
 ContextMenuOpenEventArgs	cancel	door	Property<bool>
 ContextMenuOpenEventArgs	column	door	LiveObject<Column>
-ContextMenuOpenEventArgs	element	door	LiveObject<HTEle>
+ContextMenuOpenEventArgs	element	door	LiveObject<HTMLElement>
 ContextMenuOpenEventArgs	event	door	LiveObject<EventObject>
 ContextMenuOpenEventArgs	isFocused	door	Property<bool>
 ContextMenuOpenEventArgs	items	door	LiveObjects<MenuItemModel>
@@ -1488,7 +1488,7 @@ KeyboardEvents	addEventListener	skip	parameter handler has no usable type
 KeyboardEvents	allowServerDataBinding	door	Property<bool>
 KeyboardEvents	dataBind	door	1 overload
 KeyboardEvents	destroy	door	1 overload
-KeyboardEvents	element	door	LiveObject<HTEle>
+KeyboardEvents	element	door	LiveObject<HTMLElement>
 KeyboardEvents	eventName	door	Property<string>
 KeyboardEvents	ignoreCollectionWatch	door	Property<bool>
 KeyboardEvents	isDestroyed	door	Property<bool>
@@ -1877,29 +1877,6 @@ ActionBeginEventArgsFilterModel	searchInputArgs	skip	no public declaration on it
 ActionBeginEventArgsFilterModel	spinner	skip	no public declaration on its EJ2 class
 ActionBeginEventArgsFilterModel	valueFormatter	skip	no public declaration on its EJ2 class
 ActionBeginEventArgsFilterModel	values	skip	no public declaration on its EJ2 class
-HTMLElement	blur	door	1 overload
-HTMLElement	className	door	Property<string>
-HTMLElement	click	door	1 overload
-HTMLElement	clientHeight	door	ReadOnly<double>
-HTMLElement	clientWidth	door	ReadOnly<double>
-HTMLElement	focus	door	1 overload
-HTMLElement	getAttribute	door	1 overload
-HTMLElement	hasAttribute	door	1 overload
-HTMLElement	id	door	Property<string>
-HTMLElement	innerText	door	Property<string>
-HTMLElement	nodeName	door	ReadOnly<string>
-HTMLElement	nodeType	door	ReadOnly<double>
-HTMLElement	offsetHeight	door	ReadOnly<double>
-HTMLElement	offsetLeft	door	ReadOnly<double>
-HTMLElement	offsetTop	door	ReadOnly<double>
-HTMLElement	offsetWidth	door	ReadOnly<double>
-HTMLElement	scrollHeight	door	ReadOnly<double>
-HTMLElement	scrollLeft	door	Property<double>
-HTMLElement	scrollTop	door	Property<double>
-HTMLElement	scrollWidth	door	ReadOnly<double>
-HTMLElement	tagName	door	ReadOnly<string>
-HTMLElement	textContent	door	Property<string>
-HTMLElement	title	door	Property<string>
 ActionBeginEventArgsQuery	dataManager	skip	@hidden
 ActionBeginEventArgsQuery	distincts	skip	@hidden
 ActionBeginEventArgsQuery	expands	skip	@hidden
@@ -2118,7 +2095,7 @@ Dialog	drag	skip	its payload has no type and the probe saw none
 Dialog	dragStart	skip	its payload has no type and the probe saw none
 Dialog	dragStop	skip	its payload has no type and the probe saw none
 Dialog	ej2StatePersistenceVersion	door	Property<string>
-Dialog	element	door	LiveObject<HTEle>
+Dialog	element	door	LiveObject<HTMLElement>
 Dialog	enableHtmlSanitizer	door	Property<bool>
 Dialog	enablePersistence	door	Property<bool>
 Dialog	enableResize	door	Property<bool>
@@ -2160,7 +2137,7 @@ Dialog	serverDataBind	door	1 overload
 Dialog	show	door	2 overloads
 Dialog	showCloseIcon	door	Property<bool>
 Dialog	target	door	Property<string?>
-Dialog	target	door	LiveObject<HTEle>
+Dialog	target	door	LiveObject<HTMLElement>
 Dialog	visible	door	Property<bool>
 Dialog	width	door	WriteOnly<double>
 Dialog	width	door	WriteOnly<string>
@@ -2817,7 +2794,7 @@ NavigationsToolbar	destroy	door	1 overload
 NavigationsToolbar	destroyed	door	Event<EventObject>
 NavigationsToolbar	disable	door	1 overload
 NavigationsToolbar	ej2StatePersistenceVersion	door	Property<string>
-NavigationsToolbar	element	door	LiveObject<HTEle>
+NavigationsToolbar	element	door	LiveObject<HTMLElement>
 NavigationsToolbar	enableCollision	door	Property<bool>
 NavigationsToolbar	enableHtmlSanitizer	door	Property<bool>
 NavigationsToolbar	enableItems	door	4 overloads
@@ -2858,19 +2835,19 @@ AnimationSettingsModel	duration	door	Property<double>
 AnimationSettingsModel	effect	door	Property<FusionGridDialogEffect>
 BeforeCloseEventArgs	cancel	door	Property<bool>
 BeforeCloseEventArgs	closedBy	door	Property<string>
-BeforeCloseEventArgs	container	door	LiveObject<HTEle>
+BeforeCloseEventArgs	container	door	LiveObject<HTMLElement>
 BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
 BeforeCloseEventArgs	event	door	LiveObject<EventObject>
 BeforeCloseEventArgs	isInteracted	door	Property<bool>
 BeforeCloseEventArgs	preventFocus	door	Property<bool>
 BeforeCloseEventArgs	target	door	Property<string>
-BeforeCloseEventArgs	target	door	LiveObject<HTEle>
+BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	cancel	door	Property<bool>
-BeforeOpenEventArgs	container	door	LiveObject<HTEle>
+BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
 BeforeOpenEventArgs	maxHeight	door	Property<string>
 BeforeOpenEventArgs	target	door	Property<string>
-BeforeOpenEventArgs	target	door	LiveObject<HTEle>
+BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
 BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
 BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
 BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
@@ -2899,7 +2876,7 @@ MenuAnimationSettingsModel	duration	door	Property<double>
 MenuAnimationSettingsModel	easing	door	Property<string>
 MenuAnimationSettingsModel	effect	door	Property<FusionGridMenuEffect>
 BeforeOpenCloseMenuEventArgs	cancel	door	Property<bool>
-BeforeOpenCloseMenuEventArgs	element	door	LiveObject<HTEle>
+BeforeOpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
 BeforeOpenCloseMenuEventArgs	event	door	LiveObject<EventObject>
 BeforeOpenCloseMenuEventArgs	isFocused	door	Property<bool>
 BeforeOpenCloseMenuEventArgs	items	door	LiveObjects<MenuItemModel>
@@ -2938,7 +2915,7 @@ MenuItem	items	door	LiveObjects<MenuItemModel>
 MenuItem	separator	door	Property<bool>
 MenuItem	text	door	Property<string>
 MenuItem	url	door	Property<string>
-OpenCloseMenuEventArgs	element	door	LiveObject<HTEle>
+OpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
 OpenCloseMenuEventArgs	items	door	Property<IReadOnlyList<TRow>>
 OpenCloseMenuEventArgs	name	door	Property<string>
 OpenCloseMenuEventArgs	parentItem	door	LiveObject<MenuItemModel>
@@ -2981,7 +2958,7 @@ DialogModel	resizeStop	skip	its payload has no type and the probe saw none
 DialogModel	resizing	skip	its payload has no type and the probe saw none
 DialogModel	showCloseIcon	door	Property<bool>
 DialogModel	target	door	Property<string?>
-DialogModel	target	door	LiveObject<HTEle>
+DialogModel	target	door	LiveObject<HTMLElement>
 DialogModel	visible	door	Property<bool>
 DialogModel	width	door	WriteOnly<double>
 DialogModel	width	door	WriteOnly<string>
@@ -3012,9 +2989,9 @@ BeforeCreateArgs	enableCollision	door	Property<bool>
 BeforeCreateArgs	name	door	Property<string>
 BeforeCreateArgs	scrollStep	door	Property<double>
 KeyDownEventArgs	cancel	door	Property<bool>
-KeyDownEventArgs	currentItem	door	LiveObject<HTEle>
+KeyDownEventArgs	currentItem	door	LiveObject<HTMLElement>
 KeyDownEventArgs	name	door	Property<string>
-KeyDownEventArgs	nextItem	door	LiveObject<HTEle>
+KeyDownEventArgs	nextItem	door	LiveObject<HTMLElement>
 KeyDownEventArgs	originalEvent	door	LiveObject<KeyboardEventArgs>
 SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
 SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
@@ -3063,8 +3040,15 @@ DetailTemplateCellStyle	pdfVerticalAlignment	door	Property<FusionGridPdfVAlign>
 DetailTemplateCellStyle	strikeThrough	door	Property<bool>
 DetailTemplateCellStyle	underline	door	Property<bool>
 DetailTemplateCellStyle	wrapText	door	Property<bool>
-FusionGrid	adaptiveDlgTarget	door	ReadOnly<HTEle>
-FusionGrid	element	door	ReadOnly<HTEle>
+FusionGrid	adaptiveDlgTarget	door	ReadOnly<HTMLElement>
+FusionGrid	element	door	ReadOnly<HTMLElement>
+ActionBeginEventArgs	form	door	ReadOnly<HTMLElement?>
+ActionBeginEventArgs	row	door	ReadOnly<HTMLElement?>
+ActionBeginEventArgs	target	door	ReadOnly<HTMLElement?>
+ActionCompleteEventArgs	form	door	ReadOnly<HTMLElement?>
+ActionCompleteEventArgs	row	door	ReadOnly<HTMLElement?>
+ActionCompleteEventArgs	target	door	ReadOnly<HTMLElement?>
+BatchAddArgs	cell	door	ReadOnly<HTMLElement?>
 BatchAddArgs	columnObject	door	ReadOnly<Column?>
 BatchAddArgs	row	door	ReadOnly<ElementObject?>
 BeforeAutoFillEventArgs	column	door	ReadOnly<Column?>
@@ -3091,10 +3075,10 @@ ColumnDeselectEventArgs	headerCell	door	ReadOnly<ElementObject?>
 ColumnDeselectEventArgs	target	door	ReadOnly<ElementObject?>
 ColumnDragEventArgs	column	door	ReadOnly<Column?>
 ColumnDragEventArgs	target	door	ReadOnly<ElementObject?>
-MenuEventArgs	element	door	ReadOnly<HTEle>
+MenuEventArgs	element	door	ReadOnly<HTMLElement>
 MenuEventArgs	event	door	ReadOnly<EventObject?>
 ColumnMenuOpenEventArgs	column	door	ReadOnly<Column?>
-ColumnMenuOpenEventArgs	element	door	ReadOnly<HTEle>
+ColumnMenuOpenEventArgs	element	door	ReadOnly<HTMLElement>
 ColumnMenuOpenEventArgs	event	door	ReadOnly<EventObject>
 ColumnSelectEventArgs	column	door	ReadOnly<Column?>
 ColumnSelectEventArgs	headerCell	door	ReadOnly<ElementObject?>
@@ -3102,20 +3086,22 @@ ColumnSelectEventArgs	target	door	ReadOnly<ElementObject?>
 ColumnSelectingEventArgs	column	door	ReadOnly<Column?>
 ColumnSelectingEventArgs	headerCell	door	ReadOnly<ElementObject?>
 ColumnSelectingEventArgs	target	door	ReadOnly<ElementObject?>
-CommandClickEventArgs	target	door	ReadOnly<HTEle?>
+CommandClickEventArgs	target	door	ReadOnly<HTMLElement?>
 ContextMenuClickEventArgs	column	door	ReadOnly<Column?>
-ContextMenuClickEventArgs	element	door	ReadOnly<HTEle>
+ContextMenuClickEventArgs	element	door	ReadOnly<HTMLElement>
 ContextMenuClickEventArgs	event	door	ReadOnly<EventObject?>
 ContextMenuOpenEventArgs	column	door	ReadOnly<Column?>
-ContextMenuOpenEventArgs	element	door	ReadOnly<HTEle>
+ContextMenuOpenEventArgs	element	door	ReadOnly<HTMLElement>
 ContextMenuOpenEventArgs	event	door	ReadOnly<EventObject>
 ContextMenu	row	door	ReadOnly<HTMLTableRowElement>
+DataSourceChangedEventArgs	form	door	ReadOnly<HTMLElement>
+DataSourceChangedEventArgs	row	door	ReadOnly<HTMLElement>
 DetailExpandCollapseArgs	detailRow	door	ReadOnly<ElementObject?>
 DetailExpandCollapseArgs	parentRow	door	ReadOnly<ElementObject?>
 DetailDataBoundEventArgs	detailElement	door	ReadOnly<ElementObject?>
 ExcelQueryCellInfoEventArgs	column	door	ReadOnly<Column>
 HeaderCellInfoEventArgs	node	door	ReadOnly<ElementObject?>
-KeyboardEvents	element	door	ReadOnly<HTEle>
+KeyboardEvents	element	door	ReadOnly<HTMLElement>
 LazyLoadArgs	captionRowElement	door	ReadOnly<HTMLTableRowElement?>
 PdfQueryCellInfoEventArgs	column	door	ReadOnly<Column?>
 QueryCellInfoEventArgs	cell	door	ReadOnly<ElementObject?>
@@ -3137,6 +3123,8 @@ RowDeselectEventArgs	target	door	ReadOnly<ElementObject?>
 RowDeselectingEventArgs	row	door	ReadOnly<ElementObject?>
 RowDeselectingEventArgs	target	door	ReadOnly<ElementObject?>
 RowDragEventArgs	target	door	ReadOnly<ElementObject?>
+RowDragEventArgs	cloneElement	door	ReadOnly<HTMLElement?>
+RowDragEventArgs	dragelement	door	ReadOnly<HTMLElement?>
 RowSelectEventArgs	previousRow	door	ReadOnly<ElementObject?>
 RowSelectEventArgs	row	door	ReadOnly<ElementObject?>
 RowSelectEventArgs	target	door	ReadOnly<ElementObject?>
@@ -3144,23 +3132,29 @@ RowSelectingEventArgs	previousRow	door	ReadOnly<ElementObject?>
 RowSelectingEventArgs	row	door	ReadOnly<ElementObject?>
 RowSelectingEventArgs	target	door	ReadOnly<ElementObject?>
 ClickEventArgs	originalEvent	door	ReadOnly<EventObject>
-Dialog	element	door	ReadOnly<HTEle>
-Dialog	target	door	ReadOnly<HTEle?>
+BeforeCustomFilterOpenEventArgsDialogInstance	content	door	ReadOnly<HTMLElement>
+BeforeCustomFilterOpenEventArgsDialogInstance	target	door	ReadOnly<HTMLElement>
+BeforeDataBoundArgsActionArgs	target	door	ReadOnly<HTMLElement?>
+Dialog	element	door	ReadOnly<HTMLElement>
+Dialog	target	door	ReadOnly<HTMLElement?>
+ColumnDataStateChangeEventArgsAction	target	door	ReadOnly<HTMLElement>
 RowInfo	cell	door	ReadOnly<ElementObject?>
 RowInfo	row	door	ReadOnly<ElementObject?>
 KeyboardEventArgs	currentTarget	door	ReadOnly<EventTarget?>
 KeyboardEventArgs	target	door	ReadOnly<EventTarget?>
-NavigationsToolbar	element	door	ReadOnly<HTEle>
-BeforeCloseEventArgs	container	door	ReadOnly<HTEle>
+RowDragEventArgsOriginalEvent	element	door	ReadOnly<HTMLElement>
+RowDragEventArgsOriginalEvent	target	door	ReadOnly<HTMLElement>
+NavigationsToolbar	element	door	ReadOnly<HTMLElement>
+BeforeCloseEventArgs	container	door	ReadOnly<HTMLElement>
 BeforeCloseEventArgs	element	door	ReadOnly<ElementObject>
 BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
-BeforeCloseEventArgs	target	door	ReadOnly<HTEle?>
-BeforeOpenEventArgs	container	door	ReadOnly<HTEle>
+BeforeCloseEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforeOpenEventArgs	container	door	ReadOnly<HTMLElement>
 BeforeOpenEventArgs	element	door	ReadOnly<ElementObject>
-BeforeOpenEventArgs	target	door	ReadOnly<HTEle?>
-BeforeOpenCloseMenuEventArgs	element	door	ReadOnly<HTEle>
+BeforeOpenEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforeOpenCloseMenuEventArgs	element	door	ReadOnly<HTMLElement>
 BeforeOpenCloseMenuEventArgs	event	door	ReadOnly<EventObject>
-OpenCloseMenuEventArgs	element	door	ReadOnly<HTEle>
-DialogModel	target	door	ReadOnly<HTEle?>
-KeyDownEventArgs	currentItem	door	ReadOnly<HTEle?>
-KeyDownEventArgs	nextItem	door	ReadOnly<HTEle?>
+OpenCloseMenuEventArgs	element	door	ReadOnly<HTMLElement>
+DialogModel	target	door	ReadOnly<HTMLElement?>
+KeyDownEventArgs	currentItem	door	ReadOnly<HTMLElement?>
+KeyDownEventArgs	nextItem	door	ReadOnly<HTMLElement?>

@@ -24,7 +24,7 @@ FusionDialog	drag	door	Event<DragEventArgs>
 FusionDialog	dragStart	door	Event<DragStartEventArgs>
 FusionDialog	dragStop	door	Event<DragStopEventArgs>
 FusionDialog	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionDialog	element	door	LiveObject<HTEle>
+FusionDialog	element	door	LiveObject<HTMLElement>
 FusionDialog	enableHtmlSanitizer	door	Property<bool>
 FusionDialog	enablePersistence	door	Property<bool>
 FusionDialog	enableResize	door	Property<bool>
@@ -70,7 +70,7 @@ FusionDialog	serverDataBind	skip	EJ2 base plumbing
 FusionDialog	show	door	2 overloads
 FusionDialog	showCloseIcon	door	Property<bool>
 FusionDialog	target	door	Property<string?>
-FusionDialog	target	door	LiveObject<HTEle>
+FusionDialog	target	door	LiveObject<HTMLElement>
 FusionDialog	visible	door	Property<bool>
 FusionDialog	width	door	WriteOnly<double>
 FusionDialog	width	door	WriteOnly<string>
@@ -80,20 +80,20 @@ AnimationSettingsModel	duration	door	Property<double>
 AnimationSettingsModel	effect	door	Property<FusionDialogDialogEffect>
 BeforeCloseEventArgs	cancel	door	Property<bool>
 BeforeCloseEventArgs	closedBy	door	Property<string>
-BeforeCloseEventArgs	container	door	LiveObject<HTEle>
+BeforeCloseEventArgs	container	door	LiveObject<HTMLElement>
 BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
 BeforeCloseEventArgs	event	door	LiveObject<EventObject>
 BeforeCloseEventArgs	isInteracted	door	Property<bool>
 BeforeCloseEventArgs	preventFocus	door	Property<bool>
 BeforeCloseEventArgs	target	door	Property<string>
-BeforeCloseEventArgs	target	door	LiveObject<HTEle>
+BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
 BeforeCloseEventArgs	name	door	Property<string>
 BeforeOpenEventArgs	cancel	door	Property<bool>
-BeforeOpenEventArgs	container	door	LiveObject<HTEle>
+BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
 BeforeOpenEventArgs	maxHeight	door	Property<string>
 BeforeOpenEventArgs	target	door	Property<string>
-BeforeOpenEventArgs	target	door	LiveObject<HTEle>
+BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	name	door	Property<string>
 BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
 BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
@@ -149,29 +149,29 @@ DragStopEventArgs	event	door	LiveObject<MouseEvent>
 DragStopEventArgs	helper	door	LiveObject<HTMLElement>
 DragStopEventArgs	name	door	Property<string>
 DragStopEventArgs	target	door	LiveObject<HTMLElement>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 OpenEventArgs	container	door	LiveObject<HTMLElement>
 OpenEventArgs	element	door	LiveObject<HTMLElement>
 OpenEventArgs	name	door	Property<string>
@@ -235,29 +235,6 @@ ButtonModel	iconPosition	door	Property<FusionDialogIconPosition>
 ButtonModel	isPrimary	door	Property<bool>
 ButtonModel	isToggle	door	Property<bool>
 ButtonModel	locale	door	Property<string>
-HTMLElement	blur	door	1 overload
-HTMLElement	className	door	Property<string>
-HTMLElement	click	door	1 overload
-HTMLElement	clientHeight	door	ReadOnly<double>
-HTMLElement	clientWidth	door	ReadOnly<double>
-HTMLElement	focus	door	1 overload
-HTMLElement	getAttribute	door	1 overload
-HTMLElement	hasAttribute	door	1 overload
-HTMLElement	id	door	Property<string>
-HTMLElement	innerText	door	Property<string>
-HTMLElement	nodeName	door	ReadOnly<string>
-HTMLElement	nodeType	door	ReadOnly<double>
-HTMLElement	offsetHeight	door	ReadOnly<double>
-HTMLElement	offsetLeft	door	ReadOnly<double>
-HTMLElement	offsetTop	door	ReadOnly<double>
-HTMLElement	offsetWidth	door	ReadOnly<double>
-HTMLElement	scrollHeight	door	ReadOnly<double>
-HTMLElement	scrollLeft	door	Property<double>
-HTMLElement	scrollTop	door	Property<double>
-HTMLElement	scrollWidth	door	ReadOnly<double>
-HTMLElement	tagName	door	ReadOnly<string>
-HTMLElement	textContent	door	Property<string>
-HTMLElement	title	door	Property<string>
 SanitizeRemoveAttrs	attribute	door	Property<string>
 SanitizeRemoveAttrs	selector	door	Property<string>
 BeforeCloseEventArgs	event	door	ReadOnly<EventObject>

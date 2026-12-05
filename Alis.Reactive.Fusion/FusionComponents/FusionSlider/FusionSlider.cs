@@ -31,7 +31,7 @@ public sealed class FusionSlider<TValue> : FusionComponent, IInputComponent
     public void Destroy() => Method();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public FusionSlider.HTEle Element => LiveObject<FusionSlider.HTEle>();
+    public FusionSlider.HTMLElement Element => LiveObject<FusionSlider.HTMLElement>();
 
     /// <summary>Enable or Disable the animation for slider movement.</summary>
     public Property<bool> EnableAnimation => Property<bool>();
@@ -49,7 +49,7 @@ public sealed class FusionSlider<TValue> : FusionComponent, IInputComponent
     public Property<bool> Enabled => Property<bool>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public FusionSlider.HTEle GetRootElement() => ReturnedObject<FusionSlider.HTEle>();
+    public FusionSlider.HTMLElement GetRootElement() => ReturnedObject<FusionSlider.HTMLElement>();
 
     /// <summary>Mirrors EJ2's initialTooltip.</summary>
     public Property<bool> InitialTooltip => Property<bool>();
@@ -172,9 +172,9 @@ public static class FusionSlider
         public Property<double?> Start => Property<double?>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -277,10 +277,10 @@ public static class FusionSlider
     public sealed class SliderTickRenderedEventArgs : JsObject
     {
         /// <summary>It returns the collection of tick elements.</summary>
-        public LiveObjects<HTEle> TickElements => LiveObjects<HTEle>();
+        public LiveObjects<HTMLElement> TickElements => LiveObjects<HTMLElement>();
 
         /// <summary>It returns the wrapper of the ticks element.</summary>
-        public HTEle TicksWrapper => LiveObject<HTEle>();
+        public HTMLElement TicksWrapper => LiveObject<HTMLElement>();
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();

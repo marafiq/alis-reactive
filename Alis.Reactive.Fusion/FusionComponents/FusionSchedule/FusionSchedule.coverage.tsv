@@ -95,7 +95,7 @@ EditorTemplateArgs	data	door	Argument
 FusionSchedule	editorTemplate	door	Callback<EditorTemplateArgs, string>
 FusionSchedule	editorTitles	door	LiveObject<EventFieldsMapping>
 FusionSchedule	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionSchedule	element	door	LiveObject<HTEle>
+FusionSchedule	element	door	LiveObject<HTMLElement>
 FusionSchedule	enableAdaptiveUI	door	Property<bool>
 FusionSchedule	enableAllDayScroll	door	Property<bool>
 FusionSchedule	enableHtmlSanitizer	door	Property<bool>
@@ -284,8 +284,8 @@ ActionEventArgs	name	door	Property<string>
 ActionEventArgs	promise	skip	holds a promise: a member that holds a promise is not supported
 ActionEventArgs	requestType	door	Property<string>
 CellClickEventArgs	cancel	door	Property<bool>
-CellClickEventArgs	element	door	LiveObject<HTEle>
-CellClickEventArgs	element	door	LiveObjects<HTEle>
+CellClickEventArgs	element	door	LiveObject<HTMLElement>
+CellClickEventArgs	element	door	LiveObjects<HTMLElement>
 CellClickEventArgs	endTime	door	Property<DateTime>
 CellClickEventArgs	event	door	LiveObject<EventObject>
 CellClickEventArgs	groupIndex	door	Property<int>
@@ -294,8 +294,8 @@ CellClickEventArgs	name	door	Property<string>
 CellClickEventArgs	startTime	door	Property<DateTime>
 EventClickArgs	cancel	door	Property<bool>
 EventClickArgs	date	door	Property<DateTime>
-EventClickArgs	element	door	LiveObject<HTEle>
-EventClickArgs	element	door	LiveObjects<HTEle>
+EventClickArgs	element	door	LiveObject<HTMLElement>
+EventClickArgs	element	door	LiveObjects<HTMLElement>
 EventClickArgs	event	door	Property<TRow>
 EventClickArgs	name	door	Property<string>
 EventClickArgs	originalEvent	door	LiveObject<MouseEvent>
@@ -303,7 +303,7 @@ IRenderer	addEventListener	door	1 overload
 IRenderer	colLevels	door	LiveObjects<TdData>
 IRenderer	createTableLayout	door	2 overloads
 IRenderer	destroy	door	1 overload
-IRenderer	element	door	LiveObject<HTEle>
+IRenderer	element	door	LiveObject<HTMLElement>
 IRenderer	endDate	door	1 overload
 IRenderer	generateColumnLevels	door	1 overload
 IRenderer	getAdjustedDate	door	1 overload
@@ -411,7 +411,7 @@ Agenda	createTableRowElement	door	1 overload
 Agenda	dataSource	door	Property<IReadOnlyList<TRow>>
 Agenda	dayNavigationClick	door	1 overload
 Agenda	destroy	door	1 overload
-Agenda	element	door	LiveObject<HTEle>
+Agenda	element	door	LiveObject<HTMLElement>
 Agenda	endDate	door	1 overload
 Agenda	formatDateRange	door	2 overloads
 Agenda	formatViewLabel	door	1 overload
@@ -489,7 +489,7 @@ BeforePasteEventArgs	target	door	LiveObject<ElementObject>
 BeforePasteEventArgs	element	door	LiveObjects<HTMLElement>
 BeforePasteEventArgs	name	door	Property<string>
 BeforePrintEventArgs	cancel	door	Property<bool>
-BeforePrintEventArgs	printElement	door	LiveObject<HTEle>
+BeforePrintEventArgs	printElement	door	LiveObject<HTMLElement>
 BeforePrintEventArgs	name	door	Property<string>
 CalendarUtilObject	addYears	door	1 overload
 CalendarUtilObject	checkMonth	door	1 overload
@@ -556,7 +556,7 @@ Day	createTableLayout	door	2 overloads
 Day	createTd	door	1 overload
 Day	currentTimeIndicatorTimer	door	Property<double>
 Day	destroy	door	1 overload
-Day	element	door	LiveObject<HTEle>
+Day	element	door	LiveObject<HTMLElement>
 Day	endDate	door	1 overload
 Day	formatDateRange	door	2 overloads
 Day	formatViewLabel	door	1 overload
@@ -644,7 +644,7 @@ DestroyedEventArgs	name	door	Property<string>
 DragEventArgs	cancel	door	Property<bool>
 DragEventArgs	data	door	Property<TRow>
 DragEventArgs	dragWithinRange	door	Property<bool>
-DragEventArgs	element	door	LiveObject<HTEle>
+DragEventArgs	element	door	LiveObject<HTMLElement>
 DragEventArgs	endTime	door	Property<DateTime>
 DragEventArgs	event	door	LiveObject<MouseEvent>
 DragEventArgs	excludeSelectors	door	ReadOnly<string?>
@@ -655,7 +655,7 @@ DragEventArgs	navigation	door	LiveObject<NavigateOptions>
 DragEventArgs	scroll	door	LiveObject<ScrollOptions>
 DragEventArgs	selectedData	skip	the probe saw array
 DragEventArgs	startTime	door	Property<DateTime>
-DragEventArgs	target	door	LiveObject<HTEle>
+DragEventArgs	target	door	LiveObject<HTMLElement>
 DragAndDrop	actionClass	door	1 overload
 DragAndDrop	actionObj	door	LiveObject<ActionBaseArgs>
 DragAndDrop	autoScroll	door	1 overload
@@ -716,29 +716,29 @@ EventFieldsMapping	recurrenceRule	door	Property<string>
 EventFieldsMapping	startTime	door	Property<string>
 EventFieldsMapping	startTimezone	door	Property<string>
 EventFieldsMapping	subject	door	Property<string>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 EventBaseObject	addCellHeight	door	2 overloads
 EventBaseObject	addEventListener	door	1 overload
 EventBaseObject	addSelectedAppointments	skip	parameter cells has no usable type
@@ -807,7 +807,7 @@ EventBaseObject	updateEventMinimumDuration	skip	parameter startEndHours has no u
 EventBaseObject	wireAppointmentEvents	door	1 overload
 EventRenderedArgs	cancel	door	Property<bool>
 EventRenderedArgs	data	door	Property<TRow>
-EventRenderedArgs	element	door	LiveObject<HTEle>
+EventRenderedArgs	element	door	LiveObject<HTMLElement>
 EventRenderedArgs	name	door	Property<string>
 EventRenderedArgs	type	door	Property<string>
 EventSettingsModel	allowAdding	door	Property<bool>
@@ -900,7 +900,7 @@ HeaderIndentTemplateArgs	className	skip	the probe saw array
 HeaderIndentTemplateArgs	type	door	Property<string>
 HeaderRenderer	addEventListener	door	1 overload
 HeaderRenderer	destroy	door	1 overload
-HeaderRenderer	element	door	LiveObject<HTEle>
+HeaderRenderer	element	door	LiveObject<HTMLElement>
 HeaderRenderer	getCalendarView	door	1 overload
 HeaderRenderer	getHeaderElement	door	1 overload
 HeaderRenderer	getPopUpRelativeElement	door	1 overload
@@ -922,7 +922,7 @@ HeaderRenderer	updateItems	door	1 overload
 HeaderRowsModel	option	door	Property<FusionScheduleHeaderRowType?>
 HeaderRowsModel	template	door	WriteOnly<string>
 HeaderRowsModel	template as a function	skip	a template the probe never saw called
-HoverEventArgs	element	door	LiveObject<HTEle>
+HoverEventArgs	element	door	LiveObject<HTMLElement>
 HoverEventArgs	event	door	LiveObject<MouseEvent>
 HoverEventArgs	name	door	Property<string>
 ICalendarExport	destroy	door	1 overload
@@ -954,7 +954,7 @@ MonthAgenda	createEventTable	door	1 overload
 MonthAgenda	createTableLayout	door	2 overloads
 MonthAgenda	dayNameFormat	door	Property<string>
 MonthAgenda	destroy	door	1 overload
-MonthAgenda	element	door	LiveObject<HTEle>
+MonthAgenda	element	door	LiveObject<HTMLElement>
 MonthAgenda	endDate	door	1 overload
 MonthAgenda	formatDateRange	door	2 overloads
 MonthAgenda	formatViewLabel	door	1 overload
@@ -1054,7 +1054,7 @@ Month	createEventTable	door	1 overload
 Month	createTableLayout	door	2 overloads
 Month	dayNameFormat	door	Property<string>
 Month	destroy	door	1 overload
-Month	element	door	LiveObject<HTEle>
+Month	element	door	LiveObject<HTMLElement>
 Month	endDate	door	1 overload
 Month	formatDateRange	door	2 overloads
 Month	formatViewLabel	door	1 overload
@@ -1362,7 +1362,7 @@ Resize	wireResizeEvent	door	1 overload
 Resize	yearEvent	door	LiveObject<YearEvent>
 ResizeEventArgs	cancel	door	Property<bool>
 ResizeEventArgs	data	door	Property<TRow>
-ResizeEventArgs	element	door	LiveObject<HTEle>
+ResizeEventArgs	element	door	LiveObject<HTMLElement>
 ResizeEventArgs	endTime	door	Property<DateTime>
 ResizeEventArgs	event	door	LiveObject<MouseEvent>
 ResizeEventArgs	groupIndex	door	Property<int>
@@ -1426,8 +1426,8 @@ ScheduleTouch	resetValues	door	1 overload
 SelectEventArgs	allowMultipleRow	door	Property<bool>
 SelectEventArgs	data	door	Property<TRow>
 SelectEventArgs	data	door	Property<IReadOnlyList<TRow>>
-SelectEventArgs	element	door	LiveObject<HTEle>
-SelectEventArgs	element	door	LiveObjects<HTEle>
+SelectEventArgs	element	door	LiveObject<HTMLElement>
+SelectEventArgs	element	door	LiveObjects<HTMLElement>
 SelectEventArgs	event	door	LiveObject<EventObject>
 SelectEventArgs	groupIndex	door	Property<int>
 SelectEventArgs	name	door	Property<string>
@@ -1446,7 +1446,7 @@ RecurrenceEditor	dateFormat	door	Property<string?>
 RecurrenceEditor	destroy	door	1 overload
 RecurrenceEditor	destroyed	door	Event<DestroyedEventArgs>
 RecurrenceEditor	ej2StatePersistenceVersion	door	Property<string>
-RecurrenceEditor	element	door	LiveObject<HTEle>
+RecurrenceEditor	element	door	LiveObject<HTMLElement>
 RecurrenceEditor	enablePersistence	door	Property<bool>
 RecurrenceEditor	enableRtl	door	Property<bool>
 RecurrenceEditor	endTypes	door	Property<IReadOnlyList<FusionScheduleEndTypes>>
@@ -1496,7 +1496,7 @@ TimelineMonth	createEventTable	door	1 overload
 TimelineMonth	createTableLayout	door	2 overloads
 TimelineMonth	dayNameFormat	door	Property<string>
 TimelineMonth	destroy	door	1 overload
-TimelineMonth	element	door	LiveObject<HTEle>
+TimelineMonth	element	door	LiveObject<HTMLElement>
 TimelineMonth	endDate	door	1 overload
 TimelineMonth	formatDateRange	door	2 overloads
 TimelineMonth	formatViewLabel	door	1 overload
@@ -1597,7 +1597,7 @@ TimelineViews	createTableLayout	door	2 overloads
 TimelineViews	createTd	door	1 overload
 TimelineViews	currentTimeIndicatorTimer	door	Property<double>
 TimelineViews	destroy	door	1 overload
-TimelineViews	element	door	LiveObject<HTEle>
+TimelineViews	element	door	LiveObject<HTMLElement>
 TimelineViews	endDate	door	1 overload
 TimelineViews	formatDateRange	door	2 overloads
 TimelineViews	formatViewLabel	door	1 overload
@@ -1691,7 +1691,7 @@ TimelineYear	createEventTable	door	1 overload
 TimelineYear	createTableColGroup	door	1 overload
 TimelineYear	createTableLayout	door	2 overloads
 TimelineYear	destroy	door	1 overload
-TimelineYear	element	door	LiveObject<HTEle>
+TimelineYear	element	door	LiveObject<HTMLElement>
 TimelineYear	endDate	door	1 overload
 TimelineYear	formatDateRange	door	2 overloads
 TimelineYear	formatViewLabel	door	1 overload
@@ -1795,9 +1795,9 @@ ToolbarItemModel	visible	door	Property<bool>
 ToolbarItemModel	width	door	WriteOnly<double>
 ToolbarItemModel	width	door	WriteOnly<string>
 TooltipOpenEventArgs	cancel	door	Property<bool>
-TooltipOpenEventArgs	content	door	LiveObject<HTEle>
+TooltipOpenEventArgs	content	door	LiveObject<HTMLElement>
 TooltipOpenEventArgs	data	door	Property<TRow>
-TooltipOpenEventArgs	target	door	LiveObject<HTEle>
+TooltipOpenEventArgs	target	door	LiveObject<HTMLElement>
 TooltipOpenEventArgs	name	door	Property<string>
 TimezoneObject	add	door	1 overload
 TimezoneObject	convert	door	4 overloads
@@ -1905,7 +1905,7 @@ Week	createTableLayout	door	2 overloads
 Week	createTd	door	1 overload
 Week	currentTimeIndicatorTimer	door	Property<double>
 Week	destroy	door	1 overload
-Week	element	door	LiveObject<HTEle>
+Week	element	door	LiveObject<HTMLElement>
 Week	endDate	door	1 overload
 Week	formatDateRange	door	2 overloads
 Week	formatViewLabel	door	1 overload
@@ -2010,7 +2010,7 @@ WorkWeek	createTableLayout	door	2 overloads
 WorkWeek	createTd	door	1 overload
 WorkWeek	currentTimeIndicatorTimer	door	Property<double>
 WorkWeek	destroy	door	1 overload
-WorkWeek	element	door	LiveObject<HTEle>
+WorkWeek	element	door	LiveObject<HTMLElement>
 WorkWeek	endDate	door	1 overload
 WorkWeek	formatDateRange	door	2 overloads
 WorkWeek	formatViewLabel	door	1 overload
@@ -2104,7 +2104,7 @@ Year	createEventTable	door	1 overload
 Year	createTableColGroup	door	1 overload
 Year	createTableLayout	door	2 overloads
 Year	destroy	door	1 overload
-Year	element	door	LiveObject<HTEle>
+Year	element	door	LiveObject<HTMLElement>
 Year	endDate	door	1 overload
 Year	formatDateRange	door	2 overloads
 Year	formatViewLabel	door	1 overload
@@ -2235,29 +2235,6 @@ TdData	startHour	door	Property<DateTime>
 TdData	template	skip	a union of elements lib.dom:Element@1, other NodeList
 TdData	type	door	Property<string>
 TdData	workDays	door	Property<IReadOnlyList<double>>
-HTMLElement	blur	door	1 overload
-HTMLElement	className	door	Property<string>
-HTMLElement	click	door	1 overload
-HTMLElement	clientHeight	door	ReadOnly<double>
-HTMLElement	clientWidth	door	ReadOnly<double>
-HTMLElement	focus	door	1 overload
-HTMLElement	getAttribute	door	1 overload
-HTMLElement	hasAttribute	door	1 overload
-HTMLElement	id	door	Property<string>
-HTMLElement	innerText	door	Property<string>
-HTMLElement	nodeName	door	ReadOnly<string>
-HTMLElement	nodeType	door	ReadOnly<double>
-HTMLElement	offsetHeight	door	ReadOnly<double>
-HTMLElement	offsetLeft	door	ReadOnly<double>
-HTMLElement	offsetTop	door	ReadOnly<double>
-HTMLElement	offsetWidth	door	ReadOnly<double>
-HTMLElement	scrollHeight	door	ReadOnly<double>
-HTMLElement	scrollLeft	door	Property<double>
-HTMLElement	scrollTop	door	Property<double>
-HTMLElement	scrollWidth	door	ReadOnly<double>
-HTMLElement	tagName	door	ReadOnly<string>
-HTMLElement	textContent	door	Property<string>
-HTMLElement	title	door	Property<string>
 CrudAction	isCrudAction	door	Property<bool>
 CrudAction	sourceEvent	door	LiveObjects<TdData>
 CrudAction	targetEvent	door	LiveObjects<TdData>
@@ -2297,9 +2274,9 @@ ActionBaseArgs	action	door	Property<string>
 ActionBaseArgs	actionIndex	door	Property<int>
 ActionBaseArgs	cellHeight	door	Property<double>
 ActionBaseArgs	cellWidth	door	Property<double>
-ActionBaseArgs	clone	door	LiveObject<HTEle>
-ActionBaseArgs	cloneElement	door	LiveObjects<HTEle>
-ActionBaseArgs	element	door	LiveObject<HTEle>
+ActionBaseArgs	clone	door	LiveObject<HTMLElement>
+ActionBaseArgs	cloneElement	door	LiveObjects<HTMLElement>
+ActionBaseArgs	element	door	LiveObject<HTMLElement>
 ActionBaseArgs	end	door	Property<DateTime>
 ActionBaseArgs	event	skip	untyped (any or Object), not observed by the probe
 ActionBaseArgs	excludeSelectors	door	Property<string>
@@ -2310,7 +2287,7 @@ ActionBaseArgs	interval	door	Property<double>
 ActionBaseArgs	isAllDay	door	Property<bool>
 ActionBaseArgs	navigation	door	LiveObject<NavigateOptions>
 ActionBaseArgs	navigationInterval	door	Property<double>
-ActionBaseArgs	originalElement	door	LiveObjects<HTEle>
+ActionBaseArgs	originalElement	door	LiveObjects<HTMLElement>
 ActionBaseArgs	pageX	door	Property<double>
 ActionBaseArgs	pageY	door	Property<double>
 ActionBaseArgs	scroll	door	LiveObject<ScrollOptions>
@@ -2335,7 +2312,7 @@ MonthEvent	createEventWrapper	door	3 overloads
 MonthEvent	cssClass	door	Property<string>
 MonthEvent	dateRender	door	Property<IReadOnlyList<DateTime>>
 MonthEvent	destroy	door	1 overload
-MonthEvent	element	door	LiveObject<HTEle>
+MonthEvent	element	door	LiveObject<HTMLElement>
 MonthEvent	eventHeight	door	Property<double>
 MonthEvent	fields	door	LiveObject<EventFieldsMapping>
 MonthEvent	filterBlockEvents	skip	parameter eventObj has no usable type
@@ -2426,7 +2403,7 @@ MonthEvent	updateEventMinimumDuration	skip	parameter startEndHours has no usable
 MonthEvent	updateIndicatorIcon	skip	parameter event has no usable type
 MonthEvent	wireAppointmentEvents	door	1 overload
 MonthEvent	withIndicator	door	Property<bool>
-MonthEvent	workCells	door	LiveObjects<HTEle>
+MonthEvent	workCells	door	LiveObjects<HTMLElement>
 ResizeEdges	bottom	door	Property<bool>
 ResizeEdges	left	door	Property<bool>
 ResizeEdges	right	door	Property<bool>
@@ -2434,7 +2411,7 @@ ResizeEdges	top	door	Property<bool>
 VerticalEvent	addCellHeight	door	2 overloads
 VerticalEvent	addEventListener	door	1 overload
 VerticalEvent	addSelectedAppointments	skip	parameter cells has no usable type
-VerticalEvent	allDayElement	door	LiveObjects<HTEle>
+VerticalEvent	allDayElement	door	LiveObjects<HTMLElement>
 VerticalEvent	allDayExpandScroll	door	1 overload
 VerticalEvent	allDayLevel	door	Property<double>
 VerticalEvent	applyResourceColor	door	3 overloads
@@ -2529,8 +2506,8 @@ YearEvent	createEventWrapper	door	3 overloads
 YearEvent	cssClass	door	Property<string>
 YearEvent	dateRender	door	Property<IReadOnlyList<DateTime>>
 YearEvent	destroy	door	1 overload
-YearEvent	element	door	LiveObject<HTEle>
-YearEvent	eventContainers	door	LiveObjects<HTEle>
+YearEvent	element	door	LiveObject<HTMLElement>
+YearEvent	eventContainers	door	LiveObjects<HTMLElement>
 YearEvent	eventHeight	door	Property<double>
 YearEvent	fields	door	LiveObject<EventFieldsMapping>
 YearEvent	filterBlockEvents	skip	parameter eventObj has no usable type
@@ -2626,7 +2603,7 @@ YearEvent	updateEventMinimumDuration	skip	parameter startEndHours has no usable 
 YearEvent	updateIndicatorIcon	skip	parameter event has no usable type
 YearEvent	wireAppointmentEvents	door	1 overload
 YearEvent	withIndicator	door	Property<bool>
-YearEvent	workCells	door	LiveObjects<HTEle>
+YearEvent	workCells	door	LiveObjects<HTMLElement>
 Predicate	[index]	skip	not a C# identifier
 Predicate	and	door	28 overloads
 Predicate	andnot	door	28 overloads
@@ -2723,7 +2700,7 @@ Dialog	drag	skip	its payload has no type and the probe saw none
 Dialog	dragStart	skip	its payload has no type and the probe saw none
 Dialog	dragStop	skip	its payload has no type and the probe saw none
 Dialog	ej2StatePersistenceVersion	door	Property<string>
-Dialog	element	door	LiveObject<HTEle>
+Dialog	element	door	LiveObject<HTMLElement>
 Dialog	enableHtmlSanitizer	door	Property<bool>
 Dialog	enablePersistence	door	Property<bool>
 Dialog	enableResize	door	Property<bool>
@@ -2765,7 +2742,7 @@ Dialog	serverDataBind	door	1 overload
 Dialog	show	door	2 overloads
 Dialog	showCloseIcon	door	Property<bool>
 Dialog	target	door	Property<string?>
-Dialog	target	door	LiveObject<HTEle>
+Dialog	target	door	LiveObject<HTMLElement>
 Dialog	visible	door	Property<bool>
 Dialog	width	door	WriteOnly<double>
 Dialog	width	door	WriteOnly<string>
@@ -2921,7 +2898,7 @@ AgendaBase	createEventTable	door	1 overload
 AgendaBase	createTableLayout	door	2 overloads
 AgendaBase	createTableRowElement	door	1 overload
 AgendaBase	destroy	door	1 overload
-AgendaBase	element	door	LiveObject<HTEle>
+AgendaBase	element	door	LiveObject<HTMLElement>
 AgendaBase	endDate	door	1 overload
 AgendaBase	formatDateRange	door	2 overloads
 AgendaBase	formatViewLabel	door	1 overload
@@ -2992,12 +2969,12 @@ Popup	appendTo	door	3 overloads
 Popup	close	skip	its payload has no type and the probe saw none
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
-Popup	content	door	LiveObject<HTEle>
+Popup	content	door	LiveObject<HTMLElement>
 Popup	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Popup	dataBind	door	1 overload
 Popup	destroy	door	1 overload
 Popup	ej2StatePersistenceVersion	door	Property<string>
-Popup	element	door	LiveObject<HTEle>
+Popup	element	door	LiveObject<HTMLElement>
 Popup	enablePersistence	door	Property<bool>
 Popup	enableRtl	door	Property<bool>
 Popup	getRootElement	door	1 overload
@@ -3021,7 +2998,7 @@ Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
 Popup	refreshPosition	door	3 overloads
 Popup	relateTo	door	Property<string>
-Popup	relateTo	door	LiveObject<HTEle>
+Popup	relateTo	door	LiveObject<HTMLElement>
 Popup	removeEventListener	skip	parameter handler has no usable type
 Popup	resolveCollision	door	1 overload
 Popup	root	skip	untyped (any or Object), not observed by the probe
@@ -3031,7 +3008,7 @@ Popup	showAnimation	door	LiveObject<AnimationModel>
 Popup	targetExitViewport	skip	its payload has no type and the probe saw none
 Popup	targetType	door	Property<FusionScheduleTargetType>
 Popup	unwireScrollEvents	door	1 overload
-Popup	viewPortElement	door	LiveObject<HTEle>
+Popup	viewPortElement	door	LiveObject<HTMLElement>
 Popup	width	door	WriteOnly<double>
 Popup	width	door	WriteOnly<string>
 Popup	wireScrollEvents	door	1 overload
@@ -3089,19 +3066,19 @@ AnimationSettingsModel	duration	door	Property<double>
 AnimationSettingsModel	effect	door	Property<FusionScheduleDialogEffect>
 BeforeCloseEventArgs	cancel	door	Property<bool>
 BeforeCloseEventArgs	closedBy	door	Property<string>
-BeforeCloseEventArgs	container	door	LiveObject<HTEle>
+BeforeCloseEventArgs	container	door	LiveObject<HTMLElement>
 BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
 BeforeCloseEventArgs	event	door	LiveObject<EventObject>
 BeforeCloseEventArgs	isInteracted	door	Property<bool>
 BeforeCloseEventArgs	preventFocus	door	Property<bool>
 BeforeCloseEventArgs	target	door	Property<string>
-BeforeCloseEventArgs	target	door	LiveObject<HTEle>
+BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	cancel	door	Property<bool>
-BeforeOpenEventArgs	container	door	LiveObject<HTEle>
+BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
 BeforeOpenEventArgs	maxHeight	door	Property<string>
 BeforeOpenEventArgs	target	door	Property<string>
-BeforeOpenEventArgs	target	door	LiveObject<HTEle>
+BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
 BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
 BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
 BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
@@ -3184,7 +3161,7 @@ Rows	add	door	Event<Row>
 AnimationOptions	begin	door	Event<AnimationOptions>
 AnimationOptions	delay	door	Property<double>
 AnimationOptions	duration	door	Property<double>
-AnimationOptions	element	door	LiveObject<HTEle>
+AnimationOptions	element	door	LiveObject<HTMLElement>
 AnimationOptions	end	door	Event<AnimationOptions>
 AnimationOptions	fail	door	Event<AnimationOptions>
 AnimationOptions	name	door	Property<FusionScheduleEffect>
@@ -3248,26 +3225,26 @@ Borders	top	door	LiveObject<Border>
 Border	color	door	Property<string>
 Border	lineStyle	door	Property<FusionScheduleLineStyle>
 FusionSchedule	activeEventData	door	ReadOnly<EventClickArgs>
-FusionSchedule	element	door	ReadOnly<HTEle>
+FusionSchedule	element	door	ReadOnly<HTMLElement>
 ActionEventArgs	event	door	ReadOnly<EventObject?>
-CellClickEventArgs	element	door	ReadOnly<HTEle?>
+CellClickEventArgs	element	door	ReadOnly<HTMLElement?>
 CellClickEventArgs	event	door	ReadOnly<EventObject?>
-EventClickArgs	element	door	ReadOnly<HTEle>
+EventClickArgs	element	door	ReadOnly<HTMLElement>
 EventClickArgs	originalEvent	door	ReadOnly<MouseEvent>
-IRenderer	element	door	ReadOnly<HTEle>
-Agenda	element	door	ReadOnly<HTEle>
+IRenderer	element	door	ReadOnly<HTMLElement>
+Agenda	element	door	ReadOnly<HTMLElement>
 BeforePasteEventArgs	target	door	ReadOnly<ElementObject?>
-BeforePrintEventArgs	printElement	door	ReadOnly<HTEle?>
-Day	element	door	ReadOnly<HTEle>
-DragEventArgs	element	door	ReadOnly<HTEle>
+BeforePrintEventArgs	printElement	door	ReadOnly<HTMLElement?>
+Day	element	door	ReadOnly<HTMLElement>
+DragEventArgs	element	door	ReadOnly<HTMLElement>
 DragEventArgs	event	door	ReadOnly<MouseEvent>
-DragEventArgs	target	door	ReadOnly<HTEle?>
-EventRenderedArgs	element	door	ReadOnly<HTEle>
-HeaderRenderer	element	door	ReadOnly<HTEle>
-HoverEventArgs	element	door	ReadOnly<HTEle>
+DragEventArgs	target	door	ReadOnly<HTMLElement?>
+EventRenderedArgs	element	door	ReadOnly<HTMLElement>
+HeaderRenderer	element	door	ReadOnly<HTMLElement>
+HoverEventArgs	element	door	ReadOnly<HTMLElement>
 HoverEventArgs	event	door	ReadOnly<MouseEvent>
-MonthAgenda	element	door	ReadOnly<HTEle>
-Month	element	door	ReadOnly<HTEle>
+MonthAgenda	element	door	ReadOnly<HTMLElement>
+Month	element	door	ReadOnly<HTMLElement>
 MoreEventsClickArgs	element	door	ReadOnly<ElementObject>
 MoreEventsClickArgs	event	door	ReadOnly<EventObject>
 PopupOpenEventArgs	element	door	ReadOnly<ElementObject>
@@ -3276,38 +3253,38 @@ PopupCloseEventArgs	element	door	ReadOnly<ElementObject>
 PopupCloseEventArgs	event	door	ReadOnly<EventObject?>
 PopupCloseEventArgs	target	door	ReadOnly<ElementObject?>
 RenderCellEventArgs	element	door	ReadOnly<ElementObject>
-ResizeEventArgs	element	door	ReadOnly<HTEle>
+ResizeEventArgs	element	door	ReadOnly<HTMLElement>
 ResizeEventArgs	event	door	ReadOnly<MouseEvent>
-SelectEventArgs	element	door	ReadOnly<HTEle>
+SelectEventArgs	element	door	ReadOnly<HTMLElement>
 SelectEventArgs	event	door	ReadOnly<EventObject?>
-RecurrenceEditor	element	door	ReadOnly<HTEle>
-TimelineMonth	element	door	ReadOnly<HTEle>
-TimelineViews	element	door	ReadOnly<HTEle>
-TimelineYear	element	door	ReadOnly<HTEle>
-TooltipOpenEventArgs	content	door	ReadOnly<HTEle?>
-TooltipOpenEventArgs	target	door	ReadOnly<HTEle?>
-Week	element	door	ReadOnly<HTEle>
-WorkWeek	element	door	ReadOnly<HTEle>
-Year	element	door	ReadOnly<HTEle>
-ActionBaseArgs	clone	door	ReadOnly<HTEle?>
-ActionBaseArgs	element	door	ReadOnly<HTEle?>
-MonthEvent	element	door	ReadOnly<HTEle>
-YearEvent	element	door	ReadOnly<HTEle>
-Dialog	element	door	ReadOnly<HTEle>
-Dialog	target	door	ReadOnly<HTEle?>
-AgendaBase	element	door	ReadOnly<HTEle>
-Popup	content	door	ReadOnly<HTEle?>
-Popup	element	door	ReadOnly<HTEle>
+RecurrenceEditor	element	door	ReadOnly<HTMLElement>
+TimelineMonth	element	door	ReadOnly<HTMLElement>
+TimelineViews	element	door	ReadOnly<HTMLElement>
+TimelineYear	element	door	ReadOnly<HTMLElement>
+TooltipOpenEventArgs	content	door	ReadOnly<HTMLElement?>
+TooltipOpenEventArgs	target	door	ReadOnly<HTMLElement?>
+Week	element	door	ReadOnly<HTMLElement>
+WorkWeek	element	door	ReadOnly<HTMLElement>
+Year	element	door	ReadOnly<HTMLElement>
+ActionBaseArgs	clone	door	ReadOnly<HTMLElement?>
+ActionBaseArgs	element	door	ReadOnly<HTMLElement?>
+MonthEvent	element	door	ReadOnly<HTMLElement>
+YearEvent	element	door	ReadOnly<HTMLElement>
+Dialog	element	door	ReadOnly<HTMLElement>
+Dialog	target	door	ReadOnly<HTMLElement?>
+AgendaBase	element	door	ReadOnly<HTMLElement>
+Popup	content	door	ReadOnly<HTMLElement?>
+Popup	element	door	ReadOnly<HTMLElement>
 Popup	hideAnimation	door	ReadOnly<AnimationModel>
-Popup	relateTo	door	ReadOnly<HTEle>
+Popup	relateTo	door	ReadOnly<HTMLElement>
 Popup	showAnimation	door	ReadOnly<AnimationModel>
-Popup	viewPortElement	door	ReadOnly<HTEle?>
+Popup	viewPortElement	door	ReadOnly<HTMLElement?>
 ClickEventArgs	originalEvent	door	ReadOnly<EventObject>
-BeforeCloseEventArgs	container	door	ReadOnly<HTEle>
+BeforeCloseEventArgs	container	door	ReadOnly<HTMLElement>
 BeforeCloseEventArgs	element	door	ReadOnly<ElementObject>
 BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
-BeforeCloseEventArgs	target	door	ReadOnly<HTEle?>
-BeforeOpenEventArgs	container	door	ReadOnly<HTEle>
+BeforeCloseEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforeOpenEventArgs	container	door	ReadOnly<HTMLElement>
 BeforeOpenEventArgs	element	door	ReadOnly<ElementObject>
-BeforeOpenEventArgs	target	door	ReadOnly<HTEle?>
-AnimationOptions	element	door	ReadOnly<HTEle?>
+BeforeOpenEventArgs	target	door	ReadOnly<HTMLElement?>
+AnimationOptions	element	door	ReadOnly<HTMLElement?>

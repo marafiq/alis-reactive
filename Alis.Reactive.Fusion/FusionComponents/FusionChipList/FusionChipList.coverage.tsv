@@ -17,12 +17,12 @@ FusionChipList	delete	door	Event<DeleteEventArgs>
 FusionChipList	deleted	door	Event<ChipDeletedEventArgs>
 FusionChipList	destroy	door	1 overload
 FusionChipList	dragArea	door	Property<string?>
-FusionChipList	dragArea	door	LiveObject<HTEle>
+FusionChipList	dragArea	door	LiveObject<HTMLElement>
 FusionChipList	dragStart	door	Event<DragAndDropEventArgs>
 FusionChipList	dragStop	door	Event<DragAndDropEventArgs>
 FusionChipList	dragging	door	Event<DragAndDropEventArgs>
 FusionChipList	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionChipList	element	door	LiveObject<HTEle>
+FusionChipList	element	door	LiveObject<HTMLElement>
 FusionChipList	enableDelete	door	Property<bool>
 FusionChipList	enablePersistence	door	Property<bool>
 FusionChipList	enableRtl	door	Property<bool>
@@ -71,7 +71,7 @@ ChipModel	value	door	WriteOnly<double>
 ChipModel	value	door	WriteOnly<string>
 ClickEventArgs	cancel	door	Property<bool>
 ClickEventArgs	data	door	Property<string>
-ClickEventArgs	element	door	LiveObject<HTEle>
+ClickEventArgs	element	door	LiveObject<HTMLElement>
 ClickEventArgs	event	door	LiveObject<PointerEvent>
 ClickEventArgs	index	door	Property<int>
 ClickEventArgs	selected	door	Property<bool>
@@ -79,7 +79,7 @@ ClickEventArgs	text	door	Property<string>
 ClickEventArgs	name	door	Property<string>
 DeleteEventArgs	cancel	door	Property<bool>
 DeleteEventArgs	data	door	Property<string>
-DeleteEventArgs	element	door	LiveObject<HTEle>
+DeleteEventArgs	element	door	LiveObject<HTMLElement>
 DeleteEventArgs	event	door	LiveObject<PointerEvent>
 DeleteEventArgs	index	door	Property<int>
 DeleteEventArgs	text	door	Property<string>
@@ -89,56 +89,6 @@ ChipDeletedEventArgs	index	door	Property<int>
 ChipDeletedEventArgs	text	door	Property<string>
 ChipDeletedEventArgs	element	door	LiveObject<HTMLElement>
 ChipDeletedEventArgs	name	door	Property<string>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
-DragAndDropEventArgs	cancel	door	Property<bool>
-DragAndDropEventArgs	draggedItem	door	LiveObject<HTEle>
-DragAndDropEventArgs	draggedItemData	door	LiveObject<DragAndDropEventArgsDraggedItemData>
-DragAndDropEventArgs	dropTarget	door	LiveObject<HTEle>
-DragAndDropEventArgs	event	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
-DragAndDropEventArgs	name	door	Property<string>
-ChipDataArgs	data	skip	a union of object %40syncfusion%2Fej2-buttons:ChipModel@1, value double, value string
-ChipDataArgs	element	door	LiveObject<HTEle>
-ChipDataArgs	index	door	Property<int>
-ChipDataArgs	text	door	ReadOnly<string?>
-SelectedItems	Indexes	door	Property<IReadOnlyList<int>>
-SelectedItems	data	skip	a union of objects %40syncfusion%2Fej2-buttons:ChipModel@1, values IReadOnlyList<double>, values IReadOnlyList<string>
-SelectedItems	elements	door	LiveObjects<HTEle>
-SelectedItems	texts	door	Property<IReadOnlyList<string>>
-PointerEvent	altKey	door	ReadOnly<bool>
-PointerEvent	button	door	ReadOnly<double>
-PointerEvent	clientX	door	ReadOnly<double>
-PointerEvent	clientY	door	ReadOnly<double>
-PointerEvent	ctrlKey	door	ReadOnly<bool>
-PointerEvent	isTrusted	door	ReadOnly<bool>
-PointerEvent	metaKey	door	ReadOnly<bool>
-PointerEvent	pageX	door	ReadOnly<double>
-PointerEvent	pageY	door	ReadOnly<double>
-PointerEvent	preventDefault	door	1 overload
-PointerEvent	shiftKey	door	ReadOnly<bool>
-PointerEvent	stopPropagation	door	1 overload
-PointerEvent	type	door	ReadOnly<string>
 HTMLElement	blur	door	1 overload
 HTMLElement	className	door	Property<string>
 HTMLElement	click	door	1 overload
@@ -162,14 +112,43 @@ HTMLElement	scrollWidth	door	ReadOnly<double>
 HTMLElement	tagName	door	ReadOnly<string>
 HTMLElement	textContent	door	Property<string>
 HTMLElement	title	door	Property<string>
+DragAndDropEventArgs	cancel	door	Property<bool>
+DragAndDropEventArgs	draggedItem	door	LiveObject<HTMLElement>
+DragAndDropEventArgs	draggedItemData	door	LiveObject<DragAndDropEventArgsDraggedItemData>
+DragAndDropEventArgs	dropTarget	door	LiveObject<HTMLElement>
+DragAndDropEventArgs	event	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+DragAndDropEventArgs	name	door	Property<string>
+ChipDataArgs	data	skip	a union of object %40syncfusion%2Fej2-buttons:ChipModel@1, value double, value string
+ChipDataArgs	element	door	LiveObject<HTMLElement>
+ChipDataArgs	index	door	Property<int>
+ChipDataArgs	text	door	ReadOnly<string?>
+SelectedItems	Indexes	door	Property<IReadOnlyList<int>>
+SelectedItems	data	skip	a union of objects %40syncfusion%2Fej2-buttons:ChipModel@1, values IReadOnlyList<double>, values IReadOnlyList<string>
+SelectedItems	elements	door	LiveObjects<HTMLElement>
+SelectedItems	texts	door	Property<IReadOnlyList<string>>
+PointerEvent	altKey	door	ReadOnly<bool>
+PointerEvent	button	door	ReadOnly<double>
+PointerEvent	clientX	door	ReadOnly<double>
+PointerEvent	clientY	door	ReadOnly<double>
+PointerEvent	ctrlKey	door	ReadOnly<bool>
+PointerEvent	isTrusted	door	ReadOnly<bool>
+PointerEvent	metaKey	door	ReadOnly<bool>
+PointerEvent	pageX	door	ReadOnly<double>
+PointerEvent	pageY	door	ReadOnly<double>
+PointerEvent	preventDefault	door	1 overload
+PointerEvent	shiftKey	door	ReadOnly<bool>
+PointerEvent	stopPropagation	door	1 overload
+PointerEvent	type	door	ReadOnly<string>
 DragAndDropEventArgsDraggedItemData	data	door	Property<string>
 DragAndDropEventArgsDraggedItemData	element	door	LiveObject<HTMLElement>
 DragAndDropEventArgsDraggedItemData	index	door	Property<int>
 DragAndDropEventArgsDraggedItemData	text	door	Property<string>
-FusionChipList	dragArea	door	ReadOnly<HTEle?>
-FusionChipList	element	door	ReadOnly<HTEle>
-ClickEventArgs	element	door	ReadOnly<HTEle>
-DeleteEventArgs	element	door	ReadOnly<HTEle>
-DragAndDropEventArgs	draggedItem	door	ReadOnly<HTEle>
-DragAndDropEventArgs	dropTarget	door	ReadOnly<HTEle?>
-ChipDataArgs	element	door	ReadOnly<HTEle>
+FusionChipList	dragArea	door	ReadOnly<HTMLElement?>
+FusionChipList	element	door	ReadOnly<HTMLElement>
+ClickEventArgs	element	door	ReadOnly<HTMLElement>
+DeleteEventArgs	element	door	ReadOnly<HTMLElement>
+ChipDeletedEventArgs	element	door	ReadOnly<HTMLElement>
+DragAndDropEventArgs	draggedItem	door	ReadOnly<HTMLElement>
+DragAndDropEventArgs	dropTarget	door	ReadOnly<HTMLElement?>
+ChipDataArgs	element	door	ReadOnly<HTMLElement>
+DragAndDropEventArgsDraggedItemData	element	door	ReadOnly<HTMLElement>

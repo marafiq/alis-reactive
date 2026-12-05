@@ -142,7 +142,7 @@ public sealed class FusionKanban : FusionComponent
     public Event<DragEventArgs> DragStop => Event<DragEventArgs>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>Determine whether to prevent cross-site scripting code in Kanban data entry fields.</summary>
     public Property<bool> EnableHtmlSanitizer => Property<bool>();
@@ -178,10 +178,10 @@ public sealed class FusionKanban : FusionComponent
     public MethodResult<IReadOnlyList<TRow>> GetColumnData<TRow>(Arg<string> columnKey) => Method<IReadOnlyList<TRow>>([columnKey]);
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Gets the list of selected cards from the board.</summary>
-    public LiveObjects<HTEle> GetSelectedCards() => ReturnedObjects<HTEle>();
+    public LiveObjects<HTMLElement> GetSelectedCards() => ReturnedObjects<HTMLElement>();
 
     /// <summary>Returns the swimlane column data based on swimlane keyField input.</summary>
     public MethodResult<IReadOnlyList<TRow>> GetSwimlaneData<TRow>(Arg<string> keyField) => Method<IReadOnlyList<TRow>>([keyField]);
@@ -319,7 +319,7 @@ public sealed class FusionKanban : FusionComponent
     public void WireColumnDragEvent() => Method();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+    public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
     /// <summary>Provides information about a ActionBegin, ActionComplete, ActionFailure event.</summary>
     [Mirrors("@syncfusion/ej2-kanban", "ActionEventArgs")]
@@ -338,7 +338,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> RequestType => Property<string>();
 
         /// <summary>Returns the target HTML element.</summary>
-        public HTEle Target => LiveObject<HTEle>(optional: true);
+        public HTMLElement Target => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Gets cancelEdit, which EJ2 passes here at run time (seen by the probe).</summary>
         public void CancelEdit() => Method(optional: true);
@@ -353,7 +353,7 @@ public sealed class FusionKanban : FusionComponent
         public ActionEventArgsState State => LiveObject<ActionEventArgsState>(optional: true);
 
         /// <summary>Returns the target HTML element.</summary>
-        public ReadOnly<HTEle?> TargetSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>Action module is used to perform card actions.</summary>
@@ -367,7 +367,7 @@ public sealed class FusionKanban : FusionComponent
         public void AddColumn(TypedSource<ColumnsModel> columnOptions, Arg<int> index) => Method([(Arg<ColumnsModel>)columnOptions, index]);
 
         /// <summary>Mirrors EJ2's cardClick.</summary>
-        public void CardClick(TypedSource<KeyboardEvent> e, TypedSource<HTEle?> selectedCard) => Method([(Arg<KeyboardEvent>)e, (Arg<HTEle?>)selectedCard]);
+        public void CardClick(TypedSource<KeyboardEvent> e, TypedSource<HTMLElement?> selectedCard) => Method([(Arg<KeyboardEvent>)e, (Arg<HTMLElement?>)selectedCard]);
 
         /// <summary>Mirrors EJ2's cardClick.</summary>
         public void CardClick(TypedSource<KeyboardEvent> e) => Method([(Arg<KeyboardEvent>)e]);
@@ -382,7 +382,7 @@ public sealed class FusionKanban : FusionComponent
         public void ColumnExpandCollapse(TypedSource<EventObject> e) => Method([(Arg<EventObject>)e]);
 
         /// <summary>Mirrors EJ2's columnExpandCollapse.</summary>
-        public void ColumnExpandCollapse(TypedSource<HTEle> e) => Method([(Arg<HTEle>)e]);
+        public void ColumnExpandCollapse(TypedSource<HTMLElement> e) => Method([(Arg<HTMLElement>)e]);
 
         /// <summary>Mirrors EJ2's columnToggle.</summary>
         public void ColumnToggle(TypedSource<HTMLTableHeaderCellElement> target) => Method([(Arg<HTMLTableHeaderCellElement>)target]);
@@ -409,16 +409,16 @@ public sealed class FusionKanban : FusionComponent
         public ElementObject LastCardSelection => LiveObject<ElementObject>();
 
         /// <summary>Mirrors EJ2's rowExpandCollapse.</summary>
-        public void RowExpandCollapse(TypedSource<EventObject> e, TypedSource<HTEle?> isFrozenElem) => Method([(Arg<EventObject>)e, (Arg<HTEle?>)isFrozenElem]);
+        public void RowExpandCollapse(TypedSource<EventObject> e, TypedSource<HTMLElement?> isFrozenElem) => Method([(Arg<EventObject>)e, (Arg<HTMLElement?>)isFrozenElem]);
 
         /// <summary>Mirrors EJ2's rowExpandCollapse.</summary>
-        public void RowExpandCollapse(TypedSource<HTEle> e, TypedSource<HTEle?> isFrozenElem) => Method([(Arg<HTEle>)e, (Arg<HTEle?>)isFrozenElem]);
+        public void RowExpandCollapse(TypedSource<HTMLElement> e, TypedSource<HTMLElement?> isFrozenElem) => Method([(Arg<HTMLElement>)e, (Arg<HTMLElement?>)isFrozenElem]);
 
         /// <summary>Mirrors EJ2's rowExpandCollapse.</summary>
         public void RowExpandCollapse(TypedSource<EventObject> e) => Method([(Arg<EventObject>)e]);
 
         /// <summary>Mirrors EJ2's rowExpandCollapse.</summary>
-        public void RowExpandCollapse(TypedSource<HTEle> e) => Method([(Arg<HTEle>)e]);
+        public void RowExpandCollapse(TypedSource<HTMLElement> e) => Method([(Arg<HTMLElement>)e]);
 
         /// <summary>Mirrors EJ2's selectionArray.</summary>
         public Property<IReadOnlyList<string>> SelectionArray => Property<IReadOnlyList<string>>();
@@ -566,7 +566,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<int> DropIndex => Property<int>(optional: true);
 
         /// <summary>The HTML element representing the column being dragged.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>The original mouse or touch event that triggered the drag operation.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -581,7 +581,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> Name => Property<string>();
 
         /// <summary>The HTML element representing the column being dragged.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>The original mouse or touch event that triggered the drag operation.</summary>
         public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
@@ -592,10 +592,10 @@ public sealed class FusionKanban : FusionComponent
     public sealed class ColumnDragAndDrop : JsObject
     {
         /// <summary>Mirrors EJ2's unwireColumnDragEvents.</summary>
-        public void UnwireColumnDragEvents(TypedSource<HTEle> headerCell) => Method([(Arg<HTEle>)headerCell]);
+        public void UnwireColumnDragEvents(TypedSource<HTMLElement> headerCell) => Method([(Arg<HTMLElement>)headerCell]);
 
         /// <summary>Mirrors EJ2's wireColumnDragEvents.</summary>
-        public void WireColumnDragEvents(TypedSource<HTEle> headerCell) => Method([(Arg<HTEle>)headerCell]);
+        public void WireColumnDragEvents(TypedSource<HTMLElement> headerCell) => Method([(Arg<HTMLElement>)headerCell]);
     }
 
     /// <summary>Kanban CRUD module.</summary>
@@ -790,10 +790,10 @@ public sealed class FusionKanban : FusionComponent
         public Property<int> DropIndex => Property<int>(optional: true);
 
         /// <summary>Returns the drag element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Returns the drag element.</summary>
-        public LiveObjects<HTEle> ElementElements => LiveObjects<HTEle>(name: "element");
+        public LiveObjects<HTMLElement> ElementElements => LiveObjects<HTMLElement>(name: "element");
 
         /// <summary>Returns the mouse event.</summary>
         public MouseEvent EventValue => LiveObject<MouseEvent>(name: "event");
@@ -802,7 +802,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Returns the drag element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Returns the mouse event.</summary>
         public ReadOnly<MouseEvent> EventValueSource => ReadOnly<MouseEvent>(name: "event");
@@ -822,15 +822,15 @@ public sealed class FusionKanban : FusionComponent
         public void RemoveEmptyTrElement() => Method();
 
         /// <summary>Mirrors EJ2's unWireDragEvents.</summary>
-        public void UnWireDragEvents(TypedSource<HTEle> element) => Method([(Arg<HTEle>)element]);
+        public void UnWireDragEvents(TypedSource<HTMLElement> element) => Method([(Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's wireDragEvents.</summary>
-        public void WireDragEvents(TypedSource<HTEle> element) => Method([(Arg<HTEle>)element]);
+        public void WireDragEvents(TypedSource<HTMLElement> element) => Method([(Arg<HTMLElement>)element]);
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -986,7 +986,7 @@ public sealed class FusionKanban : FusionComponent
         public void FrozenRows() => Method();
 
         /// <summary>Mirrors EJ2's frozenSwimlaneRow.</summary>
-        public HTEle FrozenSwimlaneRow => LiveObject<HTEle>();
+        public HTMLElement FrozenSwimlaneRow => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getColumnCards.</summary>
         public MethodResult<TRow?> GetColumnCards<TRow>(Arg<IReadOnlyList<TRow>> data) => Method<TRow?>([data]);
@@ -1025,7 +1025,7 @@ public sealed class FusionKanban : FusionComponent
         public LiveObjects<HeaderArgs> KanbanRows => LiveObjects<HeaderArgs>();
 
         /// <summary>Mirrors EJ2's popupOverlay.</summary>
-        public HTEle PopupOverlay => LiveObject<HTEle>();
+        public HTMLElement PopupOverlay => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's refresh.</summary>
         public void Refresh() => Method();
@@ -1082,10 +1082,10 @@ public sealed class FusionKanban : FusionComponent
         public void WireEvents() => Method();
 
         /// <summary>Mirrors EJ2's frozenSwimlaneRow.</summary>
-        public ReadOnly<HTEle> FrozenSwimlaneRowSource => ReadOnly<HTEle>(name: "frozenSwimlaneRow");
+        public ReadOnly<HTMLElement> FrozenSwimlaneRowSource => ReadOnly<HTMLElement>(name: "frozenSwimlaneRow");
 
         /// <summary>Mirrors EJ2's popupOverlay.</summary>
-        public ReadOnly<HTEle> PopupOverlaySource => ReadOnly<HTEle>(name: "popupOverlay");
+        public ReadOnly<HTMLElement> PopupOverlaySource => ReadOnly<HTMLElement>(name: "popupOverlay");
     }
 
     /// <summary>L10n modules provides localized text for different culture.</summary>
@@ -1482,7 +1482,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<double> FrozenOrder => Property<double>();
 
         /// <summary>Mirrors EJ2's frozenSwimlaneRow.</summary>
-        public HTEle FrozenSwimlaneRow => LiveObject<HTEle>();
+        public HTMLElement FrozenSwimlaneRow => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getColumnCards.</summary>
         public MethodResult<TRow?> GetColumnCards<TRow>(Arg<IReadOnlyList<TRow>> data) => Method<TRow?>([data]);
@@ -1515,7 +1515,7 @@ public sealed class FusionKanban : FusionComponent
         public LiveObjects<HeaderArgs> KanbanRows => LiveObjects<HeaderArgs>();
 
         /// <summary>Mirrors EJ2's popupOverlay.</summary>
-        public HTEle PopupOverlay => LiveObject<HTEle>();
+        public HTMLElement PopupOverlay => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's refresh.</summary>
         public void Refresh() => Method();
@@ -1581,10 +1581,10 @@ public sealed class FusionKanban : FusionComponent
         public void WireEvents() => Method();
 
         /// <summary>Mirrors EJ2's frozenSwimlaneRow.</summary>
-        public ReadOnly<HTEle> FrozenSwimlaneRowSource => ReadOnly<HTEle>(name: "frozenSwimlaneRow");
+        public ReadOnly<HTMLElement> FrozenSwimlaneRowSource => ReadOnly<HTMLElement>(name: "frozenSwimlaneRow");
 
         /// <summary>Mirrors EJ2's popupOverlay.</summary>
-        public ReadOnly<HTEle> PopupOverlaySource => ReadOnly<HTEle>(name: "popupOverlay");
+        public ReadOnly<HTMLElement> PopupOverlaySource => ReadOnly<HTMLElement>(name: "popupOverlay");
     }
 
     /// <summary>What EJ2 passes or holds as Kanban.ActionEventArgs.state.</summary>
@@ -2157,7 +2157,7 @@ public sealed class FusionKanban : FusionComponent
         public AnimationSettingsModel AnimationSettings => LiveObject<AnimationSettingsModel>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -2199,7 +2199,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Defines whether to allow the cross-scripting site or not.</summary>
         public Property<bool> EnableHtmlSanitizer => Property<bool>();
@@ -2220,7 +2220,7 @@ public sealed class FusionKanban : FusionComponent
         public MethodResult<FusionKanbanDialogDimension> GetDimension() => Method<FusionKanbanDialogDimension>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Specifies the value that can be displayed in the dialog's title area that can be configured with plain text or HTML elements.</summary>
         public WriteOnly<string> Header => WriteOnly<string>();
@@ -2298,7 +2298,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string?> Target => Property<string?>();
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", nullable: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", nullable: true);
 
         /// <summary>Specifies the value that represents whether the dialog component is visible.</summary>
         public Property<bool> Visible => Property<bool>();
@@ -2313,10 +2313,10 @@ public sealed class FusionKanban : FusionComponent
         public Property<int> ZIndex => Property<int>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target");
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target");
     }
 
     /// <summary>FormValidator class enables you to validate the form fields based on your defined rules html let formObject = new FormValidator('#formId', { rules: { Name: { required: true }, Age: { range: [18, 30] } }; }); formObject.validate();.</summary>
@@ -2469,7 +2469,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string?> Target => Property<string?>(optional: true);
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true, nullable: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true, nullable: true);
 
         /// <summary>Specifies the width of the dialog.</summary>
         public WriteOnly<double> WidthNumber => WriteOnly<double>(name: "width", optional: true);
@@ -2481,7 +2481,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<int> ZIndex => Property<int>(optional: true);
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as DragArgs.</summary>
@@ -2489,13 +2489,13 @@ public sealed class FusionKanban : FusionComponent
     public sealed class DragArgs : JsObject
     {
         /// <summary>Mirrors EJ2's cloneElement.</summary>
-        public HTEle CloneElement => LiveObject<HTEle>(optional: true);
+        public HTMLElement CloneElement => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Mirrors EJ2's draggedClone.</summary>
-        public HTEle DraggedClone => LiveObject<HTEle>(optional: true);
+        public HTMLElement DraggedClone => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>(optional: true);
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Mirrors EJ2's instance.</summary>
         public Draggable Instance => LiveObject<Draggable>(optional: true);
@@ -2513,34 +2513,34 @@ public sealed class FusionKanban : FusionComponent
         public Property<double> PageY => Property<double>(optional: true);
 
         /// <summary>Mirrors EJ2's selectedCards.</summary>
-        public HTEle SelectedCards => LiveObject<HTEle>(optional: true);
+        public HTMLElement SelectedCards => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Mirrors EJ2's selectedCards.</summary>
-        public LiveObjects<HTEle> SelectedCardsElements => LiveObjects<HTEle>(name: "selectedCards", optional: true);
+        public LiveObjects<HTMLElement> SelectedCardsElements => LiveObjects<HTMLElement>(name: "selectedCards", optional: true);
 
         /// <summary>Mirrors EJ2's targetClone.</summary>
-        public HTEle TargetClone => LiveObject<HTEle>(optional: true);
+        public HTMLElement TargetClone => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Mirrors EJ2's targetCloneMulti.</summary>
-        public HTEle TargetCloneMulti => LiveObject<HTEle>(optional: true);
+        public HTMLElement TargetCloneMulti => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Mirrors EJ2's cloneElement.</summary>
-        public ReadOnly<HTEle?> CloneElementSource => ReadOnly<HTEle?>(name: "cloneElement", optional: true);
+        public ReadOnly<HTMLElement?> CloneElementSource => ReadOnly<HTMLElement?>(name: "cloneElement", optional: true);
 
         /// <summary>Mirrors EJ2's draggedClone.</summary>
-        public ReadOnly<HTEle?> DraggedCloneSource => ReadOnly<HTEle?>(name: "draggedClone", optional: true);
+        public ReadOnly<HTMLElement?> DraggedCloneSource => ReadOnly<HTMLElement?>(name: "draggedClone", optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle?> ElementSource => ReadOnly<HTEle?>(name: "element", optional: true);
+        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
 
         /// <summary>Mirrors EJ2's selectedCards.</summary>
-        public ReadOnly<HTEle?> SelectedCardsSource => ReadOnly<HTEle?>(name: "selectedCards", optional: true);
+        public ReadOnly<HTMLElement?> SelectedCardsSource => ReadOnly<HTMLElement?>(name: "selectedCards", optional: true);
 
         /// <summary>Mirrors EJ2's targetClone.</summary>
-        public ReadOnly<HTEle?> TargetCloneSource => ReadOnly<HTEle?>(name: "targetClone", optional: true);
+        public ReadOnly<HTMLElement?> TargetCloneSource => ReadOnly<HTMLElement?>(name: "targetClone", optional: true);
 
         /// <summary>Mirrors EJ2's targetCloneMulti.</summary>
-        public ReadOnly<HTEle?> TargetCloneMultiSource => ReadOnly<HTEle?>(name: "targetCloneMulti", optional: true);
+        public ReadOnly<HTMLElement?> TargetCloneMultiSource => ReadOnly<HTMLElement?>(name: "targetCloneMulti", optional: true);
     }
 
     /// <summary>Provide information about Swimlane HeaderArgs.</summary>
@@ -2571,7 +2571,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -2586,7 +2586,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string?> Content => Property<string?>();
 
         /// <summary>Specifies the content of the popup element, it can be string or HTMLElement.</summary>
-        public HTEle ContentElement => LiveObject<HTEle>(name: "content", nullable: true);
+        public HTMLElement ContentElement => LiveObject<HTMLElement>(name: "content", nullable: true);
 
         /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
         public void DataBind() => Method();
@@ -2598,7 +2598,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Enable or disable persisting component's state between page reloads.</summary>
         public Property<bool> EnablePersistence => Property<bool>();
@@ -2607,10 +2607,10 @@ public sealed class FusionKanban : FusionComponent
         public Property<bool> EnableRtl => Property<bool>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Gets scrollable parent elements for the given element.</summary>
-        public LiveObjects<HTEle> GetScrollableParent(TypedSource<HTEle> element) => ReturnedObjects<HTEle>([(Arg<HTEle>)element]);
+        public LiveObjects<HTMLElement> GetScrollableParent(TypedSource<HTMLElement> element) => ReturnedObjects<HTMLElement>([(Arg<HTMLElement>)element]);
 
         /// <summary>Specifies the height of the popup element.</summary>
         public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height");
@@ -2661,10 +2661,10 @@ public sealed class FusionKanban : FusionComponent
         public void Refresh() => Method();
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
-        public void RefreshPosition(TypedSource<HTEle?> target, Arg<bool> collision) => Method([(Arg<HTEle?>)target, collision]);
+        public void RefreshPosition(TypedSource<HTMLElement?> target, Arg<bool> collision) => Method([(Arg<HTMLElement?>)target, collision]);
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
-        public void RefreshPosition(TypedSource<HTEle?> target) => Method([(Arg<HTEle?>)target]);
+        public void RefreshPosition(TypedSource<HTMLElement?> target) => Method([(Arg<HTMLElement?>)target]);
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
         public void RefreshPosition() => Method();
@@ -2673,7 +2673,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> RelateTo => Property<string>();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public HTEle RelateToElement => LiveObject<HTEle>(name: "relateTo");
+        public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: "relateTo");
 
         /// <summary>To resolve if any collision occurs.</summary>
         public void ResolveCollision() => Method();
@@ -2682,7 +2682,7 @@ public sealed class FusionKanban : FusionComponent
         public void ServerDataBind() => Method();
 
         /// <summary>Shows the popup element from screen.</summary>
-        public void Show(TypedSource<AnimationModel?> animationOptions, TypedSource<HTEle?> relativeElement) => Method([(Arg<AnimationModel?>)animationOptions, (Arg<HTEle?>)relativeElement]);
+        public void Show(TypedSource<AnimationModel?> animationOptions, TypedSource<HTMLElement?> relativeElement) => Method([(Arg<AnimationModel?>)animationOptions, (Arg<HTMLElement?>)relativeElement]);
 
         /// <summary>Shows the popup element from screen.</summary>
         public void Show(TypedSource<AnimationModel?> animationOptions) => Method([(Arg<AnimationModel?>)animationOptions]);
@@ -2700,7 +2700,7 @@ public sealed class FusionKanban : FusionComponent
         public void UnwireScrollEvents() => Method();
 
         /// <summary>Specifies the collision detectable container element of the component.</summary>
-        public HTEle ViewPortElement => LiveObject<HTEle>(nullable: true);
+        public HTMLElement ViewPortElement => LiveObject<HTMLElement>(nullable: true);
 
         /// <summary>Specifies the height of the popup element.</summary>
         public WriteOnly<double> WidthNumber => WriteOnly<double>(name: "width");
@@ -2715,22 +2715,22 @@ public sealed class FusionKanban : FusionComponent
         public Property<int> ZIndex => Property<int>();
 
         /// <summary>Specifies the content of the popup element, it can be string or HTMLElement.</summary>
-        public ReadOnly<HTEle?> ContentElementSource => ReadOnly<HTEle?>(name: "content");
+        public ReadOnly<HTMLElement?> ContentElementSource => ReadOnly<HTMLElement?>(name: "content");
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>specifies the animation that should happen when popup closes.</summary>
         public ReadOnly<AnimationModel> HideAnimationSource => ReadOnly<AnimationModel>(name: "hideAnimation");
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public ReadOnly<HTEle> RelateToElementSource => ReadOnly<HTEle>(name: "relateTo");
+        public ReadOnly<HTMLElement> RelateToElementSource => ReadOnly<HTMLElement>(name: "relateTo");
 
         /// <summary>specifies the animation that should happen when popup open.</summary>
         public ReadOnly<AnimationModel> ShowAnimationSource => ReadOnly<AnimationModel>(name: "showAnimation");
 
         /// <summary>Specifies the collision detectable container element of the component.</summary>
-        public ReadOnly<HTEle?> ViewPortElementSource => ReadOnly<HTEle?>(name: "viewPortElement");
+        public ReadOnly<HTMLElement?> ViewPortElementSource => ReadOnly<HTMLElement?>(name: "viewPortElement");
     }
 
     /// <summary>The TreeView component is used to represent hierarchical data in a tree like structure with advanced functions to perform edit, drag and drop, selection with check-box, and more.</summary>
@@ -2759,7 +2759,7 @@ public sealed class FusionKanban : FusionComponent
         public NodeAnimationSettingsModel Animation => LiveObject<NodeAnimationSettingsModel>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -2831,7 +2831,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string?> DragArea => Property<string?>();
 
         /// <summary>Specifies the target in which the draggable element can be moved and dropped.</summary>
-        public HTEle DragAreaElement => LiveObject<HTEle>(name: "dragArea", nullable: true);
+        public HTMLElement DragAreaElement => LiveObject<HTMLElement>(name: "dragArea", nullable: true);
 
         /// <summary>Event callback that is raised before the TreeView node is appended to the TreeView element.</summary>
         public Event<DrawNodeEventArgs> DrawNode => Event<DrawNodeEventArgs>();
@@ -2840,7 +2840,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Specifies whether to display or remove the untrusted HTML values in the TreeView component.</summary>
         public Property<bool> EnableHtmlSanitizer => Property<bool>();
@@ -2903,7 +2903,7 @@ public sealed class FusionKanban : FusionComponent
         public MethodResult<TRow?> GetNode<TRow>(Arg<string> node) => Method<TRow?>([node]);
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>To get the updated data source of TreeView after performing some operation like drag and drop, node editing, node selecting/unSelecting, node expanding/collapsing, node checking/unChecking, adding and removing node.</summary>
         public MethodResult<IReadOnlyList<TRow>> GetTreeData<TRow>(TypedSource<ElementObject?> node) => Method<IReadOnlyList<TRow>>([(Arg<ElementObject?>)node]);
@@ -3035,10 +3035,10 @@ public sealed class FusionKanban : FusionComponent
         public void UpdateNode(Arg<string> target, Arg<string> newText) => Method([target, newText]);
 
         /// <summary>Specifies the target in which the draggable element can be moved and dropped.</summary>
-        public ReadOnly<HTEle?> DragAreaElementSource => ReadOnly<HTEle?>(name: "dragArea");
+        public ReadOnly<HTMLElement?> DragAreaElementSource => ReadOnly<HTMLElement?>(name: "dragArea");
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as ScrollOffset.</summary>
@@ -3069,7 +3069,7 @@ public sealed class FusionKanban : FusionComponent
         public AnimationModelObject Animation => LiveObject<AnimationModelObject>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -3102,7 +3102,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> Container => Property<string>();
 
         /// <summary>It is used to set the container element in which the Tooltip’s pop-up will be appended.</summary>
-        public HTEle ContainerElement => LiveObject<HTEle>(name: "container");
+        public HTMLElement ContainerElement => LiveObject<HTMLElement>(name: "container");
 
         /// <summary>It is used to display the content of Tooltip which can be both string and HTML Elements.</summary>
         public WriteOnly<string> Content => WriteOnly<string>();
@@ -3120,7 +3120,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>It enables or disables the parsing of HTML string content into HTML DOM elements for Tooltip.</summary>
         public Property<bool> EnableHtmlParse => Property<bool>();
@@ -3135,7 +3135,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<bool> EnableRtl => Property<bool>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>It is used to set the height of Tooltip component which accepts both string and number values.</summary>
         public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height");
@@ -3180,10 +3180,10 @@ public sealed class FusionKanban : FusionComponent
         public Property<double> OffsetY => Property<double>();
 
         /// <summary>It is used to show the Tooltip on the specified target with specific animation settings.</summary>
-        public void Open(TypedSource<HTEle?> element, Arg<FusionKanbanTooltipAnimationSettings> animation) => Method([(Arg<HTEle?>)element, animation]);
+        public void Open(TypedSource<HTMLElement?> element, Arg<FusionKanbanTooltipAnimationSettings> animation) => Method([(Arg<HTMLElement?>)element, animation]);
 
         /// <summary>It is used to show the Tooltip on the specified target with specific animation settings.</summary>
-        public void Open(TypedSource<HTEle?> element) => Method([(Arg<HTEle?>)element]);
+        public void Open(TypedSource<HTMLElement?> element) => Method([(Arg<HTMLElement?>)element]);
 
         /// <summary>It is used to show the Tooltip on the specified target with specific animation settings.</summary>
         public void Open() => Method();
@@ -3198,7 +3198,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<FusionKanbanPosition> Position => Property<FusionKanbanPosition>();
 
         /// <summary>It is used to refresh the Tooltip content and its position.</summary>
-        public void Refresh(TypedSource<HTEle?> target) => Method([(Arg<HTEle?>)target]);
+        public void Refresh(TypedSource<HTMLElement?> target) => Method([(Arg<HTMLElement?>)target]);
 
         /// <summary>It is used to refresh the Tooltip content and its position.</summary>
         public void Refresh() => Method();
@@ -3225,10 +3225,10 @@ public sealed class FusionKanban : FusionComponent
         public Property<bool> WindowCollision => Property<bool>();
 
         /// <summary>It is used to set the container element in which the Tooltip’s pop-up will be appended.</summary>
-        public ReadOnly<HTEle> ContainerElementSource => ReadOnly<HTEle>(name: "container");
+        public ReadOnly<HTMLElement> ContainerElementSource => ReadOnly<HTMLElement>(name: "container");
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Provides information about virtual scroll information.</summary>
@@ -3321,7 +3321,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> ClosedBy => Property<string>(optional: true);
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public HTEle Container => LiveObject<HTEle>();
+        public HTMLElement Container => LiveObject<HTMLElement>();
 
         /// <summary>Returns the element of the dialog.</summary>
         public ElementObject Element => LiveObject<ElementObject>();
@@ -3339,10 +3339,10 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> Target => Property<string>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTEle> ContainerSource => ReadOnly<HTEle>(name: "container");
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
 
         /// <summary>Returns the element of the dialog.</summary>
         public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
@@ -3351,7 +3351,7 @@ public sealed class FusionKanban : FusionComponent
         public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>Provides information about a BeforeOpen event.</summary>
@@ -3362,7 +3362,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public HTEle Container => LiveObject<HTEle>();
+        public HTMLElement Container => LiveObject<HTMLElement>();
 
         /// <summary>Returns the element of the dialog.</summary>
         public ElementObject Element => LiveObject<ElementObject>();
@@ -3374,16 +3374,16 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> Target => Property<string>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTEle> ContainerSource => ReadOnly<HTEle>(name: "container");
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
 
         /// <summary>Returns the element of the dialog.</summary>
         public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
@@ -3611,10 +3611,10 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> DragArea => Property<string>();
 
         /// <summary>Defines the parent element in which draggable element movement will be restricted.</summary>
-        public HTEle DragAreaElement => LiveObject<HTEle>(name: "dragArea");
+        public HTMLElement DragAreaElement => LiveObject<HTMLElement>(name: "dragArea");
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getModuleName.</summary>
         public MethodResult<string> GetModuleName() => Method<string>();
@@ -3644,10 +3644,10 @@ public sealed class FusionKanban : FusionComponent
         public void ServerDataBind() => Method();
 
         /// <summary>Defines the parent element in which draggable element movement will be restricted.</summary>
-        public ReadOnly<HTEle> DragAreaElementSource => ReadOnly<HTEle>(name: "dragArea");
+        public ReadOnly<HTMLElement> DragAreaElementSource => ReadOnly<HTMLElement>(name: "dragArea");
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Provides information about a CollisionAxis.</summary>
@@ -3866,7 +3866,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Return the cloned element.</summary>
-        public HTEle ClonedNode => LiveObject<HTEle>();
+        public HTMLElement ClonedNode => LiveObject<HTMLElement>();
 
         /// <summary>Return the currently dragged TreeView node.</summary>
         public HTMLLIElement DraggedNode => LiveObject<HTMLLIElement>();
@@ -3896,10 +3896,10 @@ public sealed class FusionKanban : FusionComponent
         public Property<bool> PreventTargetExpand => Property<bool>(optional: true);
 
         /// <summary>Return the target element from which drag starts/end.</summary>
-        public HTEle Target => LiveObject<HTEle>();
+        public HTMLElement Target => LiveObject<HTMLElement>();
 
         /// <summary>Return the cloned element.</summary>
-        public ReadOnly<HTEle> ClonedNodeSource => ReadOnly<HTEle>(name: "clonedNode");
+        public ReadOnly<HTMLElement> ClonedNodeSource => ReadOnly<HTMLElement>(name: "clonedNode");
 
         /// <summary>Return the dragged element's source parent.</summary>
         public ReadOnly<ElementObject> DraggedParentNodeSource => ReadOnly<ElementObject>(name: "draggedParentNode");
@@ -3908,7 +3908,7 @@ public sealed class FusionKanban : FusionComponent
         public ReadOnly<ElementObject> DropTargetSource => ReadOnly<ElementObject>(name: "dropTarget");
 
         /// <summary>Return the target element from which drag starts/end.</summary>
-        public ReadOnly<HTEle> TargetSource => ReadOnly<HTEle>(name: "target");
+        public ReadOnly<HTMLElement> TargetSource => ReadOnly<HTMLElement>(name: "target");
     }
 
     /// <summary>Interface for NodeEdit event arguments.</summary>
@@ -3959,7 +3959,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> CollidedPosition => Property<string>(optional: true);
 
         /// <summary>It is used to denote the Tooltip element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>It is used to specify the current event object.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -3971,19 +3971,19 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>It is used to denote the current target element where the Tooltip is to be displayed.</summary>
-        public HTEle Target => LiveObject<HTEle>();
+        public HTMLElement Target => LiveObject<HTMLElement>();
 
         /// <summary>It is used to denote the type of the triggered event.</summary>
         public Property<string> Type => Property<string>();
 
         /// <summary>It is used to denote the Tooltip element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>It is used to specify the current event object.</summary>
         public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
 
         /// <summary>It is used to denote the current target element where the Tooltip is to be displayed.</summary>
-        public ReadOnly<HTEle> TargetSource => ReadOnly<HTEle>(name: "target");
+        public ReadOnly<HTMLElement> TargetSource => ReadOnly<HTMLElement>(name: "target");
     }
 
     /// <summary>Interface for a class Animation.</summary>
@@ -4086,7 +4086,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> DragArea => Property<string>(optional: true);
 
         /// <summary>Defines the parent element in which draggable element movement will be restricted.</summary>
-        public HTEle DragAreaElement => LiveObject<HTEle>(name: "dragArea", optional: true);
+        public HTMLElement DragAreaElement => LiveObject<HTMLElement>(name: "dragArea", optional: true);
 
         /// <summary>Defines the child element selector which will act as drag handle.</summary>
         public Property<string> Handle => Property<string>(optional: true);
@@ -4098,7 +4098,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> Scope => Property<string>(optional: true);
 
         /// <summary>Defines the parent element in which draggable element movement will be restricted.</summary>
-        public ReadOnly<HTEle?> DragAreaElementSource => ReadOnly<HTEle?>(name: "dragArea", optional: true);
+        public ReadOnly<HTMLElement?> DragAreaElementSource => ReadOnly<HTMLElement?>(name: "dragArea", optional: true);
     }
 
     /// <summary>Animation event argument for progress event handler.</summary>
@@ -4115,7 +4115,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<double> Duration => Property<double>(optional: true);
 
         /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTEle Element => LiveObject<HTEle>(optional: true);
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Triggers when animation is completed.</summary>
         public Event<AnimationOptions> End => Event<AnimationOptions>();
@@ -4136,7 +4136,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> TimingFunction => Property<string>(optional: true);
 
         /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTEle?> ElementSource => ReadOnly<HTEle?>(name: "element", optional: true);
+        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
     }
 
     /// <summary>Interface for a class ActionSettings.</summary>

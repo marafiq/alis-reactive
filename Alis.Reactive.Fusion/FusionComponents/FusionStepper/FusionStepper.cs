@@ -29,7 +29,7 @@ public sealed class FusionStepper : FusionComponent
     public void Destroy() => Method();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>Enable or disable persisting component's state between page reloads.</summary>
     public Property<bool> EnablePersistence => Property<bool>();
@@ -38,7 +38,7 @@ public sealed class FusionStepper : FusionComponent
     public Property<bool> EnableRtl => Property<bool>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Mirrors EJ2's isDestroyed.</summary>
     public Property<bool> IsDestroyed => Property<bool>();
@@ -122,7 +122,7 @@ public sealed class FusionStepper : FusionComponent
     public sealed class StepperRenderingEventArgs : JsObject
     {
         /// <summary>Provides the stepper element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Provides the index of the current step.</summary>
         public Property<int> Index => Property<int>();
@@ -131,9 +131,9 @@ public sealed class FusionStepper : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -213,7 +213,7 @@ public sealed class FusionStepper : FusionComponent
         public Property<int> ActiveStep => Property<int>();
 
         /// <summary>Provides the stepper element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Provides the original event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -239,7 +239,7 @@ public sealed class FusionStepper : FusionComponent
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Provides the stepper element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Provides the original event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -262,7 +262,7 @@ public sealed class FusionStepper : FusionComponent
         public Property<int> ActiveStep => Property<int>();
 
         /// <summary>Provides the stepper element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Provides the original event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");

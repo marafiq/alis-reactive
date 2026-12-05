@@ -29,7 +29,7 @@ public sealed class FusionBreadcrumb : FusionComponent
     public Property<bool> Disabled => Property<bool>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>Enable or disable the active item navigation, when set to true, active item will be navigable.</summary>
     public Property<bool> EnableActiveItemNavigation => Property<bool>();
@@ -44,7 +44,7 @@ public sealed class FusionBreadcrumb : FusionComponent
     public Property<bool> EnableRtl => Property<bool>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Mirrors EJ2's isDestroyed.</summary>
     public Property<bool> IsDestroyed => Property<bool>();
@@ -90,7 +90,7 @@ public sealed class FusionBreadcrumb : FusionComponent
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Specifies the item's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Specifies the Breadcrumb item.</summary>
         public BreadcrumbItemModel Item => LiveObject<BreadcrumbItemModel>();
@@ -99,9 +99,9 @@ public sealed class FusionBreadcrumb : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -181,7 +181,7 @@ public sealed class FusionBreadcrumb : FusionComponent
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Specifies the item's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Specifies the item click event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");

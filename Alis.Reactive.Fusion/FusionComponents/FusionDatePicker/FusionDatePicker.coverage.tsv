@@ -20,7 +20,7 @@ FusionDatePicker	depth	door	Property<FusionDatePickerCalendarView>
 FusionDatePicker	destroy	door	1 overload
 FusionDatePicker	destroyed	door	Event<DestroyedEventArgs>
 FusionDatePicker	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionDatePicker	element	door	LiveObject<HTEle>
+FusionDatePicker	element	door	LiveObject<HTMLElement>
 FusionDatePicker	enableMask	door	Property<bool>
 FusionDatePicker	enablePersistence	door	Property<bool>
 FusionDatePicker	enableRtl	door	Property<bool>
@@ -96,29 +96,29 @@ CloseEventArgs	popup	door	LiveObject<Popup>
 CloseEventArgs	preventDefault	door	Method
 DestroyedEventArgs	cancel	door	Property<bool>
 DestroyedEventArgs	name	door	Property<string>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 FocusEventArgs	model	door	LiveObject<FocusEventArgsModel>
 FocusEventArgs	name	door	Property<string>
 EventObject	isTrusted	door	ReadOnly<bool>
@@ -161,7 +161,7 @@ OpenEventArgs	popup	door	LiveObject<Popup>
 OpenEventArgs	preventDefault	door	Method
 RenderDayCellEventArgs	currentView	door	Property<string>
 RenderDayCellEventArgs	date	door	Property<DateTime>
-RenderDayCellEventArgs	element	door	LiveObject<HTEle>
+RenderDayCellEventArgs	element	door	LiveObject<HTMLElement>
 RenderDayCellEventArgs	isDisabled	door	Property<bool>
 RenderDayCellEventArgs	isOutOfRange	door	Property<bool>
 RenderDayCellEventArgs	name	door	Property<string>
@@ -246,29 +246,6 @@ BlurEventArgsModel	values	skip	the probe saw null
 BlurEventArgsModel	weekNumber	door	Property<bool>
 BlurEventArgsModel	width	skip	the probe saw null
 BlurEventArgsModel	zIndex	door	Property<int>
-HTMLElement	blur	door	1 overload
-HTMLElement	className	door	Property<string>
-HTMLElement	click	door	1 overload
-HTMLElement	clientHeight	door	ReadOnly<double>
-HTMLElement	clientWidth	door	ReadOnly<double>
-HTMLElement	focus	door	1 overload
-HTMLElement	getAttribute	door	1 overload
-HTMLElement	hasAttribute	door	1 overload
-HTMLElement	id	door	Property<string>
-HTMLElement	innerText	door	Property<string>
-HTMLElement	nodeName	door	ReadOnly<string>
-HTMLElement	nodeType	door	ReadOnly<double>
-HTMLElement	offsetHeight	door	ReadOnly<double>
-HTMLElement	offsetLeft	door	ReadOnly<double>
-HTMLElement	offsetTop	door	ReadOnly<double>
-HTMLElement	offsetWidth	door	ReadOnly<double>
-HTMLElement	scrollHeight	door	ReadOnly<double>
-HTMLElement	scrollLeft	door	Property<double>
-HTMLElement	scrollTop	door	Property<double>
-HTMLElement	scrollWidth	door	ReadOnly<double>
-HTMLElement	tagName	door	ReadOnly<string>
-HTMLElement	textContent	door	Property<string>
-HTMLElement	title	door	Property<string>
 Popup	actionOnScroll	door	Property<FusionDatePickerActionOnScrollType>
 Popup	addEventListener	skip	parameter handler has no usable type
 Popup	allowServerDataBinding	door	Property<bool>
@@ -276,12 +253,12 @@ Popup	appendTo	door	3 overloads
 Popup	close	door	Event<CloseEventArgs>
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
-Popup	content	door	LiveObject<HTEle>
+Popup	content	door	LiveObject<HTMLElement>
 Popup	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Popup	dataBind	door	1 overload
 Popup	destroy	door	1 overload
 Popup	ej2StatePersistenceVersion	door	Property<string>
-Popup	element	door	LiveObject<HTEle>
+Popup	element	door	LiveObject<HTMLElement>
 Popup	enablePersistence	door	Property<bool>
 Popup	enableRtl	door	Property<bool>
 Popup	getRootElement	door	1 overload
@@ -305,7 +282,7 @@ Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
 Popup	refreshPosition	door	3 overloads
 Popup	relateTo	door	Property<string>
-Popup	relateTo	door	LiveObject<HTEle>
+Popup	relateTo	door	LiveObject<HTMLElement>
 Popup	removeEventListener	skip	parameter handler has no usable type
 Popup	resolveCollision	door	1 overload
 Popup	root	skip	untyped (any or Object), not observed by the probe
@@ -315,7 +292,7 @@ Popup	showAnimation	door	LiveObject<AnimationModel>
 Popup	targetExitViewport	skip	its payload has no type and the probe saw none
 Popup	targetType	door	Property<FusionDatePickerTargetType>
 Popup	unwireScrollEvents	door	1 overload
-Popup	viewPortElement	door	LiveObject<HTEle>
+Popup	viewPortElement	door	LiveObject<HTMLElement>
 Popup	width	door	WriteOnly<double>
 Popup	width	door	WriteOnly<string>
 Popup	wireScrollEvents	door	1 overload
@@ -370,24 +347,26 @@ PositionDataModel	Y	door	WriteOnly<string>
 AnimationOptions	begin	door	Event<AnimationOptions>
 AnimationOptions	delay	door	Property<double>
 AnimationOptions	duration	door	Property<double>
-AnimationOptions	element	door	LiveObject<HTEle>
+AnimationOptions	element	door	LiveObject<HTMLElement>
 AnimationOptions	end	door	Event<AnimationOptions>
 AnimationOptions	fail	door	Event<AnimationOptions>
 AnimationOptions	name	door	Property<FusionDatePickerEffect>
 AnimationOptions	progress	door	Event<AnimationOptions>
 AnimationOptions	timeStamp	door	Property<double>
 AnimationOptions	timingFunction	door	Property<string>
-FusionDatePicker	element	door	ReadOnly<HTEle>
+FusionDatePicker	element	door	ReadOnly<HTMLElement>
+ChangedEventArgs	element	door	ReadOnly<HTMLElement?>
 ChangedEventArgs	event	door	ReadOnly<EventObject?>
 ClearedEventArgs	event	door	ReadOnly<EventObject?>
 CloseEventArgs	event	door	ReadOnly<EventObject?>
 NavigatedEventArgs	event	door	ReadOnly<EventObject?>
+OpenEventArgs	appendTo	door	ReadOnly<HTMLElement>
 OpenEventArgs	event	door	ReadOnly<EventObject?>
-RenderDayCellEventArgs	element	door	ReadOnly<HTEle?>
-Popup	content	door	ReadOnly<HTEle?>
-Popup	element	door	ReadOnly<HTEle>
+RenderDayCellEventArgs	element	door	ReadOnly<HTMLElement?>
+Popup	content	door	ReadOnly<HTMLElement?>
+Popup	element	door	ReadOnly<HTMLElement>
 Popup	hideAnimation	door	ReadOnly<AnimationModel>
-Popup	relateTo	door	ReadOnly<HTEle>
+Popup	relateTo	door	ReadOnly<HTMLElement>
 Popup	showAnimation	door	ReadOnly<AnimationModel>
-Popup	viewPortElement	door	ReadOnly<HTEle?>
-AnimationOptions	element	door	ReadOnly<HTEle?>
+Popup	viewPortElement	door	ReadOnly<HTMLElement?>
+AnimationOptions	element	door	ReadOnly<HTMLElement?>

@@ -70,10 +70,16 @@ public sealed class FusionListBox<TValue> : FusionComponent
     public void AddItem<TRow>(Arg<IReadOnlyList<TRow>> items) => Method([items]);
 
     /// <summary>Adds a new item to the list.</summary>
-    public void AddItems(TypedSource<FusionListBox.Obj> items, Arg<int> itemIndex) => Method([(Arg<FusionListBox.Obj>)items, itemIndex]);
+    public void AddItems<TRow>(Arg<TRow> items, Arg<int> itemIndex) => Method([items, itemIndex]);
 
     /// <summary>Adds a new item to the list.</summary>
-    public void AddItems(TypedSource<FusionListBox.Obj> items) => Method([(Arg<FusionListBox.Obj>)items]);
+    public void AddItems<TRow>(Arg<IReadOnlyList<TRow>> items, Arg<int> itemIndex) => Method([items, itemIndex]);
+
+    /// <summary>Adds a new item to the list.</summary>
+    public void AddItems<TRow>(Arg<TRow> items) => Method([items]);
+
+    /// <summary>Adds a new item to the list.</summary>
+    public void AddItems<TRow>(Arg<IReadOnlyList<TRow>> items) => Method([items]);
 
     /// <summary>If 'allowDragAndDrop' is set to true, then you can perform drag and drop of the list item.</summary>
     public Property<bool> AllowDragAndDrop => Property<bool>();
@@ -118,7 +124,7 @@ public sealed class FusionListBox<TValue> : FusionComponent
     public Event<FusionListBox.DragEventArgs> Drop => Event<FusionListBox.DragEventArgs>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public FusionListBox.HTEle Element => LiveObject<FusionListBox.HTEle>();
+    public FusionListBox.HTMLElement Element => LiveObject<FusionListBox.HTMLElement>();
 
     /// <summary>This method is used to enable or disable the items in the ListBox based on the items and enable argument.</summary>
     public void EnableItems(Arg<IReadOnlyList<string>> items, Arg<bool> enable, Arg<bool> isValue) => Method([items, enable, isValue]);
@@ -211,7 +217,7 @@ public sealed class FusionListBox<TValue> : FusionComponent
     public LiveObjects<FusionListBox.ElementObject> GetItems() => ReturnedObjects<FusionListBox.ElementObject>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public FusionListBox.HTEle GetRootElement() => ReturnedObject<FusionListBox.HTEle>();
+    public FusionListBox.HTMLElement GetRootElement() => ReturnedObject<FusionListBox.HTMLElement>();
 
     /// <summary>Returns the sorted Data in ListBox.</summary>
     public MethodResult<IReadOnlyList<TRow>> GetSortedList<TRow>() => Method<IReadOnlyList<TRow>>();
@@ -403,10 +409,16 @@ public sealed class FusionListBox<TValue> : FusionComponent
     public void RemoveItem() => Method();
 
     /// <summary>Removes a item from the list.</summary>
-    public void RemoveItems(TypedSource<FusionListBox.Obj?> items, Arg<int> itemIndex) => Method([(Arg<FusionListBox.Obj?>)items, itemIndex]);
+    public void RemoveItems<TRow>(Arg<TRow> items, Arg<int> itemIndex) => Method([items, itemIndex]);
 
     /// <summary>Removes a item from the list.</summary>
-    public void RemoveItems(TypedSource<FusionListBox.Obj?> items) => Method([(Arg<FusionListBox.Obj?>)items]);
+    public void RemoveItems<TRow>(Arg<IReadOnlyList<TRow>> items, Arg<int> itemIndex) => Method([items, itemIndex]);
+
+    /// <summary>Removes a item from the list.</summary>
+    public void RemoveItems<TRow>(Arg<TRow> items) => Method([items]);
+
+    /// <summary>Removes a item from the list.</summary>
+    public void RemoveItems<TRow>(Arg<IReadOnlyList<TRow>> items) => Method([items]);
 
     /// <summary>Removes a item from the list.</summary>
     public void RemoveItems() => Method();
@@ -509,12 +521,6 @@ public static class FusionListBox
 
         /// <summary>Gets result, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<IReadOnlyList<TRow>> Result<TRow>() => Property<IReadOnlyList<TRow>>();
-    }
-
-    /// <summary>What EJ2 passes or holds as obj.</summary>
-    [Mirrors("@syncfusion/ej2-dropdowns", "obj")]
-    public sealed class Obj : JsObject
-    {
     }
 
     /// <summary>Interface for Drop event args.</summary>
@@ -623,9 +629,9 @@ public static class FusionListBox
         public Property<string> Name => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();

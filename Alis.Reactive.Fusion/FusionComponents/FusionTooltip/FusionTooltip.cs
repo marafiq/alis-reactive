@@ -45,7 +45,7 @@ public sealed class FusionTooltip : FusionComponent
     public Property<string> Container => Property<string>();
 
     /// <summary>It is used to set the container element in which the Tooltip’s pop-up will be appended.</summary>
-    public HTEle ContainerElement => LiveObject<HTEle>(name: "container");
+    public HTMLElement ContainerElement => LiveObject<HTMLElement>(name: "container");
 
     /// <summary>It is used to display the content of Tooltip which can be both string and HTML Elements.</summary>
     public WriteOnly<string> Content => WriteOnly<string>();
@@ -66,7 +66,7 @@ public sealed class FusionTooltip : FusionComponent
     public Event<DestroyedEventArgs> Destroyed => Event<DestroyedEventArgs>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>It enables or disables the parsing of HTML string content into HTML DOM elements for Tooltip.</summary>
     public Property<bool> EnableHtmlParse => Property<bool>();
@@ -81,7 +81,7 @@ public sealed class FusionTooltip : FusionComponent
     public Property<bool> EnableRtl => Property<bool>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>It is used to set the height of Tooltip component which accepts both string and number values.</summary>
     public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height");
@@ -111,10 +111,10 @@ public sealed class FusionTooltip : FusionComponent
     public Property<double> OffsetY => Property<double>();
 
     /// <summary>It is used to show the Tooltip on the specified target with specific animation settings.</summary>
-    public void Open(TypedSource<HTEle?> element, Arg<FusionTooltipTooltipAnimationSettings> animation) => Method([(Arg<HTEle?>)element, animation]);
+    public void Open(TypedSource<HTMLElement?> element, Arg<FusionTooltipTooltipAnimationSettings> animation) => Method([(Arg<HTMLElement?>)element, animation]);
 
     /// <summary>It is used to show the Tooltip on the specified target with specific animation settings.</summary>
-    public void Open(TypedSource<HTEle?> element) => Method([(Arg<HTEle?>)element]);
+    public void Open(TypedSource<HTMLElement?> element) => Method([(Arg<HTMLElement?>)element]);
 
     /// <summary>It is used to show the Tooltip on the specified target with specific animation settings.</summary>
     public void Open() => Method();
@@ -129,7 +129,7 @@ public sealed class FusionTooltip : FusionComponent
     public Property<FusionTooltipPosition> Position => Property<FusionTooltipPosition>();
 
     /// <summary>It is used to refresh the Tooltip content and its position.</summary>
-    public void Refresh(TypedSource<HTEle?> target) => Method([(Arg<HTEle?>)target]);
+    public void Refresh(TypedSource<HTMLElement?> target) => Method([(Arg<HTMLElement?>)target]);
 
     /// <summary>It is used to refresh the Tooltip content and its position.</summary>
     public void Refresh() => Method();
@@ -153,10 +153,10 @@ public sealed class FusionTooltip : FusionComponent
     public Property<bool> WindowCollision => Property<bool>();
 
     /// <summary>It is used to set the container element in which the Tooltip’s pop-up will be appended.</summary>
-    public ReadOnly<HTEle> ContainerElementSource => ReadOnly<HTEle>(name: "container");
+    public ReadOnly<HTMLElement> ContainerElementSource => ReadOnly<HTMLElement>(name: "container");
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+    public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
     /// <summary>Interface for Tooltip event arguments.</summary>
     [Mirrors("@syncfusion/ej2-popups", "TooltipEventArgs")]
@@ -169,7 +169,7 @@ public sealed class FusionTooltip : FusionComponent
         public Property<string> CollidedPosition => Property<string>(optional: true);
 
         /// <summary>It is used to denote the Tooltip element.</summary>
-        public HTEle Element => LiveObject<HTEle>(nullable: true);
+        public HTMLElement Element => LiveObject<HTMLElement>(nullable: true);
 
         /// <summary>It is used to specify the current event object.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", nullable: true);
@@ -181,16 +181,16 @@ public sealed class FusionTooltip : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>It is used to denote the current target element where the Tooltip is to be displayed.</summary>
-        public HTEle Target => LiveObject<HTEle>();
+        public HTMLElement Target => LiveObject<HTMLElement>();
 
         /// <summary>It is used to denote the type of the triggered event.</summary>
         public ReadOnly<string?> Type => ReadOnly<string?>();
 
         /// <summary>It is used to denote the Tooltip element.</summary>
-        public ReadOnly<HTEle?> ElementSource => ReadOnly<HTEle?>(name: "element");
+        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element");
 
         /// <summary>It is used to denote the current target element where the Tooltip is to be displayed.</summary>
-        public ReadOnly<HTEle> TargetSource => ReadOnly<HTEle>(name: "target");
+        public ReadOnly<HTMLElement> TargetSource => ReadOnly<HTMLElement>(name: "target");
     }
 
     /// <summary>Interface for a class Animation.</summary>
@@ -204,9 +204,9 @@ public sealed class FusionTooltip : FusionComponent
         public TooltipAnimationSettings Open => LiveObject<TooltipAnimationSettings>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();

@@ -59,7 +59,7 @@ FusionRichTextEditor	disableToolbarItem	door	4 overloads
 FusionRichTextEditor	documentExporting	door	Event<ExportingEventArgs>
 FusionRichTextEditor	editorMode	door	Property<FusionRichTextEditorEditorMode>
 FusionRichTextEditor	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionRichTextEditor	element	door	LiveObject<HTEle>
+FusionRichTextEditor	element	door	LiveObject<HTMLElement>
 FusionRichTextEditor	emojiPickerModule	skip	@hidden
 FusionRichTextEditor	emojiPickerSettings	door	LiveObject<EmojiSettingsModel>
 FusionRichTextEditor	enableAutoUrl	door	Property<bool>
@@ -319,20 +319,20 @@ ClipboardWriteEventArgs	plainTextContent	door	Property<string>
 ClipboardWriteEventArgs	name	door	Property<string>
 BeforeCloseEventArgs	cancel	door	Property<bool>
 BeforeCloseEventArgs	closedBy	door	Property<string>
-BeforeCloseEventArgs	container	door	LiveObject<HTEle>
+BeforeCloseEventArgs	container	door	LiveObject<HTMLElement>
 BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
 BeforeCloseEventArgs	event	door	LiveObject<EventObject>
 BeforeCloseEventArgs	isInteracted	door	Property<bool>
 BeforeCloseEventArgs	preventFocus	door	Property<bool>
 BeforeCloseEventArgs	target	door	Property<string>
-BeforeCloseEventArgs	target	door	LiveObject<HTEle>
+BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
 BeforeCloseEventArgs	name	door	Property<string>
 BeforeOpenEventArgs	cancel	door	Property<bool>
-BeforeOpenEventArgs	container	door	LiveObject<HTEle>
+BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
 BeforeOpenEventArgs	maxHeight	door	Property<string>
 BeforeOpenEventArgs	target	door	Property<string>
-BeforeOpenEventArgs	target	door	LiveObject<HTEle>
+BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	name	door	Property<string>
 BeforeUploadEventArgs	cancel	door	Property<bool>
 BeforeUploadEventArgs	currentRequest	door	ReadOnly<IReadOnlyList<IReadOnlyDictionary<string, string>>?>
@@ -409,7 +409,7 @@ PasteCleanupArgs	filesData	door	LiveObjects<FileInfo>
 PasteCleanupArgs	value	door	Property<string>
 PasteCleanupArgs	name	door	Property<string>
 BeforePopupOpenCloseEventArgs	cancel	door	Property<bool>
-BeforePopupOpenCloseEventArgs	element	door	LiveObject<HTEle>
+BeforePopupOpenCloseEventArgs	element	door	LiveObject<HTMLElement>
 BeforePopupOpenCloseEventArgs	originalEvent	door	LiveObject<EventObject>
 BeforePopupOpenCloseEventArgs	popup	door	LiveObject<Popup>
 BeforePopupOpenCloseEventArgs	type	door	Property<FusionRichTextEditorEditorPopupType>
@@ -477,29 +477,29 @@ ExportingEventArgs	currentRequest	door	Property<IReadOnlyList<IReadOnlyDictionar
 ExportingEventArgs	customFormData	skip	untyped (any or Object), not observed by the probe
 ExportingEventArgs	exportType	door	Property<FusionRichTextEditorExportDocumentType>
 ExportingEventArgs	name	door	Property<string>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 EmojiSettingsModel	iconsSet	door	LiveObjects<EmojiIconsSet>
 EmojiSettingsModel	showSearchBox	door	Property<bool>
 ExportPdfModel	fileName	door	Property<string>
@@ -636,7 +636,7 @@ ImageFailedEventArgs	response	door	LiveObject<ResponseEventArgs>
 ImageFailedEventArgs	statusText	door	Property<string>
 ImageSuccessEventArgs	detectImageSource	door	Property<FusionRichTextEditorImageInputSource>
 ImageSuccessEventArgs	e	door	LiveObject<ProgressEvent>
-ImageSuccessEventArgs	element	door	LiveObject<HTEle>
+ImageSuccessEventArgs	element	door	LiveObject<HTMLElement>
 ImageSuccessEventArgs	file	door	LiveObject<FileInfoObject>
 ImageSuccessEventArgs	name	door	Property<string>
 ImageSuccessEventArgs	operation	door	Property<string>
@@ -865,7 +865,7 @@ AIAssistView	currentContext	skip	holds other an object type EJ2 does not name, w
 AIAssistView	dataBind	door	1 overload
 AIAssistView	destroy	door	1 overload
 AIAssistView	ej2StatePersistenceVersion	door	Property<string>
-AIAssistView	element	door	LiveObject<HTEle>
+AIAssistView	element	door	LiveObject<HTMLElement>
 AIAssistView	enableAttachments	door	Property<bool>
 AIAssistView	enablePersistence	door	Property<bool>
 AIAssistView	enableRtl	door	Property<bool>
@@ -923,12 +923,12 @@ Popup	appendTo	door	3 overloads
 Popup	close	skip	its payload has no type and the probe saw none
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
-Popup	content	door	LiveObject<HTEle>
+Popup	content	door	LiveObject<HTMLElement>
 Popup	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Popup	dataBind	door	1 overload
 Popup	destroy	door	1 overload
 Popup	ej2StatePersistenceVersion	door	Property<string>
-Popup	element	door	LiveObject<HTEle>
+Popup	element	door	LiveObject<HTMLElement>
 Popup	enablePersistence	door	Property<bool>
 Popup	enableRtl	door	Property<bool>
 Popup	getRootElement	door	1 overload
@@ -952,7 +952,7 @@ Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
 Popup	refreshPosition	door	3 overloads
 Popup	relateTo	door	Property<string>
-Popup	relateTo	door	LiveObject<HTEle>
+Popup	relateTo	door	LiveObject<HTMLElement>
 Popup	removeEventListener	skip	parameter handler has no usable type
 Popup	resolveCollision	door	1 overload
 Popup	root	skip	untyped (any or Object), not observed by the probe
@@ -962,7 +962,7 @@ Popup	showAnimation	door	LiveObject<AnimationModel>
 Popup	targetExitViewport	skip	its payload has no type and the probe saw none
 Popup	targetType	door	Property<FusionRichTextEditorTargetType>
 Popup	unwireScrollEvents	door	1 overload
-Popup	viewPortElement	door	LiveObject<HTEle>
+Popup	viewPortElement	door	LiveObject<HTMLElement>
 Popup	width	door	WriteOnly<double>
 Popup	width	door	WriteOnly<string>
 Popup	wireScrollEvents	door	1 overload
@@ -1015,7 +1015,7 @@ PointerEvent	type	door	ReadOnly<string>
 FileInfo	fileSource	door	Property<string>
 FileInfo	id	door	Property<string>
 FileInfo	input	door	LiveObject<HTMLInputElement>
-FileInfo	list	door	LiveObject<HTEle>
+FileInfo	list	door	LiveObject<HTMLElement>
 FileInfo	name	door	Property<string>
 FileInfo	rawFile	skip	a union of other Blob, value string
 FileInfo	size	door	Property<double>
@@ -1061,29 +1061,6 @@ ICodeBlockLanguageModel	language	door	Property<string>
 DialogCloseEventArgsAnimationSettings	delay	door	Property<double>
 DialogCloseEventArgsAnimationSettings	duration	door	Property<double>
 DialogCloseEventArgsAnimationSettings	effect	door	Property<string>
-HTMLElement	blur	door	1 overload
-HTMLElement	className	door	Property<string>
-HTMLElement	click	door	1 overload
-HTMLElement	clientHeight	door	ReadOnly<double>
-HTMLElement	clientWidth	door	ReadOnly<double>
-HTMLElement	focus	door	1 overload
-HTMLElement	getAttribute	door	1 overload
-HTMLElement	hasAttribute	door	1 overload
-HTMLElement	id	door	Property<string>
-HTMLElement	innerText	door	Property<string>
-HTMLElement	nodeName	door	ReadOnly<string>
-HTMLElement	nodeType	door	ReadOnly<double>
-HTMLElement	offsetHeight	door	ReadOnly<double>
-HTMLElement	offsetLeft	door	ReadOnly<double>
-HTMLElement	offsetTop	door	ReadOnly<double>
-HTMLElement	offsetWidth	door	ReadOnly<double>
-HTMLElement	scrollHeight	door	ReadOnly<double>
-HTMLElement	scrollLeft	door	Property<double>
-HTMLElement	scrollTop	door	Property<double>
-HTMLElement	scrollWidth	door	ReadOnly<double>
-HTMLElement	tagName	door	ReadOnly<string>
-HTMLElement	textContent	door	Property<string>
-HTMLElement	title	door	Property<string>
 DialogCloseEventArgsPosition	X	door	Property<string>
 DialogCloseEventArgsPosition	Y	door	Property<string>
 EmojiIconsSet	code	door	Property<string>
@@ -1302,7 +1279,7 @@ AttachmentSettingsModel	saveUrl	door	Property<string>
 FooterToolbarSettingsModel	itemClick	door	Event<ToolbarItemClickedEventArgs>
 FooterToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 FooterToolbarSettingsModel	toolbarPosition	door	Property<FusionRichTextEditorInteractiveChatToolbarPosition>
-PromptChangedEventArgs	element	door	LiveObject<HTEle>
+PromptChangedEventArgs	element	door	LiveObject<HTMLElement>
 PromptChangedEventArgs	event	door	LiveObject<EventObject>
 PromptChangedEventArgs	name	door	Property<string>
 PromptChangedEventArgs	previousValue	door	Property<string?>
@@ -1455,7 +1432,7 @@ TranscriptChangedEventArgs	transcript	door	Property<string>
 AnimationOptions	begin	door	Event<AnimationOptions>
 AnimationOptions	delay	door	Property<double>
 AnimationOptions	duration	door	Property<double>
-AnimationOptions	element	door	LiveObject<HTEle>
+AnimationOptions	element	door	LiveObject<HTMLElement>
 AnimationOptions	end	door	Event<AnimationOptions>
 AnimationOptions	fail	door	Event<AnimationOptions>
 AnimationOptions	name	door	Property<FusionRichTextEditorEffect>
@@ -1482,31 +1459,43 @@ ItemModel	type	door	Property<FusionRichTextEditorItemType>
 ItemModel	visible	door	Property<bool>
 ItemModel	width	door	WriteOnly<double>
 ItemModel	width	door	WriteOnly<string>
-FusionRichTextEditor	element	door	ReadOnly<HTEle>
+FusionRichTextEditor	element	door	ReadOnly<HTMLElement>
 ActionBeginEventArgs	originalEvent	door	ReadOnly<EventObject?>
 ActionCompleteEventArgs	event	door	ReadOnly<EventObject?>
 AIAssistantStopRespondingArgs	event	door	ReadOnly<EventObject?>
 AIAssitantToolbarClickEventArgs	originalEvent	door	ReadOnly<EventObject?>
-BeforeCloseEventArgs	container	door	ReadOnly<HTEle>
+BeforeCloseEventArgs	container	door	ReadOnly<HTMLElement>
 BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
-BeforeCloseEventArgs	target	door	ReadOnly<HTEle?>
-BeforeOpenEventArgs	container	door	ReadOnly<HTEle>
-BeforeOpenEventArgs	target	door	ReadOnly<HTEle?>
-BeforePopupOpenCloseEventArgs	element	door	ReadOnly<HTEle>
+BeforeCloseEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforeOpenEventArgs	container	door	ReadOnly<HTMLElement>
+BeforeOpenEventArgs	target	door	ReadOnly<HTMLElement?>
+BeforePopupOpenCloseEventArgs	element	door	ReadOnly<HTMLElement>
 BeforePopupOpenCloseEventArgs	originalEvent	door	ReadOnly<EventObject?>
+DialogCloseEventArgs	content	door	ReadOnly<HTMLElement>
+DialogCloseEventArgs	target	door	ReadOnly<HTMLElement>
+DialogOpenEventArgs	container	door	ReadOnly<HTMLElement>
+DialogOpenEventArgs	element	door	ReadOnly<HTMLElement>
+DialogOpenEventArgs	target	door	ReadOnly<HTMLElement>
 SelectedEventArgs	event	door	ReadOnly<EventObject>
-ImageSuccessEventArgs	element	door	ReadOnly<HTEle?>
+ImageSuccessEventArgs	element	door	ReadOnly<HTMLElement?>
+QuickToolbarCloseEventArgs	relateTo	door	ReadOnly<HTMLElement>
+QuickToolbarCloseEventArgs	viewPortElement	door	ReadOnly<HTMLElement>
+QuickToolbarOpenEventArgs	relateTo	door	ReadOnly<HTMLElement>
+QuickToolbarOpenEventArgs	viewPortElement	door	ReadOnly<HTMLElement>
 ResizeArgs	event	door	ReadOnly<EventObject?>
 SlashMenuItemSelectArgs	originalEvent	door	ReadOnly<EventObject>
-AIAssistView	element	door	ReadOnly<HTEle>
-Popup	content	door	ReadOnly<HTEle?>
-Popup	element	door	ReadOnly<HTEle>
+AIAssistView	element	door	ReadOnly<HTMLElement>
+Popup	content	door	ReadOnly<HTMLElement?>
+Popup	element	door	ReadOnly<HTMLElement>
 Popup	hideAnimation	door	ReadOnly<AnimationModel>
-Popup	relateTo	door	ReadOnly<HTEle>
+Popup	relateTo	door	ReadOnly<HTMLElement>
 Popup	showAnimation	door	ReadOnly<AnimationModel>
-Popup	viewPortElement	door	ReadOnly<HTEle?>
-FileInfo	list	door	ReadOnly<HTEle?>
-PromptChangedEventArgs	element	door	ReadOnly<HTEle?>
+Popup	viewPortElement	door	ReadOnly<HTMLElement?>
+FileInfo	list	door	ReadOnly<HTMLElement?>
+BeforeQuickToolbarOpenArgsPopup	relateTo	door	ReadOnly<HTMLElement>
+BeforeQuickToolbarOpenArgsPopup	viewPortElement	door	ReadOnly<HTMLElement>
+RemovingEventArgsSelection	body	door	ReadOnly<HTMLElement>
+PromptChangedEventArgs	element	door	ReadOnly<HTMLElement?>
 PromptChangedEventArgs	event	door	ReadOnly<EventObject?>
 StopRespondingEventArgs	event	door	ReadOnly<EventObject?>
 ClickEventArgs	originalEvent	door	ReadOnly<EventObject>
@@ -1516,4 +1505,4 @@ ErrorEventArgs	event	door	ReadOnly<EventObject?>
 StartListeningEventArgs	event	door	ReadOnly<EventObject>
 StopListeningEventArgs	event	door	ReadOnly<EventObject>
 TranscriptChangedEventArgs	event	door	ReadOnly<EventObject>
-AnimationOptions	element	door	ReadOnly<HTEle?>
+AnimationOptions	element	door	ReadOnly<HTMLElement?>

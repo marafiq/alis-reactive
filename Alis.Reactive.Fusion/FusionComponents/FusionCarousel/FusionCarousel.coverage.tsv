@@ -12,7 +12,7 @@ FusionCarousel	dataBind	door	1 overload
 FusionCarousel	dataSource	door	Property<IReadOnlyList<TRow>>
 FusionCarousel	destroy	door	1 overload
 FusionCarousel	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionCarousel	element	door	LiveObject<HTEle>
+FusionCarousel	element	door	LiveObject<HTMLElement>
 FusionCarousel	enablePersistence	door	Property<bool>
 FusionCarousel	enableRtl	door	Property<bool>
 FusionCarousel	enableTouchSwipe	door	Property<bool>
@@ -71,29 +71,29 @@ FusionCarousel	slideChanging	door	Event<SlideChangingEventArgs>
 FusionCarousel	swipeMode	door	Property<FusionCarouselCarouselSwipeMode>
 FusionCarousel	width	door	WriteOnly<double>
 FusionCarousel	width	door	WriteOnly<string>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 IndicatorsTemplateArgs	index	door	Property<int>
 IndicatorsTemplateArgs	selectedIndex	door	Property<int>
 CarouselItemModel	cssClass	door	Property<string?>
@@ -141,17 +141,17 @@ CarouselModel	width	door	WriteOnly<double>
 CarouselModel	width	door	WriteOnly<string>
 PreviousButtonTemplateArgs	type	door	Property<string>
 SlideChangedEventArgs	currentIndex	door	Property<int>
-SlideChangedEventArgs	currentSlide	door	LiveObject<HTEle>
+SlideChangedEventArgs	currentSlide	door	LiveObject<HTMLElement>
 SlideChangedEventArgs	isSwiped	door	Property<bool>
 SlideChangedEventArgs	name	door	Property<string>
 SlideChangedEventArgs	previousIndex	door	Property<int>
-SlideChangedEventArgs	previousSlide	door	LiveObject<HTEle>
+SlideChangedEventArgs	previousSlide	door	LiveObject<HTMLElement>
 SlideChangedEventArgs	slideDirection	door	Property<FusionCarouselCarouselSlideDirection>
 SlideChangingEventArgs	cancel	door	Property<bool>
 SlideChangingEventArgs	currentIndex	door	Property<int>
-SlideChangingEventArgs	currentSlide	door	LiveObject<HTEle>
+SlideChangingEventArgs	currentSlide	door	LiveObject<HTMLElement>
 SlideChangingEventArgs	isSwiped	door	Property<bool>
 SlideChangingEventArgs	name	door	Property<string>
 SlideChangingEventArgs	nextIndex	door	Property<int>
-SlideChangingEventArgs	nextSlide	door	LiveObject<HTEle>
+SlideChangingEventArgs	nextSlide	door	LiveObject<HTMLElement>
 SlideChangingEventArgs	slideDirection	door	Property<FusionCarouselCarouselSlideDirection>

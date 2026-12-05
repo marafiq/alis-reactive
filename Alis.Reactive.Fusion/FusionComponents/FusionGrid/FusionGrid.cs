@@ -22,7 +22,7 @@ public sealed class FusionGrid : FusionComponent
     public Event<FailureEventArgs> ActionFailure => Event<FailureEventArgs>();
 
     /// <summary>Mirrors EJ2's adaptiveDlgTarget.</summary>
-    public HTEle AdaptiveDlgTarget => LiveObject<HTEle>();
+    public HTMLElement AdaptiveDlgTarget => LiveObject<HTMLElement>();
 
     /// <summary>One of the adaptiveUIMode enumeration that specifies the Adaptive Mode.</summary>
     public Property<FusionGridAdaptiveMode> AdaptiveUIMode => Property<FusionGridAdaptiveMode>();
@@ -436,7 +436,7 @@ public sealed class FusionGrid : FusionComponent
     public EditSettingsModel EditSettings => LiveObject<EditSettingsModel>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>The empty record template that renders customized element or text or image instead of displaying the empty record message in the grid.</summary>
     public WriteOnly<string> EmptyRecordTemplate => WriteOnly<string>();
@@ -979,7 +979,7 @@ public sealed class FusionGrid : FusionComponent
     public MethodResult<IReadOnlyList<string>> GetPrimaryKeyFieldNames() => Method<IReadOnlyList<string>>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Gets a row by index.</summary>
     public ElementObject GetRowByIndex(Arg<int> index) => ReturnedObject<ElementObject>([index]);
@@ -1549,10 +1549,10 @@ public sealed class FusionGrid : FusionComponent
     public WriteOnly<string> Width => WriteOnly<string>();
 
     /// <summary>Mirrors EJ2's adaptiveDlgTarget.</summary>
-    public ReadOnly<HTEle> AdaptiveDlgTargetSource => ReadOnly<HTEle>(name: "adaptiveDlgTarget");
+    public ReadOnly<HTMLElement> AdaptiveDlgTargetSource => ReadOnly<HTMLElement>(name: "adaptiveDlgTarget");
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+    public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
     /// <summary>What EJ2 passes or holds as Grid.actionBegin.</summary>
     [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin")]
@@ -1632,6 +1632,15 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets type, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Type => Property<string>(optional: true);
+
+        /// <summary>Gets form, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement?> FormSource => ReadOnly<HTMLElement?>(name: "form", optional: true);
+
+        /// <summary>Gets row, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement?> RowSource => ReadOnly<HTMLElement?>(name: "row", optional: true);
+
+        /// <summary>Gets target, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement?> TargetSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as Grid.actionComplete.</summary>
@@ -1694,6 +1703,15 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets type, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Type => Property<string>(optional: true);
+
+        /// <summary>Gets form, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement?> FormSource => ReadOnly<HTMLElement?>(name: "form", optional: true);
+
+        /// <summary>Gets row, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement?> RowSource => ReadOnly<HTMLElement?>(name: "row", optional: true);
+
+        /// <summary>Gets target, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement?> TargetSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as FailureEventArgs.</summary>
@@ -1702,9 +1720,9 @@ public sealed class FusionGrid : FusionComponent
     {
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -1814,6 +1832,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+
+        /// <summary>Gets cell, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement?> CellSource => ReadOnly<HTMLElement?>(name: "cell", optional: true);
 
         /// <summary>Defines the column object.</summary>
         public ReadOnly<Column?> ColumnObjectSource => ReadOnly<Column?>(name: "columnObject", optional: true);
@@ -3083,7 +3104,7 @@ public sealed class FusionGrid : FusionComponent
     public sealed class MenuEventArgs : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
@@ -3098,7 +3119,7 @@ public sealed class FusionGrid : FusionComponent
         public MenuEventArgsColumn Column => LiveObject<MenuEventArgsColumn>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's event.</summary>
         public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
@@ -3115,7 +3136,7 @@ public sealed class FusionGrid : FusionComponent
         public Column Column => LiveObject<Column>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -3145,7 +3166,7 @@ public sealed class FusionGrid : FusionComponent
         public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's event.</summary>
         public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
@@ -3259,13 +3280,13 @@ public sealed class FusionGrid : FusionComponent
         public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
 
         /// <summary>Defines the current target element.</summary>
-        public HTEle Target => LiveObject<HTEle>(optional: true);
+        public HTMLElement Target => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
 
         /// <summary>Defines the current target element.</summary>
-        public ReadOnly<HTEle?> TargetSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as ContextMenuClickEventArgs.</summary>
@@ -3279,7 +3300,7 @@ public sealed class FusionGrid : FusionComponent
         public Column Column => LiveObject<Column>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
@@ -3300,7 +3321,7 @@ public sealed class FusionGrid : FusionComponent
         public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's event.</summary>
         public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
@@ -3317,7 +3338,7 @@ public sealed class FusionGrid : FusionComponent
         public Column Column => LiveObject<Column>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -3350,7 +3371,7 @@ public sealed class FusionGrid : FusionComponent
         public ReadOnly<Column?> ColumnSource => ReadOnly<Column?>(name: "column", optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's event.</summary>
         public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
@@ -3529,6 +3550,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets type, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Type => Property<string>();
+
+        /// <summary>Gets form, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement> FormSource => ReadOnly<HTMLElement>(name: "form");
+
+        /// <summary>Gets row, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement> RowSource => ReadOnly<HTMLElement>(name: "row");
     }
 
     /// <summary>Custom data service event types.</summary>
@@ -4135,7 +4162,7 @@ public sealed class FusionGrid : FusionComponent
         public PredicateModel PrevFilterObject => LiveObject<PredicateModel>();
 
         /// <summary>Renders checkbox items in Menu filter dialog.</summary>
-        public HTEle RenderCheckboxOnFilterMenu() => ReturnedObject<HTEle>();
+        public HTMLElement RenderCheckboxOnFilterMenu() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's skipStringInput.</summary>
         public Property<IReadOnlyList<string>> SkipStringInput => Property<IReadOnlyList<string>>();
@@ -4564,7 +4591,7 @@ public sealed class FusionGrid : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Specifies on which event keyboardEvents class should listen for key press.</summary>
         public Property<string> EventName => Property<string>();
@@ -4588,7 +4615,7 @@ public sealed class FusionGrid : FusionComponent
         public void ServerDataBind() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as LazyLoadArgs.</summary>
@@ -5315,6 +5342,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Defines the target element from which drag starts.</summary>
         public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
+
+        /// <summary>Gets cloneElement, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement?> CloneElementSource => ReadOnly<HTMLElement?>(name: "cloneElement", optional: true);
+
+        /// <summary>Gets dragelement, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement?> DragelementSource => ReadOnly<HTMLElement?>(name: "dragelement", optional: true);
     }
 
     /// <summary>Interface for a class RowDropSettings.</summary>
@@ -5462,7 +5495,7 @@ public sealed class FusionGrid : FusionComponent
         public void Refresh() => Method();
 
         /// <summary>Mirrors EJ2's updateFrozenShadow.</summary>
-        public void UpdateFrozenShadow(TypedSource<HTEle?> content) => Method([(Arg<HTEle?>)content]);
+        public void UpdateFrozenShadow(TypedSource<HTMLElement?> content) => Method([(Arg<HTMLElement?>)content]);
 
         /// <summary>Mirrors EJ2's updateFrozenShadow.</summary>
         public void UpdateFrozenShadow() => Method();
@@ -5712,80 +5745,6 @@ public sealed class FusionGrid : FusionComponent
     {
     }
 
-    /// <summary>The HTMLElement interface represents any HTML element.</summary>
-    [Mirrors("lib.dom", "HTMLElement")]
-    public sealed class HTMLElement : JsObject
-    {
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
-        public void Blur() => Method();
-
-        /// <summary>The className property of the Element interface gets and sets the value of the class attribute of the specified element.</summary>
-        public Property<string> ClassName => Property<string>();
-
-        /// <summary>The HTMLElement.click() method simulates a mouse click on an element.</summary>
-        public void Click() => Method();
-
-        /// <summary>The clientHeight read-only property of the Element interface is zero for elements with no CSS or inline layout boxes; otherwise, it's the inner height of an element in pixels.</summary>
-        public ReadOnly<double> ClientHeight => ReadOnly<double>();
-
-        /// <summary>The clientWidth read-only property of the Element interface is zero for inline elements and elements with no CSS; otherwise, it's the inner width of an element in pixels.</summary>
-        public ReadOnly<double> ClientWidth => ReadOnly<double>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus).</summary>
-        public void Focus() => Method();
-
-        /// <summary>The getAttribute() method of the Element interface returns the value of a specified attribute on the element.</summary>
-        public MethodResult<string?> GetAttribute(Arg<string> qualifiedName) => Method<string?>([qualifiedName]);
-
-        /// <summary>The Element.hasAttribute() method returns a Boolean value indicating whether the specified element has the specified attribute or not.</summary>
-        public MethodResult<bool> HasAttribute(Arg<string> qualifiedName) => Method<bool>([qualifiedName]);
-
-        /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
-        public Property<string> Id => Property<string>();
-
-        /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
-        public Property<string> InnerText => Property<string>();
-
-        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
-        public ReadOnly<string> NodeName => ReadOnly<string>();
-
-        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
-        public ReadOnly<double> NodeType => ReadOnly<double>();
-
-        /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
-        public ReadOnly<double> OffsetHeight => ReadOnly<double>();
-
-        /// <summary>The offsetLeft read-only property of the HTMLElement interface returns the number of pixels that the upper left corner of the current element is offset to the left within the HTMLElement.offsetParent node.</summary>
-        public ReadOnly<double> OffsetLeft => ReadOnly<double>();
-
-        /// <summary>The offsetTop read-only property of the HTMLElement interface returns the distance from the outer border of the current element (including its margin) to the top padding edge of the offsetParent, the closest positioned ancestor element.</summary>
-        public ReadOnly<double> OffsetTop => ReadOnly<double>();
-
-        /// <summary>The offsetWidth read-only property of the HTMLElement interface returns the layout width of an element as an integer.</summary>
-        public ReadOnly<double> OffsetWidth => ReadOnly<double>();
-
-        /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollHeight => ReadOnly<double>();
-
-        /// <summary>The scrollLeft property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its left edge.</summary>
-        public Property<double> ScrollLeft => Property<double>();
-
-        /// <summary>The scrollTop property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its top edge.</summary>
-        public Property<double> ScrollTop => Property<double>();
-
-        /// <summary>The scrollWidth read-only property of the Element interface is a measurement of the width of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollWidth => ReadOnly<double>();
-
-        /// <summary>The tagName read-only property of the Element interface returns the tag name of the element on which it's called.</summary>
-        public ReadOnly<string> TagName => ReadOnly<string>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
-        public Property<string> TextContent => Property<string>();
-
-        /// <summary>The HTMLElement.title property represents the title of the element: the text usually displayed in a 'tooltip' popup when the mouse is over the node.</summary>
-        public Property<string> Title => Property<string>();
-    }
-
     /// <summary>What EJ2 passes or holds as Grid.actionBegin.query.</summary>
     [Mirrors("@syncfusion/ej2-grids", "Grid.actionBegin.query")]
     public sealed class ActionBeginEventArgsQuery : JsObject
@@ -5872,6 +5831,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets zIndex, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<int> ZIndex => Property<int>();
+
+        /// <summary>Gets content, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement> ContentSource => ReadOnly<HTMLElement>(name: "content");
+
+        /// <summary>Gets target, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement> TargetSource => ReadOnly<HTMLElement>(name: "target");
     }
 
     /// <summary>What EJ2 passes or holds as Grid.BeforeDataBoundArgs.actionArgs.</summary>
@@ -5907,6 +5872,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets type, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Type => Property<string>(optional: true);
+
+        /// <summary>Gets target, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement?> TargetSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as Grid.BeforeDataBoundArgs.aggregates.</summary>
@@ -6167,7 +6135,7 @@ public sealed class FusionGrid : FusionComponent
         public AnimationSettingsModel AnimationSettings => LiveObject<AnimationSettingsModel>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -6209,7 +6177,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Defines whether to allow the cross-scripting site or not.</summary>
         public Property<bool> EnableHtmlSanitizer => Property<bool>();
@@ -6230,7 +6198,7 @@ public sealed class FusionGrid : FusionComponent
         public MethodResult<FusionGridDialogDimension> GetDimension() => Method<FusionGridDialogDimension>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Specifies the value that can be displayed in the dialog's title area that can be configured with plain text or HTML elements.</summary>
         public WriteOnly<string> Header => WriteOnly<string>();
@@ -6308,7 +6276,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<string?> Target => Property<string?>();
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", nullable: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", nullable: true);
 
         /// <summary>Specifies the value that represents whether the dialog component is visible.</summary>
         public Property<bool> Visible => Property<bool>();
@@ -6323,10 +6291,10 @@ public sealed class FusionGrid : FusionComponent
         public Property<int> ZIndex => Property<int>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target");
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target");
     }
 
     /// <summary>What EJ2 passes or holds as Grid.beforePdfExport.gridDrawPosition.</summary>
@@ -6601,6 +6569,9 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets type, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Type => Property<string>();
+
+        /// <summary>Gets target, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement> TargetSource => ReadOnly<HTMLElement>(name: "target");
     }
 
     /// <summary>Interface for a class Predicate.</summary>
@@ -6877,7 +6848,7 @@ public sealed class FusionGrid : FusionComponent
         public MenuAnimationSettingsModel AnimationSettings => LiveObject<MenuAnimationSettingsModel>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -6955,7 +6926,7 @@ public sealed class FusionGrid : FusionComponent
         public MethodResult<double> GetMenuWidth(TypedSource<ElementObject> menuElement, Arg<double> width, Arg<bool> isRtl) => Method<double>([(Arg<ElementObject>)menuElement, width, isRtl]);
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>This method is used to hide the menu items in the Menu based on the items text.</summary>
         public void HideItems(Arg<IReadOnlyList<string>> items, Arg<bool> isUniqueId) => Method([items, isUniqueId]);
@@ -7012,7 +6983,7 @@ public sealed class FusionGrid : FusionComponent
         public Event<OpenCloseMenuEventArgs> OnOpen => Event<OpenCloseMenuEventArgs>();
 
         /// <summary>This method is used to open the ContextMenu in specified position.</summary>
-        public void Open(Arg<double> top, Arg<double> left, TypedSource<HTEle?> target) => Method([top, left, (Arg<HTEle?>)target]);
+        public void Open(Arg<double> top, Arg<double> left, TypedSource<HTMLElement?> target) => Method([top, left, (Arg<HTMLElement?>)target]);
 
         /// <summary>This method is used to open the ContextMenu in specified position.</summary>
         public void Open(Arg<double> top, Arg<double> left) => Method([top, left]);
@@ -8360,6 +8331,12 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets target, which EJ2 passes here at run time (seen by the probe).</summary>
         public HTMLElement Target => LiveObject<HTMLElement>();
+
+        /// <summary>Gets element, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+
+        /// <summary>Gets target, which EJ2 passes here at run time (seen by the probe).</summary>
+        public ReadOnly<HTMLElement> TargetSource => ReadOnly<HTMLElement>(name: "target");
     }
 
     /// <summary>What EJ2 passes or holds as Grid.RowSelectEventArgs.foreignKeyData.</summary>
@@ -8458,7 +8435,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -8494,7 +8471,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Enable or disable the popup collision.</summary>
         public Property<bool> EnableCollision => Property<bool>();
@@ -8503,13 +8480,13 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> EnableHtmlSanitizer => Property<bool>();
 
         /// <summary>Enables or disables the specified Toolbar item.</summary>
-        public void EnableItems(TypedSource<HTEle> items, Arg<bool> isEnable) => Method([(Arg<HTEle>)items, isEnable]);
+        public void EnableItems(TypedSource<HTMLElement> items, Arg<bool> isEnable) => Method([(Arg<HTMLElement>)items, isEnable]);
 
         /// <summary>Enables or disables the specified Toolbar item.</summary>
         public void EnableItems(Arg<double> items, Arg<bool> isEnable) => Method([items, isEnable]);
 
         /// <summary>Enables or disables the specified Toolbar item.</summary>
-        public void EnableItems(TypedSource<HTEle> items) => Method([(Arg<HTEle>)items]);
+        public void EnableItems(TypedSource<HTMLElement> items) => Method([(Arg<HTMLElement>)items]);
 
         /// <summary>Enables or disables the specified Toolbar item.</summary>
         public void EnableItems(Arg<double> items) => Method([items]);
@@ -8521,7 +8498,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> EnableRtl => Property<bool>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Specifies the height of the Toolbar in pixels/number/percentage.</summary>
         public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height");
@@ -8533,7 +8510,7 @@ public sealed class FusionGrid : FusionComponent
         public void HideItem(TypedSource<ElementObject> index, Arg<bool> value) => Method([(Arg<ElementObject>)index, value]);
 
         /// <summary>Shows or hides the Toolbar item that is in the specified index.</summary>
-        public void HideItem(TypedSource<HTEle> index, Arg<bool> value) => Method([(Arg<HTEle>)index, value]);
+        public void HideItem(TypedSource<HTMLElement> index, Arg<bool> value) => Method([(Arg<HTMLElement>)index, value]);
 
         /// <summary>Shows or hides the Toolbar item that is in the specified index.</summary>
         public void HideItem(Arg<int> index, Arg<bool> value) => Method([index, value]);
@@ -8542,7 +8519,7 @@ public sealed class FusionGrid : FusionComponent
         public void HideItem(TypedSource<ElementObject> index) => Method([(Arg<ElementObject>)index]);
 
         /// <summary>Shows or hides the Toolbar item that is in the specified index.</summary>
-        public void HideItem(TypedSource<HTEle> index) => Method([(Arg<HTEle>)index]);
+        public void HideItem(TypedSource<HTMLElement> index) => Method([(Arg<HTMLElement>)index]);
 
         /// <summary>Shows or hides the Toolbar item that is in the specified index.</summary>
         public void HideItem(Arg<int> index) => Method([index]);
@@ -8587,7 +8564,7 @@ public sealed class FusionGrid : FusionComponent
         public void RemoveItems(TypedSource<ElementObject> args) => Method([(Arg<ElementObject>)args]);
 
         /// <summary>Removes the items from the Toolbar.</summary>
-        public void RemoveItems(TypedSource<HTEle> args) => Method([(Arg<HTEle>)args]);
+        public void RemoveItems(TypedSource<HTMLElement> args) => Method([(Arg<HTMLElement>)args]);
 
         /// <summary>Removes the items from the Toolbar.</summary>
         public void RemoveItems(Arg<double> args) => Method([args]);
@@ -8605,7 +8582,7 @@ public sealed class FusionGrid : FusionComponent
         public WriteOnly<string> Width => WriteOnly<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as Grid.BeforeCustomFilterOpenEventArgs.dialogInstance.animationSettings.</summary>
@@ -8754,7 +8731,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> ClosedBy => Property<string>(optional: true);
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public HTEle Container => LiveObject<HTEle>();
+        public HTMLElement Container => LiveObject<HTMLElement>();
 
         /// <summary>Returns the element of the dialog.</summary>
         public ElementObject Element => LiveObject<ElementObject>();
@@ -8772,10 +8749,10 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Target => Property<string>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTEle> ContainerSource => ReadOnly<HTEle>(name: "container");
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
 
         /// <summary>Returns the element of the dialog.</summary>
         public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
@@ -8784,7 +8761,7 @@ public sealed class FusionGrid : FusionComponent
         public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>Provides information about a BeforeOpen event.</summary>
@@ -8795,7 +8772,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public HTEle Container => LiveObject<HTEle>();
+        public HTMLElement Container => LiveObject<HTMLElement>();
 
         /// <summary>Returns the element of the dialog.</summary>
         public ElementObject Element => LiveObject<ElementObject>();
@@ -8807,16 +8784,16 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Target => Property<string>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTEle> ContainerSource => ReadOnly<HTEle>(name: "container");
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
 
         /// <summary>Returns the element of the dialog.</summary>
         public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
@@ -9023,7 +9000,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -9050,7 +9027,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<double> Top => Property<double>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Mirrors EJ2's event.</summary>
         public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
@@ -9158,7 +9135,7 @@ public sealed class FusionGrid : FusionComponent
     public sealed class OpenCloseMenuEventArgs : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's items.</summary>
         public Property<IReadOnlyList<TRow>> Items<TRow>() => Property<IReadOnlyList<TRow>>();
@@ -9170,7 +9147,7 @@ public sealed class FusionGrid : FusionComponent
         public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as Grid.DataStateChangeEventArgs.action.filterModel.</summary>
@@ -9268,7 +9245,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<string?> Target => Property<string?>(optional: true);
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true, nullable: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true, nullable: true);
 
         /// <summary>Specifies the value that represents whether the dialog component is visible.</summary>
         public Property<bool> Visible => Property<bool>(optional: true);
@@ -9283,7 +9260,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<int> ZIndex => Property<int>(optional: true);
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as Grid.AggregateQueryCellInfoEventArgs.cell.attributes.</summary>
@@ -9601,22 +9578,22 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>Defines the current Toolbar item.</summary>
-        public HTEle CurrentItem => LiveObject<HTEle>(optional: true);
+        public HTMLElement CurrentItem => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Specifies name of the event.</summary>
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Defines the next Toolbar item.</summary>
-        public HTEle NextItem => LiveObject<HTEle>(optional: true);
+        public HTMLElement NextItem => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Defines the keyboard event arguments.</summary>
         public KeyboardEventArgs OriginalEvent => LiveObject<KeyboardEventArgs>();
 
         /// <summary>Defines the current Toolbar item.</summary>
-        public ReadOnly<HTEle?> CurrentItemSource => ReadOnly<HTEle?>(name: "currentItem", optional: true);
+        public ReadOnly<HTMLElement?> CurrentItemSource => ReadOnly<HTMLElement?>(name: "currentItem", optional: true);
 
         /// <summary>Defines the next Toolbar item.</summary>
-        public ReadOnly<HTEle?> NextItemSource => ReadOnly<HTEle?>(name: "nextItem", optional: true);
+        public ReadOnly<HTMLElement?> NextItemSource => ReadOnly<HTMLElement?>(name: "nextItem", optional: true);
     }
 
     /// <summary>Provides information about a SanitizeSelectors.</summary>

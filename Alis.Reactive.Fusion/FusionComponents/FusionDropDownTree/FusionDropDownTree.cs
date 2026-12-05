@@ -71,7 +71,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
     public Property<bool> DisableHtmlEncode => Property<bool>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>Specifies whether to display or remove the untrusted HTML values in the Dropdown Tree component.</summary>
     public Property<bool> EnableHtmlSanitizer => Property<bool>();
@@ -128,7 +128,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
     public MethodResult<string> GetLocaleName() => Method<string>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Specifies the template that renders a customized header container at the top of the pop-up list.</summary>
     public WriteOnly<string> HeaderTemplate => WriteOnly<string>();
@@ -254,7 +254,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
     public Property<int> ZIndex => Property<int>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+    public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
     ComponentInput IInputComponent.Input => ComponentInput.Of(Value, committedBy: Change);
 
@@ -283,7 +283,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public EventObject E => LiveObject<EventObject>(nullable: true);
 
         /// <summary>Returns the root element of the component.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>If the event is triggered by interaction, it returns true.</summary>
         public Property<bool> IsInteracted => Property<bool>();
@@ -298,7 +298,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public Property<string> Name => Property<string>();
 
         /// <summary>Returns the root element of the component.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as DdtPopupEventArgs.</summary>
@@ -348,9 +348,9 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public Property<string> Name => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -705,7 +705,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -720,7 +720,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public Property<string?> Content => Property<string?>();
 
         /// <summary>Specifies the content of the popup element, it can be string or HTMLElement.</summary>
-        public HTEle ContentElement => LiveObject<HTEle>(name: "content", nullable: true);
+        public HTMLElement ContentElement => LiveObject<HTMLElement>(name: "content", nullable: true);
 
         /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
         public void DataBind() => Method();
@@ -732,7 +732,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Enable or disable persisting component's state between page reloads.</summary>
         public Property<bool> EnablePersistence => Property<bool>();
@@ -741,10 +741,10 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public Property<bool> EnableRtl => Property<bool>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Gets scrollable parent elements for the given element.</summary>
-        public LiveObjects<HTEle> GetScrollableParent(TypedSource<HTEle> element) => ReturnedObjects<HTEle>([(Arg<HTEle>)element]);
+        public LiveObjects<HTMLElement> GetScrollableParent(TypedSource<HTMLElement> element) => ReturnedObjects<HTMLElement>([(Arg<HTMLElement>)element]);
 
         /// <summary>Specifies the height of the popup element.</summary>
         public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height");
@@ -795,10 +795,10 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public void Refresh() => Method();
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
-        public void RefreshPosition(TypedSource<HTEle?> target, Arg<bool> collision) => Method([(Arg<HTEle?>)target, collision]);
+        public void RefreshPosition(TypedSource<HTMLElement?> target, Arg<bool> collision) => Method([(Arg<HTMLElement?>)target, collision]);
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
-        public void RefreshPosition(TypedSource<HTEle?> target) => Method([(Arg<HTEle?>)target]);
+        public void RefreshPosition(TypedSource<HTMLElement?> target) => Method([(Arg<HTMLElement?>)target]);
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
         public void RefreshPosition() => Method();
@@ -807,7 +807,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public Property<string> RelateTo => Property<string>();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public HTEle RelateToElement => LiveObject<HTEle>(name: "relateTo");
+        public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: "relateTo");
 
         /// <summary>To resolve if any collision occurs.</summary>
         public void ResolveCollision() => Method();
@@ -816,7 +816,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public void ServerDataBind() => Method();
 
         /// <summary>Shows the popup element from screen.</summary>
-        public void Show(TypedSource<AnimationModel?> animationOptions, TypedSource<HTEle?> relativeElement) => Method([(Arg<AnimationModel?>)animationOptions, (Arg<HTEle?>)relativeElement]);
+        public void Show(TypedSource<AnimationModel?> animationOptions, TypedSource<HTMLElement?> relativeElement) => Method([(Arg<AnimationModel?>)animationOptions, (Arg<HTMLElement?>)relativeElement]);
 
         /// <summary>Shows the popup element from screen.</summary>
         public void Show(TypedSource<AnimationModel?> animationOptions) => Method([(Arg<AnimationModel?>)animationOptions]);
@@ -834,7 +834,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public void UnwireScrollEvents() => Method();
 
         /// <summary>Specifies the collision detectable container element of the component.</summary>
-        public HTEle ViewPortElement => LiveObject<HTEle>(nullable: true);
+        public HTMLElement ViewPortElement => LiveObject<HTMLElement>(nullable: true);
 
         /// <summary>Specifies the height of the popup element.</summary>
         public WriteOnly<double> WidthNumber => WriteOnly<double>(name: "width");
@@ -849,22 +849,22 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public Property<int> ZIndex => Property<int>();
 
         /// <summary>Specifies the content of the popup element, it can be string or HTMLElement.</summary>
-        public ReadOnly<HTEle?> ContentElementSource => ReadOnly<HTEle?>(name: "content");
+        public ReadOnly<HTMLElement?> ContentElementSource => ReadOnly<HTMLElement?>(name: "content");
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>specifies the animation that should happen when popup closes.</summary>
         public ReadOnly<AnimationModel> HideAnimationSource => ReadOnly<AnimationModel>(name: "hideAnimation");
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public ReadOnly<HTEle> RelateToElementSource => ReadOnly<HTEle>(name: "relateTo");
+        public ReadOnly<HTMLElement> RelateToElementSource => ReadOnly<HTMLElement>(name: "relateTo");
 
         /// <summary>specifies the animation that should happen when popup open.</summary>
         public ReadOnly<AnimationModel> ShowAnimationSource => ReadOnly<AnimationModel>(name: "showAnimation");
 
         /// <summary>Specifies the collision detectable container element of the component.</summary>
-        public ReadOnly<HTEle?> ViewPortElementSource => ReadOnly<HTEle?>(name: "viewPortElement");
+        public ReadOnly<HTMLElement?> ViewPortElementSource => ReadOnly<HTMLElement?>(name: "viewPortElement");
     }
 
     /// <summary>Query class is used to build query which is used by the DataManager to communicate with datasource.</summary>
@@ -1707,7 +1707,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public Property<double> Duration => Property<double>(optional: true);
 
         /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTEle Element => LiveObject<HTEle>(optional: true);
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Triggers when animation is completed.</summary>
         public Event<AnimationOptions> End => Event<AnimationOptions>();
@@ -1728,7 +1728,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
         public Property<string> TimingFunction => Property<string>(optional: true);
 
         /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTEle?> ElementSource => ReadOnly<HTEle?>(name: "element", optional: true);
+        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
     }
 }
 

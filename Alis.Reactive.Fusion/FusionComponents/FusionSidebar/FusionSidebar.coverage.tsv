@@ -9,13 +9,13 @@ FusionSidebar	closeOnDocumentClick	door	Property<bool>
 FusionSidebar	created	skip	EJ2 base plumbing
 FusionSidebar	currentContext	skip	EJ2 base plumbing
 FusionSidebar	dataBind	door	1 overload
-FusionSidebar	defaultBackdropDiv	door	LiveObject<HTEle>
+FusionSidebar	defaultBackdropDiv	door	LiveObject<HTMLElement>
 FusionSidebar	destroy	door	1 overload
 FusionSidebar	destroyed	door	Event<DestroyedEventArgs>
 FusionSidebar	dockSize	door	WriteOnly<double>
 FusionSidebar	dockSize	door	WriteOnly<string>
 FusionSidebar	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionSidebar	element	door	LiveObject<HTEle>
+FusionSidebar	element	door	LiveObject<HTMLElement>
 FusionSidebar	enableDock	door	Property<bool>
 FusionSidebar	enableGestures	door	Property<bool>
 FusionSidebar	enablePersistence	door	Property<bool>
@@ -41,44 +41,44 @@ FusionSidebar	serverDataBind	skip	EJ2 base plumbing
 FusionSidebar	show	door	2 overloads
 FusionSidebar	showBackdrop	door	Property<bool>
 FusionSidebar	target	door	Property<string?>
-FusionSidebar	target	door	LiveObject<HTEle>
+FusionSidebar	target	door	LiveObject<HTMLElement>
 FusionSidebar	toggle	door	1 overload
 FusionSidebar	type	door	Property<FusionSidebarSidebarType>
 FusionSidebar	width	door	WriteOnly<double>
 FusionSidebar	width	door	WriteOnly<string>
 FusionSidebar	zIndex	door	WriteOnly<int>
 FusionSidebar	zIndex	door	WriteOnly<string>
-ChangeEventArgs	element	door	LiveObject<HTEle>
+ChangeEventArgs	element	door	LiveObject<HTMLElement>
 ChangeEventArgs	name	door	Property<string>
 EventArgs	cancel	door	Property<bool>
-EventArgs	element	door	LiveObject<HTEle>
+EventArgs	element	door	LiveObject<HTMLElement>
 EventArgs	event	door	LiveObject<EventObject>
 EventArgs	isInteracted	door	Property<bool>
 EventArgs	model	door	LiveObject<SidebarModel>
 EventArgs	name	door	Property<string>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 DestroyedEventArgs	cancel	door	Property<bool>
 DestroyedEventArgs	name	door	Property<string>
 EventObject	isTrusted	door	ReadOnly<bool>
@@ -104,7 +104,7 @@ SidebarModel	open	door	Event<EventArgs>
 SidebarModel	position	door	Property<FusionSidebarSidebarPosition>
 SidebarModel	showBackdrop	door	Property<bool>
 SidebarModel	target	door	Property<string?>
-SidebarModel	target	door	LiveObject<HTEle>
+SidebarModel	target	door	LiveObject<HTMLElement>
 SidebarModel	type	door	Property<FusionSidebarSidebarType>
 SidebarModel	width	door	WriteOnly<double>
 SidebarModel	width	door	WriteOnly<string>

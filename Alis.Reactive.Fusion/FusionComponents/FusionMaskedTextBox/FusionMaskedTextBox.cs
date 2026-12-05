@@ -64,7 +64,7 @@ public sealed class FusionMaskedTextBox : FusionComponent, IInputComponent
     public MethodResult<string> GetPersistData() => Method<string>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>You can add the additional html attributes such as disabled, value etc., to the element.</summary>
     public Property<IReadOnlyDictionary<string, string>> HtmlAttributes => Property<IReadOnlyDictionary<string, string>>();
@@ -123,7 +123,7 @@ public sealed class FusionMaskedTextBox : FusionComponent, IInputComponent
     public sealed class MaskBlurEventArgs : JsObject
     {
         /// <summary>Returns the MaskedTextBox container element.</summary>
-        public HTEle Container => LiveObject<HTEle>(optional: true);
+        public HTMLElement Container => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Returns the original event arguments.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
@@ -246,9 +246,9 @@ public sealed class FusionMaskedTextBox : FusionComponent, IInputComponent
         public Property<string> Title => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();

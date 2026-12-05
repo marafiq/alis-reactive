@@ -18,7 +18,7 @@ FusionDateRangePicker	depth	door	Property<FusionDateRangePickerCalendarView>
 FusionDateRangePicker	destroy	door	1 overload
 FusionDateRangePicker	destroyed	door	Event<DestroyedEventArgs>
 FusionDateRangePicker	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionDateRangePicker	element	door	LiveObject<HTEle>
+FusionDateRangePicker	element	door	LiveObject<HTMLElement>
 FusionDateRangePicker	enablePersistence	door	Property<bool>
 FusionDateRangePicker	enableRtl	door	Property<bool>
 FusionDateRangePicker	enabled	door	Property<bool>
@@ -103,29 +103,29 @@ CloseEventArgs	name	door	Property<string>
 CloseEventArgs	popup	door	LiveObject<CloseEventArgsPopup>
 DestroyedEventArgs	cancel	door	Property<bool>
 DestroyedEventArgs	name	door	Property<string>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 FocusEventArgs	model	door	LiveObject<FocusEventArgsModel>
 FocusEventArgs	name	door	Property<string>
 KeyboardEventArgs	AT_TARGET	skip	not a C# identifier
@@ -209,7 +209,7 @@ PresetsModel	label	door	Property<string>
 PresetsModel	start	door	Property<DateTime>
 RenderDayCellEventArgs	currentView	door	Property<string>
 RenderDayCellEventArgs	date	door	Property<DateTime>
-RenderDayCellEventArgs	element	door	LiveObject<HTEle>
+RenderDayCellEventArgs	element	door	LiveObject<HTMLElement>
 RenderDayCellEventArgs	isDisabled	door	Property<bool>
 RenderDayCellEventArgs	isOutOfRange	door	Property<bool>
 RenderDayCellEventArgs	name	door	Property<string>
@@ -261,29 +261,6 @@ BlurEventArgsModel	value	skip	the probe saw array
 BlurEventArgsModel	weekNumber	door	Property<bool>
 BlurEventArgsModel	width	door	Property<string>
 BlurEventArgsModel	zIndex	door	Property<int>
-HTMLElement	blur	door	1 overload
-HTMLElement	className	door	Property<string>
-HTMLElement	click	door	1 overload
-HTMLElement	clientHeight	door	ReadOnly<double>
-HTMLElement	clientWidth	door	ReadOnly<double>
-HTMLElement	focus	door	1 overload
-HTMLElement	getAttribute	door	1 overload
-HTMLElement	hasAttribute	door	1 overload
-HTMLElement	id	door	Property<string>
-HTMLElement	innerText	door	Property<string>
-HTMLElement	nodeName	door	ReadOnly<string>
-HTMLElement	nodeType	door	ReadOnly<double>
-HTMLElement	offsetHeight	door	ReadOnly<double>
-HTMLElement	offsetLeft	door	ReadOnly<double>
-HTMLElement	offsetTop	door	ReadOnly<double>
-HTMLElement	offsetWidth	door	ReadOnly<double>
-HTMLElement	scrollHeight	door	ReadOnly<double>
-HTMLElement	scrollLeft	door	Property<double>
-HTMLElement	scrollTop	door	Property<double>
-HTMLElement	scrollWidth	door	ReadOnly<double>
-HTMLElement	tagName	door	ReadOnly<string>
-HTMLElement	textContent	door	Property<string>
-HTMLElement	title	door	Property<string>
 CloseEventArgsModel	allowEdit	door	Property<bool>
 CloseEventArgsModel	calendarMode	door	Property<string>
 CloseEventArgsModel	cssClass	door	Property<string>
@@ -426,10 +403,15 @@ MouseEvent	preventDefault	door	1 overload
 MouseEvent	shiftKey	door	ReadOnly<bool>
 MouseEvent	stopPropagation	door	1 overload
 MouseEvent	type	door	ReadOnly<string>
-FusionDateRangePicker	element	door	ReadOnly<HTEle>
+FusionDateRangePicker	element	door	ReadOnly<HTMLElement>
+RangeEventArgs	element	door	ReadOnly<HTMLElement?>
 RangeEventArgs	event	door	ReadOnly<EventObject?>
 ClearedEventArgs	event	door	ReadOnly<EventObject?>
 CloseEventArgs	event	door	ReadOnly<EventObject?>
 NavigatedEventArgs	event	door	ReadOnly<EventObject?>
+OpenEventArgs	appendTo	door	ReadOnly<HTMLElement>
 OpenEventArgs	event	door	ReadOnly<EventObject?>
-RenderDayCellEventArgs	element	door	ReadOnly<HTEle?>
+RenderDayCellEventArgs	element	door	ReadOnly<HTMLElement?>
+SelectEventArgs	element	door	ReadOnly<HTMLElement>
+CloseEventArgsPopup	relateTo	door	ReadOnly<HTMLElement>
+OpenEventArgsPopup	relateTo	door	ReadOnly<HTMLElement>

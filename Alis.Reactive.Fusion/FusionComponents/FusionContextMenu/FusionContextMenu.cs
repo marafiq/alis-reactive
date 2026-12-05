@@ -78,7 +78,7 @@ public sealed class FusionContextMenu : FusionComponent
     public MethodResult<double> GetMenuWidth(TypedSource<ElementObject> menuElement, Arg<double> width, Arg<bool> isRtl) => Method<double>([(Arg<ElementObject>)menuElement, width, isRtl]);
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>This method is used to hide the menu items in the Menu based on the items text.</summary>
     public void HideItems(Arg<IReadOnlyList<string>> items, Arg<bool> isUniqueId) => Method([items, isUniqueId]);
@@ -123,7 +123,7 @@ public sealed class FusionContextMenu : FusionComponent
     public Event<OpenCloseMenuEventArgs> OnOpen => Event<OpenCloseMenuEventArgs>();
 
     /// <summary>This method is used to open the ContextMenu in specified position.</summary>
-    public void Open(Arg<double> top, Arg<double> left, TypedSource<HTEle?> target) => Method([top, left, (Arg<HTEle?>)target]);
+    public void Open(Arg<double> top, Arg<double> left, TypedSource<HTMLElement?> target) => Method([top, left, (Arg<HTMLElement?>)target]);
 
     /// <summary>This method is used to open the ContextMenu in specified position.</summary>
     public void Open(Arg<double> top, Arg<double> left) => Method([top, left]);
@@ -183,7 +183,7 @@ public sealed class FusionContextMenu : FusionComponent
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -210,7 +210,7 @@ public sealed class FusionContextMenu : FusionComponent
         public Property<double> Top => Property<double>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Interface for before item render/select event.</summary>
@@ -218,7 +218,7 @@ public sealed class FusionContextMenu : FusionComponent
     public sealed class MenuEventArgs : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
@@ -230,7 +230,7 @@ public sealed class FusionContextMenu : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>The HTMLUListElement interface provides special properties (beyond those defined on the regular HTMLElement interface it also has available to it by inheritance) for manipulating unordered list ( ) elements.</summary>
@@ -377,9 +377,9 @@ public sealed class FusionContextMenu : FusionComponent
         public Property<string> TextContent => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -502,7 +502,7 @@ public sealed class FusionContextMenu : FusionComponent
     public sealed class OpenCloseMenuEventArgs : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Specifies name of the event.</summary>
         public Property<string> Name => Property<string>(optional: true);
@@ -511,7 +511,7 @@ public sealed class FusionContextMenu : FusionComponent
         public MenuItemModel ParentItem => LiveObject<MenuItemModel>(nullable: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>The Event interface represents an event which takes place on an EventTarget.</summary>

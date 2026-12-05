@@ -54,7 +54,7 @@ public sealed class FusionAccordion : FusionComponent
     public Event<EventObject> Destroyed => Event<EventObject>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>Specifies whether to enable the rendering of untrusted HTML values in the Accordion component.</summary>
     public Property<bool> EnableHtmlSanitizer => Property<bool>();
@@ -87,7 +87,7 @@ public sealed class FusionAccordion : FusionComponent
     public Event<ExpandEventArgs> Expanding => Event<ExpandEventArgs>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Specifies the header title template option for accordion items.</summary>
     public WriteOnly<string> HeaderTemplate => WriteOnly<string>();
@@ -215,9 +215,9 @@ public sealed class FusionAccordion : FusionComponent
         public ReadOnly<string> Type => ReadOnly<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -294,10 +294,10 @@ public sealed class FusionAccordion : FusionComponent
     public sealed class ExpandedEventArgs : JsObject
     {
         /// <summary>Defines the Accordion Item Content.</summary>
-        public HTEle Content => LiveObject<HTEle>(optional: true);
+        public HTMLElement Content => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Defines the current Accordion Item Element.</summary>
-        public HTEle Element => LiveObject<HTEle>(optional: true);
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Defines the Accordion Item Index.</summary>
         public Property<int> Index => Property<int>(optional: true);
@@ -320,10 +320,10 @@ public sealed class FusionAccordion : FusionComponent
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>Defines the Accordion Item Content.</summary>
-        public HTEle Content => LiveObject<HTEle>(optional: true);
+        public HTMLElement Content => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Defines the current Accordion Item Element.</summary>
-        public HTEle Element => LiveObject<HTEle>(optional: true);
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Defines the Accordion Item Index.</summary>
         public Property<int> Index => Property<int>(optional: true);

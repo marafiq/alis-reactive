@@ -53,6 +53,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A member the slice names under valueTyped holds the component's value type.
 - A record member whose EJ2 name is no C# identifier is left out, and a required one leaves its type no record.
 - A class takes its EJ2 type's name in PascalCase, and its Mirrors keeps EJ2's.
+- A type EJ2 also names by an alias takes its declaration's name, a type only a file-local alias names is read as the anonymous type it is, and a type only an exported alias names takes the alias's.
 - A type EJ2 declares twice under one name in one module gets no mirror, and a member or a payload that holds it gets no door.
 - The input names a readable door and an event door of the component, or the generator stops.
 - An input value EJ2 types as a union of scalars takes the type the probe read.

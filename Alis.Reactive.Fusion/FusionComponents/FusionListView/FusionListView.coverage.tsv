@@ -19,7 +19,7 @@ FusionListView	destroy	door	1 overload
 FusionListView	disableHtmlEncode	door	Property<bool>
 FusionListView	disableItem	door	3 overloads
 FusionListView	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionListView	element	door	LiveObject<HTEle>
+FusionListView	element	door	LiveObject<HTMLElement>
 FusionListView	enable	door	Property<bool>
 FusionListView	enableHtmlSanitizer	door	Property<bool>
 FusionListView	enableItem	door	3 overloads
@@ -153,29 +153,29 @@ ElementObject	scrollTop	door	Property<double>
 ElementObject	scrollWidth	door	ReadOnly<double>
 ElementObject	tagName	door	ReadOnly<string>
 ElementObject	textContent	door	Property<string>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 FieldSettingsModel	child	door	Property<string>
 FieldSettingsModel	enabled	door	Property<string>
 FieldSettingsModel	groupBy	door	Property<string>
@@ -271,29 +271,6 @@ Virtualization	setSelectLI	door	4 overloads
 Virtualization	showItem	door	3 overloads
 Virtualization	uiFirstIndex	door	Property<int>
 Virtualization	updateDOMItemCount	door	1 overload
-HTMLElement	blur	door	1 overload
-HTMLElement	className	door	Property<string>
-HTMLElement	click	door	1 overload
-HTMLElement	clientHeight	door	ReadOnly<double>
-HTMLElement	clientWidth	door	ReadOnly<double>
-HTMLElement	focus	door	1 overload
-HTMLElement	getAttribute	door	1 overload
-HTMLElement	hasAttribute	door	1 overload
-HTMLElement	id	door	Property<string>
-HTMLElement	innerText	door	Property<string>
-HTMLElement	nodeName	door	ReadOnly<string>
-HTMLElement	nodeType	door	ReadOnly<double>
-HTMLElement	offsetHeight	door	ReadOnly<double>
-HTMLElement	offsetLeft	door	ReadOnly<double>
-HTMLElement	offsetTop	door	ReadOnly<double>
-HTMLElement	offsetWidth	door	ReadOnly<double>
-HTMLElement	scrollHeight	door	ReadOnly<double>
-HTMLElement	scrollLeft	door	Property<double>
-HTMLElement	scrollTop	door	Property<double>
-HTMLElement	scrollWidth	door	ReadOnly<double>
-HTMLElement	tagName	door	ReadOnly<string>
-HTMLElement	textContent	door	Property<string>
-HTMLElement	title	door	Property<string>
 Predicate	[index]	skip	not a C# identifier
 Predicate	and	door	28 overloads
 Predicate	andnot	door	28 overloads
@@ -318,14 +295,14 @@ EventObject	type	door	ReadOnly<string>
 ItemCreatedArgs	curData	skip	untyped (any or Object), not observed by the probe
 ItemCreatedArgs	dataSource	door	Property<IReadOnlyList<TRow>>
 ItemCreatedArgs	fields	door	LiveObject<FieldsMapping>
-ItemCreatedArgs	item	door	LiveObject<HTEle>
+ItemCreatedArgs	item	door	LiveObject<HTMLElement>
 ItemCreatedArgs	options	door	LiveObject<ListBaseOptions>
 ItemCreatedArgs	text	door	Property<string>
 UISelectedItem	data	door	Property<IReadOnlyList<TRow>>
 UISelectedItem	index	door	Property<int>
 UISelectedItem	index	door	Property<IReadOnlyList<int>>
 UISelectedItem	isChecked	door	Property<bool>
-UISelectedItem	item	skip	a union of elements lib.dom:Element@1, element %40syncfusion%2Fej2-navigations:HTEle@1, other NodeList
+UISelectedItem	item	skip	a union of elements lib.dom:Element@1, element lib.dom:HTMLElement@1, other NodeList
 UISelectedItem	text	skip	a union of value double, values IReadOnlyList<double>, value string, values IReadOnlyList<string>
 FieldsMapping	child	door	Property<string>
 FieldsMapping	enabled	door	Property<string>
@@ -378,8 +355,10 @@ AriaAttributesMapping	itemText	door	Property<string>
 AriaAttributesMapping	level	door	Property<double>
 AriaAttributesMapping	listRole	door	Property<string>
 AriaAttributesMapping	wrapperRole	door	Property<string>
-FusionListView	element	door	ReadOnly<HTEle>
+FusionListView	element	door	ReadOnly<HTMLElement>
 FusionListView	targetElement	door	ReadOnly<ElementObject>
+SelectedItem	item	door	ReadOnly<HTMLElement>
 ScrolledEventArgs	originalEvent	door	ReadOnly<EventObject>
 SelectEventArgs	event	door	ReadOnly<EventObject>
-ItemCreatedArgs	item	door	ReadOnly<HTEle>
+SelectEventArgs	item	door	ReadOnly<HTMLElement>
+ItemCreatedArgs	item	door	ReadOnly<HTMLElement>

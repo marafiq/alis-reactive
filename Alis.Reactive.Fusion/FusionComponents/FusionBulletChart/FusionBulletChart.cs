@@ -49,7 +49,7 @@ public sealed class FusionBulletChart : FusionComponent
     public void Destroy() => Method();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>default value for enableGroupSeparator.</summary>
     public Property<bool> EnableGroupSeparator => Property<bool>();
@@ -70,7 +70,7 @@ public sealed class FusionBulletChart : FusionComponent
     public MethodResult<string> GetModuleName() => Method<string>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>The height of the bullet chart as a string accepts input both as '100px' or '100%'.</summary>
     public Property<string?> Height => Property<string?>();
@@ -358,9 +358,9 @@ public sealed class FusionBulletChart : FusionComponent
         public BulletLabelStyleModel LabelStyle => LiveObject<BulletLabelStyleModel>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();

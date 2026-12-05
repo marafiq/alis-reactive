@@ -238,7 +238,7 @@ public sealed class FusionSchedule : FusionComponent
     public EventFieldsMapping EditorTitles => LiveObject<EventFieldsMapping>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>When set to true, the header view navigations are listed under the popup and if we enable resource grouping, the compact view will be enabled.</summary>
     public Property<bool> EnableAdaptiveUI => Property<bool>();
@@ -397,7 +397,7 @@ public sealed class FusionSchedule : FusionComponent
     public ResourceDetails GetResourcesByIndex(Arg<int> index) => ReturnedObject<ResourceDetails>([index]);
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Retrieves the selected cell elements.</summary>
     public LiveObjects<ElementObject> GetSelectedElements() => ReturnedObjects<ElementObject>();
@@ -529,7 +529,7 @@ public sealed class FusionSchedule : FusionComponent
     public Property<int> OverscanCount => Property<int>();
 
     /// <summary>Method to create a paste event with clipboard data.</summary>
-    public void Paste(TypedSource<HTEle> targetElement) => Method([(Arg<HTEle>)targetElement]);
+    public void Paste(TypedSource<HTMLElement> targetElement) => Method([(Arg<HTMLElement>)targetElement]);
 
     /// <summary>Triggers before any of the scheduler popups close on the page.</summary>
     public Event<PopupCloseEventArgs> PopupClose => Event<PopupCloseEventArgs>();
@@ -817,7 +817,7 @@ public sealed class FusionSchedule : FusionComponent
     public ReadOnly<EventClickArgs> ActiveEventDataSource => ReadOnly<EventClickArgs>(name: "activeEventData");
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+    public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
     /// <summary>An interface that holds options to control the actions of scheduler such as editing, navigation, and more.</summary>
     [Mirrors("@syncfusion/ej2-schedule", "ActionEventArgs")]
@@ -865,10 +865,10 @@ public sealed class FusionSchedule : FusionComponent
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public HTEle Element => LiveObject<HTEle>(optional: true);
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public LiveObjects<HTEle> ElementElements => LiveObjects<HTEle>(name: "element", optional: true);
+        public LiveObjects<HTMLElement> ElementElements => LiveObjects<HTMLElement>(name: "element", optional: true);
 
         /// <summary>Returns the end time of the cell.</summary>
         public Property<DateTime> EndTime => Property<DateTime>();
@@ -889,7 +889,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<DateTime> StartTime => Property<DateTime>();
 
         /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public ReadOnly<HTEle?> ElementSource => ReadOnly<HTEle?>(name: "element", optional: true);
+        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
 
         /// <summary>Defines the type of the event.</summary>
         public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
@@ -906,10 +906,10 @@ public sealed class FusionSchedule : FusionComponent
         public Property<DateTime> Date => Property<DateTime>(optional: true);
 
         /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public LiveObjects<HTEle> ElementElements => LiveObjects<HTEle>(name: "element");
+        public LiveObjects<HTMLElement> ElementElements => LiveObjects<HTMLElement>(name: "element");
 
         /// <summary>Gets event, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<TRow> EventValue<TRow>() => Property<TRow>(name: "event");
@@ -921,7 +921,7 @@ public sealed class FusionSchedule : FusionComponent
         public MouseEvent OriginalEvent => LiveObject<MouseEvent>();
 
         /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Gets originalEvent, which EJ2 passes here at run time (seen by the probe).</summary>
         public ReadOnly<MouseEvent> OriginalEventSource => ReadOnly<MouseEvent>(name: "originalEvent");
@@ -947,7 +947,7 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's endDate.</summary>
         public MethodResult<DateTime> EndDate() => Method<DateTime>();
@@ -1001,7 +1001,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> GetNextPreviousDate(Arg<FusionScheduleNavigationDirection> type) => Method<DateTime>([type]);
 
         /// <summary>Mirrors EJ2's getPanel.</summary>
-        public HTEle GetPanel() => ReturnedObject<HTEle>();
+        public HTMLElement GetPanel() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getRenderDates.</summary>
         public MethodResult<IReadOnlyList<DateTime>> GetRenderDates(Arg<IReadOnlyList<double>> workDays, Arg<DateTime> selectedDate) => Method<IReadOnlyList<DateTime>>([workDays, selectedDate]);
@@ -1064,10 +1064,10 @@ public sealed class FusionSchedule : FusionComponent
         public void ScrollToHour(Arg<string> hour) => Method([hour], optional: true);
 
         /// <summary>Mirrors EJ2's setColWidth.</summary>
-        public void SetColWidth(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void SetColWidth(TypedSource<HTMLElement> content) => Method([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's setPanel.</summary>
-        public void SetPanel(TypedSource<HTEle> panel) => Method([(Arg<HTEle>)panel]);
+        public void SetPanel(TypedSource<HTMLElement> panel) => Method([(Arg<HTMLElement>)panel]);
 
         /// <summary>Mirrors EJ2's setResourceHeaderContent.</summary>
         public void SetResourceHeaderContent<TRow>(TypedSource<ElementObject> tdElement, Arg<FusionScheduleTdData<TRow>> tdData, Arg<string> className) => Method([(Arg<ElementObject>)tdElement, tdData, className]);
@@ -1082,7 +1082,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<int> ViewIndex => Property<int>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as ViewsData.</summary>
@@ -1302,7 +1302,7 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's endDate.</summary>
         public MethodResult<DateTime> EndDate() => Method<DateTime>();
@@ -1326,7 +1326,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
-        public HTEle GetContentAreaElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getContentRows.</summary>
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
@@ -1344,7 +1344,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetDateSlots<TRow>(Arg<IReadOnlyList<DateTime>> renderDates, Arg<IReadOnlyList<double>> workDays) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([renderDates, workDays]);
 
         /// <summary>Mirrors EJ2's getDatesHeaderElement.</summary>
-        public HTEle GetDatesHeaderElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetDatesHeaderElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getDayName.</summary>
         public MethodResult<string> GetDayName(Arg<DateTime> date) => Method<string>([date]);
@@ -1383,7 +1383,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> GetNextPreviousDate(Arg<FusionScheduleNavigationDirection> type) => Method<DateTime>([type]);
 
         /// <summary>Mirrors EJ2's getPanel.</summary>
-        public HTEle GetPanel() => ReturnedObject<HTEle>();
+        public HTMLElement GetPanel() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getRenderDates.</summary>
         public MethodResult<IReadOnlyList<DateTime>> GetRenderDates(Arg<IReadOnlyList<double>> workDays, Arg<DateTime> date) => Method<IReadOnlyList<DateTime>>([workDays, date]);
@@ -1401,7 +1401,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<double>> GetRenderedDate() => Method<IReadOnlyList<double>>();
 
         /// <summary>Mirrors EJ2's getScrollXIndent.</summary>
-        public MethodResult<double> GetScrollXIndent(TypedSource<HTEle> content) => Method<double>([(Arg<HTEle>)content]);
+        public MethodResult<double> GetScrollXIndent(TypedSource<HTMLElement> content) => Method<double>([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's getStartDate.</summary>
         public MethodResult<DateTime> GetStartDate() => Method<DateTime>();
@@ -1494,22 +1494,22 @@ public sealed class FusionSchedule : FusionComponent
         public void RetainScrollPosition() => Method();
 
         /// <summary>Mirrors EJ2's scrollHeaderLabels.</summary>
-        public void ScrollHeaderLabels(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollHeaderLabels(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollToDate.</summary>
         public void ScrollToDate(Arg<DateTime> scrollDate) => Method([scrollDate]);
 
         /// <summary>Mirrors EJ2's scrollTopPanel.</summary>
-        public void ScrollTopPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollTopPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's setAriaAttributes.</summary>
         public void SetAriaAttributes(TypedSource<ElementObject> table) => Method([(Arg<ElementObject>)table]);
 
         /// <summary>Mirrors EJ2's setColWidth.</summary>
-        public void SetColWidth(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void SetColWidth(TypedSource<HTMLElement> content) => Method([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's setPanel.</summary>
-        public void SetPanel(TypedSource<HTEle> panel) => Method([(Arg<HTEle>)panel]);
+        public void SetPanel(TypedSource<HTMLElement> panel) => Method([(Arg<HTMLElement>)panel]);
 
         /// <summary>Mirrors EJ2's setPersistence.</summary>
         public void SetPersistence() => Method();
@@ -1542,7 +1542,7 @@ public sealed class FusionSchedule : FusionComponent
         public void WireExpandCollapseIconEvents() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>An interface that holds the options of pasted events data.</summary>
@@ -1576,13 +1576,13 @@ public sealed class FusionSchedule : FusionComponent
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>The HTML element that will be printed.</summary>
-        public HTEle PrintElement => LiveObject<HTEle>(optional: true);
+        public HTMLElement PrintElement => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
 
         /// <summary>The HTML element that will be printed.</summary>
-        public ReadOnly<HTEle?> PrintElementSource => ReadOnly<HTEle?>(name: "printElement", optional: true);
+        public ReadOnly<HTMLElement?> PrintElementSource => ReadOnly<HTMLElement?>(name: "printElement", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as CalendarUtil.</summary>
@@ -1840,7 +1840,7 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's endDate.</summary>
         public MethodResult<DateTime> EndDate() => Method<DateTime>();
@@ -1864,7 +1864,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
-        public HTEle GetContentAreaElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getContentRows.</summary>
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
@@ -1897,7 +1897,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetDateSlots<TRow>(Arg<IReadOnlyList<DateTime>> renderDates, Arg<IReadOnlyList<double>> workDays) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([renderDates, workDays]);
 
         /// <summary>Mirrors EJ2's getDatesHeaderElement.</summary>
-        public HTEle GetDatesHeaderElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetDatesHeaderElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getDayName.</summary>
         public MethodResult<string> GetDayName(Arg<DateTime> date) => Method<string>([date]);
@@ -1927,7 +1927,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> GetLabelText(Arg<string> view) => Method<string>([view]);
 
         /// <summary>Mirrors EJ2's getLeftPanelElement.</summary>
-        public HTEle GetLeftPanelElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetLeftPanelElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getMobileDateElement.</summary>
         public ElementObject GetMobileDateElement(Arg<DateTime> date, Arg<string> className) => ReturnedObject<ElementObject>([date, className]);
@@ -1939,7 +1939,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> GetNextPreviousDate(Arg<FusionScheduleNavigationDirection> type) => Method<DateTime>([type]);
 
         /// <summary>Mirrors EJ2's getPanel.</summary>
-        public HTEle GetPanel() => ReturnedObject<HTEle>();
+        public HTMLElement GetPanel() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getRenderDates.</summary>
         public MethodResult<IReadOnlyList<DateTime>> GetRenderDates(Arg<IReadOnlyList<double>> workDays, Arg<DateTime> date) => Method<IReadOnlyList<DateTime>>([workDays, date]);
@@ -1957,7 +1957,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<double>> GetRenderedDate() => Method<IReadOnlyList<double>>();
 
         /// <summary>Mirrors EJ2's getScrollXIndent.</summary>
-        public MethodResult<double> GetScrollXIndent(TypedSource<HTEle> content) => Method<double>([(Arg<HTEle>)content]);
+        public MethodResult<double> GetScrollXIndent(TypedSource<HTMLElement> content) => Method<double>([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's getScrollableElement.</summary>
         public ElementObject GetScrollableElement() => ReturnedObject<ElementObject>();
@@ -2071,10 +2071,10 @@ public sealed class FusionSchedule : FusionComponent
         public void RetainScrollPosition() => Method();
 
         /// <summary>Mirrors EJ2's scrollHeaderLabels.</summary>
-        public void ScrollHeaderLabels(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollHeaderLabels(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollLeftPanel.</summary>
-        public void ScrollLeftPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollLeftPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollToDate.</summary>
         public void ScrollToDate(Arg<DateTime> scrollDate) => Method([scrollDate]);
@@ -2089,19 +2089,19 @@ public sealed class FusionSchedule : FusionComponent
         public void ScrollToWorkHour() => Method();
 
         /// <summary>Mirrors EJ2's scrollTopPanel.</summary>
-        public void ScrollTopPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollTopPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's setAriaAttributes.</summary>
         public void SetAriaAttributes(TypedSource<ElementObject> table) => Method([(Arg<ElementObject>)table]);
 
         /// <summary>Mirrors EJ2's setColWidth.</summary>
-        public void SetColWidth(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void SetColWidth(TypedSource<HTMLElement> content) => Method([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's setContentHeight.</summary>
-        public void SetContentHeight(TypedSource<HTEle> element, TypedSource<HTEle> leftPanelElement, Arg<double> height) => Method([(Arg<HTEle>)element, (Arg<HTEle>)leftPanelElement, height]);
+        public void SetContentHeight(TypedSource<HTMLElement> element, TypedSource<HTMLElement> leftPanelElement, Arg<double> height) => Method([(Arg<HTMLElement>)element, (Arg<HTMLElement>)leftPanelElement, height]);
 
         /// <summary>Mirrors EJ2's setPanel.</summary>
-        public void SetPanel(TypedSource<HTEle> panel) => Method([(Arg<HTEle>)panel]);
+        public void SetPanel(TypedSource<HTMLElement> panel) => Method([(Arg<HTMLElement>)panel]);
 
         /// <summary>Mirrors EJ2's setPersistence.</summary>
         public void SetPersistence() => Method();
@@ -2128,7 +2128,7 @@ public sealed class FusionSchedule : FusionComponent
         public void WireExpandCollapseIconEvents() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as Schedule.destroyed.</summary>
@@ -2156,7 +2156,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<bool> DragWithinRange => Property<bool>(optional: true);
 
         /// <summary>Returns the drag element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Returns the end time of the clone element.</summary>
         public Property<DateTime> EndTime => Property<DateTime>(optional: true);
@@ -2186,16 +2186,16 @@ public sealed class FusionSchedule : FusionComponent
         public Property<DateTime> StartTime => Property<DateTime>(optional: true);
 
         /// <summary>Returns the target element on which the event is dropped.</summary>
-        public HTEle Target => LiveObject<HTEle>(optional: true);
+        public HTMLElement Target => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Returns the drag element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Returns the mouse event.</summary>
         public ReadOnly<MouseEvent> EventValueSource => ReadOnly<MouseEvent>(name: "event");
 
         /// <summary>Returns the target element on which the event is dropped.</summary>
-        public ReadOnly<HTEle?> TargetSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>Schedule events drag actions.</summary>
@@ -2218,10 +2218,10 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> CalculateIntervalTime(Arg<DateTime> date) => Method<DateTime>([date]);
 
         /// <summary>Mirrors EJ2's createAppointmentElement.</summary>
-        public HTEle CreateAppointmentElement(Arg<int> resIndex, Arg<string> innerText) => ReturnedObject<HTEle>([resIndex, innerText]);
+        public HTMLElement CreateAppointmentElement(Arg<int> resIndex, Arg<string> innerText) => ReturnedObject<HTMLElement>([resIndex, innerText]);
 
         /// <summary>Mirrors EJ2's createCloneElement.</summary>
-        public HTEle CreateCloneElement(TypedSource<HTEle> element) => ReturnedObject<HTEle>([(Arg<HTEle>)element]);
+        public HTMLElement CreateCloneElement(TypedSource<HTMLElement> element) => ReturnedObject<HTMLElement>([(Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's daysVariation.</summary>
         public Property<double> DaysVariation => Property<double>();
@@ -2239,7 +2239,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<int> GetIndex(Arg<int> index) => Method<int>([index]);
 
         /// <summary>Mirrors EJ2's getOriginalElement.</summary>
-        public LiveObjects<HTEle> GetOriginalElement(TypedSource<HTEle> element) => ReturnedObjects<HTEle>([(Arg<HTEle>)element]);
+        public LiveObjects<HTMLElement> GetOriginalElement(TypedSource<HTMLElement> element) => ReturnedObjects<HTMLElement>([(Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's getSelectedData.</summary>
         public MethodResult<IReadOnlyList<TRow>> GetSelectedData<TRow>() => Method<IReadOnlyList<TRow>>();
@@ -2260,16 +2260,16 @@ public sealed class FusionSchedule : FusionComponent
         public void RemoveDragResizeClones() => Method();
 
         /// <summary>Mirrors EJ2's renderDynamicElement.</summary>
-        public void RenderDynamicElement(TypedSource<ElementObject> cellTd, TypedSource<HTEle> element, Arg<bool> isAppointment) => Method([(Arg<ElementObject>)cellTd, (Arg<HTEle>)element, isAppointment]);
+        public void RenderDynamicElement(TypedSource<ElementObject> cellTd, TypedSource<HTMLElement> element, Arg<bool> isAppointment) => Method([(Arg<ElementObject>)cellTd, (Arg<HTMLElement>)element, isAppointment]);
 
         /// <summary>Mirrors EJ2's renderDynamicElement.</summary>
-        public void RenderDynamicElement(TypedSource<HTEle> cellTd, TypedSource<HTEle> element, Arg<bool> isAppointment) => Method([(Arg<HTEle>)cellTd, (Arg<HTEle>)element, isAppointment]);
+        public void RenderDynamicElement(TypedSource<HTMLElement> cellTd, TypedSource<HTMLElement> element, Arg<bool> isAppointment) => Method([(Arg<HTMLElement>)cellTd, (Arg<HTMLElement>)element, isAppointment]);
 
         /// <summary>Mirrors EJ2's renderDynamicElement.</summary>
-        public void RenderDynamicElement(TypedSource<ElementObject> cellTd, TypedSource<HTEle> element) => Method([(Arg<ElementObject>)cellTd, (Arg<HTEle>)element]);
+        public void RenderDynamicElement(TypedSource<ElementObject> cellTd, TypedSource<HTMLElement> element) => Method([(Arg<ElementObject>)cellTd, (Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's renderDynamicElement.</summary>
-        public void RenderDynamicElement(TypedSource<HTEle> cellTd, TypedSource<HTEle> element) => Method([(Arg<HTEle>)cellTd, (Arg<HTEle>)element]);
+        public void RenderDynamicElement(TypedSource<HTMLElement> cellTd, TypedSource<HTMLElement> element) => Method([(Arg<HTMLElement>)cellTd, (Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's resizeEdges.</summary>
         public ResizeEdges ResizeEdges => LiveObject<ResizeEdges>();
@@ -2296,7 +2296,7 @@ public sealed class FusionSchedule : FusionComponent
         public void SetDragArea() => Method();
 
         /// <summary>Mirrors EJ2's updateOriginalElement.</summary>
-        public void UpdateOriginalElement(TypedSource<HTEle> cloneElement) => Method([(Arg<HTEle>)cloneElement]);
+        public void UpdateOriginalElement(TypedSource<HTMLElement> cloneElement) => Method([(Arg<HTMLElement>)cloneElement]);
 
         /// <summary>Mirrors EJ2's updateTimePosition.</summary>
         public void UpdateTimePosition(Arg<DateTime> date) => Method([date]);
@@ -2305,7 +2305,7 @@ public sealed class FusionSchedule : FusionComponent
         public VerticalEvent VerticalEvent => LiveObject<VerticalEvent>();
 
         /// <summary>Mirrors EJ2's wireDragEvent.</summary>
-        public void WireDragEvent(TypedSource<HTEle> element) => Method([(Arg<HTEle>)element]);
+        public void WireDragEvent(TypedSource<HTMLElement> element) => Method([(Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's yearEvent.</summary>
         public YearEvent YearEvent => LiveObject<YearEvent>();
@@ -2400,9 +2400,9 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> Subject => Property<string>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -2488,28 +2488,28 @@ public sealed class FusionSchedule : FusionComponent
         public void AddEventListener() => Method();
 
         /// <summary>Mirrors EJ2's allDayExpandScroll.</summary>
-        public void AllDayExpandScroll(TypedSource<HTEle> dateHeader) => Method([(Arg<HTEle>)dateHeader]);
+        public void AllDayExpandScroll(TypedSource<HTMLElement> dateHeader) => Method([(Arg<HTMLElement>)dateHeader]);
 
         /// <summary>Mirrors EJ2's applyResourceColor.</summary>
-        public void ApplyResourceColor<TRow>(TypedSource<HTEle> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index, Arg<string> alpha) => Method([(Arg<HTEle>)element, data, type, index, alpha]);
+        public void ApplyResourceColor<TRow>(TypedSource<HTMLElement> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index, Arg<string> alpha) => Method([(Arg<HTMLElement>)element, data, type, index, alpha]);
 
         /// <summary>Mirrors EJ2's applyResourceColor.</summary>
-        public void ApplyResourceColor<TRow>(TypedSource<HTEle> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index) => Method([(Arg<HTEle>)element, data, type, index]);
+        public void ApplyResourceColor<TRow>(TypedSource<HTMLElement> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index) => Method([(Arg<HTMLElement>)element, data, type, index]);
 
         /// <summary>Mirrors EJ2's applyResourceColor.</summary>
-        public void ApplyResourceColor<TRow>(TypedSource<HTEle> element, Arg<TRow> data, Arg<string> type) => Method([(Arg<HTEle>)element, data, type]);
+        public void ApplyResourceColor<TRow>(TypedSource<HTMLElement> element, Arg<TRow> data, Arg<string> type) => Method([(Arg<HTMLElement>)element, data, type]);
 
         /// <summary>Mirrors EJ2's createBlockAppointmentElement.</summary>
-        public HTEle CreateBlockAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex, Arg<bool> isResourceEventTemplate) => ReturnedObject<HTEle>([record, resIndex, isResourceEventTemplate]);
+        public HTMLElement CreateBlockAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex, Arg<bool> isResourceEventTemplate) => ReturnedObject<HTMLElement>([record, resIndex, isResourceEventTemplate]);
 
         /// <summary>Mirrors EJ2's createEventWrapper.</summary>
-        public HTEle CreateEventWrapper(Arg<string> type, Arg<int> index) => ReturnedObject<HTEle>([type, index]);
+        public HTMLElement CreateEventWrapper(Arg<string> type, Arg<int> index) => ReturnedObject<HTMLElement>([type, index]);
 
         /// <summary>Mirrors EJ2's createEventWrapper.</summary>
-        public HTEle CreateEventWrapper(Arg<string> type) => ReturnedObject<HTEle>([type]);
+        public HTMLElement CreateEventWrapper(Arg<string> type) => ReturnedObject<HTMLElement>([type]);
 
         /// <summary>Mirrors EJ2's createEventWrapper.</summary>
-        public HTEle CreateEventWrapper() => ReturnedObject<HTEle>();
+        public HTMLElement CreateEventWrapper() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's cssClass.</summary>
         public Property<string> CssClass => Property<string>();
@@ -2590,7 +2590,7 @@ public sealed class FusionSchedule : FusionComponent
         public void RemoveSelectedAppointmentClass() => Method();
 
         /// <summary>Mirrors EJ2's setWrapperAttributes.</summary>
-        public void SetWrapperAttributes(TypedSource<HTEle> appointmentWrapper, Arg<int> resIndex) => Method([(Arg<HTEle>)appointmentWrapper, resIndex]);
+        public void SetWrapperAttributes(TypedSource<HTMLElement> appointmentWrapper, Arg<int> resIndex) => Method([(Arg<HTMLElement>)appointmentWrapper, resIndex]);
 
         /// <summary>Mirrors EJ2's slots.</summary>
         public Property<IReadOnlyList<double>> Slots => Property<IReadOnlyList<double>>();
@@ -2599,7 +2599,7 @@ public sealed class FusionSchedule : FusionComponent
         public void TimezonePropertyChange(Arg<string> oldTimezone) => Method([oldTimezone]);
 
         /// <summary>Mirrors EJ2's wireAppointmentEvents.</summary>
-        public void WireAppointmentEvents(TypedSource<HTEle> element) => Method([(Arg<HTEle>)element]);
+        public void WireAppointmentEvents(TypedSource<HTMLElement> element) => Method([(Arg<HTMLElement>)element]);
     }
 
     /// <summary>An interface that holds options to control the events (appointments) rendering in Scheduler.</summary>
@@ -2613,7 +2613,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<TRow> Data<TRow>() => Property<TRow>();
 
         /// <summary>Returns the event element which is currently being rendered on the UI.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Specifies name of the event.</summary>
         public Property<string> Name => Property<string>(optional: true);
@@ -2622,7 +2622,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> Type => Property<string>(optional: true);
 
         /// <summary>Returns the event element which is currently being rendered on the UI.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Interface for a class EventSettings.</summary>
@@ -2971,16 +2971,16 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getCalendarView.</summary>
         public MethodResult<FusionScheduleGetCalendarView> GetCalendarView() => Method<FusionScheduleGetCalendarView>();
 
         /// <summary>Mirrors EJ2's getHeaderElement.</summary>
-        public HTEle GetHeaderElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetHeaderElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getPopUpRelativeElement.</summary>
-        public HTEle GetPopUpRelativeElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetPopUpRelativeElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's hideHeaderPopup.</summary>
         public void HideHeaderPopup() => Method();
@@ -3031,7 +3031,7 @@ public sealed class FusionSchedule : FusionComponent
         public void UpdateItems() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Interface for a class HeaderRows.</summary>
@@ -3050,7 +3050,7 @@ public sealed class FusionSchedule : FusionComponent
     public sealed class HoverEventArgs : JsObject
     {
         /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Returns the mouse event.</summary>
         public MouseEvent EventValue => LiveObject<MouseEvent>(name: "event");
@@ -3059,7 +3059,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Returns the mouse event.</summary>
         public ReadOnly<MouseEvent> EventValueSource => ReadOnly<MouseEvent>(name: "event");
@@ -3095,7 +3095,7 @@ public sealed class FusionSchedule : FusionComponent
     public sealed class InlineEdit : JsObject
     {
         /// <summary>Mirrors EJ2's createInlineAppointmentElement.</summary>
-        public HTEle CreateInlineAppointmentElement() => ReturnedObject<HTEle>();
+        public HTMLElement CreateInlineAppointmentElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's destroy.</summary>
         public void Destroy() => Method();
@@ -3121,7 +3121,7 @@ public sealed class FusionSchedule : FusionComponent
         public void OnMouseSelection(TypedSource<MouseEvent> e) => Method([(Arg<MouseEvent>)e]);
 
         /// <summary>Mirrors EJ2's pasteHandler.</summary>
-        public void PasteHandler(TypedSource<ClipboardEvent> clipboardEvent, TypedSource<HTEle?> targetElement) => Method([(Arg<ClipboardEvent>)clipboardEvent, (Arg<HTEle?>)targetElement]);
+        public void PasteHandler(TypedSource<ClipboardEvent> clipboardEvent, TypedSource<HTMLElement?> targetElement) => Method([(Arg<ClipboardEvent>)clipboardEvent, (Arg<HTMLElement?>)targetElement]);
 
         /// <summary>Mirrors EJ2's pasteHandler.</summary>
         public void PasteHandler(TypedSource<ClipboardEvent> clipboardEvent) => Method([(Arg<ClipboardEvent>)clipboardEvent]);
@@ -3188,7 +3188,7 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's endDate.</summary>
         public MethodResult<DateTime> EndDate() => Method<DateTime>();
@@ -3212,7 +3212,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
-        public HTEle GetContentAreaElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getContentRows.</summary>
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
@@ -3236,7 +3236,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetDateSlots<TRow>(Arg<IReadOnlyList<DateTime>> renderDates, Arg<IReadOnlyList<double>> workDays) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([renderDates, workDays]);
 
         /// <summary>Mirrors EJ2's getDatesHeaderElement.</summary>
-        public HTEle GetDatesHeaderElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetDatesHeaderElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getDayName.</summary>
         public MethodResult<string> GetDayName(Arg<DateTime> date) => Method<string>([date]);
@@ -3269,7 +3269,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> GetLabelText(Arg<string> view) => Method<string>([view]);
 
         /// <summary>Mirrors EJ2's getLeftPanelElement.</summary>
-        public HTEle GetLeftPanelElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetLeftPanelElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getMobileDateElement.</summary>
         public ElementObject GetMobileDateElement(Arg<DateTime> date, Arg<string> className) => ReturnedObject<ElementObject>([date, className]);
@@ -3287,7 +3287,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> GetNextPreviousDate(Arg<FusionScheduleNavigationDirection> type) => Method<DateTime>([type]);
 
         /// <summary>Mirrors EJ2's getPanel.</summary>
-        public HTEle GetPanel() => ReturnedObject<HTEle>();
+        public HTMLElement GetPanel() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getRenderDates.</summary>
         public MethodResult<IReadOnlyList<DateTime>> GetRenderDates(Arg<IReadOnlyList<double>> workDays, Arg<DateTime> selectedDate) => Method<IReadOnlyList<DateTime>>([workDays, selectedDate]);
@@ -3305,7 +3305,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<double>> GetRenderedDate() => Method<IReadOnlyList<double>>();
 
         /// <summary>Mirrors EJ2's getScrollXIndent.</summary>
-        public MethodResult<double> GetScrollXIndent(TypedSource<HTEle> content) => Method<double>([(Arg<HTEle>)content]);
+        public MethodResult<double> GetScrollXIndent(TypedSource<HTMLElement> content) => Method<double>([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's getStartDate.</summary>
         public MethodResult<DateTime> GetStartDate() => Method<DateTime>();
@@ -3419,28 +3419,28 @@ public sealed class FusionSchedule : FusionComponent
         public void RetainScrollPosition() => Method();
 
         /// <summary>Mirrors EJ2's scrollHeaderLabels.</summary>
-        public void ScrollHeaderLabels(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollHeaderLabels(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollLeftPanel.</summary>
-        public void ScrollLeftPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollLeftPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollToDate.</summary>
         public void ScrollToDate(Arg<DateTime> scrollDate) => Method([scrollDate]);
 
         /// <summary>Mirrors EJ2's scrollTopPanel.</summary>
-        public void ScrollTopPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollTopPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's setAriaAttributes.</summary>
         public void SetAriaAttributes(TypedSource<ElementObject> table) => Method([(Arg<ElementObject>)table]);
 
         /// <summary>Mirrors EJ2's setColWidth.</summary>
-        public void SetColWidth(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void SetColWidth(TypedSource<HTMLElement> content) => Method([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's setContentHeight.</summary>
-        public void SetContentHeight(TypedSource<HTEle> content, TypedSource<HTEle> leftPanelElement, Arg<double> height) => Method([(Arg<HTEle>)content, (Arg<HTEle>)leftPanelElement, height]);
+        public void SetContentHeight(TypedSource<HTMLElement> content, TypedSource<HTMLElement> leftPanelElement, Arg<double> height) => Method([(Arg<HTMLElement>)content, (Arg<HTMLElement>)leftPanelElement, height]);
 
         /// <summary>Mirrors EJ2's setPanel.</summary>
-        public void SetPanel(TypedSource<HTEle> panel) => Method([(Arg<HTEle>)panel]);
+        public void SetPanel(TypedSource<HTMLElement> panel) => Method([(Arg<HTMLElement>)panel]);
 
         /// <summary>Mirrors EJ2's setPersistence.</summary>
         public void SetPersistence() => Method();
@@ -3476,7 +3476,7 @@ public sealed class FusionSchedule : FusionComponent
         public void WireExpandCollapseIconEvents() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as Schedule.monthHeaderTemplate.</summary>
@@ -3534,7 +3534,7 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's endDate.</summary>
         public MethodResult<DateTime> EndDate() => Method<DateTime>();
@@ -3558,7 +3558,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
-        public HTEle GetContentAreaElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getContentRows.</summary>
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
@@ -3582,7 +3582,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetDateSlots<TRow>(Arg<IReadOnlyList<DateTime>> renderDates, Arg<IReadOnlyList<double>> workDays) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([renderDates, workDays]);
 
         /// <summary>Mirrors EJ2's getDatesHeaderElement.</summary>
-        public HTEle GetDatesHeaderElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetDatesHeaderElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getDayName.</summary>
         public MethodResult<string> GetDayName(Arg<DateTime> date) => Method<string>([date]);
@@ -3615,7 +3615,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> GetLabelText(Arg<string> view) => Method<string>([view]);
 
         /// <summary>Mirrors EJ2's getLeftPanelElement.</summary>
-        public HTEle GetLeftPanelElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetLeftPanelElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getMobileDateElement.</summary>
         public ElementObject GetMobileDateElement(Arg<DateTime> date, Arg<string> className) => ReturnedObject<ElementObject>([date, className]);
@@ -3633,7 +3633,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> GetNextPreviousDate(Arg<FusionScheduleNavigationDirection> type) => Method<DateTime>([type]);
 
         /// <summary>Mirrors EJ2's getPanel.</summary>
-        public HTEle GetPanel() => ReturnedObject<HTEle>();
+        public HTMLElement GetPanel() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getRenderDates.</summary>
         public MethodResult<IReadOnlyList<DateTime>> GetRenderDates(Arg<IReadOnlyList<double>> workDays, Arg<DateTime> selectedDate) => Method<IReadOnlyList<DateTime>>([workDays, selectedDate]);
@@ -3651,7 +3651,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<double>> GetRenderedDate() => Method<IReadOnlyList<double>>();
 
         /// <summary>Mirrors EJ2's getScrollXIndent.</summary>
-        public MethodResult<double> GetScrollXIndent(TypedSource<HTEle> content) => Method<double>([(Arg<HTEle>)content]);
+        public MethodResult<double> GetScrollXIndent(TypedSource<HTMLElement> content) => Method<double>([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's getStartDate.</summary>
         public MethodResult<DateTime> GetStartDate() => Method<DateTime>();
@@ -3762,28 +3762,28 @@ public sealed class FusionSchedule : FusionComponent
         public void RetainScrollPosition() => Method();
 
         /// <summary>Mirrors EJ2's scrollHeaderLabels.</summary>
-        public void ScrollHeaderLabels(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollHeaderLabels(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollLeftPanel.</summary>
-        public void ScrollLeftPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollLeftPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollToDate.</summary>
         public void ScrollToDate(Arg<DateTime> scrollDate) => Method([scrollDate]);
 
         /// <summary>Mirrors EJ2's scrollTopPanel.</summary>
-        public void ScrollTopPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollTopPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's setAriaAttributes.</summary>
         public void SetAriaAttributes(TypedSource<ElementObject> table) => Method([(Arg<ElementObject>)table]);
 
         /// <summary>Mirrors EJ2's setColWidth.</summary>
-        public void SetColWidth(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void SetColWidth(TypedSource<HTMLElement> content) => Method([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's setContentHeight.</summary>
-        public void SetContentHeight(TypedSource<HTEle> content, TypedSource<HTEle> leftPanelElement, Arg<double> height) => Method([(Arg<HTEle>)content, (Arg<HTEle>)leftPanelElement, height]);
+        public void SetContentHeight(TypedSource<HTMLElement> content, TypedSource<HTMLElement> leftPanelElement, Arg<double> height) => Method([(Arg<HTMLElement>)content, (Arg<HTMLElement>)leftPanelElement, height]);
 
         /// <summary>Mirrors EJ2's setPanel.</summary>
-        public void SetPanel(TypedSource<HTEle> panel) => Method([(Arg<HTEle>)panel]);
+        public void SetPanel(TypedSource<HTMLElement> panel) => Method([(Arg<HTMLElement>)panel]);
 
         /// <summary>Mirrors EJ2's setPersistence.</summary>
         public void SetPersistence() => Method();
@@ -3819,7 +3819,7 @@ public sealed class FusionSchedule : FusionComponent
         public void WireExpandCollapseIconEvents() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>An interface that holds options to control the actions on clicking the more event indicator.</summary>
@@ -4465,10 +4465,10 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> CalculateIntervalTime(Arg<DateTime> date) => Method<DateTime>([date]);
 
         /// <summary>Mirrors EJ2's createAppointmentElement.</summary>
-        public HTEle CreateAppointmentElement(Arg<int> resIndex, Arg<string> innerText) => ReturnedObject<HTEle>([resIndex, innerText]);
+        public HTMLElement CreateAppointmentElement(Arg<int> resIndex, Arg<string> innerText) => ReturnedObject<HTMLElement>([resIndex, innerText]);
 
         /// <summary>Mirrors EJ2's createCloneElement.</summary>
-        public HTEle CreateCloneElement(TypedSource<HTEle> element) => ReturnedObject<HTEle>([(Arg<HTEle>)element]);
+        public HTMLElement CreateCloneElement(TypedSource<HTMLElement> element) => ReturnedObject<HTMLElement>([(Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's daysVariation.</summary>
         public Property<double> DaysVariation => Property<double>();
@@ -4486,7 +4486,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<int> GetIndex(Arg<int> index) => Method<int>([index]);
 
         /// <summary>Mirrors EJ2's getOriginalElement.</summary>
-        public LiveObjects<HTEle> GetOriginalElement(TypedSource<HTEle> element) => ReturnedObjects<HTEle>([(Arg<HTEle>)element]);
+        public LiveObjects<HTMLElement> GetOriginalElement(TypedSource<HTMLElement> element) => ReturnedObjects<HTMLElement>([(Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's monthEvent.</summary>
         public MonthEvent MonthEvent => LiveObject<MonthEvent>();
@@ -4501,16 +4501,16 @@ public sealed class FusionSchedule : FusionComponent
         public void RemoveDragResizeClones() => Method();
 
         /// <summary>Mirrors EJ2's renderDynamicElement.</summary>
-        public void RenderDynamicElement(TypedSource<ElementObject> cellTd, TypedSource<HTEle> element, Arg<bool> isAppointment) => Method([(Arg<ElementObject>)cellTd, (Arg<HTEle>)element, isAppointment]);
+        public void RenderDynamicElement(TypedSource<ElementObject> cellTd, TypedSource<HTMLElement> element, Arg<bool> isAppointment) => Method([(Arg<ElementObject>)cellTd, (Arg<HTMLElement>)element, isAppointment]);
 
         /// <summary>Mirrors EJ2's renderDynamicElement.</summary>
-        public void RenderDynamicElement(TypedSource<HTEle> cellTd, TypedSource<HTEle> element, Arg<bool> isAppointment) => Method([(Arg<HTEle>)cellTd, (Arg<HTEle>)element, isAppointment]);
+        public void RenderDynamicElement(TypedSource<HTMLElement> cellTd, TypedSource<HTMLElement> element, Arg<bool> isAppointment) => Method([(Arg<HTMLElement>)cellTd, (Arg<HTMLElement>)element, isAppointment]);
 
         /// <summary>Mirrors EJ2's renderDynamicElement.</summary>
-        public void RenderDynamicElement(TypedSource<ElementObject> cellTd, TypedSource<HTEle> element) => Method([(Arg<ElementObject>)cellTd, (Arg<HTEle>)element]);
+        public void RenderDynamicElement(TypedSource<ElementObject> cellTd, TypedSource<HTMLElement> element) => Method([(Arg<ElementObject>)cellTd, (Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's renderDynamicElement.</summary>
-        public void RenderDynamicElement(TypedSource<HTEle> cellTd, TypedSource<HTEle> element) => Method([(Arg<HTEle>)cellTd, (Arg<HTEle>)element]);
+        public void RenderDynamicElement(TypedSource<HTMLElement> cellTd, TypedSource<HTMLElement> element) => Method([(Arg<HTMLElement>)cellTd, (Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's resizeEdges.</summary>
         public ResizeEdges ResizeEdges => LiveObject<ResizeEdges>();
@@ -4534,7 +4534,7 @@ public sealed class FusionSchedule : FusionComponent
         public ResizeEdges ScrollEdges => LiveObject<ResizeEdges>();
 
         /// <summary>Mirrors EJ2's updateOriginalElement.</summary>
-        public void UpdateOriginalElement(TypedSource<HTEle> cloneElement) => Method([(Arg<HTEle>)cloneElement]);
+        public void UpdateOriginalElement(TypedSource<HTMLElement> cloneElement) => Method([(Arg<HTMLElement>)cloneElement]);
 
         /// <summary>Mirrors EJ2's updateTimePosition.</summary>
         public void UpdateTimePosition(Arg<DateTime> date) => Method([date]);
@@ -4543,7 +4543,7 @@ public sealed class FusionSchedule : FusionComponent
         public VerticalEvent VerticalEvent => LiveObject<VerticalEvent>();
 
         /// <summary>Mirrors EJ2's wireResizeEvent.</summary>
-        public void WireResizeEvent(TypedSource<HTEle> element) => Method([(Arg<HTEle>)element]);
+        public void WireResizeEvent(TypedSource<HTMLElement> element) => Method([(Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's yearEvent.</summary>
         public YearEvent YearEvent => LiveObject<YearEvent>();
@@ -4560,7 +4560,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<TRow> Data<TRow>() => Property<TRow>();
 
         /// <summary>Returns the resize element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Returns the end time of the clone element.</summary>
         public Property<DateTime> EndTime => Property<DateTime>(optional: true);
@@ -4584,7 +4584,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<DateTime> StartTime => Property<DateTime>(optional: true);
 
         /// <summary>Returns the resize element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Returns the mouse event.</summary>
         public ReadOnly<MouseEvent> EventValueSource => ReadOnly<MouseEvent>(name: "event");
@@ -4816,10 +4816,10 @@ public sealed class FusionSchedule : FusionComponent
         public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
 
         /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public LiveObjects<HTEle> ElementElements => LiveObjects<HTEle>(name: "element");
+        public LiveObjects<HTMLElement> ElementElements => LiveObjects<HTMLElement>(name: "element");
 
         /// <summary>Defines the type of the event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
@@ -4837,7 +4837,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<bool> ShowQuickPopup => Property<bool>(optional: true);
 
         /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Defines the type of the event.</summary>
         public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
@@ -4851,7 +4851,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -4884,7 +4884,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Enable or disable persisting component's state between page reloads.</summary>
         public Property<bool> EnablePersistence => Property<bool>();
@@ -4920,7 +4920,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> GetRecurrenceRule() => Method<string>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getRuleSummary.</summary>
         public MethodResult<string> GetRuleSummary(Arg<string> rule) => Method<string>([rule]);
@@ -4986,7 +4986,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string?> Value => Property<string?>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Interface for a class TimeScale.</summary>
@@ -5050,7 +5050,7 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's endDate.</summary>
         public MethodResult<DateTime> EndDate() => Method<DateTime>();
@@ -5074,7 +5074,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
-        public HTEle GetContentAreaElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getContentRows.</summary>
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
@@ -5098,7 +5098,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetDateSlots<TRow>(Arg<IReadOnlyList<DateTime>> renderDates, Arg<IReadOnlyList<double>> workDays) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([renderDates, workDays]);
 
         /// <summary>Mirrors EJ2's getDatesHeaderElement.</summary>
-        public HTEle GetDatesHeaderElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetDatesHeaderElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getDayName.</summary>
         public MethodResult<string> GetDayName(Arg<DateTime> date) => Method<string>([date]);
@@ -5131,7 +5131,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> GetLabelText(Arg<string> view) => Method<string>([view]);
 
         /// <summary>Mirrors EJ2's getLeftPanelElement.</summary>
-        public HTEle GetLeftPanelElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetLeftPanelElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getMobileDateElement.</summary>
         public ElementObject GetMobileDateElement(Arg<DateTime> date, Arg<string> className) => ReturnedObject<ElementObject>([date, className]);
@@ -5149,7 +5149,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> GetNextPreviousDate(Arg<FusionScheduleNavigationDirection> type) => Method<DateTime>([type]);
 
         /// <summary>Mirrors EJ2's getPanel.</summary>
-        public HTEle GetPanel() => ReturnedObject<HTEle>();
+        public HTMLElement GetPanel() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getRenderDates.</summary>
         public MethodResult<IReadOnlyList<DateTime>> GetRenderDates(Arg<IReadOnlyList<double>> workDays, Arg<DateTime> selectedDate) => Method<IReadOnlyList<DateTime>>([workDays, selectedDate]);
@@ -5167,7 +5167,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<double>> GetRenderedDate() => Method<IReadOnlyList<double>>();
 
         /// <summary>Mirrors EJ2's getScrollXIndent.</summary>
-        public MethodResult<double> GetScrollXIndent(TypedSource<HTEle> content) => Method<double>([(Arg<HTEle>)content]);
+        public MethodResult<double> GetScrollXIndent(TypedSource<HTMLElement> content) => Method<double>([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's getStartDate.</summary>
         public MethodResult<DateTime> GetStartDate() => Method<DateTime>();
@@ -5278,28 +5278,28 @@ public sealed class FusionSchedule : FusionComponent
         public void RetainScrollPosition() => Method();
 
         /// <summary>Mirrors EJ2's scrollHeaderLabels.</summary>
-        public void ScrollHeaderLabels(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollHeaderLabels(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollLeftPanel.</summary>
-        public void ScrollLeftPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollLeftPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollToDate.</summary>
         public void ScrollToDate(Arg<DateTime> scrollDate) => Method([scrollDate]);
 
         /// <summary>Mirrors EJ2's scrollTopPanel.</summary>
-        public void ScrollTopPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollTopPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's setAriaAttributes.</summary>
         public void SetAriaAttributes(TypedSource<ElementObject> table) => Method([(Arg<ElementObject>)table]);
 
         /// <summary>Mirrors EJ2's setColWidth.</summary>
-        public void SetColWidth(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void SetColWidth(TypedSource<HTMLElement> content) => Method([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's setContentHeight.</summary>
-        public void SetContentHeight(TypedSource<HTEle> content, TypedSource<HTEle> leftPanelElement, Arg<double> height) => Method([(Arg<HTEle>)content, (Arg<HTEle>)leftPanelElement, height]);
+        public void SetContentHeight(TypedSource<HTMLElement> content, TypedSource<HTMLElement> leftPanelElement, Arg<double> height) => Method([(Arg<HTMLElement>)content, (Arg<HTMLElement>)leftPanelElement, height]);
 
         /// <summary>Mirrors EJ2's setPanel.</summary>
-        public void SetPanel(TypedSource<HTEle> panel) => Method([(Arg<HTEle>)panel]);
+        public void SetPanel(TypedSource<HTMLElement> panel) => Method([(Arg<HTMLElement>)panel]);
 
         /// <summary>Mirrors EJ2's setPersistence.</summary>
         public void SetPersistence() => Method();
@@ -5335,7 +5335,7 @@ public sealed class FusionSchedule : FusionComponent
         public void WireExpandCollapseIconEvents() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>timeline views.</summary>
@@ -5391,7 +5391,7 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's endDate.</summary>
         public MethodResult<DateTime> EndDate() => Method<DateTime>();
@@ -5415,7 +5415,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
-        public HTEle GetContentAreaElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getContentRows.</summary>
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
@@ -5448,7 +5448,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetDateSlots<TRow>(Arg<IReadOnlyList<DateTime>> renderDates, Arg<IReadOnlyList<double>> workDays) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([renderDates, workDays]);
 
         /// <summary>Mirrors EJ2's getDatesHeaderElement.</summary>
-        public HTEle GetDatesHeaderElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetDatesHeaderElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getDayName.</summary>
         public MethodResult<string> GetDayName(Arg<DateTime> date) => Method<string>([date]);
@@ -5478,7 +5478,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> GetLabelText(Arg<string> view) => Method<string>([view]);
 
         /// <summary>Mirrors EJ2's getLeftPanelElement.</summary>
-        public HTEle GetLeftPanelElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetLeftPanelElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getMobileDateElement.</summary>
         public ElementObject GetMobileDateElement(Arg<DateTime> date, Arg<string> className) => ReturnedObject<ElementObject>([date, className]);
@@ -5490,7 +5490,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> GetNextPreviousDate(Arg<FusionScheduleNavigationDirection> type) => Method<DateTime>([type]);
 
         /// <summary>Mirrors EJ2's getPanel.</summary>
-        public HTEle GetPanel() => ReturnedObject<HTEle>();
+        public HTMLElement GetPanel() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getRenderDates.</summary>
         public MethodResult<IReadOnlyList<DateTime>> GetRenderDates(Arg<IReadOnlyList<double>> workDays, Arg<DateTime> date) => Method<IReadOnlyList<DateTime>>([workDays, date]);
@@ -5508,7 +5508,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<double>> GetRenderedDate() => Method<IReadOnlyList<double>>();
 
         /// <summary>Mirrors EJ2's getScrollXIndent.</summary>
-        public MethodResult<double> GetScrollXIndent(TypedSource<HTEle> content) => Method<double>([(Arg<HTEle>)content]);
+        public MethodResult<double> GetScrollXIndent(TypedSource<HTMLElement> content) => Method<double>([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's getScrollableElement.</summary>
         public ElementObject GetScrollableElement() => ReturnedObject<ElementObject>();
@@ -5622,10 +5622,10 @@ public sealed class FusionSchedule : FusionComponent
         public void RetainScrollPosition() => Method();
 
         /// <summary>Mirrors EJ2's scrollHeaderLabels.</summary>
-        public void ScrollHeaderLabels(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollHeaderLabels(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollLeftPanel.</summary>
-        public void ScrollLeftPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollLeftPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollToDate.</summary>
         public void ScrollToDate(Arg<DateTime> scrollDate) => Method([scrollDate]);
@@ -5637,19 +5637,19 @@ public sealed class FusionSchedule : FusionComponent
         public void ScrollToWorkHour() => Method();
 
         /// <summary>Mirrors EJ2's scrollTopPanel.</summary>
-        public void ScrollTopPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollTopPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's setAriaAttributes.</summary>
         public void SetAriaAttributes(TypedSource<ElementObject> table) => Method([(Arg<ElementObject>)table]);
 
         /// <summary>Mirrors EJ2's setColWidth.</summary>
-        public void SetColWidth(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void SetColWidth(TypedSource<HTMLElement> content) => Method([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's setContentHeight.</summary>
-        public void SetContentHeight(TypedSource<HTEle> element, TypedSource<HTEle> leftPanelElement, Arg<double> height) => Method([(Arg<HTEle>)element, (Arg<HTEle>)leftPanelElement, height]);
+        public void SetContentHeight(TypedSource<HTMLElement> element, TypedSource<HTMLElement> leftPanelElement, Arg<double> height) => Method([(Arg<HTMLElement>)element, (Arg<HTMLElement>)leftPanelElement, height]);
 
         /// <summary>Mirrors EJ2's setPanel.</summary>
-        public void SetPanel(TypedSource<HTEle> panel) => Method([(Arg<HTEle>)panel]);
+        public void SetPanel(TypedSource<HTMLElement> panel) => Method([(Arg<HTMLElement>)panel]);
 
         /// <summary>Mirrors EJ2's setPersistence.</summary>
         public void SetPersistence() => Method();
@@ -5676,7 +5676,7 @@ public sealed class FusionSchedule : FusionComponent
         public void WireExpandCollapseIconEvents() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>timeline year view.</summary>
@@ -5708,7 +5708,7 @@ public sealed class FusionSchedule : FusionComponent
         public ElementObject CreateEventTable(Arg<int> trCount) => ReturnedObject<ElementObject>([trCount]);
 
         /// <summary>Mirrors EJ2's createTableColGroup.</summary>
-        public HTEle CreateTableColGroup(Arg<int> count) => ReturnedObject<HTEle>([count]);
+        public HTMLElement CreateTableColGroup(Arg<int> count) => ReturnedObject<HTMLElement>([count]);
 
         /// <summary>Mirrors EJ2's createTableLayout.</summary>
         public ElementObject CreateTableLayout(Arg<string> className) => ReturnedObject<ElementObject>([className]);
@@ -5720,7 +5720,7 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's endDate.</summary>
         public MethodResult<DateTime> EndDate() => Method<DateTime>();
@@ -5744,7 +5744,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
-        public HTEle GetContentAreaElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getContentRows.</summary>
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
@@ -5771,7 +5771,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetDateSlots<TRow>(Arg<IReadOnlyList<DateTime>> renderDates, Arg<IReadOnlyList<double>> workDays) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([renderDates, workDays]);
 
         /// <summary>Mirrors EJ2's getDatesHeaderElement.</summary>
-        public HTEle GetDatesHeaderElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetDatesHeaderElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getDayName.</summary>
         public MethodResult<string> GetDayName(Arg<DateTime> date) => Method<string>([date]);
@@ -5819,7 +5819,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> GetNextPreviousDate(Arg<FusionScheduleNavigationDirection> type) => Method<DateTime>([type]);
 
         /// <summary>Mirrors EJ2's getPanel.</summary>
-        public HTEle GetPanel() => ReturnedObject<HTEle>();
+        public HTMLElement GetPanel() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getRenderDates.</summary>
         public MethodResult<IReadOnlyList<DateTime>> GetRenderDates(Arg<IReadOnlyList<double>> workDays, Arg<DateTime> date) => Method<IReadOnlyList<DateTime>>([workDays, date]);
@@ -5840,7 +5840,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<int> GetRowColumnCount(Arg<string> type) => Method<int>([type]);
 
         /// <summary>Mirrors EJ2's getScrollXIndent.</summary>
-        public MethodResult<double> GetScrollXIndent(TypedSource<HTEle> content) => Method<double>([(Arg<HTEle>)content]);
+        public MethodResult<double> GetScrollXIndent(TypedSource<HTMLElement> content) => Method<double>([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's getScrollableElement.</summary>
         public ElementObject GetScrollableElement() => ReturnedObject<ElementObject>();
@@ -5912,19 +5912,19 @@ public sealed class FusionSchedule : FusionComponent
         public void RemoveEventListener() => Method();
 
         /// <summary>Mirrors EJ2's renderCalendarContent.</summary>
-        public HTEle RenderCalendarContent(Arg<DateTime> currentDate) => ReturnedObject<HTEle>([currentDate]);
+        public HTMLElement RenderCalendarContent(Arg<DateTime> currentDate) => ReturnedObject<HTMLElement>([currentDate]);
 
         /// <summary>Mirrors EJ2's renderCalendarHeader.</summary>
-        public HTEle RenderCalendarHeader(Arg<DateTime> currentDate) => ReturnedObject<HTEle>([currentDate]);
+        public HTMLElement RenderCalendarHeader(Arg<DateTime> currentDate) => ReturnedObject<HTMLElement>([currentDate]);
 
         /// <summary>Mirrors EJ2's renderContent.</summary>
-        public void RenderContent(TypedSource<HTEle> contentWrapper) => Method([(Arg<HTEle>)contentWrapper]);
+        public void RenderContent(TypedSource<HTMLElement> contentWrapper) => Method([(Arg<HTMLElement>)contentWrapper]);
 
         /// <summary>Mirrors EJ2's renderDates.</summary>
         public Property<IReadOnlyList<DateTime>> RenderDates => Property<IReadOnlyList<DateTime>>();
 
         /// <summary>Mirrors EJ2's renderHeader.</summary>
-        public void RenderHeader(TypedSource<HTEle> headerWrapper) => Method([(Arg<HTEle>)headerWrapper]);
+        public void RenderHeader(TypedSource<HTMLElement> headerWrapper) => Method([(Arg<HTMLElement>)headerWrapper]);
 
         /// <summary>Mirrors EJ2's renderLayout.</summary>
         public void RenderLayout(Arg<string> className) => Method([className]);
@@ -5933,7 +5933,7 @@ public sealed class FusionSchedule : FusionComponent
         public void RenderPanel(Arg<string> type) => Method([type]);
 
         /// <summary>Mirrors EJ2's renderResourceContent.</summary>
-        public void RenderResourceContent(TypedSource<HTEle> wrapper, TypedSource<HTMLTableSectionElement> monthBody, TypedSource<HTMLTableSectionElement> contentBody) => Method([(Arg<HTEle>)wrapper, (Arg<HTMLTableSectionElement>)monthBody, (Arg<HTMLTableSectionElement>)contentBody]);
+        public void RenderResourceContent(TypedSource<HTMLElement> wrapper, TypedSource<HTMLTableSectionElement> monthBody, TypedSource<HTMLTableSectionElement> contentBody) => Method([(Arg<HTMLElement>)wrapper, (Arg<HTMLTableSectionElement>)monthBody, (Arg<HTMLTableSectionElement>)contentBody]);
 
         /// <summary>Mirrors EJ2's renderResourceMobileLayout.</summary>
         public void RenderResourceMobileLayout() => Method();
@@ -5951,22 +5951,22 @@ public sealed class FusionSchedule : FusionComponent
         public Property<int> RowCount => Property<int>();
 
         /// <summary>Mirrors EJ2's scrollHeaderLabels.</summary>
-        public void ScrollHeaderLabels(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollHeaderLabels(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollToDate.</summary>
         public void ScrollToDate(Arg<DateTime> scrollDate) => Method([scrollDate]);
 
         /// <summary>Mirrors EJ2's scrollTopPanel.</summary>
-        public void ScrollTopPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollTopPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's setAriaAttributes.</summary>
         public void SetAriaAttributes(TypedSource<ElementObject> table) => Method([(Arg<ElementObject>)table]);
 
         /// <summary>Mirrors EJ2's setColWidth.</summary>
-        public void SetColWidth(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void SetColWidth(TypedSource<HTMLElement> content) => Method([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's setPanel.</summary>
-        public void SetPanel(TypedSource<HTEle> panel) => Method([(Arg<HTEle>)panel]);
+        public void SetPanel(TypedSource<HTMLElement> panel) => Method([(Arg<HTMLElement>)panel]);
 
         /// <summary>Mirrors EJ2's setPersistence.</summary>
         public void SetPersistence() => Method();
@@ -5993,7 +5993,7 @@ public sealed class FusionSchedule : FusionComponent
         public void WireExpandCollapseIconEvents() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>An interface that represents time zone and display text for scheduler.</summary>
@@ -6080,22 +6080,22 @@ public sealed class FusionSchedule : FusionComponent
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>The content to be displayed in the tooltip.</summary>
-        public HTEle Content => LiveObject<HTEle>(optional: true);
+        public HTMLElement Content => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Gets data, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
 
         /// <summary>The target element that triggered the tooltip.</summary>
-        public HTEle Target => LiveObject<HTEle>(optional: true);
+        public HTMLElement Target => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
 
         /// <summary>The content to be displayed in the tooltip.</summary>
-        public ReadOnly<HTEle?> ContentSource => ReadOnly<HTEle?>(name: "content", optional: true);
+        public ReadOnly<HTMLElement?> ContentSource => ReadOnly<HTMLElement?>(name: "content", optional: true);
 
         /// <summary>The target element that triggered the tooltip.</summary>
-        public ReadOnly<HTEle?> TargetSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>Time zone.</summary>
@@ -6361,7 +6361,7 @@ public sealed class FusionSchedule : FusionComponent
         public void SetRenderedDates<TRow>(Arg<IReadOnlyList<FusionScheduleTdData<TRow>>> resCollection) => Method([resCollection]);
 
         /// <summary>Mirrors EJ2's updateContent.</summary>
-        public void UpdateContent<TRow>(TypedSource<HTEle> resWrap, TypedSource<HTEle> conWrap, TypedSource<HTEle> eventWrap, Arg<IReadOnlyList<FusionScheduleTdData<TRow>>> resCollection) => Method([(Arg<HTEle>)resWrap, (Arg<HTEle>)conWrap, (Arg<HTEle>)eventWrap, resCollection]);
+        public void UpdateContent<TRow>(TypedSource<HTMLElement> resWrap, TypedSource<HTMLElement> conWrap, TypedSource<HTMLElement> eventWrap, Arg<IReadOnlyList<FusionScheduleTdData<TRow>>> resCollection) => Method([(Arg<HTMLElement>)resWrap, (Arg<HTMLElement>)conWrap, (Arg<HTMLElement>)eventWrap, resCollection]);
 
         /// <summary>Mirrors EJ2's updateFocusedWorkCell.</summary>
         public void UpdateFocusedWorkCell() => Method();
@@ -6370,7 +6370,7 @@ public sealed class FusionSchedule : FusionComponent
         public void UpdateVirtualScrollHeight() => Method();
 
         /// <summary>Mirrors EJ2's updateVirtualTrackHeight.</summary>
-        public void UpdateVirtualTrackHeight(TypedSource<HTEle> wrap) => Method([(Arg<HTEle>)wrap]);
+        public void UpdateVirtualTrackHeight(TypedSource<HTMLElement> wrap) => Method([(Arg<HTMLElement>)wrap]);
 
         /// <summary>Mirrors EJ2's virtualScrolling.</summary>
         public void VirtualScrolling() => Method();
@@ -6449,7 +6449,7 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's endDate.</summary>
         public MethodResult<DateTime> EndDate() => Method<DateTime>();
@@ -6473,7 +6473,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
-        public HTEle GetContentAreaElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getContentRows.</summary>
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
@@ -6506,7 +6506,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetDateSlots<TRow>(Arg<IReadOnlyList<DateTime>> renderDates, Arg<IReadOnlyList<double>> workDays) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([renderDates, workDays]);
 
         /// <summary>Mirrors EJ2's getDatesHeaderElement.</summary>
-        public HTEle GetDatesHeaderElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetDatesHeaderElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getDayName.</summary>
         public MethodResult<string> GetDayName(Arg<DateTime> date) => Method<string>([date]);
@@ -6536,7 +6536,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> GetLabelText(Arg<string> view) => Method<string>([view]);
 
         /// <summary>Mirrors EJ2's getLeftPanelElement.</summary>
-        public HTEle GetLeftPanelElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetLeftPanelElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getMobileDateElement.</summary>
         public ElementObject GetMobileDateElement(Arg<DateTime> date, Arg<string> className) => ReturnedObject<ElementObject>([date, className]);
@@ -6548,7 +6548,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> GetNextPreviousDate(Arg<FusionScheduleNavigationDirection> type) => Method<DateTime>([type]);
 
         /// <summary>Mirrors EJ2's getPanel.</summary>
-        public HTEle GetPanel() => ReturnedObject<HTEle>();
+        public HTMLElement GetPanel() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getRenderDates.</summary>
         public MethodResult<IReadOnlyList<DateTime>> GetRenderDates(Arg<IReadOnlyList<double>> workDays, Arg<DateTime> date) => Method<IReadOnlyList<DateTime>>([workDays, date]);
@@ -6566,7 +6566,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<double>> GetRenderedDate() => Method<IReadOnlyList<double>>();
 
         /// <summary>Mirrors EJ2's getScrollXIndent.</summary>
-        public MethodResult<double> GetScrollXIndent(TypedSource<HTEle> content) => Method<double>([(Arg<HTEle>)content]);
+        public MethodResult<double> GetScrollXIndent(TypedSource<HTMLElement> content) => Method<double>([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's getScrollableElement.</summary>
         public ElementObject GetScrollableElement() => ReturnedObject<ElementObject>();
@@ -6680,10 +6680,10 @@ public sealed class FusionSchedule : FusionComponent
         public void RetainScrollPosition() => Method();
 
         /// <summary>Mirrors EJ2's scrollHeaderLabels.</summary>
-        public void ScrollHeaderLabels(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollHeaderLabels(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollLeftPanel.</summary>
-        public void ScrollLeftPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollLeftPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollToDate.</summary>
         public void ScrollToDate(Arg<DateTime> scrollDate) => Method([scrollDate]);
@@ -6698,19 +6698,19 @@ public sealed class FusionSchedule : FusionComponent
         public void ScrollToWorkHour() => Method();
 
         /// <summary>Mirrors EJ2's scrollTopPanel.</summary>
-        public void ScrollTopPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollTopPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's setAriaAttributes.</summary>
         public void SetAriaAttributes(TypedSource<ElementObject> table) => Method([(Arg<ElementObject>)table]);
 
         /// <summary>Mirrors EJ2's setColWidth.</summary>
-        public void SetColWidth(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void SetColWidth(TypedSource<HTMLElement> content) => Method([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's setContentHeight.</summary>
-        public void SetContentHeight(TypedSource<HTEle> element, TypedSource<HTEle> leftPanelElement, Arg<double> height) => Method([(Arg<HTEle>)element, (Arg<HTEle>)leftPanelElement, height]);
+        public void SetContentHeight(TypedSource<HTMLElement> element, TypedSource<HTMLElement> leftPanelElement, Arg<double> height) => Method([(Arg<HTMLElement>)element, (Arg<HTMLElement>)leftPanelElement, height]);
 
         /// <summary>Mirrors EJ2's setPanel.</summary>
-        public void SetPanel(TypedSource<HTEle> panel) => Method([(Arg<HTEle>)panel]);
+        public void SetPanel(TypedSource<HTMLElement> panel) => Method([(Arg<HTMLElement>)panel]);
 
         /// <summary>Mirrors EJ2's setPersistence.</summary>
         public void SetPersistence() => Method();
@@ -6737,7 +6737,7 @@ public sealed class FusionSchedule : FusionComponent
         public void WireExpandCollapseIconEvents() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Work cell interactions.</summary>
@@ -6821,7 +6821,7 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's endDate.</summary>
         public MethodResult<DateTime> EndDate() => Method<DateTime>();
@@ -6845,7 +6845,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
-        public HTEle GetContentAreaElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getContentRows.</summary>
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
@@ -6878,7 +6878,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetDateSlots<TRow>(Arg<IReadOnlyList<DateTime>> renderDates, Arg<IReadOnlyList<double>> workDays) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([renderDates, workDays]);
 
         /// <summary>Mirrors EJ2's getDatesHeaderElement.</summary>
-        public HTEle GetDatesHeaderElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetDatesHeaderElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getDayName.</summary>
         public MethodResult<string> GetDayName(Arg<DateTime> date) => Method<string>([date]);
@@ -6908,7 +6908,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> GetLabelText(Arg<string> view) => Method<string>([view]);
 
         /// <summary>Mirrors EJ2's getLeftPanelElement.</summary>
-        public HTEle GetLeftPanelElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetLeftPanelElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getMobileDateElement.</summary>
         public ElementObject GetMobileDateElement(Arg<DateTime> date, Arg<string> className) => ReturnedObject<ElementObject>([date, className]);
@@ -6920,7 +6920,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> GetNextPreviousDate(Arg<FusionScheduleNavigationDirection> type) => Method<DateTime>([type]);
 
         /// <summary>Mirrors EJ2's getPanel.</summary>
-        public HTEle GetPanel() => ReturnedObject<HTEle>();
+        public HTMLElement GetPanel() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getRenderDates.</summary>
         public MethodResult<IReadOnlyList<DateTime>> GetRenderDates(Arg<IReadOnlyList<double>> workDays, Arg<DateTime> date) => Method<IReadOnlyList<DateTime>>([workDays, date]);
@@ -6938,7 +6938,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<double>> GetRenderedDate() => Method<IReadOnlyList<double>>();
 
         /// <summary>Mirrors EJ2's getScrollXIndent.</summary>
-        public MethodResult<double> GetScrollXIndent(TypedSource<HTEle> content) => Method<double>([(Arg<HTEle>)content]);
+        public MethodResult<double> GetScrollXIndent(TypedSource<HTMLElement> content) => Method<double>([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's getScrollableElement.</summary>
         public ElementObject GetScrollableElement() => ReturnedObject<ElementObject>();
@@ -7052,10 +7052,10 @@ public sealed class FusionSchedule : FusionComponent
         public void RetainScrollPosition() => Method();
 
         /// <summary>Mirrors EJ2's scrollHeaderLabels.</summary>
-        public void ScrollHeaderLabels(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollHeaderLabels(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollLeftPanel.</summary>
-        public void ScrollLeftPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollLeftPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollToDate.</summary>
         public void ScrollToDate(Arg<DateTime> scrollDate) => Method([scrollDate]);
@@ -7070,19 +7070,19 @@ public sealed class FusionSchedule : FusionComponent
         public void ScrollToWorkHour() => Method();
 
         /// <summary>Mirrors EJ2's scrollTopPanel.</summary>
-        public void ScrollTopPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollTopPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's setAriaAttributes.</summary>
         public void SetAriaAttributes(TypedSource<ElementObject> table) => Method([(Arg<ElementObject>)table]);
 
         /// <summary>Mirrors EJ2's setColWidth.</summary>
-        public void SetColWidth(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void SetColWidth(TypedSource<HTMLElement> content) => Method([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's setContentHeight.</summary>
-        public void SetContentHeight(TypedSource<HTEle> element, TypedSource<HTEle> leftPanelElement, Arg<double> height) => Method([(Arg<HTEle>)element, (Arg<HTEle>)leftPanelElement, height]);
+        public void SetContentHeight(TypedSource<HTMLElement> element, TypedSource<HTMLElement> leftPanelElement, Arg<double> height) => Method([(Arg<HTMLElement>)element, (Arg<HTMLElement>)leftPanelElement, height]);
 
         /// <summary>Mirrors EJ2's setPanel.</summary>
-        public void SetPanel(TypedSource<HTEle> panel) => Method([(Arg<HTEle>)panel]);
+        public void SetPanel(TypedSource<HTMLElement> panel) => Method([(Arg<HTMLElement>)panel]);
 
         /// <summary>Mirrors EJ2's setPersistence.</summary>
         public void SetPersistence() => Method();
@@ -7109,7 +7109,7 @@ public sealed class FusionSchedule : FusionComponent
         public void WireExpandCollapseIconEvents() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>year view.</summary>
@@ -7141,7 +7141,7 @@ public sealed class FusionSchedule : FusionComponent
         public ElementObject CreateEventTable(Arg<int> trCount) => ReturnedObject<ElementObject>([trCount]);
 
         /// <summary>Mirrors EJ2's createTableColGroup.</summary>
-        public HTEle CreateTableColGroup(Arg<int> count) => ReturnedObject<HTEle>([count]);
+        public HTMLElement CreateTableColGroup(Arg<int> count) => ReturnedObject<HTMLElement>([count]);
 
         /// <summary>Mirrors EJ2's createTableLayout.</summary>
         public ElementObject CreateTableLayout(Arg<string> className) => ReturnedObject<ElementObject>([className]);
@@ -7153,7 +7153,7 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's endDate.</summary>
         public MethodResult<DateTime> EndDate() => Method<DateTime>();
@@ -7177,7 +7177,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
-        public HTEle GetContentAreaElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getContentRows.</summary>
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
@@ -7204,7 +7204,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetDateSlots<TRow>(Arg<IReadOnlyList<DateTime>> renderDates, Arg<IReadOnlyList<double>> workDays) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([renderDates, workDays]);
 
         /// <summary>Mirrors EJ2's getDatesHeaderElement.</summary>
-        public HTEle GetDatesHeaderElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetDatesHeaderElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getDayName.</summary>
         public MethodResult<string> GetDayName(Arg<DateTime> date) => Method<string>([date]);
@@ -7252,7 +7252,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> GetNextPreviousDate(Arg<FusionScheduleNavigationDirection> type) => Method<DateTime>([type]);
 
         /// <summary>Mirrors EJ2's getPanel.</summary>
-        public HTEle GetPanel() => ReturnedObject<HTEle>();
+        public HTMLElement GetPanel() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getRenderDates.</summary>
         public MethodResult<IReadOnlyList<DateTime>> GetRenderDates(Arg<IReadOnlyList<double>> workDays, Arg<DateTime> date) => Method<IReadOnlyList<DateTime>>([workDays, date]);
@@ -7273,7 +7273,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<int> GetRowColumnCount(Arg<string> type) => Method<int>([type]);
 
         /// <summary>Mirrors EJ2's getScrollXIndent.</summary>
-        public MethodResult<double> GetScrollXIndent(TypedSource<HTEle> content) => Method<double>([(Arg<HTEle>)content]);
+        public MethodResult<double> GetScrollXIndent(TypedSource<HTMLElement> content) => Method<double>([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's getStartDate.</summary>
         public MethodResult<DateTime> GetStartDate() => Method<DateTime>();
@@ -7342,19 +7342,19 @@ public sealed class FusionSchedule : FusionComponent
         public void RemoveEventListener() => Method();
 
         /// <summary>Mirrors EJ2's renderCalendarContent.</summary>
-        public HTEle RenderCalendarContent(Arg<DateTime> currentDate) => ReturnedObject<HTEle>([currentDate]);
+        public HTMLElement RenderCalendarContent(Arg<DateTime> currentDate) => ReturnedObject<HTMLElement>([currentDate]);
 
         /// <summary>Mirrors EJ2's renderCalendarHeader.</summary>
-        public HTEle RenderCalendarHeader(Arg<DateTime> currentDate) => ReturnedObject<HTEle>([currentDate]);
+        public HTMLElement RenderCalendarHeader(Arg<DateTime> currentDate) => ReturnedObject<HTMLElement>([currentDate]);
 
         /// <summary>Mirrors EJ2's renderContent.</summary>
-        public void RenderContent(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void RenderContent(TypedSource<HTMLElement> content) => Method([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's renderDates.</summary>
         public Property<IReadOnlyList<DateTime>> RenderDates => Property<IReadOnlyList<DateTime>>();
 
         /// <summary>Mirrors EJ2's renderHeader.</summary>
-        public void RenderHeader(TypedSource<HTEle> headerWrapper) => Method([(Arg<HTEle>)headerWrapper]);
+        public void RenderHeader(TypedSource<HTMLElement> headerWrapper) => Method([(Arg<HTMLElement>)headerWrapper]);
 
         /// <summary>Mirrors EJ2's renderLayout.</summary>
         public void RenderLayout(Arg<string> className) => Method([className]);
@@ -7378,22 +7378,22 @@ public sealed class FusionSchedule : FusionComponent
         public Property<int> RowCount => Property<int>();
 
         /// <summary>Mirrors EJ2's scrollHeaderLabels.</summary>
-        public void ScrollHeaderLabels(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollHeaderLabels(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollToDate.</summary>
         public void ScrollToDate(Arg<DateTime> scrollDate) => Method([scrollDate]);
 
         /// <summary>Mirrors EJ2's scrollTopPanel.</summary>
-        public void ScrollTopPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollTopPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's setAriaAttributes.</summary>
         public void SetAriaAttributes(TypedSource<ElementObject> table) => Method([(Arg<ElementObject>)table]);
 
         /// <summary>Mirrors EJ2's setColWidth.</summary>
-        public void SetColWidth(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void SetColWidth(TypedSource<HTMLElement> content) => Method([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's setPanel.</summary>
-        public void SetPanel(TypedSource<HTEle> panel) => Method([(Arg<HTEle>)panel]);
+        public void SetPanel(TypedSource<HTMLElement> panel) => Method([(Arg<HTMLElement>)panel]);
 
         /// <summary>Mirrors EJ2's setPersistence.</summary>
         public void SetPersistence() => Method();
@@ -7420,7 +7420,7 @@ public sealed class FusionSchedule : FusionComponent
         public void WireExpandCollapseIconEvents() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>The Event interface represents an event which takes place on an EventTarget.</summary>
@@ -7593,80 +7593,6 @@ public sealed class FusionSchedule : FusionComponent
         public Property<IReadOnlyList<double>> WorkDays => Property<IReadOnlyList<double>>(optional: true);
     }
 
-    /// <summary>The HTMLElement interface represents any HTML element.</summary>
-    [Mirrors("lib.dom", "HTMLElement")]
-    public sealed class HTMLElement : JsObject
-    {
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
-        public void Blur() => Method();
-
-        /// <summary>The className property of the Element interface gets and sets the value of the class attribute of the specified element.</summary>
-        public Property<string> ClassName => Property<string>();
-
-        /// <summary>The HTMLElement.click() method simulates a mouse click on an element.</summary>
-        public void Click() => Method();
-
-        /// <summary>The clientHeight read-only property of the Element interface is zero for elements with no CSS or inline layout boxes; otherwise, it's the inner height of an element in pixels.</summary>
-        public ReadOnly<double> ClientHeight => ReadOnly<double>();
-
-        /// <summary>The clientWidth read-only property of the Element interface is zero for inline elements and elements with no CSS; otherwise, it's the inner width of an element in pixels.</summary>
-        public ReadOnly<double> ClientWidth => ReadOnly<double>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus).</summary>
-        public void Focus() => Method();
-
-        /// <summary>The getAttribute() method of the Element interface returns the value of a specified attribute on the element.</summary>
-        public MethodResult<string?> GetAttribute(Arg<string> qualifiedName) => Method<string?>([qualifiedName]);
-
-        /// <summary>The Element.hasAttribute() method returns a Boolean value indicating whether the specified element has the specified attribute or not.</summary>
-        public MethodResult<bool> HasAttribute(Arg<string> qualifiedName) => Method<bool>([qualifiedName]);
-
-        /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
-        public Property<string> Id => Property<string>();
-
-        /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
-        public Property<string> InnerText => Property<string>();
-
-        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
-        public ReadOnly<string> NodeName => ReadOnly<string>();
-
-        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
-        public ReadOnly<double> NodeType => ReadOnly<double>();
-
-        /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
-        public ReadOnly<double> OffsetHeight => ReadOnly<double>();
-
-        /// <summary>The offsetLeft read-only property of the HTMLElement interface returns the number of pixels that the upper left corner of the current element is offset to the left within the HTMLElement.offsetParent node.</summary>
-        public ReadOnly<double> OffsetLeft => ReadOnly<double>();
-
-        /// <summary>The offsetTop read-only property of the HTMLElement interface returns the distance from the outer border of the current element (including its margin) to the top padding edge of the offsetParent, the closest positioned ancestor element.</summary>
-        public ReadOnly<double> OffsetTop => ReadOnly<double>();
-
-        /// <summary>The offsetWidth read-only property of the HTMLElement interface returns the layout width of an element as an integer.</summary>
-        public ReadOnly<double> OffsetWidth => ReadOnly<double>();
-
-        /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollHeight => ReadOnly<double>();
-
-        /// <summary>The scrollLeft property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its left edge.</summary>
-        public Property<double> ScrollLeft => Property<double>();
-
-        /// <summary>The scrollTop property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its top edge.</summary>
-        public Property<double> ScrollTop => Property<double>();
-
-        /// <summary>The scrollWidth read-only property of the Element interface is a measurement of the width of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollWidth => ReadOnly<double>();
-
-        /// <summary>The tagName read-only property of the Element interface returns the tag name of the element on which it's called.</summary>
-        public ReadOnly<string> TagName => ReadOnly<string>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
-        public Property<string> TextContent => Property<string>();
-
-        /// <summary>The HTMLElement.title property represents the title of the element: the text usually displayed in a 'tooltip' popup when the mouse is over the node.</summary>
-        public Property<string> Title => Property<string>();
-    }
-
     /// <summary>What EJ2 passes or holds as CrudAction.</summary>
     [Mirrors("@syncfusion/ej2-schedule", "CrudAction")]
     public sealed class CrudAction : JsObject
@@ -7749,13 +7675,13 @@ public sealed class FusionSchedule : FusionComponent
         public Property<double> CellWidth => Property<double>(optional: true);
 
         /// <summary>Mirrors EJ2's clone.</summary>
-        public HTEle Clone => LiveObject<HTEle>(optional: true);
+        public HTMLElement Clone => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Mirrors EJ2's cloneElement.</summary>
-        public LiveObjects<HTEle> CloneElement => LiveObjects<HTEle>(optional: true);
+        public LiveObjects<HTMLElement> CloneElement => LiveObjects<HTMLElement>(optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>(optional: true);
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Mirrors EJ2's end.</summary>
         public Property<DateTime> End => Property<DateTime>(optional: true);
@@ -7785,7 +7711,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<double> NavigationInterval => Property<double>(optional: true);
 
         /// <summary>Mirrors EJ2's originalElement.</summary>
-        public LiveObjects<HTEle> OriginalElement => LiveObjects<HTEle>(optional: true);
+        public LiveObjects<HTMLElement> OriginalElement => LiveObjects<HTMLElement>(optional: true);
 
         /// <summary>Mirrors EJ2's pageX.</summary>
         public Property<double> PageX => Property<double>(optional: true);
@@ -7812,10 +7738,10 @@ public sealed class FusionSchedule : FusionComponent
         public Property<double> Width => Property<double>(optional: true);
 
         /// <summary>Mirrors EJ2's clone.</summary>
-        public ReadOnly<HTEle?> CloneSource => ReadOnly<HTEle?>(name: "clone", optional: true);
+        public ReadOnly<HTMLElement?> CloneSource => ReadOnly<HTMLElement?>(name: "clone", optional: true);
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle?> ElementSource => ReadOnly<HTEle?>(name: "element", optional: true);
+        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
     }
 
     /// <summary>Month view events render.</summary>
@@ -7835,16 +7761,16 @@ public sealed class FusionSchedule : FusionComponent
         public void AdjustAppointments(Arg<double> conWidth) => Method([conWidth]);
 
         /// <summary>Mirrors EJ2's allDayExpandScroll.</summary>
-        public void AllDayExpandScroll(TypedSource<HTEle> dateHeader) => Method([(Arg<HTEle>)dateHeader]);
+        public void AllDayExpandScroll(TypedSource<HTMLElement> dateHeader) => Method([(Arg<HTMLElement>)dateHeader]);
 
         /// <summary>Mirrors EJ2's applyResourceColor.</summary>
-        public void ApplyResourceColor<TRow>(TypedSource<HTEle> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index, Arg<string> alpha) => Method([(Arg<HTEle>)element, data, type, index, alpha]);
+        public void ApplyResourceColor<TRow>(TypedSource<HTMLElement> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index, Arg<string> alpha) => Method([(Arg<HTMLElement>)element, data, type, index, alpha]);
 
         /// <summary>Mirrors EJ2's applyResourceColor.</summary>
-        public void ApplyResourceColor<TRow>(TypedSource<HTEle> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index) => Method([(Arg<HTEle>)element, data, type, index]);
+        public void ApplyResourceColor<TRow>(TypedSource<HTMLElement> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index) => Method([(Arg<HTMLElement>)element, data, type, index]);
 
         /// <summary>Mirrors EJ2's applyResourceColor.</summary>
-        public void ApplyResourceColor<TRow>(TypedSource<HTEle> element, Arg<TRow> data, Arg<string> type) => Method([(Arg<HTEle>)element, data, type]);
+        public void ApplyResourceColor<TRow>(TypedSource<HTMLElement> element, Arg<TRow> data, Arg<string> type) => Method([(Arg<HTMLElement>)element, data, type]);
 
         /// <summary>Mirrors EJ2's cellHeight.</summary>
         public Property<double> CellHeight => Property<double>();
@@ -7853,22 +7779,22 @@ public sealed class FusionSchedule : FusionComponent
         public Property<double> CellWidth => Property<double>();
 
         /// <summary>Mirrors EJ2's createAppointmentElement.</summary>
-        public HTEle CreateAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex, Arg<bool> isCloneElement) => ReturnedObject<HTEle>([record, resIndex, isCloneElement]);
+        public HTMLElement CreateAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex, Arg<bool> isCloneElement) => ReturnedObject<HTMLElement>([record, resIndex, isCloneElement]);
 
         /// <summary>Mirrors EJ2's createAppointmentElement.</summary>
-        public HTEle CreateAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex) => ReturnedObject<HTEle>([record, resIndex]);
+        public HTMLElement CreateAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex) => ReturnedObject<HTMLElement>([record, resIndex]);
 
         /// <summary>Mirrors EJ2's createBlockAppointmentElement.</summary>
-        public HTEle CreateBlockAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex, Arg<bool> isResourceEventTemplate) => ReturnedObject<HTEle>([record, resIndex, isResourceEventTemplate]);
+        public HTMLElement CreateBlockAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex, Arg<bool> isResourceEventTemplate) => ReturnedObject<HTMLElement>([record, resIndex, isResourceEventTemplate]);
 
         /// <summary>Mirrors EJ2's createEventWrapper.</summary>
-        public HTEle CreateEventWrapper(Arg<string> type, Arg<int> index) => ReturnedObject<HTEle>([type, index]);
+        public HTMLElement CreateEventWrapper(Arg<string> type, Arg<int> index) => ReturnedObject<HTMLElement>([type, index]);
 
         /// <summary>Mirrors EJ2's createEventWrapper.</summary>
-        public HTEle CreateEventWrapper(Arg<string> type) => ReturnedObject<HTEle>([type]);
+        public HTMLElement CreateEventWrapper(Arg<string> type) => ReturnedObject<HTMLElement>([type]);
 
         /// <summary>Mirrors EJ2's createEventWrapper.</summary>
-        public HTEle CreateEventWrapper() => ReturnedObject<HTEle>();
+        public HTMLElement CreateEventWrapper() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's cssClass.</summary>
         public Property<string> CssClass => Property<string>();
@@ -7880,7 +7806,7 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's eventHeight.</summary>
         public Property<double> EventHeight => Property<double>();
@@ -7904,7 +7830,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> GenerateGuid() => Method<string>();
 
         /// <summary>Mirrors EJ2's getCellTd.</summary>
-        public HTEle GetCellTd(Arg<int> day) => ReturnedObject<HTEle>([day]);
+        public HTMLElement GetCellTd(Arg<int> day) => ReturnedObject<HTMLElement>([day]);
 
         /// <summary>Mirrors EJ2's getDeletedOccurrences.</summary>
         public MethodResult<IReadOnlyList<TRow>> GetDeletedOccurrences<TRow>(Arg<double> recurrenceData) => Method<IReadOnlyList<TRow>>([recurrenceData]);
@@ -7937,7 +7863,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<int> GetIndex(Arg<DateTime> date) => Method<int>([date]);
 
         /// <summary>Mirrors EJ2's getMoreIndicatorElement.</summary>
-        public HTEle GetMoreIndicatorElement(Arg<int> count, Arg<DateTime> startDate, Arg<DateTime> endDate) => ReturnedObject<HTEle>([count, startDate, endDate]);
+        public HTMLElement GetMoreIndicatorElement(Arg<int> count, Arg<DateTime> startDate, Arg<DateTime> endDate) => ReturnedObject<HTMLElement>([count, startDate, endDate]);
 
         /// <summary>Mirrors EJ2's getOccurrencesByID.</summary>
         public MethodResult<IReadOnlyList<TRow>> GetOccurrencesByID<TRow>(Arg<double> id) => Method<IReadOnlyList<TRow>>([id]);
@@ -8009,19 +7935,19 @@ public sealed class FusionSchedule : FusionComponent
         public void RenderAppointments() => Method();
 
         /// <summary>Mirrors EJ2's renderBlockIndicator.</summary>
-        public void RenderBlockIndicator(TypedSource<HTEle> cellTd, Arg<double> position, Arg<int> resIndex) => Method([(Arg<HTEle>)cellTd, position, resIndex]);
+        public void RenderBlockIndicator(TypedSource<HTMLElement> cellTd, Arg<double> position, Arg<int> resIndex) => Method([(Arg<HTMLElement>)cellTd, position, resIndex]);
 
         /// <summary>Mirrors EJ2's renderElement.</summary>
-        public void RenderElement(TypedSource<ElementObject> cellTd, TypedSource<HTEle> element, Arg<bool> isAppointment) => Method([(Arg<ElementObject>)cellTd, (Arg<HTEle>)element, isAppointment]);
+        public void RenderElement(TypedSource<ElementObject> cellTd, TypedSource<HTMLElement> element, Arg<bool> isAppointment) => Method([(Arg<ElementObject>)cellTd, (Arg<HTMLElement>)element, isAppointment]);
 
         /// <summary>Mirrors EJ2's renderElement.</summary>
-        public void RenderElement(TypedSource<HTEle> cellTd, TypedSource<HTEle> element, Arg<bool> isAppointment) => Method([(Arg<HTEle>)cellTd, (Arg<HTEle>)element, isAppointment]);
+        public void RenderElement(TypedSource<HTMLElement> cellTd, TypedSource<HTMLElement> element, Arg<bool> isAppointment) => Method([(Arg<HTMLElement>)cellTd, (Arg<HTMLElement>)element, isAppointment]);
 
         /// <summary>Mirrors EJ2's renderElement.</summary>
-        public void RenderElement(TypedSource<ElementObject> cellTd, TypedSource<HTEle> element) => Method([(Arg<ElementObject>)cellTd, (Arg<HTEle>)element]);
+        public void RenderElement(TypedSource<ElementObject> cellTd, TypedSource<HTMLElement> element) => Method([(Arg<ElementObject>)cellTd, (Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's renderElement.</summary>
-        public void RenderElement(TypedSource<HTEle> cellTd, TypedSource<HTEle> element) => Method([(Arg<HTEle>)cellTd, (Arg<HTEle>)element]);
+        public void RenderElement(TypedSource<HTMLElement> cellTd, TypedSource<HTMLElement> element) => Method([(Arg<HTMLElement>)cellTd, (Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's renderEventsHandler.</summary>
         public void RenderEventsHandler<TRow>(Arg<IReadOnlyList<DateTime>> dateRender, Arg<IReadOnlyList<double>> workDays, Arg<FusionScheduleTdData<TRow>> resData) => Method([dateRender, workDays, resData]);
@@ -8036,10 +7962,10 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> RenderType => Property<string>();
 
         /// <summary>Mirrors EJ2's setMaxEventHeight.</summary>
-        public void SetMaxEventHeight(TypedSource<HTEle> @event, TypedSource<HTEle> cell) => Method([(Arg<HTEle>)@event, (Arg<HTEle>)cell]);
+        public void SetMaxEventHeight(TypedSource<HTMLElement> @event, TypedSource<HTMLElement> cell) => Method([(Arg<HTMLElement>)@event, (Arg<HTMLElement>)cell]);
 
         /// <summary>Mirrors EJ2's setWrapperAttributes.</summary>
-        public void SetWrapperAttributes(TypedSource<HTEle> appointmentWrapper, Arg<int> resIndex) => Method([(Arg<HTEle>)appointmentWrapper, resIndex]);
+        public void SetWrapperAttributes(TypedSource<HTMLElement> appointmentWrapper, Arg<int> resIndex) => Method([(Arg<HTMLElement>)appointmentWrapper, resIndex]);
 
         /// <summary>Mirrors EJ2's slots.</summary>
         public Property<IReadOnlyList<double>> Slots => Property<IReadOnlyList<double>>();
@@ -8051,19 +7977,19 @@ public sealed class FusionSchedule : FusionComponent
         public void UpdateBlockElements() => Method();
 
         /// <summary>Mirrors EJ2's updateCellHeight.</summary>
-        public void UpdateCellHeight(TypedSource<HTEle> cell, Arg<double> height) => Method([(Arg<HTEle>)cell, height]);
+        public void UpdateCellHeight(TypedSource<HTMLElement> cell, Arg<double> height) => Method([(Arg<HTMLElement>)cell, height]);
 
         /// <summary>Mirrors EJ2's wireAppointmentEvents.</summary>
-        public void WireAppointmentEvents(TypedSource<HTEle> element) => Method([(Arg<HTEle>)element]);
+        public void WireAppointmentEvents(TypedSource<HTMLElement> element) => Method([(Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's withIndicator.</summary>
         public Property<bool> WithIndicator => Property<bool>();
 
         /// <summary>Mirrors EJ2's workCells.</summary>
-        public LiveObjects<HTEle> WorkCells => LiveObjects<HTEle>();
+        public LiveObjects<HTMLElement> WorkCells => LiveObjects<HTMLElement>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>What EJ2 passes or holds as ResizeEdges.</summary>
@@ -8097,40 +8023,40 @@ public sealed class FusionSchedule : FusionComponent
         public void AddEventListener() => Method();
 
         /// <summary>Mirrors EJ2's allDayElement.</summary>
-        public LiveObjects<HTEle> AllDayElement => LiveObjects<HTEle>();
+        public LiveObjects<HTMLElement> AllDayElement => LiveObjects<HTMLElement>();
 
         /// <summary>Mirrors EJ2's allDayExpandScroll.</summary>
-        public void AllDayExpandScroll(TypedSource<HTEle> dateHeader) => Method([(Arg<HTEle>)dateHeader]);
+        public void AllDayExpandScroll(TypedSource<HTMLElement> dateHeader) => Method([(Arg<HTMLElement>)dateHeader]);
 
         /// <summary>Mirrors EJ2's allDayLevel.</summary>
         public Property<double> AllDayLevel => Property<double>();
 
         /// <summary>Mirrors EJ2's applyResourceColor.</summary>
-        public void ApplyResourceColor<TRow>(TypedSource<HTEle> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index, Arg<string> alpha) => Method([(Arg<HTEle>)element, data, type, index, alpha]);
+        public void ApplyResourceColor<TRow>(TypedSource<HTMLElement> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index, Arg<string> alpha) => Method([(Arg<HTMLElement>)element, data, type, index, alpha]);
 
         /// <summary>Mirrors EJ2's applyResourceColor.</summary>
-        public void ApplyResourceColor<TRow>(TypedSource<HTEle> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index) => Method([(Arg<HTEle>)element, data, type, index]);
+        public void ApplyResourceColor<TRow>(TypedSource<HTMLElement> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index) => Method([(Arg<HTMLElement>)element, data, type, index]);
 
         /// <summary>Mirrors EJ2's applyResourceColor.</summary>
-        public void ApplyResourceColor<TRow>(TypedSource<HTEle> element, Arg<TRow> data, Arg<string> type) => Method([(Arg<HTEle>)element, data, type]);
+        public void ApplyResourceColor<TRow>(TypedSource<HTMLElement> element, Arg<TRow> data, Arg<string> type) => Method([(Arg<HTMLElement>)element, data, type]);
 
         /// <summary>Mirrors EJ2's cellHeight.</summary>
         public Property<double> CellHeight => Property<double>();
 
         /// <summary>Mirrors EJ2's createAppointmentElement.</summary>
-        public HTEle CreateAppointmentElement<TRow>(Arg<TRow> record, Arg<bool> isAllDay, Arg<TRow> data, Arg<double> resource) => ReturnedObject<HTEle>([record, isAllDay, data, resource]);
+        public HTMLElement CreateAppointmentElement<TRow>(Arg<TRow> record, Arg<bool> isAllDay, Arg<TRow> data, Arg<double> resource) => ReturnedObject<HTMLElement>([record, isAllDay, data, resource]);
 
         /// <summary>Mirrors EJ2's createBlockAppointmentElement.</summary>
-        public HTEle CreateBlockAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex, Arg<bool> isResourceEventTemplate) => ReturnedObject<HTEle>([record, resIndex, isResourceEventTemplate]);
+        public HTMLElement CreateBlockAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex, Arg<bool> isResourceEventTemplate) => ReturnedObject<HTMLElement>([record, resIndex, isResourceEventTemplate]);
 
         /// <summary>Mirrors EJ2's createEventWrapper.</summary>
-        public HTEle CreateEventWrapper(Arg<string> type, Arg<int> index) => ReturnedObject<HTEle>([type, index]);
+        public HTMLElement CreateEventWrapper(Arg<string> type, Arg<int> index) => ReturnedObject<HTMLElement>([type, index]);
 
         /// <summary>Mirrors EJ2's createEventWrapper.</summary>
-        public HTEle CreateEventWrapper(Arg<string> type) => ReturnedObject<HTEle>([type]);
+        public HTMLElement CreateEventWrapper(Arg<string> type) => ReturnedObject<HTMLElement>([type]);
 
         /// <summary>Mirrors EJ2's createEventWrapper.</summary>
-        public HTEle CreateEventWrapper() => ReturnedObject<HTEle>();
+        public HTMLElement CreateEventWrapper() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's cssClass.</summary>
         public Property<string> CssClass => Property<string>();
@@ -8238,7 +8164,7 @@ public sealed class FusionSchedule : FusionComponent
         public LiveObjects<TdData> Resources => LiveObjects<TdData>();
 
         /// <summary>Mirrors EJ2's setWrapperAttributes.</summary>
-        public void SetWrapperAttributes(TypedSource<HTEle> appointmentWrapper, Arg<int> resIndex) => Method([(Arg<HTEle>)appointmentWrapper, resIndex]);
+        public void SetWrapperAttributes(TypedSource<HTMLElement> appointmentWrapper, Arg<int> resIndex) => Method([(Arg<HTMLElement>)appointmentWrapper, resIndex]);
 
         /// <summary>Mirrors EJ2's slots.</summary>
         public Property<IReadOnlyList<double>> Slots => Property<IReadOnlyList<double>>();
@@ -8247,7 +8173,7 @@ public sealed class FusionSchedule : FusionComponent
         public void TimezonePropertyChange(Arg<string> oldTimezone) => Method([oldTimezone]);
 
         /// <summary>Mirrors EJ2's wireAppointmentEvents.</summary>
-        public void WireAppointmentEvents(TypedSource<HTEle> element) => Method([(Arg<HTEle>)element]);
+        public void WireAppointmentEvents(TypedSource<HTMLElement> element) => Method([(Arg<HTMLElement>)element]);
     }
 
     /// <summary>Year view events render.</summary>
@@ -8267,16 +8193,16 @@ public sealed class FusionSchedule : FusionComponent
         public void AdjustAppointments(Arg<double> conWidth) => Method([conWidth]);
 
         /// <summary>Mirrors EJ2's allDayExpandScroll.</summary>
-        public void AllDayExpandScroll(TypedSource<HTEle> dateHeader) => Method([(Arg<HTEle>)dateHeader]);
+        public void AllDayExpandScroll(TypedSource<HTMLElement> dateHeader) => Method([(Arg<HTMLElement>)dateHeader]);
 
         /// <summary>Mirrors EJ2's applyResourceColor.</summary>
-        public void ApplyResourceColor<TRow>(TypedSource<HTEle> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index, Arg<string> alpha) => Method([(Arg<HTEle>)element, data, type, index, alpha]);
+        public void ApplyResourceColor<TRow>(TypedSource<HTMLElement> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index, Arg<string> alpha) => Method([(Arg<HTMLElement>)element, data, type, index, alpha]);
 
         /// <summary>Mirrors EJ2's applyResourceColor.</summary>
-        public void ApplyResourceColor<TRow>(TypedSource<HTEle> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index) => Method([(Arg<HTEle>)element, data, type, index]);
+        public void ApplyResourceColor<TRow>(TypedSource<HTMLElement> element, Arg<TRow> data, Arg<string> type, Arg<IReadOnlyList<string>> index) => Method([(Arg<HTMLElement>)element, data, type, index]);
 
         /// <summary>Mirrors EJ2's applyResourceColor.</summary>
-        public void ApplyResourceColor<TRow>(TypedSource<HTEle> element, Arg<TRow> data, Arg<string> type) => Method([(Arg<HTEle>)element, data, type]);
+        public void ApplyResourceColor<TRow>(TypedSource<HTMLElement> element, Arg<TRow> data, Arg<string> type) => Method([(Arg<HTMLElement>)element, data, type]);
 
         /// <summary>Mirrors EJ2's cellHeader.</summary>
         public Property<double> CellHeader => Property<double>();
@@ -8288,22 +8214,22 @@ public sealed class FusionSchedule : FusionComponent
         public Property<double> CellWidth => Property<double>();
 
         /// <summary>Mirrors EJ2's createAppointmentElement.</summary>
-        public HTEle CreateAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex, Arg<bool> isCloneElement) => ReturnedObject<HTEle>([record, resIndex, isCloneElement]);
+        public HTMLElement CreateAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex, Arg<bool> isCloneElement) => ReturnedObject<HTMLElement>([record, resIndex, isCloneElement]);
 
         /// <summary>Mirrors EJ2's createAppointmentElement.</summary>
-        public HTEle CreateAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex) => ReturnedObject<HTEle>([record, resIndex]);
+        public HTMLElement CreateAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex) => ReturnedObject<HTMLElement>([record, resIndex]);
 
         /// <summary>Mirrors EJ2's createBlockAppointmentElement.</summary>
-        public HTEle CreateBlockAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex, Arg<bool> isResourceEventTemplate) => ReturnedObject<HTEle>([record, resIndex, isResourceEventTemplate]);
+        public HTMLElement CreateBlockAppointmentElement<TRow>(Arg<TRow> record, Arg<int> resIndex, Arg<bool> isResourceEventTemplate) => ReturnedObject<HTMLElement>([record, resIndex, isResourceEventTemplate]);
 
         /// <summary>Mirrors EJ2's createEventWrapper.</summary>
-        public HTEle CreateEventWrapper(Arg<string> type, Arg<int> index) => ReturnedObject<HTEle>([type, index]);
+        public HTMLElement CreateEventWrapper(Arg<string> type, Arg<int> index) => ReturnedObject<HTMLElement>([type, index]);
 
         /// <summary>Mirrors EJ2's createEventWrapper.</summary>
-        public HTEle CreateEventWrapper(Arg<string> type) => ReturnedObject<HTEle>([type]);
+        public HTMLElement CreateEventWrapper(Arg<string> type) => ReturnedObject<HTMLElement>([type]);
 
         /// <summary>Mirrors EJ2's createEventWrapper.</summary>
-        public HTEle CreateEventWrapper() => ReturnedObject<HTEle>();
+        public HTMLElement CreateEventWrapper() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's cssClass.</summary>
         public Property<string> CssClass => Property<string>();
@@ -8315,10 +8241,10 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's eventContainers.</summary>
-        public LiveObjects<HTEle> EventContainers => LiveObjects<HTEle>();
+        public LiveObjects<HTMLElement> EventContainers => LiveObjects<HTMLElement>();
 
         /// <summary>Mirrors EJ2's eventHeight.</summary>
         public Property<double> EventHeight => Property<double>();
@@ -8342,7 +8268,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<string> GenerateGuid() => Method<string>();
 
         /// <summary>Mirrors EJ2's getCellTd.</summary>
-        public HTEle GetCellTd() => ReturnedObject<HTEle>();
+        public HTMLElement GetCellTd() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getDeletedOccurrences.</summary>
         public MethodResult<IReadOnlyList<TRow>> GetDeletedOccurrences<TRow>(Arg<double> recurrenceData) => Method<IReadOnlyList<TRow>>([recurrenceData]);
@@ -8375,7 +8301,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<int> GetIndex(Arg<DateTime> date) => Method<int>([date]);
 
         /// <summary>Mirrors EJ2's getMoreIndicatorElement.</summary>
-        public HTEle GetMoreIndicatorElement(Arg<int> count, Arg<DateTime> startDate, Arg<DateTime> endDate) => ReturnedObject<HTEle>([count, startDate, endDate]);
+        public HTMLElement GetMoreIndicatorElement(Arg<int> count, Arg<DateTime> startDate, Arg<DateTime> endDate) => ReturnedObject<HTMLElement>([count, startDate, endDate]);
 
         /// <summary>Mirrors EJ2's getOccurrencesByID.</summary>
         public MethodResult<IReadOnlyList<TRow>> GetOccurrencesByID<TRow>(Arg<double> id) => Method<IReadOnlyList<TRow>>([id]);
@@ -8447,19 +8373,19 @@ public sealed class FusionSchedule : FusionComponent
         public void RenderAppointments() => Method();
 
         /// <summary>Mirrors EJ2's renderBlockIndicator.</summary>
-        public void RenderBlockIndicator(TypedSource<HTEle> cellTd, Arg<double> position, Arg<int> resIndex) => Method([(Arg<HTEle>)cellTd, position, resIndex]);
+        public void RenderBlockIndicator(TypedSource<HTMLElement> cellTd, Arg<double> position, Arg<int> resIndex) => Method([(Arg<HTMLElement>)cellTd, position, resIndex]);
 
         /// <summary>Mirrors EJ2's renderElement.</summary>
-        public void RenderElement(TypedSource<ElementObject> cellTd, TypedSource<HTEle> element, Arg<bool> isAppointment) => Method([(Arg<ElementObject>)cellTd, (Arg<HTEle>)element, isAppointment]);
+        public void RenderElement(TypedSource<ElementObject> cellTd, TypedSource<HTMLElement> element, Arg<bool> isAppointment) => Method([(Arg<ElementObject>)cellTd, (Arg<HTMLElement>)element, isAppointment]);
 
         /// <summary>Mirrors EJ2's renderElement.</summary>
-        public void RenderElement(TypedSource<HTEle> cellTd, TypedSource<HTEle> element, Arg<bool> isAppointment) => Method([(Arg<HTEle>)cellTd, (Arg<HTEle>)element, isAppointment]);
+        public void RenderElement(TypedSource<HTMLElement> cellTd, TypedSource<HTMLElement> element, Arg<bool> isAppointment) => Method([(Arg<HTMLElement>)cellTd, (Arg<HTMLElement>)element, isAppointment]);
 
         /// <summary>Mirrors EJ2's renderElement.</summary>
-        public void RenderElement(TypedSource<ElementObject> cellTd, TypedSource<HTEle> element) => Method([(Arg<ElementObject>)cellTd, (Arg<HTEle>)element]);
+        public void RenderElement(TypedSource<ElementObject> cellTd, TypedSource<HTMLElement> element) => Method([(Arg<ElementObject>)cellTd, (Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's renderElement.</summary>
-        public void RenderElement(TypedSource<HTEle> cellTd, TypedSource<HTEle> element) => Method([(Arg<HTEle>)cellTd, (Arg<HTEle>)element]);
+        public void RenderElement(TypedSource<HTMLElement> cellTd, TypedSource<HTMLElement> element) => Method([(Arg<HTMLElement>)cellTd, (Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's renderEventsHandler.</summary>
         public void RenderEventsHandler<TRow>(Arg<IReadOnlyList<DateTime>> dateRender, Arg<IReadOnlyList<double>> workDays, Arg<FusionScheduleTdData<TRow>> resData) => Method([dateRender, workDays, resData]);
@@ -8474,10 +8400,10 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> RenderType => Property<string>();
 
         /// <summary>Mirrors EJ2's setMaxEventHeight.</summary>
-        public void SetMaxEventHeight(TypedSource<HTEle> @event, TypedSource<HTEle> cell) => Method([(Arg<HTEle>)@event, (Arg<HTEle>)cell]);
+        public void SetMaxEventHeight(TypedSource<HTMLElement> @event, TypedSource<HTMLElement> cell) => Method([(Arg<HTMLElement>)@event, (Arg<HTMLElement>)cell]);
 
         /// <summary>Mirrors EJ2's setWrapperAttributes.</summary>
-        public void SetWrapperAttributes(TypedSource<HTEle> appointmentWrapper, Arg<int> resIndex) => Method([(Arg<HTEle>)appointmentWrapper, resIndex]);
+        public void SetWrapperAttributes(TypedSource<HTMLElement> appointmentWrapper, Arg<int> resIndex) => Method([(Arg<HTMLElement>)appointmentWrapper, resIndex]);
 
         /// <summary>Mirrors EJ2's slotCount.</summary>
         public Property<int> SlotCount => Property<int>();
@@ -8495,19 +8421,19 @@ public sealed class FusionSchedule : FusionComponent
         public void UpdateBlockElements() => Method();
 
         /// <summary>Mirrors EJ2's updateCellHeight.</summary>
-        public void UpdateCellHeight(TypedSource<HTEle> cell, Arg<double> height) => Method([(Arg<HTEle>)cell, height]);
+        public void UpdateCellHeight(TypedSource<HTMLElement> cell, Arg<double> height) => Method([(Arg<HTMLElement>)cell, height]);
 
         /// <summary>Mirrors EJ2's wireAppointmentEvents.</summary>
-        public void WireAppointmentEvents(TypedSource<HTEle> element) => Method([(Arg<HTEle>)element]);
+        public void WireAppointmentEvents(TypedSource<HTMLElement> element) => Method([(Arg<HTMLElement>)element]);
 
         /// <summary>Mirrors EJ2's withIndicator.</summary>
         public Property<bool> WithIndicator => Property<bool>();
 
         /// <summary>Mirrors EJ2's workCells.</summary>
-        public LiveObjects<HTEle> WorkCells => LiveObjects<HTEle>();
+        public LiveObjects<HTMLElement> WorkCells => LiveObjects<HTMLElement>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Predicate class is used to generate complex filter criteria.</summary>
@@ -9148,7 +9074,7 @@ public sealed class FusionSchedule : FusionComponent
         public AnimationSettingsModel AnimationSettings => LiveObject<AnimationSettingsModel>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -9190,7 +9116,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Defines whether to allow the cross-scripting site or not.</summary>
         public Property<bool> EnableHtmlSanitizer => Property<bool>();
@@ -9211,7 +9137,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<FusionScheduleDialogDimension> GetDimension() => Method<FusionScheduleDialogDimension>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Specifies the value that can be displayed in the dialog's title area that can be configured with plain text or HTML elements.</summary>
         public WriteOnly<string> Header => WriteOnly<string>();
@@ -9289,7 +9215,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string?> Target => Property<string?>();
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", nullable: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", nullable: true);
 
         /// <summary>Specifies the value that represents whether the dialog component is visible.</summary>
         public Property<bool> Visible => Property<bool>();
@@ -9304,10 +9230,10 @@ public sealed class FusionSchedule : FusionComponent
         public Property<int> ZIndex => Property<int>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target");
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target");
     }
 
     /// <summary>Worksheets class.</summary>
@@ -9709,7 +9635,7 @@ public sealed class FusionSchedule : FusionComponent
         public void Destroy() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's endDate.</summary>
         public MethodResult<DateTime> EndDate() => Method<DateTime>();
@@ -9733,7 +9659,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetColumnLevels<TRow>() => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>();
 
         /// <summary>Mirrors EJ2's getContentAreaElement.</summary>
-        public HTEle GetContentAreaElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetContentAreaElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getContentRows.</summary>
         public LiveObjects<ElementObject> GetContentRows() => ReturnedObjects<ElementObject>();
@@ -9754,7 +9680,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<FusionScheduleTdData<TRow>>> GetDateSlots<TRow>(Arg<IReadOnlyList<DateTime>> renderDates, Arg<IReadOnlyList<double>> workDays) => Method<IReadOnlyList<FusionScheduleTdData<TRow>>>([renderDates, workDays]);
 
         /// <summary>Mirrors EJ2's getDatesHeaderElement.</summary>
-        public HTEle GetDatesHeaderElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetDatesHeaderElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getDayName.</summary>
         public MethodResult<string> GetDayName(Arg<DateTime> date) => Method<string>([date]);
@@ -9790,7 +9716,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<DateTime> GetNextPreviousDate(Arg<FusionScheduleNavigationDirection> type) => Method<DateTime>([type]);
 
         /// <summary>Mirrors EJ2's getPanel.</summary>
-        public HTEle GetPanel() => ReturnedObject<HTEle>();
+        public HTMLElement GetPanel() => ReturnedObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's getRenderDates.</summary>
         public MethodResult<IReadOnlyList<DateTime>> GetRenderDates(Arg<IReadOnlyList<double>> workDays, Arg<DateTime> date) => Method<IReadOnlyList<DateTime>>([workDays, date]);
@@ -9808,7 +9734,7 @@ public sealed class FusionSchedule : FusionComponent
         public MethodResult<IReadOnlyList<double>> GetRenderedDate() => Method<IReadOnlyList<double>>();
 
         /// <summary>Mirrors EJ2's getScrollXIndent.</summary>
-        public MethodResult<double> GetScrollXIndent(TypedSource<HTEle> content) => Method<double>([(Arg<HTEle>)content]);
+        public MethodResult<double> GetScrollXIndent(TypedSource<HTMLElement> content) => Method<double>([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's getStartDate.</summary>
         public MethodResult<DateTime> GetStartDate() => Method<DateTime>();
@@ -9886,22 +9812,22 @@ public sealed class FusionSchedule : FusionComponent
         public void RetainScrollPosition() => Method();
 
         /// <summary>Mirrors EJ2's scrollHeaderLabels.</summary>
-        public void ScrollHeaderLabels(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollHeaderLabels(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's scrollToDate.</summary>
         public void ScrollToDate(Arg<DateTime> scrollDate) => Method([scrollDate]);
 
         /// <summary>Mirrors EJ2's scrollTopPanel.</summary>
-        public void ScrollTopPanel(TypedSource<HTEle> target) => Method([(Arg<HTEle>)target]);
+        public void ScrollTopPanel(TypedSource<HTMLElement> target) => Method([(Arg<HTMLElement>)target]);
 
         /// <summary>Mirrors EJ2's setAriaAttributes.</summary>
         public void SetAriaAttributes(TypedSource<ElementObject> table) => Method([(Arg<ElementObject>)table]);
 
         /// <summary>Mirrors EJ2's setColWidth.</summary>
-        public void SetColWidth(TypedSource<HTEle> content) => Method([(Arg<HTEle>)content]);
+        public void SetColWidth(TypedSource<HTMLElement> content) => Method([(Arg<HTMLElement>)content]);
 
         /// <summary>Mirrors EJ2's setPanel.</summary>
-        public void SetPanel(TypedSource<HTEle> panel) => Method([(Arg<HTEle>)panel]);
+        public void SetPanel(TypedSource<HTMLElement> panel) => Method([(Arg<HTMLElement>)panel]);
 
         /// <summary>Mirrors EJ2's setPersistence.</summary>
         public void SetPersistence() => Method();
@@ -9928,7 +9854,7 @@ public sealed class FusionSchedule : FusionComponent
         public void WireExpandCollapseIconEvents() => Method();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
     }
 
     /// <summary>Represents the Popup Component html Popup Content typescript var popupObj = new Popup(); popupObj.appendTo("#popup");.</summary>
@@ -9942,7 +9868,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -9957,7 +9883,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string?> Content => Property<string?>();
 
         /// <summary>Specifies the content of the popup element, it can be string or HTMLElement.</summary>
-        public HTEle ContentElement => LiveObject<HTEle>(name: "content", nullable: true);
+        public HTMLElement ContentElement => LiveObject<HTMLElement>(name: "content", nullable: true);
 
         /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
         public void DataBind() => Method();
@@ -9969,7 +9895,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Enable or disable persisting component's state between page reloads.</summary>
         public Property<bool> EnablePersistence => Property<bool>();
@@ -9978,10 +9904,10 @@ public sealed class FusionSchedule : FusionComponent
         public Property<bool> EnableRtl => Property<bool>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Gets scrollable parent elements for the given element.</summary>
-        public LiveObjects<HTEle> GetScrollableParent(TypedSource<HTEle> element) => ReturnedObjects<HTEle>([(Arg<HTEle>)element]);
+        public LiveObjects<HTMLElement> GetScrollableParent(TypedSource<HTMLElement> element) => ReturnedObjects<HTMLElement>([(Arg<HTMLElement>)element]);
 
         /// <summary>Specifies the height of the popup element.</summary>
         public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height");
@@ -10032,10 +9958,10 @@ public sealed class FusionSchedule : FusionComponent
         public void Refresh() => Method();
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
-        public void RefreshPosition(TypedSource<HTEle?> target, Arg<bool> collision) => Method([(Arg<HTEle?>)target, collision]);
+        public void RefreshPosition(TypedSource<HTMLElement?> target, Arg<bool> collision) => Method([(Arg<HTMLElement?>)target, collision]);
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
-        public void RefreshPosition(TypedSource<HTEle?> target) => Method([(Arg<HTEle?>)target]);
+        public void RefreshPosition(TypedSource<HTMLElement?> target) => Method([(Arg<HTMLElement?>)target]);
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
         public void RefreshPosition() => Method();
@@ -10044,7 +9970,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> RelateTo => Property<string>();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public HTEle RelateToElement => LiveObject<HTEle>(name: "relateTo");
+        public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: "relateTo");
 
         /// <summary>To resolve if any collision occurs.</summary>
         public void ResolveCollision() => Method();
@@ -10053,7 +9979,7 @@ public sealed class FusionSchedule : FusionComponent
         public void ServerDataBind() => Method();
 
         /// <summary>Shows the popup element from screen.</summary>
-        public void Show(TypedSource<AnimationModel?> animationOptions, TypedSource<HTEle?> relativeElement) => Method([(Arg<AnimationModel?>)animationOptions, (Arg<HTEle?>)relativeElement]);
+        public void Show(TypedSource<AnimationModel?> animationOptions, TypedSource<HTMLElement?> relativeElement) => Method([(Arg<AnimationModel?>)animationOptions, (Arg<HTMLElement?>)relativeElement]);
 
         /// <summary>Shows the popup element from screen.</summary>
         public void Show(TypedSource<AnimationModel?> animationOptions) => Method([(Arg<AnimationModel?>)animationOptions]);
@@ -10071,7 +9997,7 @@ public sealed class FusionSchedule : FusionComponent
         public void UnwireScrollEvents() => Method();
 
         /// <summary>Specifies the collision detectable container element of the component.</summary>
-        public HTEle ViewPortElement => LiveObject<HTEle>(nullable: true);
+        public HTMLElement ViewPortElement => LiveObject<HTMLElement>(nullable: true);
 
         /// <summary>Specifies the height of the popup element.</summary>
         public WriteOnly<double> WidthNumber => WriteOnly<double>(name: "width");
@@ -10086,22 +10012,22 @@ public sealed class FusionSchedule : FusionComponent
         public Property<int> ZIndex => Property<int>();
 
         /// <summary>Specifies the content of the popup element, it can be string or HTMLElement.</summary>
-        public ReadOnly<HTEle?> ContentElementSource => ReadOnly<HTEle?>(name: "content");
+        public ReadOnly<HTMLElement?> ContentElementSource => ReadOnly<HTMLElement?>(name: "content");
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>specifies the animation that should happen when popup closes.</summary>
         public ReadOnly<AnimationModel> HideAnimationSource => ReadOnly<AnimationModel>(name: "hideAnimation");
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public ReadOnly<HTEle> RelateToElementSource => ReadOnly<HTEle>(name: "relateTo");
+        public ReadOnly<HTMLElement> RelateToElementSource => ReadOnly<HTMLElement>(name: "relateTo");
 
         /// <summary>specifies the animation that should happen when popup open.</summary>
         public ReadOnly<AnimationModel> ShowAnimationSource => ReadOnly<AnimationModel>(name: "showAnimation");
 
         /// <summary>Specifies the collision detectable container element of the component.</summary>
-        public ReadOnly<HTEle?> ViewPortElementSource => ReadOnly<HTEle?>(name: "viewPortElement");
+        public ReadOnly<HTMLElement?> ViewPortElementSource => ReadOnly<HTMLElement?>(name: "viewPortElement");
     }
 
     /// <summary>What EJ2 passes or holds as Schedule.resourceHeaderTemplate.resource.</summary>
@@ -10306,7 +10232,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> ClosedBy => Property<string>(optional: true);
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public HTEle Container => LiveObject<HTEle>();
+        public HTMLElement Container => LiveObject<HTMLElement>();
 
         /// <summary>Returns the element of the dialog.</summary>
         public ElementObject Element => LiveObject<ElementObject>();
@@ -10324,10 +10250,10 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> Target => Property<string>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTEle> ContainerSource => ReadOnly<HTEle>(name: "container");
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
 
         /// <summary>Returns the element of the dialog.</summary>
         public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
@@ -10336,7 +10262,7 @@ public sealed class FusionSchedule : FusionComponent
         public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>Provides information about a BeforeOpen event.</summary>
@@ -10347,7 +10273,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public HTEle Container => LiveObject<HTEle>();
+        public HTMLElement Container => LiveObject<HTMLElement>();
 
         /// <summary>Returns the element of the dialog.</summary>
         public ElementObject Element => LiveObject<ElementObject>();
@@ -10359,16 +10285,16 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> Target => Property<string>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
 
         /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTEle> ContainerSource => ReadOnly<HTEle>(name: "container");
+        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
 
         /// <summary>Returns the element of the dialog.</summary>
         public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTEle?> TargetElementSource => ReadOnly<HTEle?>(name: "target", optional: true);
+        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
     }
 
     /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
@@ -10689,7 +10615,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<double> Duration => Property<double>(optional: true);
 
         /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTEle Element => LiveObject<HTEle>(optional: true);
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Triggers when animation is completed.</summary>
         public Event<AnimationOptions> End => Event<AnimationOptions>();
@@ -10710,7 +10636,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> TimingFunction => Property<string>(optional: true);
 
         /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTEle?> ElementSource => ReadOnly<HTEle?>(name: "element", optional: true);
+        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
     }
 
     /// <summary>Provides information about a SanitizeRemoveAttributes.</summary>

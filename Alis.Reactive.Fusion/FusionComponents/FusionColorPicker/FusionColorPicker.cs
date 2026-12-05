@@ -63,7 +63,7 @@ public sealed class FusionColorPicker : FusionComponent, IInputComponent
     public MethodResult<string> GetPersistData() => Method<string>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>To get color value in specified type.</summary>
     public MethodResult<string> GetValue(Arg<string> value, Arg<string> type) => Method<string>([value, type]);
@@ -126,7 +126,7 @@ public sealed class FusionColorPicker : FusionComponent, IInputComponent
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event");
@@ -140,7 +140,7 @@ public sealed class FusionColorPicker : FusionComponent, IInputComponent
     public sealed class ModeSwitchEventArgs : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's mode.</summary>
         public Property<string> Mode => Property<string>();
@@ -154,7 +154,7 @@ public sealed class FusionColorPicker : FusionComponent, IInputComponent
     public sealed class PaletteTileEventArgs : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Specifies name of the event.</summary>
         public Property<string> Name => Property<string>(optional: true);
@@ -254,9 +254,9 @@ public sealed class FusionColorPicker : FusionComponent, IInputComponent
         public Property<string> Title => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -333,7 +333,7 @@ public sealed class FusionColorPicker : FusionComponent, IInputComponent
     public sealed class OpenEventArgs : JsObject
     {
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Specifies name of the event.</summary>
         public Property<string> Name => Property<string>(optional: true);

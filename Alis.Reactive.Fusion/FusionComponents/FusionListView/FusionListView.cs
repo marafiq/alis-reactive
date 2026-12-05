@@ -49,7 +49,7 @@ public sealed class FusionListView : FusionComponent
     public void CheckItem<TRow>(Arg<TRow> item) => Method([item]);
 
     /// <summary>Checks the specific list item by passing the unchecked fields as an argument to this method.</summary>
-    public void CheckItem(TypedSource<HTEle> item) => Method([(Arg<HTEle>)item]);
+    public void CheckItem(TypedSource<HTMLElement> item) => Method([(Arg<HTMLElement>)item]);
 
     /// <summary>The cssClass property is used to add a user-preferred class name in the root element of the ListView, using which we can customize the component (both CSS and functionality customization) {% codeBlock src='listview/cssClass/index.md' %}{% endcodeBlock %}.</summary>
     public Property<string> CssClass => Property<string>();
@@ -73,10 +73,10 @@ public sealed class FusionListView : FusionComponent
     public void DisableItem<TRow>(Arg<TRow> item) => Method([item]);
 
     /// <summary>Disables the list items by passing the Id and text fields.</summary>
-    public void DisableItem(TypedSource<HTEle> item) => Method([(Arg<HTEle>)item]);
+    public void DisableItem(TypedSource<HTMLElement> item) => Method([(Arg<HTMLElement>)item]);
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>If enable set to true, the list items are enabled.</summary>
     public Property<bool> Enable => Property<bool>();
@@ -91,7 +91,7 @@ public sealed class FusionListView : FusionComponent
     public void EnableItem<TRow>(Arg<TRow> item) => Method([item]);
 
     /// <summary>Enables the disabled list items by passing the Id and text fields.</summary>
-    public void EnableItem(TypedSource<HTEle> item) => Method([(Arg<HTEle>)item]);
+    public void EnableItem(TypedSource<HTMLElement> item) => Method([(Arg<HTMLElement>)item]);
 
     /// <summary>Enable or disable persisting component's state between page reloads.</summary>
     public Property<bool> EnablePersistence => Property<bool>();
@@ -115,10 +115,10 @@ public sealed class FusionListView : FusionComponent
     public SelectedItem FindItem<TRow>(Arg<TRow> item) => ReturnedObject<SelectedItem>([item]);
 
     /// <summary>Finds out an item details from the current list.</summary>
-    public SelectedItem FindItem(TypedSource<HTEle> item) => ReturnedObject<SelectedItem>([(Arg<HTEle>)item]);
+    public SelectedItem FindItem(TypedSource<HTMLElement> item) => ReturnedObject<SelectedItem>([(Arg<HTMLElement>)item]);
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>The ListView has an option to custom design the group header title with the help of groupTemplate property.</summary>
     public WriteOnly<string> GroupTemplate => WriteOnly<string>();
@@ -148,7 +148,7 @@ public sealed class FusionListView : FusionComponent
     public void HideItem<TRow>(Arg<TRow> item) => Method([item]);
 
     /// <summary>Hides an list item from the ListView.</summary>
-    public void HideItem(TypedSource<HTEle> item) => Method([(Arg<HTEle>)item]);
+    public void HideItem(TypedSource<HTMLElement> item) => Method([(Arg<HTMLElement>)item]);
 
     /// <summary>The htmlAttributes allows additional attributes such as id, class, etc., and accepts n number of attributes in a key-value pair format.</summary>
     public Property<IReadOnlyDictionary<string, string>> HtmlAttributes => Property<IReadOnlyDictionary<string, string>>();
@@ -175,7 +175,7 @@ public sealed class FusionListView : FusionComponent
     public void RemoveItem<TRow>(Arg<TRow> item) => Method([item]);
 
     /// <summary>Removes the list item from the data source based on a passed element like fields: { text: 'Name', tooltip: 'Name', id:'id'}.</summary>
-    public void RemoveItem(TypedSource<HTEle> item) => Method([(Arg<HTEle>)item]);
+    public void RemoveItem(TypedSource<HTMLElement> item) => Method([(Arg<HTMLElement>)item]);
 
     /// <summary>Removes multiple items from the ListView by passing the array of elements or array of field objects.</summary>
     public void RemoveMultipleItems<TRow>(Arg<IReadOnlyList<TRow>> item) => Method([item]);
@@ -199,7 +199,7 @@ public sealed class FusionListView : FusionComponent
     public void SelectItem<TRow>(Arg<TRow> item) => Method([item]);
 
     /// <summary>Selects the list item from the ListView by passing the elements or field object.</summary>
-    public void SelectItem(TypedSource<HTEle> item) => Method([(Arg<HTEle>)item]);
+    public void SelectItem(TypedSource<HTMLElement> item) => Method([(Arg<HTMLElement>)item]);
 
     /// <summary>Selects multiple list items from the ListView.</summary>
     public void SelectMultipleItems<TRow>(Arg<IReadOnlyList<TRow>> item) => Method([item]);
@@ -220,7 +220,7 @@ public sealed class FusionListView : FusionComponent
     public void ShowItem<TRow>(Arg<TRow> item) => Method([item]);
 
     /// <summary>Shows the hide list item from the ListView.</summary>
-    public void ShowItem(TypedSource<HTEle> item) => Method([(Arg<HTEle>)item]);
+    public void ShowItem(TypedSource<HTMLElement> item) => Method([(Arg<HTMLElement>)item]);
 
     /// <summary>The sortOrder is used to sort the data source.</summary>
     public Property<FusionListViewSortOrder> SortOrder => Property<FusionListViewSortOrder>();
@@ -244,7 +244,7 @@ public sealed class FusionListView : FusionComponent
     public void UncheckItem<TRow>(Arg<TRow> item) => Method([item]);
 
     /// <summary>Uncheck the specific list item by passing the checked fields as an argument to this method.</summary>
-    public void UncheckItem(TypedSource<HTEle> item) => Method([(Arg<HTEle>)item]);
+    public void UncheckItem(TypedSource<HTMLElement> item) => Method([(Arg<HTMLElement>)item]);
 
     /// <summary>This method allows for deselecting a list item within the ListView.</summary>
     public void UnselectItem(TypedSource<ElementObject?> item) => Method([(Arg<ElementObject?>)item]);
@@ -253,7 +253,7 @@ public sealed class FusionListView : FusionComponent
     public void UnselectItem<TRow>(Arg<TRow> item) => Method([item]);
 
     /// <summary>This method allows for deselecting a list item within the ListView.</summary>
-    public void UnselectItem(TypedSource<HTEle?> item) => Method([(Arg<HTEle?>)item]);
+    public void UnselectItem(TypedSource<HTMLElement?> item) => Method([(Arg<HTMLElement?>)item]);
 
     /// <summary>This method allows for deselecting a list item within the ListView.</summary>
     public void UnselectItem() => Method();
@@ -268,7 +268,7 @@ public sealed class FusionListView : FusionComponent
     public WriteOnly<string> Width => WriteOnly<string>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+    public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
     /// <summary>Mirrors EJ2's targetElement.</summary>
     public ReadOnly<ElementObject> TargetElementSource => ReadOnly<ElementObject>(name: "targetElement");
@@ -476,9 +476,9 @@ public sealed class FusionListView : FusionComponent
         public Property<string> TextContent => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -600,6 +600,9 @@ public sealed class FusionListView : FusionComponent
 
         /// <summary>It denotes the selected item text.</summary>
         public Property<string> Text => Property<string>();
+
+        /// <summary>It denotes the selected item list element.</summary>
+        public ReadOnly<HTMLElement> ItemSource => ReadOnly<HTMLElement>(name: "item");
     }
 
     /// <summary>What EJ2 passes or holds as ListView.groupTemplate.</summary>
@@ -924,6 +927,9 @@ public sealed class FusionListView : FusionComponent
 
         /// <summary>Specifies that event argument when event raised by other event.</summary>
         public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+
+        /// <summary>It denotes the selected item list element.</summary>
+        public ReadOnly<HTMLElement> ItemSource => ReadOnly<HTMLElement>(name: "item");
     }
 
     /// <summary>What EJ2 passes or holds as ListView.template.</summary>
@@ -957,7 +963,7 @@ public sealed class FusionListView : FusionComponent
         public void DisableItem(TypedSource<FieldsObject> obj) => Method([(Arg<FieldsObject>)obj]);
 
         /// <summary>Mirrors EJ2's disableItem.</summary>
-        public void DisableItem(TypedSource<HTEle> obj) => Method([(Arg<HTEle>)obj]);
+        public void DisableItem(TypedSource<HTMLElement> obj) => Method([(Arg<HTMLElement>)obj]);
 
         /// <summary>Mirrors EJ2's enableItem.</summary>
         public void EnableItem(TypedSource<ElementObject> obj) => Method([(Arg<ElementObject>)obj]);
@@ -966,7 +972,7 @@ public sealed class FusionListView : FusionComponent
         public void EnableItem(TypedSource<FieldsObject> obj) => Method([(Arg<FieldsObject>)obj]);
 
         /// <summary>Mirrors EJ2's enableItem.</summary>
-        public void EnableItem(TypedSource<HTEle> obj) => Method([(Arg<HTEle>)obj]);
+        public void EnableItem(TypedSource<HTMLElement> obj) => Method([(Arg<HTMLElement>)obj]);
 
         /// <summary>Mirrors EJ2's getModuleName.</summary>
         public MethodResult<string> GetModuleName() => Method<string>();
@@ -981,7 +987,7 @@ public sealed class FusionListView : FusionComponent
         public void HideItem(TypedSource<FieldsObject> obj) => Method([(Arg<FieldsObject>)obj]);
 
         /// <summary>Mirrors EJ2's hideItem.</summary>
-        public void HideItem(TypedSource<HTEle> obj) => Method([(Arg<HTEle>)obj]);
+        public void HideItem(TypedSource<HTMLElement> obj) => Method([(Arg<HTMLElement>)obj]);
 
         /// <summary>Mirrors EJ2's listItemHeight.</summary>
         public Property<double> ListItemHeight => Property<double>();
@@ -999,7 +1005,7 @@ public sealed class FusionListView : FusionComponent
         public void RemoveItem(TypedSource<FieldsObject> obj) => Method([(Arg<FieldsObject>)obj]);
 
         /// <summary>Mirrors EJ2's removeItem.</summary>
-        public void RemoveItem(TypedSource<HTEle> obj) => Method([(Arg<HTEle>)obj]);
+        public void RemoveItem(TypedSource<HTMLElement> obj) => Method([(Arg<HTMLElement>)obj]);
 
         /// <summary>Mirrors EJ2's selectItem.</summary>
         public void SelectItem(TypedSource<ElementObject> obj) => Method([(Arg<ElementObject>)obj]);
@@ -1008,31 +1014,31 @@ public sealed class FusionListView : FusionComponent
         public void SelectItem(TypedSource<FieldsObject> obj) => Method([(Arg<FieldsObject>)obj]);
 
         /// <summary>Mirrors EJ2's selectItem.</summary>
-        public void SelectItem(TypedSource<HTEle> obj) => Method([(Arg<HTEle>)obj]);
+        public void SelectItem(TypedSource<HTMLElement> obj) => Method([(Arg<HTMLElement>)obj]);
 
         /// <summary>Mirrors EJ2's setCheckboxLI.</summary>
         public void SetCheckboxLI(TypedSource<ElementObject> li, TypedSource<EventObject?> e) => Method([(Arg<ElementObject>)li, (Arg<EventObject?>)e]);
 
         /// <summary>Mirrors EJ2's setCheckboxLI.</summary>
-        public void SetCheckboxLI(TypedSource<HTEle> li, TypedSource<EventObject?> e) => Method([(Arg<HTEle>)li, (Arg<EventObject?>)e]);
+        public void SetCheckboxLI(TypedSource<HTMLElement> li, TypedSource<EventObject?> e) => Method([(Arg<HTMLElement>)li, (Arg<EventObject?>)e]);
 
         /// <summary>Mirrors EJ2's setCheckboxLI.</summary>
         public void SetCheckboxLI(TypedSource<ElementObject> li) => Method([(Arg<ElementObject>)li]);
 
         /// <summary>Mirrors EJ2's setCheckboxLI.</summary>
-        public void SetCheckboxLI(TypedSource<HTEle> li) => Method([(Arg<HTEle>)li]);
+        public void SetCheckboxLI(TypedSource<HTMLElement> li) => Method([(Arg<HTMLElement>)li]);
 
         /// <summary>Mirrors EJ2's setSelectLI.</summary>
         public void SetSelectLI(TypedSource<ElementObject> li, TypedSource<EventObject?> e) => Method([(Arg<ElementObject>)li, (Arg<EventObject?>)e]);
 
         /// <summary>Mirrors EJ2's setSelectLI.</summary>
-        public void SetSelectLI(TypedSource<HTEle> li, TypedSource<EventObject?> e) => Method([(Arg<HTEle>)li, (Arg<EventObject?>)e]);
+        public void SetSelectLI(TypedSource<HTMLElement> li, TypedSource<EventObject?> e) => Method([(Arg<HTMLElement>)li, (Arg<EventObject?>)e]);
 
         /// <summary>Mirrors EJ2's setSelectLI.</summary>
         public void SetSelectLI(TypedSource<ElementObject> li) => Method([(Arg<ElementObject>)li]);
 
         /// <summary>Mirrors EJ2's setSelectLI.</summary>
-        public void SetSelectLI(TypedSource<HTEle> li) => Method([(Arg<HTEle>)li]);
+        public void SetSelectLI(TypedSource<HTMLElement> li) => Method([(Arg<HTMLElement>)li]);
 
         /// <summary>Mirrors EJ2's showItem.</summary>
         public void ShowItem(TypedSource<ElementObject> obj) => Method([(Arg<ElementObject>)obj]);
@@ -1041,7 +1047,7 @@ public sealed class FusionListView : FusionComponent
         public void ShowItem(TypedSource<FieldsObject> obj) => Method([(Arg<FieldsObject>)obj]);
 
         /// <summary>Mirrors EJ2's showItem.</summary>
-        public void ShowItem(TypedSource<HTEle> obj) => Method([(Arg<HTEle>)obj]);
+        public void ShowItem(TypedSource<HTMLElement> obj) => Method([(Arg<HTMLElement>)obj]);
 
         /// <summary>Mirrors EJ2's uiFirstIndex.</summary>
         public Property<int> UiFirstIndex => Property<int>();
@@ -1054,80 +1060,6 @@ public sealed class FusionListView : FusionComponent
     [Mirrors("lib.dom", "EventTarget")]
     public sealed class EventTarget : JsObject
     {
-    }
-
-    /// <summary>The HTMLElement interface represents any HTML element.</summary>
-    [Mirrors("lib.dom", "HTMLElement")]
-    public sealed class HTMLElement : JsObject
-    {
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
-        public void Blur() => Method();
-
-        /// <summary>The className property of the Element interface gets and sets the value of the class attribute of the specified element.</summary>
-        public Property<string> ClassName => Property<string>();
-
-        /// <summary>The HTMLElement.click() method simulates a mouse click on an element.</summary>
-        public void Click() => Method();
-
-        /// <summary>The clientHeight read-only property of the Element interface is zero for elements with no CSS or inline layout boxes; otherwise, it's the inner height of an element in pixels.</summary>
-        public ReadOnly<double> ClientHeight => ReadOnly<double>();
-
-        /// <summary>The clientWidth read-only property of the Element interface is zero for inline elements and elements with no CSS; otherwise, it's the inner width of an element in pixels.</summary>
-        public ReadOnly<double> ClientWidth => ReadOnly<double>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus).</summary>
-        public void Focus() => Method();
-
-        /// <summary>The getAttribute() method of the Element interface returns the value of a specified attribute on the element.</summary>
-        public MethodResult<string?> GetAttribute(Arg<string> qualifiedName) => Method<string?>([qualifiedName]);
-
-        /// <summary>The Element.hasAttribute() method returns a Boolean value indicating whether the specified element has the specified attribute or not.</summary>
-        public MethodResult<bool> HasAttribute(Arg<string> qualifiedName) => Method<bool>([qualifiedName]);
-
-        /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
-        public Property<string> Id => Property<string>();
-
-        /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
-        public Property<string> InnerText => Property<string>();
-
-        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
-        public ReadOnly<string> NodeName => ReadOnly<string>();
-
-        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
-        public ReadOnly<double> NodeType => ReadOnly<double>();
-
-        /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
-        public ReadOnly<double> OffsetHeight => ReadOnly<double>();
-
-        /// <summary>The offsetLeft read-only property of the HTMLElement interface returns the number of pixels that the upper left corner of the current element is offset to the left within the HTMLElement.offsetParent node.</summary>
-        public ReadOnly<double> OffsetLeft => ReadOnly<double>();
-
-        /// <summary>The offsetTop read-only property of the HTMLElement interface returns the distance from the outer border of the current element (including its margin) to the top padding edge of the offsetParent, the closest positioned ancestor element.</summary>
-        public ReadOnly<double> OffsetTop => ReadOnly<double>();
-
-        /// <summary>The offsetWidth read-only property of the HTMLElement interface returns the layout width of an element as an integer.</summary>
-        public ReadOnly<double> OffsetWidth => ReadOnly<double>();
-
-        /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollHeight => ReadOnly<double>();
-
-        /// <summary>The scrollLeft property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its left edge.</summary>
-        public Property<double> ScrollLeft => Property<double>();
-
-        /// <summary>The scrollTop property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its top edge.</summary>
-        public Property<double> ScrollTop => Property<double>();
-
-        /// <summary>The scrollWidth read-only property of the Element interface is a measurement of the width of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollWidth => ReadOnly<double>();
-
-        /// <summary>The tagName read-only property of the Element interface returns the tag name of the element on which it's called.</summary>
-        public ReadOnly<string> TagName => ReadOnly<string>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
-        public Property<string> TextContent => Property<string>();
-
-        /// <summary>The HTMLElement.title property represents the title of the element: the text usually displayed in a 'tooltip' popup when the mouse is over the node.</summary>
-        public Property<string> Title => Property<string>();
     }
 
     /// <summary>Predicate class is used to generate complex filter criteria.</summary>
@@ -1505,7 +1437,7 @@ public sealed class FusionListView : FusionComponent
         public FieldsMapping Fields => LiveObject<FieldsMapping>();
 
         /// <summary>Mirrors EJ2's item.</summary>
-        public HTEle Item => LiveObject<HTEle>();
+        public HTMLElement Item => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's options.</summary>
         public ListBaseOptions Options => LiveObject<ListBaseOptions>();
@@ -1514,7 +1446,7 @@ public sealed class FusionListView : FusionComponent
         public Property<string> Text => Property<string>();
 
         /// <summary>Mirrors EJ2's item.</summary>
-        public ReadOnly<HTEle> ItemSource => ReadOnly<HTEle>(name: "item");
+        public ReadOnly<HTMLElement> ItemSource => ReadOnly<HTMLElement>(name: "item");
     }
 
     /// <summary>An interface that holds UI selected item.</summary>

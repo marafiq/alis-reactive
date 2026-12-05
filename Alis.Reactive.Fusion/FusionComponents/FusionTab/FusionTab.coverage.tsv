@@ -19,7 +19,7 @@ FusionTab	dragArea	door	Property<string?>
 FusionTab	dragged	door	Event<DragEventArgs>
 FusionTab	dragging	door	Event<DragEventArgs>
 FusionTab	ej2StatePersistenceVersion	skip	EJ2 base plumbing
-FusionTab	element	door	LiveObject<HTEle>
+FusionTab	element	door	LiveObject<HTMLElement>
 FusionTab	enableHtmlSanitizer	door	Property<bool>
 FusionTab	enablePersistence	door	Property<bool>
 FusionTab	enableRtl	door	Property<bool>
@@ -92,36 +92,36 @@ EventObject	target	door	LiveObject<EventTarget>
 EventObject	timeStamp	door	ReadOnly<double>
 EventObject	type	door	ReadOnly<string>
 DragEventArgs	cancel	door	Property<bool>
-DragEventArgs	clonedElement	door	LiveObject<HTEle>
-DragEventArgs	draggedItem	door	LiveObject<HTEle>
-DragEventArgs	droppedItem	door	LiveObject<HTEle>
+DragEventArgs	clonedElement	door	LiveObject<HTMLElement>
+DragEventArgs	draggedItem	door	LiveObject<HTMLElement>
+DragEventArgs	droppedItem	door	LiveObject<HTMLElement>
 DragEventArgs	event	door	LiveObject<MouseEvent>
 DragEventArgs	index	door	Property<int>
 DragEventArgs	name	door	Property<string>
-DragEventArgs	target	door	LiveObject<HTEle>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+DragEventArgs	target	door	LiveObject<HTMLElement>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 TabItemModel	content	door	WriteOnly<string>
 TabItemModel	content as a function	skip	a template the probe never saw called
 TabItemModel	cssClass	door	Property<string>
@@ -135,17 +135,17 @@ TabItemModel	visible	door	Property<bool>
 RemoveEventArgs	cancel	door	Property<bool>
 RemoveEventArgs	name	door	Property<string>
 RemoveEventArgs	removedIndex	door	Property<int>
-RemoveEventArgs	removedItem	door	LiveObject<HTEle>
+RemoveEventArgs	removedItem	door	LiveObject<HTMLElement>
 SelectEventArgs	cancel	door	Property<bool>
 SelectEventArgs	isInteracted	door	Property<bool>
 SelectEventArgs	isSwiped	door	Property<bool>
 SelectEventArgs	name	door	Property<string>
 SelectEventArgs	preventFocus	door	Property<bool>
 SelectEventArgs	previousIndex	door	Property<int>
-SelectEventArgs	previousItem	door	LiveObject<HTEle>
-SelectEventArgs	selectedContent	door	LiveObject<HTEle>
+SelectEventArgs	previousItem	door	LiveObject<HTMLElement>
+SelectEventArgs	selectedContent	door	LiveObject<HTMLElement>
 SelectEventArgs	selectedIndex	door	Property<int>
-SelectEventArgs	selectedItem	door	LiveObject<HTEle>
+SelectEventArgs	selectedItem	door	LiveObject<HTMLElement>
 SelectingEventArgs	cancel	door	Property<bool>
 SelectingEventArgs	event	door	LiveObject<EventObject>
 SelectingEventArgs	isInteracted	door	Property<bool>
@@ -153,13 +153,13 @@ SelectingEventArgs	isSwiped	door	Property<bool>
 SelectingEventArgs	name	door	Property<string>
 SelectingEventArgs	preventFocus	door	Property<bool>
 SelectingEventArgs	previousIndex	door	Property<int>
-SelectingEventArgs	previousItem	door	LiveObject<HTEle>
-SelectingEventArgs	selectedContent	door	LiveObject<HTEle>
+SelectingEventArgs	previousItem	door	LiveObject<HTMLElement>
+SelectingEventArgs	selectedContent	door	LiveObject<HTMLElement>
 SelectingEventArgs	selectedIndex	door	Property<int>
-SelectingEventArgs	selectedItem	door	LiveObject<HTEle>
-SelectingEventArgs	selectingContent	door	LiveObject<HTEle>
+SelectingEventArgs	selectedItem	door	LiveObject<HTMLElement>
+SelectingEventArgs	selectingContent	door	LiveObject<HTMLElement>
 SelectingEventArgs	selectingIndex	door	Property<int>
-SelectingEventArgs	selectingItem	door	LiveObject<HTEle>
+SelectingEventArgs	selectingItem	door	LiveObject<HTMLElement>
 TabActionSettingsModel	duration	door	Property<double>
 TabActionSettingsModel	easing	door	Property<string>
 TabActionSettingsModel	effect	door	Property<FusionTabEffect>
@@ -179,20 +179,20 @@ MouseEvent	type	door	ReadOnly<string>
 HeaderModel	iconCss	door	Property<string>
 HeaderModel	iconPosition	door	Property<string>
 HeaderModel	text	door	Property<string>
-HeaderModel	text	door	LiveObject<HTEle>
-FusionTab	element	door	ReadOnly<HTEle>
-DragEventArgs	clonedElement	door	ReadOnly<HTEle?>
-DragEventArgs	draggedItem	door	ReadOnly<HTEle>
-DragEventArgs	droppedItem	door	ReadOnly<HTEle?>
-DragEventArgs	target	door	ReadOnly<HTEle>
-RemoveEventArgs	removedItem	door	ReadOnly<HTEle>
-SelectEventArgs	previousItem	door	ReadOnly<HTEle>
-SelectEventArgs	selectedContent	door	ReadOnly<HTEle>
-SelectEventArgs	selectedItem	door	ReadOnly<HTEle>
+HeaderModel	text	door	LiveObject<HTMLElement>
+FusionTab	element	door	ReadOnly<HTMLElement>
+DragEventArgs	clonedElement	door	ReadOnly<HTMLElement?>
+DragEventArgs	draggedItem	door	ReadOnly<HTMLElement>
+DragEventArgs	droppedItem	door	ReadOnly<HTMLElement?>
+DragEventArgs	target	door	ReadOnly<HTMLElement>
+RemoveEventArgs	removedItem	door	ReadOnly<HTMLElement>
+SelectEventArgs	previousItem	door	ReadOnly<HTMLElement>
+SelectEventArgs	selectedContent	door	ReadOnly<HTMLElement>
+SelectEventArgs	selectedItem	door	ReadOnly<HTMLElement>
 SelectingEventArgs	event	door	ReadOnly<EventObject?>
-SelectingEventArgs	previousItem	door	ReadOnly<HTEle>
-SelectingEventArgs	selectedContent	door	ReadOnly<HTEle>
-SelectingEventArgs	selectedItem	door	ReadOnly<HTEle>
-SelectingEventArgs	selectingContent	door	ReadOnly<HTEle?>
-SelectingEventArgs	selectingItem	door	ReadOnly<HTEle>
-HeaderModel	text	door	ReadOnly<HTEle?>
+SelectingEventArgs	previousItem	door	ReadOnly<HTMLElement>
+SelectingEventArgs	selectedContent	door	ReadOnly<HTMLElement>
+SelectingEventArgs	selectedItem	door	ReadOnly<HTMLElement>
+SelectingEventArgs	selectingContent	door	ReadOnly<HTMLElement?>
+SelectingEventArgs	selectingItem	door	ReadOnly<HTMLElement>
+HeaderModel	text	door	ReadOnly<HTMLElement?>

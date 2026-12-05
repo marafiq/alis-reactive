@@ -57,7 +57,7 @@ MenuAnimationSettingsModel	duration	door	Property<double>
 MenuAnimationSettingsModel	easing	door	Property<string>
 MenuAnimationSettingsModel	effect	door	Property<FusionContextMenuMenuEffect>
 BeforeOpenCloseMenuEventArgs	cancel	door	Property<bool>
-BeforeOpenCloseMenuEventArgs	element	door	LiveObject<HTEle>
+BeforeOpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
 BeforeOpenCloseMenuEventArgs	event	door	LiveObject<EventObject>
 BeforeOpenCloseMenuEventArgs	isFocused	door	Property<bool>
 BeforeOpenCloseMenuEventArgs	items	door	LiveObjects<MenuItemModel>
@@ -66,7 +66,7 @@ BeforeOpenCloseMenuEventArgs	name	door	Property<string>
 BeforeOpenCloseMenuEventArgs	parentItem	door	LiveObject<MenuItemModel>
 BeforeOpenCloseMenuEventArgs	showSubMenuOn	door	Property<FusionContextMenuMenuOpenType>
 BeforeOpenCloseMenuEventArgs	top	door	Property<double>
-MenuEventArgs	element	door	LiveObject<HTEle>
+MenuEventArgs	element	door	LiveObject<HTMLElement>
 MenuEventArgs	event	door	LiveObject<EventObject>
 MenuEventArgs	item	door	LiveObject<MenuItemModel>
 MenuEventArgs	name	door	Property<string>
@@ -114,29 +114,29 @@ ElementObject	scrollTop	door	Property<double>
 ElementObject	scrollWidth	door	ReadOnly<double>
 ElementObject	tagName	door	ReadOnly<string>
 ElementObject	textContent	door	Property<string>
-HTEle	blur	door	1 overload
-HTEle	className	door	Property<string>
-HTEle	click	door	1 overload
-HTEle	clientHeight	door	ReadOnly<double>
-HTEle	clientWidth	door	ReadOnly<double>
-HTEle	focus	door	1 overload
-HTEle	getAttribute	door	1 overload
-HTEle	hasAttribute	door	1 overload
-HTEle	id	door	Property<string>
-HTEle	innerText	door	Property<string>
-HTEle	nodeName	door	ReadOnly<string>
-HTEle	nodeType	door	ReadOnly<double>
-HTEle	offsetHeight	door	ReadOnly<double>
-HTEle	offsetLeft	door	ReadOnly<double>
-HTEle	offsetTop	door	ReadOnly<double>
-HTEle	offsetWidth	door	ReadOnly<double>
-HTEle	scrollHeight	door	ReadOnly<double>
-HTEle	scrollLeft	door	Property<double>
-HTEle	scrollTop	door	Property<double>
-HTEle	scrollWidth	door	ReadOnly<double>
-HTEle	tagName	door	ReadOnly<string>
-HTEle	textContent	door	Property<string>
-HTEle	title	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
 ItemTemplateArgs	htmlAttributes	skip	the probe saw null
 ItemTemplateArgs	iconCss	skip	the probe saw null
 ItemTemplateArgs	id	door	Property<string>
@@ -151,7 +151,7 @@ MenuItemModel	items	door	LiveObjects<MenuItemModel>
 MenuItemModel	separator	door	Property<bool>
 MenuItemModel	text	door	Property<string>
 MenuItemModel	url	door	Property<string>
-OpenCloseMenuEventArgs	element	door	LiveObject<HTEle>
+OpenCloseMenuEventArgs	element	door	LiveObject<HTMLElement>
 OpenCloseMenuEventArgs	items	skip	the probe saw array
 OpenCloseMenuEventArgs	name	door	Property<string>
 OpenCloseMenuEventArgs	parentItem	door	LiveObject<MenuItemModel>
@@ -159,6 +159,6 @@ EventObject	isTrusted	door	ReadOnly<bool>
 EventObject	preventDefault	door	1 overload
 EventObject	stopPropagation	door	1 overload
 EventObject	type	door	ReadOnly<string>
-BeforeOpenCloseMenuEventArgs	element	door	ReadOnly<HTEle>
-MenuEventArgs	element	door	ReadOnly<HTEle>
-OpenCloseMenuEventArgs	element	door	ReadOnly<HTEle>
+BeforeOpenCloseMenuEventArgs	element	door	ReadOnly<HTMLElement>
+MenuEventArgs	element	door	ReadOnly<HTMLElement>
+OpenCloseMenuEventArgs	element	door	ReadOnly<HTMLElement>

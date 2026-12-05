@@ -26,7 +26,7 @@ public sealed class FusionSidebar : FusionComponent
     public void DataBind() => Method();
 
     /// <summary>Mirrors EJ2's defaultBackdropDiv.</summary>
-    public HTEle DefaultBackdropDiv => LiveObject<HTEle>();
+    public HTMLElement DefaultBackdropDiv => LiveObject<HTMLElement>();
 
     /// <summary>Removes the control from the DOM and detaches all its related event handlers.</summary>
     public void Destroy() => Method();
@@ -41,7 +41,7 @@ public sealed class FusionSidebar : FusionComponent
     public WriteOnly<string> DockSize => WriteOnly<string>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public HTEle Element => LiveObject<HTEle>();
+    public HTMLElement Element => LiveObject<HTMLElement>();
 
     /// <summary>Specifies the docking state of the component.</summary>
     public Property<bool> EnableDock => Property<bool>();
@@ -56,7 +56,7 @@ public sealed class FusionSidebar : FusionComponent
     public Property<bool> EnableRtl => Property<bool>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>Hide the Sidebar component, if it is in an open state.</summary>
     public void Hide(TypedSource<EventObject?> e) => Method([(Arg<EventObject?>)e]);
@@ -95,7 +95,7 @@ public sealed class FusionSidebar : FusionComponent
     public Property<string?> Target => Property<string?>();
 
     /// <summary>Allows to place the sidebar inside the target element.</summary>
-    public HTEle TargetElement => LiveObject<HTEle>(name: "target", nullable: true);
+    public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", nullable: true);
 
     /// <summary>Shows or hides the Sidebar based on the current state.</summary>
     public void Toggle() => Method();
@@ -120,7 +120,7 @@ public sealed class FusionSidebar : FusionComponent
     public sealed class ChangeEventArgs : JsObject
     {
         /// <summary>Defines the element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Returns event name.</summary>
         public Property<string> Name => Property<string>();
@@ -134,7 +134,7 @@ public sealed class FusionSidebar : FusionComponent
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>Defines the element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Defines the original event arguments.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
@@ -152,9 +152,9 @@ public sealed class FusionSidebar : FusionComponent
         public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -310,7 +310,7 @@ public sealed class FusionSidebar : FusionComponent
         public Property<string?> Target => Property<string?>(optional: true);
 
         /// <summary>Allows to place the sidebar inside the target element.</summary>
-        public HTEle TargetElement => LiveObject<HTEle>(name: "target", optional: true, nullable: true);
+        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true, nullable: true);
 
         /// <summary>Specifies the expanding types of the Sidebar.</summary>
         public Property<FusionSidebarSidebarType> Type => Property<FusionSidebarSidebarType>(optional: true);

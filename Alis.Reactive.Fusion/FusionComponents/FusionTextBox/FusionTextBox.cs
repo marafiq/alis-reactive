@@ -76,7 +76,7 @@ public sealed class FusionTextBox : FusionComponent, IInputComponent
     public MethodResult<string> GetPersistData() => Method<string>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>You can add the additional html attributes such as disabled, value etc., to the element.</summary>
     public Property<IReadOnlyDictionary<string, string>> HtmlAttributes => Property<IReadOnlyDictionary<string, string>>();
@@ -141,7 +141,7 @@ public sealed class FusionTextBox : FusionComponent, IInputComponent
     public sealed class FocusOutEventArgs : JsObject
     {
         /// <summary>Returns the TextBox container element.</summary>
-        public HTEle Container => LiveObject<HTEle>(optional: true);
+        public HTMLElement Container => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Returns the event parameters from TextBox.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
@@ -158,7 +158,7 @@ public sealed class FusionTextBox : FusionComponent, IInputComponent
     public sealed class ChangedEventArgs : JsObject
     {
         /// <summary>Returns the TextBox container element.</summary>
-        public HTEle Container => LiveObject<HTEle>(optional: true);
+        public HTMLElement Container => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Returns the event parameters from TextBox.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
@@ -269,7 +269,7 @@ public sealed class FusionTextBox : FusionComponent, IInputComponent
     public sealed class FocusInEventArgs : JsObject
     {
         /// <summary>Returns the TextBox container element.</summary>
-        public HTEle Container => LiveObject<HTEle>(optional: true);
+        public HTMLElement Container => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Returns the event parameters from TextBox.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
@@ -281,86 +281,12 @@ public sealed class FusionTextBox : FusionComponent, IInputComponent
         public Property<string> Name => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
-    {
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
-        public void Blur() => Method();
-
-        /// <summary>The className property of the Element interface gets and sets the value of the class attribute of the specified element.</summary>
-        public Property<string> ClassName => Property<string>();
-
-        /// <summary>The HTMLElement.click() method simulates a mouse click on an element.</summary>
-        public void Click() => Method();
-
-        /// <summary>The clientHeight read-only property of the Element interface is zero for elements with no CSS or inline layout boxes; otherwise, it's the inner height of an element in pixels.</summary>
-        public ReadOnly<double> ClientHeight => ReadOnly<double>();
-
-        /// <summary>The clientWidth read-only property of the Element interface is zero for inline elements and elements with no CSS; otherwise, it's the inner width of an element in pixels.</summary>
-        public ReadOnly<double> ClientWidth => ReadOnly<double>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus).</summary>
-        public void Focus() => Method();
-
-        /// <summary>The getAttribute() method of the Element interface returns the value of a specified attribute on the element.</summary>
-        public MethodResult<string?> GetAttribute(Arg<string> qualifiedName) => Method<string?>([qualifiedName]);
-
-        /// <summary>The Element.hasAttribute() method returns a Boolean value indicating whether the specified element has the specified attribute or not.</summary>
-        public MethodResult<bool> HasAttribute(Arg<string> qualifiedName) => Method<bool>([qualifiedName]);
-
-        /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
-        public Property<string> Id => Property<string>();
-
-        /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
-        public Property<string> InnerText => Property<string>();
-
-        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
-        public ReadOnly<string> NodeName => ReadOnly<string>();
-
-        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
-        public ReadOnly<double> NodeType => ReadOnly<double>();
-
-        /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
-        public ReadOnly<double> OffsetHeight => ReadOnly<double>();
-
-        /// <summary>The offsetLeft read-only property of the HTMLElement interface returns the number of pixels that the upper left corner of the current element is offset to the left within the HTMLElement.offsetParent node.</summary>
-        public ReadOnly<double> OffsetLeft => ReadOnly<double>();
-
-        /// <summary>The offsetTop read-only property of the HTMLElement interface returns the distance from the outer border of the current element (including its margin) to the top padding edge of the offsetParent, the closest positioned ancestor element.</summary>
-        public ReadOnly<double> OffsetTop => ReadOnly<double>();
-
-        /// <summary>The offsetWidth read-only property of the HTMLElement interface returns the layout width of an element as an integer.</summary>
-        public ReadOnly<double> OffsetWidth => ReadOnly<double>();
-
-        /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollHeight => ReadOnly<double>();
-
-        /// <summary>The scrollLeft property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its left edge.</summary>
-        public Property<double> ScrollLeft => Property<double>();
-
-        /// <summary>The scrollTop property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its top edge.</summary>
-        public Property<double> ScrollTop => Property<double>();
-
-        /// <summary>The scrollWidth read-only property of the Element interface is a measurement of the width of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollWidth => ReadOnly<double>();
-
-        /// <summary>The tagName read-only property of the Element interface returns the tag name of the element on which it's called.</summary>
-        public ReadOnly<string> TagName => ReadOnly<string>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
-        public Property<string> TextContent => Property<string>();
-
-        /// <summary>The HTMLElement.title property represents the title of the element: the text usually displayed in a 'tooltip' popup when the mouse is over the node.</summary>
-        public Property<string> Title => Property<string>();
-    }
-
     /// <summary>What EJ2 passes or holds as InputEventArgs.</summary>
     [Mirrors("@syncfusion/ej2-inputs", "InputEventArgs")]
     public sealed class InputEventArgs : JsObject
     {
         /// <summary>Returns the TextBox container element.</summary>
-        public HTEle Container => LiveObject<HTEle>(optional: true);
+        public HTMLElement Container => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Returns the event parameters from TextBox.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);

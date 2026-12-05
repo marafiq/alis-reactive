@@ -76,7 +76,7 @@ public sealed partial class FusionUploader : FusionComponent
     public Property<string?> DropArea => Property<string?>();
 
     /// <summary>Specifies the drop target to handle the drag-and-drop upload.</summary>
-    public HTEle DropAreaElement => LiveObject<HTEle>(name: "dropArea", nullable: true);
+    public HTMLElement DropAreaElement => LiveObject<HTMLElement>(name: "dropArea", nullable: true);
 
     /// <summary>Specifies the drag operation effect to the uploader component.</summary>
     public Property<FusionUploaderDropEffect> DropEffect => Property<FusionUploaderDropEffect>();
@@ -115,7 +115,7 @@ public sealed partial class FusionUploader : FusionComponent
     public MethodResult<string> GetModuleName() => Method<string>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public HTEle GetRootElement() => ReturnedObject<HTEle>();
+    public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
     /// <summary>You can add the additional html attributes such as disabled, value etc., to the element.</summary>
     public Property<IReadOnlyDictionary<string, string>> HtmlAttributes => Property<IReadOnlyDictionary<string, string>>();
@@ -307,19 +307,19 @@ public sealed partial class FusionUploader : FusionComponent
         public Property<string> Browse => Property<string>(optional: true);
 
         /// <summary>Specifies the text or html content to browse button.</summary>
-        public HTEle BrowseElement => LiveObject<HTEle>(name: "browse", optional: true);
+        public HTMLElement BrowseElement => LiveObject<HTMLElement>(name: "browse", optional: true);
 
         /// <summary>Specifies the text or html content to clear button.</summary>
         public Property<string> Clear => Property<string>(optional: true);
 
         /// <summary>Specifies the text or html content to clear button.</summary>
-        public HTEle ClearElement => LiveObject<HTEle>(name: "clear", optional: true);
+        public HTMLElement ClearElement => LiveObject<HTMLElement>(name: "clear", optional: true);
 
         /// <summary>Specifies the text or html content to upload button.</summary>
         public Property<string> Upload => Property<string>(optional: true);
 
         /// <summary>Specifies the text or html content to upload button.</summary>
-        public HTEle UploadElement => LiveObject<HTEle>(name: "upload", optional: true);
+        public HTMLElement UploadElement => LiveObject<HTMLElement>(name: "upload", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as CancelEventArgs.</summary>
@@ -439,9 +439,9 @@ public sealed partial class FusionUploader : FusionComponent
         public Property<string> Name => Property<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -615,7 +615,7 @@ public sealed partial class FusionUploader : FusionComponent
     public sealed class FileListRenderingEventArgs : JsObject
     {
         /// <summary>Return the current file item element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Return the current rendering file item data as File object.</summary>
         public FileInfo FileInfo => LiveObject<FileInfo>();
@@ -661,7 +661,7 @@ public sealed partial class FusionUploader : FusionComponent
         public HTMLInputElement InputValue => LiveObject<HTMLInputElement>(name: "input", optional: true);
 
         /// <summary>Returns the respective file list item.</summary>
-        public HTEle List => LiveObject<HTEle>(optional: true);
+        public HTMLElement List => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Returns the upload file name.</summary>
         public Property<string> Name => Property<string>();
@@ -839,7 +839,7 @@ public sealed partial class FusionUploader : FusionComponent
     public sealed class RenderingEventArgs : JsObject
     {
         /// <summary>Return the current file item element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Return the current rendering file item data as File object.</summary>
         public FileInfo FileInfo => LiveObject<FileInfo>();

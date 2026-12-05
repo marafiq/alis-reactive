@@ -121,7 +121,7 @@ public sealed class FusionMention<TValue> : FusionComponent
     public Callback<FusionMention.DisplayTemplateArgs, string> DisplayTemplateCallback => Callback<FusionMention.DisplayTemplateArgs, string>(name: "displayTemplate");
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public FusionMention.HTEle Element => LiveObject<FusionMention.HTEle>();
+    public FusionMention.HTMLElement Element => LiveObject<FusionMention.HTMLElement>();
 
     /// <summary>Enable or disable persisting component's state between page reloads.</summary>
     public Property<bool> EnablePersistence => Property<bool>();
@@ -151,7 +151,7 @@ public sealed class FusionMention<TValue> : FusionComponent
     public LiveObjects<FusionMention.ElementObject> GetItems() => ReturnedObjects<FusionMention.ElementObject>();
 
     /// <summary>Returns the route element of the component.</summary>
-    public FusionMention.HTEle GetRootElement() => ReturnedObject<FusionMention.HTEle>();
+    public FusionMention.HTMLElement GetRootElement() => ReturnedObject<FusionMention.HTMLElement>();
 
     /// <summary>Accepts the template design and assigns it to the group headers present in the popup list.</summary>
     public WriteOnly<string> GroupTemplate => WriteOnly<string>();
@@ -247,19 +247,19 @@ public sealed class FusionMention<TValue> : FusionComponent
     public Property<string> Target => Property<string>();
 
     /// <summary>Specifies the target selector where the mention component needs to be displayed.</summary>
-    public FusionMention.HTEle TargetElement => LiveObject<FusionMention.HTEle>(name: "target");
+    public FusionMention.HTMLElement TargetElement => LiveObject<FusionMention.HTMLElement>(name: "target");
 
     /// <summary>specifies the z-index value of the component popup element.</summary>
     public Property<int> ZIndex => Property<int>();
 
     /// <summary>Mirrors EJ2's element.</summary>
-    public ReadOnly<FusionMention.HTEle> ElementSource => ReadOnly<FusionMention.HTEle>(name: "element");
+    public ReadOnly<FusionMention.HTMLElement> ElementSource => ReadOnly<FusionMention.HTMLElement>(name: "element");
 
     /// <summary>Specifies the external query, which can be customized and filtered against the data source.</summary>
     public ReadOnly<FusionMention.QueryObject?> QuerySource => ReadOnly<FusionMention.QueryObject?>(name: "query");
 
     /// <summary>Specifies the target selector where the mention component needs to be displayed.</summary>
-    public ReadOnly<FusionMention.HTEle> TargetElementSource => ReadOnly<FusionMention.HTEle>(name: "target");
+    public ReadOnly<FusionMention.HTMLElement> TargetElementSource => ReadOnly<FusionMention.HTMLElement>(name: "target");
 }
 
 /// <summary>
@@ -327,7 +327,7 @@ public static class FusionMention
         public EventObject E => LiveObject<EventObject>();
 
         /// <summary>Specifies the component root element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>If the event is triggered by interaction, it returns true.</summary>
         public Property<bool> IsInteracted => Property<bool>();
@@ -351,7 +351,7 @@ public static class FusionMention
         public Property<string> Name => Property<string>();
 
         /// <summary>Specifies the component root element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>Returns the selected list item.</summary>
         public ReadOnly<HTMLLIElement> ItemSource => ReadOnly<HTMLLIElement>(name: "item");
@@ -467,9 +467,9 @@ public static class FusionMention
         public ReadOnly<string> PropName => Argument<string>(2);
     }
 
-    /// <summary>What EJ2 passes or holds as HTEle.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "HTEle")]
-    public sealed class HTEle : JsObject
+    /// <summary>The HTMLElement interface represents any HTML element.</summary>
+    [Mirrors("lib.dom", "HTMLElement")]
+    public sealed class HTMLElement : JsObject
     {
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
         public void Blur() => Method();
@@ -1101,7 +1101,7 @@ public static class FusionMention
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
         /// <summary>Appends the control within the given HTML element.</summary>
-        public void AppendTo(TypedSource<HTEle?> selector) => Method([(Arg<HTEle?>)selector]);
+        public void AppendTo(TypedSource<HTMLElement?> selector) => Method([(Arg<HTMLElement?>)selector]);
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo(Arg<string> selector) => Method([selector]);
@@ -1116,7 +1116,7 @@ public static class FusionMention
         public Property<string?> Content => Property<string?>();
 
         /// <summary>Specifies the content of the popup element, it can be string or HTMLElement.</summary>
-        public HTEle ContentElement => LiveObject<HTEle>(name: "content", nullable: true);
+        public HTMLElement ContentElement => LiveObject<HTMLElement>(name: "content", nullable: true);
 
         /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
         public void DataBind() => Method();
@@ -1128,7 +1128,7 @@ public static class FusionMention
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public HTEle Element => LiveObject<HTEle>();
+        public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Enable or disable persisting component's state between page reloads.</summary>
         public Property<bool> EnablePersistence => Property<bool>();
@@ -1137,10 +1137,10 @@ public static class FusionMention
         public Property<bool> EnableRtl => Property<bool>();
 
         /// <summary>Returns the route element of the component.</summary>
-        public HTEle GetRootElement() => ReturnedObject<HTEle>();
+        public HTMLElement GetRootElement() => ReturnedObject<HTMLElement>();
 
         /// <summary>Gets scrollable parent elements for the given element.</summary>
-        public LiveObjects<HTEle> GetScrollableParent(TypedSource<HTEle> element) => ReturnedObjects<HTEle>([(Arg<HTEle>)element]);
+        public LiveObjects<HTMLElement> GetScrollableParent(TypedSource<HTMLElement> element) => ReturnedObjects<HTMLElement>([(Arg<HTMLElement>)element]);
 
         /// <summary>Specifies the height of the popup element.</summary>
         public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height");
@@ -1191,10 +1191,10 @@ public static class FusionMention
         public void Refresh() => Method();
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
-        public void RefreshPosition(TypedSource<HTEle?> target, Arg<bool> collision) => Method([(Arg<HTEle?>)target, collision]);
+        public void RefreshPosition(TypedSource<HTMLElement?> target, Arg<bool> collision) => Method([(Arg<HTMLElement?>)target, collision]);
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
-        public void RefreshPosition(TypedSource<HTEle?> target) => Method([(Arg<HTEle?>)target]);
+        public void RefreshPosition(TypedSource<HTMLElement?> target) => Method([(Arg<HTMLElement?>)target]);
 
         /// <summary>Based on the relative element and offset values, Popup element position will refreshed.</summary>
         public void RefreshPosition() => Method();
@@ -1203,7 +1203,7 @@ public static class FusionMention
         public Property<string> RelateTo => Property<string>();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public HTEle RelateToElement => LiveObject<HTEle>(name: "relateTo");
+        public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: "relateTo");
 
         /// <summary>To resolve if any collision occurs.</summary>
         public void ResolveCollision() => Method();
@@ -1212,7 +1212,7 @@ public static class FusionMention
         public void ServerDataBind() => Method();
 
         /// <summary>Shows the popup element from screen.</summary>
-        public void Show(TypedSource<AnimationModel?> animationOptions, TypedSource<HTEle?> relativeElement) => Method([(Arg<AnimationModel?>)animationOptions, (Arg<HTEle?>)relativeElement]);
+        public void Show(TypedSource<AnimationModel?> animationOptions, TypedSource<HTMLElement?> relativeElement) => Method([(Arg<AnimationModel?>)animationOptions, (Arg<HTMLElement?>)relativeElement]);
 
         /// <summary>Shows the popup element from screen.</summary>
         public void Show(TypedSource<AnimationModel?> animationOptions) => Method([(Arg<AnimationModel?>)animationOptions]);
@@ -1230,7 +1230,7 @@ public static class FusionMention
         public void UnwireScrollEvents() => Method();
 
         /// <summary>Specifies the collision detectable container element of the component.</summary>
-        public HTEle ViewPortElement => LiveObject<HTEle>(nullable: true);
+        public HTMLElement ViewPortElement => LiveObject<HTMLElement>(nullable: true);
 
         /// <summary>Specifies the height of the popup element.</summary>
         public WriteOnly<double> WidthNumber => WriteOnly<double>(name: "width");
@@ -1245,22 +1245,22 @@ public static class FusionMention
         public Property<int> ZIndex => Property<int>();
 
         /// <summary>Specifies the content of the popup element, it can be string or HTMLElement.</summary>
-        public ReadOnly<HTEle?> ContentElementSource => ReadOnly<HTEle?>(name: "content");
+        public ReadOnly<HTMLElement?> ContentElementSource => ReadOnly<HTMLElement?>(name: "content");
 
         /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTEle> ElementSource => ReadOnly<HTEle>(name: "element");
+        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
 
         /// <summary>specifies the animation that should happen when popup closes.</summary>
         public ReadOnly<AnimationModel> HideAnimationSource => ReadOnly<AnimationModel>(name: "hideAnimation");
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public ReadOnly<HTEle> RelateToElementSource => ReadOnly<HTEle>(name: "relateTo");
+        public ReadOnly<HTMLElement> RelateToElementSource => ReadOnly<HTMLElement>(name: "relateTo");
 
         /// <summary>specifies the animation that should happen when popup open.</summary>
         public ReadOnly<AnimationModel> ShowAnimationSource => ReadOnly<AnimationModel>(name: "showAnimation");
 
         /// <summary>Specifies the collision detectable container element of the component.</summary>
-        public ReadOnly<HTEle?> ViewPortElementSource => ReadOnly<HTEle?>(name: "viewPortElement");
+        public ReadOnly<HTMLElement?> ViewPortElementSource => ReadOnly<HTMLElement?>(name: "viewPortElement");
     }
 
     /// <summary>The Event interface represents an event which takes place on an EventTarget.</summary>
@@ -1647,7 +1647,7 @@ public static class FusionMention
         public Property<double> Duration => Property<double>(optional: true);
 
         /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTEle Element => LiveObject<HTEle>(optional: true);
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
 
         /// <summary>Triggers when animation is completed.</summary>
         public Event<AnimationOptions> End => Event<AnimationOptions>();
@@ -1668,7 +1668,7 @@ public static class FusionMention
         public Property<string> TimingFunction => Property<string>(optional: true);
 
         /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTEle?> ElementSource => ReadOnly<HTEle?>(name: "element", optional: true);
+        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
     }
 
     /// <summary>Provides information about a CollisionAxis.</summary>
