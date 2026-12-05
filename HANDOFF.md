@@ -1,35 +1,35 @@
 # Handoff
 
-Written at `date`: Sat Dec  5 13:32:44 EST 2026
+Written at `date`: Sat Dec  5 14:49:44 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 58, each in the notes block below
-unit: ready (7): Fix2NoAliasTypes, Fix3JsonAndLiveForms, Fix4NumberText, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
-unit: building (4): Fix11BranchOrderings, Fix13EightSmallDefects, MoveInOwners, FusionSwitchLunaExperiment
-unit: returned (7): EChecksScripts, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
+unit: building (4): Fix11BranchOrderings, Fix8MovedComponents, MoveInOwners, FusionSwitchLunaExperiment
+unit: ready (6): Fix3JsonAndLiveForms, Fix4NumberText, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
+unit: returned (8): EChecksScripts, Fix13EightSmallDefects, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: unbriefed (23): SlicesViews, SlicesInputs, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
 unit: briefed (1): EChecksScripts
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-unit: landed: 153
-lane: pushed at 8548e1307 on feature/rewrite: equal to the remote
+unit: landed: 154
+lane: pushed at d3bb6b5e2 on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at 8548e1307
+ci: unread at d3bb6b5e2
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: 8548e1307 Land a regenerated Fusion slice's record and coverage on the Fusion path, held to its record by the slices test
-- Full check: spec check at 8548e1307: 40 of 40 checks pass
-- .work/last-run.txt: 20261205-131342-49028 8548e1307
+- HEAD: d3bb6b5e2 Name no Fusion type after an alias that hides a declaration or is file-local, so no slice mirrors HTEle or obj
+- Full check: spec check at d3bb6b5e2: 40 of 40 checks pass
+- .work/last-run.txt: 20261205-143227-86483 d3bb6b5e2
 
 ## Landed since the commit before the last spec: STATE commit
-8548e1307 Land a regenerated Fusion slice's record and coverage on the Fusion path, held to its record by the slices test
-1b57f1e9e spec: STATE and handoff at 532c7bf1b
+d3bb6b5e2 Name no Fusion type after an alias that hides a declaration or is file-local, so no slice mirrors HTEle or obj
+dfdd8b0f5 spec: STATE and handoff at 8548e1307
 
 ## Open
 open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
