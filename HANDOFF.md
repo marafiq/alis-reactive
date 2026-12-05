@@ -1,36 +1,35 @@
 # Handoff
 
-Written at `date`: Sat Dec  5 12:45:22 EST 2026
+Written at `date`: Sat Dec  5 13:32:44 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 58, each in the notes block below
-unit: returned (8): Fix2NoAliasTypes, EChecksScripts, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
+unit: ready (7): Fix2NoAliasTypes, Fix3JsonAndLiveForms, Fix4NumberText, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 unit: building (4): Fix11BranchOrderings, Fix13EightSmallDefects, MoveInOwners, FusionSwitchLunaExperiment
-unit: ready (7): Fix3JsonAndLiveForms, Fix4NumberText, Fix12FusionLandingPath, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
+unit: returned (7): EChecksScripts, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: unbriefed (23): SlicesViews, SlicesInputs, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
 unit: briefed (1): EChecksScripts
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-unit: landed: 152
-lane: pushed at 532c7bf1b on feature/rewrite: equal to the remote
+unit: landed: 153
+lane: pushed at 8548e1307 on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at 532c7bf1b
+ci: unread at 8548e1307
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: 532c7bf1b Destroy every Fusion component a slot's content holds or built at alis:unmount, by one handler in the Fusion bundle
-- Full check: spec check at 532c7bf1b: 40 of 40 checks pass
-- .work/last-run.txt: 20261205-121742-8729 532c7bf1b
+- HEAD: 8548e1307 Land a regenerated Fusion slice's record and coverage on the Fusion path, held to its record by the slices test
+- Full check: spec check at 8548e1307: 40 of 40 checks pass
+- .work/last-run.txt: 20261205-131342-49028 8548e1307
 
 ## Landed since the commit before the last spec: STATE commit
-532c7bf1b Destroy every Fusion component a slot's content holds or built at alis:unmount, by one handler in the Fusion bundle
-994fdb4d6 Start a Native text box over an instant, and a hidden field or text area over a date, in the text their read takes
-9003ff468 spec: STATE and handoff at 7606e5ce2
+8548e1307 Land a regenerated Fusion slice's record and coverage on the Fusion path, held to its record by the slices test
+1b57f1e9e spec: STATE and handoff at 532c7bf1b
 
 ## Open
 open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
