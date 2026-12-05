@@ -79,7 +79,7 @@ how a unit collects those lines.
 | What is built, and where each piece lives | 1.1 and section 2 |
 | The order it is built in, and when a unit is done | section 4 |
 | What proves a piece of work, by what command | 1.2 |
-| What is open now | `scripts/open.py`, `spec/gaps.md` and `HANDOFF.md` |
+| What is open now | `scripts/open.py`, `spec/gaps.md`, `spec/HIGHEST-PRIORITY.md` and `HANDOFF.md` |
 | How a unit lands and is pushed | `scripts/land-unit.sh`, `scripts/full-check.sh`, `scripts/push.sh` |
 | What governs what; each forbidden practice and the tool that refuses it; how a unit is worked; how confidence is determined; when a handoff is written and a session starts, how to begin and how to reorient; where a correction goes | root CLAUDE.md |
 | How work is handed to an agent or Codex, and how it is read and landed | `.claude/skills/delegate/SKILL.md` |
@@ -200,8 +200,8 @@ tests/
                                               accepted files; RefusedCaseAttribute and AcceptedCaseAttribute are
                                               its two case marks, and WrittenFolder holds the files a case writes
 spec/                                         the design source: BRIEF.md, REWRITE.md (this file), CLAUDE.md, decisions.md,
-                                              NOTES.md, MISTAKES.md, gaps.md, STATE.json, history.tsv, Core/, Fluent/, api/, inventory/,
-                                              plants/, probes/, Reference/, tools/, one folder per module
+                                              NOTES.md, MISTAKES.md, gaps.md, HIGHEST-PRIORITY.md, STATE.json, history.tsv, Core/, Fluent/, api/,
+                                              inventory/, plants/, probes/, Reference/, tools/, one folder per module
 ```
 
 Beside the tree the repository keeps `.claude/settings.json`, `.claude/decisions.md`, `.claude/hooks/protect-generated.mjs`, `.claude/hooks/refuse-known-traps.mjs`,
