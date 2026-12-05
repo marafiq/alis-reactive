@@ -1,35 +1,35 @@
 # Handoff
 
-Written at `date`: Sat Dec  5 04:12:05 EST 2026
+Written at `date`: Sat Dec  5 05:40:30 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 58, each in the notes block below
-unit: landed (143): PruneAgentsSkills, OnboardIR, PruneDecisions, PruneProjectTexts, PruneRules, DataManagerLeaves, BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DecisionsByModule, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FilesUnderLimits, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NoClosedSet, NpmAudit, OnboardBatch1, OnboardBatch2, OnboardBatch3, OnboardBatch4, OnboardBatch5, OnboardingDecisions, OnboardSlices, OnboardingForms, OnboardingJudge, OnboardMethodNulls, OnboardOwners, OnboardProbe, OnboardingRaise, OnboardTool, OnboardingTools, EventTrusted, OnboardUnion, OnboardUploader, OneDoor, Operators, PathsLastLine, QueueReach, RefreshOverlapHeld, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GapsFile, GridBedsRule, GridRulesInTheBrowser, GridScreenModules, FusionGridSmartPaste, GridSupported, MarkdownPush, OnboardFromFreshCheckout, SmartPasteMvc5Out, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SkillChildModel, SkillModelInstance, SkillLicenseNotice, SkillStable, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
+unit: landed (144): PruneAgentsSkills, OnboardIR, PruneDecisions, PruneProjectTexts, CloseFalseGreens, PruneRules, DataManagerLeaves, BodilessCheck, CheckoutTrap, SpecCiCold, MacTlc, ContainerOnly, CoreLeads, NarrowedPlan, CoreStatus, DecisionsByModule, DefinitionOfDone, DesignCounts, DesignedAsks, DesignerClaims, EmptyTextItem, FormDataBoundaryNet48, FilesUnderLimits, FlagsAttribute, FormDataBoundary, MultipartFileList, NativeDateValue, FreshAppSlice, FusionAudit, FusionComboBoxFollowThrough, FusionOnboardingNotes, FusionComboBoxPayload, G13Forms, InputForm, InputSent, InputSentForms, JsonNoContent, ListFromSources, ListPosition, MarkdownLand, MistakesAsRules, MistakesCarried, MistakesShort, MoveInDoorMap, MoveInAvailability, MoveInContacts, MoveInCoordinators, MoveInDefaults, MoveInDepositDiet, MoveInDiscard, MoveInDocuments, MoveInDraftAdmission, MoveInMedicationsPharmacy, MoveInNavigationReadiness, MoveInOwners, MoveInPayerPricing, MoveInReception, MoveInReviewAcceptance, MoveInSessionScope, Mvc5JsonNames, Mvc5Razor, Mvc5Roster, Mvc5ViewsCompiled, Net48BrowserHost, Net48TwinFollowThrough, NoClosedSet, NpmAudit, OnboardBatch1, OnboardBatch2, OnboardBatch3, OnboardBatch4, OnboardBatch5, OnboardingDecisions, OnboardSlices, OnboardingForms, OnboardingJudge, OnboardMethodNulls, OnboardOwners, OnboardProbe, OnboardingRaise, OnboardTool, OnboardingTools, EventTrusted, OnboardUnion, OnboardUploader, OneDoor, Operators, PathsLastLine, QueueReach, RefreshOverlapHeld, RetirePicomatchException, FusionCareInputs, FusionCheckBoxWave, FusionDateTimePickerCare, FusionEditorsWave, FusionFullOnboardingHandoff, FusionGridDownloadEvidence, FusionInputsWave, FusionComponentLanding, FusionLeanRating, FusionMaskedTextBoxCare, FusionNumericStep, FusionOnboardingConfidence, FusionOnboardingPilotFollowup, FusionRadioButtonWave, FusionScopedPush, FusionBreadcrumb, FusionConfirm, FusionMenu, FusionSidebar, FusionToast, FusionToolbar, FusionSmartPasteButton, FusionSwitchContinuation, FusionSwitchFull, FusionTextAreaCare, FusionTextBoxWave, GapsFile, GridBedsRule, GridRulesInTheBrowser, GridScreenModules, FusionGridSmartPaste, GridSupported, MarkdownPush, OnboardFromFreshCheckout, SmartPasteMvc5Out, SmartPasteSupported, RowContainers, Section4Close, SentPosition, SkillChildModel, SkillModelInstance, SkillLicenseNotice, SkillStable, SplitValue, StateSpecUnits, TextBodyCheck, UnitsClosed, UnitsReread, ValidationForms, WorldRecords, WriterMove, X37Net48, ZshModifier
+unit: building (3): EChecksScripts, MoveInOwners, FusionSwitchLunaExperiment
 unit: unbriefed (23): SlicesViews, SlicesInputs, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
-unit: briefed (2): EChecksScripts, EChecksScripts
 unit: returned (6): FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
-unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
+unit: briefed (1): EChecksScripts
 unit: ready (4): FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-lane: pushed at 3fdf64571 on feature/rewrite: equal to the remote
+lane: pushed at 596e0d3e0 on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at 3fdf64571
+ci: unread at 596e0d3e0
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: 3fdf64571 Prune the decisions files of entries their sources hold, by the owner's yes of 2026-12-05
-- Full check: spec check at 3fdf64571: 40 of 40 checks pass
-- .work/last-run.txt: 20261205-025417-74958 9525c8c5b
+- HEAD: 596e0d3e0 Close four false greens: a failing browser run, a failing gate, failing probes and an unrun Markdown reader each stop the landing or the step
+- Full check: spec check at 596e0d3e0: 40 of 40 checks pass
+- .work/last-run.txt: 20261205-052503-46190 596e0d3e0
 
 ## Landed since the commit before the last spec: STATE commit
-3fdf64571 Prune the decisions files of entries their sources hold, by the owner's yes of 2026-12-05
-36e0d1817 spec: STATE and handoff at f4a168f66
+596e0d3e0 Close four false greens: a failing browser run, a failing gate, failing probes and an unrun Markdown reader each stop the landing or the step
+a0dd124ae spec: STATE and handoff at 3fdf64571
 
 ## Open
 open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented

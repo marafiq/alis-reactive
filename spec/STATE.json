@@ -1686,7 +1686,7 @@
         "unaccepted": 0,
         "unrefused": 0
       },
-      "detail": "276 refused plants caught and 89 accepted plants kept green; 39 of 39 checks proven both ways",
+      "detail": "276 refused plants caught and 89 accepted plants kept green; 39 of 39 checks proven both ways; check.py and its plants unchanged since that run",
       "digest": "d154b01a7b7ad65b5a13a734819adbccbabd57592c8087c966d25d2d78e091ca",
       "pass": true
     },
@@ -4755,7 +4755,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "3fdf645713690299a80a757e42f4a22be56e7d3d",
+  "read_at_head": "596e0d3e0fadb0c820441eb8604331ac1f8a888e",
   "step": {
     "failing": [],
     "name": "End of session",
