@@ -11,7 +11,8 @@ namespace Alis.Reactive.TriggersAndPipelines;
 /// </summary>
 /// <remarks>
 /// Declare it as a static member: <c>public static readonly AppEvent Opened = AppEvent.Declare();</c>. Its name in
-/// the browser is the declaring member's name in camel case, or the <c>name:</c> it gives.
+/// the browser is the declaring member's name in camel case, or the <c>name:</c> it gives. The name <c>ready</c> is
+/// refused, since the page's on load is heard by it.
 /// </remarks>
 public sealed class AppEvent
 {
@@ -43,12 +44,17 @@ public sealed class AppEvent
     {
         if (name is not null) return Given(name);
         if (string.IsNullOrWhiteSpace(declaredBy)) throw new ArgumentException(DeclareItAsAMember, nameof(declaredBy));
-        return JsonNamingPolicy.CamelCase.ConvertName(declaredBy);
+        return NotTheOnLoad(JsonNamingPolicy.CamelCase.ConvertName(declaredBy), nameof(declaredBy));
     }
 
     private const string DeclareItAsAMember = "Declare an event as a member of a class, for example public static readonly AppEvent Saved = AppEvent.Declare();";
 
-    private static string Given(string name) => string.IsNullOrWhiteSpace(name) ? throw new ArgumentException("An event needs a name.", nameof(name)) : name;
+    private const string NamedAsTheOnLoad =
+        "An app event named ready is heard as the page's on load: its handlers would run when the page starts, and no dispatch of it would reach them; give the event another name, as AppEvent.Declare(name: \"roundReady\").";
+
+    private static string Given(string name) => string.IsNullOrWhiteSpace(name) ? throw new ArgumentException("An event needs a name.", nameof(name)) : NotTheOnLoad(name, nameof(name));
+
+    private static string NotTheOnLoad(string name, string parameter) => name == DocumentPlugin.Ready ? throw new ArgumentException(NamedAsTheOnLoad, parameter) : name;
 }
 
 /// <summary>

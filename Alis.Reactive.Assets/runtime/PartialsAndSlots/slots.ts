@@ -35,8 +35,8 @@ export interface SlotPage<Element extends Placed, Content> {
 }
 
 export interface Slot {
-  load(html: unknown): void;
-  unload(): void;
+  load(html: unknown): Promise<boolean>;
+  unload(): Promise<boolean>;
 }
 
 interface Loaded {
@@ -57,12 +57,8 @@ export class Slots<Element extends Placed, Content> {
 
   of(key: string): Slot {
     return {
-      load: (html) => {
-        this.#loads(key, html);
-      },
-      unload: () => {
-        this.#unloads(key);
-      },
+      load: (html) => this.#loads(key, html),
+      unload: () => this.#unloads(key),
     };
   }
 
@@ -70,12 +66,12 @@ export class Slots<Element extends Placed, Content> {
     return ownerAround(placed, named, this.#announcesUnmount);
   }
 
-  #loads(key: string, html: unknown): void {
+  #loads(key: string, html: unknown): Promise<boolean> {
     const container = this.#containerOf(key);
     if (typeof html !== "string") throw new Stop("The slot '" + key + "' was handed no HTML to load.");
     const content = this.#page.parsed(html);
     const loaded = this.#plansOf(key, content);
-    this.#releases(key, container, () => {
+    return this.#releases(key, container, () => {
       this.#page.replaces(container, content);
       this.#page.runsScripts(container);
       slotOwner(container, this.#announcesUnmount);
@@ -86,9 +82,9 @@ export class Slots<Element extends Placed, Content> {
     });
   }
 
-  #unloads(key: string): void {
+  #unloads(key: string): Promise<boolean> {
     const container = this.#containerOf(key);
-    this.#releases(key, container, () => {
+    return this.#releases(key, container, () => {
       this.#page.empties(container);
     });
   }
@@ -112,34 +108,45 @@ export class Slots<Element extends Placed, Content> {
     });
   }
 
-  #releases(key: string, container: Element, fills: () => void): void {
+  #releases(key: string, container: Element, fills: () => void): Promise<boolean> {
     const endedAtTheCut: Thrown[] = [];
+    let settles: (placed: boolean) => void = placesNothing;
+    const placed = new Promise<boolean>((settled) => {
+      settles = settled;
+    });
     const waits = this.#page.cuts(ownersEndedBy(container), () => {
-      this.#releasesAfterTheWait(key, container, endedAtTheCut, fills);
+      settles(this.#releasesAfterTheWait(key, container, endedAtTheCut, fills));
     });
     if (waits) {
       endedAtTheCut.push(...endRunsWith(container));
-      return;
+      return placed;
     }
     const thrown = this.#released(container);
     fills();
+    settles(true);
     if (thrown.length > 0) throw new Stop(releasedPast(key, thrown));
+    return placed;
   }
 
-  #releasesAfterTheWait(key: string, container: Element, endedAtTheCut: readonly Thrown[], fills: () => void): void {
+  #releasesAfterTheWait(key: string, container: Element, endedAtTheCut: readonly Thrown[], fills: () => void): boolean {
     if (this.#page.elementById(key) !== container) {
       this.#page.logs(noElement(key));
-      return;
+      return false;
     }
     const thrown = [...endedAtTheCut, ...this.#released(container)];
     fills();
     if (thrown.length > 0) this.#page.logs(releasedPast(key, thrown));
+    return true;
   }
 
   #released(container: Element): Thrown[] {
     slotOwner(container, this.#announcesUnmount);
     return releaseSlot(container);
   }
+}
+
+function placesNothing(): void {
+  return undefined;
 }
 
 function noElement(key: string): string {

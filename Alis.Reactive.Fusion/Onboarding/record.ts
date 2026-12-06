@@ -18,6 +18,7 @@ export interface Watched {
 }
 
 export interface RecordInput {
+  readonly ej2: string;
   readonly root: { readonly module: string; readonly name: string };
   readonly watched: readonly Watched[];
   readonly seen: readonly Call[];
@@ -56,7 +57,7 @@ export interface ProbeRecord {
   readonly answersNull: Set<string>;
 }
 
-const opening = "probe\t1";
+const opening = "probe\t1\t";
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 const digits = "0123456789";
 
@@ -98,7 +99,7 @@ export function nestedMirror(root: string, parent: string, key: string): string 
 }
 
 export function recordRows(input: RecordInput): readonly string[] {
-  const rows = [opening];
+  const rows = [opening + input.ej2];
   const types = new Set<string>();
   const memberRows = (module: string, mirror: string, calls: readonly Described[], synthetic: boolean): void => {
     if (synthetic && !types.has(module + "|" + mirror)) {
@@ -152,11 +153,13 @@ export function emptyRecord(): ProbeRecord {
   return { types: new Set(), plain: new Set(), chains: new Map(), members: new Map(), unraised: new Set(), arguments: new Map(), takesNull: new Set(), fluent: new Set(), threw: new Set(), answersNull: new Set() };
 }
 
-export function readRecord(text: string): ProbeRecord {
+export function readRecord(text: string, pinned: string): ProbeRecord {
   const record = emptyRecord();
-  const lines = text.split("\n");
-  if (lines[0] !== opening) throw new Error("a probe file opens with the line probe\\t1");
-  for (const line of lines.slice(1)) {
+  const [head = "", ...lines] = text.split("\n");
+  if (!head.startsWith(opening)) throw new Error("a probe file opens with the line probe\\t1\\t followed by the EJ2 version it was probed under");
+  const version = head.slice(opening.length);
+  if (version !== pinned) throw new Error("its record was probed under EJ2 " + version + " and EJ2 is pinned at " + pinned + "; run its slice script to probe it");
+  for (const line of lines) {
     const [kind = "", first = "", second = "", third = "", fourth = "", fifth = "", sixth = "", seventh = "", eighth = ""] = line.split("\t");
     if (kind === "type") record.types.add(first + "|" + second);
     if (kind === "plain") record.plain.add(first + "|" + second);

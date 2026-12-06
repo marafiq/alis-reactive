@@ -9,4 +9,5 @@ public static partial class CareEndpoints
     public const string WardCensus = "/care/round/wards/{Ward}/census";
     public const string OrderCheckOrders = "/care/round/order-check/orders";
     public const string DoseIntakeSaves = "/care/round/dose-intake/saves";
+    public const string RoundCardHtml = "/care/round/card/html";
 }

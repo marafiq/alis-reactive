@@ -18,7 +18,9 @@ scripts/onboard-fresh.sh
 
 The first onboards one slice, the second every slice, and the third generates every slice from the records committed,
 without the probe. A new Syncfusion version is pinned by `scripts/pin-syncfusion.mjs` and taken by `onboard-all.ts`:
-every slice regenerates and the app moves to its doors, with no previous version kept (the owner, 2026-12-02).
+every slice regenerates and the app moves to its doors, with no previous version kept (the owner, 2026-12-02). A
+record opens with the EJ2 version its probe loaded, and a run refuses a record of any version but the pinned one,
+naming both, so the third refuses every record a pin move leaves until the second probes again.
 
 The fourth command is the tool's proof: in a fresh checkout it runs `onboard-all.ts` twice and ends on its last line
 only when both print 51 of 51 and neither changes a file.
@@ -80,8 +82,9 @@ the tool's invariants, never by a page test of its own (the owner, 2026-12-02).
 On the Fusion path of `scripts/land.sh`, with ALIS_FUSION_TESTS set to the component and the fixtures of the pages that
 use it. The path takes the slice's regenerated files: the component folder's C#, its `FusionRating.coverage.tsv` and
 `FusionRating.probe.tsv`, and the PublicAPI files. Its gate holds each slice to what its record generates, by
-`Alis.Reactive.Fusion/Onboarding/slices.test.ts`, then builds both hosts and runs those fixtures. A slice script or a
-file of the tool takes the full path, whose gate onboards every slice in a fresh checkout.
+`Alis.Reactive.Fusion/Onboarding/slices.test.ts`, then builds both hosts and runs those fixtures. A slice script, a
+file of the tool or a file of the Syncfusion pin takes the full path, whose gate onboards every slice in a fresh
+checkout.
 
 ## What about a plugin or an app object?
 

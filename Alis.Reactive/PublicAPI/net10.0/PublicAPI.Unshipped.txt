@@ -596,8 +596,6 @@ Alis.Reactive.TriggersAndPipelines.WholeBodyParts<TRequest>.Query<TValue>(System
 Alis.Reactive.TriggersAndPipelines.WholeBodyParts<TRequest>.Query<TValue>(System.Linq.Expressions.Expression<System.Func<TRequest, TValue?>!>! member, Alis.Reactive.ValuesAndSources.ITypedSource<TValue>! value) -> Alis.Reactive.TriggersAndPipelines.WholeBodyParts<TRequest>!
 Alis.Reactive.TriggersAndPipelines.WholeBodyParts<TRequest>.When(Alis.Reactive.ValuesAndSources.TypedSource<bool>! condition) -> Alis.Reactive.TriggersAndPipelines.PartsGuard<Alis.Reactive.TriggersAndPipelines.WholeBodyParts<TRequest>!>!
 Alis.Reactive.Validation.CascadeMode
-Alis.Reactive.Validation.CascadeMode.Continue = 0 -> Alis.Reactive.Validation.CascadeMode
-Alis.Reactive.Validation.CascadeMode.Stop = 1 -> Alis.Reactive.Validation.CascadeMode
 Alis.Reactive.Validation.CustomContext<T>
 Alis.Reactive.Validation.CustomContext<T>.AddFailure(string! message) -> void
 Alis.Reactive.Validation.CustomContext<T>.AddFailure<TMember>(System.Linq.Expressions.Expression<System.Func<T, TMember>!>! member, string! message) -> void
@@ -606,7 +604,7 @@ Alis.Reactive.Validation.EndpointChecks
 Alis.Reactive.Validation.IConditionBuilder
 Alis.Reactive.Validation.IConditionBuilder.Otherwise(System.Action! rules) -> void
 Alis.Reactive.Validation.IRuleBuilder<T, TProperty>
-Alis.Reactive.Validation.IRuleBuilder<T, TProperty>.Cascade(Alis.Reactive.Validation.CascadeMode mode) -> Alis.Reactive.Validation.IRuleBuilder<T, TProperty>!
+Alis.Reactive.Validation.IRuleBuilder<T, TProperty>.Cascade(Alis.Reactive.Validation.CascadeMode! mode) -> Alis.Reactive.Validation.IRuleBuilder<T, TProperty>!
 Alis.Reactive.Validation.IRuleBuilder<T, TProperty>.SetValidator(Alis.Reactive.Validation.IValidator<TProperty>! validator) -> Alis.Reactive.Validation.IRuleBuilderOptions<T, TProperty>!
 Alis.Reactive.Validation.IRuleBuilderOptions<T, TProperty>
 Alis.Reactive.Validation.IRuleBuilderOptions<T, TProperty>.DependentRules(System.Action! rules) -> Alis.Reactive.Validation.IRuleBuilderOptions<T, TProperty>!
@@ -633,7 +631,7 @@ Alis.Reactive.Validation.ReactiveValidator<T>.Include(Alis.Reactive.Validation.I
 Alis.Reactive.Validation.ReactiveValidator<T>.ReactiveValidator() -> void
 Alis.Reactive.Validation.ReactiveValidator<T>.RuleFor<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>!>! member) -> Alis.Reactive.Validation.IRuleBuilder<T, TProperty>!
 Alis.Reactive.Validation.ReactiveValidator<T>.RuleForEach<TElement>(System.Linq.Expressions.Expression<System.Func<T, System.Collections.Generic.IEnumerable<TElement>!>!>! collection) -> Alis.Reactive.Validation.IRuleBuilder<T, TElement>!
-Alis.Reactive.Validation.ReactiveValidator<T>.RuleLevelCascadeMode.get -> Alis.Reactive.Validation.CascadeMode
+Alis.Reactive.Validation.ReactiveValidator<T>.RuleLevelCascadeMode.get -> Alis.Reactive.Validation.CascadeMode!
 Alis.Reactive.Validation.ReactiveValidator<T>.RuleLevelCascadeMode.set -> void
 Alis.Reactive.Validation.ReactiveValidator<T>.RuleSet(string! ruleSet, System.Action! rules) -> void
 Alis.Reactive.Validation.ReactiveValidator<T>.Unless(System.Linq.Expressions.Expression<System.Func<T, bool>!>! predicate, System.Action! rules) -> Alis.Reactive.Validation.IConditionBuilder!
@@ -839,6 +837,8 @@ static Alis.Reactive.TriggersAndPipelines.RequestSteps.Parallel<TModel>(this Ali
 static Alis.Reactive.TriggersAndPipelines.RequestSteps.ShowValidationErrors<TModel>(this Alis.Reactive.TriggersAndPipelines.Pipeline<TModel>! pipeline, Alis.Reactive.ValuesAndSources.ITypedSource<Alis.Reactive.RequestsAndResponses.ValidationProblem!>! problem) -> void
 static Alis.Reactive.TriggersAndPipelines.RequestSteps.Validate<TModel, TContainer>(this Alis.Reactive.TriggersAndPipelines.Pipeline<TModel>! pipeline, Alis.Reactive.RequestsAndResponses.RequestContainer<TContainer>! container) -> void
 static Alis.Reactive.TriggersAndPipelines.RequestSteps.Validate<TModel, TContainer>(this Alis.Reactive.TriggersAndPipelines.Pipeline<TModel>! pipeline, Alis.Reactive.RequestsAndResponses.RequestContainer<TContainer>! container, string! ruleSet) -> void
+static Alis.Reactive.Validation.CascadeMode.Continue.get -> Alis.Reactive.Validation.CascadeMode!
+static Alis.Reactive.Validation.CascadeMode.Stop.get -> Alis.Reactive.Validation.CascadeMode!
 static Alis.Reactive.Validation.EndpointChecks.Validate<TRequest, TValidator>(this Microsoft.AspNetCore.Mvc.ControllerBase! controller, TRequest request) -> Alis.Reactive.Validation.ValidationResult!
 static Alis.Reactive.Validation.EndpointChecks.Validate<TRequest, TValidator>(this Microsoft.AspNetCore.Mvc.ControllerBase! controller, TRequest request, string! ruleSet) -> Alis.Reactive.Validation.ValidationResult!
 static Alis.Reactive.Validation.EndpointChecks.ValidateAsync<TRequest, TValidator>(this Microsoft.AspNetCore.Mvc.ControllerBase! controller, TRequest request, System.Threading.CancellationToken cancellation = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Alis.Reactive.Validation.ValidationResult!>!

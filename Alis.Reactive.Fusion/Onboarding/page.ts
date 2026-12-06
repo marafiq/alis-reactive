@@ -44,6 +44,8 @@ const styles = require.resolve("@syncfusion/ej2/material.css");
 const script = require.resolve("@syncfusion/ej2/dist/ej2.min.js");
 const address = "http://probe.test/";
 
+export const loadedEj2 = (require("@syncfusion/ej2/package.json") as { readonly version: string }).version;
+
 export function launch(): Promise<Browser> {
   return chromium.launch();
 }

@@ -388,6 +388,26 @@
         {
           "id": "X8.28",
           "rung": "type"
+        },
+        {
+          "id": "M3.X5",
+          "rung": "behavior",
+          "defect": "A condition that compares a value the app's JSON writes, an enum it writes by name, with one a live object or a field holds, by Eq or by In over a list, compares the name with the number and never holds, so a status picked to match the chart reads as differing from it and as one the chart does not allow; two sources in the two base forms meet in the live form (D7.7, D8.10)."
+        },
+        {
+          "id": "M3.X6",
+          "rung": "refusal",
+          "defect": "An ordering of a number the app's JSON writes as text with a value the view holds compares two texts, so a stock of 10 is not above 4; a value written as text in an ordering is refused where the view renders, with \"A condition orders a value the app's JSON writes as text, which does not order as the value does in .NET; compare it with Eq or NotEq, or order on the server.\" (D6.12, D8.10)."
+        },
+        {
+          "id": "M3.X7",
+          "rung": "behavior",
+          "defect": "An ordering of two values the app's JSON writes as numbers in text, two sources by Gt or two members of a list's item by >, orders the two texts, so a ward of 10 beds with 4 taken reads as having no spare bed; each arm the app's form writes as text is converted into its number (D7.7, D6.12)."
+        },
+        {
+          "id": "M3.X8",
+          "rung": "behavior",
+          "defect": "An Eq of two decimals the app's JSON writes as text, two sources or two members of a list's item, or a member and a value the view holds in a list's lambda, and In over values the view holds or over a list, compares their texts, so a dose given as 1.00 where 1.0 was charted reads as off the chart; a decimal the app's form writes as text is compared through eqDecimal, by value, as Eq compares it for In (D8.10, D6.12, M3.D1)."
         }
       ],
       "promises": [
@@ -537,6 +557,38 @@
           "outcome": "The page is refused where the view renders with X8.22's message, naming the Given read.",
           "opposite": "Without the member's converter, the page renders and the branch runs for a dose given at that time.",
           "defect": "The view's DateTime written through the member's converter and compared as text, so the page renders and a dose given one tick later runs the branch, its text the same."
+        },
+        {
+          "for": "M3.X5",
+          "page": "The bedside status check on the refusals screen, the rendering twin of the page whose chart status its own converter writes, on the host whose app's JSON writes enums by name: a container's Status, a RoundStatus, rendered as a NativeDropDown of Due, Given and Held, and a Compare with the chart button that GETs the chart, whose Status and Allowed the app's options write with no converter of their own, Status reading given and Allowed holding given alone; When the reply's Status Eq the container's Status, compared reads matches the chart, Else differs from the chart, and When the container's Status is In the reply's Allowed, allowed reads allowed by the chart, Else not allowed by the chart.",
+          "gesture": "Pick Given in Status and click Compare with the chart.",
+          "outcome": "compared reads matches the chart and allowed reads allowed by the chart.",
+          "opposite": "With Held picked, compared reads differs from the chart and allowed reads not allowed by the chart.",
+          "defect": "The name given is compared with the number the field's Given maps to, so with Given picked compared reads differs from the chart and allowed reads not allowed by the chart."
+        },
+        {
+          "for": "M3.X6",
+          "page": "A stock check on the refusals screen: Check the stock GETs the gauze stock, whose Count, an int, reads 10 and whose Batches hold 6 and 4, and When the Count is above 4 by Gt, stock reads well stocked, Else restock. Its twin, the gauze batches page, GETs the same stock: When the Batches' Count() is above 1 by Gt, batches reads in batches, Else one batch, and When the Count Eq 10, counted reads ten in stock, Else not ten.",
+          "gesture": "Open the stock check on the host whose app's JSON writes numbers as text.",
+          "outcome": "The page is refused where the view renders with M3.X6's message, telling to compare the value with Eq or NotEq, or order on the server.",
+          "opposite": "On the same host the gauze batches page renders, and Count the batches writes in batches into batches and ten in stock into counted: an ordering of a count the browser computes, and the Eq the message names, are not refused.",
+          "defect": "The ordering compares the texts 10 and 4, so the page renders and stock reads restock."
+        },
+        {
+          "for": "M3.X7",
+          "page": "The bed occupancy check on the refusals screen, on the host whose app's JSON writes numbers as text: Count the beds GETs the ward's census, whose Beds, an int, reads 10 and Taken 4, and whose Rooms hold three rooms, of 10 beds with 4 taken, 12 with 9 and 4 with 10; When the Beds Gt the Taken, ward reads spare beds, Else no spare bed; When the Taken Gt the Beds, booking reads overbooked, Else within the beds; and rooms shows the Rooms' Count(room => room.Beds > room.Taken).",
+          "gesture": "Click Count the beds.",
+          "outcome": "ward reads spare beds and rooms reads 2.",
+          "opposite": "booking reads within the beds, and the room of 4 beds with 10 taken is not counted.",
+          "defect": "The texts are ordered, 10 before 4, so ward reads no spare bed, booking reads overbooked and rooms reads 1."
+        },
+        {
+          "for": "M3.X8",
+          "page": "The given as charted check on the refusals screen, on the host whose app's JSON writes numbers as text: Check the round GETs the round, whose Morning dose, decimals, was charted 1.0 and given 1.00, whose Evening dose was charted 1.0 and given 1.5, whose Lines hold the two and whose Strengths hold 1.0 and 2.0; When the Morning's Given Eq its Charted, morning reads as charted, Else off the chart, and so evening for the Evening's; as-charted shows the Lines' Count(line => line.Given == line.Charted), of-one shows the Lines' Count(line => line.Given == 1.0m); When the Morning's Given is In 1.0 and 2.0, strength reads a charted strength, Else not a charted strength; and When it is In the Strengths, listed reads listed, Else not listed.",
+          "gesture": "Click Check the round.",
+          "outcome": "morning reads as charted, as-charted reads 1, of-one reads 1, strength reads a charted strength and listed reads listed.",
+          "opposite": "evening reads off the chart, and the Evening's 1.5 is counted by neither Count.",
+          "defect": "The texts 1.00 and 1.0 differ, so morning reads off the chart, both counts read 0, strength reads not a charted strength and listed reads not listed."
         }
       ],
       "verdicts": [

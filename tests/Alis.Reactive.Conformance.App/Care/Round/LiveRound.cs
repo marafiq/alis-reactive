@@ -52,6 +52,15 @@ public sealed class FacilityAlerts : ServerPushStream
     public ServerEvent<Alert> Alert => Message<Alert>();
 }
 
+public sealed class WardEscalations : ServerPushStream
+{
+    public static readonly ServerPushSource<WardEscalations> Live = At<WardEscalations>(CareEndpoints.WardEscalations);
+
+    public ServerEvent<Welcome> Welcome => Message<Welcome>();
+
+    public ServerEvent<WardEscalation> Escalation => Message<WardEscalation>();
+}
+
 public sealed class BedBoard : ServerPushStream
 {
     public static readonly ServerPushSource<BedBoard> Live = At<BedBoard>(CareEndpoints.BedBoard);
@@ -96,6 +105,20 @@ public sealed class Item
 public sealed class Alert
 {
     public string Message { get; set; } = "";
+}
+
+public sealed class WardEscalation
+{
+    public EscalationLevel Level { get; set; }
+
+    public DateTime Due { get; set; }
+}
+
+public enum EscalationLevel
+{
+    Routine,
+
+    Urgent,
 }
 
 public sealed class Lines

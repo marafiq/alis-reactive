@@ -1,0 +1,32 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model BedOccupancyCheck
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Bed occupancy";
+    var plan = Html.ReactivePlan<BedOccupancyCheck>();
+}
+<h1>Beds of the @Model.Ward</h1>
+<p>Ward: <span id="ward"></span></p>
+<p>Booking: <span id="booking"></span></p>
+<p>Rooms with a spare bed: <span id="rooms"></span></p>
+<button type="button" @Html.Raises(plan, BedOccupancyChecks.Count)>Count the beds</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(BedOccupancyChecks.Count, pipeline => pipeline.Get(ConditionEndpoints.BedOccupancy)
+        .OnSuccess<BedOccupancy>((census, pipeline) =>
+        {
+            var beds = census.Body.Read(counted => counted.Beds);
+            var taken = census.Body.Read(counted => counted.Taken);
+            pipeline.When(beds.Gt(taken))
+                .Then(pipeline => pipeline.Element("ward").Text.Set("spare beds"))
+                .Else(pipeline => pipeline.Element("ward").Text.Set("no spare bed"));
+            pipeline.When(taken.Gt(beds))
+                .Then(pipeline => pipeline.Element("booking").Text.Set("overbooked"))
+                .Else(pipeline => pipeline.Element("booking").Text.Set("within the beds"));
+            pipeline.Element("rooms").Text.Set(census.Body.Read(counted => counted.Rooms).Count(room => room.Beds > room.Taken));
+        })));
+}
+@Html.RenderPlan(plan)

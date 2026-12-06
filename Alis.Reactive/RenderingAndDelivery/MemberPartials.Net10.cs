@@ -5,9 +5,11 @@ using Alis.Reactive.InputsAndIds;
 using Alis.Reactive.TypeKnowledge;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Html;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace Alis.Reactive.RenderingAndDelivery;
 
@@ -25,6 +27,10 @@ public static class MemberPartials
         => html.PartialFor(member, ClassNames.PartialViewOf(typeof(TMember)));
 
     /// <summary>Renders a partial view for a member: the member's value is its model, and its inputs bind under the member's name.</summary>
+    /// <remarks>
+    /// A member whose JSON name differs from its C# name by more than case is refused where the view renders: the
+    /// partial view's inputs send it under its C# name, which an endpoint that binds a JSON body does not read.
+    /// </remarks>
     /// <param name="html">The view's HTML helper.</param>
     /// <param name="member">The member the partial renders, as a member path.</param>
     /// <param name="viewName">The partial view's name, found where MVC finds a view by name.</param>
@@ -33,8 +39,10 @@ public static class MemberPartials
     {
         var text = MvcText.Of(member);
         var name = html.ViewData.TemplateInfo.GetFullHtmlFieldName(text);
-        MemberLambda.Of(member, text, name, typeof(TModel));
-        var model = html.ViewContext.HttpContext.RequestServices.GetRequiredService<ModelExpressionProvider>().CreateModelExpression(html.ViewData, member).Model;
+        var lambda = MemberLambda.Of(member, text, name, typeof(TModel));
+        var services = html.ViewContext.HttpContext.RequestServices;
+        BoundInput.RefuseAPrefixNamedApart(lambda, services.GetRequiredService<IOptions<JsonOptions>>().Value.JsonSerializerOptions);
+        var model = services.GetRequiredService<ModelExpressionProvider>().CreateModelExpression(html.ViewData, member).Model;
         var data = new ViewDataDictionary<TMember>(html.ViewData, model);
         data.TemplateInfo.HtmlFieldPrefix = name;
         return html.PartialAsync(viewName, model, data);

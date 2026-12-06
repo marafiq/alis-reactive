@@ -8,6 +8,7 @@ public static partial class CareEndpoints
     public const string RoundNews = Live + "round-news";
     public const string Feed = Live + "feed";
     public const string FacilityAlerts = Live + "facility-alerts";
+    public const string WardEscalations = Live + "ward-escalations";
     public const string BedBoard = Live + "bed-board";
     public const string Switchboard = Live + "switchboard";
     public const string LiveDoses = Live + "doses";

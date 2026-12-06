@@ -32,6 +32,9 @@ public sealed class LiveRoundController : Controller
     [HttpGet(CarePages.LiveAlerts)]
     public IActionResult Alerts() => View("/Care/Round/LiveAlerts.cshtml", new LiveRound("North", Live));
 
+    [HttpGet(CarePages.LiveEscalations)]
+    public IActionResult Escalations() => View("/Care/Round/LiveEscalations.cshtml", new LiveRound("North", Live));
+
     [HttpGet(CarePages.LiveOffer)]
     public IActionResult Offer() => View("/Care/Round/LiveOffer.cshtml", new LiveRound("North", Live));
 
@@ -101,6 +104,15 @@ public sealed class LiveRoundController : Controller
         if (await stream.Admits(stopped) is not { } accepted) return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
         var alerts = new FacilityAlerts();
         return ServerEvents.Write(HttpContext, Typed(alerts.Welcome.Of(new Welcome { Accepted = accepted }), stream.Opens(stopped), push => alerts.Alert.Of(Read<Alert>(push)), stopped));
+    }
+
+    [HttpGet(CareEndpoints.WardEscalations)]
+    public async Task<IResult> TheWardEscalations(CancellationToken stopped)
+    {
+        var stream = World.Streams.Of(CareEndpoints.WardEscalations);
+        if (await stream.Admits(stopped) is not { } accepted) return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
+        var escalations = new WardEscalations();
+        return ServerEvents.Write(HttpContext, Typed(escalations.Welcome.Of(new Welcome { Accepted = accepted }), stream.Opens(stopped), push => escalations.Escalation.Of(Read<WardEscalation>(push)), stopped));
     }
 
     [HttpGet(CareEndpoints.BedBoard)]

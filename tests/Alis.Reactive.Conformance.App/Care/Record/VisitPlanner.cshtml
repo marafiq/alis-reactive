@@ -1,3 +1,4 @@
+@using Alis.Reactive.Conditions
 @using Alis.Reactive.Conformance.App.Care
 @using Alis.Reactive.Conformance.App.Components
 @using Alis.Reactive.RenderingAndDelivery
@@ -13,6 +14,7 @@
     .Reactive(panel => panel.Raised, (raised, pipeline) => pipeline.Component<ConformanceComponent>("care-panel").TakeDay(raised.Day)))
 <button type="button" @Html.Raises(plan, VisitPlanners.TakeTheWeek)>Take the week</button>
 <button type="button" @Html.Raises(plan, VisitPlanners.LogText)>Log text</button>
+<button type="button" @Html.Raises(plan, VisitPlanners.FallBackToTheVisitDay)>Fall back to the visit day</button>
 @{
     Html.On(plan, trigger => trigger
         .CustomEvent(VisitPlanners.TakeTheWeek, pipeline =>
@@ -26,6 +28,11 @@
             panel.TakeMoment(Model.Arrives);
             panel.Take(panel.Snapshot());
         })
-        .CustomEvent(VisitPlanners.LogText, pipeline => pipeline.Component<ConformanceComponent>("care-panel").Log("2026-11-09T09:00:00")));
+        .CustomEvent(VisitPlanners.LogText, pipeline => pipeline.Component<ConformanceComponent>("care-panel").Log("2026-11-09T09:00:00"))
+        .CustomEvent(VisitPlanners.FallBackToTheVisitDay, pipeline =>
+        {
+            var panel = pipeline.Component<ConformanceComponent>("care-panel");
+            panel.Day.Set(panel.NullableDay.IfNull(new DateTime(2026, 11, 12)));
+        }));
 }
 @Html.RenderPlan(plan)

@@ -19,6 +19,25 @@ leaves this file with the unit that closes it, or with the owner's decision that
 3. **The MVC 5 fresh app's build test does not run on this Mac.**
    `tests/Alis.Reactive.ArchitectureTests/WhenAConsumerAppIsBuilt.cs` builds it with msbuild and "-tl:off", which the
    Mac's msbuild refuses; CI's Windows job runs it. It is a limit of this machine, not of the product.
+10. **A partial's inputs under a member named apart in JSON on net10.** A partial's view holds its prefix as text
+    and no type of the model above it, so its inputs name each step of the prefix by the naming policy alone, and
+    `PartialFor` refuses a member whose JSON name differs from that past case (X2.6, D2.4). The owner's choice A
+    closes it: the plan carrying each prefix step's JSON name from the view that renders the partial, so such a
+    member binds and the refusal goes. The same carrier closes two cases read at the source and not run: a partial
+    under a member the app's JSON options leave out sends its inputs under that member's name, which the endpoint
+    never reads, and an app whose JSON options read names case-sensitively loses an input under a JSON name that
+    differs by case alone. MVC's own `EditorFor` and a prefix an app sets by hand are not refused.
+11. **Literal text in a Syncfusion template is read by its engine.** EJ2's `compile`
+    (`@syncfusion/ej2-base/src/template.js`, 33.1.45) turns each `${...}` of a template string into JavaScript run
+    by `new Function`, and `WebUtility.HtmlEncode` leaves `$`, `{` and `}` as written. The text a view hands to a
+    template door goes in as it is: `Text`, `Span`, `Badge`, an `EventButton`'s text, an `Img`'s alt, `Attr`, the
+    edit dialog's labels and the text of a select's options, from a list the view passes. Text an app user typed
+    reaches it when a view passes stored data to one of those doors, as a select whose option texts are the care
+    home's statuses that its staff named: a status named `${...}` runs its script in every browser that opens the
+    grid's edit form, read at the source and not run. A row's data, read by `${alisFusionText(data.x)}`, is a value
+    when the function runs and is never compiled, so a cell's text does not reach it. It closes with each literal
+    written so the engine never reads it, as `$` written `&#36;`, which the browser shows as `$`, then a browser
+    test whose option text holds `${`.
 
 ## The onboarding tool (module 21)
 
@@ -32,6 +51,12 @@ leaves this file with the unit that closes it, or with the owner's decision that
    onboarded within five minutes. On 2026-12-04 FusionGrid's script alone took 465 s, and three runs of
    FusionPivotView's script alone took 1918 s, each run with its restore, probe, public API lines and build; every
    slice in one run took 1223 to 1269 s.
+
+12. **A fresh onboarding run once missed FusionProgressButton's end.** On 2026-12-06 the landing of fixes 10, 13 and 3
+   ran `scripts/onboard-fresh.sh` twice on the same slices and tool: the first passed, the second refused with
+   "FusionProgressButton refused: the probe input's unraisable differs from the run: end was not raised". Its end
+   gesture clicks and waits for `e-progress-active` to leave; the run then settles on calls quiet for 1000 ms. It
+   closes when the cause is read in a run that misses it and the probe observes end on every run.
 
 ## The browser tests
 

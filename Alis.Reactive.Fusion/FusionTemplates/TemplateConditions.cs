@@ -162,8 +162,6 @@ internal static class TemplateConditions
 
     private sealed class Constant(JsonElement value) : Operand
     {
-        private const string Readable = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 _-.";
-
         internal override string Written => WrittenAs() ?? throw new InvalidOperationException("A constant is written only once it is read back.");
 
         internal override IReadOnlyList<string> Holders => [];
@@ -179,14 +177,12 @@ internal static class TemplateConditions
         {
             JsonValueKind.True => "true",
             JsonValueKind.False => "false",
-            JsonValueKind.String when IsPlain(value.GetString()!) => "'" + value.GetString() + "'",
+            JsonValueKind.String when TemplateReads.IsPlain(value.GetString()!) => "'" + value.GetString() + "'",
             JsonValueKind.Number when value.TryGetDecimal(out var number) => Whole(number),
             _ => null,
         };
 
         private static string? Whole(decimal number) => number >= 0 && number == decimal.Truncate(number) ? number.ToString("0", CultureInfo.InvariantCulture) : null;
-
-        private static bool IsPlain(string text) => text.All(letter => Readable.IndexOf(letter) >= 0) && !text.Contains("  ");
 
         private string Shown() => value.ValueKind == JsonValueKind.String ? "\"" + value.GetString() + "\"" : value.GetRawText();
     }

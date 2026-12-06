@@ -4,21 +4,22 @@ EXTENDS Naturals, FiniteSets
 CONSTANT Mutant
 
 Mutants == {"none", "RecordsWhenOff", "ReplacedRunLeftOpen", "DisposeEndsRunFirst", "AttemptHeaderFromRun",
-            "HeaderToEveryOrigin", "SinkErrorStopsRun", "HeaderNeedsSink", "RetryUntracedWhenOff", "ResendCountMissing"}
+            "HeaderToEveryOrigin", "SinkErrorStopsRun", "HeaderNeedsSink", "RetryUntracedWhenOff", "ResendCountMissing",
+            "SlotLoadEndsAtTheCall", "SlotUnloadEndsAtTheCall"}
 
 ASSUME Mutant \in Mutants
 
-SpanNames == {"run", "send", "attempt1", "attempt2"}
+SpanNames == {"run", "send", "attempt1", "attempt2", "slotLoad", "slotUnload"}
 
-Parent(s) == IF s = "run" THEN "plan" ELSE IF s = "send" THEN "run" ELSE "send"
+Parent(s) == IF s = "run" THEN "plan" ELSE IF s \in {"send", "slotLoad", "slotUnload"} THEN "run" ELSE "send"
 
 Children(s) == {c \in SpanNames : Parent(c) = s}
 
 AttemptName(n) == IF n = 1 THEN "attempt1" ELSE "attempt2"
 
-VARIABLES traceOn, origin, sinkFails, status, pc, attempts, spans, sent, outcome
+VARIABLES traceOn, origin, sinkFails, status, pc, attempts, spans, sent, outcome, slotOp, slot
 
-vars == <<traceOn, origin, sinkFails, status, pc, attempts, spans, sent, outcome>>
+vars == <<traceOn, origin, sinkFails, status, pc, attempts, spans, sent, outcome, slotOp, slot>>
 
 Init ==
     /\ traceOn \in BOOLEAN
@@ -30,6 +31,8 @@ Init ==
     /\ spans = [s \in SpanNames |-> "unstarted"]
     /\ sent = {}
     /\ outcome = "none"
+    /\ slotOp \in {"none", "load", "unload"}
+    /\ slot = "idle"
 
 Records == traceOn \/ Mutant = "RecordsWhenOff"
 
@@ -40,6 +43,14 @@ StartedAll(names) == IF Records THEN [s \in SpanNames |-> IF s \in names THEN "o
 Ended(s) == IF spans[s] = "open" THEN [spans EXCEPT ![s] = "ended"] ELSE spans
 
 EndAll == [s \in SpanNames |-> IF spans[s] = "open" THEN "ended" ELSE spans[s]]
+
+StartedAndEnded(s) == IF Records THEN [spans EXCEPT ![s] = "ended"] ELSE spans
+
+SlotSpan == IF slotOp = "load" THEN "slotLoad" ELSE "slotUnload"
+
+EndsAtTheCall == (slotOp = "load" /\ Mutant = "SlotLoadEndsAtTheCall") \/ (slotOp = "unload" /\ Mutant = "SlotUnloadEndsAtTheCall")
+
+FilledAtItsReturn == IF slot = "waiting" THEN "filledAtItsReturn" ELSE slot
 
 Header(n, failing) ==
     IF origin = "other" /\ Mutant # "HeaderToEveryOrigin" THEN "none"
@@ -54,7 +65,7 @@ Trigger ==
     /\ IF Records /\ sinkFails /\ Mutant = "SinkErrorStopsRun"
        THEN status' = "ended" /\ outcome' = "sinkError" /\ UNCHANGED <<pc, spans>>
        ELSE status' = "running" /\ pc' = "check" /\ spans' = Started("run") /\ UNCHANGED outcome
-    /\ UNCHANGED <<traceOn, origin, sinkFails, attempts, sent>>
+    /\ UNCHANGED <<traceOn, origin, sinkFails, attempts, sent, slotOp, slot>>
 
 Attempt ==
     /\ status = "running"
@@ -66,7 +77,7 @@ Attempt ==
         /\ sent' = sent \cup {[n |-> n, to |-> origin, parent |-> Header(n, sinkFails), resend |-> Resend(n)]}
     /\ pc' = "attempt"
     /\ status' = "waiting"
-    /\ UNCHANGED <<traceOn, origin, sinkFails, outcome>>
+    /\ UNCHANGED <<traceOn, origin, sinkFails, outcome, slotOp, slot>>
 
 Respond ==
     /\ status = "waiting"
@@ -78,16 +89,31 @@ Respond ==
         ELSE /\ spans' = [Ended(AttemptName(attempts)) EXCEPT !["send"] = IF @ = "open" THEN "ended" ELSE @]
              /\ pc' = "route"
     /\ status' = "running"
-    /\ UNCHANGED <<traceOn, origin, sinkFails, attempts, sent, outcome>>
+    /\ UNCHANGED <<traceOn, origin, sinkFails, attempts, sent, outcome, slotOp, slot>>
+
+SlotCall ==
+    /\ status = "running"
+    /\ pc = "route"
+    /\ slotOp # "none"
+    /\ \E waits \in BOOLEAN :
+        IF waits
+        THEN /\ slot' = "waiting"
+             /\ spans' = IF EndsAtTheCall THEN StartedAndEnded(SlotSpan) ELSE Started(SlotSpan)
+        ELSE /\ slot' = "filled"
+             /\ spans' = StartedAndEnded(SlotSpan)
+    /\ pc' = "slotted"
+    /\ UNCHANGED <<traceOn, origin, sinkFails, status, attempts, sent, outcome, slotOp>>
 
 Route ==
     /\ status = "running"
-    /\ pc = "route"
+    /\ \/ pc = "route" /\ slotOp = "none"
+       \/ pc = "slotted"
     /\ \E how \in {"completed", "stopped"} : outcome' = how
-    /\ spans' = Ended("run")
+    /\ spans' = EndAll
+    /\ slot' = FilledAtItsReturn
     /\ pc' = "done"
     /\ status' = "ended"
-    /\ UNCHANGED <<traceOn, origin, sinkFails, attempts, sent>>
+    /\ UNCHANGED <<traceOn, origin, sinkFails, attempts, sent, slotOp>>
 
 Abort ==
     /\ status \in {"running", "waiting"}
@@ -100,9 +126,10 @@ Abort ==
            ELSE IF why = "disposed" /\ Mutant = "DisposeEndsRunFirst"
            THEN spans' = Ended("run") /\ status' = "running"
            ELSE spans' = EndAll /\ status' = "ended"
-    /\ UNCHANGED <<traceOn, origin, sinkFails, attempts, sent>>
+    /\ slot' = FilledAtItsReturn
+    /\ UNCHANGED <<traceOn, origin, sinkFails, attempts, sent, slotOp>>
 
-Next == Trigger \/ Attempt \/ Respond \/ Route \/ Abort
+Next == Trigger \/ Attempt \/ Respond \/ SlotCall \/ Route \/ Abort
 
 Spec == Init /\ [][Next]_vars
 
@@ -124,10 +151,16 @@ RetriesAlwaysTraced == \A r \in sent : (r.n >= 2 /\ r.to = "own") => r.parent # 
 
 ResendCountSent == \A r \in sent : r.parent # "none" => r.resend = r.n - 1
 
+SlotLoadEndsAfterItsContent == spans["slotLoad"] = "ended" => slot # "waiting" \/ spans["run"] = "ended"
+
+SlotUnloadEndsAfterItsEmpty == spans["slotUnload"] = "ended" => slot # "waiting" \/ spans["run"] = "ended"
+
 ReachRetriedAttemptTraced == ~(traceOn /\ ~sinkFails /\ spans["attempt2"] = "ended" /\ outcome = "completed")
 
 ReachDisposedInFlight == ~(traceOn /\ ~sinkFails /\ outcome = "disposed" /\ spans["attempt1"] = "ended" /\ status = "ended")
 
 ReachRetryTracedWhileOff == ~(~traceOn /\ \E r \in sent : r.n = 2 /\ r.parent = "minted" /\ r.resend = 1)
+
+ReachSlotFilledAtItsRunsReturn == ~(traceOn /\ slotOp = "unload" /\ slot = "filledAtItsReturn" /\ outcome = "disposed" /\ spans["slotUnload"] = "ended")
 
 ====

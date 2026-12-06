@@ -104,6 +104,7 @@ public enum TracingGate
     Trigger,
     Attempt,
     Respond,
+    SlotCall,
     Route,
     Abort,
 }

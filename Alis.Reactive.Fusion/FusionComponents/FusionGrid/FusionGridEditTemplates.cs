@@ -13,7 +13,9 @@ namespace Alis.Reactive.Fusion.FusionComponents;
 /// </summary>
 /// <remarks>
 /// Each door writes the markup EJ2's builder takes: a column's <c>EditTemplate</c>, or the edit settings'
-/// <c>Template</c> in the dialog edit mode. A select opens at the value the row holds.
+/// <c>Template</c> in the dialog edit mode. A select opens at the value the row holds, and each option's value is
+/// plain text, ASCII letters, digits, single spaces, underscores, hyphens and dots, which Syncfusion's template engine
+/// reads back as written; a select that offers any other value is refused where the view renders.
 /// </remarks>
 public static class FusionGridEditTemplates
 {
@@ -25,7 +27,7 @@ public static class FusionGridEditTemplates
     /// <returns>The editor's markup.</returns>
     public static string Select<TRow, TField>(Expression<Func<TRow, TField>> field, IReadOnlyList<string> options)
     {
-        var offered = Offered(options ?? throw new ArgumentNullException(nameof(options)), option => option, option => option);
+        var offered = Offered(field ?? throw new ArgumentNullException(nameof(field)), options ?? throw new ArgumentNullException(nameof(options)), option => option, option => option);
         return Edits(field, path => GridEditors.Select(path, offered, ""));
     }
 
@@ -40,7 +42,11 @@ public static class FusionGridEditTemplates
     /// <returns>The editor's markup.</returns>
     public static string Select<TRow, TField, TItem>(Expression<Func<TRow, TField>> field, IReadOnlyList<TItem> items, Func<TItem, string> text, Func<TItem, string> value)
     {
-        var offered = Offered(items ?? throw new ArgumentNullException(nameof(items)), text ?? throw new ArgumentNullException(nameof(text)), value ?? throw new ArgumentNullException(nameof(value)));
+        var offered = Offered(
+            field ?? throw new ArgumentNullException(nameof(field)),
+            items ?? throw new ArgumentNullException(nameof(items)),
+            text ?? throw new ArgumentNullException(nameof(text)),
+            value ?? throw new ArgumentNullException(nameof(value)));
         return Edits(field, path => GridEditors.Select(path, offered, ""));
     }
 
@@ -69,8 +75,14 @@ public static class FusionGridEditTemplates
         return FusionGridNames.Defer(names => editor(names.Of(field)));
     }
 
-    internal static IReadOnlyList<(string Text, string Value)> Offered<TItem>(IReadOnlyList<TItem> items, Func<TItem, string> text, Func<TItem, string> value)
-        => [.. items.Select(item => (text(item), value(item)))];
+    internal static IReadOnlyList<(string Text, string Value)> Offered<TItem>(LambdaExpression field, IReadOnlyList<TItem> items, Func<TItem, string> text, Func<TItem, string> value)
+        => [.. items.Select(item => (text(item), Plain(field, value(item))))];
+
+    private static string Plain(LambdaExpression field, string value)
+        => TemplateReads.IsPlain(value)
+            ? value
+            : throw new InvalidOperationException($"'{field}' is edited by a select that offers the value \"{value}\", which Syncfusion's template engine cannot read back as written; " +
+                "give each option a value of plain text: ASCII letters, digits, single spaces, underscores, hyphens and dots.");
 }
 
 /// <summary>
@@ -117,7 +129,11 @@ public sealed class FusionGridDialogFormBuilder<TRow>
     /// <returns>The builder.</returns>
     public FusionGridDialogFormBuilder<TRow> Select<TField>(Expression<Func<TRow, TField>> field, string label, IReadOnlyList<string> options)
     {
-        var offered = FusionGridEditTemplates.Offered(options ?? throw new ArgumentNullException(nameof(options)), option => option, option => option);
+        var offered = FusionGridEditTemplates.Offered(
+            field ?? throw new ArgumentNullException(nameof(field)),
+            options ?? throw new ArgumentNullException(nameof(options)),
+            option => option,
+            option => option);
         return Adds(field, label, (path, named) => GridEditors.Select(path, offered, named));
     }
 

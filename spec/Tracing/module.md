@@ -65,7 +65,7 @@ evidence), so no inventory row is this module's, and its doors are the core's th
 
 A second gate 2 item is the span and activity names, the vocabulary an operator reads in a trace. The default: each
 attempt named by OpenTelemetry's HTTP client convention, its method and its route template (D20.4), and every other
-span and activity named `alis.` and its kind: `alis.boot`, `alis.run`, `alis.send`, `alis.method`, `alis.confirm`,
+span and activity named `alis.` and its kind: `alis.boot`, `alis.run`, `alis.send`, `alis.method`,
 `alis.hub`, `alis.all`, `alis.slot.load`, `alis.slot.unload`, `alis.render`, `alis.validate` and `alis.error`.
 
 A third gate 2 item is M26.D1's sink contract. The default: the contract name `trace`, registered through the page's

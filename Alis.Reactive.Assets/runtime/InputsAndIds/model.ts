@@ -193,9 +193,11 @@ export class PageInputs {
         return { body, inputs: individual };
       case "missing":
         return null;
-      case "captured":
-        merge(body, (container.body as ContainerBody).members);
+      case "captured": {
+        const members = (container.body as ContainerBody).members;
+        for (const input of container.inputs) if (holds(members, input.path)) write(body, input.path, readAt(members, input.path));
         return { body, inputs: [...container.inputs, ...individual] };
+      }
       default:
         return assertNever(container);
     }
@@ -320,20 +322,14 @@ function write(holder: object, path: readonly PathStep[], value: unknown): void 
     Object.defineProperty(holder, step, { value, enumerable: true, writable: true, configurable: true });
     return;
   }
-  const child = Object.hasOwn(holder, step) ? Reflect.get(holder, step) as object : typeof past[0] === "number" ? [] : {};
+  const held: unknown = Object.hasOwn(holder, step) ? Reflect.get(holder, step) : undefined;
+  const child = typeof held === "object" && held !== null ? held : typeof past[0] === "number" ? [] : {};
   Object.defineProperty(holder, step, { value: child, enumerable: true, writable: true, configurable: true });
   write(child, past, value);
 }
 
-function merge(holder: object, over: unknown): void {
-  if (typeof over !== "object" || over === null) return;
-  for (const [step, value] of Object.entries(over)) {
-    const current: unknown = Reflect.get(holder, step);
-    const nests = typeof value === "object" && value !== null && !Array.isArray(value) && typeof current === "object" && current !== null && !Array.isArray(current);
-    if (nests) {
-      merge(current, value);
-      continue;
-    }
-    Object.defineProperty(holder, step, { value, enumerable: true, writable: true, configurable: true });
-  }
+function readAt(holder: unknown, path: readonly PathStep[]): unknown {
+  const [step, ...past] = path;
+  if (step === undefined) return holder;
+  return typeof holder === "object" && holder !== null ? readAt(Reflect.get(holder, step), past) : undefined;
 }

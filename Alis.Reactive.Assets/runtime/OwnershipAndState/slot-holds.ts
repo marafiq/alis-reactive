@@ -37,6 +37,10 @@ export function holdSlots(slots: readonly string[], owner: Owner): void {
   }
 }
 
+export function callsASlot(locator: Locator): boolean {
+  return slotsNamedAt(locator).length > 0;
+}
+
 export function heldSlots(): ReadonlySet<string> {
   return new Set(slotHolds.map((hold) => hold.slot));
 }

@@ -11370,6 +11370,11 @@
      "id": "M21.X41004",
      "rung": "behavior",
      "defect": "Reusing the first page or initial sort omits the position and order the next shift needs."
+    },
+    {
+     "id": "M21.X213",
+     "rung": "refusal",
+     "defect": "The grid's edit select writes each option's value as it is between the single quotes of its template condition, so a value holding an apostrophe ends the engine's text inside the condition. The rewrite refuses it where the view renders (M22.D4): \"'r => r.Status' is edited by a select that offers the value \"Gone to St Mary's\", which Syncfusion's template engine cannot read back as written; give each option a value of plain text: ASCII letters, digits, single spaces, underscores, hyphens and dots.\""
     }
    ],
    "promises": [
@@ -11796,6 +11801,14 @@
      "outcome": "The receipt identifies page two of a four-resident page and weekly care hours descending. Its exact request carries the live page, size, sort field and direction.",
      "opposite": "The first handoff carries page one, size four and no sort. The search result has only one page and the next-page command is unavailable.",
      "defect": "Reusing the first page or initial sort omits the position and order the next shift needs."
+    },
+    {
+     "for": "M21.X213",
+     "page": "A resident statuses page whose FusionGrid edits its Status column with FusionGridEditTemplates.Select over Admitted and Gone to St Mary's, with rows of Ann, Admitted, and Bo, Gone to St Mary's.",
+     "gesture": "Open the page.",
+     "outcome": "The page is refused where the view renders with InvalidOperationException: 'r => r.Status' is edited by a select that offers the value \"Gone to St Mary's\", which Syncfusion's template engine cannot read back as written; give each option a value of plain text: ASCII letters, digits, single spaces, underscores, hyphens and dots.",
+     "opposite": "Over Admitted and Gone to St Marys the page renders, and double-clicking Bo's Status cell, Gone to St Marys, opens the select at Gone to St Marys.",
+     "defect": "The page renders with the value written raw between the single quotes of the editor's template condition."
     }
    ],
    "verdicts": [

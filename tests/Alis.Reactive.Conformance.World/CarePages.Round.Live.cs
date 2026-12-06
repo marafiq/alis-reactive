@@ -8,6 +8,7 @@ public static partial class CarePages
     public const string LiveTracedBulletins = LiveRound + "traced-bulletins";
     public const string LiveNews = LiveRound + "news";
     public const string LiveAlerts = LiveRound + "alerts";
+    public const string LiveEscalations = LiveRound + "escalations";
     public const string LiveOffer = LiveRound + "offer";
     public const string LiveDoses = LiveRound + "doses";
     public const string LiveFeed = LiveRound + "feed";

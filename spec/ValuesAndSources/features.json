@@ -180,6 +180,21 @@
         {
           "id": "X7.22",
           "rung": "behavior"
+        },
+        {
+          "id": "M2.X5",
+          "rung": "behavior",
+          "defect": "A literal a choice falls back to or chooses, beside a live source of a date, is written as the text the JSON writes, so the live object a step hands the choice gets text where its declaration holds a Date: the care panel's Day set to its NullableDay or 2026-11-12 gets 2026-11-12T00:00:00. A literal in the live form is written as the live form holds its type (D3.13, D7.7)."
+        },
+        {
+          "id": "M2.X6",
+          "rung": "behavior",
+          "defect": "A choice that joins a value the app's JSON writes, an enum it writes by name, with one a live object or a field holds keeps the app's form, so the field's number is then compared as if written by name: a chart with no status falling back to the bedside's Given never equals Given. Two sources a choice joins are taken in the live form (D7.7, D8.10)."
+        },
+        {
+          "id": "M2.X7",
+          "rung": "refusal",
+          "defect": "A choice that joins a value the app's JSON converter writes with one read from the page is refused with the sentence of a live object's member, which names no choice; it is refused where the view renders with X7.11's sentence, the app's converter its cause: \"A choice joins '{read}', which the app's JSON converter writes unlike JavaScript's value, with another value read from the page; choose between it and a value the view writes, or choose on the server.\" (D7.7)."
         }
       ],
       "promises": [
@@ -390,6 +405,30 @@
           "outcome": "handover reads Handover recorded: Ada, no carer on call.",
           "opposite": "With Ben seeded on the night roster, Send handover reads Handover recorded: Ada, Ben.",
           "defect": "The door drops an item that reads nothing, so handover reads Handover recorded: Ada, and a door that stops on it sends nothing, so handover reads No handover sent.; for the opposite, a door that holds the reply's item as null reads Handover recorded: Ada, no carer on call."
+        },
+        {
+          "for": "M2.X5",
+          "page": "The visit planner on the resident record, whose care panel, a ConformanceComponent, holds no NullableDay until its own Day field is set, and logs each Day it is set to by the day and time the Date holds; Fall back to the visit day sets the panel's Day to its NullableDay IfNull 2026-11-12.",
+          "gesture": "Click Fall back to the visit day.",
+          "outcome": "The panel's log reads Date 2026-11-12 00:00.",
+          "opposite": "With 2026-11-20 typed in the panel's Day field first, the log reads Date 2026-11-20 00:00.",
+          "defect": "The panel is handed the text 2026-11-12T00:00:00, so it logs no Date and its log stays empty."
+        },
+        {
+          "for": "M2.X6",
+          "page": "The bedside dose check on the refusals screen, the rendering twin of the page whose chart status its own converter writes, on the host whose app's JSON writes enums by name: a container's Status, a BedsideDoseStatus, rendered as a NativeDropDown of Due, Given and Missed, and a Check the dose button that GETs the resident's chart, whose Status the app's options write with no converter of its own; When the chart's Status, or the container's Status where the reply holds no chart, Eq Given, dose reads given, Else not given. One view at two addresses: a resident with no chart and one whose chart says missed.",
+          "gesture": "Open the check of the resident with no chart, pick Given in Status and click Check the dose.",
+          "outcome": "dose reads given.",
+          "opposite": "On the check of the resident whose chart says missed, with Given picked, dose reads not given.",
+          "defect": "The choice keeps the app's form, so Given is written by name and the field's number never equals it, and dose reads not given."
+        },
+        {
+          "for": "M2.X7",
+          "page": "The visit day check on the refusals screen, on the host whose app's JSON writes a DateTime by a converter of its own, day first: the visit panel, a ConformanceComponent, and Show the visit day, which GETs the visit and sets the panel's Day to the visit's Rescheduled, a DateTime? the converter writes, IfNull the panel's Day. Its twin, the visit ward page, holds the same panel and visit, and Show the visit ward writes the visit's Ward, a string the converter does not write, IfNull the panel's Text into ward.",
+          "gesture": "Open the visit day check.",
+          "outcome": "The page is refused where the view renders with M2.X7's message, naming visit.Rescheduled.",
+          "opposite": "On the same host the visit ward page renders, and Show the visit ward writes North into ward.",
+          "defect": "The choice is refused with the sentence of a live object's member, which names no choice, so the heading reads A live object takes 'visit.Rescheduled' as JavaScript holds its type."
         }
       ],
       "verdicts": [

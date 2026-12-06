@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using Alis.Reactive.Schema;
+using Alis.Reactive.TypeKnowledge;
 using Alis.Reactive.ValuesAndSources;
 
 namespace Alis.Reactive.Conditions;
@@ -24,7 +25,8 @@ public static class MembershipTests
     /// <param name="source">The source the test reads.</param>
     /// <param name="values">The values, each written in the form the source holds its value in.</param>
     /// <returns>A source that is true when the value equals one of them.</returns>
-    public static TypedSource<bool> In<TValue>(this TypedSource<TValue> source, params TValue[] values) => Keys.IsDateOrTime<TValue>() || source.Form.Own is not null ? AnyKeyEqual(source, values) : Included(source, values);
+    public static TypedSource<bool> In<TValue>(this TypedSource<TValue> source, params TValue[] values)
+        => Keys.IsDateOrTime<TValue>() || source.Form.Own is not null || IsADecimalWrittenAsText<TValue>(source.Form) ? AnyKeyEqual(source, values) : Included(source, values);
 
     /// <summary>Tests that the source's value equals one of the items a list holds when the condition runs, as <c>Any(item =&gt; item == value)</c> reads it.</summary>
     /// <param name="source">The source the test reads.</param>
@@ -93,12 +95,19 @@ public static class MembershipTests
         Comparisons.RefuseTwoValuesWhereOneIsInItsOwnForm(source.Form);
         Comparisons.RefuseTwoValuesWhereOneIsInItsOwnForm(Sources.FormOf(values));
         if (!source.Form.WritesAsAScalar<TValue>()) throw Comparisons.ComparesObjects();
-        var value = Keys.Of<TValue>(source.Expression, source.Form);
-        var itemEqualsTheValue = new FnExpression([Item], new OpExpression(Operator.Eq, [Keys.Of<TValue>(new RefExpression(Item), Sources.FormOf(values)), value]));
+        var listsForm = Sources.FormOf(values);
+        var byValue = IsADecimalWrittenAsText<TValue>(source.Form) || IsADecimalWrittenAsText<TValue>(listsForm);
+        var inTheLiveForm = !byValue && source.Form.MeetsInTheLiveForm(listsForm) && !Keys.IsDateOrTime<TValue>();
+        var held = inTheLiveForm ? source.Form.IntoLive<TValue>(source.Expression, Comparisons.ComparesAValueWrittenOtherwise) : source.Expression;
+        var item = inTheLiveForm ? listsForm.IntoLive<TValue>(new RefExpression(Item), Comparisons.ComparesAValueWrittenOtherwise) : new RefExpression(Item);
+        var value = Keys.Of<TValue>(held, source.Form);
+        var itemEqualsTheValue = new FnExpression([Item], new OpExpression(byValue ? Operator.EqDecimal : Operator.Eq, [Keys.Of<TValue>(item, listsForm), value]));
         var anyItem = new CallExpression([new MemberStep("some")], PathMembers.RequiredIfHeld, Sources.Of(values), [itemEqualsTheValue]);
         var valueIsRead = new OpExpression(Operator.Eq, [value, value]);
         return new Computed<bool>(new OpExpression(Operator.Cond, [valueIsRead, anyItem, valueIsRead]), source.Form.Computed);
     }
+
+    private static bool IsADecimalWrittenAsText<TValue>(HeldForm form) => ComparedTypes.IsDecimal(typeof(TValue)) && form.WritesItsNumberAsText(typeof(TValue));
 
     private static TypedSource<bool> AnyKeyEqual<TValue>(TypedSource<TValue> source, TValue[] values)
         => values.Length == 0 ? source.NotEq(source) : values.Select(source.Eq).Aggregate(Comparisons.Or);

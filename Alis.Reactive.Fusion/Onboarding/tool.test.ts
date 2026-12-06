@@ -273,6 +273,7 @@ test("every key of SliceFacts is a row of SKILL.md's keys table, and every row a
 test("a record does not depend on the order EJ2 raised its events in, nor on the order of a payload's keys", () => {
   const click = (keys: readonly string[]): Call => ({ name: "clicked", value: { type: "object", members: Object.fromEntries(keys.map((key) => [key, { type: key === "index" ? "number" : "string" }])) }, rest: [] });
   const input = (seen: readonly Call[]): RecordInput => ({
+    ej2: "33.1.47",
     root: { module: "@syncfusion/ej2-inputs", name: "Rating" },
     watched: [
       { name: "clicked", target: { module: "@syncfusion/ej2-inputs", mirror: "Rating.clicked", named: false } },
@@ -289,7 +290,7 @@ test("a record does not depend on the order EJ2 raised its events in, nor on the
   const inOrder = recordRows(input([click(["index", "label"]), created, click(["index", "name"])]));
   assert.deepEqual(recordRows(input([click(["name", "index"]), created, click(["label", "index"])])), inOrder);
   assert.deepEqual(inOrder, [
-    "probe\t1",
+    "probe\t1\t33.1.47",
     "observed\tclicked",
     "argument\tclicked\t0\tobject\tfalse",
     "observed\tcreated",
@@ -306,6 +307,7 @@ test("a type only the probe describes is named under its slice's EJ2 class, once
   const module = "@syncfusion/ej2-calendars";
   const payload = (key: string, member: string, type: string): Call => ({ name: key, value: { type: "object", members: { model: { type: "object", members: { [member]: { type } } } } }, rest: [] });
   const rows = recordRows({
+    ej2: "33.1.47",
     root: { module, name: "DatePicker" },
     watched: [
       { name: "focus", target: { module, mirror: "FocusEventArgs", named: true } },
@@ -319,7 +321,7 @@ test("a type only the probe describes is named under its slice's EJ2 class, once
     answersNull: [],
   });
   assert.deepEqual(rows, [
-    "probe\t1",
+    "probe\t1\t33.1.47",
     "observed\tfocus",
     "argument\tfocus\t0\tobject\tfalse",
     "observed\tclose",

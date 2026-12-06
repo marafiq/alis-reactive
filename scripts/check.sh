@@ -18,7 +18,8 @@ Runs every check that needs no browser, in order, and stops at the first that fa
      vitest over the runtime's pure tests, the onboarding skill's rules and every onboarded Fusion slice, then the browser bundle
   6. dotnet restore in locked mode, then dotnet build -c Release, then the doors each browser test's pages call,
      written by scripts/page-doors.cs and compared with the tracked spec/Reference/page-doors.json
-  7. dotnet format --verify-no-changes over the solution
+  7. dotnet format --verify-no-changes over the solution, loaded in the Release configuration step 6 built, so its
+     analyzers and their files are the ones the build just wrote
   8. the architecture tests but WhenAConsumerAppIsBuilt, which scripts/delivery.sh runs on the packs,
      the analyzer cases, the test rules' cases and the module tests
   9. python3 spec/tools/check.py --ci, with recorded TLC outcomes from spec/STATE.json
@@ -99,7 +100,7 @@ if ! git diff --exit-code -- "$doors"; then
 fi
 
 step "dotnet format --verify-no-changes"
-dotnet format Alis.Reactive.slnx --verify-no-changes --severity warn --no-restore
+Configuration=Release dotnet format Alis.Reactive.slnx --verify-no-changes --severity warn --no-restore
 
 step "dotnet test tests/Alis.Reactive.ArchitectureTests, but WhenAConsumerAppIsBuilt"
 dotnet test tests/Alis.Reactive.ArchitectureTests -c Release --no-build --filter "FullyQualifiedName!~WhenAConsumerAppIsBuilt"

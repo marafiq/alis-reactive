@@ -337,19 +337,20 @@ internal sealed class RequestWriter<TModel> : IDefaultRoutes
     }
 
     private IReadOnlyList<Expression> BusyTargets()
-        => _busy == BusyChoice.Page ? [] : _busy == BusyChoice.Targets ? [.. _busyIds.Select(ElementTarget)] : WrittenBySuccess();
+        => _busy == BusyChoice.Page ? [] : _busy == BusyChoice.Targets ? [.. _busyIds.Select(ElementTarget)] : WhatItModifies();
 
-    private IReadOnlyList<Expression> WrittenBySuccess()
+    private IReadOnlyList<Expression> WhatItModifies()
     {
         var boundOnceTheRequestStarts = new HashSet<string>(_success.Do.OfType<LetStatement>().Select(let => let.Name).Append(_reply.Name).Append(_argument.Name), StringComparer.Ordinal);
-        var written = new Dictionary<string, Expression>(StringComparer.Ordinal);
+        var modified = new Dictionary<string, Expression>(StringComparer.Ordinal);
         foreach (var statement in _success.Do)
         {
             var (key, target) = TargetWrittenBy(statement, boundOnceTheRequestStarts);
-            if (key is not null && !written.ContainsKey(key)) written.Add(key, target!);
+            if (key is not null && !modified.ContainsKey(key)) modified.Add(key, target!);
         }
 
-        return [.. written.Values];
+        if (_parts.ContainerId is { } container && !modified.ContainsKey(container)) modified.Add(container, ElementTarget(container));
+        return [.. modified.Values];
     }
 
     private static (string? Key, Expression? Target) TargetWrittenBy(Statement statement, HashSet<string> boundOnceTheRequestStarts)

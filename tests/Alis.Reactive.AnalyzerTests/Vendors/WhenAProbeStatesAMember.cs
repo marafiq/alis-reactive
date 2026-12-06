@@ -11,7 +11,7 @@ namespace Alis.Reactive.AnalyzerTests.Vendors;
 public sealed class WhenAProbeStatesAMember
 {
     private const string Type = "format\t1\ntype\tapi:Gauge@1\tapi\tGauge\tinterface\tGauge\n";
-    private const string Probe = "probe\t1\nmember\tapi\tGauge\tvalue\tproperty\tfalse\tfalse\tfalse\n";
+    private const string Probe = "probe\t1\t33.1.47\nmember\tapi\tGauge\tvalue\tproperty\tfalse\tfalse\tfalse\n";
     private const string Missing = "Declaration member 'Gauge.Value' names 'value', which type 'Gauge' in module 'api' and its bases do not make public; name a public member of that type";
 
     [AcceptedCase]
@@ -26,17 +26,21 @@ public sealed class WhenAProbeStatesAMember
     public Task a_probe_of_another_format_is_not_read()
         => Check<ALIS016PublicMemberExists>("public Property<int> {|#0:Value|} => Property<int>();", Type, Probe.Replace("probe\t1", "probe\t2"), Report(ALIS016PublicMemberExists.Id, Missing));
 
+    [RefusedCase]
+    public Task a_probe_that_names_no_ej2_version_is_not_read()
+        => Check<ALIS016PublicMemberExists>("public Property<int> {|#0:Value|} => Property<int>();", Type, Probe.Replace("probe\t1\t33.1.47", "probe\t1"), Report(ALIS016PublicMemberExists.Id, Missing));
+
     [AcceptedCase]
     public Task a_probe_alone_checks_nothing()
         => Check<ALIS016PublicMemberExists>("public Property<int> Value => Property<int>();", null, Probe);
 
     [AcceptedCase]
     public Task a_type_the_probe_saw_is_mirrored()
-        => Check<ALIS015MirroredTypeExists>("public Property<int> Value => Property<int>();", Type.Replace("\tGauge\tinterface", "\tOther\tinterface"), "probe\t1\ntype\tapi\tGauge\n");
+        => Check<ALIS015MirroredTypeExists>("public Property<int> Value => Property<int>();", Type.Replace("\tGauge\tinterface", "\tOther\tinterface"), "probe\t1\t33.1.47\ntype\tapi\tGauge\n");
 
     [RefusedCase]
     public Task a_type_another_module_saw_is_not_mirrored()
-        => Check<ALIS015MirroredTypeExists>("public Property<int> Value => Property<int>();", Type.Replace("\tGauge\tinterface", "\tOther\tinterface"), "probe\t1\ntype\tother\tGauge\n", Report(ALIS015MirroredTypeExists.Id, "Declaration 'Gauge' mirrors type 'Gauge' in module 'api', which the vendor contract lacks; name a type in the project's TypeScript program"), true);
+        => Check<ALIS015MirroredTypeExists>("public Property<int> Value => Property<int>();", Type.Replace("\tGauge\tinterface", "\tOther\tinterface"), "probe\t1\t33.1.47\ntype\tother\tGauge\n", Report(ALIS015MirroredTypeExists.Id, "Declaration 'Gauge' mirrors type 'Gauge' in module 'api', which the vendor contract lacks; name a type in the project's TypeScript program"), true);
 
     [RefusedCase]
     public Task a_member_the_probe_saw_null_needs_a_nullable_type()
@@ -64,11 +68,11 @@ public sealed class WhenAProbeStatesAMember
 
     [AcceptedCase]
     public Task a_member_the_probe_saw_take_null_takes_a_nullable_type()
-        => Check<ALIS019ValueNullability>("public Property<string?> Value => Property<string?>();", Type + "member\tapi:Gauge@1.value\tapi:Gauge@1\tvalue\tproperty\tfalse\tfalse\tfalse\tfalse\n", "probe\t1\ntakes-null\tapi\tGauge\tvalue\n");
+        => Check<ALIS019ValueNullability>("public Property<string?> Value => Property<string?>();", Type + "member\tapi:Gauge@1.value\tapi:Gauge@1\tvalue\tproperty\tfalse\tfalse\tfalse\tfalse\n", "probe\t1\t33.1.47\ntakes-null\tapi\tGauge\tvalue\n");
 
     [RefusedCase]
     public Task a_null_the_probe_saw_on_another_member_does_not_reach_this_one()
-        => Check<ALIS019ValueNullability>("public Property<string?> Value => Property<{|#0:string?|}>();", Type + "member\tapi:Gauge@1.value\tapi:Gauge@1\tvalue\tproperty\tfalse\tfalse\tfalse\tfalse\n", "probe\t1\ntakes-null\tapi\tGauge\tother\n", Report(ALIS019ValueNullability.Id, "Declaration member 'Gauge.Value' writes null to vendor member 'value', which does not take null; declare a non-nullable C# type"));
+        => Check<ALIS019ValueNullability>("public Property<string?> Value => Property<{|#0:string?|}>();", Type + "member\tapi:Gauge@1.value\tapi:Gauge@1\tvalue\tproperty\tfalse\tfalse\tfalse\tfalse\n", "probe\t1\t33.1.47\ntakes-null\tapi\tGauge\tother\n", Report(ALIS019ValueNullability.Id, "Declaration member 'Gauge.Value' writes null to vendor member 'value', which does not take null; declare a non-nullable C# type"));
 
     private static DiagnosticResult Report(string id, string message) => new DiagnosticResult(id, DiagnosticSeverity.Error).WithLocation(0).WithMessage(message);
 

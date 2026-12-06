@@ -635,8 +635,8 @@ and `--measure-parallelism` the count of tests a run takes at once (2.8).
   partial, so MVC has compiled and rendered that view and its partial. Neither readiness request opens a test world.
 - **`.github/workflows/nightly.yml`** runs CI, every probe and `scripts/doctor.sh --latest`, and opens an issue on
   failure. TLC execution belongs to the Mac's spec-first loop.
-- **`.github/workflows/syncfusion-upgrade.yml`**, on a change to the pins: `pin-syncfusion.mjs --check`, the EJ2 browser probes, then the
-  fusion pool.
+- **`.github/workflows/syncfusion-upgrade.yml`**, on a change to the pins: `pin-syncfusion.mjs --check`, every slice probed again by
+  `onboard-all.ts` with no file changed, the EJ2 browser probes, then the fusion pool.
 - **`.github/workflows/nuget-publish.yml`**, on a `v*` tag: `verify-release-tag.sh`; ci on the tag; one pack job, its expected ids 2.9's six; verify-net48 and
   delivery-net10 restore those exact packages; publish pushes the same files by trusted publishing, in the
   `nuget-release` environment: nuget.org's policy names this repository, this workflow's file and that environment, so

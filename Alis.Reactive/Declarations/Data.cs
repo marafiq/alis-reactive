@@ -13,8 +13,10 @@ namespace Alis.Reactive.Declarations;
 /// </summary>
 /// <remarks>
 /// A member the data lacks reads the value the app's JSON gives it in a new object of its class, and data that
-/// holds nothing reads nothing. A number, a boolean, an enum written as its number and a date read as their type,
-/// whether the data holds them as JSON writes them or as text.
+/// holds nothing reads nothing. A member of a server-pushed message reads as the app's JSON wrote it, as a response
+/// body's member does, and is converted where a comparison, a choice or a live object takes it. In other data, a
+/// number, a boolean, an enum written as its number and a date read as their type, whether the data holds them as
+/// JSON writes them or as text.
 /// </remarks>
 /// <typeparam name="T">The class of the data, as the app's JSON writes it.</typeparam>
 public sealed class Data<T> : TypedSource<T>
@@ -43,6 +45,7 @@ public sealed class Data<T> : TypedSource<T>
     /// <returns>A source of the member's value.</returns>
     public TypedSource<TResult> Read<TResult>(Expression<Func<T, TResult>> path)
     {
+        if (Form.IsTheAppsOwn) return DataReads.Past<TResult>(Expression, Form, path, Form.DataOptions);
         var live = _writer.Content.Json.LiveForm;
         var read = DataReads.Past<TResult>(Expression, Form, path, live);
         var writtenByItsOwnConverter = read.Form.Own is { Member.HasItsOwnConverter: true };

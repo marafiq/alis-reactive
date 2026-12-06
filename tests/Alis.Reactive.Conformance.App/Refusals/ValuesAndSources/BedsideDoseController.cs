@@ -20,11 +20,25 @@ public sealed class BedsideDoseController : Controller
     [HttpGet(RefusalPages.BedsideDoseChosenAsGiven)]
     public IActionResult ChosenAsGiven() => View("/Refusals/ValuesAndSources/BedsideDoseChosenAsGiven.cshtml", OfAResidentWithAMissedDose());
 
+    [HttpGet(RefusalPages.BedsideDoseOfNoChartTheAppWrites)]
+    public IActionResult OfNoChartTheAppWrites() => View("/Refusals/ValuesAndSources/BedsideDoseAgainstTheAppsChart.cshtml",
+        new BedsideDose { Resident = "Ben Okafor", Chart = BedsideDoses.AppsChartOfAResidentWithNoChart, Statuses = TheStatuses() });
+
+    [HttpGet(RefusalPages.BedsideDoseOfAMissedDoseTheAppWrites)]
+    public IActionResult OfAMissedDoseTheAppWrites() => View("/Refusals/ValuesAndSources/BedsideDoseAgainstTheAppsChart.cshtml",
+        new BedsideDose { Resident = "Ada Hart", Chart = BedsideDoses.AppsChartOfAResidentWithAMissedDose, Statuses = TheStatuses() });
+
     [HttpGet(BedsideDoses.ChartOfAResidentWithNoChart)]
     public IActionResult ChartOfAResidentWithNoChart() => Json(new BedsideChartSearch { Resident = "Ben Okafor" });
 
     [HttpGet(BedsideDoses.ChartOfAResidentWithAMissedDose)]
     public IActionResult ChartOfAResidentWithAMissedDose() => Json(new BedsideChartSearch { Resident = "Ada Hart", Chart = new BedsideChart { Status = BedsideDoseStatus.Missed } });
+
+    [HttpGet(BedsideDoses.AppsChartOfAResidentWithNoChart)]
+    public IActionResult AppsChartOfAResidentWithNoChart() => Json(new BedsideAppsChartSearch { Resident = "Ben Okafor" });
+
+    [HttpGet(BedsideDoses.AppsChartOfAResidentWithAMissedDose)]
+    public IActionResult AppsChartOfAResidentWithAMissedDose() => Json(new BedsideAppsChartSearch { Resident = "Ada Hart", Chart = new BedsideAppsChart { Status = BedsideDoseStatus.Missed } });
 
     private static BedsideDose OfAResidentWithNoChart() => new() { Resident = "Ben Okafor", Chart = BedsideDoses.ChartOfAResidentWithNoChart, Statuses = TheStatuses() };
 
@@ -75,6 +89,18 @@ public sealed class BedsideChart
     public BedsideDoseStatus Status { get; init; }
 }
 
+public sealed class BedsideAppsChartSearch
+{
+    public string Resident { get; init; } = "";
+
+    public BedsideAppsChart? Chart { get; init; }
+}
+
+public sealed class BedsideAppsChart
+{
+    public BedsideDoseStatus Status { get; init; }
+}
+
 public enum BedsideDoseStatus
 {
     Due,
@@ -91,6 +117,10 @@ public static class BedsideDoses
     public const string ChartOfAResidentWithNoChart = Root + "chart/none";
 
     public const string ChartOfAResidentWithAMissedDose = Root + "chart/missed";
+
+    public const string AppsChartOfAResidentWithNoChart = Root + "chart-the-app-writes/none";
+
+    public const string AppsChartOfAResidentWithAMissedDose = Root + "chart-the-app-writes/missed";
 
     public static readonly AppEvent CheckTheDose = AppEvent.Declare();
 }

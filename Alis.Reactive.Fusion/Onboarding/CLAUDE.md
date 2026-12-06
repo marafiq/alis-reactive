@@ -18,13 +18,13 @@ corrections, 2026-12-02 and 2026-12-04).
 |---|---|
 | `slice.ts` | run a slice script that is the main module |
 | `onboard-all.ts` | run every slice folder's script |
-| `onboard.ts` | order the stages over the slices and print the outcome |
+| `onboard.ts` | order the stages over the slices against the EJ2 version the repository pins, and print the outcome |
 | `facts.ts` | the slice script's keys and types, the slice they name, and its arguments read once as C# types |
 | `repository.ts` | the repository's paths |
 | `contract.ts` | EJ2's type table, rebuilt when the hash of its inputs changes |
 | `table.ts` | parse and query EJ2's type table |
 | `probe.ts` | run a slice's scenes in Chromium and write its record |
-| `page.ts` | open a probe page: the slice mounted, its events watched, every request but the page's own answered empty or aborted |
+| `page.ts` | open a probe page: the slice mounted, its events watched, every request but the page's own answered empty or aborted, and the EJ2 version it loads |
 | `settle.ts` | end a gesture in the page once the calls the probe saw stop growing, and refuse a page whose calls still grow |
 | `scenes.ts` | the pages a probe opens and the events and templates it watches, from the slice script |
 | `checks.ts` | check the slice script's stated facts in the page: nulls, literals, returns, fluent methods |

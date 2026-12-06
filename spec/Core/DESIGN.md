@@ -112,7 +112,10 @@ Terms used throughout:
 - D2.4 A request body names each member as the endpoint's binder reads it, one rule per host:
   - net10: the name System.Text.Json's contract gives the member under the endpoint's MVC `JsonOptions`
     (`JsonPropertyName`, else the naming policy), read from `JsonSerializerOptions.GetTypeInfo`
-    (`probe:core-frombody-binds-json-name`).
+    (`probe:core-frombody-binds-json-name`). A partial's inputs name the steps of its prefix by the naming policy
+    alone, since the partial's view holds the prefix as text and no type of the model above it, so `PartialFor`
+    refuses, where the view renders, a member whose JSON name differs past case from its C# name as the naming policy
+    writes it, naming the member and both names (X2.6).
   - net48: the CLR name, which MVC 5's `JsonValueProviderFactory` and `DefaultModelBinder` match ignoring case
     (`probe:mvc5-json-value-provider-case`).
 - D2.5 Form-data and query keys are binding names (CLR names) on both hosts, since MVC binds form and query
@@ -172,6 +175,12 @@ Terms used throughout:
   key that agree, so the server's message for `Kin.Name` shows at that input.
 - `X2.5` analyzer: a member lambda that names the model itself: "m => m names the model, not a member of it; name
   the member the input binds, as m => m.Name." At build by ALIS033, and where the view renders on code it does not follow (D18.6): new:N18.10.
+- `X2.6` refusal (D2.4): on net10 `PartialFor` over a member whose JSON name differs past case from its C# name as the
+  app's naming policy writes it is refused where the view renders with "'{member}' renders a partial whose inputs a
+  JSON body names under '{prefix}', the C# name {name} as the app's naming policy writes it, and the endpoint binds
+  {name} by its JSON name '{json}'; give {name} a JSON name that differs from '{prefix}' by case alone, or bind its
+  members in this view."; beside a JSON name that differs by case alone the page renders and the endpoint binds the
+  partial's input a JSON body sends.
 
 ## Q3. Shapes and conversion
 
@@ -2265,6 +2274,9 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
   member, and on net10 the same view renders.
 - `X9.49` behavior (D9.23): a path value read as "." sends no request and runs its `Finally`, and so does one read as
   "..".
+- `X9.50` behavior (D9.15): a JSON body's `Set` member past a list position is sent, and checked, beside the
+  container's inputs at that position, and where a `Set` member and an input send one binding name the input's value
+  is sent.
 
 ## Q10. The request's flow and its response
 
@@ -2863,6 +2875,10 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
 - `X10.30` behavior (D10.5, D10.6): a request whose success route reads JSON, answered 204, runs its catch-all with
   `Failure.Outcome` content, since the answer names no JSON type; the same request whose success route is of kind none
   runs its `OnSuccess`, since that route reads no body.
+- `X10.31` behavior (D10.19): a reply reads back the value an input of the container sent in form data at a list
+  position, `Request.Read(r => r.Members[1].Name)`.
+- `X10.32` behavior (D10.21): a request that sends a container holds its element busy beside the elements its success
+  route writes, and `Busy(elementId)` holds the element it names alone.
 
 ## Q11. Lanes and time
 
@@ -5623,7 +5639,11 @@ Each Schema.tla invariant is the browser's need, and each mutant drops the one r
   content is rendered by a traced request, so its plan's trace context is the server's span, and nested partials nest
   in the trace. The trace context is the run's, as its blocks' abort signals are (Q11), and `HttpSend` carries none.
 - D20.4 The spans are closed: a plan's boot, a handler run, a send and each of its attempts, a `MethodAsync`, a
-  `Confirm`, a hub invoke, each block of an `all`, and a slot's load and unload. A synchronous statement is no span: a
+  consumer's confirm among them, since the core names no consumer (D17.9), a hub invoke, each block of an `all`, and a
+  slot's load and unload. A slot's span is a child of the run that calls it, from the call until the slot holds what
+  it placed or emptied, or until its run ends first, as a run in its step the slot's release waits for does
+  (`Tracing.tla`'s `SlotCall`); a slot whose element left the page while it waited ends its span stopped. A
+  synchronous statement is no span: a
   `stop`, which a check that refused writes and no other C# does, a required member a holder lacks and a boundary error
   are events on the span that holds them; the `stop` is recorded as `alis.refused` with its reason, and a pipeline the
   page or its data halts against its declaration as `alis.stop`. An attempt follows OpenTelemetry's HTTP client conventions: the method, the status, the resend count
@@ -5673,6 +5693,8 @@ Each Schema.tla invariant is the browser's need, and each mutant drops the one r
 - `Tracing.tla:SinkFailureKeepsHeaders`
 - `Tracing.tla:RetriesAlwaysTraced`
 - `Tracing.tla:ResendCountSent`
+- `Tracing.tla:SlotLoadEndsAfterItsContent`
+- `Tracing.tla:SlotUnloadEndsAfterItsEmpty`
 - `probe:core-caller-line-follows-line-directive`
 
 **Doors.**
@@ -5707,6 +5729,9 @@ Each Schema.tla invariant is the browser's need, and each mutant drops the one r
 - `X20.9` behavior (D20.8): with the trace on, a save the endpoint's validation door refuses lists under the page's
   trace id the plan's render activity and, under the save's attempt span, the endpoint's validation activity naming
   its validator, its rule set and one failure.
+- `X20.10` behavior (D20.4, D20.6): with the trace on, a reply loaded into a slot lists its run span holding the
+  GET's send and a slot load span after it, and the slot's unload lists its run span holding a slot unload span,
+  each ended completed.
 
 ## Q21. Realtime: server-sent events and SignalR
 

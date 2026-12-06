@@ -83,15 +83,31 @@ internal sealed class HeldForm
         return alike ? null : Own ?? other.Own;
     }
 
+    internal bool MeetsInTheLiveForm(HeldForm partner) => Own is null && partner.Own is null && _fromApp != partner._fromApp;
+
     internal LitExpression Beside<TValue>(TValue value) => Own is { } own ? new(own.Member.Written(value, typeof(TValue))) : new(JsonSerializer.SerializeToElement(value, DataOptions));
+
+    internal Expression AsItHolds<TValue>(TValue value)
+    {
+        var written = Beside(value);
+        var holdsTheLiveForm = !_fromApp && Own is null;
+        return holdsTheLiveForm && LiveShapes.Converts(DataOptions.GetTypeInfo(typeof(TValue)), out var shape) ? new AsExpression(written, shape) : written;
+    }
 
     internal LitExpression Beside(object? value, Type type) => Own is { } own ? new(own.Member.Written(value, type)) : new(JsonSerializer.SerializeToElement(value, DataOptions.GetTypeInfo(type)));
 
-    internal Expression IntoLive<TValue>(Expression held) => IntoLive<TValue>(held, new HeldIntoLive(_json, _read));
+    internal Expression IntoLive<TValue>(Expression held) => IntoLive<TValue>(held, HeldIntoLive.TakenByALiveObject);
 
-    internal Expression NumbersAndDatesIntoLive<TValue>(Expression held) => IntoLive<TValue>(held, null);
+    internal Expression IntoLive<TValue>(Expression held, WrittenOtherwise refusal) => MappedIntoLive<TValue>(held, new HeldIntoLive(_json, _read, refusal));
 
-    private Expression IntoLive<TValue>(Expression held, HeldIntoLive? into)
+    internal Expression NumbersAndDatesIntoLive<TValue>(Expression held) => MappedIntoLive<TValue>(held, null);
+
+    internal bool WritesItsNumberAsText(Type type) => ComparedTypes.IsNumber(type) && LiveShapes.Converts(DataOptions.GetTypeInfo(type), out _);
+
+    internal Expression AsItsNumber(Type type, Expression held)
+        => ComparedTypes.IsNumber(type) && LiveShapes.Converts(DataOptions.GetTypeInfo(type), out var shape) ? new AsExpression(held, shape) : held;
+
+    private Expression MappedIntoLive<TValue>(Expression held, HeldIntoLive? into)
     {
         if (Own is not { } own)
             return _fromApp && LiveShapes.Converts(DataOptions.GetTypeInfo(typeof(TValue)), into, out var appShape) ? new AsExpression(held, appShape) : held;

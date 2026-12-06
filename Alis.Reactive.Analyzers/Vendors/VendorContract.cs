@@ -275,7 +275,7 @@ internal sealed class VendorContract
 
     private static void ReadProbe(SourceText? text, HashSet<(string Module, string Name)> types, Dictionary<(string Module, string Name), Dictionary<string, Member>> members, HashSet<(string Module, string Type, string Name)> takesNull, CancellationToken cancellationToken)
     {
-        if (text is null || text.Lines.Count == 0 || text.Lines[0].ToString() != "probe\t1") return;
+        if (text is null || text.Lines.Count == 0 || !text.Lines[0].ToString().StartsWith("probe\t1\t", StringComparison.Ordinal)) return;
         foreach (var line in text.Lines)
         {
             cancellationToken.ThrowIfCancellationRequested();

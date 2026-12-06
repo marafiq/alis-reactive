@@ -20630,6 +20630,271 @@
       "harness": [
         "seed"
       ]
+    },
+    {
+      "feature": "M6.F1",
+      "for": "X9.50",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "intakeForm",
+        "inputs",
+        "intakeValidator",
+        "intakeEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F2",
+      "for": "X10.31",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "intakeForm",
+        "inputs",
+        "intakeEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F2",
+      "for": "X10.32",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "intakeForm",
+        "inputs",
+        "intakeEndpoint",
+        "busy"
+      ],
+      "harness": [
+        "seed",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Composition.tla:Answer",
+          "on": "the POST each Save sends"
+        }
+      ]
+    },
+    {
+      "feature": "M21.F23",
+      "for": "M21.X213",
+      "index": 0,
+      "screen": "fusion-refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalFusion"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M15.F1",
+      "for": "X2.6",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M26.F2",
+      "for": "X20.10",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "tracing"
+      ],
+      "parts": [
+        "doses",
+        "cardSlot",
+        "roundEndpoint",
+        "collector"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M3.F1",
+      "for": "M3.X5",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalInputs",
+        "refusalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M3.F1",
+      "for": "M3.X6",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "numbersAsText"
+      ],
+      "parts": [
+        "refusalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M10.F1",
+      "for": "M10.X5",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "board",
+        "doses"
+      ],
+      "harness": [
+        "seed",
+        "push"
+      ],
+      "held": [
+        {
+          "verb": "push",
+          "action": "Realtime.tla:Message",
+          "on": "Escalation on WardEscalations"
+        }
+      ]
+    },
+    {
+      "feature": "M10.F1",
+      "for": "M10.X6",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "board",
+        "doses"
+      ],
+      "harness": [
+        "seed",
+        "push"
+      ],
+      "held": [
+        {
+          "verb": "push",
+          "action": "Realtime.tla:Message",
+          "on": "Escalation on WardEscalations"
+        }
+      ]
+    },
+    {
+      "feature": "M2.F1",
+      "for": "M2.X5",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "carePanel",
+        "notes"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F1",
+      "for": "M2.X6",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalInputs",
+        "refusalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M3.F1",
+      "for": "M3.X7",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "numbersAsText"
+      ],
+      "parts": [
+        "refusalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M3.F1",
+      "for": "M3.X8",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "numbersAsText"
+      ],
+      "parts": [
+        "refusalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F1",
+      "for": "M2.X7",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "dateConverter"
+      ],
+      "parts": [
+        "refusalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
     }
   ],
   "cells": [

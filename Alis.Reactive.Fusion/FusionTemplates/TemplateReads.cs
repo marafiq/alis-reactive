@@ -5,6 +5,10 @@ namespace Alis.Reactive.Fusion.FusionTemplates;
 
 internal static class TemplateReads
 {
+    private const string Readable = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 _-.";
+
+    internal static bool IsPlain(string text) => text.All(letter => Readable.IndexOf(letter) >= 0) && !text.Contains("  ");
+
     internal static string Text(IReadOnlyList<string> path) => Guarded(path, "${alisFusionText(data." + Path(path) + ")}");
 
     internal static string Url(IReadOnlyList<string> path) => Guarded(path, "${alisFusionUrl(data." + Path(path) + ")}");

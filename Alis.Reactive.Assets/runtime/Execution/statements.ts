@@ -1,6 +1,7 @@
-import { heldSlotsAtOrIn } from "../OwnershipAndState/index";
+import { callsASlot, heldSlotsAtOrIn } from "../OwnershipAndState/index";
 import {
   assertNever,
+  type CallExpression,
   type DoStatement,
   type Expression,
   type LetStatement,
@@ -11,7 +12,7 @@ import {
   type Statement,
 } from "../Schema/index";
 import { callsAHub } from "../Realtime/index";
-import type { Attributes, Traced } from "../Tracing/index";
+import type { Attributes, SpanName, Traced } from "../Tracing/index";
 import { got, heldOrNull, Stop, type Read } from "../ValuesAndSources/index";
 import { bind, isAnObject, type Context } from "./context";
 import { awaited, evaluate } from "./expressions";
@@ -53,7 +54,8 @@ export function execute(statement: Statement, context: Context): Step {
 
 function done(statement: DoStatement, context: Context): Step {
   if (!statement.await) {
-    evaluate(statement.expr, context);
+    if (callsASlotIn(statement.expr, context)) loadsOrUnloads(statement.expr, context);
+    else evaluate(statement.expr, context);
     return { kind: "completed", context };
   }
   const method = spanOf(statement.expr, context);
@@ -76,6 +78,24 @@ function bound(statement: LetStatement, context: Context): Step {
     default:
       return assertNever(statement.binds);
   }
+}
+
+function callsASlotIn(expr: Expression, context: Context): expr is CallExpression {
+  return expr.kind === "call" && expr.target.kind === "obj" && callsASlot(locatorOf(context, expr.target.id));
+}
+
+function loadsOrUnloads(call: CallExpression, context: Context): void {
+  const slot = context.trace.span(slotSpanOf(call.path), {});
+  void Promise.resolve(heldOrNull(awaited(call, context))).then((placed) => {
+    slot.end(placed === true ? "completed" : "stopped");
+  });
+}
+
+function slotSpanOf(path: readonly PathStep[]): SpanName {
+  const [method] = path;
+  if (method === "load") return "alis.slot.load";
+  if (method === "unload") return "alis.slot.unload";
+  throw new Error("The slot plugin has no member " + String(method) + ".");
 }
 
 function spanOf(expr: Expression, context: Context): Traced {

@@ -138,16 +138,24 @@ internal readonly record struct HeldMember(JsonTypeInfo Holder, JsonPropertyInfo
     internal string AsCSharpDeclaresIt => ClassNames.AsCSharpWritesIt(Holder.Type) + "." + WrittenMember.AsCSharpDeclaresIt(Holder, Member);
 }
 
+internal delegate string WrittenOtherwise(string read, string? member);
+
 internal sealed class HeldIntoLive
 {
     private readonly AppJson _json;
     private readonly string? _read;
+    private readonly WrittenOtherwise _refusal;
 
-    internal HeldIntoLive(AppJson json, string? read)
+    internal HeldIntoLive(AppJson json, string? read, WrittenOtherwise refusal)
     {
         _json = json;
         _read = read;
+        _refusal = refusal;
     }
+
+    internal static string TakenByALiveObject(string read, string? member) => member is null
+        ? $"A live object takes '{read}' as JavaScript holds its type, and the app's JSON converter writes it otherwise; pass the value from the server."
+        : $"A live object takes '{read}' as JavaScript holds its type, and the app's JSON converter writes '{member}' otherwise; give the member a JSON converter of its own, or pass the value from the server.";
 
     internal Shape? OfAnEnum(JsonTypeInfo held, HeldMember? at) => Mapped(held, held, _json.LiveForm.GetTypeInfo(held.Type), at);
 
@@ -158,7 +166,7 @@ internal sealed class HeldIntoLive
     {
         var written = EnumRows.EnumOf(held.Type);
         var theLiveForms = _json.LiveForm.Converters;
-        if (held.Options.Converters.Any(converter => !theLiveForms.Contains(converter) && converter.CanConvert(written))) throw WrittenOtherwise(held, at);
+        if (held.Options.Converters.Any(converter => !theLiveForms.Contains(converter) && converter.CanConvert(written))) throw Refused(held, at);
     }
 
     private Shape? Mapped(JsonTypeInfo declared, JsonTypeInfo source, JsonTypeInfo live, HeldMember? at)
@@ -168,23 +176,17 @@ internal sealed class HeldIntoLive
         var mapped = rows.Select(row => new LiveEnumValue(row.Held, OneScalar(JsonSerializer.SerializeToElement(row.Value, live), declared, at), row.Number)).ToArray();
         if (mapped.All(row => EnumRows.WrittenAlike(row.Held, row.Live))) return null;
         var joinsTextsWithNumbers = isFlags && mapped.Select(row => row.Live.ValueKind == JsonValueKind.String).Distinct().Count() > 1;
-        if (joinsTextsWithNumbers) throw WrittenOtherwise(declared, at);
+        if (joinsTextsWithNumbers) throw Refused(declared, at);
         var shape = new EnumShape(isFlags, isFlags ? [.. mapped.OrderByDescending(row => row.Number)] : mapped);
         return Nullable.GetUnderlyingType(declared.Type) is null ? shape : new NullableShape(shape);
     }
 
     private JsonElement OneScalar(JsonElement written, JsonTypeInfo declared, HeldMember? at)
-        => EnumRows.IsOneTextNumberOrBoolean(written) ? written : throw WrittenOtherwise(declared, at);
+        => EnumRows.IsOneTextNumberOrBoolean(written) ? written : throw Refused(declared, at);
 
     private string Named(JsonTypeInfo held, HeldMember? at) => at is { } member ? member.AsCSharpDeclaresIt : _read ?? ClassNames.AsCSharpWritesIt(held.Type);
 
-    private InvalidOperationException WrittenOtherwise(JsonTypeInfo held, HeldMember? at)
-    {
-        if (at is not { } member)
-            return new($"A live object takes '{Named(held, at)}' as JavaScript holds its type, and the app's JSON converter writes it otherwise; pass the value from the server.");
-        var named = member.AsCSharpDeclaresIt;
-        return new($"A live object takes '{_read ?? named}' as JavaScript holds its type, and the app's JSON converter writes '{named}' otherwise; give the member a JSON converter of its own, or pass the value from the server.");
-    }
+    private InvalidOperationException Refused(JsonTypeInfo held, HeldMember? at) => new(_refusal(_read ?? Named(held, at), at?.AsCSharpDeclaresIt));
 
     private static JsonSerializerOptions WrittenByItsOwn(JsonSerializerOptions options, JsonConverter own)
     {

@@ -69,6 +69,7 @@ public abstract class ReactiveValidator<T> : ReactiveValidator, IValidator<T>
     internal sealed override Type ModelType => typeof(T);
     private List<ValidationRule<T>> _rules = [];
     private IReadOnlyList<string> _sets = [];
+    private CascadeMode _ruleLevelCascadeMode = CascadeMode.Continue;
 
     /// <summary>Makes the validator; a derived class writes its rules in its constructor.</summary>
     [SuppressMessage("ApiDesign", "RS0022:Constructor make noninheritable base class inheritable", Justification = "An app derives from the typed validator; the untyped base stays closed and holds no protected member.")]
@@ -78,7 +79,10 @@ public abstract class ReactiveValidator<T> : ReactiveValidator, IValidator<T>
 
     /// <summary>Gets or sets the cascade mode of every rule of the validator that names none of its own.</summary>
     protected CascadeMode RuleLevelCascadeMode
-    { get; set; } = CascadeMode.Continue;
+    {
+        get => _ruleLevelCascadeMode;
+        set => _ruleLevelCascadeMode = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>Starts the rule of one member of the model.</summary>
     /// <param name="member">The member, as a member path.</param>

@@ -9,10 +9,12 @@ import { scriptEnding, sliceOf, type SliceFacts } from "./facts.ts";
 import { generate } from "./generate.ts";
 import type { SliceModel } from "./ir.ts";
 import { identifier } from "./names.ts";
+import { pinnedEj2 } from "./onboard.ts";
 import { readRecord } from "./record.ts";
 import { components } from "./repository.ts";
 
 const model = contractTable();
+const pinned = pinnedEj2();
 const folders = readdirSync(components, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
@@ -25,7 +27,7 @@ async function modelOf(folder: string): Promise<SliceModel> {
   const loaded: unknown = await import(pathToFileURL(script).href);
   const slice = sliceOf(script, (loaded as { readonly default: SliceFacts }).default);
   if (slice.kind === "refused") assert.fail(slice.reason);
-  return generate(model, slice.config, readRecord(readFileSync(path.join(slice.folder, slice.name + ".probe.tsv"), "utf8")));
+  return generate(model, slice.config, readRecord(readFileSync(path.join(slice.folder, slice.name + ".probe.tsv"), "utf8"), pinned));
 }
 
 for (const folder of scripted) {
@@ -59,7 +61,7 @@ test("over every slice's model each type and parameter is named by an identifier
 test("no two slices' records describe one type, so the analyzers read each slice's own", () => {
   const holders = new Map<string, string[]>();
   for (const folder of scripted) {
-    for (const type of readRecord(readFileSync(path.join(components, folder, folder + ".probe.tsv"), "utf8")).types) holders.set(type, [...(holders.get(type) ?? []), folder]);
+    for (const type of readRecord(readFileSync(path.join(components, folder, folder + ".probe.tsv"), "utf8"), pinned).types) holders.set(type, [...(holders.get(type) ?? []), folder]);
   }
   assert.deepEqual([...holders].filter(([, held]) => held.length > 1).map(([type, held]) => type + " in " + held.join(", ")), []);
 });

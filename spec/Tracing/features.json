@@ -171,7 +171,7 @@
     },
     {
       "id": "M26.F2",
-      "summary": "The diagnostics port, its spans and its sinks. The browser has one diagnostics port, internal, called at the dispatch of each union, which returns nothing the runtime reads, so on and off run the same statements in the same order with the same results. Its spans are closed: a plan's boot, a handler run, a send and each of its attempts, a MethodAsync, a Confirm, a hub invoke, each block of an all, and a slot's load and unload; a stop with its reason, a required member a holder lacks, a refused check and a boundary error are events on the span that holds them. A span records ids, kinds, member wire names, event names, the route template, the status, the attempt and the outcome, never a value. Every span ends exactly once and after its children, however its run ends: completed, stopped, replaced or disposed. The port has two sinks: the console, which prints every boundary error and, under on with console set, each ended span; and the object a page registers under the sink contract trace, which the OpenTelemetry adapter, a separate package the core names nowhere, fulfils (M26.D1). A sink's error is the one error the port catches: it is logged once, and the run goes on. Today both lines log through a level and print the values they are given.",
+      "summary": "The diagnostics port, its spans and its sinks. The browser has one diagnostics port, internal, called at the dispatch of each union, which returns nothing the runtime reads, so on and off run the same statements in the same order with the same results. Its spans are closed: a plan's boot, a handler run, a send and each of its attempts, a MethodAsync, a consumer's confirm among them, since the core names no consumer (D17.9), a hub invoke, each block of an all, and a slot's load and unload; a stop with its reason, a required member a holder lacks, a refused check and a boundary error are events on the span that holds them. A span records ids, kinds, member wire names, event names, the route template, the status, the attempt and the outcome, never a value. Every span ends exactly once and after its children, however its run ends: completed, stopped, replaced or disposed. The port has two sinks: the console, which prints every boundary error and, under on with console set, each ended span; and the object a page registers under the sink contract trace, which the OpenTelemetry adapter, a separate package the core names nowhere, fulfils (M26.D1). A sink's error is the one error the port catches: it is logged once, and the run goes on. Today both lines log through a level and print the values they are given.",
       "status": "new",
       "types": [],
       "claims": [],
@@ -230,7 +230,7 @@
         },
         {
           "line": "proposed",
-          "text": "Its spans are closed: a plan's boot, a handler run, a send and each of its attempts, a MethodAsync, a Confirm, a hub invoke, each block of an all, and a slot's load and unload. A stop with its reason, a required member a holder lacks, a refused check and a boundary error are events on the span that holds them, and an attempt records its method, its status, its resend count and its URL as its route template (D20.4).",
+          "text": "Its spans are closed: a plan's boot, a handler run, a send and each of its attempts, a MethodAsync, a consumer's confirm among them, since the core names no consumer (D17.9), a hub invoke, each block of an all, and a slot's load and unload. A stop with its reason, a required member a holder lacks, a refused check and a boundary error are events on the span that holds them, and an attempt records its method, its status, its resend count and its URL as its route template (D20.4).",
           "doors": [
             "N20.1"
           ]
@@ -330,7 +330,9 @@
         "Tracing.tla:EveryStartedSpanEnds",
         "Tracing.tla:ChildEndsBeforeParent",
         "Tracing.tla:SinkFailureChangesNothing",
-        "Tracing.tla:SinkFailureKeepsHeaders"
+        "Tracing.tla:SinkFailureKeepsHeaders",
+        "Tracing.tla:SlotLoadEndsAfterItsContent",
+        "Tracing.tla:SlotUnloadEndsAfterItsEmpty"
       ],
       "defects": [
         {
@@ -343,6 +345,10 @@
         },
         {
           "id": "X20.8",
+          "rung": "behavior"
+        },
+        {
+          "id": "X20.10",
           "rung": "behavior"
         }
       ],
@@ -372,6 +378,15 @@
           "outcome": "census reads 12; the collector lists under the page's trace id one run span holding a send span whose one attempt is POST, route template /Wards/{ward}/Doses, status 200, and a chained send span whose one attempt is GET, route template /Wards/{ward}/Census, status 200; each search lists no span.",
           "opposite": "Click Save with the name empty: the name shows Name is required., and the collector lists one run span holding the refused check as an event and no send span.",
           "defect": "A port that records values writes the attempt's URL as /Wards/North/Doses and the form's fields among the send's attributes, so the search for North or Ruth lists the send and the app's data reaches its telemetry; one that starts a send span before the request's check lists a send for the refused save."
+        },
+        {
+          "for": "X20.10",
+          "page": "A resident card page on the round, whose view renders the trace on, on the host whose layout registers the OpenTelemetry adapter exporting to the harness's collector. Its Open the card button GETs the card's HTML and loads it into the slot card; its Close the card button unloads card and writes Closed into card-status.",
+          "gesture": "Click Open the card; wait until card reads Ruth, room 4; click Close the card; wait until card-status reads Closed; open the harness's collector page.",
+          "outcome": "The collector lists under the page's trace id the GET's run span holding its send span, with the GET's attempt, and after it an alis.slot.load span, and the Close run span holding an alis.slot.unload span, each ended completed.",
+          "opposite": "With the render not recorded, the same clicks open and close the card, and the collector lists no span.",
+          "defect": "A port with no slot span lists the load's run holding its send alone and the unload's run holding nothing, so an operator reads no load or unload in the trace.",
+          "observes": "Tracing.tla:SlotCall"
         }
       ],
       "verdicts": []

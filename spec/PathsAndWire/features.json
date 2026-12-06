@@ -352,6 +352,10 @@
         {
           "id": "X3.14",
           "rung": "behavior"
+        },
+        {
+          "id": "X2.6",
+          "rung": "refusal"
         }
       ],
       "promises": [
@@ -466,6 +470,14 @@
           "outcome": "round-found shows Round on 2026-11-09 at 13:30:00, day-text shows 2026-11-09 and time-text 13:30:00 (probe:core-query-day-time).",
           "opposite": "With the literals new DateOnly(2026, 12, 1) and new TimeOnly(7, 5), round-found shows Round on 2026-12-01 at 07:05:00.",
           "defect": "The day written with a time or the time with a day, as DateWire's mutants DayWritesTime and TimeWritesDay write them, or each read as a JavaScript Date and sent with the browser clock's offset, as main sends a Date (Alis.Reactive.Assets/runtime/execution/requests/request-wire-format.ts:8 at 623dd4a27), so day-text or time-text shows a date and time, and round-found shows another day, no time or no round."
+        },
+        {
+          "for": "X2.6",
+          "page": "A net10 next of kin intake whose model declares Kin with [JsonPropertyName(\"nextOfKin\")] and Deputy with [JsonPropertyName(\"DEPUTY\")], each a person with a Name; one view renders Html.PartialFor(m => m.Kin) and another renders Html.PartialFor(m => m.Deputy) inside a container whose Save posts the container as a JSON body to a [FromBody] endpoint that answers the deputy's name into saved.",
+          "gesture": "Open the view that renders the kin's partial; open the other, type Ada into the deputy's Name and click Save.",
+          "outcome": "The kin's view is refused where it renders with \"'m => m.Kin' renders a partial whose inputs a JSON body names under 'kin', the C# name Kin as the app's naming policy writes it, and the endpoint binds Kin by its JSON name 'nextOfKin'; give Kin a JSON name that differs from 'kin' by case alone, or bind its members in this view.\"",
+          "opposite": "The deputy's view, whose JSON name differs from deputy by case alone, renders, and Save shows Ada in saved.",
+          "defect": "The kin's view renders, and its partial's input is sent under kin.name, which the endpoint, binding Kin by nextOfKin, never reads, so the kin's name is lost with no refusal."
         }
       ],
       "verdicts": []

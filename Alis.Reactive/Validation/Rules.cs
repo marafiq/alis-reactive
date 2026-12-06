@@ -178,6 +178,7 @@ internal sealed class MemberRule<T, TValue> : ValidationRule<T>, IRuleBuilderOpt
 
     public IRuleBuilder<T, TValue> Cascade(CascadeMode mode)
     {
+        _ = mode ?? throw new ArgumentNullException(nameof(mode));
         _cascade = () => mode;
         return this;
     }

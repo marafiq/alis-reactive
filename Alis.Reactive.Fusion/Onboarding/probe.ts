@@ -5,7 +5,7 @@ import { answeredKeys, answeredNulls, fluentAnswers, fluentChecks, misstatedLite
 import type { Described } from "./describe.ts";
 import type { Probe, SliceConfig } from "./facts.ts";
 import { generate } from "./generate.ts";
-import { launch, openPage, type PageSetup } from "./page.ts";
+import { launch, loadedEj2, openPage, type PageSetup } from "./page.ts";
 import { filesProblems, recordRows, unraisedProblems, type Call, type Watched } from "./record.ts";
 import { listened, scenesOf, type Scene } from "./scenes.ts";
 import { membersOf, typeId, type ContractTable } from "./table.ts";
@@ -144,7 +144,7 @@ export async function probeSlice(config: SliceConfig, folder: string, model: Con
   );
   if (unraisable.length > 0) throw new Error("the probe input's unraisable differs from the run: " + unraisable.join("; "));
   for (const name of config.takesNull ?? []) if (!nulls.includes(name)) throw new Error(config.root.name + "." + name + " did not keep a null the probe wrote; remove it from takesNull");
-  const rows = recordRows({ root: config.root, watched, seen, input: input?.value ?? "", reads, takesNull: config.takesNull ?? [], fluent, answersNull: [...answersNull] });
+  const rows = recordRows({ ej2: loadedEj2, root: config.root, watched, seen, input: input?.value ?? "", reads, takesNull: config.takesNull ?? [], fluent, answersNull: [...answersNull] });
   const files = filesProblems(rows, config.files ?? []);
   if (files.length > 0) throw new Error("the probe input's files differs from the run: " + files.join("; "));
   writeFileSync(path.join(folder, config.slice + ".probe.tsv"), rows.join("\n") + "\n");

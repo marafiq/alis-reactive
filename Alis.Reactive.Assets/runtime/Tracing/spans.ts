@@ -3,13 +3,12 @@ export type SpanName =
   | "alis.run"
   | "alis.send"
   | "alis.method"
-  | "alis.confirm"
   | "alis.hub"
   | "alis.all"
   | "alis.slot.load"
   | "alis.slot.unload";
 
-export type EventName = "alis.stop" | "alis.missing" | "alis.refused" | "alis.error";
+export type EventName = "alis.stop" | "alis.refused" | "alis.error";
 
 export type SpanOutcome = "completed" | "stopped" | "replaced" | "disposed";
 

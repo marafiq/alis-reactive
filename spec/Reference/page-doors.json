@@ -119,6 +119,20 @@
       "/Care/Round/_LiveLayout.cshtml"
     ]
   },
+  "M10.F1 M10.X5 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/LiveEscalations.cshtml",
+      "/Care/Round/_LiveLayout.cshtml"
+    ]
+  },
+  "M10.F1 M10.X6 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/LiveEscalations.cshtml",
+      "/Care/Round/_LiveLayout.cshtml"
+    ]
+  },
   "M10.F1 X21.1 0": {
     "modules": [],
     "views": [
@@ -686,6 +700,16 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M15.F1 X2.6 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/Index/Index.cshtml",
+      "/Refusals/PathsAndWire/KinIntakeNamedApart.cshtml",
+      "/Refusals/PathsAndWire/KinIntakeNamedByCase.cshtml",
+      "/Refusals/PathsAndWire/KinPersonCard.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M15.F1 X3.10 0": {
     "modules": [],
     "views": [
@@ -1031,6 +1055,28 @@
     "modules": [],
     "views": [
       "/Care/Record/ResidentNameCard.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F1 M2.X5 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/VisitPlanner.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F1 M2.X6 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/ValuesAndSources/BedsideDoseAgainstTheAppsChart.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F1 M2.X7 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/ValuesAndSources/VisitDay.cshtml",
+      "/Refusals/ValuesAndSources/VisitWard.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -2631,6 +2677,13 @@
     "modules": [],
     "views": [
       "/Care/Grid/RemoteResidentDirectory.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X213 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/FusionComponents/OfferedStatuses.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },
@@ -4586,6 +4639,13 @@
       "/Care/Round/_TracedLayout.cshtml"
     ]
   },
+  "M26.F2 X20.10 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/RoundCard.cshtml",
+      "/Care/Round/_TracedLayout.cshtml"
+    ]
+  },
   "M26.F2 X20.3 0": {
     "modules": [],
     "views": [
@@ -4632,6 +4692,35 @@
     "modules": [],
     "views": [
       "/Care/Record/RecordNameGate.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M3.F1 M3.X5 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/Conditions/BedsideStatusAgainstTheChart.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M3.F1 M3.X6 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/Conditions/GauzeBatches.cshtml",
+      "/Refusals/Conditions/GauzeStock.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M3.F1 M3.X7 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/Conditions/BedOccupancy.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M3.F1 M3.X8 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/Conditions/GivenAsCharted.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -5575,6 +5664,14 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M6.F1 X9.50 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/CareTeam.cshtml",
+      "/Care/Admission/CareTeamMemberCard.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M6.F1 X9.8 0": {
     "modules": [],
     "views": [
@@ -5711,6 +5808,22 @@
     "modules": [],
     "views": [
       "/Care/Record/CarePlanReview.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F2 X10.31 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/CircleMemberCard.cshtml",
+      "/Care/Admission/CircleSentAsAForm.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F2 X10.32 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/CircleMemberCard.cshtml",
+      "/Care/Admission/CircleSentAsAForm.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },

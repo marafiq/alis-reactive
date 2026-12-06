@@ -1,0 +1,42 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model GivenAsChartedCheck
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Given as charted";
+    var plan = Html.ReactivePlan<GivenAsChartedCheck>();
+}
+<h1>Doses given to @Model.Resident</h1>
+<p>Morning: <span id="morning"></span></p>
+<p>Evening: <span id="evening"></span></p>
+<p>Given as charted: <span id="as-charted"></span></p>
+<p>Given as 1.0: <span id="of-one"></span></p>
+<p>Morning strength: <span id="strength"></span></p>
+<p>Morning listed: <span id="listed"></span></p>
+<button type="button" @Html.Raises(plan, GivenAsChartedChecks.Check)>Check the round</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(GivenAsChartedChecks.Check, pipeline => pipeline.Get(ConditionEndpoints.GivenAsCharted)
+        .OnSuccess<RoundOfDoses>((round, pipeline) =>
+        {
+            var morningGiven = round.Body.Read(given => given.Morning.Given);
+            pipeline.When(morningGiven.Eq(round.Body.Read(given => given.Morning.Charted)))
+                .Then(pipeline => pipeline.Element("morning").Text.Set("as charted"))
+                .Else(pipeline => pipeline.Element("morning").Text.Set("off the chart"));
+            pipeline.When(round.Body.Read(given => given.Evening.Given).Eq(round.Body.Read(given => given.Evening.Charted)))
+                .Then(pipeline => pipeline.Element("evening").Text.Set("as charted"))
+                .Else(pipeline => pipeline.Element("evening").Text.Set("off the chart"));
+            var lines = round.Body.Read(given => given.Lines);
+            pipeline.Element("as-charted").Text.Set(lines.Count(line => line.Given == line.Charted));
+            pipeline.Element("of-one").Text.Set(lines.Count(line => line.Given == 1.0m));
+            pipeline.When(morningGiven.In(1.0m, 2.0m))
+                .Then(pipeline => pipeline.Element("strength").Text.Set("a charted strength"))
+                .Else(pipeline => pipeline.Element("strength").Text.Set("not a charted strength"));
+            pipeline.When(morningGiven.In(round.Body.Read(given => given.Strengths)))
+                .Then(pipeline => pipeline.Element("listed").Text.Set("listed"))
+                .Else(pipeline => pipeline.Element("listed").Text.Set("not listed"));
+        })));
+}
+@Html.RenderPlan(plan)

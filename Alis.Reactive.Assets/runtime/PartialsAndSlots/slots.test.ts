@@ -170,7 +170,7 @@ describe("when a slot loads (D12.4, M9.D1, M1.D1)", () => {
     hall.box("board-slot", hall.body);
     const slots = new Slots(hall);
 
-    slots.of("board-slot").load(aBoard(hall, "the board"));
+    void slots.of("board-slot").load(aBoard(hall, "the board"));
 
     expect(hall.chart).toStrictEqual([
       "the unmount of 'board-slot' announced",
@@ -187,11 +187,11 @@ describe("when a slot loads (D12.4, M9.D1, M1.D1)", () => {
     const hall = new Hall();
     hall.box("board-slot", hall.body);
     const slots = new Slots(hall);
-    slots.of("board-slot").load(aBoard(hall, "the board"));
-    slots.of("note-slot").load(aNote(hall, "the note"));
+    void slots.of("board-slot").load(aBoard(hall, "the board"));
+    void slots.of("note-slot").load(aNote(hall, "the note"));
     hall.chart.splice(0);
 
-    slots.of("board-slot").load(aBoard(hall, "the second board"));
+    void slots.of("board-slot").load(aBoard(hall, "the second board"));
 
     expect(hall.chart).toStrictEqual([
       "the note's runs ended",
@@ -222,10 +222,10 @@ describe("when a slot loads (D12.4, M9.D1, M1.D1)", () => {
       scripts: [],
     });
     const slots = new Slots(hall);
-    slots.of("board-slot").load(board);
+    void slots.of("board-slot").load(board);
     const loaded = hall.chart.splice(0);
 
-    slots.of("note-slot").unload();
+    void slots.of("note-slot").unload();
 
     expect([loaded, hall.chart]).toStrictEqual([
       [
@@ -248,7 +248,7 @@ describe("when a slot loads (D12.4, M9.D1, M1.D1)", () => {
     hall.starts(aPlan("the resident step", []), slots.ownerAround(hall.box("", steps), new Set(["move-in-step"])));
     hall.chart.splice(0);
 
-    slots.of("move-in-step").load(aNote(hall, "the room step"));
+    void slots.of("move-in-step").load(aNote(hall, "the room step"));
 
     expect(hall.chart).toStrictEqual([
       "the resident step's runs ended",
@@ -266,7 +266,7 @@ describe("when a slot loads (D12.4, M9.D1, M1.D1)", () => {
     const hall = new Hall();
     hall.box("board-slot", hall.body);
     const slots = new Slots(hall);
-    slots.of("board-slot").load(aBoard(hall, "the board"));
+    void slots.of("board-slot").load(aBoard(hall, "the board"));
     hall.chart.splice(0);
     const script = hall.box("", null);
     const torn = hall.writes({
@@ -277,7 +277,7 @@ describe("when a slot loads (D12.4, M9.D1, M1.D1)", () => {
     });
 
     expect(() => {
-      slots.of("board-slot").load(torn);
+      void slots.of("board-slot").load(torn);
     }).toThrow("The content loaded into the slot 'board-slot' holds a plan this page refuses: This plan's text is not JSON.");
     expect(hall.chart).toStrictEqual([]);
   });
@@ -287,11 +287,11 @@ describe("when a slot loads (D12.4, M9.D1, M1.D1)", () => {
     const hall = new Hall();
     hall.box("board-slot", hall.body);
     const slots = new Slots(hall);
-    slots.of("board-slot").load(aBoard(hall, "the board"));
+    void slots.of("board-slot").load(aBoard(hall, "the board"));
     hall.chart.splice(0);
 
     expect(() => {
-      slots.of("board-slot").load(null);
+      void slots.of("board-slot").load(null);
     }).toThrow("The slot 'board-slot' was handed no HTML to load.");
     expect(hall.chart).toStrictEqual([]);
   });
@@ -301,16 +301,16 @@ describe("when a slot loads (D12.4, M9.D1, M1.D1)", () => {
     const hall = new Hall();
     hall.box("board-slot", hall.body);
     const slots = new Slots(hall);
-    slots.of("board-slot").load(aBoard(hall, "the board"));
-    slots.of("board-slot").unload();
+    void slots.of("board-slot").load(aBoard(hall, "the board"));
+    void slots.of("board-slot").unload();
     hall.chart.splice(0);
     const note = aNote(hall, "the note");
 
     expect(() => {
-      slots.of("note-slot").load(note);
+      void slots.of("note-slot").load(note);
     }).toThrow("No element has the id 'note-slot'.");
     expect(() => {
-      slots.of("note-slot").unload();
+      void slots.of("note-slot").unload();
     }).toThrow("No element has the id 'note-slot'.");
     expect(hall.chart).toStrictEqual([]);
   });
@@ -322,11 +322,11 @@ describe("when a slot unloads (D12.4, D12.9)", () => {
     const hall = new Hall();
     hall.box("board-slot", hall.body);
     const slots = new Slots(hall);
-    slots.of("board-slot").load(aBoard(hall, "the board"));
+    void slots.of("board-slot").load(aBoard(hall, "the board"));
     hall.chart.splice(0);
 
-    slots.of("board-slot").unload();
-    slots.of("board-slot").unload();
+    void slots.of("board-slot").unload();
+    void slots.of("board-slot").unload();
 
     expect(hall.chart).toStrictEqual([
       "the board's runs ended",
@@ -345,15 +345,15 @@ describe("when a release meets a throw (D12.4, X12.15)", () => {
     const hall = new Hall();
     hall.box("card-slot", hall.body);
     const slots = new Slots(hall);
-    slots.of("card-slot").load(aBoard(hall, "Ada's card"));
-    slots.of("note-slot").load(aNote(hall, "Ada's notes"));
+    void slots.of("card-slot").load(aBoard(hall, "Ada's card"));
+    void slots.of("note-slot").load(aNote(hall, "Ada's notes"));
     hall.stuck.add("Ada's card");
     hall.stuck.add("Ada's notes");
     hall.chart.splice(0);
     const bensCard = aNote(hall, "Ben's card");
 
     expect(() => {
-      slots.of("card-slot").load(bensCard);
+      void slots.of("card-slot").load(bensCard);
     }).toThrow(
       "Releasing the slot 'card-slot' threw, and every owner was released past it: the slot 'note-slot' threw while removing its listeners (The radio is stuck.); the slot 'card-slot' threw while removing its listeners (The radio is stuck.)",
     );
@@ -376,12 +376,12 @@ describe("when a release meets a run of its owners in its own step (D12.4, D11.1
     const hall = new Hall();
     hall.box("board-slot", hall.body);
     const slots = new Slots(hall);
-    slots.of("board-slot").load(aBoard(hall, "the board"));
-    slots.of("note-slot").load(aNote(hall, "the note"));
+    void slots.of("board-slot").load(aBoard(hall, "the board"));
+    void slots.of("note-slot").load(aNote(hall, "the note"));
     hall.chart.splice(0);
     hall.aRunIsInItsStep = true;
 
-    slots.of("board-slot").load(aBoard(hall, "the second board"));
+    void slots.of("board-slot").load(aBoard(hall, "the second board"));
     hall.returns();
 
     expect(hall.chart).toStrictEqual([
@@ -406,12 +406,12 @@ describe("when a release meets a run of its owners in its own step (D12.4, D11.1
     const hall = new Hall();
     hall.box("card-slot", hall.body);
     const slots = new Slots(hall);
-    slots.of("card-slot").load(aNote(hall, "the card"));
+    void slots.of("card-slot").load(aNote(hall, "the card"));
     hall.stuck.add("the card");
     hall.chart.splice(0);
     hall.aRunIsInItsStep = true;
 
-    slots.of("card-slot").unload();
+    void slots.of("card-slot").unload();
     hall.returns();
 
     expect(hall.chart).toStrictEqual([
@@ -429,14 +429,14 @@ describe("when a release meets a run of its owners in its own step (D12.4, D11.1
     const hall = new Hall();
     hall.box("board-slot", hall.body);
     const slots = new Slots(hall);
-    slots.of("board-slot").load(aBoard(hall, "the board"));
-    slots.of("note-slot").load(aNote(hall, "the note"));
+    void slots.of("board-slot").load(aBoard(hall, "the board"));
+    void slots.of("note-slot").load(aNote(hall, "the note"));
     hall.chart.splice(0);
     hall.aRunIsInItsStep = true;
-    slots.of("note-slot").load(aNote(hall, "the second note"));
+    void slots.of("note-slot").load(aNote(hall, "the second note"));
     hall.aRunIsInItsStep = false;
 
-    slots.of("board-slot").unload();
+    void slots.of("board-slot").unload();
     hall.returns();
 
     expect(hall.chart).toStrictEqual([
@@ -450,6 +450,79 @@ describe("when a release meets a run of its owners in its own step (D12.4, D11.1
       "'board-slot' emptied",
       "the run in its step returned",
       "logged: No element has the id 'note-slot'.",
+    ]);
+  });
+});
+
+describe("when a slot's load or unload is traced (D20.4, Tracing.tla's SlotCall)", () => {
+  test("a load settles as placed in the step that shows its content, and an unload in the step that empties it", async () => {
+    const { Slots } = await theSlots();
+    const hall = new Hall();
+    hall.box("card-slot", hall.body);
+    const slots = new Slots(hall);
+
+    const loaded = slots.of("card-slot").load(aNote(hall, "the card"));
+    const unloaded = slots.of("card-slot").unload();
+
+    expect(await Promise.all([loaded, unloaded])).toStrictEqual([true, true]);
+  });
+
+  test("a load that waits for the run in its step settles as placed only once the run returned and the slot shows its content", async () => {
+    const { Slots } = await theSlots();
+    const hall = new Hall();
+    hall.box("card-slot", hall.body);
+    const slots = new Slots(hall);
+    hall.aRunIsInItsStep = true;
+
+    const settled = slots.of("card-slot").load(aNote(hall, "the card")).then((placed) => {
+      hall.chart.push("the load settled as placed: " + String(placed));
+    });
+    await Promise.resolve();
+    hall.returns();
+    await settled;
+
+    expect(hall.chart).toStrictEqual([
+      "the release waits for the run in its step",
+      "the run in its step returned",
+      "the unmount of 'card-slot' announced",
+      "'card-slot' shows the card",
+      "the mount of 'card-slot' announced",
+      "the card started",
+      "the on loads ran",
+      "the load settled as placed: true",
+    ]);
+  });
+
+  test("a load whose slot's element left with the slot around it while the release waited settles as not placed", async () => {
+    const { Slots } = await theSlots();
+    const hall = new Hall();
+    hall.box("board-slot", hall.body);
+    const slots = new Slots(hall);
+    void slots.of("board-slot").load(aBoard(hall, "the board"));
+    void slots.of("note-slot").load(aNote(hall, "the note"));
+    hall.chart.splice(0);
+    hall.aRunIsInItsStep = true;
+    const settled = slots.of("note-slot").load(aNote(hall, "the second note")).then((placed) => {
+      hall.chart.push("the load settled as placed: " + String(placed));
+    });
+    hall.aRunIsInItsStep = false;
+
+    void slots.of("board-slot").unload();
+    hall.returns();
+    await settled;
+
+    expect(hall.chart).toStrictEqual([
+      "the release waits for the run in its step",
+      "the note's runs ended",
+      "the unmount of 'note-slot' announced",
+      "the note's listeners removed",
+      "the board's runs ended",
+      "the unmount of 'board-slot' announced",
+      "the board's listeners removed",
+      "'board-slot' emptied",
+      "the run in its step returned",
+      "logged: No element has the id 'note-slot'.",
+      "the load settled as placed: false",
     ]);
   });
 });

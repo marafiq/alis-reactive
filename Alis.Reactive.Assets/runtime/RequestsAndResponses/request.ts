@@ -206,12 +206,37 @@ function setInput(form: URLSearchParams | FormData, input: SentInput, members: u
     case "enum": {
       const field: SentField = { name: input.name, path: [], value: { kind: "held", value }, form: sent.form, whenNothing: sent.whenNothing, when: true };
       for (const text of fieldTexts(field, zone, place)) form.append(input.name, text);
-      write(request, input.name.split("."), snapshot(value));
+      write(request, recordPath(input), snapshot(value));
       return;
     }
     default:
       assertNever(sent);
   }
+}
+
+function recordPath(input: SentInput): readonly PathStep[] {
+  return namedSteps(input.name).map((text, at) => {
+    const sent = input.path[at];
+    return typeof sent === "number" ? sent : text;
+  });
+}
+
+function namedSteps(name: string): readonly string[] {
+  const steps: string[] = [];
+  let at = 0;
+  while (at < name.length) {
+    const position = name.charAt(at) === "[";
+    if (position || steps.length > 0) at += 1;
+    const start = at;
+    while (at < name.length && !endsStep(name.charAt(at), position)) at += 1;
+    steps.push(name.slice(start, at));
+    if (position) at += 1;
+  }
+  return steps;
+}
+
+function endsStep(character: string, position: boolean): boolean {
+  return position ? character === "]" : character === "." || character === "[";
 }
 
 function appendFiles(form: URLSearchParams | FormData, name: string, value: unknown): void {
@@ -228,15 +253,13 @@ function withContainer(value: unknown, inputs: SentInputs, zone: TimeZone): unkn
   const container = inputs.container;
   if (container.kind !== "captured") return value;
   const members: unknown = containerBody(container).members;
-  const json = Array.isArray(members) ? [] : {};
+  const merged = typeof value === "object" && value !== null ? structuredClone(value) : {};
   for (const input of container.inputs) {
     const path = input.path;
     if (!holds(members, path)) continue;
     const member = jsonMember(readAt(members, path), input.sent, input.name, zone);
-    if (member !== undefined) write(json, path, member);
+    if (member !== undefined) write(merged, path, member);
   }
-  const merged = typeof value === "object" && value !== null ? structuredClone(value) : {};
-  overwrite(merged, json);
   return merged;
 }
 
@@ -304,19 +327,6 @@ function holds(holder: unknown, path: readonly PathStep[]): boolean {
     current = Reflect.get(current, step);
   }
   return true;
-}
-
-function overwrite(holder: object, over: unknown): void {
-  if (typeof over !== "object" || over === null) return;
-  for (const [step, value] of Object.entries(over)) {
-    const current: unknown = Reflect.get(holder, step);
-    const nests = typeof value === "object" && value !== null && !Array.isArray(value) && typeof current === "object" && current !== null && !Array.isArray(current);
-    if (nests) {
-      overwrite(current, value);
-      continue;
-    }
-    Object.defineProperty(holder, step, { value, enumerable: true, writable: true, configurable: true });
-  }
 }
 
 function readAt(holder: unknown, path: readonly PathStep[]): unknown {
@@ -452,7 +462,8 @@ function write(holder: object, path: readonly PathStep[], value: unknown): void 
     Object.defineProperty(holder, step, { value, enumerable: true, writable: true, configurable: true });
     return;
   }
-  const child = Object.hasOwn(holder, step) ? Reflect.get(holder, step) as object : typeof past[0] === "number" ? [] : {};
+  const held: unknown = Object.hasOwn(holder, step) ? Reflect.get(holder, step) : undefined;
+  const child = typeof held === "object" && held !== null ? held : typeof past[0] === "number" ? [] : {};
   Object.defineProperty(holder, step, { value: child, enumerable: true, writable: true, configurable: true });
   write(child, past, value);
 }

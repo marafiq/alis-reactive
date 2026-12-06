@@ -10,6 +10,7 @@ import { readRecord } from "./record.ts";
 import { probeSlice } from "./probe.ts";
 import { publishPublicApi } from "./publicapi.ts";
 import { exitCode, lines, placeBuildErrors, type Census, type Outcome, type Placed } from "./report.ts";
+import { repository } from "./repository.ts";
 import type { ContractTable } from "./table.ts";
 import { takeOffUnenforced } from "./unenforced.ts";
 
@@ -26,14 +27,21 @@ export function modeOf(args: readonly string[]): Mode {
   throw new Error("usage: node <slice script or onboard-all.ts> [--from-records], given " + args.join(" "));
 }
 
-async function onboardSlice(slice: Slice, mode: Mode, model: ContractTable): Promise<Outcome> {
+export function pinnedEj2(): string {
+  const manifest = JSON.parse(readFileSync(path.join(repository, "package.json"), "utf8")) as { readonly devDependencies: Readonly<Record<string, string>> };
+  const pinned = manifest.devDependencies["@syncfusion/ej2"];
+  if (pinned === undefined) throw new Error("package.json pins no @syncfusion/ej2");
+  return pinned;
+}
+
+async function onboardSlice(slice: Slice, mode: Mode, model: ContractTable, pinned: string): Promise<Outcome> {
   const config = slice.config;
   const record = path.join(slice.folder, slice.name + ".probe.tsv");
   if (config.handPart !== undefined && !existsSync(path.join(slice.folder, config.handPart))) return { kind: "refused", slice: slice.name, reason: "its hand part " + config.handPart + " is no file of its folder" };
   try {
     if (mode === "probe") await probeSlice(config, slice.folder, model);
     if (!existsSync(record)) return { kind: "refused", slice: slice.name, reason: "it has no record; run its slice script to probe it" };
-    const result = generate(model, config, readRecord(readFileSync(record, "utf8")));
+    const result = generate(model, config, readRecord(readFileSync(record, "utf8"), pinned));
     writeDeclaration(slice, declaration(result), coverage(result));
     const doors = result.verdicts.filter((verdict) => verdict.kind !== "skip").length;
     const skipped = result.verdicts.filter((verdict) => verdict.kind === "skip").length;
@@ -53,8 +61,9 @@ async function outcomesOf(scripts: readonly Script[], mode: Mode): Promise<Place
   if (slices.length === 0) return { outcomes: loaded.filter((entry) => entry.kind === "refused"), unplaced: [] };
   restoreFusion();
   const model = contractTable();
+  const pinned = pinnedEj2();
   const outcomes: Outcome[] = [];
-  for (const entry of loaded) outcomes.push(entry.kind === "slice" ? await onboardSlice(entry, mode, model) : entry);
+  for (const entry of loaded) outcomes.push(entry.kind === "slice" ? await onboardSlice(entry, mode, model, pinned) : entry);
   const onboarded = slices.filter((slice) => outcomes.some((outcome) => outcome.kind === "onboarded" && outcome.slice === slice.name));
   if (onboarded.length === 0) return { outcomes, unplaced: [] };
   takeOffUnenforced(onboarded.map((slice) => slice.name));

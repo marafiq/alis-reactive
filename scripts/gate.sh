@@ -92,7 +92,7 @@ if [ "$path" = fusion ]; then
   say "[gate] the Fusion component path: every check passed."
   exit 0
 fi
-if git diff --cached --name-only | grep -q -E '^Alis[.]Reactive[.]Fusion/Onboarding/|[.]onboard[.]ts$|^scripts/onboard-fresh[.]sh$'; then
+if git diff --cached --name-only | grep -q -E '^Alis[.]Reactive[.]Fusion/Onboarding/|[.]onboard[.]ts$|^scripts/onboard-fresh[.]sh$|^Directory[.]Packages[.]props$|^package[.]json$|^package-lock[.]json$'; then
   staged="$(git commit-tree "$(git write-tree)" -p HEAD -m "the staged tree of $n")" || exit 1
   caffeinate -i scripts/onboard-fresh.sh "$staged" > "$W/onboard-fresh-$n.log" 2>&1 || { tail -12 "$W/onboard-fresh-$n.log"; echo "gate not run: a fresh checkout does not onboard every slice"; exit 1; }
   say "$(tail -1 "$W/onboard-fresh-$n.log")"

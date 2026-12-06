@@ -46,7 +46,7 @@ const invariant = (line: string, body: () => void | Promise<void>): void => {
   test(line, body);
 };
 
-function gauge(build: (t: Table) => unknown, probe = "probe\t1", extra: Partial<GenerateConfig> = {}): SliceModel {
+function gauge(build: (t: Table) => unknown, probe = "probe\t1\t33.1.47", extra: Partial<GenerateConfig> = {}): SliceModel {
   const rows: (readonly Cell[])[] = [["type", "api:Gauge", "api", "Gauge", "interface", "Gauge"]];
   const table: Table = {
     type: (id, name, kind = "interface") => {
@@ -81,7 +81,7 @@ function gauge(build: (t: Table) => unknown, probe = "probe\t1", extra: Partial<
   };
   build(table);
   const model = parseTable(rows.map((row) => row.join("\t")).join("\n"));
-  return generate(model, { slice: "FusionGauge", root: { module: "api", name: "Gauge" }, summary: "A gauge.", generic: null, input: null, ...extra }, readRecord(probe));
+  return generate(model, { slice: "FusionGauge", root: { module: "api", name: "Gauge" }, summary: "A gauge.", generic: null, input: null, ...extra }, readRecord(probe, "33.1.47"));
 }
 
 function extracted(source: readonly string[], packages: Readonly<Record<string, readonly string[]>>): string {
@@ -163,7 +163,7 @@ invariant("A member the probe saw keeps its door where EJ2 declares it public on
     },
   );
   const probe = [
-    "probe\t1",
+    "probe\t1\t33.1.47",
     "observed\tchange",
     "argument\tchange\t0\tobject\tfalse",
     "observed\tselect",
@@ -196,7 +196,7 @@ invariant("A member the probe saw keeps its door where EJ2 declares it public on
     "member\tapi\tSelectArgs\tindex\tproperty\tfalse\tfalse\tfalse\tnumber",
     "member\tapi\tSelectArgs\tsessionKey\tproperty\tfalse\tfalse\tfalse\tstring",
   ].join("\n");
-  const result = generate(parseTable(table), { slice: "FusionVisibility", root: { module: "api", name: "Visibility" }, summary: "Visibility.", generic: null }, readRecord(probe));
+  const result = generate(parseTable(table), { slice: "FusionVisibility", root: { module: "api", name: "Visibility" }, summary: "Visibility.", generic: null }, readRecord(probe, "33.1.47"));
   assert.deepEqual(lines(result), [
     "public Event<ChangeEventArgs> Change => Event<ChangeEventArgs>();",
     "public Event<SelectArgs> Select => Event<SelectArgs>();",
@@ -287,7 +287,7 @@ invariant("A payload member EJ2 types as a union keeps a door per branch when th
       t.holds(signature, "returns", "other", "", "void");
       t.holds(t.parameter(signature, "args", 0), "value", "object", "api:ChangeArgs", "");
     },
-    "probe\t1\nmember\tapi\tChangeArgs\twidth\tproperty\tfalse\tfalse\tfalse\tmixed:number|string",
+    "probe\t1\t33.1.47\nmember\tapi\tChangeArgs\twidth\tproperty\tfalse\tfalse\tfalse\tmixed:number|string",
   );
   assert.deepEqual(
     lines(result).filter((line) => line.includes("Width")),
@@ -312,7 +312,7 @@ invariant("A member the probe saw in a payload EJ2 types as a union of objects t
       t.holds(args, "value", "object", "api:Preventable", "", 0);
       t.holds(args, "value", "object", "api:PopupArgs", "", 1);
     },
-    "probe\t1\nobserved\topen\ntype\tapi\tGauge.open\nmember\tapi\tGauge.open\tpopup\tproperty\tfalse\tfalse\tfalse\tobject\ntype\tapi\tGauge.open.popup\nmember\tapi\tGauge.open.popup\tzIndex\tproperty\tfalse\tfalse\tfalse\tnumber",
+    "probe\t1\t33.1.47\nobserved\topen\ntype\tapi\tGauge.open\nmember\tapi\tGauge.open\tpopup\tproperty\tfalse\tfalse\tfalse\tobject\ntype\tapi\tGauge.open.popup\nmember\tapi\tGauge.open.popup\tzIndex\tproperty\tfalse\tfalse\tfalse\tnumber",
   );
   assert.deepEqual(
     lines(result).filter((line) => line.includes("Popup") || line.includes("ZIndex")),
@@ -442,7 +442,7 @@ invariant("A member under a ROWS name holds the caller's row where EJ2 declares 
       t.holds(signature, "returns", "other", "", "void");
       t.holds(t.parameter(signature, "args", 0), "value", "object", "api:ChangeArgs", "");
     },
-    "probe\t1\nplain\tapi\tChangeArgs\nmember\tapi\tChangeArgs\titemData\tproperty\tfalse\tfalse\tfalse\tmixed:object|row\nmember\tapi\tChangeArgs\tdata\tproperty\tfalse\tfalse\tfalse\tmixed:object|row\nmember\tapi\tChangeArgs\trecord\tproperty\tfalse\tfalse\tfalse\tobject\ntype\tapi\tGauge.ChangeArgs.record\nplain\tapi\tGauge.ChangeArgs.record\nmember\tapi\tGauge.ChangeArgs.record\tname\tproperty\tfalse\tfalse\tfalse\tstring",
+    "probe\t1\t33.1.47\nplain\tapi\tChangeArgs\nmember\tapi\tChangeArgs\titemData\tproperty\tfalse\tfalse\tfalse\tmixed:object|row\nmember\tapi\tChangeArgs\tdata\tproperty\tfalse\tfalse\tfalse\tmixed:object|row\nmember\tapi\tChangeArgs\trecord\tproperty\tfalse\tfalse\tfalse\tobject\ntype\tapi\tGauge.ChangeArgs.record\nplain\tapi\tGauge.ChangeArgs.record\nmember\tapi\tGauge.ChangeArgs.record\tname\tproperty\tfalse\tfalse\tfalse\tstring",
   );
   assert.deepEqual(lines(result).filter((line) => line.includes("ItemData") || line.includes(" Data") || line.includes(" Record") || line.includes(" Name ")), [
     "public Property<TRow> Data<TRow>() => Property<TRow>();",
@@ -582,7 +582,7 @@ invariant("A member EJ2 types as one row or a list of them gets a door for each,
       t.holds(signature, "returns", "other", "", "void");
       t.holds(t.parameter(signature, "args", 0), "value", "object", "api:SelectArgs");
     },
-    "probe\t1\nmember\tapi\tSelectArgs\tdata\tproperty\ttrue\tfalse\tfalse\trow",
+    "probe\t1\t33.1.47\nmember\tapi\tSelectArgs\tdata\tproperty\ttrue\tfalse\tfalse\trow",
   );
   assert.deepEqual(lines(result), [
     "public Event<SelectArgs> Select => Event<SelectArgs>();",
@@ -679,7 +679,7 @@ invariant("A method whose sample call threw in the probe gets no door.", () => {
       t.holds(signature, "returns", "object", "api:Query");
     }
   };
-  const result = gauge(build, "probe\t1\nfluent\tapi\tQuery\twhere\tthrew\nfluent\tapi\tQuery\ttake\ttrue");
+  const result = gauge(build, "probe\t1\t33.1.47\nfluent\tapi\tQuery\twhere\tthrew\nfluent\tapi\tQuery\ttake\ttrue");
   assert.deepEqual(
     [lines(result).filter((line) => line.includes("Where") || line.includes("Take")), skipped(result, "where")],
     [["public MethodResult<QueryObject> Take() => Method<QueryObject>();"], "EJ2 threw on the probe's sample call, so whether it returns its receiver is unknown"],
@@ -695,7 +695,7 @@ invariant("A method the probe saw return its receiver is read as a value.", () =
       t.holds(signature, "returns", "object", "api:Query");
     }
   };
-  const result = gauge(build, "probe\t1\nfluent\tapi\tQuery\ttake\ttrue\nfluent\tapi\tQuery\tclone\tfalse");
+  const result = gauge(build, "probe\t1\t33.1.47\nfluent\tapi\tQuery\ttake\ttrue\nfluent\tapi\tQuery\tclone\tfalse");
   assert.deepEqual(
     lines(result).filter((line) => line.includes("Take") || line.includes("Clone")),
     ["public QueryObject Clone() => ReturnedObject<QueryObject>();", "public MethodResult<QueryObject> Take() => Method<QueryObject>();"],
@@ -720,7 +720,7 @@ invariant("An event's payload is its named type, else what the probe saw, else n
         t.holds(t.parameter(signature, "args", 0), "value", kind, ref, text);
       }
     },
-    "probe\t1\ntype\tapi\tGauge.tick\nmember\tapi\tGauge.tick\tcount\tproperty\tfalse\tfalse\tfalse\tnumber",
+    "probe\t1\t33.1.47\ntype\tapi\tGauge.tick\nmember\tapi\tGauge.tick\tcount\tproperty\tfalse\tfalse\tfalse\tnumber",
   );
   assert.deepEqual(
     lines(result).filter((line) => line.includes("Event")),
@@ -737,7 +737,7 @@ invariant("A template is text, and a callback once the probe saw it called.", ()
     t.holds(id, "read", "object", "lib:Function", "", 1);
   };
   assert.deepEqual(lines(gauge(build)), ["public WriteOnly<string> ItemTemplate => WriteOnly<string>();"]);
-  assert.deepEqual(lines(gauge(build, "probe\t1\nargument\titemTemplate\t0\trow\tfalse\nargument\titemTemplate\t2\tstring\tfalse")), [
+  assert.deepEqual(lines(gauge(build, "probe\t1\t33.1.47\nargument\titemTemplate\t0\trow\tfalse\nargument\titemTemplate\t2\tstring\tfalse")), [
     "public WriteOnly<string> ItemTemplate => WriteOnly<string>();",
     "public Callback<ItemTemplateArgs, string> ItemTemplateCallback => Callback<ItemTemplateArgs, string>(name: \"itemTemplate\");",
     "public ReadOnly<TRow> Data<TRow>() => Argument<TRow>(0);",
@@ -748,13 +748,13 @@ invariant("A template is text, and a callback once the probe saw it called.", ()
 invariant("A null write the types refuse needs the slice to name it and the probe to see it kept.", () => {
   const build = (t: Table): string => t.holds(t.member("api:Gauge", "noRecordsTemplate"), "read", "other", "", "string");
   assert.equal(lines(gauge(build))[0], "public Property<string> NoRecordsTemplate => Property<string>();");
-  assert.equal(lines(gauge(build, "probe\t1\ntakes-null\tapi\tGauge\tnoRecordsTemplate"))[0], "public Property<string?> NoRecordsTemplate => Property<string?>();");
+  assert.equal(lines(gauge(build, "probe\t1\t33.1.47\ntakes-null\tapi\tGauge\tnoRecordsTemplate"))[0], "public Property<string?> NoRecordsTemplate => Property<string?>();");
   const width = (t: Table): void => {
     const id = t.member("api:Gauge", "width");
     t.holds(id, "read", "other", "", "string", 0);
     t.holds(id, "read", "other", "", "number", 1);
   };
-  assert.deepEqual(lines(gauge(width, "probe\t1\ntakes-null\tapi\tGauge\twidth")), ["public WriteOnly<string?> Width => WriteOnly<string?>();", "public WriteOnly<double?> WidthNumber => WriteOnly<double?>(name: \"width\");"]);
+  assert.deepEqual(lines(gauge(width, "probe\t1\t33.1.47\ntakes-null\tapi\tGauge\twidth")), ["public WriteOnly<string?> Width => WriteOnly<string?>();", "public WriteOnly<double?> WidthNumber => WriteOnly<double?>(name: \"width\");"]);
 });
 
 invariant("A summary is the first sentence of EJ2's text, escaped.", () => {
@@ -774,7 +774,7 @@ function generic(build: (row: (...columns: readonly Cell[]) => void) => void, pr
     rows.push(columns);
   });
   const model = parseTable(rows.map((row) => row.join("\t")).join("\n"));
-  return generate(model, { slice: "FusionPick", root: { module: "api", name: "Pick" }, summary: "A pick.", generic: "TValue", input: { value: "value", committedBy: "change" } }, readRecord(probe));
+  return generate(model, { slice: "FusionPick", root: { module: "api", name: "Pick" }, summary: "A pick.", generic: "TValue", input: { value: "value", committedBy: "change" } }, readRecord(probe, "33.1.47"));
 }
 
 invariant("A TypeScript enum is an enum named by the slice and the enum.", () => {
@@ -897,16 +897,16 @@ invariant("A member the slice names under valueTyped holds the component's value
     t.holds(change, "read", "function", "api:Fn");
     t.holds(t.signature(change), "returns", "other", "", "void");
   };
-  assert.deepEqual(lines(gauge(build, "probe\t1", { generic: "TValue", input: { value: "value", committedBy: "change" }, valueTyped: ["max"] })), [
+  assert.deepEqual(lines(gauge(build, "probe\t1\t33.1.47", { generic: "TValue", input: { value: "value", committedBy: "change" }, valueTyped: ["max"] })), [
     "public Event Change => Event();",
     "public Property<TValue> Max => Property<TValue>();",
     "public Property<TValue> Value => Property<TValue>();",
   ]);
-  assert.throws(() => gauge(build, "probe\t1", { generic: "TValue", input: { value: "value", committedBy: "change" }, valueTyped: ["min"] }), {
+  assert.throws(() => gauge(build, "probe\t1\t33.1.47", { generic: "TValue", input: { value: "value", committedBy: "change" }, valueTyped: ["min"] }), {
     id: "valueTypedUnheld",
     message: "valueTyped names min, which no member of FusionGauge holds",
   });
-  assert.throws(() => gauge(build, "probe\t1", { valueTyped: ["max"] }), { id: "valueTypedNotGeneric", message: "valueTyped names members of the value's type, and FusionGauge has no generic value" });
+  assert.throws(() => gauge(build, "probe\t1\t33.1.47", { valueTyped: ["max"] }), { id: "valueTypedNotGeneric", message: "valueTyped names members of the value's type, and FusionGauge has no generic value" });
 });
 
 invariant("A record member whose EJ2 name is no C# identifier is left out, and a required one leaves its type no record.", () => {
@@ -1006,23 +1006,23 @@ invariant("The input names a readable door and an event door of the component, o
     t.holds(change, "read", "function", "api:Fn");
     t.holds(t.signature(change), "returns", "other", "", "void");
   };
-  assert.throws(() => gauge(build, "probe\t1", { input: { value: "value", committedBy: "change" } }), {
+  assert.throws(() => gauge(build, "probe\t1\t33.1.47", { input: { value: "value", committedBy: "change" } }), {
     id: "inputUnreadable",
     message: "input names value, which has no readable door on FusionGauge: Value as WriteOnly and ValueNumber as WriteOnly",
   });
-  assert.throws(() => gauge(build, "probe\t1", { input: { value: "label", committedBy: "changed" } }), { id: "inputNoEvent", message: "input names the event changed, which FusionGauge has no event door for" });
-  assert.throws(() => gauge(build, "probe\t1", { input: { value: "caption", committedBy: "change" } }), {
+  assert.throws(() => gauge(build, "probe\t1\t33.1.47", { input: { value: "label", committedBy: "changed" } }), { id: "inputNoEvent", message: "input names the event changed, which FusionGauge has no event door for" });
+  assert.throws(() => gauge(build, "probe\t1\t33.1.47", { input: { value: "caption", committedBy: "change" } }), {
     id: "inputUnreadable",
     message: "input names caption, which has no readable door on FusionGauge: no member of that name",
   });
-  assert.doesNotThrow(() => gauge(build, "probe\t1", { input: { value: "label", committedBy: "change" } }));
+  assert.doesNotThrow(() => gauge(build, "probe\t1\t33.1.47", { input: { value: "label", committedBy: "change" } }));
   const files = (t: Table): void => {
     build(t);
     t.type("api:FileInfo", "FileInfo");
     t.holds(t.member("api:FileInfo", "name"), "read", "other", "", "string");
     t.holds(t.member("api:Gauge", "files"), "read", "items", "api:FileInfo");
   };
-  assert.equal(lines(gauge(files, "probe\t1", { input: { value: "files", committedBy: "change" } }))[1], "public LiveObjects<FileInfo> Files => LiveObjects<FileInfo>();");
+  assert.equal(lines(gauge(files, "probe\t1\t33.1.47", { input: { value: "files", committedBy: "change" } }))[1], "public LiveObjects<FileInfo> Files => LiveObjects<FileInfo>();");
 });
 
 invariant("An input value EJ2 types as a union of scalars takes the type the probe read.", () => {
@@ -1035,10 +1035,10 @@ invariant("An input value EJ2 types as a union of scalars takes the type the pro
     t.holds(t.signature(change), "returns", "other", "", "void");
   };
   const read = (readsNull: boolean): SliceModel =>
-    gauge(build, "probe\t1\nmember\tapi\tGauge\tvalue\tproperty\tfalse\t" + String(readsNull) + "\tfalse\tstring", { input: { value: "value", committedBy: "change" } });
+    gauge(build, "probe\t1\t33.1.47\nmember\tapi\tGauge\tvalue\tproperty\tfalse\t" + String(readsNull) + "\tfalse\tstring", { input: { value: "value", committedBy: "change" } });
   assert.deepEqual(lines(read(false)), ["public Event Change => Event();", "public Property<string> Value => Property<string>();"]);
   assert.deepEqual(lines(read(true)), ["public Event Change => Event();", "public ReadOnly<string?> Value => ReadOnly<string?>();"]);
-  assert.throws(() => gauge(build, "probe\t1", { input: { value: "value", committedBy: "change" } }), {
+  assert.throws(() => gauge(build, "probe\t1\t33.1.47", { input: { value: "value", committedBy: "change" } }), {
     id: "inputUnreadable",
     message: "input names value, which has no readable door on FusionGauge: Value as WriteOnly and ValueNumber as WriteOnly",
   });
@@ -1057,7 +1057,7 @@ invariant("A member the probe saw hold null reads null, though EJ2 types it with
     t.holds(t.parameter(signature, "args", 0), "value", "object", "api:ChangeArgs");
   };
   const row = (readsNull: boolean): string =>
-    "probe\t1\nobserved\tchange\t2\nmember\tapi\tChangeArgs\tvalue\tproperty\tfalse\t" + String(readsNull) + "\tfalse\tstring\nmember\tapi\tChangeArgs\tdata\tproperty\tfalse\t" + String(readsNull) + "\tfalse\trow";
+    "probe\t1\t33.1.47\nobserved\tchange\t2\nmember\tapi\tChangeArgs\tvalue\tproperty\tfalse\t" + String(readsNull) + "\tfalse\tstring\nmember\tapi\tChangeArgs\tdata\tproperty\tfalse\t" + String(readsNull) + "\tfalse\trow";
   assert.deepEqual(lines(gauge(build, row(false))).slice(1), ["public Property<TRow> Data<TRow>() => Property<TRow>();", "public Property<string> Value => Property<string>();"]);
   assert.deepEqual(lines(gauge(build, row(true))).slice(1), ["public ReadOnly<TRow?> Data<TRow>() => ReadOnly<TRow?>();", "public ReadOnly<string?> Value => ReadOnly<string?>();"]);
 });
@@ -1160,6 +1160,7 @@ invariant("The probe marks an object plain only when its prototype is Object's o
   }
   const call = (plain: boolean, chain?: readonly string[]): Call => ({ name: "change", value: { type: "object", members: { caption: { type: "string" } }, plain, ...(chain === undefined ? {} : { chain }) }, rest: [] });
   const input = (seen: readonly Call[]): RecordInput => ({
+    ej2: "33.1.47",
     root: { module: "api", name: "Gauge" },
     watched: [{ name: "change", target: { module: "api", mirror: "Gauge.change", named: false } }],
     seen,
@@ -1170,7 +1171,7 @@ invariant("The probe marks an object plain only when its prototype is Object's o
     answersNull: [],
   });
   assert.deepEqual(recordRows(input([call(true), call(true)])), [
-    "probe\t1",
+    "probe\t1\t33.1.47",
     "observed\tchange",
     "argument\tchange\t0\tobject\tfalse",
     "type\tapi\tGauge.change",
@@ -1179,7 +1180,7 @@ invariant("The probe marks an object plain only when its prototype is Object's o
   ]);
   const chained = recordRows(input([call(true), call(false, ["grids.ExcelFilterBase", "grids.CheckBoxFilterBase"]), call(false, ["unexported"]), call(false, ["grids.ExcelFilterBase", "grids.CheckBoxFilterBase"])]));
   assert.deepEqual(chained, [
-    "probe\t1",
+    "probe\t1\t33.1.47",
     "observed\tchange",
     "argument\tchange\t0\tobject\tfalse",
     "type\tapi\tGauge.change",
@@ -1187,7 +1188,7 @@ invariant("The probe marks an object plain only when its prototype is Object's o
     "chain\tapi\tGauge.change\tunexported",
     "member\tapi\tGauge.change\tcaption\tproperty\tfalse\tfalse\tfalse\tstring",
   ]);
-  assert.deepEqual(readRecord(chained.join("\n")).chains.get("api|Gauge.change"), ["grids.ExcelFilterBase", "grids.CheckBoxFilterBase", "unexported"]);
+  assert.deepEqual(readRecord(chained.join("\n"), "33.1.47").chains.get("api|Gauge.change"), ["grids.ExcelFilterBase", "grids.CheckBoxFilterBase", "unexported"]);
 });
 
 invariant("Two members of one class never share a C# name: the generator stops and names both.", () => {
@@ -1198,7 +1199,7 @@ invariant("Two members of one class never share a C# name: the generator stops a
     t.holds(id, "read", "object", "lib:Function", "", 1);
   };
   const probe = (name: string): string =>
-    "probe\t1\nargument\titemTemplate\t0\tobject\tfalse\nargument\titemTemplate\t2\tstring\tfalse\ntype\tapi\tGauge.itemTemplate\nplain\tapi\tGauge.itemTemplate\nmember\tapi\tGauge.itemTemplate\t" + name + "\tproperty\tfalse\tfalse\tfalse\tstring";
+    "probe\t1\t33.1.47\nargument\titemTemplate\t0\tobject\tfalse\nargument\titemTemplate\t2\tstring\tfalse\ntype\tapi\tGauge.itemTemplate\nplain\tapi\tGauge.itemTemplate\nmember\tapi\tGauge.itemTemplate\t" + name + "\tproperty\tfalse\tfalse\tfalse\tstring";
   assert.throws(() => gauge(build, probe("propName")), { id: "clash", message: "ItemTemplateArgs would hold two members named PropName: propName as Argument and propName as Property" });
   assert.deepEqual(lines(gauge(build, probe("label"))).slice(2), ["public ReadOnly<string> PropName => Argument<string>(2);", "public ReadOnly<TRow> Data<TRow>() => Argument<TRow>(0);", "public Property<string> Label => Property<string>();"]);
 });
@@ -1277,7 +1278,7 @@ invariant("An untyped member the probe did not observe gets no door.", () => {
       t.holds(signature, "returns", "other", "", "void");
       t.holds(t.parameter(signature, "args", 0), "value", "object", "api:ChangeArgs", "");
     },
-    "probe\t1\nmember\tapi\tChangeArgs\tlevel\tproperty\tfalse\tfalse\tfalse\tnumber",
+    "probe\t1\t33.1.47\nmember\tapi\tChangeArgs\tlevel\tproperty\tfalse\tfalse\tfalse\tnumber",
   );
   assert.deepEqual(
     [lines(result).filter((line) => line.includes("Extra") || line.includes("Level")), skipped(result, "extra")],
@@ -1309,7 +1310,7 @@ invariant("An event whose argument is a DOM event takes the DOM event's mirror."
       t.holds(signature, "returns", "other", "", "void");
       t.holds(t.parameter(signature, "args", 0), "value", "other", "", "any");
     },
-    "probe\t1\nargument\tresizing\t0\tevent:MouseEvent\tfalse",
+    "probe\t1\t33.1.47\nargument\tresizing\t0\tevent:MouseEvent\tfalse",
   );
   assert.deepEqual(lines(result), ["public Event<MouseEvent> Resizing => Event<MouseEvent>();", "public ReadOnly<double> ClientX => ReadOnly<double>();"]);
 });
@@ -1327,7 +1328,7 @@ invariant("The probe fills a payload member EJ2's type lacks, and a seeded row o
       t.holds(signature, "returns", "other", "", "void");
       t.holds(t.parameter(signature, "args", 0), "value", "object", "api:SelectArgs");
     },
-    "probe\t1\nplain\tapi\tSelectArgs\nmember\tapi\tSelectArgs\titemData\tproperty\tfalse\tfalse\tfalse\trow\nmember\tapi\tSelectArgs\tname\tproperty\tfalse\tfalse\tfalse\tstring",
+    "probe\t1\t33.1.47\nplain\tapi\tSelectArgs\nmember\tapi\tSelectArgs\titemData\tproperty\tfalse\tfalse\tfalse\trow\nmember\tapi\tSelectArgs\tname\tproperty\tfalse\tfalse\tfalse\tstring",
   );
   assert.deepEqual(lines(result), ["public Event<SelectArgs> Select => Event<SelectArgs>();", "public Property<TRow> ItemData<TRow>() => Property<TRow>();", "public Property<string> Name => Property<string>();"]);
 });
@@ -1345,7 +1346,7 @@ invariant("A generic component reads its held value as TValue and keeps value-fr
     row("holds", "c/s/r", "signature", "c/s", "returns", 0, "other", "", "void");
     row("parameter", "c/s/p", "c/s", 0, false, false);
     row("holds", "c/s/p/v", "parameter", "c/s/p", "value", 0, "object", "api:ChangeArgs", "");
-  }, "probe\t1\nplain\tapi\tChangeArgs\nmember\tapi\tChangeArgs\tvalue\tproperty\tfalse\tfalse\tfalse\tvalue");
+  }, "probe\t1\t33.1.47\nplain\tapi\tChangeArgs\nmember\tapi\tChangeArgs\tvalue\tproperty\tfalse\tfalse\tfalse\tvalue");
   const text = declaration(result);
   assert.deepEqual(unfound(text, ["public sealed class FusionPick<TValue> : FusionComponent, IInputComponent"]), []);
   assert.deepEqual(unfound(text, ["public Property<TValue?> Value => Property<TValue?>();"]), []);
@@ -1475,8 +1476,8 @@ invariant("The slice names an untyped or a union return's EJ2 type under returns
     t.holds(t.signature(t.member("api:Gauge", "getChanges", "method", { callable: true })), "returns", "other", "", "any");
   };
   assert.deepEqual(lines(gauge(build)), ["public MethodResult<TRow?> GetChanges<TRow>() => Method<TRow?>();"]);
-  assert.deepEqual(lines(gauge(build, "probe\t1", { returns: { getChanges: "Changes" } })), ["public MethodResult<FusionGaugeChanges<TRow>> GetChanges<TRow>() => Method<FusionGaugeChanges<TRow>>();"]);
-  assert.throws(() => gauge(build, "probe\t1", { returns: { getChange: "Changes" } }), { id: "keyUnused", message: "returns names getChange, which no method of FusionGauge takes" });
+  assert.deepEqual(lines(gauge(build, "probe\t1\t33.1.47", { returns: { getChanges: "Changes" } })), ["public MethodResult<FusionGaugeChanges<TRow>> GetChanges<TRow>() => Method<FusionGaugeChanges<TRow>>();"]);
+  assert.throws(() => gauge(build, "probe\t1\t33.1.47", { returns: { getChange: "Changes" } }), { id: "keyUnused", message: "returns names getChange, which no method of FusionGauge takes" });
   const union = (t: Table): void => {
     for (const name of ["One", "Many"]) {
       t.type("api:" + name, name);
@@ -1487,11 +1488,11 @@ invariant("The slice names an untyped or a union return's EJ2 type under returns
     t.holds(signature, "returns", "object", "api:Many", "", 1);
   };
   assert.equal(skipped(gauge(union), "getSelected"), "a return that is a union");
-  assert.deepEqual(lines(gauge(union, "probe\t1", { returns: { getSelected: "Many" } })), ["public MethodResult<FusionGaugeMany> GetSelected() => Method<FusionGaugeMany>();"]);
+  assert.deepEqual(lines(gauge(union, "probe\t1\t33.1.47", { returns: { getSelected: "Many" } })), ["public MethodResult<FusionGaugeMany> GetSelected() => Method<FusionGaugeMany>();"]);
 });
 
 invariant("The slice states an enum for a string parameter under literals, from EJ2's own table.", () => {
-  const result = gauge((t) => t.holds(t.parameter(t.signature(t.member("api:Gauge", "filter", "method", { callable: true })), "op", 0), "value", "other", "", "string"), "probe\t1", {
+  const result = gauge((t) => t.holds(t.parameter(t.signature(t.member("api:Gauge", "filter", "method", { callable: true })), "op", 0), "value", "other", "", "string"), "probe\t1\t33.1.47", {
     literals: { "filter.op": { from: "data.DataUtil.fnOperators", values: { Equal: "equal", NotEqual: "notequal" } } },
   });
   assert.deepEqual(
@@ -1502,8 +1503,8 @@ invariant("The slice states an enum for a string parameter under literals, from 
     for (const name of ["filter", "search"]) t.holds(t.parameter(t.signature(t.member("api:Gauge", name, "method", { callable: true })), "op", 0), "value", "other", "", "string");
   };
   const equal = { from: "data.DataUtil.fnOperators", values: { Equal: "equal" } };
-  assert.deepEqual(lines(gauge(twice, "probe\t1", { literals: { "filter.op": equal, "search.op": equal } })), ["public void Filter(Arg<FusionGaugeOp> op) => Method([op]);", "public void Search(Arg<FusionGaugeOp> op) => Method([op]);"]);
-  assert.throws(() => gauge(twice, "probe\t1", { literals: { "filter.op": equal, "search.op": { from: "data.DataUtil.fnOperators", values: { NotEqual: "notequal" } } } }), {
+  assert.deepEqual(lines(gauge(twice, "probe\t1\t33.1.47", { literals: { "filter.op": equal, "search.op": equal } })), ["public void Filter(Arg<FusionGaugeOp> op) => Method([op]);", "public void Search(Arg<FusionGaugeOp> op) => Method([op]);"]);
+  assert.throws(() => gauge(twice, "probe\t1\t33.1.47", { literals: { "filter.op": equal, "search.op": { from: "data.DataUtil.fnOperators", values: { NotEqual: "notequal" } } } }), {
     id: "statedEnumsShareName",
     message: "two stated enums are both written as FusionGaugeOp",
   });
@@ -1516,7 +1517,7 @@ invariant("The slice pins a trailing parameter under fixed, and the door no long
       t.holds(t.parameter(signature, "label", 0), "value", "other", "", "string");
       t.holds(t.parameter(signature, "by", 1, true), "value", "other", "", "string");
     },
-    "probe\t1",
+    "probe\t1\t33.1.47",
     { fixed: { "hide.by": "field" } },
   );
   assert.deepEqual(lines(result), ["public void Hide(Arg<string> label) => Method([label, Fixed(\"field\")]);"]);
@@ -1525,8 +1526,8 @@ invariant("The slice pins a trailing parameter under fixed, and the door no long
     t.holds(t.parameter(signature, "by", 0), "value", "other", "", "string");
     t.holds(t.parameter(signature, "label", 1), "value", "other", "", "string");
   };
-  assert.throws(() => gauge(leading, "probe\t1", { fixed: { "hide.by": "field" } }), { id: "fixedNotTrailing", message: "hide: a fixed parameter follows only required ones" });
-  assert.throws(() => gauge(leading, "probe\t1", { fixed: { "show.by": "field" } }), { id: "keyUnused", message: "fixed names show.by, which no method of FusionGauge takes" });
+  assert.throws(() => gauge(leading, "probe\t1\t33.1.47", { fixed: { "hide.by": "field" } }), { id: "fixedNotTrailing", message: "hide: a fixed parameter follows only required ones" });
+  assert.throws(() => gauge(leading, "probe\t1\t33.1.47", { fixed: { "show.by": "field" } }), { id: "keyUnused", message: "fixed names show.by, which no method of FusionGauge takes" });
 });
 
 invariant("An event door never takes optional.", () => {
@@ -1593,7 +1594,7 @@ invariant("An object deeper than two levels is recorded as an object with no mem
 });
 
 invariant("A slice that names a hand part has its class written partial, so a hand part beside it declares what EJ2 does not.", () => {
-  const written = [gauge(() => undefined), gauge(() => undefined, "probe\t1", { handPart: "FusionGauge.Input.cs" })].map((result) => declaration(result).split("\n").find((line) => line.includes(" class FusionGauge")));
+  const written = [gauge(() => undefined), gauge(() => undefined, "probe\t1\t33.1.47", { handPart: "FusionGauge.Input.cs" })].map((result) => declaration(result).split("\n").find((line) => line.includes(" class FusionGauge")));
   assert.deepEqual(written, ["public sealed class FusionGauge : FusionComponent", "public sealed partial class FusionGauge : FusionComponent"]);
 });
 
@@ -1605,11 +1606,11 @@ invariant("A member the slice names under files that EJ2 types Blob or File read
       t.holds(raw, "read", "other", "", "Blob", 1);
       t.holds(t.member("api:Gauge", "upload"), "read", "other", "", "File");
     },
-    "probe\t1",
+    "probe\t1\t33.1.47",
     { files: ["rawFile", "upload"] },
   );
   assert.deepEqual(lines(result), ["public BrowserFile RawFile => LiveObject<BrowserFile>(nullable: true);", "public BrowserFile Upload => LiveObject<BrowserFile>();"]);
-  assert.throws(() => gauge((t) => t.holds(t.member("api:Gauge", "label"), "read", "other", "", "string"), "probe\t1", { files: ["label"] }), { message: "FusionGauge.label is no Blob or File EJ2 declares; remove it from files" });
+  assert.throws(() => gauge((t) => t.holds(t.member("api:Gauge", "label"), "read", "other", "", "string"), "probe\t1\t33.1.47", { files: ["label"] }), { message: "FusionGauge.label is no Blob or File EJ2 declares; remove it from files" });
 });
 
 invariant("The probe records a value that is the browser's File as a file, and a member it saw hold one reads as the core's BrowserFile.", () => {
@@ -1624,7 +1625,7 @@ invariant("The probe records a value that is the browser's File as a file, and a
       t.holds(signature, "returns", "other", "", "void");
       t.holds(t.parameter(signature, "args", 0), "value", "object", "api:SelectArgs");
     },
-    "probe\t1\nplain\tapi\tSelectArgs\nmember\tapi\tSelectArgs\trawFile\tproperty\tfalse\tfalse\tfalse\tfile",
+    "probe\t1\t33.1.47\nplain\tapi\tSelectArgs\nmember\tapi\tSelectArgs\trawFile\tproperty\tfalse\tfalse\tfalse\tfile",
   );
   assert.deepEqual(lines(result), ["public Event<SelectArgs> Select => Event<SelectArgs>();", "public Property<string> Name => Property<string>();", "public BrowserFile RawFile => LiveObject<BrowserFile>();"]);
 });
@@ -1639,7 +1640,7 @@ invariant("A method the probe saw answer null or undefined returns its scalar's 
     (t) => {
       for (const name of ["currentView", "getText"]) t.holds(t.signature(t.member("api:Gauge", name, "method", { callable: true })), "returns", "other", "", "string");
     },
-    "probe\t1\nanswers-null\tapi\tGauge\tcurrentView",
+    "probe\t1\t33.1.47\nanswers-null\tapi\tGauge\tcurrentView",
   );
   assert.deepEqual(lines(result), ["public MethodResult<string?> CurrentView() => Method<string?>();", "public MethodResult<string> GetText() => Method<string>();"]);
 });
@@ -1663,8 +1664,16 @@ invariant("The probe calls each method the generator declares on the root as a z
 });
 
 invariant("The probe records each method that answered null or undefined once, in the order of its name, as an answers-null row.", () => {
-  const rows = recordRows({ root: { module: "api", name: "Gauge" }, watched: [], seen: [], input: "", reads: [], takesNull: [], fluent: [], answersNull: ["getText", "currentView", "getText"] });
-  assert.deepEqual(rows, ["probe\t1", "answers-null\tapi\tGauge\tcurrentView", "answers-null\tapi\tGauge\tgetText"]);
+  const rows = recordRows({ ej2: "33.1.47", root: { module: "api", name: "Gauge" }, watched: [], seen: [], input: "", reads: [], takesNull: [], fluent: [], answersNull: ["getText", "currentView", "getText"] });
+  assert.deepEqual(rows, ["probe\t1\t33.1.47", "answers-null\tapi\tGauge\tcurrentView", "answers-null\tapi\tGauge\tgetText"]);
+});
+
+invariant("A record opens with the EJ2 version the probe page loaded, and one whose version is not the pinned one is refused, naming both.", () => {
+  const rows = recordRows({ ej2: "33.1.47", root: { module: "api", name: "Gauge" }, watched: [], seen: [], input: "", reads: [], takesNull: [], fluent: [], answersNull: ["getText"] });
+  assert.deepEqual(rows, ["probe\t1\t33.1.47", "answers-null\tapi\tGauge\tgetText"]);
+  assert.deepEqual([...readRecord(rows.join("\n"), "33.1.47").answersNull], ["api|Gauge|getText"]);
+  assert.throws(() => readRecord("probe\t1\t33.1.46\nanswers-null\tapi\tGauge\tgetText", "33.1.47"), { message: "its record was probed under EJ2 33.1.46 and EJ2 is pinned at 33.1.47; run its slice script to probe it" });
+  assert.throws(() => readRecord("probe\t1\nanswers-null\tapi\tGauge\tgetText", "33.1.47"), { message: "a probe file opens with the line probe\\t1\\t followed by the EJ2 version it was probed under" });
 });
 
 invariant("A call the page raises from a timer after a gesture is recorded: a gesture ends once the calls the probe saw have not grown for 1000 ms, read every 50 ms, and a page whose calls still grow 10000 ms after it is refused by their names.", async () => {
@@ -1673,8 +1682,8 @@ invariant("A call the page raises from a timer after a gesture is recorded: a ge
     raised.push({ name: "actionComplete", value: { type: "object", members: {} }, rest: [] });
   }, 150);
   await settled(() => raised, SETTLE);
-  const rows = recordRows({ root: { module: "api", name: "Gauge" }, watched: [{ name: "actionComplete", target: { module: "api", mirror: "Gauge.actionComplete", named: false } }], seen: [...raised], input: "", reads: [], takesNull: [], fluent: [], answersNull: [] });
-  assert.deepEqual(rows, ["probe\t1", "observed\tactionComplete", "argument\tactionComplete\t0\tobject\tfalse", "type\tapi\tGauge.actionComplete"]);
+  const rows = recordRows({ ej2: "33.1.47", root: { module: "api", name: "Gauge" }, watched: [{ name: "actionComplete", target: { module: "api", mirror: "Gauge.actionComplete", named: false } }], seen: [...raised], input: "", reads: [], takesNull: [], fluent: [], answersNull: [] });
+  assert.deepEqual(rows, ["probe\t1\t33.1.47", "observed\tactionComplete", "argument\tactionComplete\t0\tobject\tfalse", "type\tapi\tGauge.actionComplete"]);
   const growing: Call[] = [];
   const progress = setInterval(() => {
     growing.push({ name: "progress", value: { type: "number" }, rest: [] });

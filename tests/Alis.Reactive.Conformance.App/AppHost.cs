@@ -225,6 +225,7 @@ internal static class AppHost
             .Add<Care.DeputyCodeCardRules>()
             .Add<Care.HouseholdContactsRules>()
             .Add<Care.AdmissionWardRules>()
+            .Add<Care.AdmissionTeamRules>()
             .Add<Care.IntakeAssessmentRules>()
             .Add<Care.QuickAdmissionRules>()
             .Add<Care.ResidentIntakeRules>()

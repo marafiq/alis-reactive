@@ -105,6 +105,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - The probe records each method that answered null or undefined once, in the order of its name, as an answers-null row.
 - The probe records a value that is the browser's File as a file, and a member it saw hold one reads as the core's BrowserFile.
 - A member the slice names under `files` needs the probe to see it hold a File, and a name it saw hold none is refused.
+- A record opens with the EJ2 version the probe page loaded, and one whose version is not the pinned one is refused, naming both.
 - A call the page raises from a timer after a gesture is recorded: a gesture ends once the calls the probe saw have not grown for 1000 ms, read every 50 ms, and a page whose calls still grow 10000 ms after it is refused by their names.
 
 ## What does a probe run hold?

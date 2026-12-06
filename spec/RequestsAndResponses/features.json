@@ -509,6 +509,10 @@
         {
           "id": "X9.49",
           "rung": "behavior"
+        },
+        {
+          "id": "X9.50",
+          "rung": "behavior"
         }
       ],
       "promises": [
@@ -904,6 +908,14 @@
           "outcome": "The status reads Done and the room keeps its dash, since no request is sent.",
           "opposite": "With the code ..., three dots, the network log holds GET /Rooms/... and the room reads Room ... is ready.",
           "defect": "The dots sent as written, which the URL Standard removes with the segment before them, so the GET goes to the app's root, which no route answers, and the room reads No such room; or a refusal of every text that starts with a dot, so the three dots send nothing and the room keeps its dash."
+        },
+        {
+          "for": "X9.50",
+          "page": "A care team page whose container care-team holds a Name text box for its lead and one for its carer, rendered by PartialFor(m => m.Members[0]) and PartialFor(m => m.Members[1]), and whose model's validator gives each member a rule that its Name and its Role are not empty; Save posts Json(team, body => body.Set(t => t.Members[0].Name, \"Unnamed\").Set(t => t.Members[0].Role, \"Lead\").Set(t => t.Members[1].Role, \"Carer\")), Save without the carer's role posts the same container with Set(t => t.Members[0].Role, \"Lead\") alone, and the endpoint echoes each member's name and role.",
+          "gesture": "Type Ada into the lead's Name and Ben into the carer's, and click Save; in a second world type the same and click Save without the carer's role.",
+          "outcome": "The echo reads Ada as Lead and Ben as Carer: the check passes on the body it sends, which holds each Set role beside the names the inputs send, and the lead's typed name in place of the Set Unnamed.",
+          "opposite": "Save without the carer's role is refused by the check, whose summary lists Give each member a role., and the endpoint is sent nothing.",
+          "defect": "The container's inputs written over the Set members as a whole list, so the body the check reads and the body sent hold no role: the check refuses Save with two role failures and nothing is sent; or the sent body alone loses them, and the echo names each member with no role."
         }
       ],
       "verdicts": [
@@ -1627,6 +1639,14 @@
         {
           "id": "X10.30",
           "rung": "behavior"
+        },
+        {
+          "id": "X10.31",
+          "rung": "behavior"
+        },
+        {
+          "id": "X10.32",
+          "rung": "behavior"
         }
       ],
       "promises": [
@@ -1815,6 +1835,23 @@
           "outcome": "The reviewer text reads content, from the catch-all, since the 204 names no JSON type, and after the reload the reviews on record read 1.",
           "opposite": "Mark reviewed's route of kind none reads no body, so its OnSuccess runs and the review status reads Reviewed, and after the reload the reviews on record read 2.",
           "defect": "An answer that names no type read as JSON, so the JSON route's OnSuccess runs with a body that reads nothing and the reviewer text is empty; or the route of kind none reading its body, so the 204 runs its catch-all and the review status reads content."
+        },
+        {
+          "for": "X10.31",
+          "page": "A circle of care page whose container circle holds a Name text box for each of two members, rendered by PartialFor(m => m.Members[0]) and PartialFor(m => m.Members[1]); Save posts Inputs(circle), and its success route shows what the endpoint bound, and in first sent and second sent saved.Request.Read(sent => sent.Members[0].Name) and saved.Request.Read(sent => sent.Members[1].Name).",
+          "gesture": "Type Ada into the first member's Name and Ben into the second's, and click Save.",
+          "outcome": "The endpoint binds member 0 Ada and member 1 Ben, first sent reads Ada and second sent reads Ben.",
+          "opposite": "With Ben typed into the first member's Name and Ada into the second's, first sent reads Ben and second sent reads Ada.",
+          "defect": "The run records a sent input under its binding name split at its dots, Members[0] and then Name, so a read of Members, 0 and Name finds nothing and first sent and second sent read nothing."
+        },
+        {
+          "for": "X10.32",
+          "page": "The circle of care page of X10.31, whose Save posts Inputs(circle) with no Busy and whose success route writes bound, first sent and second sent; Save, busy on its answer posts the same container with Busy(\"bound\"). The harness gates the endpoint (Composition.tla's Answer).",
+          "gesture": "Type Ada and Ben into the two Names, click Save and, once the harness reports the POST held, release it.",
+          "outcome": "While the POST is held the busy indicator shows on bound, circle, first-sent and second-sent and the container's element is aria-busy; once it is released it shows on none.",
+          "opposite": "Save, busy on its answer, held the same way, shows the indicator on bound alone and leaves the container's element not busy.",
+          "defect": "The container's element left out of the targets the C# derives, so the indicator shows on bound, first-sent and second-sent while the inputs the request sent stay editable and not busy.",
+          "observes": "Composition.tla:Begin"
         }
       ],
       "verdicts": [

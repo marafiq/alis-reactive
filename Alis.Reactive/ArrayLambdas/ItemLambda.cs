@@ -253,7 +253,10 @@ internal sealed class ItemLambda
             RefuseADateTheAppsConverterWrites(comparison, left.Type);
             RefuseADateTheAppsConverterWrites(comparison, right.Type);
             RequireComparableMembers(comparison, left.Type, right.Type, orders);
-            return new OpExpression(op, [Keys.Of(left.Type, Read(left), _form), Keys.Of(right.Type, Read(right), _form)]);
+            if (orders) return new OpExpression(op, [Keys.Of(left.Type, _form.Base.AsItsNumber(left.Type, Read(left)), _form), Keys.Of(right.Type, _form.Base.AsItsNumber(right.Type, Read(right)), _form)]);
+            PlanExpression[] members = [Keys.Of(left.Type, Read(left), _form), Keys.Of(right.Type, Read(right), _form)];
+            var decimalsWrittenAsText = ComparedTypes.IsDecimal(left.Type) && _form.Base.WritesItsNumberAsText(left.Type);
+            return decimalsWrittenAsText ? EqualByValue(op, members) : new OpExpression(op, members);
         }
 
         var member = leftReadsAnItem ? left : right;
@@ -266,7 +269,9 @@ internal sealed class ItemLambda
         RequireAValueThatEqualsAsItsNumber(comparison, written.Value, member.Type);
         var memberRead = Keys.Of(member.Type, Read(member), _form);
         var value = Keys.Of(member.Type, written, _form);
-        return new OpExpression(op, leftReadsAnItem ? [memberRead, value] : [value, memberRead]);
+        PlanExpression[] operands = leftReadsAnItem ? [memberRead, value] : [value, memberRead];
+        var aDecimalWrittenAsText = written.Value.ValueKind == JsonValueKind.String && ComparedTypes.IsDecimal(member.Type);
+        return aDecimalWrittenAsText ? EqualByValue(op, operands) : new OpExpression(op, operands);
     }
 
     private OpExpression ComparedInItsOwnForm(BinaryExpression comparison, Operator op, bool orders, OwnFormRead read, LinqExpression held, bool memberOnTheLeft)
@@ -287,7 +292,11 @@ internal sealed class ItemLambda
         var literal = new LitExpression(value);
         PlanExpression[] operands = memberOnTheLeft ? [data, literal] : [literal, data];
         var comparedAsDecimals = ComparedTypes.IsDecimal(member.Type) && !written.HasItsOwnConverter;
-        if (!comparedAsDecimals) return new OpExpression(op, operands);
+        return comparedAsDecimals ? EqualByValue(op, operands) : new OpExpression(op, operands);
+    }
+
+    private static OpExpression EqualByValue(Operator op, PlanExpression[] operands)
+    {
         var equal = new OpExpression(Operator.EqDecimal, operands);
         return op == Operator.Eq ? equal : new OpExpression(Operator.Not, [equal]);
     }

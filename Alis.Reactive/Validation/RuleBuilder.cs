@@ -28,13 +28,17 @@ public interface IRuleBuilder<T, out TProperty>
 /// <summary>
 /// What a rule does after one of its checks fails.
 /// </summary>
-public enum CascadeMode
+public sealed class CascadeMode
 {
-    /// <summary>Runs the rule's remaining checks.</summary>
-    Continue,
+    private CascadeMode()
+    {
+    }
 
-    /// <summary>Stops the rule at its first failing check.</summary>
-    Stop,
+    /// <summary>Gets the mode that runs the rule's remaining checks.</summary>
+    public static CascadeMode Continue { get; } = new();
+
+    /// <summary>Gets the mode that stops the rule at its first failing check.</summary>
+    public static CascadeMode Stop { get; } = new();
 }
 
 /// <summary>
