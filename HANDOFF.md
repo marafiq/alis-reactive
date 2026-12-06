@@ -1,35 +1,35 @@
 # Handoff
 
-Written at `date`: Sat Dec  5 17:45:00 EST 2026
+Written at `date`: Sat Dec  5 21:30:42 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 58, each in the notes block below
-unit: returned (9): Fix3JsonAndLiveForms, EChecksScripts, Fix13EightSmallDefects, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
-unit: ready (6): Fix8MovedComponents, Fix10StaleRecords, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
-unit: unbriefed (23): SlicesViews, SlicesInputs, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
-unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
+unit: ready (8): Fix9StableRecords, Fix3JsonAndLiveForms, Fix10StaleRecords, Fix13EightSmallDefects, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
+unit: returned (7): EChecksScripts, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
+unit: unbriefed (24): SlicesViews, SlicesInputs, FormatInRelease, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
+unit: building (3): TemplateLiteralText, MoveInOwners, FusionSwitchLunaExperiment
 unit: briefed (1): EChecksScripts
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-unit: landed: 156
-lane: pushed at 5b73e4c1e on feature/rewrite: equal to the remote
+unit: landed: 157
+lane: pushed at dc3cc39c4 on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at 5b73e4c1e
+ci: unread at dc3cc39c4
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: 5b73e4c1e Treat a step of a Parallel block as its run's own step, so a block's raise or unload waits for the run's Finally
-- Full check: spec check at 5b73e4c1e: 40 of 40 checks pass
-- .work/last-run.txt: 20261205-161318-1593 5b73e4c1e
+- HEAD: dc3cc39c4 Destroy a Fusion component EJ2 moved out of a slot's content by the anchor its render helper writes, the page's rendered content included
+- Full check: spec check at dc3cc39c4: 40 of 40 checks pass
+- .work/last-run.txt: 20261205-210455-77442 dc3cc39c4
 
 ## Landed since the commit before the last spec: STATE commit
-5b73e4c1e Treat a step of a Parallel block as its run's own step, so a block's raise or unload waits for the run's Finally
-749e6ff53 spec: STATE and handoff at 3be7d2f44
+dc3cc39c4 Destroy a Fusion component EJ2 moved out of a slot's content by the anchor its render helper writes, the page's rendered content included
+b6c7d6fba spec: STATE and handoff at 5b73e4c1e
 
 ## Open
 open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented

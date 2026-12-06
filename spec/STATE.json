@@ -14,22 +14,22 @@
       "counts": {
         "cells": 117,
         "hosts": 26,
-        "placed": 1069,
+        "placed": 1070,
         "problems": 0,
         "rewrite": 0,
         "screens": 26
       },
-      "detail": "1069 feature tests and 117 cell tests on 26 screens under 26 hosts; no core test loads Syncfusion, a placed test reaches every D17.3 vendor kind on a conformance declaration, each Native or Fusion component a test's page names is held by a part it lists, and a test that fills a field or reads what the server sends lists the part that does it",
+      "detail": "1070 feature tests and 117 cell tests on 26 screens under 26 hosts; no core test loads Syncfusion, a placed test reaches every D17.3 vendor kind on a conformance declaration, each Native or Fusion component a test's page names is held by a part it lists, and a test that fills a field or reads what the server sends lists the part that does it",
       "pass": true
     },
     "bindings": {
       "counts": {
-        "constants": 1196,
+        "constants": 1197,
         "gates": 76,
         "marks": 134,
         "problems": 0
       },
-      "detail": "Gates.g.cs holds 76 gates and Promises.g.cs 1196 constants, 134 of a held gate marked on them, each as the spec writes it",
+      "detail": "Gates.g.cs holds 76 gates and Promises.g.cs 1197 constants, 134 of a held gate marked on them, each as the spec writes it",
       "pass": true
     },
     "carriers": {
@@ -1777,7 +1777,7 @@
         "unrefused": 0
       },
       "detail": "276 refused plants caught and 89 accepted plants kept green; 39 of 39 checks proven both ways",
-      "digest": "373fdc644dcac275b4194b2fed81403a8a5247ebdcee8b29282bbffebcfdeb57",
+      "digest": "3fa9cfc97024b9eeac95c868782c6c4403c54fee07f9ee02b4d21d356ed1fc75",
       "pass": true
     },
     "probes": {
@@ -1798,7 +1798,7 @@
         "mapped": 8909,
         "matrix_promised": 117,
         "matrix_runs": 117,
-        "promises": 1069,
+        "promises": 1070,
         "rows": 8909,
         "unmapped": 0
       },
@@ -1826,10 +1826,10 @@
       "counts": {
         "features": 112,
         "problems": 0,
-        "tests": 1186,
+        "tests": 1187,
         "units": 27
       },
-      "detail": "27 units hold 112 features once; the browser tests land U1 0, U2 0, U3 1, U4 1, U5 1, U6 0, U7 0, U8 2, U9 3, U10 5, U11 16, U12 0, U13 98, U14 6, U15 29, U16 0, U17 1, U18 100, U19 18, U20 10, U21 87, U22 9, U23 295, U24 57, U25 39, U26 404, U27 4",
+      "detail": "27 units hold 112 features once; the browser tests land U1 0, U2 0, U3 1, U4 1, U5 1, U6 0, U7 0, U8 2, U9 3, U10 5, U11 16, U12 0, U13 98, U14 6, U15 29, U16 0, U17 1, U18 100, U19 18, U20 10, U21 87, U22 9, U23 295, U24 57, U25 40, U26 404, U27 4",
       "pass": true
     },
     "slice_tests": {
@@ -4917,7 +4917,7 @@
         "problems": 0,
         "units": 27
       },
-      "detail": "each of 27 units proves something, as browser tests (b), the nodes its core features write, which its module tests read (m), analyzer cases (a) or harness tests (h): U1 6a, U2 3h, U3 1b 53m 3h, U4 1b 18m 3a, U5 1b 21m 2a, U6 9m, U7 10m 1a, U8 2b 16m, U9 3b 17m 2a, U10 5b 16m 10a, U11 16b 22m 24a 2h, U12 15m 2a, U13 98b 17m 23a, U14 6b 15m 2a, U15 29b 12m 1a 1h, U16 13m 4a, U17 1b 21m 21a, U18 100b 17m 9a, U19 18b 15m, U20 10b 20m 3a, U21 87b 14m 1a 1h, U22 9b 4m, U23 295b, U24 57b 1a, U25 39b 1a, U26 404b 35a, U27 4b",
+      "detail": "each of 27 units proves something, as browser tests (b), the nodes its core features write, which its module tests read (m), analyzer cases (a) or harness tests (h): U1 6a, U2 3h, U3 1b 53m 3h, U4 1b 18m 3a, U5 1b 21m 2a, U6 9m, U7 10m 1a, U8 2b 16m, U9 3b 17m 2a, U10 5b 16m 10a, U11 16b 22m 24a 2h, U12 15m 2a, U13 98b 17m 23a, U14 6b 15m 2a, U15 29b 12m 1a 1h, U16 13m 4a, U17 1b 21m 21a, U18 100b 17m 9a, U19 18b 15m, U20 10b 20m 3a, U21 87b 14m 1a 1h, U22 9b 4m, U23 295b, U24 57b 1a, U25 40b 1a, U26 404b 35a, U27 4b",
       "pass": true
     },
     "verdicts": {
@@ -4935,7 +4935,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "5b73e4c1e33b4af6dee245f801a3cc702adac531",
+  "read_at_head": "dc3cc39c49aedb8103bc905b100b828b6711831e",
   "step": {
     "failing": [],
     "name": "End of session",
