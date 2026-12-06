@@ -173,6 +173,8 @@ member	@syncfusion/ej2-pivotview	PivotView.PivotActionCompleteEventArgs.actionIn
 type	@syncfusion/ej2-pivotview	PivotView.PivotActionCompleteEventArgs.actionInfo.filterInfo
 member	@syncfusion/ej2-pivotview	PivotView.PivotActionCompleteEventArgs.actionInfo	numberFormattingInfo	property	true	false	false	array
 member	@syncfusion/ej2-pivotview	PivotView.PivotActionCompleteEventArgs.actionInfo	reportName	property	true	false	false	mixed:object|string
+member	@syncfusion/ej2-pivotview	PivotView.PivotActionCompleteEventArgs.actionInfo	toolbarInfo	property	true	false	false	object
+type	@syncfusion/ej2-pivotview	PivotView.PivotActionCompleteEventArgs.actionInfo.toolbarInfo
 member	@syncfusion/ej2-pivotview	PivotActionCompleteEventArgs	actionName	property	false	false	false	string
 member	@syncfusion/ej2-pivotview	PivotActionCompleteEventArgs	dataSourceSettings	property	false	false	false	object
 type	@syncfusion/ej2-pivotview	PivotView.PivotActionCompleteEventArgs.dataSourceSettings

@@ -32,11 +32,6 @@ leaves this file with the unit that closes it, or with the owner's decision that
    onboarded within five minutes. On 2026-12-04 FusionGrid's script alone took 465 s, and three runs of
    FusionPivotView's script alone took 1918 s, each run with its restore, probe, public API lines and build; every
    slice in one run took 1223 to 1269 s.
-7. **FusionPivotView's probe record changed between two runs.** Of six full runs in fresh checkouts on 2026-12-04, the
-   second run at 786fc1d45 rewrote
-   `Alis.Reactive.Fusion/FusionComponents/FusionPivotView/FusionPivotView.probe.tsv` with the slice's counts of
-   doors, skips, nested classes and enums unchanged; the other five, and three runs of the slice alone, changed no
-   file. The diff was not kept, and `scripts/onboard-fresh.sh` keeps one since. Its cause is not read.
 
 ## The browser tests
 

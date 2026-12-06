@@ -5,6 +5,7 @@ import { describe, exportedNames, licenseNotice, type Described, type Seeded } f
 import { ROW_OPTIONS } from "./ej2.ts";
 import type { Call } from "./record.ts";
 import { repository } from "./repository.ts";
+import { SETTLE, settled } from "./settle.ts";
 
 declare global {
   interface Window {
@@ -15,6 +16,7 @@ declare global {
     probeDescribe: typeof describe;
     probeExportedNames: typeof exportedNames;
     probeLicenseNotice: typeof licenseNotice;
+    probeSettled: typeof settled;
   }
 }
 
@@ -59,7 +61,7 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
   await page.goto(address);
   await page.addStyleTag({ path: styles });
   await page.addScriptTag({ path: script });
-  await page.addScriptTag({ content: "window.probeDescribe = " + describe.toString() + ";\nwindow.probeExportedNames = " + exportedNames.toString() + ";\nwindow.probeLicenseNotice = " + licenseNotice.toString() + ";" });
+  await page.addScriptTag({ content: "window.probeDescribe = " + describe.toString() + ";\nwindow.probeExportedNames = " + exportedNames.toString() + ";\nwindow.probeLicenseNotice = " + licenseNotice.toString() + ";\nwindow.probeSettled = " + settled.toString() + ";" });
   await page.evaluate(({ global, generic, options, watching, inject, rowOptions }) => {
     const at = (scope: unknown, name: string): unknown => (scope as Record<string, unknown>)[name];
     const ej = at(window, "ej");
@@ -99,16 +101,7 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
     for (const child of Array.from(document.body.children)) if (child instanceof HTMLElement && window.probeLicenseNotice(child)) child.remove();
   });
   const settle = async (): Promise<void> => {
-    await page.evaluate(
-      () =>
-        new Promise<void>((resolve) => {
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              resolve();
-            });
-          });
-        }),
-    );
+    await page.evaluate((timing) => window.probeSettled(() => window.probeSeen, timing), SETTLE);
   };
   await settle();
   return { page, settle };

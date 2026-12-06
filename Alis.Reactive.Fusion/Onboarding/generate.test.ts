@@ -15,6 +15,7 @@ import { camel, enumMember } from "./names.ts";
 import { skipTexts } from "./reasons.ts";
 import { filesProblems, readRecord, recordRows, unraisedProblems, type Call, type RecordInput } from "./record.ts";
 import { repository, work } from "./repository.ts";
+import { SETTLE, settled } from "./settle.ts";
 import { integer } from "./shapes.ts";
 import { parseTable } from "./table.ts";
 
@@ -40,7 +41,7 @@ interface Table {
 }
 
 const held: string[] = [];
-const invariant = (line: string, body: () => void): void => {
+const invariant = (line: string, body: () => void | Promise<void>): void => {
   held.push(line);
   test(line, body);
 };
@@ -1664,6 +1665,25 @@ invariant("The probe calls each method the generator declares on the root as a z
 invariant("The probe records each method that answered null or undefined once, in the order of its name, as an answers-null row.", () => {
   const rows = recordRows({ root: { module: "api", name: "Gauge" }, watched: [], seen: [], input: "", reads: [], takesNull: [], fluent: [], answersNull: ["getText", "currentView", "getText"] });
   assert.deepEqual(rows, ["probe\t1", "answers-null\tapi\tGauge\tcurrentView", "answers-null\tapi\tGauge\tgetText"]);
+});
+
+invariant("A call the page raises from a timer after a gesture is recorded: a gesture ends once the calls the probe saw have not grown for 1000 ms, read every 50 ms, and a page whose calls still grow 10000 ms after it is refused by their names.", async () => {
+  const raised: Call[] = [];
+  setTimeout(() => {
+    raised.push({ name: "actionComplete", value: { type: "object", members: {} }, rest: [] });
+  }, 150);
+  await settled(() => raised, SETTLE);
+  const rows = recordRows({ root: { module: "api", name: "Gauge" }, watched: [{ name: "actionComplete", target: { module: "api", mirror: "Gauge.actionComplete", named: false } }], seen: [...raised], input: "", reads: [], takesNull: [], fluent: [], answersNull: [] });
+  assert.deepEqual(rows, ["probe\t1", "observed\tactionComplete", "argument\tactionComplete\t0\tobject\tfalse", "type\tapi\tGauge.actionComplete"]);
+  const growing: Call[] = [];
+  const progress = setInterval(() => {
+    growing.push({ name: "progress", value: { type: "number" }, rest: [] });
+  }, 40);
+  try {
+    await assert.rejects(settled(() => growing, SETTLE), { message: "the calls the probe saw still grew 10000 ms after a gesture: progress" });
+  } finally {
+    clearInterval(progress);
+  }
 });
 
 test("every line of invariants.md is a test here, and every test a line", () => {
