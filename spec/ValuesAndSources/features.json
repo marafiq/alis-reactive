@@ -416,7 +416,7 @@
         },
         {
           "for": "M2.X6",
-          "page": "The bedside dose check on the refusals screen, the rendering twin of the page whose chart status its own converter writes, on the host whose app's JSON writes enums by name: a container's Status, a BedsideDoseStatus, rendered as a NativeDropDown of Due, Given and Missed, and a Check the dose button that GETs the resident's chart, whose Status the app's options write with no converter of its own; When the chart's Status, or the container's Status where the reply holds no chart, Eq Given, dose reads given, Else not given. One view at two addresses: a resident with no chart and one whose chart says missed.",
+          "page": "The bedside dose check on the round screen, the rendering twin of the page whose chart status its own converter writes, on the host whose app's JSON writes enums by name: a container's Status, a BedsideDoseStatus, rendered as a NativeDropDown of Due, Given and Missed, and a Check the dose button that GETs the resident's chart, whose Status the app's options write with no converter of its own; When the chart's Status, or the container's Status where the reply holds no chart, Eq Given, dose reads given, Else not given. One view at two addresses: a resident with no chart and one whose chart says missed.",
           "gesture": "Open the check of the resident with no chart, pick Given in Status and click Check the dose.",
           "outcome": "dose reads given.",
           "opposite": "On the check of the resident whose chart says missed, with Given picked, dose reads not given.",

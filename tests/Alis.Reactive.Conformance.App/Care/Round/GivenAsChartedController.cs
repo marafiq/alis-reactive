@@ -2,14 +2,14 @@ using Alis.Reactive.Conformance.World;
 using Alis.Reactive.TriggersAndPipelines;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Alis.Reactive.Conformance.App.Refusals;
+namespace Alis.Reactive.Conformance.App.Care;
 
 public sealed class GivenAsChartedController : Controller
 {
-    [HttpGet(RefusalPages.GivenAsCharted)]
-    public IActionResult Check() => View("/Refusals/Conditions/GivenAsCharted.cshtml", new GivenAsChartedCheck("Ada"));
+    [HttpGet(CarePages.GivenAsCharted)]
+    public IActionResult Check() => View("/Care/Round/GivenAsCharted.cshtml", new GivenAsChartedCheck("Ada"));
 
-    [HttpGet(ConditionEndpoints.GivenAsCharted)]
+    [HttpGet(GivenAsChartedEndpoints.Round)]
     public IActionResult Round()
     {
         var morning = new DoseOfTheRound("Morning", 1.0m, 1.00m);
@@ -27,4 +27,11 @@ public sealed record DoseOfTheRound(string Round, decimal Charted, decimal Given
 public static class GivenAsChartedChecks
 {
     public static readonly AppEvent Check = AppEvent.Declare();
+}
+
+public static class GivenAsChartedEndpoints
+{
+    private const string Root = CarePages.Area + "round/given-as-charted/";
+
+    public const string Round = Root + "round";
 }

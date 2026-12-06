@@ -15,7 +15,7 @@ public sealed class WhenAConditionComparesTwoDecimalsTheAppsJsonWritesAsText(str
     public async Task a_dose_given_as_1_00_where_1_0_was_charted_equals_its_chart_by_value_and_one_given_as_1_5_does_not()
     {
         var round = await NewWorld();
-        await round.Page.GotoAsync(RefusalPages.GivenAsCharted);
+        await round.Page.GotoAsync(CarePages.GivenAsCharted);
         await round.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Check the round", Exact = true }).ClickAsync();
         await Expect(round.Page.Locator("#morning")).ToHaveTextAsync("as charted");
         await Expect(round.Page.Locator("#evening")).ToHaveTextAsync("off the chart");

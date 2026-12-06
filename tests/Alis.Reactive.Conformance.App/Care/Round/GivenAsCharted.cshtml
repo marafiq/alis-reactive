@@ -1,6 +1,6 @@
 @using Alis.Reactive.ArrayLambdas
 @using Alis.Reactive.Conditions
-@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Conformance.App.Care
 @using Alis.Reactive.RenderingAndDelivery
 @using Alis.Reactive.TriggersAndPipelines
 @model GivenAsChartedCheck
@@ -18,7 +18,7 @@
 <p>Morning listed: <span id="listed"></span></p>
 <button type="button" @Html.Raises(plan, GivenAsChartedChecks.Check)>Check the round</button>
 @{
-    Html.On(plan, trigger => trigger.CustomEvent(GivenAsChartedChecks.Check, pipeline => pipeline.Get(ConditionEndpoints.GivenAsCharted)
+    Html.On(plan, trigger => trigger.CustomEvent(GivenAsChartedChecks.Check, pipeline => pipeline.Get(GivenAsChartedEndpoints.Round)
         .OnSuccess<RoundOfDoses>((round, pipeline) =>
         {
             var morningGiven = round.Body.Read(given => given.Morning.Given);

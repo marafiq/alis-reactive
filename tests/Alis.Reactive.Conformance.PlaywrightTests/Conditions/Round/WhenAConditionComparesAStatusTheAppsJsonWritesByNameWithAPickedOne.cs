@@ -15,7 +15,7 @@ public sealed class WhenAConditionComparesAStatusTheAppsJsonWritesByNameWithAPic
     public async Task the_chart_matches_and_allows_the_status_picked_as_its_own_and_neither_another()
     {
         var bedside = await NewWorld();
-        await bedside.Page.GotoAsync(RefusalPages.BedsideStatusAgainstTheChart);
+        await bedside.Page.GotoAsync(CarePages.BedsideStatusAgainstTheChart);
         await bedside.Page.GetByRole(AriaRole.Combobox, new PageGetByRoleOptions { Name = "Status", Exact = true }).SelectOptionAsync("Given");
         await bedside.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Compare with the chart", Exact = true }).ClickAsync();
         await Expect(bedside.Page.Locator("#compared")).ToHaveTextAsync("matches the chart");

@@ -1,5 +1,5 @@
 @using Alis.Reactive.Conditions
-@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Conformance.App.Care
 @using Alis.Reactive.Native.NativeComponents
 @using Alis.Reactive.RenderingAndDelivery
 @using Alis.Reactive.TriggersAndPipelines
@@ -19,7 +19,7 @@
 <p>Compared: <span id="compared"></span></p>
 <p>Allowed: <span id="allowed"></span></p>
 @{
-    Html.On(plan, trigger => trigger.CustomEvent(BedsideStatusChecks.Compare, pipeline => pipeline.Get(ConditionEndpoints.BedsideChart)
+    Html.On(plan, trigger => trigger.CustomEvent(BedsideStatusChecks.Compare, pipeline => pipeline.Get(BedsideStatusEndpoints.Chart)
         .OnSuccess<BedsideStatusChart>((chart, pipeline) =>
         {
             var picked = pipeline.Container<BedsideStatusCheck>("bedside-status").Read(m => m.Status);

@@ -3,12 +3,12 @@ using Alis.Reactive.TriggersAndPipelines;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace Alis.Reactive.Conformance.App.Refusals;
+namespace Alis.Reactive.Conformance.App.Care;
 
 public sealed class BedsideStatusController : Controller
 {
-    [HttpGet(RefusalPages.BedsideStatusAgainstTheChart)]
-    public IActionResult AgainstTheChart() => View("/Refusals/Conditions/BedsideStatusAgainstTheChart.cshtml", new BedsideStatusCheck
+    [HttpGet(CarePages.BedsideStatusAgainstTheChart)]
+    public IActionResult AgainstTheChart() => View("/Care/Round/BedsideStatusAgainstTheChart.cshtml", new BedsideStatusCheck
     {
         Resident = "Ada Hart",
         Statuses =
@@ -19,7 +19,7 @@ public sealed class BedsideStatusController : Controller
         ],
     });
 
-    [HttpGet(ConditionEndpoints.BedsideChart)]
+    [HttpGet(BedsideStatusEndpoints.Chart)]
     public IActionResult Chart() => Json(new BedsideStatusChart(RoundStatus.Given, [RoundStatus.Given]));
 }
 
@@ -34,7 +34,23 @@ public sealed class BedsideStatusCheck
 
 public sealed record BedsideStatusChart(RoundStatus Status, List<RoundStatus> Allowed);
 
+public enum RoundStatus
+{
+    Due,
+
+    Given,
+
+    Held,
+}
+
 public static class BedsideStatusChecks
 {
     public static readonly AppEvent Compare = AppEvent.Declare();
+}
+
+public static class BedsideStatusEndpoints
+{
+    private const string Root = CarePages.Area + "round/bedside-status/";
+
+    public const string Chart = Root + "chart";
 }

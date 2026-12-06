@@ -560,7 +560,7 @@
         },
         {
           "for": "M3.X5",
-          "page": "The bedside status check on the refusals screen, the rendering twin of the page whose chart status its own converter writes, on the host whose app's JSON writes enums by name: a container's Status, a RoundStatus, rendered as a NativeDropDown of Due, Given and Held, and a Compare with the chart button that GETs the chart, whose Status and Allowed the app's options write with no converter of their own, Status reading given and Allowed holding given alone; When the reply's Status Eq the container's Status, compared reads matches the chart, Else differs from the chart, and When the container's Status is In the reply's Allowed, allowed reads allowed by the chart, Else not allowed by the chart.",
+          "page": "The bedside status check on the round screen, the rendering twin of the page whose chart status its own converter writes, on the host whose app's JSON writes enums by name: a container's Status, a RoundStatus, rendered as a NativeDropDown of Due, Given and Held, and a Compare with the chart button that GETs the chart, whose Status and Allowed the app's options write with no converter of their own, Status reading given and Allowed holding given alone; When the reply's Status Eq the container's Status, compared reads matches the chart, Else differs from the chart, and When the container's Status is In the reply's Allowed, allowed reads allowed by the chart, Else not allowed by the chart.",
           "gesture": "Pick Given in Status and click Compare with the chart.",
           "outcome": "compared reads matches the chart and allowed reads allowed by the chart.",
           "opposite": "With Held picked, compared reads differs from the chart and allowed reads not allowed by the chart.",
@@ -576,7 +576,7 @@
         },
         {
           "for": "M3.X7",
-          "page": "The bed occupancy check on the refusals screen, on the host whose app's JSON writes numbers as text: Count the beds GETs the ward's census, whose Beds, an int, reads 10 and Taken 4, and whose Rooms hold three rooms, of 10 beds with 4 taken, 12 with 9 and 4 with 10; When the Beds Gt the Taken, ward reads spare beds, Else no spare bed; When the Taken Gt the Beds, booking reads overbooked, Else within the beds; and rooms shows the Rooms' Count(room => room.Beds > room.Taken).",
+          "page": "The bed occupancy check on the residents screen, on the host whose app's JSON writes numbers as text: Count the beds GETs the ward's census, whose Beds, an int, reads 10 and Taken 4, and whose Rooms hold three rooms, of 10 beds with 4 taken, 12 with 9 and 4 with 10; When the Beds Gt the Taken, ward reads spare beds, Else no spare bed; When the Taken Gt the Beds, booking reads overbooked, Else within the beds; and rooms shows the Rooms' Count(room => room.Beds > room.Taken).",
           "gesture": "Click Count the beds.",
           "outcome": "ward reads spare beds and rooms reads 2.",
           "opposite": "booking reads within the beds, and the room of 4 beds with 10 taken is not counted.",
@@ -584,7 +584,7 @@
         },
         {
           "for": "M3.X8",
-          "page": "The given as charted check on the refusals screen, on the host whose app's JSON writes numbers as text: Check the round GETs the round, whose Morning dose, decimals, was charted 1.0 and given 1.00, whose Evening dose was charted 1.0 and given 1.5, whose Lines hold the two and whose Strengths hold 1.0 and 2.0; When the Morning's Given Eq its Charted, morning reads as charted, Else off the chart, and so evening for the Evening's; as-charted shows the Lines' Count(line => line.Given == line.Charted), of-one shows the Lines' Count(line => line.Given == 1.0m); When the Morning's Given is In 1.0 and 2.0, strength reads a charted strength, Else not a charted strength; and When it is In the Strengths, listed reads listed, Else not listed.",
+          "page": "The given as charted check on the round screen, on the host whose app's JSON writes numbers as text: Check the round GETs the round, whose Morning dose, decimals, was charted 1.0 and given 1.00, whose Evening dose was charted 1.0 and given 1.5, whose Lines hold the two and whose Strengths hold 1.0 and 2.0; When the Morning's Given Eq its Charted, morning reads as charted, Else off the chart, and so evening for the Evening's; as-charted shows the Lines' Count(line => line.Given == line.Charted), of-one shows the Lines' Count(line => line.Given == 1.0m); When the Morning's Given is In 1.0 and 2.0, strength reads a charted strength, Else not a charted strength; and When it is In the Strengths, listed reads listed, Else not listed.",
           "gesture": "Click Check the round.",
           "outcome": "morning reads as charted, as-charted reads 1, of-one reads 1, strength reads a charted strength and listed reads listed.",
           "opposite": "evening reads off the chart, and the Evening's 1.5 is counted by neither Count.",

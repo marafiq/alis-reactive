@@ -1053,7 +1053,7 @@
         {
           "id": "doseInputs",
           "kind": "nativeSlice",
-          "role": "the round's NativeTextBox and NativeCheckBox inputs: the dose form's Strength, Count, Code, Amount, Least, Starts and Length fields, the Doses box and the test box",
+          "role": "the round's NativeTextBox, NativeCheckBox and NativeDropDown inputs: the dose form's Strength, Count, Code, Amount, Least, Starts and Length fields, the Doses box, the test box and the bedside checks' Status",
           "module": "NativeComponents"
         },
         {
@@ -20744,13 +20744,14 @@
       "feature": "M3.F1",
       "for": "M3.X5",
       "index": 0,
-      "screen": "refusals",
+      "screen": "round",
       "hosts": [
         "net10"
       ],
       "parts": [
-        "refusalInputs",
-        "refusalEndpoint"
+        "doses",
+        "doseInputs",
+        "roundEndpoint"
       ],
       "harness": [
         "seed"
@@ -20839,13 +20840,14 @@
       "feature": "M2.F1",
       "for": "M2.X6",
       "index": 0,
-      "screen": "refusals",
+      "screen": "round",
       "hosts": [
         "net10"
       ],
       "parts": [
-        "refusalInputs",
-        "refusalEndpoint"
+        "doses",
+        "doseInputs",
+        "roundEndpoint"
       ],
       "harness": [
         "seed"
@@ -20855,12 +20857,13 @@
       "feature": "M3.F1",
       "for": "M3.X7",
       "index": 0,
-      "screen": "refusals",
+      "screen": "residents",
       "hosts": [
         "numbersAsText"
       ],
       "parts": [
-        "refusalEndpoint"
+        "list",
+        "residentsEndpoint"
       ],
       "harness": [
         "seed"
@@ -20870,12 +20873,13 @@
       "feature": "M3.F1",
       "for": "M3.X8",
       "index": 0,
-      "screen": "refusals",
+      "screen": "round",
       "hosts": [
         "numbersAsText"
       ],
       "parts": [
-        "refusalEndpoint"
+        "doses",
+        "roundEndpoint"
       ],
       "harness": [
         "seed"

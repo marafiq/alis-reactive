@@ -1,6 +1,6 @@
 @using Alis.Reactive.ArrayLambdas
 @using Alis.Reactive.Conditions
-@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.Conformance.App.Care
 @using Alis.Reactive.RenderingAndDelivery
 @using Alis.Reactive.TriggersAndPipelines
 @model BedOccupancyCheck
@@ -15,7 +15,7 @@
 <p>Rooms with a spare bed: <span id="rooms"></span></p>
 <button type="button" @Html.Raises(plan, BedOccupancyChecks.Count)>Count the beds</button>
 @{
-    Html.On(plan, trigger => trigger.CustomEvent(BedOccupancyChecks.Count, pipeline => pipeline.Get(ConditionEndpoints.BedOccupancy)
+    Html.On(plan, trigger => trigger.CustomEvent(BedOccupancyChecks.Count, pipeline => pipeline.Get(BedOccupancyEndpoints.Census)
         .OnSuccess<BedOccupancy>((census, pipeline) =>
         {
             var beds = census.Body.Read(counted => counted.Beds);

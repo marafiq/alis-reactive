@@ -26,8 +26,8 @@
   "edits": [
    {
     "file": "spec/Tracing/Tracing.tla",
-    "old": "Next == Trigger \\/ Attempt \\/ Respond \\/ Route \\/ Abort",
-    "new": "Next == Trigger \\/ Attempt \\/ Respond \\/ Route \\/ Abort \\/ Pause"
+    "old": "Next == Trigger \\/ Attempt \\/ Respond \\/ SlotCall \\/ Route \\/ Abort",
+    "new": "Next == Trigger \\/ Attempt \\/ Respond \\/ SlotCall \\/ Route \\/ Abort \\/ Pause"
    }
   ],
   "expect": "named by no promise: Tracing.tla:Pause"
@@ -59,8 +59,8 @@
   "edits": [
    {
     "file": "spec/Tracing/Tracing.tla",
-    "old": "Next == Trigger \\/ Attempt \\/ Respond \\/ Route \\/ Abort",
-    "new": "Next ==\n    \\/ Trigger \\/ Attempt\n    \\/ Respond \\/ Route \\/ Abort"
+    "old": "Next == Trigger \\/ Attempt \\/ Respond \\/ SlotCall \\/ Route \\/ Abort",
+    "new": "Next ==\n    \\/ Trigger \\/ Attempt\n    \\/ Respond \\/ SlotCall \\/ Route \\/ Abort"
    }
   ],
   "expect": null

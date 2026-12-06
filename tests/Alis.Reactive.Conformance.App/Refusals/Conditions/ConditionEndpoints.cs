@@ -24,11 +24,5 @@ public static class ConditionEndpoints
 
     public const string FluidRatios = Root + "fluid-ratio/ratios";
 
-    public const string BedsideChart = Root + "bedside-status/chart";
-
     public const string GauzeStock = Root + "gauze-stock/stock";
-
-    public const string BedOccupancy = Root + "bed-occupancy/census";
-
-    public const string GivenAsCharted = Root + "given-as-charted/round";
 }
