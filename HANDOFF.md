@@ -1,35 +1,35 @@
 # Handoff
 
-Written at `date`: Sat Dec  5 21:30:42 EST 2026
+Written at `date`: Sat Dec  5 23:21:47 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 58, each in the notes block below
-unit: ready (8): Fix9StableRecords, Fix3JsonAndLiveForms, Fix10StaleRecords, Fix13EightSmallDefects, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
-unit: returned (7): EChecksScripts, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
-unit: unbriefed (24): SlicesViews, SlicesInputs, FormatInRelease, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
-unit: building (3): TemplateLiteralText, MoveInOwners, FusionSwitchLunaExperiment
+unit: ready (12): Fix3JsonAndLiveForms, Fix10StaleRecords, Fix13EightSmallDefects, FormatInRelease, Fix10StaleRecords, Fix13EightSmallDefects, Fix3JsonAndLiveForms, FormatInRelease, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
+unit: returned (8): EChecksScripts, TemplateLiteralText, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
+unit: building (4): IntegerRangeAndDigits, NumbersWrittenAsText, MoveInOwners, FusionSwitchLunaExperiment
+unit: unbriefed (24): SlicesViews, SlicesInputs, Phase4Prune, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
 unit: briefed (1): EChecksScripts
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-unit: landed: 157
-lane: pushed at dc3cc39c4 on feature/rewrite: equal to the remote
+unit: landed: 159
+lane: pushed at a033e0ae6 on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at dc3cc39c4
+ci: unread at a033e0ae6
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: dc3cc39c4 Destroy a Fusion component EJ2 moved out of a slot's content by the anchor its render helper writes, the page's rendered content included
-- Full check: spec check at dc3cc39c4: 40 of 40 checks pass
-- .work/last-run.txt: 20261205-210455-77442 dc3cc39c4
+- HEAD: a033e0ae6 End a probe gesture only once the calls it saw stop growing, so two runs write one record (fix 9)
+- Full check: spec check at a033e0ae6: 40 of 40 checks pass
+- .work/last-run.txt: 20261205-230500-53302 a033e0ae6
 
 ## Landed since the commit before the last spec: STATE commit
-dc3cc39c4 Destroy a Fusion component EJ2 moved out of a slot's content by the anchor its render helper writes, the page's rendered content included
-b6c7d6fba spec: STATE and handoff at 5b73e4c1e
+a033e0ae6 End a probe gesture only once the calls it saw stop growing, so two runs write one record (fix 9)
+43b126911 spec: STATE and handoff at dc3cc39c4
 
 ## Open
 open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
