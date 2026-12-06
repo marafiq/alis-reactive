@@ -10,6 +10,8 @@ public static partial class CarePages
 
     public const string BedMenus = BedBoard + "bed-menus";
 
+    public const string BedMenusFromBed4 = BedBoard + "bed-menus-from-bed-4";
+
     public const string StatusCorrections = BedBoard + "status-corrections";
 
     public const string ChargeCorrections = BedBoard + "charge-corrections";

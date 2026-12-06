@@ -25,7 +25,7 @@ public static class FusionDialogHtml
         if (build is null) throw new ArgumentNullException(nameof(build));
         var dialog = html.EJS().Dialog(elementId);
         build(dialog);
-        return plan.Render<FusionDialog>(elementId, dialog.Render());
+        return plan.Render<FusionDialog>(elementId, FusionAnchor.Before(elementId, dialog.Render()));
     }
 }
 #endif

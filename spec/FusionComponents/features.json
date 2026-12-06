@@ -626,7 +626,7 @@
     {
      "id": "M21.X4",
      "rung": "behavior",
-     "defect": "Across Fusion only the confirm, the toast and the smart paste button destroy their EJ2 object on alis:unmount (Alis.Reactive.Fusion/FusionAppLevelObjects/FusionConfirm/fusion-confirm.ts:149, Alis.Reactive.Fusion/FusionAppLevelObjects/FusionToast/fusion-toast.ts:42, Alis.Reactive.Fusion/FusionComponents/FusionSmartPasteButton/fusion-smart-paste-button.ts:67 at 44ab9ff1f), so every other component a slot's content builds outlives the unmount D12.3 states. EJ2 moves a context menu's element into a wrapper it appends to the body (@syncfusion/ej2-navigations/src/common/menu-base.js:261-279), so a card loaded again appends its menu after the first card's, the plan's lookup of the id both give reaches the first card's menu, and the second card's handler never runs. The rewrite's Fusion bundle destroys, at each alis:unmount, every EJ2 component whose element is below the root and every one the content's scripts built outside it, and none built before the content loaded."
+     "defect": "Across Fusion only the confirm, the toast and the smart paste button destroy their EJ2 object on alis:unmount (Alis.Reactive.Fusion/FusionAppLevelObjects/FusionConfirm/fusion-confirm.ts:149, Alis.Reactive.Fusion/FusionAppLevelObjects/FusionToast/fusion-toast.ts:42, Alis.Reactive.Fusion/FusionComponents/FusionSmartPasteButton/fusion-smart-paste-button.ts:67 at 44ab9ff1f), so every other component a slot's content builds outlives the unmount D12.3 states. EJ2 moves a context menu's element into a wrapper it appends to the body (@syncfusion/ej2-navigations/src/common/menu-base.js:261-279), so a card loaded again appends its menu after the first card's, the plan's lookup of the id both give reaches the first card's menu, and the second card's handler never runs. A menu the page rendered inside a slot's container is moved by EJ2's script manager before the Fusion bundle runs, so no code of the bundle sees where it was rendered. The rewrite's render helper of each component EJ2 moves out of place, the context menu always (menu-base.js:269-270, :278) and the dialog and the sidebar to the target a view sets (@syncfusion/ej2-popups/src/dialog/dialog.js:551-554, @syncfusion/ej2-navigations/src/sidebar/sidebar.js:104), writes an inert template that names the element's id where its markup stands, and the Fusion bundle reads each template under the root at alis:mount and destroys, at each alis:unmount, every EJ2 component whose element is below the root, never the root, and every one whose template lies below it, so a component the page rendered in a slot's container leaves at the slot's first load and one whose template lies outside the root stays."
     }
    ],
    "promises": [
@@ -645,6 +645,14 @@
      "outcome": "The opening status reads Opened for Bed 5, North wing.",
      "opposite": "After the same two cards, a right-click on the wing area sets the wing status to Opened: the page's own menu, built before either card, is kept.",
      "defect": "Nothing of Bed 4's card is destroyed, so the plan finds Bed 4's menu by the id both cards give it and the opening status stays empty; or every menu outside the card is destroyed, the page's own among them, and the wing status stays empty."
+    },
+    {
+     "for": "M21.X4",
+     "page": "The bed menus page opened from Bed 4: the page renders Bed 4's card inside the bed card slot, so its FusionContextMenu is built by the page's script manager with the wing's, and the buttons Bed 4 and Bed 5 each load their bed's card into that slot by a GET.",
+     "gesture": "Click Bed 5 once the page shows Bed 4's card, then right-click Bed 5's area once its card shows.",
+     "outcome": "The opening status reads Opened for Bed 5, North wing.",
+     "opposite": "After the same click, a right-click on the wing area sets the wing status to Opened: the page's own menu, rendered outside the slot, is kept.",
+     "defect": "Bed 4's menu, which EJ2 moved to the body before the Fusion bundle ran, outlives the slot's first load, so the plan finds it by the id both cards give their menus and the opening status stays empty; or every menu EJ2 moved is destroyed, the page's own among them, and the wing status stays empty."
     }
    ],
    "verdicts": [

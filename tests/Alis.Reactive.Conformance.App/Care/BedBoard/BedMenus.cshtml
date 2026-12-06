@@ -20,7 +20,12 @@
     .Reactive(menu => menu.BeforeOpen, (_, pipeline) => pipeline.Element("wing-status").Text.Set("Opened")))
 <button type="button" @Html.Raises(plan, BedMenuCards.OpenBed4)>Bed 4</button>
 <button type="button" @Html.Raises(plan, BedMenuCards.OpenBed5)>Bed 5</button>
-<section id="bed-card" aria-label="Bed card"></section>
+<section id="bed-card" aria-label="Bed card">
+    @if (Model.Card is { } card)
+    {
+        @await Html.PartialAsync("/Care/BedBoard/BedMenuCard.cshtml", card)
+    }
+</section>
 @{
     Html.On(plan, trigger => trigger.CustomEvent(BedMenuCards.OpenBed4, pipeline => pipeline.Get(BedMenuEndpoints.Bed4).Into("bed-card")));
     Html.On(plan, trigger => trigger.CustomEvent(BedMenuCards.OpenBed5, pipeline => pipeline.Get(BedMenuEndpoints.Bed5).Into("bed-card")));

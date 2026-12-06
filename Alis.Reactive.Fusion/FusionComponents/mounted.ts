@@ -9,6 +9,8 @@ export function announcedRoot(event: Event): HTMLElement {
 
 const componentClass = "e-control";
 
+const anchorMarker = "data-fusion-anchor";
+
 interface Ej2Component {
   destroy(): void;
 }
@@ -54,27 +56,26 @@ function described(thrown: Thrown): string {
   return "'" + thrown.element.id + "' (" + (thrown.error instanceof Error ? thrown.error.message : String(thrown.error)) + ")";
 }
 
+function anchoredElement(anchor: Element): Element {
+  const id = anchor.getAttribute(anchorMarker);
+  if (id === null) throw new Error("An element under the mounted root carries no " + anchorMarker + ".");
+  const element = document.getElementById(id);
+  if (element === null) throw new Error("The Fusion anchor of '" + id + "' finds no element with that id.");
+  return element;
+}
+
 export function destroysComponentsOnUnmount(): void {
-  const seen = new WeakSet<Element>();
-  const builtBy = new WeakMap<Element, HTMLElement>();
-  const sees = (): void => {
-    for (const element of controlsIn(document)) seen.add(element);
-  };
-  const belongsTo = (root: HTMLElement, element: Element): boolean => {
-    const builder = builtBy.get(element);
-    return (element !== root && root.contains(element)) || (builder !== undefined && root.contains(builder));
-  };
+  const anchors = new WeakMap<Element, Element>();
   document.addEventListener("alis:mount", (event) => {
-    const root = announcedRoot(event);
-    for (const element of controlsIn(document)) {
-      if (!seen.has(element) && !root.contains(element)) builtBy.set(element, root);
-    }
-    sees();
+    for (const anchor of announcedRoot(event).querySelectorAll("[" + anchorMarker + "]")) anchors.set(anchoredElement(anchor), anchor);
   });
   document.addEventListener("alis:unmount", (event) => {
     const root = announcedRoot(event);
-    const thrown = destroysEach(controlsIn(document).filter((element) => belongsTo(root, element)));
-    sees();
+    const belongs = (element: Element): boolean => {
+      const anchor = anchors.get(element);
+      return (element !== root && root.contains(element)) || (anchor !== undefined && root.contains(anchor));
+    };
+    const thrown = destroysEach(controlsIn(document).filter(belongs));
     if (thrown.length > 0) {
       throw new AggregateError(thrown.map(({ error }) => error), "Unmounting '" + root.id + "' threw while destroying the EJ2 components " + thrown.map(described).join(", ") + ".");
     }

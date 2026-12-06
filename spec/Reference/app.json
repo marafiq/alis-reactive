@@ -20613,6 +20613,23 @@
       "harness": [
         "seed"
       ]
+    },
+    {
+      "feature": "M21.F2",
+      "for": "M21.X4",
+      "index": 1,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "bedMenu",
+        "bedCardSlot",
+        "bedCardEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
     }
   ],
   "cells": [

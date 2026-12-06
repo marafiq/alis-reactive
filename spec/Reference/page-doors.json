@@ -2051,6 +2051,16 @@
     "views": [
       "/Care/BedBoard/BedMenuCard.cshtml",
       "/Care/BedBoard/BedMenus.cshtml",
+      "/Care/BedBoard/LoadedBedMenuCard.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F2 M21.X4 1": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/BedMenuCard.cshtml",
+      "/Care/BedBoard/BedMenus.cshtml",
+      "/Care/BedBoard/LoadedBedMenuCard.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },

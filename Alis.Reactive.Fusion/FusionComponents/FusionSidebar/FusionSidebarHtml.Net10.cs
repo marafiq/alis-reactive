@@ -25,7 +25,7 @@ public static class FusionSidebarHtml
         if (build is null) throw new ArgumentNullException(nameof(build));
         var sidebar = html.EJS().Sidebar(elementId);
         build(sidebar);
-        return plan.Render<FusionSidebar>(elementId, sidebar.Render());
+        return plan.Render<FusionSidebar>(elementId, FusionAnchor.Before(elementId, sidebar.Render()));
     }
 }
 #endif

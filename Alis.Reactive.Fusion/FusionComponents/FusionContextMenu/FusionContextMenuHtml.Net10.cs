@@ -25,7 +25,7 @@ public static class FusionContextMenuHtml
         if (build is null) throw new ArgumentNullException(nameof(build));
         var menu = html.EJS().ContextMenu(elementId);
         build(menu);
-        return plan.Render<FusionContextMenu>(elementId, menu.Render());
+        return plan.Render<FusionContextMenu>(elementId, FusionAnchor.Before(elementId, menu.Render()));
     }
 }
 #endif
