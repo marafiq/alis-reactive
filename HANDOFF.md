@@ -1,36 +1,35 @@
 # Handoff
 
-Written at `date`: Sun Dec  6 19:11:56 EST 2026
+Written at `date`: Sun Dec  6 21:44:15 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 58, each in the notes block below
-unit: building (5): VendorsAndConnectionsRelease, NamesPathsAndDates, RequestsSendWhatTheyDeclare, MoveInOwners, FusionSwitchLunaExperiment
-unit: ready (9): KanbanColumns, AppEventsOnlyTheirOwn, IntegerRangeAndDigits, NumbersWrittenAsText, TemplateLiteralText, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
-unit: returned (12): EChecksScripts, AppEventsOnlyTheirOwn, IntegerRangeAndDigits, KanbanColumns, NumbersWrittenAsText, TemplateLiteralText, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
-unit: briefed (3): SlotsReleaseInOrder, ValidationReadsWhatItChecks, EChecksScripts
+unit: ready (7): VendorsAndConnectionsRelease, KanbanColumns, NumbersWrittenAsText, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
+unit: returned (8): EChecksScripts, NamesPathsAndDates, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
+unit: building (5): SlotsReleaseInOrder, ValidationReadsWhatItChecks, RequestsSendWhatTheyDeclare, MoveInOwners, FusionSwitchLunaExperiment
 unit: unbriefed (25): SlicesViews, ProgressButtonEnd, SlicesInputs, Phase4Prune, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
+unit: briefed (1): EChecksScripts
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-unit: landed: 172
-lane: pushed at 514e36923 on feature/rewrite: equal to the remote
+unit: landed: 180
+lane: pushed at 5a2b60197 on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at 514e36923
+ci: unread at 5a2b60197
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: 514e36923 Prove the four JSON and live form behaviors on the round and residents screens, and move two Tracing plants to Next as SlotCall left it
-- Full check: spec check at 514e36923: 40 of 40 checks pass
-- .work/last-run.txt: 20261206-051807-60999 514e36923
+- HEAD: 5a2b60197 Template text, integer bounds and app events close the rerun reviews' first findings
+- Full check: spec check at 5a2b60197: 40 of 40 checks pass
+- .work/last-run.txt: 20261206-212108-33424 5a2b60197
 
 ## Landed since the commit before the last spec: STATE commit
-514e36923 Prove the four JSON and live form behaviors on the round and residents screens, and move two Tracing plants to Next as SlotCall left it
-8a3d794a7 Records name their EJ2 version, eight small defects close, JSON and live forms meet, and format loads the Release build (fixes 10, 13 and 3)
-fd6e8e4fe spec: STATE and handoff at a033e0ae6
+5a2b60197 Template text, integer bounds and app events close the rerun reviews' first findings
+1c8f8a295 spec: STATE and handoff at 514e36923
 
 ## Open
 open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
