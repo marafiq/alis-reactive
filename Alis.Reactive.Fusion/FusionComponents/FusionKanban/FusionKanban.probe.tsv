@@ -70,7 +70,7 @@ plain	@syncfusion/ej2-kanban	ColumnDragEventArgs
 member	@syncfusion/ej2-kanban	ColumnDragEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-kanban	ColumnDragEventArgs	column	property	false	false	false	object
 type	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.column
-chain	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.column	unexported base.ChildProperty
+chain	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.column	kanban.Kanban.columns base.ChildProperty
 member	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.column	allowDrag	property	false	false	false	boolean
 member	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.column	allowDrop	property	false	false	false	boolean
 member	@syncfusion/ej2-kanban	Kanban.ColumnDragEventArgs.column	allowToggle	property	false	false	false	boolean

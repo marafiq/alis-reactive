@@ -103,11 +103,6 @@ leaves this file with the unit that closes it, or with the owner's decision that
    FusionPivotView's script alone took 1918 s, each run with its restore, probe, public API lines and build; every
    slice in one run took 1223 to 1269 s.
 
-12. **A fresh onboarding run once missed FusionProgressButton's end.** On 2026-12-06 the landing of fixes 10, 13 and 3
-   ran `scripts/onboard-fresh.sh` twice on the same slices and tool: the first passed, the second refused with
-   "FusionProgressButton refused: the probe input's unraisable differs from the run: end was not raised". Its end
-   gesture clicks and waits for `e-progress-active` to leave; the run then settles on calls quiet for 1000 ms. It
-   closes when the cause is read in a run that misses it and the probe observes end on every run.
 
 ## The browser tests
 
@@ -160,3 +155,10 @@ leaves this file with the unit that closes it, or with the owner's decision that
     writes the held day with T00:00:00 in form data and alone in a query, the recommendation, since RoundLookup's
     query sends the day alone as D3.9 keeps it; or a `DateOnly` input read as a date, so the date form takes it. It
     closes with th-TH among the app's cultures and a test that sends a `DateOnly` in a form under it.
+
+23. **A fresh onboarding run can miss FusionGrid's columnMenuClick and columnMenuClose.** Its column-menu gesture,
+   run alone 20 times at fd6e8e4fe, raised neither event in 5 of 40 gestures: the header cell takes focus back 20 to
+   40 ms after the menu opens ("68 columnMenuOpen | 69 focus ul.e-colmenu | 93 focus th.e-headercell[Name] | 95 key
+   ArrowDown on th | 101 key Enter on th"), so the keys land on the header and the menu never selects or closes;
+   `allowSorting: false` did not stop it. It closes when what moves the focus back is read in a run that misses it
+   and the probe observes both events on every run.

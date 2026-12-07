@@ -488,17 +488,17 @@ MouseEvent	preventDefault	door	1 overload
 MouseEvent	shiftKey	door	ReadOnly<bool>
 MouseEvent	stopPropagation	door	1 overload
 MouseEvent	type	door	ReadOnly<string>
-ColumnDragEventArgsColumn	allowDrag	skip	no public declaration on its EJ2 class
-ColumnDragEventArgsColumn	allowDrop	skip	no public declaration on its EJ2 class
-ColumnDragEventArgsColumn	allowToggle	skip	no public declaration on its EJ2 class
-ColumnDragEventArgsColumn	headerText	skip	no public declaration on its EJ2 class
-ColumnDragEventArgsColumn	keyField	skip	no public declaration on its EJ2 class
-ColumnDragEventArgsColumn	maxCount	skip	no public declaration on its EJ2 class
-ColumnDragEventArgsColumn	minCount	skip	no public declaration on its EJ2 class
-ColumnDragEventArgsColumn	showAddButton	skip	no public declaration on its EJ2 class
-ColumnDragEventArgsColumn	showItemCount	skip	no public declaration on its EJ2 class
-ColumnDragEventArgsColumn	template	skip	no public declaration on its EJ2 class
-ColumnDragEventArgsColumn	transitionColumns	skip	no public declaration on its EJ2 class
+ColumnDragEventArgsColumn	allowDrag	door	Property<bool>
+ColumnDragEventArgsColumn	allowDrop	door	Property<bool>
+ColumnDragEventArgsColumn	allowToggle	door	Property<bool>
+ColumnDragEventArgsColumn	headerText	door	Property<string>
+ColumnDragEventArgsColumn	keyField	door	Property<string>
+ColumnDragEventArgsColumn	maxCount	skip	the probe saw null
+ColumnDragEventArgsColumn	minCount	skip	the probe saw null
+ColumnDragEventArgsColumn	showAddButton	door	Property<bool>
+ColumnDragEventArgsColumn	showItemCount	door	Property<bool>
+ColumnDragEventArgsColumn	template	skip	the probe saw null
+ColumnDragEventArgsColumn	transitionColumns	skip	the probe saw array
 ReturnTypeQuery	dataManager	skip	@hidden
 ReturnTypeQuery	distincts	skip	@hidden
 ReturnTypeQuery	expands	skip	@hidden

@@ -2,6 +2,7 @@ export interface Seeded {
   readonly held: unknown[];
   readonly rows: readonly unknown[];
   readonly exported: ReadonlyMap<unknown, string>;
+  readonly component: () => unknown;
 }
 
 export interface Described {
@@ -19,8 +20,8 @@ interface Notice {
 }
 
 interface Ej2Base {
-  readonly ChildProperty?: abstract new (...args: never[]) => unknown;
-  readonly Base?: abstract new (...args: never[]) => unknown;
+  readonly ChildProperty?: abstract new (...args: never[]) => object;
+  readonly Base?: abstract new (...args: never[]) => object;
 }
 
 export function describe(value: unknown, depth: number, seeded: Seeded, key = ""): Described {
@@ -33,13 +34,34 @@ export function describe(value: unknown, depth: number, seeded: Seeded, key = ""
       return rowKeys.length > 0 && rowKeys.every((key) => held.includes(key));
     });
   };
-  const chainOf = (prototype: unknown): readonly string[] =>
-    prototype === null || prototype === Object.prototype ? [] : [seeded.exported.get((prototype as { readonly constructor: unknown }).constructor) ?? "unexported", ...chainOf(Object.getPrototypeOf(prototype))];
+  const base = (globalThis as { readonly ej?: { readonly base?: Ej2Base } }).ej?.base;
+  const constructorOf = (item: object): unknown => (Object.getPrototypeOf(item) as { readonly constructor: unknown }).constructor;
+  const pathFrom = (holder: object, path: string, wanted: unknown): string | undefined => {
+    for (const [name, held] of Object.entries((holder as { readonly properties: object }).properties).toSorted((left, right) => (left[0] < right[0] ? -1 : 1))) {
+      for (const item of Array.isArray(held) ? (held as readonly unknown[]) : [held]) {
+        if (base?.ChildProperty === undefined || !(item instanceof base.ChildProperty)) continue;
+        if (constructorOf(item) === wanted) return path + "." + name;
+        const deeper = pathFrom(item, path + "." + name, wanted);
+        if (deeper !== undefined) return deeper;
+      }
+    }
+    return undefined;
+  };
+  const reached = (wanted: unknown): string | undefined => {
+    const component = seeded.component();
+    if (base?.Base === undefined || !(component instanceof base.Base)) return undefined;
+    const root = seeded.exported.get(constructorOf(component));
+    return root === undefined ? undefined : pathFrom(component, root, wanted);
+  };
+  const chainOf = (prototype: unknown): readonly string[] => {
+    if (prototype === null || prototype === Object.prototype) return [];
+    const constructor = (prototype as { readonly constructor: unknown }).constructor;
+    return [seeded.exported.get(constructor) ?? reached(constructor) ?? "unexported", ...chainOf(Object.getPrototypeOf(prototype))];
+  };
   const instance = (described: Described, of: unknown): Described => (described.members === undefined ? described : { ...described, plain: false, chain: chainOf(Object.getPrototypeOf(of)) });
   if (value === null) return { type: "null" };
   if (value === undefined) return { type: "undefined" };
   if (typeof value === "function") return { type: "function" };
-  const base = (globalThis as { readonly ej?: { readonly base?: Ej2Base } }).ej?.base;
   if (base?.ChildProperty !== undefined && value instanceof base.ChildProperty) return instance(describe((value as { readonly properties: unknown }).properties, depth, seeded, key), value);
   if (base?.Base !== undefined && value instanceof base.Base) {
     const properties = Object.entries((value as { readonly properties: object }).properties).filter(([, member]) => typeof member !== "function");

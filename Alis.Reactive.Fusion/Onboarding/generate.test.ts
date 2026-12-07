@@ -133,7 +133,7 @@ invariant("A member EJ2 marks @hidden or @deprecated, or a member of PLUMBING, g
   assert.deepEqual([skipped(result, "appendTo"), skipped(result, "secret"), skipped(result, "old")], ["EJ2 base plumbing", "@hidden", "@deprecated"]);
 });
 
-invariant("A member the probe saw keeps its door where EJ2 declares it public on its declared owner or on a class of its object's recorded chain, or where its object was recorded plain and is typed as no EJ2 class; it gets none where that declaration is @hidden or none stands.", () => {
+invariant("A member the probe saw keeps its door where EJ2 declares it public on its declared owner, on a class of its object's recorded chain or on an object type the last property of a chain's recorded path declares, each property of the path public and not @hidden on a type the step before it names, or where its object was recorded plain and is typed as no EJ2 class; it gets none where that declaration is @hidden or none stands.", () => {
   const table = extracted(
     [
       "export declare class Visibility {",
@@ -155,11 +155,37 @@ invariant("A member the probe saw keeps its door where EJ2 declares it public on
       "  public filterModel: object;",
       "  public model: Object;",
       "  public handle: object;",
+      "  public column: object;",
+      "  public draftColumn: object;",
+      "  public field: object;",
+      "  public pendingColumn: object;",
       "}",
     ],
     {
       "@syncfusion/ej2-grids": ["export declare class CheckBoxFilterBase {", "  private searchHandler;", "  searchBox: string;", "}"],
       "@syncfusion/ej2-calendars": ["export declare class DatePicker {", "  private inputWrapper;", "  /** @hidden */", "  today: string;", "  enabled: boolean;", "}"],
+      "@syncfusion/ej2-kanban": [
+        "export declare class Kanban {",
+        "  private pendingColumns;",
+        "  columns: ColumnsModel[];",
+        "  /** @hidden */",
+        "  draftColumns: ColumnsModel[];",
+        "  dialogSettings: DialogSettingsModel;",
+        "}",
+        "export interface ColumnsModel {",
+        "  headerText?: string;",
+        "  keyField?: string;",
+        "  allowDrag?: boolean;",
+        "  /** @hidden */",
+        "  internalKey?: string;",
+        "}",
+        "export interface DialogSettingsModel {",
+        "  fields?: DialogFieldsModel[];",
+        "}",
+        "export interface DialogFieldsModel {",
+        "  text?: string;",
+        "}",
+      ],
     },
   );
   const probe = [
@@ -170,12 +196,26 @@ invariant("A member the probe saw keeps its door where EJ2 declares it public on
     "argument\tselect\t0\tobject\tfalse",
     "type\tapi\tVisibility.change",
     "plain\tapi\tVisibility.change",
+    "member\tapi\tVisibility.change\tcolumn\tproperty\tfalse\tfalse\tfalse\tobject",
+    "type\tapi\tVisibility.change.column",
+    "chain\tapi\tVisibility.change.column\tkanban.Kanban.columns base.ChildProperty",
+    "member\tapi\tVisibility.change.column\theaderText\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tVisibility.change.column\tinternalKey\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tVisibility.change.column\tparentKey\tproperty\tfalse\tfalse\tfalse\tstring",
     "member\tapi\tVisibility.change\tcurrentLabel\tproperty\tfalse\tfalse\tfalse\tstring",
     "member\tapi\tVisibility.change\tdetails\tproperty\tfalse\tfalse\tfalse\tobject",
     "type\tapi\tVisibility.change.details",
     "plain\tapi\tVisibility.change.details",
     "member\tapi\tVisibility.change.details\tcaption\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tVisibility.change\tdraftColumn\tproperty\tfalse\tfalse\tfalse\tobject",
+    "type\tapi\tVisibility.change.draftColumn",
+    "chain\tapi\tVisibility.change.draftColumn\tkanban.Kanban.draftColumns base.ChildProperty",
+    "member\tapi\tVisibility.change.draftColumn\tkeyField\tproperty\tfalse\tfalse\tfalse\tstring",
     "member\tapi\tVisibility.change\tdraftLabel\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tVisibility.change\tfield\tproperty\tfalse\tfalse\tfalse\tobject",
+    "type\tapi\tVisibility.change.field",
+    "chain\tapi\tVisibility.change.field\tkanban.Kanban.dialogSettings.fields base.ChildProperty",
+    "member\tapi\tVisibility.change.field\ttext\tproperty\tfalse\tfalse\tfalse\tstring",
     "member\tapi\tVisibility.change\tfilterModel\tproperty\tfalse\tfalse\tfalse\tobject",
     "type\tapi\tVisibility.change.filterModel",
     "chain\tapi\tVisibility.change.filterModel\tgrids.CheckBoxFilterBase",
@@ -192,6 +232,10 @@ invariant("A member the probe saw keeps its door where EJ2 declares it public on
     "member\tapi\tVisibility.change.model\tenabled\tproperty\tfalse\tfalse\tfalse\tboolean",
     "member\tapi\tVisibility.change.model\tinputWrapper\tproperty\tfalse\tfalse\tfalse\tstring",
     "member\tapi\tVisibility.change.model\ttoday\tproperty\tfalse\tfalse\tfalse\tstring",
+    "member\tapi\tVisibility.change\tpendingColumn\tproperty\tfalse\tfalse\tfalse\tobject",
+    "type\tapi\tVisibility.change.pendingColumn",
+    "chain\tapi\tVisibility.change.pendingColumn\tkanban.Kanban.pendingColumns base.ChildProperty",
+    "member\tapi\tVisibility.change.pendingColumn\tallowDrag\tproperty\tfalse\tfalse\tfalse\tboolean",
     "member\tapi\tVisibility.change\tpendingLabel\tproperty\tfalse\tfalse\tfalse\tstring",
     "member\tapi\tSelectArgs\tindex\tproperty\tfalse\tfalse\tfalse\tnumber",
     "member\tapi\tSelectArgs\tsessionKey\tproperty\tfalse\tfalse\tfalse\tstring",
@@ -200,13 +244,19 @@ invariant("A member the probe saw keeps its door where EJ2 declares it public on
   assert.deepEqual(lines(result), [
     "public Event<ChangeEventArgs> Change => Event<ChangeEventArgs>();",
     "public Event<SelectArgs> Select => Event<SelectArgs>();",
+    "public ChangeEventArgsColumn Column => LiveObject<ChangeEventArgsColumn>();",
     "public Property<string> CurrentLabel => Property<string>();",
     "public ChangeEventArgsDetails Details => LiveObject<ChangeEventArgsDetails>();",
+    "public ChangeEventArgsDraftColumn DraftColumn => LiveObject<ChangeEventArgsDraftColumn>();",
+    "public ChangeEventArgsField Field => LiveObject<ChangeEventArgsField>();",
     "public ChangeEventArgsFilterModel FilterModel => LiveObject<ChangeEventArgsFilterModel>();",
     "public ChangeEventArgsHandle Handle => LiveObject<ChangeEventArgsHandle>();",
     "public ChangeEventArgsModel Model => LiveObject<ChangeEventArgsModel>();",
+    "public ChangeEventArgsPendingColumn PendingColumn => LiveObject<ChangeEventArgsPendingColumn>();",
     "public Property<int> Index => Property<int>();",
+    "public Property<string> HeaderText => Property<string>();",
     "public Property<string> Caption => Property<string>();",
+    "public Property<string> Text => Property<string>();",
     "public Property<string> SearchBox => Property<string>();",
     "public Property<bool> Enabled => Property<bool>();",
   ]);
@@ -220,6 +270,10 @@ invariant("A member the probe saw keeps its door where EJ2 declares it public on
       skipped(result, "inputWrapper"),
       skipped(result, "today"),
       skipped(result, "sessionKey"),
+      skipped(result, "internalKey"),
+      skipped(result, "parentKey"),
+      skipped(result, "keyField"),
+      skipped(result, "allowDrag"),
     ],
     [
       "no public declaration on its EJ2 class",
@@ -229,6 +283,10 @@ invariant("A member the probe saw keeps its door where EJ2 declares it public on
       "no public declaration on its EJ2 class",
       "no public declaration on its EJ2 class",
       "@hidden",
+      "no public declaration on its EJ2 class",
+      "@hidden",
+      "no public declaration on its EJ2 class",
+      "no public declaration on its EJ2 class",
       "no public declaration on its EJ2 class",
     ],
   );
@@ -1101,7 +1159,7 @@ invariant("An EJ2 model object is read by its properties, never by EJ2's plumbin
   }
   Object.assign(globalThis, { ej: { base: { ChildProperty, Base } } });
   try {
-    const seeded = { held: [], rows: [], exported: exportedNames((globalThis as unknown as { readonly ej: Readonly<Record<string, unknown>> }).ej) };
+    const seeded = { held: [], rows: [], exported: exportedNames((globalThis as unknown as { readonly ej: Readonly<Record<string, unknown>> }).ej), component: () => undefined };
     assert.deepEqual(describe(new ChildProperty({ text: "Edit", id: "edit" }), 0, seeded), { type: "object", members: { text: { type: "string" }, id: { type: "string" } }, plain: false, chain: ["base.ChildProperty"] });
     assert.deepEqual(describe({ parentObj: {}, propName: "items" }, 0, seeded), { type: "object", members: { parentObj: { type: "object", members: {}, plain: true }, propName: { type: "string" } }, plain: true });
     assert.deepEqual(describe(new Base({ enabled: true, placeholder: "Stay", blur: () => undefined }), 0, seeded), { type: "object", members: { enabled: { type: "boolean" }, placeholder: { type: "string" } }, plain: false, chain: ["base.Base"] });
@@ -1110,7 +1168,7 @@ invariant("An EJ2 model object is read by its properties, never by EJ2's plumbin
   }
 });
 
-invariant("The probe marks an object plain only when its prototype is Object's or null, records each constructor along any other object's prototype chain by the name window.ej exports it under, or as unexported, and records a mirror plain only when every object it saw there was, with each chain it saw there once.", () => {
+invariant("The probe marks an object plain only when its prototype is Object's or null, records each constructor along any other object's prototype chain by the name window.ej exports it under, else by the first path of EJ2 model properties, in the order of their keys, from the probed component to an instance of it, so the generator finds its declaration through the type that path declares, else as unexported, and records a mirror plain only when every object it saw there was, with each chain it saw there once.", () => {
   class ChildProperty {
     readonly properties: object;
 
@@ -1133,9 +1191,22 @@ invariant("The probe marks an object plain only when its prototype is Object's o
     readonly token = "t";
   }
   class UnlistedChild extends Unlisted {}
-  Object.assign(globalThis, { ej: { base: { ChildProperty, Base }, grids: { CheckBoxFilterBase, ExcelFilterBase } } });
+  class Kanban extends Base {}
+  class Columns extends ChildProperty {}
+  class DialogSettings extends ChildProperty {}
+  class DialogFields extends ChildProperty {}
+  class Settings extends ChildProperty {}
+  class Stray extends ChildProperty {}
+  Object.assign(globalThis, { ej: { base: { ChildProperty, Base }, grids: { CheckBoxFilterBase, ExcelFilterBase }, kanban: { Kanban } } });
   try {
-    const seeded = { held: [], rows: [], exported: exportedNames((globalThis as unknown as { readonly ej: Readonly<Record<string, unknown>> }).ej) };
+    const board = new Kanban({
+      swimlaneSettings: new Settings({ keyField: "ward" }),
+      keyField: "status",
+      columns: [new Columns({ headerText: "To give" }), new Columns({ headerText: "Given" })],
+      dialogSettings: new DialogSettings({ fields: [new DialogFields({ text: "Medicine" })] }),
+      cardSettings: new Settings({ headerField: "id" }),
+    });
+    const seeded = { held: [], rows: [], exported: exportedNames((globalThis as unknown as { readonly ej: Readonly<Record<string, unknown>> }).ej), component: () => board };
     const described = [
       describe({ caption: "Ward" }, 0, seeded),
       describe(Object.assign(Object.create(null) as object, { caption: "Ward" }), 0, seeded),
@@ -1143,6 +1214,10 @@ invariant("The probe marks an object plain only when its prototype is Object's o
       describe(new Base({ caption: "Ward" }), 0, seeded),
       describe(new ExcelFilterBase(), 0, seeded),
       describe(new UnlistedChild(), 0, seeded),
+      describe(new Columns({ headerText: "Given" }), 0, seeded),
+      describe(new DialogFields({ text: "Dose" }), 0, seeded),
+      describe(new Settings({ headerField: "ward" }), 0, seeded),
+      describe(new Stray({ caption: "Ward" }), 0, seeded),
     ];
     assert.deepEqual(
       described.map((value) => [value.plain, value.chain]),
@@ -1153,6 +1228,10 @@ invariant("The probe marks an object plain only when its prototype is Object's o
         [false, ["base.Base"]],
         [false, ["grids.ExcelFilterBase", "grids.CheckBoxFilterBase"]],
         [false, ["unexported", "unexported"]],
+        [false, ["kanban.Kanban.columns", "base.ChildProperty"]],
+        [false, ["kanban.Kanban.dialogSettings.fields", "base.ChildProperty"]],
+        [false, ["kanban.Kanban.cardSettings", "base.ChildProperty"]],
+        [false, ["unexported", "base.ChildProperty"]],
       ],
     );
   } finally {
@@ -1556,7 +1635,7 @@ invariant("A Function is a template only beside a string or under a Template nam
 });
 
 invariant("A payload value holding every key of a seeded row is a row, edited or not and with EJ2's own keys beside them or not, and a list of them is rows.", () => {
-  const seeded = { held: [], rows: [{ id: 1, name: "Ada" }], exported: new Map() };
+  const seeded = { held: [], rows: [{ id: 1, name: "Ada" }], exported: new Map(), component: () => undefined };
   assert.deepEqual(
     [
       describe({ id: 1, name: "Ada" }, 0, seeded).type,
@@ -1577,7 +1656,7 @@ invariant("A payload value holding every key of a seeded row is a row, edited or
 });
 
 invariant("A value whose key holds value and equals a value the component held is TValue.", () => {
-  const seeded = { held: ["apple"], rows: [], exported: new Map() };
+  const seeded = { held: ["apple"], rows: [], exported: new Map(), component: () => undefined };
   assert.deepEqual([describe("apple", 1, seeded, "itemValue").type, describe("apple", 1, seeded, "text").type, describe("pear", 1, seeded, "value").type], ["value", "string", "string"]);
 });
 
@@ -1590,7 +1669,7 @@ invariant("An event or template the probe saw no call of needs its reason under 
 });
 
 invariant("An object deeper than two levels is recorded as an object with no members.", () => {
-  assert.deepEqual(describe({ a: { b: { c: 1 } } }, 0, { held: [], rows: [], exported: new Map() }), { type: "object", members: { a: { type: "object", members: { b: { type: "object" } }, plain: true } }, plain: true });
+  assert.deepEqual(describe({ a: { b: { c: 1 } } }, 0, { held: [], rows: [], exported: new Map(), component: () => undefined }), { type: "object", members: { a: { type: "object", members: { b: { type: "object" } }, plain: true } }, plain: true });
 });
 
 invariant("A slice that names a hand part has its class written partial, so a hand part beside it declares what EJ2 does not.", () => {
@@ -1614,7 +1693,7 @@ invariant("A member the slice names under files that EJ2 types Blob or File read
 });
 
 invariant("The probe records a value that is the browser's File as a file, and a member it saw hold one reads as the core's BrowserFile.", () => {
-  assert.deepEqual(describe(new File(["Care plan"], "care-plan.txt"), 0, { held: [], rows: [], exported: new Map() }), { type: "file" });
+  assert.deepEqual(describe(new File(["Care plan"], "care-plan.txt"), 0, { held: [], rows: [], exported: new Map(), component: () => undefined }), { type: "file" });
   const result = gauge(
     (t) => {
       t.type("api:SelectArgs", "SelectArgs");

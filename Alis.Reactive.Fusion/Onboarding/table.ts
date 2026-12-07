@@ -170,11 +170,20 @@ export function typeId(table: ContractTable, module: string, name: string): stri
   return only;
 }
 
-export function exportedClasses(table: ContractTable, exported: string): readonly string[] {
-  const dot = exported.indexOf(".");
-  const module = dot < 0 ? undefined : table.namespaces.get(exported.slice(0, dot));
+export function chainTypes(table: ContractTable, chained: string): readonly string[] {
+  const [namespace = "", exported = "", ...path] = chained.split(".");
+  const module = table.namespaces.get(namespace);
   if (module === undefined) return [];
-  return (table.names.get(module + "|" + exported.slice(dot + 1)) ?? []).filter((id) => table.types.get(id)?.kind === "class");
+  const classes = (table.names.get(module + "|" + exported) ?? []).filter((id) => table.types.get(id)?.kind === "class");
+  return path.reduce(
+    (types: readonly string[], property) =>
+      types.flatMap((id) =>
+        membersOf(table, id)
+          .filter((member) => member.name === property && !documentedOf(table, member.id).hidden)
+          .flatMap((member) => holdsOf(table, member.id, "read").flatMap((hold) => ((hold.kind === "object" || hold.kind === "items") && hold.ref !== "" ? [hold.ref] : []))),
+      ),
+    classes,
+  );
 }
 
 function membersFrom(table: ContractTable, id: string, seen: Set<string>): readonly TableMember[] {

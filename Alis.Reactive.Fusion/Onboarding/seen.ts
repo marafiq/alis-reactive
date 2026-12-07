@@ -5,7 +5,7 @@ import { named, type CsType, type Door } from "./ir.ts";
 import { csName, identifier } from "./names.ts";
 import { nestedMirror } from "./record.ts";
 import { integer, shape } from "./shapes.ts";
-import { documentedOf, exportedClasses, holdsOf, membersOf, typeId } from "./table.ts";
+import { chainTypes, documentedOf, holdsOf, membersOf, typeId } from "./table.ts";
 
 interface SeenMember {
   readonly name: string;
@@ -46,7 +46,7 @@ export function declareSeen(context: Context, seen: SeenMember, owner: ClassEntr
   if (declarations.some((declared) => documentedOf(context.table, declared.id).hidden)) return skip(context, { kind: "skip", owner: owner.name, js: seen.name, reason: "hidden" });
   const plainObject = !declaredOn.some((ref) => context.table.types.get(ref)?.kind === "class") && context.probe.plain.has(owner.module + "|" + owner.mirror);
   if (declarations.length === 0 && !plainObject) {
-    const chained = (context.probe.chains.get(owner.module + "|" + owner.mirror) ?? []).flatMap((exported) => exportedClasses(context.table, exported));
+    const chained = (context.probe.chains.get(owner.module + "|" + owner.mirror) ?? []).flatMap((name) => chainTypes(context.table, name));
     const onChain = chained.flatMap((ref) => membersOf(context.table, ref).filter((candidate) => candidate.name === seen.name));
     if (!onChain.some((declared) => !documentedOf(context.table, declared.id).hidden)) return skip(context, { kind: "skip", owner: owner.name, js: seen.name, reason: onChain.length > 0 ? "hidden" : "notPublic" });
   }

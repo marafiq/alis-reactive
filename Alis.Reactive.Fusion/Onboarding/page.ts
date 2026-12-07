@@ -73,7 +73,7 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
       const found: readonly unknown[] = Array.isArray(source) ? source : Array.isArray(result) ? result : [];
       return found;
     });
-    const seeded: Seeded = { held: generic === "TValue" && options["value"] !== undefined ? [options["value"]] : [], rows, exported: window.probeExportedNames(ej as Readonly<Record<string, unknown>>) };
+    const seeded: Seeded = { held: generic === "TValue" && options["value"] !== undefined ? [options["value"]] : [], rows, exported: window.probeExportedNames(ej as Readonly<Record<string, unknown>>), component: () => window.probeInstance };
     const hold = (): void => {
       const value = window.probeInstance?.["value"];
       if (generic !== "TValue" || value === undefined || value === null) return;

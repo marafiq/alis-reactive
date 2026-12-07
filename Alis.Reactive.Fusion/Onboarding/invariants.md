@@ -6,7 +6,7 @@ when a line here and a test there differ. The lines under the last heading are h
 ## Which members get a door?
 
 - A member EJ2 marks @hidden or @deprecated, or a member of `PLUMBING`, gets no door and a coverage line that names why.
-- A member the probe saw keeps its door where EJ2 declares it public on its declared owner or on a class of its object's recorded chain, or where its object was recorded plain and is typed as no EJ2 class; it gets none where that declaration is @hidden or none stands.
+- A member the probe saw keeps its door where EJ2 declares it public on its declared owner, on a class of its object's recorded chain or on an object type the last property of a chain's recorded path declares, each property of the path public and not @hidden on a type the step before it names, or where its object was recorded plain and is typed as no EJ2 class; it gets none where that declaration is @hidden or none stands.
 - A name that clashes with a declaration door takes the suffix `Value` and writes its JavaScript name.
 - A JavaScript name is written when camel case of the C# name differs from it.
 - The shared DataManager gets no door on a component.
@@ -100,7 +100,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A value whose key holds value and equals a value the component held is `TValue`.
 - An event or template the probe saw no call of needs its reason under `unraisable`, and a reason for one it saw is refused.
 - An object deeper than two levels is recorded as an object with no members.
-- The probe marks an object plain only when its prototype is Object's or null, records each constructor along any other object's prototype chain by the name `window.ej` exports it under, or as unexported, and records a mirror plain only when every object it saw there was, with each chain it saw there once.
+- The probe marks an object plain only when its prototype is Object's or null, records each constructor along any other object's prototype chain by the name `window.ej` exports it under, else by the first path of EJ2 model properties, in the order of their keys, from the probed component to an instance of it, so the generator finds its declaration through the type that path declares, else as unexported, and records a mirror plain only when every object it saw there was, with each chain it saw there once.
 - The probe calls each method the generator declares on the root as a zero-argument MethodResult of a scalar, and no other.
 - The probe records each method that answered null or undefined once, in the order of its name, as an answers-null row.
 - The probe records a value that is the browser's File as a file, and a member it saw hold one reads as the core's BrowserFile.

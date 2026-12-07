@@ -11617,7 +11617,14 @@ Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgs.FromIndex
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgs.ToIndex.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn
+Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.AllowDrag.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.AllowDrop.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.AllowToggle.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.ColumnDragEventArgsColumn() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.HeaderText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.KeyField.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.ShowAddButton.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgsColumn.ShowItemCount.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragStart.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDrop.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnDragEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionKanban.Columns.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionKanban.ColumnsModel!>!

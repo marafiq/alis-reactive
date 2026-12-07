@@ -9,9 +9,9 @@ export default slice(import.meta, {
   gestures: {
     begin: (page) => page.locator("#subject").click(),
     progress: (page) => page.locator("#subject").click(),
-    end: async (page) => {
+    end: async (page, probe) => {
       await page.locator("#subject").click();
-      await page.locator("#subject.e-progress-active").waitFor({ state: "detached" });
+      await probe.call("progressComplete");
     },
   },
   unraisable: {
