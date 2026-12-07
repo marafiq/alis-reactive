@@ -27,6 +27,8 @@ internal static class TemplateConditions
         ExpressionType.GreaterThanOrEqual,
     ];
 
+    private const string HoldsAValue = "!=window.undefined";
+
     private static readonly IReadOnlyDictionary<ExpressionType, ExpressionType> Mirrored = new Dictionary<ExpressionType, ExpressionType>
     {
         [ExpressionType.Equal] = ExpressionType.Equal,
@@ -60,14 +62,18 @@ internal static class TemplateConditions
         {
             var left = Operand(compared.Left, compared);
             var right = Operand(compared.Right, compared);
-            var ordersTwoMembers = Ordered.Contains(compared.NodeType) && !left.IsConstant && !right.IsConstant;
-            if (ordersTwoMembers) context.RequireMembersTheBrowserOrders(Expression.Lambda<Func<TModel, bool>>(compared, item));
+            var orders = Ordered.Contains(compared.NodeType);
+            if (orders && !left.IsConstant && !right.IsConstant) context.RequireMembersTheBrowserOrders(Expression.Lambda<Func<TModel, bool>>(compared, item));
             var constantFirst = left.IsConstant && !right.IsConstant;
             var (first, second, kind) = constantFirst ? (right, left, Mirrored[compared.NodeType]) : (left, right, compared.NodeType);
             first.RefuseAsAConstant(second);
             second.RefuseAsAConstant(first);
-            return Guarded([first, second], first.Written + Compared[kind] + second.Written);
+            var ordering = first.Written + Compared[kind] + second.Written;
+            return Guarded([first, second], orders && compared.IsLifted ? HeldValues(first, second) + ordering : ordering);
         }
+
+        private static string HeldValues(Operand first, Operand second)
+            => string.Concat(first.Reads.Concat(second.Reads).Distinct().Select(read => read + HoldsAValue + "&&"));
 
         private static string Guarded(IReadOnlyList<Operand> operands, string term)
         {
@@ -105,14 +111,15 @@ internal static class TemplateConditions
             if (!IsItemsRead(left) || !IsItemsRead(right)) throw new InvalidOperationException($"A template condition computes {named} with '{operation}', which Syncfusion's template engine reads as a number and a member; compare with a member the server computes on the item.");
             var first = Read((MemberExpression)left);
             var second = Read((MemberExpression)right);
-            return new Computed(first.Written + operation + second.Written, [.. first.Holders, .. second.Holders]);
+            return new Computed(first.Written + operation + second.Written, [.. first.Holders, .. second.Holders], [.. first.Reads, .. second.Reads]);
         }
 
         private Read Read(MemberExpression member)
         {
             var path = context.Path(Expression.Lambda<Func<TModel, object>>(Expression.Convert(member, typeof(object)), item));
-            var holders = Enumerable.Range(1, path.Count - 1).Select(count => TemplateReads.Path(path.Take(count))).ToList();
-            return new Read(TemplateReads.Path(path), holders, CSharpText(member));
+            var named = CSharpText(member);
+            var holders = Enumerable.Range(1, path.Count - 1).Select(count => TemplateReads.Path(path.Take(count), named)).ToList();
+            return new Read(TemplateReads.Path(path, named), holders, named);
         }
 
         private bool IsItemsRead(Expression node)
@@ -135,6 +142,8 @@ internal static class TemplateConditions
 
         internal abstract IReadOnlyList<string> Holders { get; }
 
+        internal abstract IReadOnlyList<string> Reads { get; }
+
         internal virtual bool IsConstant => false;
 
         internal virtual string Named => Written;
@@ -150,14 +159,18 @@ internal static class TemplateConditions
 
         internal override IReadOnlyList<string> Holders => holders;
 
+        internal override IReadOnlyList<string> Reads => [written];
+
         internal override string Named => named;
     }
 
-    private sealed class Computed(string written, IReadOnlyList<string> holders) : Operand
+    private sealed class Computed(string written, IReadOnlyList<string> holders, IReadOnlyList<string> reads) : Operand
     {
         internal override string Written => written;
 
         internal override IReadOnlyList<string> Holders => holders;
+
+        internal override IReadOnlyList<string> Reads => reads;
     }
 
     private sealed class Constant(JsonElement value) : Operand
@@ -165,6 +178,8 @@ internal static class TemplateConditions
         internal override string Written => WrittenAs() ?? throw new InvalidOperationException("A constant is written only once it is read back.");
 
         internal override IReadOnlyList<string> Holders => [];
+
+        internal override IReadOnlyList<string> Reads => [];
 
         internal override bool IsConstant => true;
 

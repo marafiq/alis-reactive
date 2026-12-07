@@ -66,6 +66,14 @@ describe("when a condition compares two values, it reads as .NET's lifted operat
     expect([operated("lte", [held(null), held(2)]), operated("gte", [held(2), held(null)])]).toStrictEqual([value(false), value(false)]);
   });
 
+  test("an ordering with NaN does not hold, as JavaScript's NaN >= 0 and NaN <= 0 are false", () => {
+    expect([operated("gte", [held(Number.NaN), held(0)]), operated("lte", [held(Number.NaN), held(0)]), operated("lt", [held(0), held(Number.NaN)])]).toStrictEqual([
+      value(false),
+      value(false),
+      value(false),
+    ]);
+  });
+
   test("an ordering of a number and a text stops the pipeline", () => {
     expect(() => operated("lt", [held(2), held("3")])).toThrow("The values 2 and \"3\" have no order between them.");
   });

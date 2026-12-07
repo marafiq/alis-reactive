@@ -4335,6 +4335,21 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M22.F1 M22.X15 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/CareLevelBoard.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M22.F1 M22.X17 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/FusionTemplates/CareLevelChecks.cshtml",
+      "/Refusals/FusionTemplates/CareLevelChecksByIdentifierName.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M22.F1 M22.X3 0": {
     "modules": [],
     "views": [
@@ -4382,6 +4397,13 @@
     "modules": [],
     "views": [
       "/Refusals/FusionTemplates/BedChecks.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M22.F2 M22.X16 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/FallReviews.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },
@@ -4875,6 +4897,15 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M3.F1 M3.X10 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/GivenAsCharted.cshtml",
+      "/Refusals/Conditions/GivenAboveTheChart.cshtml",
+      "/Refusals/Conditions/GivenLinesAboveTheChart.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M3.F1 M3.X11 0": {
     "modules": [],
     "views": [
@@ -4915,6 +4946,13 @@
     "modules": [],
     "views": [
       "/Care/Round/GivenAsCharted.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M3.F1 M3.X9 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/WardNote.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -5063,6 +5101,27 @@
     "modules": [],
     "views": [
       "/Care/Residents/VisitCounts.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M4.F1 M4.X11 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/RoundDoseCounts.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M4.F1 M4.X12 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/CareNotes.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M4.F1 M4.X13 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/Billing.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },

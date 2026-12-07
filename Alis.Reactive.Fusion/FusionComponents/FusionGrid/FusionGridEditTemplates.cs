@@ -27,7 +27,7 @@ public static class FusionGridEditTemplates
     public static string Select<TRow, TField>(Expression<Func<TRow, TField>> field, IReadOnlyList<string> options)
     {
         var offered = Offered(field ?? throw new ArgumentNullException(nameof(field)), options ?? throw new ArgumentNullException(nameof(options)), option => option, option => option);
-        return Edits(field, path => GridEditors.Select(path, offered, ""));
+        return Edits(field, path => GridEditors.Select(path, TemplateReads.Named(field.Body), offered, ""));
     }
 
     /// <summary>Writes a select that edits a cell, over items whose text and value the view reads.</summary>
@@ -46,7 +46,7 @@ public static class FusionGridEditTemplates
             items ?? throw new ArgumentNullException(nameof(items)),
             text ?? throw new ArgumentNullException(nameof(text)),
             value ?? throw new ArgumentNullException(nameof(value)));
-        return Edits(field, path => GridEditors.Select(path, offered, ""));
+        return Edits(field, path => GridEditors.Select(path, TemplateReads.Named(field.Body), offered, ""));
     }
 
     /// <summary>Writes a date input that edits a cell.</summary>
@@ -55,7 +55,7 @@ public static class FusionGridEditTemplates
     /// <param name="field">The edited member, as <c>(Resident r) =&gt; r.NextReview</c>.</param>
     /// <returns>The editor's markup.</returns>
     public static string DateInput<TRow, TField>(Expression<Func<TRow, TField>> field)
-        => Edits(field, path => GridEditors.Input("date", path, ""));
+        => Edits(field, path => GridEditors.Input("date", path, TemplateReads.Named(field.Body), ""));
 
     /// <summary>Writes the form of the grid's edit dialog, one labeled field for each member the view adds.</summary>
     /// <typeparam name="TRow">The class of the rows.</typeparam>
@@ -102,7 +102,7 @@ public sealed class FusionGridDialogFormBuilder<TRow>
     /// <param name="label">The text the field's label shows.</param>
     /// <returns>The builder.</returns>
     public FusionGridDialogFormBuilder<TRow> Text<TField>(Expression<Func<TRow, TField>> field, string label)
-        => Adds(field, label, (path, named) => GridEditors.Input("text", path, named));
+        => Adds(field, label, (path, named) => GridEditors.Input("text", path, TemplateReads.Named(field.Body), named));
 
     /// <summary>Adds a labeled number field.</summary>
     /// <typeparam name="TField">The type of the edited member.</typeparam>
@@ -110,7 +110,7 @@ public sealed class FusionGridDialogFormBuilder<TRow>
     /// <param name="label">The text the field's label shows.</param>
     /// <returns>The builder.</returns>
     public FusionGridDialogFormBuilder<TRow> Number<TField>(Expression<Func<TRow, TField>> field, string label)
-        => Adds(field, label, (path, named) => GridEditors.Input("number", path, named));
+        => Adds(field, label, (path, named) => GridEditors.Input("number", path, TemplateReads.Named(field.Body), named));
 
     /// <summary>Adds a labeled date field.</summary>
     /// <typeparam name="TField">The type of the edited member.</typeparam>
@@ -118,7 +118,7 @@ public sealed class FusionGridDialogFormBuilder<TRow>
     /// <param name="label">The text the field's label shows.</param>
     /// <returns>The builder.</returns>
     public FusionGridDialogFormBuilder<TRow> Date<TField>(Expression<Func<TRow, TField>> field, string label)
-        => Adds(field, label, (path, named) => GridEditors.Input("date", path, named));
+        => Adds(field, label, (path, named) => GridEditors.Input("date", path, TemplateReads.Named(field.Body), named));
 
     /// <summary>Adds a labeled select over option texts that are also the options' values.</summary>
     /// <typeparam name="TField">The type of the edited member.</typeparam>
@@ -133,7 +133,7 @@ public sealed class FusionGridDialogFormBuilder<TRow>
             options ?? throw new ArgumentNullException(nameof(options)),
             option => option,
             option => option);
-        return Adds(field, label, (path, named) => GridEditors.Select(path, offered, named));
+        return Adds(field, label, (path, named) => GridEditors.Select(path, TemplateReads.Named(field.Body), offered, named));
     }
 
     internal string Written(RowNames names)
@@ -156,21 +156,21 @@ internal static class GridEditors
 {
     internal static string Named(string label) => " aria-label=\"" + TemplateLiterals.Text(label) + "\"";
 
-    internal static string Input(string type, IReadOnlyList<string> path, string named)
-        => "<input type=\"" + type + "\" name=\"" + Name(path) + "\" value=\"" + TemplateReads.Text(path) + "\" class=\"e-field e-input\"" + named + ">";
+    internal static string Input(string type, IReadOnlyList<string> path, string member, string named)
+        => "<input type=\"" + type + "\" name=\"" + Name(path) + "\" value=\"" + TemplateReads.Text(path, member) + "\" class=\"e-field e-input\"" + named + ">";
 
-    internal static string Select(IReadOnlyList<string> path, IReadOnlyList<(string Text, string Value)> offered, string named)
+    internal static string Select(IReadOnlyList<string> path, string member, IReadOnlyList<(string Text, string Value)> offered, string named)
     {
         var select = new StringBuilder("<select name=\"" + Name(path) + "\" class=\"e-field e-input\"" + named + ">");
         foreach (var (text, value) in offered)
         {
             select.Append("<option value=\"").Append(TemplateLiterals.Text(value)).Append('"')
-                .Append(TemplateReads.Guarded(path, "${if(" + TemplateReads.Path(path) + "==='" + value + "')} selected${/if}"))
+                .Append(TemplateReads.Guarded(path, member, "${if(" + TemplateReads.Path(path, member) + "==='" + value + "')} selected${/if}"))
                 .Append('>').Append(TemplateLiterals.Text(text)).Append("</option>");
         }
 
         return select.Append("</select>").ToString();
     }
 
-    private static string Name(IReadOnlyList<string> path) => TemplateLiterals.Text(TemplateReads.Path(path));
+    private static string Name(IReadOnlyList<string> path) => TemplateLiterals.Text(string.Join(".", path));
 }

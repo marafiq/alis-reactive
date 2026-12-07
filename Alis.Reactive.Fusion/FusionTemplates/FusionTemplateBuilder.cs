@@ -213,7 +213,8 @@ public sealed class FusionTemplateBuilder<TModel>
     /// <c>!</c>, and multiplies or divides two members. A constant is <c>true</c>, <c>false</c>, a whole number, or
     /// text of ASCII letters, digits, single spaces, <c>_</c>, <c>-</c> and <c>.</c>; any other constant, <c>+</c> and
     /// <c>-</c>, and arithmetic with a constant are refused where the view renders. A value of the view the condition
-    /// reads is read when the view renders.
+    /// reads is read when the view renders. An ordering of a nullable member does not hold for an item whose member
+    /// holds null, as in C#.
     /// </remarks>
     /// <param name="condition">The condition on the item.</param>
     /// <param name="then">The content shown where the condition holds.</param>
@@ -228,7 +229,8 @@ public sealed class FusionTemplateBuilder<TModel>
     /// <c>!</c>, and multiplies or divides two members. A constant is <c>true</c>, <c>false</c>, a whole number, or
     /// text of ASCII letters, digits, single spaces, <c>_</c>, <c>-</c> and <c>.</c>; any other constant, <c>+</c> and
     /// <c>-</c>, and arithmetic with a constant are refused where the view renders. A value of the view the condition
-    /// reads is read when the view renders.
+    /// reads is read when the view renders. An ordering of a nullable member does not hold for an item whose member
+    /// holds null, as in C#.
     /// </remarks>
     /// <param name="condition">The condition on the item.</param>
     /// <param name="then">The content shown where the condition holds.</param>

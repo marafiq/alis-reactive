@@ -56,9 +56,12 @@ function isDigits(text: string): boolean {
 export function decimalSum(terms: readonly unknown[]): number {
   const exact = terms.map(decimalOf);
   const scale = exact.reduce((largest, term) => Math.max(largest, term.scale), 0);
-  const total = exact.reduce((sum, term) => sum + term.digits * 10n ** BigInt(scale - term.scale), 0n);
-  const magnitude = total < 0n ? -total : total;
-  if (magnitude > greatestDigits * 10n ** BigInt(scale)) throw new Stop("A decimal sum passes decimal.MaxValue.");
+  const greatest = greatestDigits * 10n ** BigInt(scale);
+  let total = 0n;
+  for (const term of exact) {
+    total += term.digits * 10n ** BigInt(scale - term.scale);
+    if (total > greatest || total < -greatest) throw new Stop("A decimal sum passes decimal.MaxValue.");
+  }
   return Number(placed(total, scale));
 }
 

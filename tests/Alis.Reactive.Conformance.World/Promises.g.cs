@@ -106,6 +106,8 @@ public static class Promises
         public const string M3_X8_0 = "M3.F1 M3.X8 0";
         public const string M3_X11_0 = "M3.F1 M3.X11 0";
         public const string M3_X12_0 = "M3.F1 M3.X12 0";
+        public const string M3_X9_0 = "M3.F1 M3.X9 0";
+        public const string M3_X10_0 = "M3.F1 M3.X10 0";
     }
 
     public static class M3_F2
@@ -160,6 +162,9 @@ public static class Promises
         public const string X6_57_2 = "M4.F1 X6.57 2";
         public const string X6_58_1 = "M4.F1 X6.58 1";
         public const string M4_X14_0 = "M4.F1 M4.X14 0";
+        public const string M4_X11_0 = "M4.F1 M4.X11 0";
+        public const string M4_X12_0 = "M4.F1 M4.X12 0";
+        public const string M4_X13_0 = "M4.F1 M4.X13 0";
     }
 
     public static class M4_F2
@@ -1507,6 +1512,8 @@ public static class Promises
         public const string M22_X3_0 = "M22.F1 M22.X3 0";
         public const string M22_X12_0 = "M22.F1 M22.X12 0";
         public const string M22_X13_0 = "M22.F1 M22.X13 0";
+        public const string M22_X15_0 = "M22.F1 M22.X15 0";
+        public const string M22_X17_0 = "M22.F1 M22.X17 0";
     }
 
     public static class M22_F2
@@ -1522,6 +1529,7 @@ public static class Promises
         public const string M22_X9_0 = "M22.F2 M22.X9 0";
         public const string M22_X10_0 = "M22.F2 M22.X10 0";
         public const string M22_X11_0 = "M22.F2 M22.X11 0";
+        public const string M22_X16_0 = "M22.F2 M22.X16 0";
     }
 
     public static class M22_F3

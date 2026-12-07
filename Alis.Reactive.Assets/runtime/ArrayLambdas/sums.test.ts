@@ -62,6 +62,10 @@ describe("when a decimal sum adds the map of its term, it adds exactly, as .NET 
     expect(() => summedDecimals(value(["79228162514264337593543950335", "1"]))).toThrow("A decimal sum passes decimal.MaxValue.");
   });
 
+  test("a running total past decimal.MaxValue stops the pipeline, though the whole total fits, as .NET's sum throws at the second term", () => {
+    expect(() => summedDecimals(value(["79228162514264337593543950335", "1", "-1"]))).toThrow("A decimal sum passes decimal.MaxValue.");
+  });
+
   test("a term that is no decimal the framework reads stops the pipeline, null and a text past 28 places among them", () => {
     expect(() => summedDecimals(value([1, null]))).toThrow("The value null is no decimal the framework reads.");
     expect(() => summedDecimals(value(["0.00000000000000000000000000001"]))).toThrow('The value "0.00000000000000000000000000001" is no decimal the framework reads.');

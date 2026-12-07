@@ -418,6 +418,16 @@
           "id": "M3.X12",
           "rung": "behavior",
           "defect": "An Eq of a DateTime the page's URL holds keys the value after as date, whose Date holds milliseconds, so a URL that names a time to the tick compares unequal to the same value in the view; the URL's DateTime is keyed over the text the URL holds, its start where the URL lacks it (D6.12)."
+        },
+        {
+          "id": "M3.X9",
+          "rung": "behavior",
+          "defect": "A condition over numbers the app's JSON writes as text compares them as texts: a text's MinLength of 3, written as the text 3, or of a count the reply holds orders the text's length against a text and stops the pipeline; an ordering of two nullable sources converts each as a number that holds no null, so a null pain Gt a threshold of 1 reads nothing and its Not does not hold, where .NET's lifted ordering is false; and two doubles written -0 and 0 differ, by Eq or by In over a list, where .NET's equal; a length is compared with a number in the live form, and a number the app writes as text is converted into its number, a nullable keeping its null (D7.7, D8.9, D8.10)."
+        },
+        {
+          "id": "M3.X10",
+          "rung": "refusal",
+          "defect": "An ordering of two decimals the app's JSON writes as text, two sources by Gt or two members of a list's item by >, converts each into a double, so 1.0000000000000001 is not above 1.0000000000000000; an ordering of a decimal written as text is refused where the view renders (D6.12, D8.10), a condition's with \"A condition orders a value the app's JSON writes as text, which does not order as the value does in .NET; compare it with Eq or NotEq, or order on the server.\" and a list's lambda's with X6.12's message for a decimal."
         }
       ],
       "promises": [
@@ -615,6 +625,22 @@
           "outcome": "day-check reads the booked day.",
           "opposite": "At ?day=2026-11-01T08:00:00, a tick before the booked time, day-check reads another day.",
           "defect": "The URL's Day is keyed after as date, so its tick is lost and day-check reads another day."
+        },
+        {
+          "for": "M3.X9",
+          "page": "The ward note check on the residents screen, on the host whose app's JSON writes numbers as text: Check the note GETs the note, whose Text reads abc, whose Fewest, an int, reads 4, whose Pain and Score, int?, hold null and 2 against a Threshold of 1, whose Drift and Baseline, doubles, read -0 and 0, and whose Baselines hold 0 and 0.5; When the Text's MinLength(3) holds, note reads long enough, Else too short; When its MinLength of the Fewest holds, detail reads detailed, Else brief; When the Pain Gt the Threshold does Not hold, pain reads not above the threshold, Else above the threshold; When the Score Gt the Threshold, score reads above the threshold, Else not above the threshold; When the Drift Eq the Baseline, drift reads steady, Else drifting; When the Drift is In the Baselines, charted reads a charted baseline, Else off the baselines.",
+          "gesture": "Click Check the note.",
+          "outcome": "note reads long enough, pain reads not above the threshold, drift reads steady and charted reads a charted baseline.",
+          "opposite": "detail reads brief, since abc is shorter than 4, and score reads above the threshold, since 2 is above 1.",
+          "defect": "The length 3 is ordered against the text 3 and the pipeline stops, so note and every line after it stay empty; the null pain reads nothing, so pain reads above the threshold; or -0 and 0 differ as texts, so drift reads drifting and charted reads off the baselines."
+        },
+        {
+          "for": "M3.X10",
+          "page": "The given above the chart check on the refusals screen, on the host whose app's JSON writes numbers as text: its round's Morning dose, decimals, was charted 1.0000000000000000 and given 1.0000000000000001; the check orders them by When the Morning's Given Gt its Charted, morning reads given above the chart, Else within the chart; its twin, the lines' page, shows the Lines' Count(line => line.Given > line.Charted).",
+          "gesture": "Open the given above the chart check, then the lines' page, on the host whose app's JSON writes numbers as text.",
+          "outcome": "Each page is refused where the view renders: the check with M3.X10's message for a condition, telling to compare with Eq or NotEq, and the lines' page with X6.12's message for a decimal, telling to compare with == or !=.",
+          "opposite": "On the same host the given as charted check, which compares its decimals by Eq, renders, and Check the round writes as charted into morning.",
+          "defect": "The decimals are ordered as doubles, both 1, so the check renders and reads within the chart and the lines' page counts 0, where .NET orders 1.0000000000000001 above 1.0000000000000000."
         }
       ],
       "verdicts": [

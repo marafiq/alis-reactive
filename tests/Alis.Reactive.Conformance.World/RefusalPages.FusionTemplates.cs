@@ -16,4 +16,6 @@ public static partial class RefusalPages
     public const string WardNotesByHyphenedName = Area + "fusion-templates/ward-notes/hyphened-name";
     public const string ReviewBoardByTemplatedEvent = Area + "fusion-templates/review-board/templated-event";
     public const string ReviewBoardByPlainEvent = Area + "fusion-templates/review-board/plain-event";
+    public const string CareLevelChecksByHyphenedName = Area + "fusion-templates/care-level-checks/hyphened-name";
+    public const string CareLevelChecksByIdentifierName = Area + "fusion-templates/care-level-checks/identifier-name";
 }

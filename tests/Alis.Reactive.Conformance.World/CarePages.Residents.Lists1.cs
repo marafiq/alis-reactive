@@ -7,6 +7,7 @@ public static partial class CarePages
     public const string CensusPanelRecords = Residents + "census-panel/records";
     public const string BillingWithUnitsPastAnInt = Residents + "billing/units-past-an-int";
     public const string BillingWithUnitsWithinAnInt = Residents + "billing/units-within-an-int";
+    public const string BillingWithRefundsPastADecimal = Residents + "billing/refunds-past-a-decimal";
     public const string CareNotesLookedThroughForNothing = Residents + "care-notes/looked-through-for-nothing";
     public const string CareNotesLookedThroughForALetter = Residents + "care-notes/looked-through-for-a-letter";
     public const string DoseChecksOfTheRound = Residents + "dose-checks";

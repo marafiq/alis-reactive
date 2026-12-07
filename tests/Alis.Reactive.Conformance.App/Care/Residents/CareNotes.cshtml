@@ -13,6 +13,8 @@
 <dl>
     <dt>Notes of one character</dt>
     <dd id="one-character-count">-</dd>
+    <dt>Notes as long as the letters counted</dt>
+    <dd id="as-counted-count">-</dd>
     <dt>Notes that read STRAßE in capitals</dt>
     <dd id="capitals-count">-</dd>
     <dt>Notes that read οδοσ in small letters</dt>
@@ -30,6 +32,7 @@
         .OnSuccess<List<CareNote>>((notes, pipeline) =>
         {
             pipeline.Element("one-character-count").Text.Set(notes.Body.Count(n => n.Detail.Text.Trim().Length == 1));
+            pipeline.Element("as-counted-count").Text.Set(notes.Body.Count(n => n.Detail.Text.Trim().Length == n.Detail.Letters));
             pipeline.Element("capitals-count").Text.Set(notes.Body.Count(n => n.Detail.Text.ToUpperInvariant() == "STRAßE"));
             pipeline.Element("small-letters-count").Text.Set(notes.Body.Count(n => n.Detail.Text.ToLowerInvariant() == "οδοσ"));
             pipeline.Element("no-text-count").Text.Set(notes.Body.Count(n => string.IsNullOrEmpty(n.Detail.Text)));

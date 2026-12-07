@@ -16,13 +16,10 @@ export function operated(op: Operator, terms: readonly Term[], collation: string
     case "neq":
       return compared(op, terms, (left, right) => left !== right);
     case "lt":
-      return compared(op, terms, (left, right) => ordered(left, right, (order) => order < 0));
     case "lte":
-      return compared(op, terms, (left, right) => ordered(left, right, (order) => order <= 0));
     case "gt":
-      return compared(op, terms, (left, right) => ordered(left, right, (order) => order > 0));
     case "gte":
-      return compared(op, terms, (left, right) => ordered(left, right, (order) => order >= 0));
+      return compared(op, terms, (left, right) => ordered(left, right, op));
     case "not":
       return not(termOf(op, terms, 0)());
     case "and":
@@ -130,11 +127,43 @@ function compared(op: Operator, terms: readonly Term[], holds: (left: unknown, r
   return value(holds(left.value, right.value));
 }
 
-function ordered(left: unknown, right: unknown, holds: (order: number) => boolean): boolean {
+type Ordering = "lt" | "lte" | "gt" | "gte";
+
+function ordered(left: unknown, right: unknown, ordering: Ordering): boolean {
   if (left === null || right === null) return false;
-  if (typeof left === "number" && typeof right === "number") return holds(left < right ? -1 : left > right ? 1 : 0);
-  if (typeof left === "string" && typeof right === "string") return holds(left < right ? -1 : left > right ? 1 : 0);
+  if (typeof left === "number" && typeof right === "number") return numbersInOrder(left, right, ordering);
+  if (typeof left === "string" && typeof right === "string") return textsInOrder(left, right, ordering);
   throw new Stop("The values " + JSON.stringify(left) + " and " + JSON.stringify(right) + " have no order between them.");
+}
+
+function numbersInOrder(left: number, right: number, ordering: Ordering): boolean {
+  switch (ordering) {
+    case "lt":
+      return left < right;
+    case "lte":
+      return left <= right;
+    case "gt":
+      return left > right;
+    case "gte":
+      return left >= right;
+    default:
+      return assertNever(ordering);
+  }
+}
+
+function textsInOrder(left: string, right: string, ordering: Ordering): boolean {
+  switch (ordering) {
+    case "lt":
+      return left < right;
+    case "lte":
+      return left <= right;
+    case "gt":
+      return left > right;
+    case "gte":
+      return left >= right;
+    default:
+      return assertNever(ordering);
+  }
 }
 
 function not(term: Read): Read {

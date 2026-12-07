@@ -67,11 +67,15 @@ internal static class ViewValues
     internal static void RefuseAnOrderingOfText(string term, JsonElement written, Type member, bool orders)
     {
         var orderedAsText = orders && written.ValueKind == JsonValueKind.String && !ComparedTypes.IsChar(member) && !Keys.IsDateOrTime(member);
-        if (!orderedAsText) return;
+        if (orderedAsText) throw OrdersAValueWrittenAsText(term, member);
+    }
+
+    internal static InvalidOperationException OrdersAValueWrittenAsText(string term, Type member)
+    {
         var cure = ComparedTypes.IsBinaryFraction(member)
             ? "order it on the server."
             : "compare it with == or !=, or order on the server.";
-        throw new InvalidOperationException($"'{term}' orders a value the app's JSON writes as text, which does not order as the value does in .NET; " + cure);
+        return new($"'{term}' orders a value the app's JSON writes as text, which does not order as the value does in .NET; " + cure);
     }
 
     private static WrittenMember? OwnFormOf(ParameterExpression item, Expression member, LambdaExpression term, JsonSerializerOptions options)

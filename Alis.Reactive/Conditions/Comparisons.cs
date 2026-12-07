@@ -15,9 +15,10 @@ namespace Alis.Reactive.Conditions;
 /// an object that is null, is neither true nor false, so neither <c>Eq</c> nor <c>NotEq</c> holds for it. Null is a
 /// value: it equals null, differs from every other value, and is neither before nor after one. Two values, one the
 /// app's JSON wrote and one read from the page, are compared as the page holds its value: an enum the app writes by
-/// name meets the page's by its number. A number the app's JSON writes as text is ordered against another source as
-/// its number, and against a literal it is refused where the view renders. A decimal the app's JSON writes as text
-/// equals another by its value, so 1.0 equals 1.00.
+/// name meets the page's by its number. A number the app's JSON writes as text is compared with and ordered against
+/// another source as its number, so -0 equals 0, and an ordering of it against a literal is refused where the view
+/// renders. A decimal the app's JSON writes as text equals another by its value, so 1.0 equals 1.00, and an ordering
+/// of it is refused where the view renders.
 /// </remarks>
 public static class Comparisons
 {
@@ -59,7 +60,7 @@ public static class Comparisons
     /// <returns>A source that is true when the first value is the greater.</returns>
     public static TypedSource<bool> Gt<TValue>(this TypedSource<TValue> left, TypedSource<TValue> right)
         where TValue : struct, IComparable<TValue>
-        => Ordered<TValue>(Operator.Gt, left.Expression, right.Expression, left.Form, right.Form);
+        => Ordered<TValue, TValue>(Operator.Gt, left.Expression, right.Expression, left.Form, right.Form);
 
     /// <summary>Tests that the source's value is greater than a literal; a source that holds null is not.</summary>
     /// <param name="left">The source the comparison tests.</param>
@@ -75,7 +76,7 @@ public static class Comparisons
     /// <returns>A source that is true when the first value is the greater.</returns>
     public static TypedSource<bool> Gt<TValue>(this TypedSource<TValue?> left, TypedSource<TValue?> right)
         where TValue : struct, IComparable<TValue>
-        => Ordered<TValue>(Operator.Gt, left.Expression, right.Expression, left.Form, right.Form);
+        => Ordered<TValue, TValue?>(Operator.Gt, left.Expression, right.Expression, left.Form, right.Form);
 
     /// <summary>Tests that the source's value is greater than or equal to a literal.</summary>
     /// <param name="left">The source the comparison tests.</param>
@@ -91,7 +92,7 @@ public static class Comparisons
     /// <returns>A source that is true when the first value is the greater or the two are equal.</returns>
     public static TypedSource<bool> Gte<TValue>(this TypedSource<TValue> left, TypedSource<TValue> right)
         where TValue : struct, IComparable<TValue>
-        => Ordered<TValue>(Operator.Gte, left.Expression, right.Expression, left.Form, right.Form);
+        => Ordered<TValue, TValue>(Operator.Gte, left.Expression, right.Expression, left.Form, right.Form);
 
     /// <summary>Tests that the source's value is greater than or equal to a literal; a source that holds null is not.</summary>
     /// <param name="left">The source the comparison tests.</param>
@@ -107,7 +108,7 @@ public static class Comparisons
     /// <returns>A source that is true when the first value is the greater or the two are equal.</returns>
     public static TypedSource<bool> Gte<TValue>(this TypedSource<TValue?> left, TypedSource<TValue?> right)
         where TValue : struct, IComparable<TValue>
-        => Ordered<TValue>(Operator.Gte, left.Expression, right.Expression, left.Form, right.Form);
+        => Ordered<TValue, TValue?>(Operator.Gte, left.Expression, right.Expression, left.Form, right.Form);
 
     /// <summary>Tests that the source's value is less than a literal.</summary>
     /// <param name="left">The source the comparison tests.</param>
@@ -123,7 +124,7 @@ public static class Comparisons
     /// <returns>A source that is true when the first value is the lesser.</returns>
     public static TypedSource<bool> Lt<TValue>(this TypedSource<TValue> left, TypedSource<TValue> right)
         where TValue : struct, IComparable<TValue>
-        => Ordered<TValue>(Operator.Lt, left.Expression, right.Expression, left.Form, right.Form);
+        => Ordered<TValue, TValue>(Operator.Lt, left.Expression, right.Expression, left.Form, right.Form);
 
     /// <summary>Tests that the source's value is less than a literal; a source that holds null is not.</summary>
     /// <param name="left">The source the comparison tests.</param>
@@ -139,7 +140,7 @@ public static class Comparisons
     /// <returns>A source that is true when the first value is the lesser.</returns>
     public static TypedSource<bool> Lt<TValue>(this TypedSource<TValue?> left, TypedSource<TValue?> right)
         where TValue : struct, IComparable<TValue>
-        => Ordered<TValue>(Operator.Lt, left.Expression, right.Expression, left.Form, right.Form);
+        => Ordered<TValue, TValue?>(Operator.Lt, left.Expression, right.Expression, left.Form, right.Form);
 
     /// <summary>Tests that the source's value is less than or equal to a literal.</summary>
     /// <param name="left">The source the comparison tests.</param>
@@ -155,7 +156,7 @@ public static class Comparisons
     /// <returns>A source that is true when the first value is the lesser or the two are equal.</returns>
     public static TypedSource<bool> Lte<TValue>(this TypedSource<TValue> left, TypedSource<TValue> right)
         where TValue : struct, IComparable<TValue>
-        => Ordered<TValue>(Operator.Lte, left.Expression, right.Expression, left.Form, right.Form);
+        => Ordered<TValue, TValue>(Operator.Lte, left.Expression, right.Expression, left.Form, right.Form);
 
     /// <summary>Tests that the source's value is less than or equal to a literal; a source that holds null is not.</summary>
     /// <param name="left">The source the comparison tests.</param>
@@ -171,7 +172,7 @@ public static class Comparisons
     /// <returns>A source that is true when the first value is the lesser or the two are equal.</returns>
     public static TypedSource<bool> Lte<TValue>(this TypedSource<TValue?> left, TypedSource<TValue?> right)
         where TValue : struct, IComparable<TValue>
-        => Ordered<TValue>(Operator.Lte, left.Expression, right.Expression, left.Form, right.Form);
+        => Ordered<TValue, TValue?>(Operator.Lte, left.Expression, right.Expression, left.Form, right.Form);
 
     /// <summary>Tests that both conditions are true.</summary>
     /// <remarks>
@@ -222,9 +223,9 @@ public static class Comparisons
         RefuseTwoValuesWhereOneIsInItsOwnForm(left.Form);
         RefuseTwoValuesWhereOneIsInItsOwnForm(right.Form);
         if (!left.Form.WritesAsAScalar<TValue>()) throw ComparesObjects();
-        var aDecimalWrittenAsText = ComparedTypes.IsDecimal(typeof(TValue)) && (left.Form.WritesItsNumberAsText(typeof(TValue)) || right.Form.WritesItsNumberAsText(typeof(TValue)));
-        if (aDecimalWrittenAsText) return EqualByValue(op, left, right.Expression);
-        var inTheLiveForm = left.Form.MeetsInTheLiveForm(right.Form) && !Keys.IsDateOrTime<TValue>();
+        var aNumberWrittenAsText = ComparedTypes.IsNumber(typeof(TValue)) && (left.Form.WritesItsNumberAsText(typeof(TValue)) || right.Form.WritesItsNumberAsText(typeof(TValue)));
+        if (aNumberWrittenAsText && ComparedTypes.IsDecimal(typeof(TValue))) return EqualByValue(op, left, right.Expression);
+        var inTheLiveForm = (aNumberWrittenAsText || left.Form.MeetsInTheLiveForm(right.Form)) && !Keys.IsDateOrTime<TValue>();
         if (!inTheLiveForm) return Compared<TValue>(op, left, right.Expression, right.Form);
         return new Computed<bool>(new OpExpression(op, [left.Form.IntoLive<TValue>(left.Expression, ComparesAValueWrittenOtherwise), right.Form.IntoLive<TValue>(right.Expression, ComparesAValueWrittenOtherwise)]), left.Form.Computed);
     }
@@ -287,27 +288,34 @@ public static class Comparisons
     {
         var written = form.Beside(right);
         var orderedAsText = form.Own is null && written.Value.ValueKind == JsonValueKind.String && ComparedTypes.IsNumber(typeof(TOrdered));
-        if (orderedAsText)
-        {
-            var cure = ComparedTypes.IsBinaryFraction(typeof(TOrdered)) ? "order it on the server." : "compare it with Eq or NotEq, or order on the server.";
-            throw new InvalidOperationException("A condition orders a value the app's JSON writes as text, which does not order as the value does in .NET; " + cure);
-        }
-
-        return Ordered<TOrdered>(op, left, written, form, form);
+        if (orderedAsText) throw OrdersAValueWrittenAsText<TOrdered>();
+        return Ordered<TOrdered, TOrdered>(op, left, written, form, form);
     }
 
-    private static TypedSource<bool> Ordered<TOrdered>(Operator op, Expression left, Expression right, HeldForm form, HeldForm partnersForm)
+    private static TypedSource<bool> Ordered<TOrdered, THeld>(Operator op, Expression left, Expression right, HeldForm form, HeldForm partnersForm)
     {
         RefuseAnOrderingInItsOwnForm(partnersForm);
         RefuseAnOrderingInItsOwnForm(form);
         var browserOrdersAsDotNet = Orderable.Contains(typeof(TOrdered)) || Keys.IsDateOrTime<TOrdered>();
         if (!browserOrdersAsDotNet)
             throw new InvalidOperationException("A condition orders values the browser cannot order as .NET does; order numbers, a char, or a date or a time, or order on the server.");
-        return new Computed<bool>(new OpExpression(op, [Keys.Of<TOrdered>(AsANumber<TOrdered>(left, form), form), Keys.Of<TOrdered>(AsANumber<TOrdered>(right, partnersForm), partnersForm)]), form.Computed);
+        var leftAsANumber = AsANumber<TOrdered, THeld>(left, form);
+        var rightAsANumber = AsANumber<TOrdered, THeld>(right, partnersForm);
+        var aDecimalWrittenAsText = ComparedTypes.IsDecimal(typeof(TOrdered)) && (WritesItsNumberAsText<TOrdered>(form) || WritesItsNumberAsText<TOrdered>(partnersForm));
+        if (aDecimalWrittenAsText) throw OrdersAValueWrittenAsText<TOrdered>();
+        return new Computed<bool>(new OpExpression(op, [Keys.Of<TOrdered>(leftAsANumber, form), Keys.Of<TOrdered>(rightAsANumber, partnersForm)]), form.Computed);
     }
 
-    private static Expression AsANumber<TOrdered>(Expression held, HeldForm form)
-        => ComparedTypes.IsNumber(typeof(TOrdered)) && form.Beside(default(TOrdered)).Value.ValueKind == JsonValueKind.String ? form.IntoLive<TOrdered>(held, OrdersAValueWrittenOtherwise) : held;
+    private static InvalidOperationException OrdersAValueWrittenAsText<TOrdered>()
+    {
+        var cure = ComparedTypes.IsBinaryFraction(typeof(TOrdered)) ? "order it on the server." : "compare it with Eq or NotEq, or order on the server.";
+        return new("A condition orders a value the app's JSON writes as text, which does not order as the value does in .NET; " + cure);
+    }
+
+    private static bool WritesItsNumberAsText<TOrdered>(HeldForm form) => ComparedTypes.IsNumber(typeof(TOrdered)) && form.Beside(default(TOrdered)).Value.ValueKind == JsonValueKind.String;
+
+    private static Expression AsANumber<TOrdered, THeld>(Expression held, HeldForm form)
+        => WritesItsNumberAsText<TOrdered>(form) ? form.IntoLive<THeld>(held, OrdersAValueWrittenOtherwise) : held;
 
     private static TypedSource<bool> Joined(Operator op, TypedSource<bool> left, TypedSource<bool> right)
         => new Computed<bool>(new OpExpression(op, [left.Expression, right.Expression]), left.Form.Computed);

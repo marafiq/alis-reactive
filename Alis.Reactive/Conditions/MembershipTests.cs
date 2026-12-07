@@ -97,7 +97,8 @@ public static class MembershipTests
         if (!source.Form.WritesAsAScalar<TValue>()) throw Comparisons.ComparesObjects();
         var listsForm = Sources.FormOf(values);
         var byValue = IsADecimalWrittenAsText<TValue>(source.Form) || IsADecimalWrittenAsText<TValue>(listsForm);
-        var inTheLiveForm = !byValue && source.Form.MeetsInTheLiveForm(listsForm) && !Keys.IsDateOrTime<TValue>();
+        var aNumberWrittenAsText = IsANumberWrittenAsText<TValue>(source.Form) || IsANumberWrittenAsText<TValue>(listsForm);
+        var inTheLiveForm = !byValue && (aNumberWrittenAsText || source.Form.MeetsInTheLiveForm(listsForm)) && !Keys.IsDateOrTime<TValue>();
         var held = inTheLiveForm ? source.Form.IntoLive<TValue>(source.Expression, Comparisons.ComparesAValueWrittenOtherwise) : source.Expression;
         var item = inTheLiveForm ? listsForm.IntoLive<TValue>(new RefExpression(Item), Comparisons.ComparesAValueWrittenOtherwise) : new RefExpression(Item);
         var value = Keys.Of<TValue>(held, source.Form);
@@ -108,6 +109,8 @@ public static class MembershipTests
     }
 
     private static bool IsADecimalWrittenAsText<TValue>(HeldForm form) => ComparedTypes.IsDecimal(typeof(TValue)) && form.WritesItsNumberAsText(typeof(TValue));
+
+    private static bool IsANumberWrittenAsText<TValue>(HeldForm form) => ComparedTypes.IsNumber(typeof(TValue)) && form.WritesItsNumberAsText(typeof(TValue));
 
     private static TypedSource<bool> AnyKeyEqual<TValue>(TypedSource<TValue> source, TValue[] values)
         => values.Length == 0 ? source.NotEq(source) : values.Select(source.Eq).Aggregate(Comparisons.Or);

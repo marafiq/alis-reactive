@@ -74,10 +74,10 @@ internal sealed class ItemLambda
         => new($"'{named}' is written by {written.WhatWritesItsOwnForm}, unlike {form.BaseFormName}, so the browser does not hold the value .NET computes with; take it whole in a Select, or compute on the server.");
 
     internal static (FnExpression Function, HeldForm Form) Selecting(LambdaExpression field, HeldForm form, bool fieldHoldsNull)
-        => Outermost(field, form).Fn(field, body => fieldHoldsNull ? body : new OpExpression(Operator.NonNull, [body]), takenAsHeld: _ => true);
+        => Outermost(field, form).Fn(field, body => fieldHoldsNull ? body : new OpExpression(Operator.NonNull, [body]), takenAsHeld: _ => true, Termed);
 
     internal static FnExpression Totalling(LambdaExpression term, HeldForm form)
-        => Outermost(term, form).Fn(term, body => body, takenAsHeld: member => !member.HasItsOwnConverter && ComparedTypes.IsDecimal(member.Contract.Type)).Function;
+        => Outermost(term, form).Fn(term, body => body, takenAsHeld: member => !member.HasItsOwnConverter && ComparedTypes.IsDecimal(member.Contract.Type), InItsNumber).Function;
 
     internal static FnExpression EveryItem() => new([Item + "1"], new LitExpression(JsonSerializer.SerializeToElement(true)));
 
@@ -90,7 +90,7 @@ internal sealed class ItemLambda
 
     internal FnExpression EveryInnerItem() => new([NextItem], new LitExpression(JsonSerializer.SerializeToElement(true)));
 
-    internal HeldForm FormOf(LinqExpression read) => ReadsItsOwnForm(read, out var own) ? _form.WrittenBy(own.Written, own.Named) : _form.Base;
+    internal HeldForm FormOf(LinqExpression read) => ReadsItsOwnForm(read, out var own) ? _form.WrittenBy(own.Written, own.Named) : FormOfItsValue(read);
 
     internal static void RequireMembersTheBrowserOrders(LambdaExpression ordering, HeldForm form)
     {
@@ -118,17 +118,52 @@ internal sealed class ItemLambda
 
     private string NextItem => Item + NextDepth;
 
-    private FnExpression Fn(LambdaExpression lambda, Func<PlanExpression, PlanExpression> shaped) => Fn(lambda, shaped, takenAsHeld: _ => false).Function;
+    private FnExpression Fn(LambdaExpression lambda, Func<PlanExpression, PlanExpression> shaped) => Fn(lambda, shaped, takenAsHeld: _ => false, Termed).Function;
 
-    private (FnExpression Function, HeldForm Form) Fn(LambdaExpression lambda, Func<PlanExpression, PlanExpression> shaped, Func<WrittenMember, bool> takenAsHeld)
+    private (FnExpression Function, HeldForm Form) Fn(LambdaExpression lambda, Func<PlanExpression, PlanExpression> shaped, Func<WrittenMember, bool> takenAsHeld,
+        Func<ItemLambda, LinqExpression, PlanExpression> termOf)
     {
         var name = NextItem;
         var items = new Dictionary<ParameterExpression, string>(_items) { [lambda.Parameters[0]] = name };
         var body = Binding(items);
         if (body.ReadsItsOwnForm(lambda.Body, out var read) && takenAsHeld(read.Written))
             return (new FnExpression([name], shaped(read.Value)), _form.WrittenBy(read.Written, read.Named));
-        return (new FnExpression([name], shaped(body.Term(lambda.Body))), _form.Computed);
+        return (new FnExpression([name], shaped(termOf(body, lambda.Body))), body.FormOfItsValue(lambda.Body));
     }
+
+    private static PlanExpression Termed(ItemLambda body, LinqExpression node) => body.Term(node);
+
+    private static PlanExpression InItsNumber(ItemLambda body, LinqExpression node) => body.NumberOf(node);
+
+    private HeldForm FormOfItsValue(LinqExpression node) => Computes(node) ? _form.Computed : _form.Base;
+
+    private bool Computes(LinqExpression node) => node switch
+    {
+        BinaryExpression { NodeType: ExpressionType.AndAlso or ExpressionType.OrElse } => true,
+        BinaryExpression comparison when Comparisons.ContainsKey(comparison.NodeType) => true,
+        UnaryExpression { NodeType: ExpressionType.Not } negation when negation.Type == typeof(bool) => true,
+        _ => ComputesWhatItReads(Unconverted(node)),
+    };
+
+    private bool ComputesWhatItReads(LinqExpression read) => read switch
+    {
+        _ when !ReadsAnItem(read) => false,
+        _ when TranslatedMembers.TakesANullablesValue(read, out var nullable) => Computes(nullable),
+        _ when TranslatedMembers.Computes(read) => true,
+        UnaryExpression { NodeType: ExpressionType.ArrayLength } => true,
+        UnaryExpression { NodeType: ExpressionType.Convert or ExpressionType.ConvertChecked } valueOf => Computes(valueOf.Operand),
+        BinaryExpression { NodeType: ExpressionType.Coalesce } coalesce => Computes(coalesce.Left) && Computes(coalesce.Right),
+        ConditionalExpression choice => Computes(choice.IfTrue) && Computes(choice.IfFalse),
+        _ => false,
+    };
+
+    private PlanExpression NumberOf(LinqExpression node)
+    {
+        var heldAsItsNumber = ComparedTypes.IsNumber(node.Type) && !ComparedTypes.IsDecimal(node.Type) && !Computes(node);
+        return heldAsItsNumber ? _form.Base.AsItsNumber(node.Type, Term(node)) : Term(node);
+    }
+
+    private bool HoldsADecimalAsText(LinqExpression node) => ComparedTypes.IsDecimal(node.Type) && !Computes(node) && _form.Base.WritesItsNumberAsText(node.Type);
 
     private FnExpression Sort(LambdaExpression key, Operator comparison, bool descending)
     {
@@ -253,10 +288,10 @@ internal sealed class ItemLambda
             RefuseADateTheAppsConverterWrites(comparison, left.Type);
             RefuseADateTheAppsConverterWrites(comparison, right.Type);
             RequireComparableMembers(comparison, left.Type, right.Type, orders);
-            if (orders) return new OpExpression(op, [Keys.Of(left.Type, _form.Base.AsItsNumber(left.Type, Read(left)), _form), Keys.Of(right.Type, _form.Base.AsItsNumber(right.Type, Read(right)), _form)]);
-            PlanExpression[] members = [Keys.Of(left.Type, Read(left), _form), Keys.Of(right.Type, Read(right), _form)];
-            var decimalsWrittenAsText = ComparedTypes.IsDecimal(left.Type) && _form.Base.WritesItsNumberAsText(left.Type);
-            return decimalsWrittenAsText ? EqualByValue(op, members) : new OpExpression(op, members);
+            var aMemberHoldsADecimalAsText = HoldsADecimalAsText(left) || HoldsADecimalAsText(right);
+            if (orders && aMemberHoldsADecimalAsText) throw ViewValues.OrdersAValueWrittenAsText(TermOf(comparison), typeof(decimal));
+            if (aMemberHoldsADecimalAsText) return EqualByValue(op, [Keys.Of(left.Type, Read(left), _form), Keys.Of(right.Type, Read(right), _form)]);
+            return new OpExpression(op, [Keys.Of(left.Type, NumberOf(left), _form), Keys.Of(right.Type, NumberOf(right), _form)]);
         }
 
         var member = leftReadsAnItem ? left : right;
@@ -264,7 +299,8 @@ internal sealed class ItemLambda
         if (ReadsItsOwnForm(member, out var inItsOwnForm)) return ComparedInItsOwnForm(comparison, op, orders, inItsOwnForm, held, leftReadsAnItem);
         RefuseADateTheAppsConverterWrites(comparison, member.Type);
         var writtenAs = ViewValues.WrittenAs(member, held);
-        var written = TranslatedMembers.ReadsADayOfTheWeek(member) ? DayNumber(ViewValues.Of(held)) : _form.Base.Beside(ViewValues.Held(ViewValues.Of(held), held.Type, writtenAs, _form.Base.DataOptions), writtenAs);
+        var membersForm = FormOfItsValue(member);
+        var written = TranslatedMembers.ReadsADayOfTheWeek(member) ? DayNumber(ViewValues.Of(held)) : membersForm.Beside(ViewValues.Held(ViewValues.Of(held), held.Type, writtenAs, membersForm.DataOptions), writtenAs);
         RequireComparableValue(comparison, written.Value, member.Type, orders);
         RequireAValueThatEqualsAsItsNumber(comparison, written.Value, member.Type);
         var memberRead = Keys.Of(member.Type, Read(member), _form);

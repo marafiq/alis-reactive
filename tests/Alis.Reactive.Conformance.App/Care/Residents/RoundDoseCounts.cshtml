@@ -20,6 +20,8 @@
     <dd id="above-priority-count"></dd>
     <dt>Doses by a route before L</dt>
     <dd id="early-route-count"></dd>
+    <dt>Statuses due</dt>
+    <dd id="due-status-count"></dd>
 </dl>
 @{
     Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Get(RoundDoseCountEndpoints.Doses)
@@ -30,6 +32,7 @@
             pipeline.Element("as-planned-count").Text.Set(doses.Body.Count(d => d.Status == d.Planned));
             pipeline.Element("above-priority-count").Text.Set(doses.Body.Count(d => d.Milligrams > d.Priority));
             pipeline.Element("early-route-count").Text.Set(doses.Body.Count(d => d.Route < 'L'));
+            pipeline.Element("due-status-count").Text.Set(doses.Body.Select(d => d.Status).Count(status => status == CountedDoseStatus.Due));
         })));
 }
 @Html.RenderPlan(plan)

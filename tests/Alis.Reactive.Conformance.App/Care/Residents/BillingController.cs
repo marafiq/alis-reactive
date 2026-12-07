@@ -12,16 +12,22 @@ public sealed class BillingController : Controller
     [HttpGet(CarePages.BillingWithUnitsWithinAnInt)]
     public IActionResult WithUnitsWithinAnInt() => View("/Care/Residents/Billing.cshtml", new Billing("April", BillingEndpoints.FiguresWithinAnInt));
 
+    [HttpGet(CarePages.BillingWithRefundsPastADecimal)]
+    public IActionResult WithRefundsPastADecimal() => View("/Care/Residents/Billing.cshtml", new Billing("May", BillingEndpoints.FiguresWithRefundsPastADecimal));
+
     [HttpGet(BillingEndpoints.FiguresPastAnInt)]
-    public IActionResult FiguresPastAnInt() => Json(TheFigures(2_147_483_000, 1_000, -1_000));
+    public IActionResult FiguresPastAnInt() => Json(TheFigures([], 2_147_483_000, 1_000, -1_000));
 
     [HttpGet(BillingEndpoints.FiguresWithinAnInt)]
-    public IActionResult FiguresWithinAnInt() => Json(TheFigures(2_147_483_000, 600));
+    public IActionResult FiguresWithinAnInt() => Json(TheFigures([], 2_147_483_000, 600));
 
-    private static BillingFigures TheFigures(params int[] units) => new(
+    [HttpGet(BillingEndpoints.FiguresWithRefundsPastADecimal)]
+    public IActionResult FiguresWithRefundsPastADecimal() => Json(TheFigures([decimal.MaxValue, 1m, -1m], 2_147_483_000, 600));
+
+    private static BillingFigures TheFigures(decimal[] refunds, params int[] units) => new(
         [new BillingCharge(0.1m), new BillingCharge(0.2m)],
         [new BillingRate(0.1), new BillingRate(0.2)],
-        [],
+        [.. refunds.Select(amount => new BillingCharge(amount))],
         [.. units.Select(billed => new BillingUnits(billed))]);
 }
 
@@ -42,6 +48,8 @@ public static class BillingEndpoints
     public const string FiguresPastAnInt = Root + "figures/past-an-int";
 
     public const string FiguresWithinAnInt = Root + "figures/within-an-int";
+
+    public const string FiguresWithRefundsPastADecimal = Root + "figures/refunds-past-a-decimal";
 }
 
 public static class Billings

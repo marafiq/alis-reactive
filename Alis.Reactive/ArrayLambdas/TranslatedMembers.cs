@@ -21,6 +21,8 @@ internal static partial class TranslatedMembers
 {
     private static readonly HashSet<MemberKey> SpanConversions = [];
 
+    private static readonly MemberKey NullablesValue = Property((int? value) => value!.Value);
+
     private static readonly Dictionary<MemberKey, Translation> Table = Written();
 
     private static readonly Dictionary<StringComparison, string> ComparisonNames = new()
@@ -52,6 +54,19 @@ internal static partial class TranslatedMembers
     internal static bool ReadsADayOfTheWeek(LinqExpression term) => term is MemberExpression { Expression: not null } part && part.Type == typeof(DayOfWeek) && Table.ContainsKey(Key(part.Member));
 
     internal static bool Translates(MemberExpression member) => Table.ContainsKey(Key(member.Member));
+
+    internal static bool Computes(LinqExpression term) => term switch
+    {
+        MethodCallExpression call => Table.ContainsKey(Key(call.Method)),
+        MemberExpression { Expression: not null } member => Table.ContainsKey(Key(member.Member)),
+        _ => false,
+    };
+
+    internal static bool TakesANullablesValue(LinqExpression term, [NotNullWhen(true)] out LinqExpression? nullable)
+    {
+        nullable = term is MemberExpression { Expression: { } holder } member && Key(member.Member) == NullablesValue ? holder : null;
+        return nullable is not null;
+    }
 
     internal static bool TryTranslating(LinqExpression term, ItemLambda read, [NotNullWhen(true)] out PlanExpression? translated)
     {

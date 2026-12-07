@@ -39,7 +39,7 @@ internal sealed class TemplateParts<TModel>
     {
         _ = hrefProperty ?? throw new ArgumentNullException(nameof(hrefProperty));
         _ = textProperty ?? throw new ArgumentNullException(nameof(textProperty));
-        _parts.Add(context => "<a href=\"" + TemplateReads.Url(context.Path(hrefProperty)) + "\"" + Class(css) + ">" + TemplateReads.Text(context.Path(textProperty)) + "</a>");
+        _parts.Add(context => "<a href=\"" + TemplateReads.Url(context.Path(hrefProperty), TemplateReads.Named(hrefProperty.Body)) + "\"" + Class(css) + ">" + TemplateReads.Text(context.Path(textProperty), TemplateReads.Named(textProperty.Body)) + "</a>");
     }
 
     internal void EventButton<TPayload, TProperty>(string text, AppEvent<TPayload> raises, Expression<Func<TPayload, TProperty>> member, Expression<Func<TModel, TProperty>> from, string css)
@@ -49,7 +49,7 @@ internal sealed class TemplateParts<TModel>
         _ = member ?? throw new ArgumentNullException(nameof(member));
         _ = from ?? throw new ArgumentNullException(nameof(from));
         var classes = Joined("e-btn", css);
-        _parts.Add(context => "<button type=\"button\"" + Class(classes) + " " + context.Raises(raises, member, TemplateReads.Text(context.Path(from))) + ">" + shown + "</button>");
+        _parts.Add(context => "<button type=\"button\"" + Class(classes) + " " + context.Raises(raises, member, TemplateReads.Text(context.Path(from), TemplateReads.Named(from.Body))) + ">" + shown + "</button>");
     }
 
     internal void Div(Action<FusionTemplateBuilder<TModel>> build)
@@ -97,6 +97,6 @@ internal sealed class TemplateParts<TModel>
     private void Reads<TProperty>(Expression<Func<TModel, TProperty>> property, Func<string, string> element)
     {
         _ = property ?? throw new ArgumentNullException(nameof(property));
-        _parts.Add(context => element(TemplateReads.Text(context.Path(property))));
+        _parts.Add(context => element(TemplateReads.Text(context.Path(property), TemplateReads.Named(property.Body))));
     }
 }

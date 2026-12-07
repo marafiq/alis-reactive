@@ -36,6 +36,14 @@ public static partial class CarePages
 
     public const string ResidentWardsAllAssigned = BedBoard + "resident-wards-all-assigned";
 
+    public const string CareLevelBoard = BedBoard + "care-level-board";
+
+    public const string CareLevelBoardNamedInCamelCase = BedBoard + "care-level-board-named-in-camel-case";
+
+    public const string FallReviews = BedBoard + "fall-reviews";
+
+    public const string FallReviewsEachRecorded = BedBoard + "fall-reviews-each-recorded";
+
     public const string ResidentStatuses = BedBoard + "resident-statuses";
 
     public const string ResidentStatusesAllActive = BedBoard + "resident-statuses-all-active";

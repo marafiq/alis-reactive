@@ -68,13 +68,13 @@ public static class TextTests
     /// <returns>A source that is true when the text is that long or longer.</returns>
     public static TypedSource<bool> MinLength(this ITypedSource<string?> text, int length) => length < 0
         ? throw new InvalidOperationException("Condition minimum text length must be zero or greater.")
-        : AtLeast(text, TestedText(text).Beside(length));
+        : AtLeast(text, TestedText(text).Computed.Beside(length));
 
     /// <summary>Tests that the text is at least as many characters long as another source reads, counted as <c>string.Length</c> counts.</summary>
     /// <param name="text">The text the test reads.</param>
     /// <param name="length">The source of the fewest characters the text holds.</param>
     /// <returns>A source that is true when the text is that long or longer.</returns>
-    public static TypedSource<bool> MinLength(this ITypedSource<string?> text, ITypedSource<int> length) => AtLeast(text, Operand(length));
+    public static TypedSource<bool> MinLength(this ITypedSource<string?> text, ITypedSource<int> length) => AtLeast(text, ALength(length));
 
     private static TypedSource<bool> Tested(Operator op, ITypedSource<string?> text, Expression part)
         => new Computed<bool>(new OpExpression(op, [Sources.Of(text), part]), TestedText(text).Computed);
@@ -90,6 +90,13 @@ public static class TextTests
         var form = Sources.FormOf(text);
         form.RefuseAComputation();
         return form;
+    }
+
+    private static Expression ALength(ITypedSource<int> length)
+    {
+        var form = Sources.FormOf(length);
+        form.RefuseAComputation();
+        return form.IntoLive<int>(Sources.Of(length), Comparisons.ComparesAValueWrittenOtherwise);
     }
 
     private static Expression Operand<T>(ITypedSource<T> source)

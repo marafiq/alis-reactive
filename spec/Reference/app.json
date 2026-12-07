@@ -6426,6 +6426,36 @@
       ]
     },
     {
+      "feature": "M22.F1",
+      "for": "M22.X15",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M22.F1",
+      "for": "M22.X17",
+      "index": 0,
+      "screen": "fusion-refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalFusion"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M22.F2",
       "for": "X15.3",
       "index": 0,
@@ -13222,6 +13252,21 @@
       ],
       "parts": [
         "refusalFusion"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M22.F2",
+      "for": "M22.X16",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
       ],
       "harness": [
         "seed"
@@ -21694,6 +21739,82 @@
       "parts": [
         "refusalEndpoint",
         "refusalInputs"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M4.F1",
+      "for": "M4.X11",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "list"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M4.F1",
+      "for": "M4.X12",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "numbersAsText"
+      ],
+      "parts": [
+        "list"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M4.F1",
+      "for": "M4.X13",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "numbersAsText"
+      ],
+      "parts": [
+        "list",
+        "residentsEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M3.F1",
+      "for": "M3.X9",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "numbersAsText"
+      ],
+      "parts": [
+        "residentsEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M3.F1",
+      "for": "M3.X10",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "numbersAsText"
+      ],
+      "parts": [
+        "refusalEndpoint"
       ],
       "harness": [
         "seed"
