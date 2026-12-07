@@ -10,6 +10,7 @@ internal sealed class AppJson
 {
     private static readonly ConditionalWeakTable<JsonSerializerOptions, JsonSerializerOptions> LiveForms = new();
     private static readonly ConditionalWeakTable<JsonSerializerOptions, JsonSerializerOptions> BodyForms = new();
+    private static readonly ConditionalWeakTable<JsonSerializerOptions, JsonSerializerOptions> NameForms = new();
     private readonly Lazy<JsonSerializerOptions> _options;
 
     internal AppJson(Func<JsonSerializerOptions> read)
@@ -23,6 +24,8 @@ internal sealed class AppJson
 
     internal JsonSerializerOptions BodyForm => BodyForms.GetValue(_options.Value, BodyFormOf);
 
+    internal JsonSerializerOptions NameForm => NameForms.GetValue(_options.Value, NameFormOf);
+
     internal bool NamesFlags(Type enumeration) => EnumNames.NamesFlags(enumeration);
 
     private static JsonSerializerOptions LiveFormOf(JsonSerializerOptions app) => new()
@@ -33,6 +36,13 @@ internal sealed class AppJson
         TypeInfoResolver = app.TypeInfoResolver,
         Converters = { new WallTimeConverter() },
     };
+
+    private static JsonSerializerOptions NameFormOf(JsonSerializerOptions app)
+    {
+        var named = LiveFormOf(app);
+        named.Converters.Add(new JsonStringEnumConverter());
+        return named;
+    }
 
     private static JsonSerializerOptions BodyFormOf(JsonSerializerOptions app)
     {

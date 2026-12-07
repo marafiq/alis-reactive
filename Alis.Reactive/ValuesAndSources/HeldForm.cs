@@ -58,6 +58,8 @@ internal sealed class HeldForm
     internal static HeldForm PageText(AppJson json, CultureInfo rendersUnder, Expression read, Expression keyed, LitExpression start)
         => new(json, rendersUnder, json.LiveForm, false, own: null, null, operand => ReferenceEquals(operand, read) ? [keyed, start] : [operand], null);
 
+    internal static HeldForm Named(AppJson json, CultureInfo rendersUnder) => new(json, rendersUnder, json.NameForm, false, own: null, null, KeyedAlone, null);
+
     internal static HeldForm App(AppJson json, CultureInfo rendersUnder) => new(json, rendersUnder, json.App, true, null, null, KeyedAlone, null);
 
     internal HeldForm Carrying(Func<JsonSerializerOptions, JsonSerializerOptions> carried) => new(_json, RendersUnder, carried(_baseOptions), _fromApp, Own, ReadTheAppsConverterWrites, _keyArguments, _read);

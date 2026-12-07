@@ -2281,6 +2281,12 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
 - `X9.50` behavior (D9.15): a JSON body's `Set` member past a list position is sent, and checked, beside the
   container's inputs at that position, and where a `Set` member and an input send one binding name the input's value
   is sent.
+- `X9.51` behavior (D9.13): on net10, whose endpoint binds a JSON body by System.Text.Json, a JSON body's literal for a
+  member its own JSON converter writes is sent as that converter writes it, a decimal as text, and a literal for a
+  member with none as the body's options write it, a number.
+- `X9.52` behavior (D9.10, D9.15): where a container's enum input holds a value its binding leaves out, the input wins
+  over the request's `Set` of its member: a JSON body leaves the member out, and a form body's reply reads nothing back
+  for it; an option the input names is sent and read back.
 
 ## Q10. The request's flow and its response
 
@@ -2480,7 +2486,9 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
   a read of a member the request sent in its JSON body, or of the request whole when that body sends a member, is
   refused where the view renders; the cure is the value read from its source, or the member sent in the path, query
   or form data. A HEAD route reads the status and the headers, and an OPTIONS route reads its
-  `Allow` header (`probe:core-options-reaches-action`).
+  `Allow` header (`probe:core-options-reaches-action`). The request record holds an enum the request sent in its path,
+  query or form data by the C# name it sent (D9.13), whichever of a `Set` and an input that wins over it sent the
+  member, so the record holds one form for an enum, and the reply reads the record under those names.
 - D10.20 A file route saves the body as the browser's download, named by its `Content-Disposition`: the `filename*`
   of RFC 6266, section 4.3, before its `filename`, since MVC 5 writes a non-ASCII name as `filename*` alone
   (`probe:mvc5-file-name-rfc2231`) and net10 writes both, the `filename` with underscores
@@ -2883,6 +2891,32 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
   position, `Request.Read(r => r.Members[1].Name)`.
 - `X10.32` behavior (D10.21): a request that sends a container holds its element busy beside the elements its success
   route writes, and `Busy(elementId)` holds the element it names alone.
+- `X10.33` behavior (D10.18): a GET whose query sends a plugin's list and whose `WhileLoading` adds an item to that
+  list sends the list as the request read it, before its `WhileLoading`; the next request sends the item beside it.
+- `X10.34` behavior (D10.21): a request whose busy target the page lacks when it starts stops at its guard, though its
+  `WhileLoading` draws an element of that id, and the endpoint is sent nothing; a target the page held is held and the
+  request is sent.
+- `X10.35` behavior (D10.18): a route that sets a plugin's property from its JSON body hands the plugin a structured
+  copy: the plugin edits its copy, and the route's later read of the body reads it as the server sent it.
+- `X10.36` behavior (D10.18): a member of an app event's payload that a getter holds is read once when a request
+  sends it.
+- `X10.37` behavior (D10.16, D9.15): a member `Set` with no condition and sent by an input under a part's condition is
+  sent as set where the condition fails, and as the input holds it where the condition holds.
+- `X10.38` refusal (D10.19): a reply's read of a member of a request whose JSON body sends a container's inputs is
+  refused where the view renders with "'{member}' is sent in the request's JSON body, and a reply reads back only a
+  member the request sent in its path, query or form data; read the value from its source, or send the member in the
+  path, query or form data.", and a read of a member that holds one the JSON body sends with "'{member}' holds a
+  member that is sent in the request's JSON body, .."; the same container sent as form data reads its member back.
+- `X10.39` behavior (D10.19): a reply reads back a hidden input a container sent in its form data.
+- `X10.40` behavior (D10.19): a reply's read of an enum member the request sent in its form data equals the value it
+  sent and differs from another, whether a `Set` to a literal sent the member or a container's input that wins over
+  that `Set`.
+- `X10.41` behavior (D10.20): a file route whose `filename*` holds a character outside RFC 8187's value characters, a
+  raw "/", stops the request naming its address, its `Finally` runs, its `Chained` does not and nothing is saved; a
+  `filename*` in that form saves the download under the name it encodes.
+- `X10.42` refusal (D10.19): a reply's read of a file the request sends as a multipart part is refused where the view
+  renders with "'{member}' is a file the request sends in its form data, and a reply reads back no file: the browser's
+  File is not the file the endpoint binds; read what the reply needs from the file's input."
 - `X10.43` behavior (D10.21, D4.8): a request whose page's busy indicator throws as it shows, and throws again as the
   hold is rolled back and it hides, stops before it sends, and the console's one error holds both values thrown.
 
@@ -3228,6 +3262,10 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
 - `X11.27` behavior (D11.11): under `replace`, the same ward bell whose desk's page rings it at once on round 1 and
   then logs "desk" and the round: the log reads "rang 1 finally 1 rang 2 desk 2 ward 2 finally 2 after 2", no later
   step of the page that rang and no page after it run (`Run.tla:NothingRunsAfterAnAbort`).
+- `X11.28` behavior (D11.4): a write to the event's payload after a `Parallel` whose branches await nothing renders and
+  reaches the vendor in its turn; after a `Parallel` one of whose branches sends a request it is refused where the
+  view renders with "A write to the event's payload after an awaited step reaches no vendor: write it before the first
+  request, Confirm or async method."
 - `X11.17` analyzer (D11.10): C#'s own branching (`if`, `?:`, `switch`, `try`, `return`) in any block: ALIS004,
   new:N18.6.
 

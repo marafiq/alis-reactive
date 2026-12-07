@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { attempt, prepare, routeFor } from "./index";
+import { attempt, captureBusy, prepare, routeFor } from "./index";
 
 type Send = Parameters<typeof prepare>[0];
 type Routes = Parameters<typeof attempt>[1];
@@ -27,7 +27,7 @@ const untraced: Parameters<typeof attempt>[4] = {
   end: () => undefined,
 };
 const signal = (): AbortSignal => new AbortController().signal;
-const prepared = (send: Send = get) => prepare(send, { kind: "clock" }, { name: "en-US", collation: "en-US", decimal: ".", group: ",", integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } });
+const prepared = (send: Send = get) => prepare(send, { kind: "clock" }, { name: "en-US", collation: "en-US", decimal: ".", group: ",", integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } }, captureBusy(send.busy));
 const fetches = (response: Response) => {
   const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(response);
   vi.stubGlobal("fetch", fetch);

@@ -1,4 +1,4 @@
-import { attempt, prepare, routeFor, sentParts, type Answer } from "../RequestsAndResponses/index";
+import { attempt, captureBusy, prepare, routeFor, sentParts, type Answer } from "../RequestsAndResponses/index";
 import type { HttpSend, RequestStatement, Statement } from "../Schema/index";
 import { heldOrNull, value, type Read } from "../ValuesAndSources/index";
 import { bind, under, type Context } from "./context";
@@ -23,7 +23,7 @@ type AfterRequest = { readonly kind: "chained"; readonly context: Context } | { 
 
 type RequestState =
   | { readonly kind: "check" }
-  | { readonly kind: "loading" | "guard"; readonly send: HttpSend }
+  | { readonly kind: "loading" | "guard"; readonly send: HttpSend; readonly busy: ReturnType<typeof captureBusy> }
   | { readonly kind: "attempt"; readonly request: ReturnType<typeof prepare> }
   | { readonly kind: "route"; readonly request: ReturnType<typeof prepare>; readonly answer: Answer }
   | { readonly kind: "finally"; readonly after: AfterRequest }
@@ -116,13 +116,13 @@ export class RequestFrame {
       case "check": {
         const send = sentParts(heldOrNull(evaluate(this.#statement.send, this.#context)) as HttpSend);
         this.#context = bind(this.#context, this.#statement.argument, value(send));
-        this.#state = { kind: "loading", send };
+        this.#state = { kind: "loading", send, busy: captureBusy(send.busy) };
         return { kind: "opens", frame: BlockFrame.of(this.#statement.check, this.#context) };
       }
       case "loading": {
         const layer = this.#statement.layers[this.#loaded];
         if (layer === undefined) {
-          this.#state = { kind: "guard", send: state.send };
+          this.#state = { kind: "guard", send: state.send, busy: state.busy };
           return completed;
         }
         return {
@@ -133,7 +133,7 @@ export class RequestFrame {
         };
       }
       case "guard": {
-        const request = prepare(state.send, this.#context.plan.timeZone, this.#context.plan.culture);
+        const request = prepare(state.send, this.#context.plan.timeZone, this.#context.plan.culture, state.busy);
         this.#release = request.releaseBusy;
         this.#state = { kind: "attempt", request };
         return completed;

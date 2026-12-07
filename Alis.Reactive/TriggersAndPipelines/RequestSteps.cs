@@ -21,7 +21,9 @@ public static class RequestSteps
     {
         var writer = pipeline.Writer;
         var entered = writer.PathAwaited;
-        writer.Write(new AllStatement([.. branches.Select(branch => writer.Branch(entered, () => branch(new Pipeline<TModel>(writer))).Block)]));
+        var written = branches.Select(branch => writer.Branch(entered, () => branch(new Pipeline<TModel>(writer)))).ToArray();
+        writer.Write(new AllStatement([.. written.Select(branch => branch.Block)]));
+        if (written.Any(branch => branch.Awaited)) writer.BranchAwaited();
     }
 
     /// <summary>Checks a container's inputs, as it sends them, by the validator registered for its model, with no request.</summary>

@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.IO;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 using Alis.Reactive.PathsAndWire;
@@ -22,7 +23,7 @@ internal static partial class EnumEndpoints
         _ => false,
     };
 
-    internal static partial JsonElement Literal<TValue>(TValue value, AppJson json)
+    internal static partial JsonElement Literal<TValue>(TValue value, AppJson json, LambdaExpression member)
     {
         var written = JsonSerializer.SerializeToElement(value, json.BodyForm);
         using var named = new MemoryStream();

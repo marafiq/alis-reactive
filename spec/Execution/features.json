@@ -338,6 +338,10 @@
         {
           "id": "X11.25",
           "rung": "behavior"
+        },
+        {
+          "id": "X11.28",
+          "rung": "behavior"
         }
       ],
       "promises": [
@@ -584,6 +588,15 @@
           "opposite": "Without Close tab, the release writes flushed into the flush line and hides record-busy.",
           "defect": "A disposed run waits again, so the flush line reads flushed after the release; or the busy target is held until the defaults' Finally ends, so record-busy stays shown after the tab closes.",
           "observes": "Lanes.tla:Dispose"
+        },
+        {
+          "for": "X11.28",
+          "page": "The resident record's care panel, a ConformanceComponent whose Raised handler runs Parallel(pipeline => the element north-note's Show(), pipeline => south-note's Show()) and then writes Kappa into the payload's WriteOnlyText; on it the link Write after a request opens the same page whose second branch sends GET /wards.",
+          "gesture": "Click the panel's Raise unflagged, then click Write after a request.",
+          "outcome": "The panel shows Payload text: Kappa, and the second page is refused where the view renders with \"A write to the event's payload after an awaited step reaches no vendor: write it before the first request, Confirm or async method.\"",
+          "opposite": "The second page, whose branch sends a request, is refused.",
+          "defect": "Every Parallel counted as an await, so the first page is refused though its branches complete in the vendor's turn.",
+          "observes": "Run.tla:Fire"
         }
       ],
       "verdicts": []

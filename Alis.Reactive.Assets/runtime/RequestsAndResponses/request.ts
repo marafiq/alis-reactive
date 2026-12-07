@@ -1,11 +1,11 @@
 import {
   assertNever, type CapturedContainerCapture, type Culture, type HttpSend, type InputSent, type MultipartPart, type PathPart, type PathStep, type SentBody,
-  type SentEnum, type SentField, type SentHeader, type SentInput, type SentInputs, type TimeZone, type WhenNothing, type WireForm, type ItemWhenNothing as SentItemWhenNothing,
+  type SentEnum, type SentField, type SentHeader, type SentInput, type SentInputs, type TimeZone, type ValueRead, type WhenNothing, type WireForm, type ItemWhenNothing as SentItemWhenNothing,
 } from "../Schema/index";
 import type { ContainerBody } from "../InputsAndIds/index";
 import { plugin } from "../Plugins/index";
 import { Stop } from "../ValuesAndSources/index";
-import { captureBusy, type CapturedBusy } from "./busy";
+import type { CapturedBusy } from "./busy";
 import { enumJson, fieldTexts, formDataPlace, held, invariantPlace, scalarText, type TextPlace } from "./wire";
 
 export interface PreparedRequest {
@@ -21,7 +21,7 @@ export interface PreparedRequest {
   readonly releaseBusy: () => void;
 }
 
-export function prepare(send: HttpSend, zone: TimeZone, culture: Culture, busy: CapturedBusy = captureBusy(send.busy), findPlugin: typeof plugin = plugin): PreparedRequest {
+export function prepare(send: HttpSend, zone: TimeZone, culture: Culture, busy: CapturedBusy, findPlugin: typeof plugin = plugin): PreparedRequest {
   const contracts = new Map<HttpSend["contracts"][number], unknown>();
   for (const contract of send.contracts) contracts.set(contract, findPlugin(contract, ""));
   const request = {};
@@ -47,27 +47,70 @@ export function prepare(send: HttpSend, zone: TimeZone, culture: Culture, busy: 
 export function sentParts(send: HttpSend): HttpSend {
   return {
     ...send,
-    query: { ...send.query, fields: send.query.fields.filter(field => field.when) },
+    url: { ...send.url, parts: send.url.parts.map(readPart) },
+    query: { ...send.query, fields: send.query.fields.filter(field => field.when).map(readField) },
     body: sentBody(send.body),
-    headers: send.headers.filter(header => header.when),
+    headers: send.headers.filter(header => header.when).map(header => ({ ...header, value: readOnce(header.value) })),
   };
 }
 
 function sentBody(body: SentBody): SentBody {
   switch (body.kind) {
     case "none":
+      return body;
     case "text":
     case "file":
-      return body;
+      return { ...body, value: readOnce(body.value) };
     case "json":
-      return { ...body, value: body.guarded.reduce<unknown>((value, member) => (member.when ? value : without(value, member.path)), body.value) };
+      return { ...body, value: copied(body.guarded.reduce<unknown>((value, member) => (member.when ? value : without(value, member.path)), body.value)) };
     case "urlEncoded":
-      return { ...body, fields: body.fields.filter(field => field.when) };
+      return { ...body, fields: body.fields.filter(field => field.when).map(readField) };
     case "multipart":
-      return { ...body, parts: body.parts.filter(partSent) };
+      return { ...body, parts: body.parts.filter(partSent).map(readMultipart) };
     default:
       return assertNever(body);
   }
+}
+
+function readPart(part: PathPart): PathPart {
+  switch (part.kind) {
+    case "text":
+      return part;
+    case "member":
+      return { ...part, value: readOnce(part.value) };
+    default:
+      return assertNever(part);
+  }
+}
+
+function readField(field: SentField): SentField {
+  return { ...field, value: readOnce(field.value) };
+}
+
+function readMultipart(part: MultipartPart): MultipartPart {
+  switch (part.kind) {
+    case "field":
+      return { ...part, field: readField(part.field) };
+    case "file":
+      return { ...part, value: readOnce(part.value) };
+    default:
+      return assertNever(part);
+  }
+}
+
+function readOnce(read: ValueRead): ValueRead {
+  switch (read.kind) {
+    case "nothing":
+      return read;
+    case "held":
+      return { kind: "held", value: copied(read.value) };
+    default:
+      return assertNever(read);
+  }
+}
+
+function copied(value: unknown): unknown {
+  return typeof value === "object" && value !== null ? structuredClone(value) : value;
 }
 
 function partSent(part: MultipartPart): boolean {
@@ -128,7 +171,7 @@ function bodyOf(body: SentBody, headers: Headers, writing: FormWriting): BodyIni
     }
     case "urlEncoded": {
       const form = new URLSearchParams();
-      appendHidden(form, body.inputs, body.fields.map(field => field.name));
+      appendHidden(form, body.inputs, body.fields.map(field => field.name), writing.request);
       appendFields(form, body.fields, writing.zone, writing.place, writing.request);
       appendInputs(form, body.inputs, writing.zone, writing.place, writing.request);
       if (writing.token !== undefined) form.set(writing.token.name, writing.token.value);
@@ -136,7 +179,7 @@ function bodyOf(body: SentBody, headers: Headers, writing: FormWriting): BodyIni
     }
     case "multipart": {
       const form = new FormData();
-      appendHidden(form, body.inputs, body.parts.map(partName));
+      appendHidden(form, body.inputs, body.parts.map(partName), writing.request);
       for (const part of body.parts) appendPart(form, part, writing);
       appendInputs(form, body.inputs, writing.zone, writing.place, writing.request);
       if (writing.token !== undefined) form.set(writing.token.name, writing.token.value);
@@ -161,7 +204,7 @@ function appendFields(form: URLSearchParams | FormData, fields: readonly SentFie
   for (const field of fields) {
     const texts = fieldTexts(field, zone, place);
     for (const text of texts) form.append(field.name, text);
-    if (texts.length > 0) write(request, field.path, snapshot(held(field.value)));
+    if (texts.length > 0) write(request, field.path, recorded(held(field.value), field.form, field.name, zone));
   }
 }
 
@@ -171,10 +214,14 @@ function appendInputs(form: URLSearchParams | FormData, inputs: SentInputs, zone
   for (const input of container.inputs) setInput(form, input, containerBody(container).members, zone, place, request);
 }
 
-function appendHidden(form: URLSearchParams | FormData, inputs: SentInputs, sentNames: readonly string[]): void {
+function appendHidden(form: URLSearchParams | FormData, inputs: SentInputs, sentNames: readonly string[], request: object): void {
   const container = inputs.container;
   if (container.kind !== "captured") return;
-  for (const hidden of containerBody(container).hidden) if (!sentNames.includes(hidden.name)) form.append(hidden.name, hidden.value);
+  for (const hidden of containerBody(container).hidden) {
+    if (sentNames.includes(hidden.name)) continue;
+    form.append(hidden.name, hidden.value);
+    write(request, namedSteps(hidden.name), hidden.value);
+  }
 }
 
 function partName(part: MultipartPart): string {
@@ -195,7 +242,10 @@ function containerBody(container: CapturedContainerCapture): ContainerBody {
 function setInput(form: URLSearchParams | FormData, input: SentInput, members: unknown, zone: TimeZone, place: TextPlace, request: object): void {
   const path = input.path;
   form.delete(input.name);
-  if (!holds(members, path)) return;
+  if (!holds(members, path)) {
+    leaveOut(request, recordPath(input));
+    return;
+  }
   const value = readAt(members, path);
   const sent = input.sent;
   switch (sent.kind) {
@@ -206,7 +256,7 @@ function setInput(form: URLSearchParams | FormData, input: SentInput, members: u
     case "enum": {
       const field: SentField = { name: input.name, path: [], value: { kind: "held", value }, form: sent.form, whenNothing: sent.whenNothing, when: true };
       for (const text of fieldTexts(field, zone, place)) form.append(input.name, text);
-      write(request, recordPath(input), snapshot(value));
+      write(request, recordPath(input), recorded(value, sent.form, input.name, zone));
       return;
     }
     default:
@@ -221,15 +271,16 @@ function recordPath(input: SentInput): readonly PathStep[] {
   });
 }
 
-function namedSteps(name: string): readonly string[] {
-  const steps: string[] = [];
+function namedSteps(name: string): readonly PathStep[] {
+  const steps: PathStep[] = [];
   let at = 0;
   while (at < name.length) {
     const position = name.charAt(at) === "[";
     if (position || steps.length > 0) at += 1;
     const start = at;
     while (at < name.length && !endsStep(name.charAt(at), position)) at += 1;
-    steps.push(name.slice(start, at));
+    const text = name.slice(start, at);
+    steps.push(position && /^\d+$/u.test(text) ? Number(text) : text);
     if (position) at += 1;
   }
   return steps;
@@ -256,9 +307,9 @@ function withContainer(value: unknown, inputs: SentInputs, zone: TimeZone): unkn
   const merged = typeof value === "object" && value !== null ? structuredClone(value) : {};
   for (const input of container.inputs) {
     const path = input.path;
-    if (!holds(members, path)) continue;
-    const member = jsonMember(readAt(members, path), input.sent, input.name, zone);
-    if (member !== undefined) write(merged, path, member);
+    const member = holds(members, path) ? jsonMember(readAt(members, path), input.sent, input.name, zone) : undefined;
+    if (member === undefined) leaveOut(merged, path);
+    else write(merged, path, member);
   }
   return merged;
 }
@@ -424,7 +475,7 @@ function pathText(part: PathPart, zone: TimeZone, request: object): string {
       if (text === "" || text.includes("/") || text === "." || text === "..") {
         throw new Stop("The request's path member '" + part.name + "' must hold nonempty text with no '/' and be neither '.' nor '..'.");
       }
-      write(request, [part.name], snapshot(value));
+      write(request, [part.name], recorded(value, part.form, part.name, zone));
       try {
         return encodeURIComponent(text).replace(/[!'()*]/gu, character => "%" + character.charCodeAt(0).toString(16).toUpperCase());
       } catch {
@@ -449,10 +500,37 @@ function appendHeader(headers: Headers, header: SentHeader, zone: TimeZone): voi
   headers.append(header.name, text);
 }
 
+function recorded(value: unknown, form: WireForm, name: string, zone: TimeZone): unknown {
+  if (value === undefined || value === null) return null;
+  switch (form.kind) {
+    case "enum":
+    case "flags":
+      return scalarText(value, form, name, zone, invariantPlace);
+    case "list":
+      return Array.isArray(value) ? Array.from(value as readonly unknown[], item => recorded(item, form.item, name, zone)) : snapshot(value);
+    case "text":
+    case "number":
+    case "boolean":
+    case "written":
+    case "date":
+    case "instant":
+      return snapshot(value);
+    default:
+      return assertNever(form);
+  }
+}
+
 function snapshot(value: unknown): unknown {
   if (value === undefined || value === null) return null;
   if (Array.isArray(value)) return Array.from(value as readonly unknown[], snapshot);
   return structuredClone(value);
+}
+
+function leaveOut(holder: object, path: readonly PathStep[]): void {
+  const last = path.at(-1);
+  if (typeof last !== "string") return;
+  const parent = readAt(holder, path.slice(0, -1));
+  if (typeof parent === "object" && parent !== null && !Array.isArray(parent)) Reflect.deleteProperty(parent, last);
 }
 
 function write(holder: object, path: readonly PathStep[], value: unknown): void {

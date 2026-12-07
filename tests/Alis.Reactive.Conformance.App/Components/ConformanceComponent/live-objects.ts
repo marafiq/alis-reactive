@@ -1,11 +1,33 @@
 import { ComponentView } from "../component-view";
-import type { ItemStart, OuterStart } from "./start-options";
+import type { DetailStart, ItemStart, OuterStart, RecordStart } from "./start-options";
 export type RequestValue = (endpoint: string) => Promise<unknown>;
 export async function textAnswer(request: RequestValue, endpoint: string): Promise<string> {
     const value = await request(endpoint);
     if (typeof value !== "string")
         throw new Error("The endpoint did not answer text: " + endpoint);
     return value;
+}
+export class HeldRecord implements RecordStart {
+    name: string | null;
+    code?: string | null;
+    count: number;
+    day?: string;
+    detail: DetailStart | null;
+    stage?: number;
+    wing?: string;
+    constructor(start: RecordStart) {
+        this.name = start.name;
+        this.count = start.count;
+        this.detail = start.detail;
+        if (start.code !== undefined)
+            this.code = start.code;
+        if (start.day !== undefined)
+            this.day = start.day;
+        if (start.stage !== undefined)
+            this.stage = start.stage;
+        if (start.wing !== undefined)
+            this.wing = start.wing;
+    }
 }
 export class Item {
     private readonly request: RequestValue;

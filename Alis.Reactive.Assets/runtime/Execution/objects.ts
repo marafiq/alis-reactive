@@ -1,4 +1,6 @@
-import { assertNever, type ElementLocator, type Listening, type Locator, type Vendor } from "../Schema/index";
+import { providedByTheRuntime } from "../Plugins/index";
+import { assertNever, type ElementLocator, type Expression, type Listening, type Locator, type Vendor } from "../Schema/index";
+import { formPlugin } from "../Validation/index";
 import { Absent, Stop } from "../ValuesAndSources/index";
 import { isAnObject, type Context } from "./context";
 import { applied } from "./expressions";
@@ -24,6 +26,19 @@ export function located(context: Context, id: string, elementFor: ElementFor): L
     default:
       return assertNever(locator);
   }
+}
+
+export function handed(target: Expression, held: unknown, context: Context): unknown {
+  if (target.kind === "obj") {
+    const locator = locatorOf(context, target.id);
+    if (locator.kind === "plugin" && (locator.name === formPlugin || providedByTheRuntime(locator.name))) return held;
+  }
+  return Array.isArray(held) || (typeof held === "object" && held !== null && isPlainData(held)) ? structuredClone(held) : held;
+}
+
+function isPlainData(held: object): boolean {
+  const prototype: unknown = Object.getPrototypeOf(held);
+  return prototype === Object.prototype || prototype === null;
 }
 
 export function locatorOf(context: Context, id: string): Locator {

@@ -16,7 +16,7 @@ const send = (busy: Send["busy"], contracts: Send["contracts"] = ["busy"]): Send
 });
 const target = (id: string): Target & { readonly attributes: Map<string, string> } => {
   const attributes = new Map<string, string>();
-  return { id, attributes, setAttribute: (name, value) => { attributes.set(name, value); }, removeAttribute: name => { attributes.delete(name); } };
+  return { id, attributes, isConnected: true, setAttribute: (name, value) => { attributes.set(name, value); }, removeAttribute: name => { attributes.delete(name); } };
 };
 const indicator = () => ({ show: vi.fn<(...targets: string[]) => void>(), hide: vi.fn<(...targets: string[]) => void>() });
 const none = { kind: "none" } as const;
@@ -32,7 +32,7 @@ describe("when Guard looks up the request's contracts, D10.21 uses the plugin bo
   ] as const)("MissingContractStopsBeforeSend: no script provides %s", (contract, reason) => {
     const fetch = vi.fn<typeof globalThis.fetch>();
     vi.stubGlobal("fetch", fetch);
-    expect(() => prepare(send(none, [contract]), { kind: "clock" }, culture)).toThrow(reason);
+    expect(() => prepare(send(none, [contract]), { kind: "clock" }, culture, captureBusy(none))).toThrow(reason);
     expect(fetch.mock.calls).toStrictEqual([]);
   });
 
@@ -138,6 +138,14 @@ describe("when a request holds busy targets, Composition.tla counts every pipeli
     const captured = captureBusy(request.busy, find);
     expect(() => prepareWith(request, captured, busy)).toThrow("The request's busy target 'late-panel' is missing.");
     expect([find.mock.calls, busy.show.mock.calls]).toStrictEqual([[["late-panel"]], []]);
+  });
+
+  test("LeftBeforeGuardStops: an element captured at Check that leaves the page while loading is a missing target", () => {
+    const tray = { ...target("filing-tray"), isConnected: false };
+    const busy = indicator();
+    const request = send({ kind: "targets", values: [{ kind: "element", id: "filing-tray" }] });
+    expect(() => prepareWith(request, captureBusy(request.busy, () => tray), busy)).toThrow("The request's busy target 'filing-tray' is missing.");
+    expect([busy.show.mock.calls, [...tray.attributes]]).toStrictEqual([[], []]);
   });
 
   test("HeldElementLeavesWithItsSlot: release uses the captured element and still calls hide", () => {

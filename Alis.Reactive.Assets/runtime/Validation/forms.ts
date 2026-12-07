@@ -36,7 +36,7 @@ export interface Places {
   notice(): unknown;
 }
 
-const formPlugin = "alis.form";
+export const formPlugin = "alis.form";
 const noticeKind = "error";
 const notAProblem = "The body ShowValidationErrors shows is no validation problem, {\"errors\": {\"<binding name>\": [\"message\"]}}.";
 

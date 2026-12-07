@@ -3,7 +3,7 @@ import { assertNever, type CallExpression, type Expression, type FnExpression } 
 import { called, converted, got, heldOrNull, value, type Read, type Returns } from "../ValuesAndSources/index";
 import type { Context } from "./context";
 import { read } from "./data";
-import { elementById, located } from "./objects";
+import { elementById, handed, located } from "./objects";
 
 export function evaluate(expression: Expression, context: Context): Read {
   switch (expression.kind) {
@@ -59,5 +59,5 @@ export function awaited(expression: Expression, context: Context): Read {
 }
 
 function call(expression: CallExpression, context: Context, returns: Returns): Read {
-  return called(evaluate(expression.target, context), expression.path, expression.members, () => expression.args.map((arg) => heldOrNull(evaluate(arg, context))), returns);
+  return called(evaluate(expression.target, context), expression.path, expression.members, () => expression.args.map((arg) => handed(expression.target, heldOrNull(evaluate(arg, context)), context)), returns);
 }

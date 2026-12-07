@@ -12,4 +12,9 @@ public static partial class RefusalPages
     public const string FollowUpBookingWithItsNote = Area + "requests-and-responses/follow-up-booking/with-its-note";
     public const string KinContactsNamedPastTheirCase = Area + "requests-and-responses/kin-contacts/named-past-their-case";
     public const string KinContactsNamedByTheirCase = Area + "requests-and-responses/kin-contacts/named-by-their-case";
+    public const string VisitorPassSentInJson = Area + "requests-and-responses/visitor-pass/sent-in-json";
+    public const string VisitorPassSentAsAForm = Area + "requests-and-responses/visitor-pass/sent-as-a-form";
+    public const string VisitorPassReadByItsHolder = Area + "requests-and-responses/visitor-pass/read-by-its-holder";
+
+    public const string VisitorPassPhotoReadBack = Area + "requests-and-responses/visitor-pass/photo-read-back";
 }

@@ -1,0 +1,29 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model NotesExport
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Notes export";
+    var plan = Html.ReactivePlan<NotesExport>();
+}
+<h1>Notes of @Model.Month</h1>
+<button type="button" @Html.Raises(plan, NotesExportButtons.ExportTheSlashedName)>Export under a slashed name</button>
+<button type="button" @Html.Raises(plan, NotesExportButtons.ExportTheNotes)>Export the notes</button>
+<dl>
+    <dt>Export</dt>
+    <dd id="export-ended">-</dd>
+    <dt>Exported</dt>
+    <dd id="exported">-</dd>
+</dl>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(NotesExportButtons.ExportTheSlashedName, pipeline => pipeline.Get(CareEndpoints.NotesOutsideTheirForm).Download()
+            .Finally(pipeline => pipeline.Element("export-ended").Text.Set("Export ended"))
+            .Chained((exported, pipeline) => pipeline.Element("exported").Text.Set("Exported")))
+        .CustomEvent(NotesExportButtons.ExportTheNotes, pipeline => pipeline.Get(CareEndpoints.NotesInTheirForm).Download()
+            .Finally(pipeline => pipeline.Element("export-ended").Text.Set("Export ended"))
+            .Chained((exported, pipeline) => pipeline.Element("exported").Text.Set("Exported"))));
+}
+@Html.RenderPlan(plan)

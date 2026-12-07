@@ -1025,6 +1025,14 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M17.F1 X11.28 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/ParallelAlarm.cshtml",
+      "/Refusals/Execution/ParallelAlarmWrittenAfterARequest.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M17.F1 X11.4 0": {
     "modules": [],
     "views": [
@@ -5537,6 +5545,13 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M6.F1 X10.37 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/PreferredName.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M6.F1 X9.10 0": {
     "modules": [],
     "views": [
@@ -5837,6 +5852,20 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M6.F1 X9.51 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/DueBalance.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F1 X9.52 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/LevelReview.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M6.F1 X9.8 0": {
     "modules": [],
     "views": [
@@ -5992,10 +6021,75 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M6.F2 X10.33 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/WardDesk.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M6.F2 X10.34 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/WardDesk.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M6.F2 X10.35 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/WardDesk.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M6.F2 X10.36 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/WardDesk.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M6.F2 X10.38 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/RequestsAndResponses/VisitorPassReadByItsHolder.cshtml",
+      "/Refusals/RequestsAndResponses/VisitorPassSentAsAForm.cshtml",
+      "/Refusals/RequestsAndResponses/VisitorPassSentInJson.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F2 X10.39 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/ShiftSignIn.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M6.F2 X10.4 0": {
     "modules": [],
     "views": [
       "/Care/Admission/QuickAdmission.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F2 X10.40 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/ShiftSignIn.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F2 X10.41 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/NotesExport.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F2 X10.42 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/RequestsAndResponses/VisitorPassPhotoReadBack.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },

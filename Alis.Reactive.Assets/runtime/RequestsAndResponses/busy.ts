@@ -2,7 +2,7 @@ import { assertNever, type Busy, type BusyTarget } from "../Schema/index";
 import { called, got, Stop, value } from "../ValuesAndSources/index";
 import { held } from "./wire";
 
-type BusyElement = Pick<Element, "id" | "setAttribute" | "removeAttribute">;
+type BusyElement = Pick<Element, "id" | "isConnected" | "setAttribute" | "removeAttribute">;
 type ElementFor = (id: string) => BusyElement | null;
 type CapturedTarget =
   | { readonly kind: "page" }
@@ -57,7 +57,11 @@ function elementOf(id: string, elementFor: ElementFor): CapturedTarget {
 }
 
 function missing(id: string): CapturedTarget {
-  return { kind: "missing", reason: "The request's busy target '" + id + "' is missing." };
+  return { kind: "missing", reason: missingTarget(id) };
+}
+
+function missingTarget(id: string): string {
+  return "The request's busy target '" + id + "' is missing.";
 }
 
 export class CapturedBusy {
@@ -77,6 +81,7 @@ export class CapturedBusy {
           targets.set(pageTarget, { target: [], elements: new Set() });
           break;
         case "element": {
+          if (!target.element.isConnected) throw new Stop(missingTarget(target.id));
           const existing = targets.get(target.id);
           if (existing === undefined) targets.set(target.id, { target: [target.id], elements: new Set([target.element]) });
           else existing.elements.add(target.element);

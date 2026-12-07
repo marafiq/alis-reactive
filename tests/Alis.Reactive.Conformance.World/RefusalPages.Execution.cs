@@ -7,4 +7,5 @@ public static partial class RefusalPages
     public const string ConvertedNameFound = Area + "execution/converted-names/found";
     public const string WrittenNameFound = Area + "execution/written-names/found";
     public const string DischargeDrawer = Area + "execution/discharge-drawer";
+    public const string ParallelAlarmWrittenAfterARequest = Area + "execution/parallel-alarm/written-after-a-request";
 }

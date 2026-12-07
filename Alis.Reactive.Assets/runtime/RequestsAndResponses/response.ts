@@ -19,6 +19,8 @@ const dispositionParameter = /;\s*([^\s;=]+)\s*=\s*(?:"((?:[^"\\]|\\.)*)"|([^\s;
 
 const extendedWithNoName = "its filename* holds no name RFC 8187 encodes in UTF-8";
 
+const valueCharacters = /^(?:%[0-9A-Fa-f]{2}|[A-Za-z0-9!#$&+\-.^_`|~])*$/u;
+
 export function routeFor(reply: HttpResponse, routes: Routes): Route {
   switch (reply.outcome) {
     case "ok":
@@ -242,7 +244,9 @@ function nameIn(disposition: string, url: URL): string {
 
 function extendedValue(value: string, url: URL): string {
   const [encoding, language, encoded, ...past] = value.split("'");
-  if (encoding?.toLowerCase() !== "utf-8" || language === undefined || encoded === undefined || past.length > 0) throw new Error(noName(url, extendedWithNoName));
+  if (encoding?.toLowerCase() !== "utf-8" || language === undefined || encoded === undefined || past.length > 0 || !valueCharacters.test(encoded)) {
+    throw new Error(noName(url, extendedWithNoName));
+  }
   try {
     return decodeURIComponent(encoded);
   } catch (error) {

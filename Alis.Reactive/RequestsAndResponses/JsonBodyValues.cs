@@ -58,7 +58,7 @@ internal static class JsonBodyValues
     {
         Literals.RefuseAtAnyDepth(value, writer.Content.Json.BodyForm, member.ToString());
         RefuseNamesItsEndpointBindsOtherwise(writer.Content.Json.BodyForm.GetTypeInfo(typeof(TValue)), member.ToString(), []);
-        var written = new LitExpression(EnumEndpoints.Literal(value, writer.Content.Json));
+        var written = new LitExpression(EnumEndpoints.Literal(value, writer.Content.Json, member));
         return value is null ? Leaf<TValue>(written, writer, member) : JsonLeaf.NullWhenNothing(written);
     }
 

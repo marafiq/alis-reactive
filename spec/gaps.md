@@ -38,6 +38,17 @@ leaves this file with the unit that closes it, or with the owner's decision that
     when the function runs and is never compiled, so a cell's text does not reach it. It closes with each literal
     written so the engine never reads it, as `$` written `&#36;`, which the browser shows as `$`, then a browser
     test whose option text holds `${`.
+21. **A JSON body's `Set` under an input that sends it under a part's condition.** In query and form data the `Set`
+    stays, sent where the condition fails (X10.37); in a JSON body the input still drops it, so
+    `Json(b => b.Set(x => x.Name, "Ada").When(flag).Then(p => p.Input(x => x.Name, name)))` with `flag` false sends no
+    Name. A JSON record holds one value per member, and the literal's JSON form and the input's do not meet for an
+    enum. The two choices: one leaf holding the input where the condition holds and the `Set` where it fails, or a
+    refusal where the view renders. It closes with the choice built and a browser test failing first.
+22. **A source sent into a JSON member that has its own converter.** On net10 a literal is written by the member's own
+    `[JsonConverter]` (X9.51), but `Json(b => b.Set(x => x.Due, amount))` from a source sends the live value
+    unconverted, which a converter that reads text cannot bind, and is not refused. The two choices: a refusal where
+    the view renders, as a source an app's converter writes is refused, or the converter's form carried to the
+    browser. It closes with the choice built and a browser test failing first.
 13. **A number a component hands as a JavaScript number is held to neither its type's bounds nor wholeness.** A
     number shape's `least` and `most` and an integer's wholeness are read from a text (D3.11); a value the component
     already holds as a number passes as it is (`asNumber` in `Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts`).

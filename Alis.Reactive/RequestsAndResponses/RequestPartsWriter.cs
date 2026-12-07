@@ -39,6 +39,9 @@ internal sealed partial class RequestPartsWriter
     private readonly List<Expression> _individual = [];
     private readonly HashSet<string> _inputMembers = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, Action> _setMembers = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, Action<RefExpression>> _setFieldsUnless = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, RefExpression> _inputConditions = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _files = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<Expression, Func<Expression>> _checkedEntries = [];
     private readonly Stack<RefExpression> _guards = new();
     private readonly Dictionary<IReadOnlyList<JsonStep>, RefExpression> _jsonGuards = [];
@@ -90,14 +93,24 @@ internal sealed partial class RequestPartsWriter
         var name = sent.Name;
         if (_inputMembers.Contains(name))
             throw new InvalidOperationException($"Request member '{name}' overlaps a member already supplied; send each member once, and send either an object or its members.");
-        if (_setMembers.TryGetValue(name, out var dropped))
+        var setBefore = _setMembers.ContainsKey(name);
+        if (_guards.Count > 0 && _setFieldsUnless.TryGetValue(name, out var sentUnless))
+        {
+            sentUnless(_guards.Peek());
+            _setMembers.Remove(name);
+            _members.Remove(name);
+        }
+        else if (_setMembers.TryGetValue(name, out var dropped))
         {
             dropped();
             _setMembers.Remove(name);
             _members.Remove(name);
         }
 
+        _setFieldsUnless.Remove(name);
         var stageAfter = placed(stage);
+        var placedAsAField = _setFieldsUnless.Remove(name);
+        if (_guards.Count > 0 && placedAsAField && !setBefore) _inputConditions[name] = _guards.Peek();
         _inputMembers.Add(name);
         var path = new ListExpression(BodySteps(sent).Select(step => (Expression)ContractRecord<SentInput>.Literal(step.Step)).ToArray());
         var captured = ModelPlugin.Input(_writer.Content, inputId, name, path);
@@ -208,9 +221,15 @@ internal sealed partial class RequestPartsWriter
     }
 
     internal bool SendsInJson(string member)
-        => _body == Body.Json && (_jsonMembers.Any(name => RequestMember.Holds(name, member)) || _path.ContainsKey(member));
+        => _body == Body.Json && (_jsonMembers.Any(name => RequestMember.Holds(name, member)) || _path.ContainsKey(member) || _inputMembers.Any(name => RequestMember.Holds(name, member))
+            || (SendsAContainer && !_sent.Any(sent => !sent.InPath && RequestMember.Holds(sent.Name, member))));
 
-    internal bool SendsAnyInJson => _body == Body.Json && (_jsonMembers.Count > 0 || _path.Count > 0);
+    internal bool HoldsAMemberSentInJson(string member)
+        => _body == Body.Json && (_jsonMembers.Any(name => RequestMember.Holds(member, name)) || _inputMembers.Any(name => RequestMember.Holds(member, name)));
+
+    internal bool SendsAFile(string member) => _files.Any(name => RequestMember.Holds(name, member) || RequestMember.Holds(member, name));
+
+    internal bool SendsAnyInJson => _body == Body.Json && (_jsonMembers.Count > 0 || _path.Count > 0 || _inputMembers.Count > 0 || SendsAContainer);
 
     internal void Complete()
     {
@@ -323,13 +342,28 @@ internal sealed partial class RequestPartsWriter
     private static OpExpression EmptyTextReadsNull(Expression captured)
         => new(Operator.Cond, [new OpExpression(Operator.Eq, [captured, Literals.Text(string.Empty)]), ContractRecord<ValueRead>.Literal<string?>(null), captured]);
 
-    private Expression Guarded(Expression read) => _guards.Count == 0 ? read : new OpExpression(Operator.Cond, [_guards.Peek(), read, Nothing]);
+    private static OpExpression SentOnlyWhen(Expression when, Expression read) => new(Operator.Cond, [when, read, Nothing]);
 
-    private bool SentByAnInput(RequestMember member) => _inputMembers.Contains(member.Name);
+    private bool SentByAnInput(RequestMember member, bool asAField) => _inputMembers.Contains(member.Name) && !(asAField && _inputConditions.ContainsKey(member.Name));
+
+    private bool Conditional(RequestMember member) => _guards.Count > 0 || _inputConditions.ContainsKey(member.Name);
+
+    private Expression SentWhen(RequestMember member) => _inputConditions.TryGetValue(member.Name, out var input) ? Unless(input, When) : When;
+
+    private static OpExpression Unless(RefExpression input, Expression when) => new(Operator.And, [when, Unless(input)]);
+
+    private void SendUnless(List<Expression> fields, Expression field, Expression replaced, RequestMember member, Func<Expression> check)
+    {
+        fields[fields.FindIndex(sent => ReferenceEquals(sent, field))] = replaced;
+        var at = _positioned.FindIndex(placed => ReferenceEquals(placed.Field, field));
+        _positioned[at] = (replaced, member, true, _positioned[at].LeftWhenItReadsNothing);
+        _checkedEntries.Remove(field);
+        Checks(replaced, member, check);
+    }
 
     private int Literal<TValue>(int stage, RequestMember member, TValue value, bool path)
     {
-        if (SentByAnInput(member)) return Skipped(stage);
+        if (SentByAnInput(member, true)) return Skipped(stage);
         Open(stage);
         var (held, form) = RequestValues.LiteralHeld(value, _writer, member.Lambda.ToString());
         var emptyAsNull = value is string { Length: 0 } ? RequestValues.Held(ContractRecord<ValueRead>.Literal<string?>(null)) : RequestValues.Held(held);
@@ -340,7 +374,7 @@ internal sealed partial class RequestPartsWriter
 
     private int Source<TValue>(int stage, RequestMember member, ITypedSource<TValue> value, bool path)
     {
-        if (SentByAnInput(member)) return Skipped(stage);
+        if (SentByAnInput(member, true)) return Skipped(stage);
         Open(stage);
         var sent = RequestValues.Source(value, _writer, member.Lambda.ToString(), path ? _captures.Add : Capture);
         Add(member, (sent.Value, sent.Form), path, Sources.Of(value), true, RequestValues.Read(sent.Captured, EmptyTextReadsNull(sent.Captured)));
@@ -350,16 +384,21 @@ internal sealed partial class RequestPartsWriter
 
     private int BodyLiteral<TValue>(int stage, RequestMember member, TValue value)
     {
-        if (SentByAnInput(member)) return Skipped(stage);
+        if (SentByAnInput(member, _body != Body.Json)) return Skipped(stage);
         Open(stage);
-        if (_body == Body.Json) AddJson(member, JsonBodyValues.Literal(value, _writer, member.Lambda));
-        else AddField(member, RequestValues.Literal(value, _writer, member.Lambda.ToString()), value is null);
+        if (_body == Body.Json)
+        {
+            AddJson(member, JsonBodyValues.Literal(value, _writer, member.Lambda));
+            return _stage;
+        }
+
+        AddField(member, RequestValues.Literal(value, _writer, member.Lambda.ToString()), value is null);
         return _stage;
     }
 
     private int BodySource<TValue>(int stage, RequestMember member, ITypedSource<TValue> value)
     {
-        if (SentByAnInput(member)) return Skipped(stage);
+        if (SentByAnInput(member, _body != Body.Json)) return Skipped(stage);
         Open(stage);
         if (_body == Body.Json)
         {
@@ -484,7 +523,8 @@ internal sealed partial class RequestPartsWriter
     {
         Named(named);
         var member = named.Lambda;
-        var sentMember = new SentMember(member.ToString(), named.Name, path, member.ReturnType, sent.Form, read, _guards.Count > 0);
+        var conditional = Conditional(named);
+        var sentMember = new SentMember(member.ToString(), named.Name, path, member.ReturnType, sent.Form, read, conditional);
         if (path)
         {
             if (!named.TopLevel || !_url.Has(named.Name))
@@ -512,11 +552,12 @@ internal sealed partial class RequestPartsWriter
             return;
         }
 
-        var queried = FieldRecord(named, sent, When);
+        var when = SentWhen(named);
+        var queried = FieldRecord(named, sent, when);
         _query.Add(queried);
         Positioned(queried, named, canReadNothing);
-        var checkedAsSent = Guarded(sent.Value);
-        var checkedInJson = Guarded(emptyAsNull);
+        var checkedAsSent = conditional ? SentOnlyWhen(when, sent.Value) : sent.Value;
+        var checkedInJson = conditional ? SentOnlyWhen(when, emptyAsNull) : emptyAsNull;
         Checks(queried, named, () => _body == Body.Json ? checkedInJson : checkedAsSent);
         _sent.Add(sentMember);
         _setMembers[named.Name] = () =>
@@ -524,21 +565,36 @@ internal sealed partial class RequestPartsWriter
             _query.Remove(queried);
             _sent.Remove(sentMember);
         };
+        _setFieldsUnless[named.Name] = input =>
+        {
+            var unless = Unless(input, when);
+            SendUnless(_query, queried, FieldRecord(named, sent, unless), named, () => SentOnlyWhen(unless, _body == Body.Json ? emptyAsNull : sent.Value));
+            _sent[_sent.IndexOf(sentMember)] = new SentMember(sentMember.Written, sentMember.Name, false, sentMember.ValueType, sentMember.Form, sentMember.Read, true);
+        };
+        _inputConditions.Remove(named.Name);
     }
 
     private void AddField(RequestMember named, (Expression Value, WireForm Form) sent, bool canReadNothing)
     {
         Named(named);
-        var field = FieldRecord(named, sent, When);
+        var when = SentWhen(named);
+        var field = FieldRecord(named, sent, when);
         var placed = _body == Body.Multipart ? FieldPart(field) : field;
         _fields.Add(placed);
         Positioned(placed, named, canReadNothing);
-        Checks(placed, named, Guarded(sent.Value));
+        Checks(placed, named, Conditional(named) ? SentOnlyWhen(when, sent.Value) : sent.Value);
         _setMembers[named.Name] = () => _fields.Remove(placed);
+        _setFieldsUnless[named.Name] = input =>
+        {
+            var unless = Unless(input, when);
+            var sentUnless = FieldRecord(named, sent, unless);
+            SendUnless(_fields, placed, _body == Body.Multipart ? FieldPart(sentUnless) : sentUnless, named, () => SentOnlyWhen(unless, sent.Value));
+        };
+        _inputConditions.Remove(named.Name);
     }
 
     private void Positioned(Expression field, RequestMember member, bool canReadNothing)
-        => _positioned.Add((field, member, _guards.Count > 0, canReadNothing && SentForms.Absence(member.Lambda.ReturnType) == WhenNothing.Leave));
+        => _positioned.Add((field, member, Conditional(member), canReadNothing && SentForms.Absence(member.Lambda.ReturnType) == WhenNothing.Leave));
 
     private void RefuseAnItemLeftWithNoField(List<Expression> sent, string place)
     {
@@ -587,12 +643,14 @@ internal sealed partial class RequestPartsWriter
     private void AddFile(RequestMember member, Expression value)
     {
         var named = Named(member);
+        _files.Add(named.Name);
         _fields.Add(new ContractRecord<FileMultipartPart>().Set(part => part.Kind, "file").Set(part => part.Name, named.Name).Set(part => part.Value, value).Set(part => part.When, When).Written);
     }
 
     private RequestMember Named(RequestMember named)
     {
-        if (_members.Any(name => RequestMember.Holds(name, named.Name) || RequestMember.Holds(named.Name, name)))
+        var sentByAnInputUnderACondition = _inputConditions.ContainsKey(named.Name);
+        if (_members.Any(name => !(sentByAnInputUnderACondition && name.Equals(named.Name, StringComparison.OrdinalIgnoreCase)) && (RequestMember.Holds(name, named.Name) || RequestMember.Holds(named.Name, name))))
         {
             throw new InvalidOperationException($"Request member '{named.Name}' overlaps a member already supplied; send each member once, and send either an object or its members.");
         }

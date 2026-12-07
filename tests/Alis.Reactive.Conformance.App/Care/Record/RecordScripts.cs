@@ -21,4 +21,10 @@ public static class RecordScripts
     public const string HallBell = Root + "hall-bell.js";
 
     public const string PageTally = Root + "page-tally.js";
+
+    public const string WardList = Root + "ward-list.js";
+
+    public const string NoteEditor = Root + "note-editor.js";
+
+    public const string TallyBoard = Root + "tally-board.js";
 }

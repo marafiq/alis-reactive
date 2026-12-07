@@ -186,7 +186,7 @@ internal sealed class BlockWriter
     internal void BranchAwaited() => PathAwaited = true;
 
     internal static bool Awaits(Statement statement)
-        => statement is DoStatement { Await: true } or LetStatement { Await: true } or RequestStatement or AllStatement;
+        => statement is DoStatement { Await: true } or LetStatement { Await: true } or RequestStatement;
 
     internal Place Placed(Statement statement)
     {

@@ -3,7 +3,7 @@ import type { Change, ComponentListener } from "../component-events";
 import { ComponentView, mountComponents } from "../component-view";
 import { ConformancePeer } from "../ConformancePeer/conformance-peer";
 import type { BindingData, Linked, RecordData, TakenRecord } from "./data";
-import { Item, Outer, itemStart } from "./live-objects";
+import { HeldRecord, Item, Outer, itemStart } from "./live-objects";
 import { Raised } from "./raised";
 import type { BindingStart, ConformanceStart, ItemStart, RaiseStart, StartsStart } from "./start-options";
 interface ComponentElement extends HTMLElement {
@@ -74,7 +74,7 @@ export class ConformanceComponent extends ComponentEvents {
         this.enabled = start.enabled;
         this.days = start.days;
         this.readOnlyText = start.readOnlyText;
-        this.record = start.record;
+        this.record = new HeldRecord(start.record);
         this.heldRecords = start.records;
         this.bindings = start.bindings;
         this.starts = start.starts;

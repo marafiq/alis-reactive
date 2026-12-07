@@ -66,10 +66,19 @@ internal sealed class SentRequestValue<TRequest>(JsObject reply, RequestPartsWri
     internal override Schema.Expression Expression
         => parts.SendsAnyInJson ? throw JsonReadBack("The request, read whole, sends members") : base.Expression;
 
+    internal override HeldForm Form => HeldForm.Named(Owner.Bound.Writer.Content.Json, Owner.Bound.Writer.Content.RendersUnder);
+
     internal override TypedSource<TResult> ReadPast<TResult>(Expression<Func<TRequest, TResult>> path)
     {
         var member = RequestMember.Of(path, Owner.Bound.Writer.Content.Json.App);
         if (parts.SendsInJson(member.Name)) throw JsonReadBack($"'{path}' is sent");
+        if (parts.HoldsAMemberSentInJson(member.Name)) throw JsonReadBack($"'{path}' holds a member that is sent");
+        if (parts.SendsAFile(member.Name))
+        {
+            throw new InvalidOperationException($"'{path}' is a file the request sends in its form data, and a reply reads back no file: the browser's " +
+                "File is not the file the endpoint binds; read what the reply needs from the file's input.");
+        }
+
         return new Computed<TResult>(new GetExpression(member.Path, PathMembers.Optional, base.Expression), Form);
     }
 

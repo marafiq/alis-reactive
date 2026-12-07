@@ -144,6 +144,16 @@ describe("when a data read meets its record, it keeps Absence.tla's reads", () =
     expect(logged).toHaveBeenCalledOnce();
   });
 
+  test("PromiseWhereValueStops: a member that holds a rejected promise stops the pipeline and observes the rejection", () => {
+    const logged = stopsLogged();
+    const rejected = Promise.reject(new Error("The shift was not read."));
+    const observed = vi.spyOn(rejected, "catch");
+
+    expect(charted({ shift: rejected }, step("shift", starts("night")))).toStrictEqual(["before"]);
+    expect(logged).toHaveBeenCalledOnce();
+    expect(observed).toHaveBeenCalledOnce();
+  });
+
   test("PromiseWhereValueStops: a member that holds another realm's promise stops the pipeline", () => {
     const host = Reflect.get(globalThis, "process") as { getBuiltinModule(name: "vm"): { runInNewContext(source: string): unknown } };
     const logged = stopsLogged();

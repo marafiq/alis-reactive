@@ -244,6 +244,9 @@ public static class Promises
         public const string X9_49_0 = "M6.F1 X9.49 0";
         public const string X9_49_1 = "M6.F1 X9.49 1";
         public const string X9_50_0 = "M6.F1 X9.50 0";
+        public const string X9_51_0 = "M6.F1 X9.51 0";
+        public const string X9_52_0 = "M6.F1 X9.52 0";
+        public const string X10_37_0 = "M6.F1 X10.37 0";
     }
 
     public static class M6_F2
@@ -278,6 +281,15 @@ public static class Promises
         [Holds(CompositionGate.Answer)]
         public const string X10_32_0 = "M6.F2 X10.32 0";
         public const string X10_43_0 = "M6.F2 X10.43 0";
+        public const string X10_33_0 = "M6.F2 X10.33 0";
+        public const string X10_34_0 = "M6.F2 X10.34 0";
+        public const string X10_35_0 = "M6.F2 X10.35 0";
+        public const string X10_36_0 = "M6.F2 X10.36 0";
+        public const string X10_38_0 = "M6.F2 X10.38 0";
+        public const string X10_39_0 = "M6.F2 X10.39 0";
+        public const string X10_40_0 = "M6.F2 X10.40 0";
+        public const string X10_41_0 = "M6.F2 X10.41 0";
+        public const string X10_42_0 = "M6.F2 X10.42 0";
     }
 
     public static class M7_F1
@@ -835,6 +847,7 @@ public static class Promises
         public const string X11_22_0 = "M17.F1 X11.22 0";
         [Holds(RunGate.Settle)]
         public const string X11_23_0 = "M17.F1 X11.23 0";
+        public const string X11_28_0 = "M17.F1 X11.28 0";
     }
 
     public static class M18_F1

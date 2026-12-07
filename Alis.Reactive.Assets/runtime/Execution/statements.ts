@@ -18,7 +18,7 @@ import { got, heldOrNull, Stop, type Read } from "../ValuesAndSources/index";
 import { bind, isAnObject, type Context } from "./context";
 import { awaited, evaluate } from "./expressions";
 import { listenTo } from "./listen";
-import { elementById, locatorOf } from "./objects";
+import { elementById, handed, locatorOf } from "./objects";
 
 export type Step =
   | { readonly kind: "completed"; readonly context: Context }
@@ -143,7 +143,7 @@ function write(statement: SetStatement, context: Context): void {
   for (const member of statement.path.slice(-1)) {
     const object = holderOf(holder, member, statement.members);
     if (statement.content) requireNoHeldSlotAtOrIn(object);
-    const written = Reflect.set(object, member, heldOrNull(evaluate(statement.value, context)));
+    const written = Reflect.set(object, member, handed(statement.target, heldOrNull(evaluate(statement.value, context)), context));
     if (!written) throw new Stop("The member '" + String(member) + "' refused the write.");
   }
 }

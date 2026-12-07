@@ -513,6 +513,18 @@
         {
           "id": "X9.50",
           "rung": "behavior"
+        },
+        {
+          "id": "X9.51",
+          "rung": "behavior"
+        },
+        {
+          "id": "X9.52",
+          "rung": "behavior"
+        },
+        {
+          "id": "X10.37",
+          "rung": "behavior"
         }
       ],
       "promises": [
@@ -916,6 +928,30 @@
           "outcome": "The echo reads Ada as Lead and Ben as Carer: the check passes on the body it sends, which holds each Set role beside the names the inputs send, and the lead's typed name in place of the Set Unnamed.",
           "opposite": "Save without the carer's role is refused by the check, whose summary lists Give each member a role., and the endpoint is sent nothing.",
           "defect": "The container's inputs written over the Set members as a whole list, so the body the check reads and the body sent hold no role: the check refuses Save with two role failures and nothing is sent; or the sent body alone loses them, and the echo names each member with no role."
+        },
+        {
+          "for": "X9.51",
+          "page": "A due balance page whose Record the due as text posts Json(body => body.Set(d => d.Due, 12m)) to a member whose own JSON converter reads and writes the amount as text, and whose Record the due as a number posts the same literal to a member with no converter; each endpoint shows the amount it bound.",
+          "gesture": "Click Record the due as text; in a second world click Record the due as a number.",
+          "outcome": "The first POST's body is {\"due\":\"12\"} and the page reads Due 12.",
+          "opposite": "The second POST's body is {\"due\":12} and the page reads Due 12.",
+          "defect": "The literal serialized by its value's type alone, so the first body holds 12 as a number, which the member's converter cannot read: the endpoint answers 400 and the page keeps its dash."
+        },
+        {
+          "for": "X9.52",
+          "page": "A level review page whose container level-review holds the Level drop-down of ReviewLevel, Independent 1 and Assisted 2, starting at 0, which no option names; Save as JSON posts Json(review, body => body.Set(r => r.Level, ReviewLevel.Assisted)), Save as a form posts UrlEncoded(review, body => body.Set(r => r.Level, ReviewLevel.Assisted)) and its route writes Sent as assisted, Sent as independent or Sent with no level by saved.Request.Read(r => r.Level); each endpoint shows the level it bound.",
+          "gesture": "Click Save as JSON, then Save as a form; in a second world choose Independent and click the same two.",
+          "outcome": "The JSON body is {} and the page reads Reviewed at level 0; after Save as a form it reads Sent with no level and Reviewed at level 0.",
+          "opposite": "With Independent chosen the JSON body is {\"level\":\"independent\"}, the page reads Reviewed at level 1, and Save as a form reads Sent as independent.",
+          "defect": "The Set value kept where the input leaves its member out, so the JSON body sends Assisted and the page reads Reviewed at level 2; or the form's record keeps the Set value the form no longer sends, so Save as a form reads Sent as assisted."
+        },
+        {
+          "for": "X10.37",
+          "page": "A preferred name page with the check box Use the typed name and the Name text box; Save the name sends GET /names with Set(q => q.Name, \"Ada\").When(the box's Checked).Then(parts => parts.Input(q => q.Name, the Name input)), and the endpoint shows the name it bound.",
+          "gesture": "Type Bea into Name and click Save the name; in a second world check Use the typed name, type Bea and click it.",
+          "outcome": "The first GET ends ?Name=Ada and the page reads Called Ada.",
+          "opposite": "With the box checked the GET ends ?Name=Bea and the page reads Called Bea.",
+          "defect": "The guarded input drops the Set member as an unguarded one does, so with the box unchecked the GET carries no Name and the page reads Called by no name."
         }
       ],
       "verdicts": [
@@ -1651,6 +1687,42 @@
         {
           "id": "X10.43",
           "rung": "behavior"
+        },
+        {
+          "id": "X10.33",
+          "rung": "behavior"
+        },
+        {
+          "id": "X10.34",
+          "rung": "behavior"
+        },
+        {
+          "id": "X10.35",
+          "rung": "behavior"
+        },
+        {
+          "id": "X10.36",
+          "rung": "behavior"
+        },
+        {
+          "id": "X10.38",
+          "rung": "refusal"
+        },
+        {
+          "id": "X10.39",
+          "rung": "behavior"
+        },
+        {
+          "id": "X10.40",
+          "rung": "behavior"
+        },
+        {
+          "id": "X10.41",
+          "rung": "behavior"
+        },
+        {
+          "id": "X10.42",
+          "rung": "refusal"
         }
       ],
       "promises": [
@@ -1865,6 +1937,79 @@
           "opposite": "Under the layout that renders the conformance busy indicator, Load is sent and the status reads Loaded with no console error.",
           "defect": "The rollback's hide error is dropped, so the console's one error names the bulb alone.",
           "observes": "Request.tla:DefaultLoading"
+        },
+        {
+          "for": "X10.33",
+          "page": "A ward desk whose plugin ward-list holds the codes list [A] and its AddCode method; Send codes sends GET /codes with Query(q => q.Codes, the plugin's Codes) and a WhileLoading that calls AddCode(\"B\"), and the endpoint shows the codes it bound.",
+          "gesture": "Click Send codes, then click it again.",
+          "outcome": "The first GET ends ?Codes=A and the page reads A.",
+          "opposite": "The second GET ends ?Codes=A&Codes=B and the page reads A,B.",
+          "defect": "The request holds the plugin's own list from its check to its send, so the first GET ends ?Codes=A&Codes=B, a body its check never read."
+        },
+        {
+          "for": "X10.34",
+          "page": "The ward desk under ShowBusy(), whose Load panel sends GET /panel with Busy(\"ward-panel\") and a WhileLoading that writes <p id=\"ward-panel\">Ward panel</p> into the region Panel, and whose Load drawn panel sends the same GET with Busy(\"drawn-panel\"), an element the page renders.",
+          "gesture": "Click Load panel; in a second world click Load drawn panel.",
+          "outcome": "The region Panel reads Ward panel, the console holds one error, The request's busy target 'ward-panel' is missing., the endpoint is sent nothing and the panel status keeps its dash.",
+          "opposite": "Load drawn panel sends the GET and the page reads Drawn panel loaded.",
+          "defect": "The target looked up after WhileLoading, so the element it drew is held and the GET is sent.",
+          "observes": "Request.tla:Check"
+        },
+        {
+          "for": "X10.35",
+          "page": "The ward desk, whose plugin note-editor's Note setter renames the note it is given to Ben; Open note sends GET /note, whose JSON body names Ada, and its route sets the editor's Note from the body, then writes the body's Name in note-name and the editor's Note's Name in editor-name.",
+          "gesture": "Click Open note.",
+          "outcome": "note-name reads Ada.",
+          "opposite": "editor-name reads Ben, since the plugin edits the copy it was handed.",
+          "defect": "The body handed to the plugin itself, so its rename edits the run's reply and note-name reads Ben."
+        },
+        {
+          "for": "X10.36",
+          "page": "The ward desk, whose plugin tally-board's Announce dispatches the app event tallyAnnounced with a payload whose Count is a getter counting its reads from 1; the event's handler sends GET /tally with Query(q => q.Count, the payload's Count) and the endpoint shows the count it bound.",
+          "gesture": "Click Announce tally, then click it again.",
+          "outcome": "The GET ends ?Count=1 and the page reads 1.",
+          "opposite": "A second announcement, whose payload counts its own reads, sends ?Count=1 again.",
+          "defect": "The member read once to test it holds a value and again to take it, so the GET ends ?Count=2."
+        },
+        {
+          "for": "X10.38",
+          "page": "A visitor pass page whose container holds a Name text box and whose Issue the pass posts Json(pass, body => { }) with a route writing issued.Request.Read(p => p.Name); a second page posts Json(body => body.Set(p => p.Visitor.Name, \"Ada\")) with a route that tests issued.Request.Read(p => p.Visitor); a third posts the container as UrlEncoded with the first route.",
+          "gesture": "Open the first page; open the second; on the third type Ada and click Issue the pass.",
+          "outcome": "The first page is refused where the view renders with \"'sent => sent.Name' is sent in the request's JSON body, and a reply reads back only a member the request sent in its path, query or form data; read the value from its source, or send the member in the path, query or form data.\", and the second with \"'sent => sent.Visitor' holds a member that is sent in the request's JSON body, ..\".",
+          "opposite": "The third page renders and its pass reads Ada.",
+          "defect": "The read checks only members a Set names in JSON, so the container's JSON and a holder of a sent member render and read nothing."
+        },
+        {
+          "for": "X10.39",
+          "page": "A shift sign-in page whose container holds the Name text box and HiddenFor(m => m.Badge) at B-12; Sign in for the night posts UrlEncoded(signIn, body => body.Set(s => s.Shift, CareShift.Night)), shows what the endpoint bound and writes signed.Request.Read(s => s.Badge) in badge-sent.",
+          "gesture": "Type Ada and click Sign in for the night.",
+          "outcome": "The page reads Ada on the Night shift with badge B-12, and badge-sent reads B-12.",
+          "opposite": "The endpoint's line shows the badge was sent, which the read back matches.",
+          "defect": "The hidden field appended to the form with no record of it, so badge-sent reads nothing."
+        },
+        {
+          "for": "X10.40",
+          "page": "The shift sign-in page, whose Sign in for the night sets Shift to CareShift.Night, 1, and Sign in for the day to CareShift.Day, 0, and whose routes write The night shift where signed.Request.Read(s => s.Shift).Eq(CareShift.Night) holds, else Another shift.",
+          "gesture": "Type Ada and click Sign in for the night; in a second world type Ada and click Sign in for the day.",
+          "outcome": "The page reads Ada on the Night shift with badge B-12 and The night shift.",
+          "opposite": "The day's sign-in reads Ada on the Day shift with badge B-12 and Another shift.",
+          "defect": "The run records the literal as its wire text Night, which the typed comparison reads apart from the value 1, so the night reads Another shift."
+        },
+        {
+          "for": "X10.41",
+          "page": "A notes export page whose Export under a slashed name downloads a file the endpoint names filename*=UTF-8''June/notes.txt, and whose Export the notes downloads one named filename*=UTF-8''June-notes.txt; each request's Finally writes Export ended and its Chained writes Exported.",
+          "gesture": "Click Export under a slashed name; in a second world click Export the notes.",
+          "outcome": "The page reads Export ended, Exported keeps its dash, the console holds one error and the endpoint was sent one request.",
+          "opposite": "Export the notes saves the download June-notes.txt and the page reads Exported.",
+          "defect": "The name decoded before its characters are checked, so the raw slash passes, the browser saves the file and Exported shows."
+        },
+        {
+          "for": "X10.42",
+          "page": "A visitor photo page with the file input Photo, whose Take the photo posts Multipart(body => body.File(p => p.Photo, the input's first file)) and whose route tests taken.Request.Read(p => p.Photo).NotNull().",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with \"'sent => sent.Photo' is a file the request sends in its form data, and a reply reads back no file: the browser's File is not the file the endpoint binds; read what the reply needs from the file's input.\"",
+          "opposite": "A reply's read of a hidden input the container sent in its form data renders and reads it back (X10.39).",
+          "defect": "The read of a file part is not refused, so the page renders and its reply reads nothing back for the photo it sent."
         }
       ],
       "verdicts": [

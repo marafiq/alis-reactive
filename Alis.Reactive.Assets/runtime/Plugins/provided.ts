@@ -1,11 +1,20 @@
 import { Stop } from "../ValuesAndSources/index";
 
 type ObjectFor = (key: string) => unknown;
-type Provision = { readonly kind: "provided"; readonly objectFor: ObjectFor } | { readonly kind: "duplicate" };
+type Provision = { readonly kind: "provided"; readonly objectFor: ObjectFor; readonly own: boolean } | { readonly kind: "duplicate" };
 const provided = new Map<string, Provision>();
 
 export function provide(name: string, objectFor: ObjectFor): void {
-  provided.set(name, provided.has(name) ? { kind: "duplicate" } : { kind: "provided", objectFor });
+  provided.set(name, provided.has(name) ? { kind: "duplicate" } : { kind: "provided", objectFor, own: false });
+}
+
+export function provideOwn(name: string, objectFor: ObjectFor): void {
+  provided.set(name, provided.has(name) ? { kind: "duplicate" } : { kind: "provided", objectFor, own: true });
+}
+
+export function providedByTheRuntime(name: string): boolean {
+  const provision = provided.get(name);
+  return provision?.kind === "provided" && provision.own;
 }
 
 export function provides(name: string): boolean {

@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { called, got, heldOrNull, nothing, Stop, value } from "./index";
 
 class Pump {
@@ -67,6 +67,14 @@ describe("when a get reads a declared member, it reads as the member's mark says
 
   test("PromiseWhereValueStops: a member that holds a promise where a value is declared stops the pipeline", () => {
     expect(() => got(value({ ward: Promise.resolve("North") }), ["ward"], "required")).toThrow(Stop);
+  });
+
+  test("PromiseWhereValueStops: a member that holds a rejected promise stops the pipeline and observes the rejection", () => {
+    const rejected = Promise.reject(new Error("The ward was not read."));
+    const observed = vi.spyOn(rejected, "catch");
+
+    expect(() => got(value({ ward: rejected }), ["ward"], "required")).toThrow(Stop);
+    expect(observed).toHaveBeenCalledOnce();
   });
 
   test("an optional member the holder lacks reads nothing", () => {

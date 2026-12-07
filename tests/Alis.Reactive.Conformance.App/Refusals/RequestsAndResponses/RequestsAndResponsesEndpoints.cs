@@ -11,4 +11,10 @@ public static class RequestsAndResponsesEndpoints
     public const string Staffing = Root + "rounds/staffing";
 
     public const string FollowUpBookings = Root + "follow-up-booking/bookings";
+
+    public const string VisitorPasses = Root + "visitor-pass/passes";
+
+    public const string VisitorPassesAsAForm = Root + "visitor-pass/passes-as-a-form";
+
+    public const string VisitorPhotos = Root + "visitor-pass/photos";
 }

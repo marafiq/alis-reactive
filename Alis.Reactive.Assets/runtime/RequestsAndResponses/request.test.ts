@@ -1,13 +1,14 @@
 import { describe, expect, test } from "vitest";
-import { prepare, sentParts } from "./index";
+import { captureBusy, prepare as prepareChecked, sentParts } from "./index";
 
-type Send = Parameters<typeof prepare>[0];
+type Send = Parameters<typeof prepareChecked>[0];
 type Field = Send["query"]["fields"][number];
 type Form = Field["form"];
-type Zone = Parameters<typeof prepare>[1];
-type Culture = Parameters<typeof prepare>[2];
+type Zone = Parameters<typeof prepareChecked>[1];
+type Culture = Parameters<typeof prepareChecked>[2];
 type Body = Send["body"];
 
+const prepare = (send: Send, zone: Zone, culture: Culture) => prepareChecked(send, zone, culture, captureBusy(send.busy));
 const clock: Zone = { kind: "clock" };
 const enUs: Culture = { name: "en-US", collation: "en-US", decimal: ".", group: ",", integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } };
 const deDe: Culture = { ...enUs, name: "de-DE", collation: "de-DE", decimal: ",", group: "." };
@@ -111,7 +112,7 @@ describe("when a bodyless request reaches Guard, its wire follows D9 and schema.
       field("Shifts", ["day", null, undefined, "night"], { kind: "list", item: { kind: "enum", values: [{ held: "day", name: "Day" }, { held: "night", name: "Night" }] }, itemWhenNothing: "empty" }),
     ]), clock, enUs);
     expect(prepared.url).toBe("/Residents?Shifts=Day&Shifts=&Shifts=&Shifts=Night");
-    expect(prepared.request).toStrictEqual({ Shifts: ["day", null, null, "night"] });
+    expect(prepared.request).toStrictEqual({ Shifts: ["Day", null, null, "Night"] });
   });
 
   test("DateWire: dates keep wall fields, midnight omits time, and instants carry the offset of their own day", () => {

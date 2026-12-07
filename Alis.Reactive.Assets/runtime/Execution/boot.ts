@@ -1,7 +1,7 @@
 import { pageInputs } from "../InputsAndIds/index";
 import { slotsNamedBy, type Owner, type Placed } from "../OwnershipAndState/index";
 import { Slots } from "../PartialsAndSlots/index";
-import { plugin, provide, readQueue, type PluginRegistration } from "../Plugins/index";
+import { plugin, provideOwn, readQueue, type PluginRegistration } from "../Plugins/index";
 import { hubClient, Hubs, reconnectContract, ReconnectOffer, Streams, type HubClient } from "../Realtime/index";
 import type { PlanDocument } from "../Schema/index";
 import { tracing } from "../Tracing/index";
@@ -131,11 +131,11 @@ export function boot(): void {
       console.error(error);
     },
   });
-  provide("alis.document", () => documentPlugin);
-  provide("alis.model", () => pageInputs);
-  provide("alis.slot", (key) => slots.of(key));
-  provide("alis.stream", (key) => streams.of(key));
-  provide("alis.hub", (key) => hubs.of(key));
+  provideOwn("alis.document", () => documentPlugin);
+  provideOwn("alis.model", () => pageInputs);
+  provideOwn("alis.slot", (key) => slots.of(key));
+  provideOwn("alis.stream", (key) => streams.of(key));
+  provideOwn("alis.hub", (key) => hubs.of(key));
   readQueue(window.__alisPlugins ??= []);
   announces("alis:mount")(document.body);
   const found = plansWithin(document);
