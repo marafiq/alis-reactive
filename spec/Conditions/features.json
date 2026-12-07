@@ -408,6 +408,11 @@
           "id": "M3.X8",
           "rung": "behavior",
           "defect": "An Eq of two decimals the app's JSON writes as text, two sources or two members of a list's item, or a member and a value the view holds in a list's lambda, and In over values the view holds or over a list, compares their texts, so a dose given as 1.00 where 1.0 was charted reads as off the chart; a decimal the app's form writes as text is compared through eqDecimal, by value, as Eq compares it for In (D8.10, D6.12, M3.D1)."
+               },
+        {
+          "id": "M3.X11",
+          "rung": "refusal",
+          "defect": "A literal a condition compares with a live number, by Eq, NotEq, an ordering or In, is written into the plan though JavaScript reads it as another value, so a live long compared with 9007199254740993 equals 9007199254740992; it is refused where the view renders, as D7.7 refuses such a literal written into a live number: \"A value the view writes beside one read from the page holds a JavaScript number, and {value} is {NaN or an infinity, which no JSON number holds | a decimal of more than 15 significant digits | a whole number past 9007199254740991}, which JavaScript reads as another value; write a finite number of at most 15 significant digits.\" (D7.7, D8.10)."
         }
       ],
       "promises": [
@@ -589,6 +594,14 @@
           "outcome": "morning reads as charted, as-charted reads 1, of-one reads 1, strength reads a charted strength and listed reads listed.",
           "opposite": "evening reads off the chart, and the Evening's 1.5 is counted by neither Count.",
           "defect": "The texts 1.00 and 1.0 differ, so morning reads off the chart, both counts read 0, strength reads not a charted strength and listed reads not listed."
+               },
+        {
+          "for": "M3.X11",
+          "page": "The account page on the refusals screen, whose on-load writes into account the page's URL's Account, a long?, IfNull the view's fallback account number, and When that Account Eq the view's closed account number, status reads closed, Else open; one view at three addresses, its fallback and closed numbers 9007199254740991 and 9007199254740993, 9007199254740993 and 9007199254740991, and both 9007199254740991.",
+          "gesture": "Open the account page whose closed number is 9007199254740993, its URL holding no account.",
+          "outcome": "The page is refused where the view renders with M3.X11's message, naming 9007199254740993.",
+          "opposite": "The account page whose numbers are both 9007199254740991 renders, and status reads open.",
+          "defect": "JavaScript reads the closed number as 9007199254740992, so the page renders and an account of 9007199254740992 reads closed."
         }
       ],
       "verdicts": [

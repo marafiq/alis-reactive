@@ -490,6 +490,11 @@
           "id": "M4.X3",
           "rung": "behavior",
           "defect": "An operation changes the list it reads: a sort that orders the vendor's own array in place, where the core sorts by toSorted (D6.6) and leaves the list as the vendor holds it, so a later read of the same list reads the sorted order."
+        },
+        {
+          "id": "M4.X14",
+          "rung": "refusal",
+          "defect": "A value the view holds that a list's lambda compares with an item's number, and one the view writes into a sent form, a JSON body's value or a lambda's Contains, is written into the plan though JavaScript reads it as another value, so a lambda counting entries whose long Account equals 9007199254740993 counts those of 9007199254740992; it is refused where the view renders, as D7.7 refuses such a literal written into a live number: \"A value the view writes beside one read from the page holds a JavaScript number, and {value} is {NaN or an infinity, which no JSON number holds | a decimal of more than 15 significant digits | a whole number past 9007199254740991}, which JavaScript reads as another value; write a finite number of at most 15 significant digits.\" (D7.7)."
         }
       ],
       "promises": [
@@ -828,6 +833,14 @@
           "outcome": "After 7:00 PM neither morning nor afternoon shows, the log stays empty and the console holds one error naming the text 7:00 PM; after 19:00 the line reads afternoon and the log reads checked.",
           "opposite": "Typed 07:00 and raised, the line reads morning; typed 24:00 and raised, a time no day holds, the line reads afternoon, the log reads checked and the console holds no error.",
           "defect": "The text read as nothing, so the Else runs, afternoon shows and the log reads checked though nothing named the text; or compared as text, so the branch runs by the letters of 7:00 PM. Or 24:00 stops the pipeline too, so with it the log stays empty."
+        },
+        {
+          "for": "M4.X14",
+          "page": "The ledger page on the refusals screen, whose on-load GETs the ledger's entries, each with an Account, a long, two of them 9007199254740991 and one 12, and writes into closed-entries the entries' Count(entry => entry.Account == the view's closed account number); one view at two addresses, its closed number 9007199254740993 and 9007199254740991.",
+          "gesture": "Open the ledger page whose closed number is 9007199254740993.",
+          "outcome": "The page is refused where the view renders with M4.X14's message, naming 9007199254740993.",
+          "opposite": "The ledger page whose closed number is 9007199254740991 renders, and closed-entries reads 2.",
+          "defect": "JavaScript reads the closed number as 9007199254740992, so the page renders and closed-entries reads 0."
         }
       ],
       "verdicts": [

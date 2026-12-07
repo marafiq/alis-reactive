@@ -67,6 +67,30 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M1.F2 M1.X11 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/TriggersAndPipelines/LabBoardHearingTheMount.cshtml",
+      "/Refusals/TriggersAndPipelines/LabBoardOfResultsIn.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M1.F2 M1.X11 1": {
+    "modules": [],
+    "views": [
+      "/Refusals/TriggersAndPipelines/LabBoardHearingTheRelease.cshtml",
+      "/Refusals/TriggersAndPipelines/LabBoardOfResultsIn.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M1.F2 M1.X11 2": {
+    "modules": [],
+    "views": [
+      "/Refusals/TriggersAndPipelines/LabBoardNamedReady.cshtml",
+      "/Refusals/TriggersAndPipelines/LabBoardOfResultsIn.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M1.F2 M1.X2 0": {
     "modules": [],
     "views": [
@@ -86,6 +110,34 @@
     "modules": [],
     "views": [
       "/Care/Record/VisitorList.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M1.F2 M1.X4 1": {
+    "modules": [],
+    "views": [
+      "/Care/Record/NightPanel.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M1.F2 M1.X4 2": {
+    "modules": [],
+    "views": [
+      "/Care/Record/MobilityDesk.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M1.F2 M1.X4 3": {
+    "modules": [],
+    "views": [
+      "/Care/MoveIn/ReceptionDoor.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M1.F2 M1.X4 4": {
+    "modules": [],
+    "views": [
+      "/Care/Record/NightTimeline.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -1080,6 +1132,13 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M2.F1 M2.X8 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/ValuesAndSources/Account.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M2.F1 X7.10 0": {
     "modules": [],
     "views": [
@@ -1273,6 +1332,13 @@
     ]
   },
   "M2.F2 M2.X2 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/WardBeds.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F2 M2.X2 1": {
     "modules": [],
     "views": [
       "/Care/Residents/WardBeds.cshtml",
@@ -4177,6 +4243,21 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M22.F1 M22.X12 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/StatusNames.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M22.F1 M22.X13 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/FusionTemplates/WardNotes.cshtml",
+      "/Refusals/FusionTemplates/WardNotesByHyphenedName.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M22.F1 M22.X3 0": {
     "modules": [],
     "views": [
@@ -4283,6 +4364,14 @@
     "modules": [],
     "views": [
       "/Care/BedBoard/ResidentStatuses.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M22.F3 M22.X14 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/FusionTemplates/ReviewBoard.cshtml",
+      "/Refusals/FusionTemplates/ReviewBoardByPlainEvent.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },
@@ -4695,6 +4784,13 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M3.F1 M3.X11 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/ValuesAndSources/Account.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M3.F1 M3.X5 0": {
     "modules": [],
     "views": [
@@ -4869,6 +4965,13 @@
     "modules": [],
     "views": [
       "/Care/Residents/VisitCounts.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M4.F1 M4.X14 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/ArrayLambdas/AccountLedger.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -6119,6 +6222,13 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M8.F3 M8.X1 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/SupplyInvoice.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M8.F3 X16.2 0": {
     "modules": [],
     "views": [
@@ -6142,6 +6252,13 @@
     ]
   },
   "M8.F3 X16.4 1": {
+    "modules": [],
+    "views": [
+      "/Care/Round/SupplyRestock.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M8.F3 X16.4 2": {
     "modules": [],
     "views": [
       "/Care/Round/SupplyRestock.cshtml",

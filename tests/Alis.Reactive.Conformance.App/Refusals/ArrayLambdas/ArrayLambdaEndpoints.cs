@@ -8,6 +8,8 @@ public static class ArrayLambdaEndpoints
 
     public const string CensusResidents = Root + "census/residents";
 
+    public const string AccountLedgerEntries = Root + "account-ledger/entries";
+
     public const string DosesByWard = Root + "doses-by-ward/doses";
 
     public const string DosesByPriority = Root + "doses-by-priority/doses";

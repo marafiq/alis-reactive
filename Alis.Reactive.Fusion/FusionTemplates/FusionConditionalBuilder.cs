@@ -131,7 +131,7 @@ public sealed class FusionConditionalBuilder<TModel>
         => Sets(() => _parts.EventButton(text, raises, member, from, TemplateParts<TModel>.Given(css, nameof(css))));
 
     /// <summary>Adds markup the view writes, as the view writes it.</summary>
-    /// <remarks>It is written with no encoding, so it holds only markup the app writes, never data.</remarks>
+    /// <remarks>It is written as markup, not as text, so it holds only markup the app writes, never data.</remarks>
     /// <param name="html">The markup.</param>
     /// <returns>The branch's builder.</returns>
     public FusionConditionalBuilder<TModel> Raw(string html)

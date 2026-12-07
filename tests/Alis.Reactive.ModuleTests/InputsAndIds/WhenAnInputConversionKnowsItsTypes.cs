@@ -27,13 +27,34 @@ public sealed class WhenAnInputConversionKnowsItsTypes
         var inputs = document.RootElement.GetProperty("objects").GetProperty("$model").GetProperty("data").GetProperty("inputs");
 
         Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__Double").GetProperty("converted").GetProperty("shape").GetRawText(),
-            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"fraction","text":"view","overflow":"infinity"}}"""));
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"fraction","text":"view","overflow":"infinity","least":"-1.7976931348623157E308","most":"1.7976931348623157E308"}}"""));
         Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__Single").GetProperty("converted").GetProperty("shape").GetRawText(),
-            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"fraction","text":"view","overflow":"infinity"}}"""));
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"fraction","text":"view","overflow":"infinity","least":"-1.7976931348623157E308","most":"1.7976931348623157E308"}}"""));
         Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__Decimal").GetProperty("converted").GetProperty("shape").GetRawText(),
-            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"fraction","text":"view","overflow":"nothing"}}"""));
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"fraction","text":"view","overflow":"nothing","least":"-1.7976931348623157E308","most":"1.7976931348623157E308"}}"""));
         Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__Integer").GetProperty("converted").GetProperty("shape").GetRawText(),
-            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing"}}"""));
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"-2147483648","most":"2147483647"}}"""));
+        Assert.That(PlanSchema.ProblemsOf(json), Is.Empty);
+    }
+
+    [Test]
+    public void an_integer_states_its_declared_types_least_and_most_in_whole_digits_and_a_long_the_whole_numbers_a_browser_holds()
+    {
+        var html = Views.Of(new ConversionInputCard());
+        var plan = html.ReactivePlan<ConversionInputCard>();
+        html.InputField(plan, m => m.Byte).Render<IntakeBox>(HtmlString.Empty);
+        html.InputField(plan, m => m.Long).Render<IntakeBox>(HtmlString.Empty);
+        html.InputField(plan, m => m.UnsignedLong).Render<IntakeBox>(HtmlString.Empty);
+        var json = MoveInPlans.JsonOf(html.RenderPlan(plan));
+        using var document = JsonDocument.Parse(json);
+        var inputs = document.RootElement.GetProperty("objects").GetProperty("$model").GetProperty("data").GetProperty("inputs");
+
+        Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__Byte").GetProperty("converted").GetProperty("shape").GetRawText(),
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"0","most":"255"}}"""));
+        Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__Long").GetProperty("converted").GetProperty("shape").GetRawText(),
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"-9007199254740991","most":"9007199254740991"}}"""));
+        Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__UnsignedLong").GetProperty("converted").GetProperty("shape").GetRawText(),
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"0","most":"9007199254740991"}}"""));
         Assert.That(PlanSchema.ProblemsOf(json), Is.Empty);
     }
 
@@ -86,6 +107,9 @@ public sealed class ConversionInputCard
     public float? Single { get; set; }
     public decimal Decimal { get; set; }
     public int Integer { get; set; }
+    public byte Byte { get; set; }
+    public long Long { get; set; }
+    public ulong? UnsignedLong { get; set; }
     public DateTimeOffset WallChoice { get; set; }
     public DateTimeOffset MomentChoice { get; set; }
     public DateTimeOffset TextChoice { get; set; }

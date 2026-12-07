@@ -55,6 +55,20 @@ internal static class Literals
         RefuseWithin(written, declared, false, member);
     }
 
+    internal static void RefuseBesideASource(JsonElement written, JsonTypeInfo declared)
+    {
+        if (declared.IsList(out var item) && written.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var held in written.EnumerateArray()) RefuseBesideASource(held, item);
+            return;
+        }
+
+        if (declared.Kind != JsonTypeInfoKind.None || written.ValueKind != JsonValueKind.Number) return;
+        var reason = WhyJavaScriptReadsAnother(written, declared);
+        if (reason.Length == 0) return;
+        throw new InvalidOperationException($"A value the view writes beside one read from the page holds a JavaScript number, and {written.GetRawText()} is {reason}, which JavaScript reads as another value; write a finite number of at most 15 significant digits.");
+    }
+
     internal static JsonElement Kept<TValue>(TValue value, JsonSerializerOptions live, string member, Func<JsonElement, JsonElement> cut)
     {
         RefuseWhereJavaScriptReadsAnother(value, member);

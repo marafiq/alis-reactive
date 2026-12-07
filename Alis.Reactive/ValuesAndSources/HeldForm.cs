@@ -85,7 +85,12 @@ internal sealed class HeldForm
 
     internal bool MeetsInTheLiveForm(HeldForm partner) => Own is null && partner.Own is null && _fromApp != partner._fromApp;
 
-    internal LitExpression Beside<TValue>(TValue value) => Own is { } own ? new(own.Member.Written(value, typeof(TValue))) : new(JsonSerializer.SerializeToElement(value, DataOptions));
+    internal LitExpression Beside<TValue>(TValue value)
+    {
+        var written = Own is { } own ? own.Member.Written(value, typeof(TValue)) : JsonSerializer.SerializeToElement(value, DataOptions);
+        Literals.RefuseBesideASource(written, DataOptions.GetTypeInfo(typeof(TValue)));
+        return new(written);
+    }
 
     internal Expression AsItHolds<TValue>(TValue value)
     {
@@ -94,7 +99,13 @@ internal sealed class HeldForm
         return holdsTheLiveForm && LiveShapes.Converts(DataOptions.GetTypeInfo(typeof(TValue)), out var shape) ? new AsExpression(written, shape) : written;
     }
 
-    internal LitExpression Beside(object? value, Type type) => Own is { } own ? new(own.Member.Written(value, type)) : new(JsonSerializer.SerializeToElement(value, DataOptions.GetTypeInfo(type)));
+    internal LitExpression Beside(object? value, Type type)
+    {
+        var declared = DataOptions.GetTypeInfo(type);
+        var written = Own is { } own ? own.Member.Written(value, type) : JsonSerializer.SerializeToElement(value, declared);
+        Literals.RefuseBesideASource(written, declared);
+        return new(written);
+    }
 
     internal Expression IntoLive<TValue>(Expression held) => IntoLive<TValue>(held, HeldIntoLive.TakenByALiveObject);
 

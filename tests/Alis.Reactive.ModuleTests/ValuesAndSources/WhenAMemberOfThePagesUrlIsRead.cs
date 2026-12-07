@@ -17,7 +17,7 @@ public sealed class WhenAMemberOfThePagesUrlIsRead
     private const string Template = "/care/residents/wards/{Ward}";
     private const string Document = "{\"kind\":\"obj\",\"id\":\"$document\"}";
     private const string Text = "{\"kind\":\"string\",\"date\":\"none\",\"negativeZero\":\"0\"}";
-    private const string Whole = "{\"kind\":\"number\",\"of\":\"integer\",\"text\":\"invariant\",\"overflow\":\"nothing\"}";
+    private const string Whole = "{\"kind\":\"number\",\"of\":\"integer\",\"text\":\"invariant\",\"overflow\":\"nothing\",\"least\":\"-2147483648\",\"most\":\"2147483647\"}";
 
     [Test]
     public void a_member_is_read_from_the_query_by_its_binding_name_and_reads_its_start_in_place_of_text_that_does_not_convert()

@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
-import { converted, nothing, value, type Read } from "./index";
+import { converted, nothing, readsAWholeNumberPastItsBounds, value, type Read } from "./index";
 
 type Shape = Parameters<typeof converted>[1];
 type Culture = Parameters<typeof converted>[2];
@@ -27,9 +27,9 @@ const text: Shape = { kind: "string", date: "none", negativeZero: "0" };
 const wallText: Shape = { kind: "string", date: "date", negativeZero: "0" };
 const instantText: Shape = { kind: "string", date: "instant", negativeZero: "0" };
 const floatingText: Shape = { kind: "string", date: "none", negativeZero: "-0" };
-const fraction: Shape = { kind: "number", of: "fraction", text: "view", overflow: "nothing" };
-const integer: Shape = { kind: "number", of: "integer", text: "view", overflow: "nothing" };
-const invariantNumber: Shape = { kind: "number", of: "fraction", text: "invariant", overflow: "nothing" };
+const fraction: Shape = { kind: "number", of: "fraction", text: "view", overflow: "nothing", least: "-1.7976931348623157E308", most: "1.7976931348623157E308" };
+const integer: Shape = { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-2147483648", most: "2147483647" };
+const invariantNumber: Shape = { kind: "number", of: "fraction", text: "invariant", overflow: "nothing", least: "-1.7976931348623157E308", most: "1.7976931348623157E308" };
 const truth: Shape = { kind: "boolean" };
 const date: Shape = { kind: "date" };
 const instant: Shape = { kind: "instant", from: "instant" };
@@ -294,11 +294,48 @@ describe("as(expr, number)", () => {
   });
 
   test("an integer's text under the invariant culture reads as int.Parse reads it with NumberStyles.Float: a fraction of zeros or an exponent that lands on a whole number, and no other fraction (D3.11)", () => {
-    const invariantInteger: Shape = { kind: "number", of: "integer", text: "invariant", overflow: "nothing" };
+    const invariantInteger: Shape = { kind: "number", of: "integer", text: "invariant", overflow: "nothing", least: "-2147483648", most: "2147483647" };
     expect(as("2.0", invariantInteger)).toStrictEqual({ kind: "value", value: 2 });
     expect(as("1e3", invariantInteger)).toStrictEqual({ kind: "value", value: 1000 });
     expect(as("2.5", invariantInteger)).toStrictEqual(none);
     expect(as("1,000", invariantInteger)).toStrictEqual(none);
+  });
+
+  test("an integer's text reads within its .NET type's least and most, and past them reads nothing, as the host binds that type (D3.11)", () => {
+    expect(as("2147483647", integer)).toStrictEqual({ kind: "value", value: 2147483647 });
+    expect(as("-2147483648", integer)).toStrictEqual({ kind: "value", value: -2147483648 });
+    expect(as("2147483648", integer)).toStrictEqual(none);
+    expect(as("-2147483649", integer)).toStrictEqual(none);
+    expect(as("256", { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "0", most: "255" })).toStrictEqual(none);
+    expect(as("-1", { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "0", most: "18446744073709551615" })).toStrictEqual(none);
+  });
+
+  test("a long's text reads within the whole numbers a JavaScript number holds exactly, and past them reads nothing (D3.11)", () => {
+    const long: Shape = { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-9007199254740991", most: "9007199254740991" };
+    expect(as("9007199254740991", long)).toStrictEqual({ kind: "value", value: 9007199254740991 });
+    expect(as("-9007199254740991", long)).toStrictEqual({ kind: "value", value: -9007199254740991 });
+    expect(as("9007199254740992", long)).toStrictEqual(none);
+    expect(as("-9007199254740993", long)).toStrictEqual(none);
+    expect(as("9223372036854775808", long)).toStrictEqual(none);
+  });
+
+  test("a text reads a whole number past its shape's bounds only for an integer's shape, a nullable one's included, and not for a fraction or text that is no whole number (D3.11)", () => {
+    const long: Shape = { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-9007199254740991", most: "9007199254740991" };
+    expect(readsAWholeNumberPastItsBounds("9007199254740993", long, americanOnNet10)).toBe(true);
+    expect(readsAWholeNumberPastItsBounds(" -9007199254740992 ", nullable(long), americanOnNet10)).toBe(true);
+    expect(readsAWholeNumberPastItsBounds("9007199254740991", long, americanOnNet10)).toBe(false);
+    expect(readsAWholeNumberPastItsBounds("12a", long, americanOnNet10)).toBe(false);
+    expect(readsAWholeNumberPastItsBounds("1e400", fraction, americanOnNet10)).toBe(false);
+    expect(readsAWholeNumberPastItsBounds("2147483648", integer, americanOnNet10)).toBe(true);
+    expect(readsAWholeNumberPastItsBounds("21474836.475e2", { kind: "number", of: "integer", text: "invariant", overflow: "nothing", least: "-2147483648", most: "2147483647" }, americanOnNet10)).toBe(false);
+  });
+
+  test("an integer's text under the invariant culture is held to its type's range at the whole number its fraction and exponent land on (D3.11)", () => {
+    const invariantInteger: Shape = { kind: "number", of: "integer", text: "invariant", overflow: "nothing", least: "-2147483648", most: "2147483647" };
+    expect(as("2147483647.0", invariantInteger)).toStrictEqual({ kind: "value", value: 2147483647 });
+    expect(as("2.147483648e9", invariantInteger)).toStrictEqual(none);
+    expect(as("21474836.47e2", invariantInteger)).toStrictEqual({ kind: "value", value: 2147483647 });
+    expect(as("1e-1", invariantInteger)).toStrictEqual(none);
   });
 
   test("a boolean converts to 1 or 0", () => {
@@ -312,13 +349,13 @@ describe("as(expr, number)", () => {
   });
 
   test("overflow text binds infinity for net10 floating types and nothing for decimal, integers and net48 numbers", () => {
-    expect(as("1e400", { kind: "number", of: "fraction", text: "view", overflow: "infinity" })).toStrictEqual({ kind: "value", value: Number.POSITIVE_INFINITY });
-    expect(as("-1e400", { kind: "number", of: "fraction", text: "invariant", overflow: "infinity" })).toStrictEqual({ kind: "value", value: Number.NEGATIVE_INFINITY });
+    expect(as("1e400", { kind: "number", of: "fraction", text: "view", overflow: "infinity", least: "-1.7976931348623157E308", most: "1.7976931348623157E308" })).toStrictEqual({ kind: "value", value: Number.POSITIVE_INFINITY });
+    expect(as("-1e400", { kind: "number", of: "fraction", text: "invariant", overflow: "infinity", least: "-1.7976931348623157E308", most: "1.7976931348623157E308" })).toStrictEqual({ kind: "value", value: Number.NEGATIVE_INFINITY });
     expect(as("1e400", fraction)).toStrictEqual(none);
     expect(as("1e400", integer)).toStrictEqual(none);
-    expect(asUnder(germanOnNet48, "1e400", { kind: "number", of: "fraction", text: "view", overflow: "nothing" })).toStrictEqual(none);
-    expect(asUnder(germanOnNet48, "-1e400", { kind: "number", of: "fraction", text: "invariant", overflow: "nothing" })).toStrictEqual(none);
-    expect(as("1e300", { kind: "number", of: "fraction", text: "invariant", overflow: "infinity" })).toStrictEqual({ kind: "value", value: 1e300 });
+    expect(asUnder(germanOnNet48, "1e400", { kind: "number", of: "fraction", text: "view", overflow: "nothing", least: "-1.7976931348623157E308", most: "1.7976931348623157E308" })).toStrictEqual(none);
+    expect(asUnder(germanOnNet48, "-1e400", { kind: "number", of: "fraction", text: "invariant", overflow: "nothing", least: "-1.7976931348623157E308", most: "1.7976931348623157E308" })).toStrictEqual(none);
+    expect(as("1e300", { kind: "number", of: "fraction", text: "invariant", overflow: "infinity", least: "-1.7976931348623157E308", most: "1.7976931348623157E308" })).toStrictEqual({ kind: "value", value: 1e300 });
   });
 });
 

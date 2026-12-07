@@ -98,7 +98,7 @@ public sealed class WhenAConversionCarriesItsClrMeaning
         using var document = JsonDocument.Parse(json);
 
         Assert.That(document.RootElement.GetProperty("handlers")[0].GetProperty("do")[0].GetProperty("value").GetRawText(),
-            Is.EqualTo("""{"kind":"as","expr":{"kind":"as","expr":{"kind":"data","path":[{"name":"ratio","requires":[],"absent":{"kind":"start","value":"0"}}],"target":{"kind":"get","path":["numbers"],"members":"required","target":{"kind":"obj","id":"meter"}}},"shape":{"kind":"number","of":"fraction","text":"invariant","overflow":"infinity"}},"shape":{"kind":"string","date":"none","negativeZero":"-0"}}"""));
+            Is.EqualTo("""{"kind":"as","expr":{"kind":"as","expr":{"kind":"data","path":[{"name":"ratio","requires":[],"absent":{"kind":"start","value":"0"}}],"target":{"kind":"get","path":["numbers"],"members":"required","target":{"kind":"obj","id":"meter"}}},"shape":{"kind":"number","of":"fraction","text":"invariant","overflow":"infinity","least":"-1.7976931348623157E308","most":"1.7976931348623157E308"}},"shape":{"kind":"string","date":"none","negativeZero":"-0"}}"""));
         Assert.That(PlanSchema.ProblemsOf(json), Is.Empty);
     }
 

@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 using Alis.Reactive.PathsAndWire;
 using Alis.Reactive.Schema;
+using Alis.Reactive.ValuesAndSources;
 
 namespace Alis.Reactive.Declarations;
 
@@ -33,7 +34,15 @@ internal static class PayloadShapes
     };
 
     internal static Shape? WrittenAsANumber(JsonElement start, JsonTypeInfo member)
-        => member.Kind == JsonTypeInfoKind.None && start.ValueKind == JsonValueKind.Number ? Number(NumberOf.Integer, member) : null;
+    {
+        if (member.Kind != JsonTypeInfoKind.None) return null;
+        if (start.ValueKind == JsonValueKind.Number) return Number(NumberOf.Integer, member);
+        return HoldsAnEnumWrittenAsANumber(member) ? new NullableShape(Number(NumberOf.Integer, member)) : null;
+    }
 
-    private static NumberShape Number(NumberOf of, JsonTypeInfo member) => new(of, NumberCulture.Invariant, ConversionShapes.OverflowOf(member));
+    private static bool HoldsAnEnumWrittenAsANumber(JsonTypeInfo member)
+        => Nullable.GetUnderlyingType(member.Type) is { } held && EnumRows.IsEnum(held)
+            && JsonSerializer.SerializeToElement(Enum.ToObject(held, 0), member.Options.GetTypeInfo(held)).ValueKind == JsonValueKind.Number;
+
+    private static NumberShape Number(NumberOf of, JsonTypeInfo member) => ConversionShapes.Number(of, NumberCulture.Invariant, member);
 }

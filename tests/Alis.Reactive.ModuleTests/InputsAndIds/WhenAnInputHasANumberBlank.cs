@@ -23,7 +23,7 @@ public sealed class WhenAnInputHasANumberBlank
         var json = MoveInPlans.JsonOf(html.RenderPlan(plan));
         using var document = JsonDocument.Parse(json);
         Assert.That(document.RootElement.GetProperty("objects").GetProperty("$model").GetProperty("data").GetProperty("inputs").GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_NumberCard__Nights").GetProperty("converted").GetRawText(),
-            Is.EqualTo("""{"kind":"as","expr":{"kind":"get","path":["value"],"members":"required","target":{"kind":"obj","id":"Alis_Reactive_ModuleTests_InputsAndIds_NumberCard__Nights"}},"shape":{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing"}}}"""));
+            Is.EqualTo("""{"kind":"as","expr":{"kind":"get","path":["value"],"members":"required","target":{"kind":"obj","id":"Alis_Reactive_ModuleTests_InputsAndIds_NumberCard__Nights"}},"shape":{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"-2147483648","most":"2147483647"}}}"""));
         Assert.That(document.RootElement.GetProperty("objects").GetProperty("$model").GetProperty("data").GetProperty("inputs").GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_NumberCard__Nights").GetProperty("blank").GetRawText(), Is.EqualTo("""{"kind":"lit","value":5}"""));
         Assert.That(PlanSchema.ProblemsOf(json), Is.Empty);
     }
@@ -38,7 +38,7 @@ public sealed class WhenAnInputHasANumberBlank
         var json = MoveInPlans.JsonOf(html.RenderPlan(plan));
         using var document = JsonDocument.Parse(json);
         Assert.That(document.RootElement.GetProperty("objects").GetProperty("$model").GetProperty("data").GetProperty("inputs").GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_NumberCard__Extra").GetProperty("converted").GetRawText(),
-            Is.EqualTo("""{"kind":"as","expr":{"kind":"get","path":["value"],"members":"required","target":{"kind":"obj","id":"Alis_Reactive_ModuleTests_InputsAndIds_NumberCard__Extra"}},"shape":{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing"}}}"""));
+            Is.EqualTo("""{"kind":"as","expr":{"kind":"get","path":["value"],"members":"required","target":{"kind":"obj","id":"Alis_Reactive_ModuleTests_InputsAndIds_NumberCard__Extra"}},"shape":{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"-2147483648","most":"2147483647"}}}"""));
         Assert.That(document.RootElement.GetProperty("objects").GetProperty("$model").GetProperty("data").GetProperty("inputs").GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_NumberCard__Extra").GetProperty("blank").GetRawText(), Is.EqualTo("""{"kind":"lit","value":7}"""));
         Assert.That(PlanSchema.ProblemsOf(json), Is.Empty);
     }

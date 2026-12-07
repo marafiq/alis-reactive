@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Net;
 using Alis.Reactive.TriggersAndPipelines;
 
 namespace Alis.Reactive.Fusion.FusionTemplates;
@@ -16,14 +15,14 @@ internal sealed class TemplateParts<TModel>
     internal void Read<TProperty>(Expression<Func<TModel, TProperty>> property)
         => Reads(property, read => read);
 
-    internal void Text(string text) => _parts.Add(_ => Encoded(Given(text, nameof(text))));
+    internal void Text(string text) => _parts.Add(_ => TemplateLiterals.Text(Given(text, nameof(text))));
 
     internal void Span<TProperty>(Expression<Func<TModel, TProperty>> property, string css)
         => Reads(property, read => "<span" + Class(css) + ">" + read + "</span>");
 
     internal void Span(string text, string css)
     {
-        var shown = Encoded(Given(text, nameof(text)));
+        var shown = TemplateLiterals.Text(Given(text, nameof(text)));
         _parts.Add(_ => "<span" + Class(css) + ">" + shown + "</span>");
     }
 
@@ -34,7 +33,7 @@ internal sealed class TemplateParts<TModel>
     }
 
     internal void Img<TProperty>(Expression<Func<TModel, TProperty>> srcProperty, string css, string alt)
-        => Reads(srcProperty, read => "<img src=\"" + read + "\"" + Class(css) + (alt.Length == 0 ? "" : " alt=\"" + Encoded(alt) + "\"") + ">");
+        => Reads(srcProperty, read => "<img src=\"" + read + "\"" + Class(css) + (alt.Length == 0 ? "" : " alt=\"" + TemplateLiterals.Text(alt) + "\"") + ">");
 
     internal void Link<THref, TText>(Expression<Func<TModel, THref>> hrefProperty, Expression<Func<TModel, TText>> textProperty, string css)
     {
@@ -45,7 +44,7 @@ internal sealed class TemplateParts<TModel>
 
     internal void EventButton<TPayload, TProperty>(string text, AppEvent<TPayload> raises, Expression<Func<TPayload, TProperty>> member, Expression<Func<TModel, TProperty>> from, string css)
     {
-        var shown = Encoded(Given(text, nameof(text)));
+        var shown = TemplateLiterals.Text(Given(text, nameof(text)));
         _ = raises ?? throw new ArgumentNullException(nameof(raises));
         _ = member ?? throw new ArgumentNullException(nameof(member));
         _ = from ?? throw new ArgumentNullException(nameof(from));
@@ -71,13 +70,11 @@ internal sealed class TemplateParts<TModel>
 
     internal void Raw(string html)
     {
-        var written = Given(html, nameof(html));
+        var written = TemplateLiterals.Markup(Given(html, nameof(html)));
         _parts.Add(_ => written);
     }
 
-    internal static string Class(string css) => css.Length == 0 ? "" : " class=\"" + Encoded(css) + "\"";
-
-    internal static string Encoded(string text) => WebUtility.HtmlEncode(text);
+    internal static string Class(string css) => css.Length == 0 ? "" : " class=\"" + TemplateLiterals.Text(css) + "\"";
 
     internal static string Given(string text, string name) => text ?? throw new ArgumentNullException(name);
 

@@ -184,6 +184,9 @@ the container sends them (D16.5).
 - `shape`: the member's shape;
 - `before` and `after`: the text around the typed text in the binder's message, "The value '" and "' is not valid
   for Age." (D16.7).
+- `past`: the text after the typed text when it reads as a whole number past its shape's `least` and `most`: the
+  binder's `after` for a type the browser holds whole, and "' for Account is past ±9007199254740991, the whole numbers a
+  browser holds exactly." for a `long` or a `ulong` (D3.11).
 
 `BoundObject` carries:
 - `path`;
@@ -369,7 +372,7 @@ and nothing where it holds null (D6.14).
 | Kind | Carries | Holds | Converts |
 |------|---------|-------|----------|
 | `string` | `date`: `none`, `date` or `instant`; `negativeZero`: text | | yes: C# states the source's declared date type and the text its number type writes for negative zero on this host under the view's culture; a list takes its leaf item's facts (D3.4, D3.11) |
-| `number` | `of`: `integer` or `fraction`; `text`: `view` or `invariant`; `overflow`: `nothing` or `infinity` | | yes: C# states whether this host binds text past the double's range for the member's .NET type; a text under the view's culture with the culture's number text for `of`, or under the invariant culture with `NumberStyles.Float`, an integer's text read whole as `int.Parse` reads it (D3.11) |
+| `number` | `of`: `integer` or `fraction`; `text`: `view` or `invariant`; `overflow`: `nothing` or `infinity`; `least` and `most`: texts | | yes: C# states whether this host binds text past the double's range for the member's .NET type; a text under the view's culture with the culture's number text for `of`, or under the invariant culture with `NumberStyles.Float`, an integer's text read whole as `int.Parse` reads it (D3.11); `least` and `most` are an integer type's least and most value in invariant digits, a `long`'s and a `ulong`'s held to ±9007199254740991, else the double's, and a text whose number lies past them reads as `overflow` states, an integer's held to them at its exact digits (D3.11) |
 | `boolean` | | | yes |
 | `date` | | | yes |
 | `instant` | `from`: `none`, `date` or `instant` | | yes: the source's declared date type; `none` admits text alone, `date` reads a Date's wall at the view's zone, and `instant` keeps its moment (D3.12) |
@@ -620,7 +623,8 @@ The diff beyond the kinds, each with the decision that makes it:
   `live` move to `model`'s `containers` as `Container`; and `FormField`'s `items` and `value` functions leave (D16.2,
   D14.8, D16.14);
 - `PlanDocument` gains `culture` (N3.4), `timeZone` (N3.5) and `trace` (Q20), and `version` becomes 7;
-- `number` gains `of`, `text` and `overflow` (D3.11);
+- `number` gains `of`, `text`, `overflow`, `least` and `most` (D3.11);
+- `BoundScalar` gains `past`, the message's end for a whole number past its shape's bounds (D3.11);
 - `string` gains `date` and `negativeZero`, `instant` gains `from`, and each `object` field gains `nothing` beside its `shape` (D3.4, D3.11, D3.12, D3.13);
 - the shapes gain `enum`, whose rows map an enum from the form its source holds it in to the form a live object holds (D7.7, the owner,
   2026-11-17);

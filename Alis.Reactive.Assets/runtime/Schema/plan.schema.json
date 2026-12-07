@@ -552,13 +552,21 @@
         },
         "overflow": {
           "$ref": "#/$defs/NumberOverflow"
+        },
+        "least": {
+          "type": "string"
+        },
+        "most": {
+          "type": "string"
         }
       },
       "required": [
         "kind",
         "of",
         "text",
-        "overflow"
+        "overflow",
+        "least",
+        "most"
       ],
       "additionalProperties": false
     },
@@ -1386,13 +1394,17 @@
         },
         "after": {
           "type": "string"
+        },
+        "past": {
+          "type": "string"
         }
       },
       "required": [
         "path",
         "shape",
         "before",
-        "after"
+        "after",
+        "past"
       ],
       "additionalProperties": false
     },

@@ -104,8 +104,9 @@ public sealed class RequestDefaults
 
     /// <summary>Shows the page's busy indicator on what a request updates, from its start to its end.</summary>
     /// <remarks>
-    /// The indicator shows on each element and component the request's success route writes outside a condition, and
-    /// on the page when it writes none. A request names its own elements with <c>Busy</c>, or shows none with <c>NoBusy()</c>.
+    /// The indicator shows on each element and component the request's success route writes or loads outside a
+    /// condition and on the element of the container the request sends, and on the page when it holds none of them. A
+    /// request names its own elements with <c>Busy</c>, or shows none with <c>NoBusy()</c>.
     /// </remarks>
     /// <returns>The defaults.</returns>
     public RequestDefaults ShowBusy()

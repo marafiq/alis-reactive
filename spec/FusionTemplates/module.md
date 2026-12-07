@@ -63,7 +63,7 @@ Each name is gate 2's; each door is the capability it carries.
   plan carries on both hosts (M22.D3), as `Html.Raises(plan, appEvent)` takes them (M1.N5). It replaces `Render()` and
   the `ToString()` override, which have no options to name by.
 
-The meanings `M22.D1` to `M22.D5` are in `spec/FusionTemplates/features.json`, each on the feature it gives.
+The meanings `M22.D1` to `M22.D6` are in `spec/FusionTemplates/features.json`, each on the feature it gives.
 
 ## Improvements
 
@@ -78,6 +78,15 @@ The meanings `M22.D1` to `M22.D5` are in `spec/FusionTemplates/features.json`, e
   that starts with on. The rewrite writes each read through
   the Fusion text helper with the item's prefix written (M22.D1), since the engine passes a bare argument that holds the
   word window or data as a global (`@syncfusion/ej2-base/src/template.js:151-153`).
+- The view's own text shows as written (M22.D6, M22.X12). Both lines write it into the template as supplied
+  (`Alis.Reactive.Fusion/Templates/FusionTemplateBuilder.cs:26-27` at 623dd4a27,
+  `Alis.Reactive.Fusion/Templates/FusionTemplateBuilder.cs:86-88` at 65fdf118d), and the engine runs the text between
+  `${` and `}` as JavaScript, reads a backslash as an escape of the string its code holds, and deletes each line break
+  and run of whitespace (`@syncfusion/ej2-base/src/template.js:17`, `@syncfusion/ej2-base/src/template.js:70-71`,
+  `@syncfusion/ej2-base/src/template.js:114`). The rewrite writes every text of the view a door takes through one
+  writer, with `$` written `&#36;`, `\` written `&#92;` and the whitespace the engine deletes written as references.
+  What is a name and not text is refused rather than written otherwise: an `Attr` name outside an attribute name's
+  characters where the view renders (M22.X13), and an event name that holds `$` or `\` where it is declared (M22.X14).
 - A read past a missing holder shows nothing, and the component's other rows render (D15.3, X15.2). Neither line
   guards a holder, and the engine stops the grid at the first row that lacks one
   (`probe:ej2-grid-template-unguarded-holder`); the rewrite guards each holder of a read's path (M22.D2).

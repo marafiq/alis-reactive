@@ -13,8 +13,8 @@ export class ConformanceElement extends HTMLElement {
         const root = this.shadowRoot ?? this.attachShadow({ mode: "open" });
         const view = new ComponentView(root);
         view.input("Key", "text");
-        view.button("Open with room", () => { this.dispatchEvent(new CustomEvent("opened", { detail: { room: start.room } })); });
-        view.button("Open with no room", () => { this.dispatchEvent(new CustomEvent("opened")); });
+        view.button("Open with room", () => { this.dispatchEvent(new CustomEvent("opened", { bubbles: true, detail: { room: start.room } })); });
+        view.button("Open with no room", () => { this.dispatchEvent(new CustomEvent("opened", { bubbles: true })); });
         this.view = view;
     }
     destroy(): void {

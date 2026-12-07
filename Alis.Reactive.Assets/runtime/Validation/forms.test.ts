@@ -92,9 +92,19 @@ const wardCard: Registration = {
 
 const supplies: Registration = {
   validator: "Supplies", ruleSet: "default", start: { count: 0 },
-  scalars: [{ path: ["count"], shape: { kind: "number", of: "integer", text: "view", overflow: "nothing" }, before: "The value '", after: "' is not valid for Count." }],
+  scalars: [{ path: ["count"], shape: { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-2147483648", most: "2147483647" }, before: "The value '", after: "' is not valid for Count.", past: "' is not valid for Count." }],
   objects: [], lists: [],
   rules: group([field(["count"], "'Count' must be greater than '0'.", counted)]),
+};
+
+const invoices: Registration = {
+  validator: "Invoices", ruleSet: "default", start: { invoice: 0 },
+  scalars: [{
+    path: ["invoice"], shape: { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-9007199254740991", most: "9007199254740991" }, before: "The value '",
+    after: "' is not valid for Invoice.", past: "' for Invoice is past ±9007199254740991, the whole numbers a browser holds exactly.",
+  }],
+  objects: [], lists: [],
+  rules: group([]),
 };
 
 const deputyCard = (deputyStart: string): Registration => ({
@@ -180,6 +190,17 @@ describe("when alis.form checks the body a container sends", () => {
   test("NoTypedValueLost: a text its member cannot hold fails it with the binder's message, and its rules are skipped", () => {
     const page = forms([supplies], { Count: "12a" });
     expect(page.validate(check("Supplies", { count: 0 }, [sent("Count", ["count"])]))).toStrictEqual([{ name: "Count", message: "The value '12a' is not valid for Count." }]);
+  });
+
+  test("a whole number past its member's bounds fails it with the scalar's past message, and any other text with the binder's (D3.11)", () => {
+    expect(forms([invoices], { Invoice: "9007199254740993" }).validate(check("Invoices", { invoice: 0 }, [sent("Invoice", ["invoice"])])))
+      .toStrictEqual([{ name: "Invoice", message: "The value '9007199254740993' for Invoice is past ±9007199254740991, the whole numbers a browser holds exactly." }]);
+    expect(forms([invoices], { Invoice: "-9007199254740992" }).validate(check("Invoices", { invoice: 0 }, [sent("Invoice", ["invoice"])])))
+      .toStrictEqual([{ name: "Invoice", message: "The value '-9007199254740992' for Invoice is past ±9007199254740991, the whole numbers a browser holds exactly." }]);
+    expect(forms([invoices], { Invoice: "12a" }).validate(check("Invoices", { invoice: 0 }, [sent("Invoice", ["invoice"])])))
+      .toStrictEqual([{ name: "Invoice", message: "The value '12a' is not valid for Invoice." }]);
+    expect(forms([invoices], { Invoice: "9007199254740991.5" }).validate(check("Invoices", { invoice: 0 }, [sent("Invoice", ["invoice"])])))
+      .toStrictEqual([{ name: "Invoice", message: "The value '9007199254740991.5' is not valid for Invoice." }]);
   });
 
   test("NoTypedValueLost: a text that converts is checked by the member's rules", () => {

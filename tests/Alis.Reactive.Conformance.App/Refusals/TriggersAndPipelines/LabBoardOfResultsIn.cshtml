@@ -1,0 +1,16 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model LabBoard
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Lab board";
+    var plan = Html.ReactivePlan<LabBoard>();
+}
+<h1>@Model.Ward</h1>
+<button type="button" @Html.Raises(plan, LabBoards.ResultsIn)>Results are in</button>
+<p>Results: <span id="lab-results">pending</span></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(LabBoards.ResultsIn, pipeline => pipeline.Element("lab-results").Text.Set("Results ready")));
+}
+@Html.RenderPlan(plan)

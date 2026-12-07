@@ -9,6 +9,10 @@ namespace Alis.Reactive.PathsAndWire;
 
 internal static class ConversionShapes
 {
+    private const long LastWholeNumberJavaScriptHolds = 9007199254740991L;
+    private static readonly string DoublesLeast = RoundTripped(double.MinValue);
+    private static readonly string DoublesMost = RoundTripped(double.MaxValue);
+
     internal static StringShape TextOf(JsonTypeInfo source, CultureInfo culture)
     {
         if (source.IsList(out var item)) return TextOf(item, culture);
@@ -50,7 +54,36 @@ internal static class ConversionShapes
         }
     }
 
-    internal static NumberOverflow OverflowOf(JsonTypeInfo member)
+    internal static NumberShape Number(NumberOf of, NumberCulture text, JsonTypeInfo member)
+    {
+        var (least, most) = RangeOf(member);
+        return new(of, text, OverflowOf(member), least, most);
+    }
+
+    internal static NumberShape Number(NumberOf of, NumberCulture text, NumberOverflow overflow) => new(of, text, overflow, DoublesLeast, DoublesMost);
+
+    internal static bool HeldToTheWholeNumbersJavaScriptHolds(JsonTypeInfo member) => member is JsonTypeInfo<long> or JsonTypeInfo<long?> or JsonTypeInfo<ulong> or JsonTypeInfo<ulong?>;
+
+    private static (string Least, string Most) RangeOf(JsonTypeInfo member) => member switch
+    {
+        JsonTypeInfo<byte> or JsonTypeInfo<byte?> => Range(byte.MinValue, byte.MaxValue),
+        JsonTypeInfo<sbyte> or JsonTypeInfo<sbyte?> => Range(sbyte.MinValue, sbyte.MaxValue),
+        JsonTypeInfo<short> or JsonTypeInfo<short?> => Range(short.MinValue, short.MaxValue),
+        JsonTypeInfo<ushort> or JsonTypeInfo<ushort?> => Range(ushort.MinValue, ushort.MaxValue),
+        JsonTypeInfo<int> or JsonTypeInfo<int?> => Range(int.MinValue, int.MaxValue),
+        JsonTypeInfo<uint> or JsonTypeInfo<uint?> => Range(uint.MinValue, uint.MaxValue),
+        JsonTypeInfo<long> or JsonTypeInfo<long?> => Range(-LastWholeNumberJavaScriptHolds, LastWholeNumberJavaScriptHolds),
+        JsonTypeInfo<ulong> or JsonTypeInfo<ulong?> => Range(0UL, (ulong)LastWholeNumberJavaScriptHolds),
+        _ => (DoublesLeast, DoublesMost),
+    };
+
+    private static (string Least, string Most) Range<T>(T least, T most)
+        where T : IFormattable
+        => (least.ToString(null, CultureInfo.InvariantCulture), most.ToString(null, CultureInfo.InvariantCulture));
+
+    private static string RoundTripped(double number) => number.ToString("R", CultureInfo.InvariantCulture).Replace("E+", "E");
+
+    private static NumberOverflow OverflowOf(JsonTypeInfo member)
     {
         var accepts = member switch
         {

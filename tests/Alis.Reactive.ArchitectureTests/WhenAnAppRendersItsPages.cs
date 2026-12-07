@@ -124,6 +124,25 @@ public class WhenAnAppRendersItsPages
     }
 
     [AcceptedCase]
+    public async Task a_refusal_page_whose_type_fails_to_start_on_a_refusal_is_accepted_as_refused_by_design()
+    {
+        await using var app = await AnApp(ward => ward.MapGet(RefusalPages.Area + "census", string () => throw new TypeInitializationException("Ward.Events", new InvalidOperationException("The ward's census is not loaded."))));
+
+        var swept = await Sweep(app.GetTestServer());
+
+        Assert.That(swept.Problems, Is.Empty);
+        Assert.That(swept.RefusedByDesign, Is.EqualTo(new[] { "/refusals/census" }));
+    }
+
+    [RefusedCase]
+    public async Task a_refusal_page_whose_type_fails_to_start_on_anything_else_is_refused_by_its_address()
+    {
+        await using var app = await AnApp(ward => ward.MapGet(RefusalPages.Area + "census", string () => throw new TypeInitializationException("Ward.Events", new FormatException("The census holds no number."))));
+
+        Assert.That((await Sweep(app.GetTestServer())).Problems, Is.EqualTo(new[] { "GET /refusals/census answered 500" }));
+    }
+
+    [AcceptedCase]
     public async Task a_refusal_page_that_refuses_is_accepted_as_refused_by_design()
     {
         await using var app = await AnApp(ward => ward.MapGet(RefusalPages.Area + "census", string () => throw new InvalidOperationException("The ward's census is not loaded.")));
@@ -273,7 +292,7 @@ public class WhenAnAppRendersItsPages
             var answer = await Open(browser, watched, next.Address);
             if (answer.Thrown.Any(HoldsADoorThatIsNotBuilt))
                 notBuilt.Add(next.Address);
-            else if (IsARefusalPage(next.Address) && answer.Thrown.OfType<InvalidOperationException>().Any())
+            else if (IsARefusalPage(next.Address) && answer.Thrown.Any(Refuses))
                 refusedByDesign.Add(next.Address);
             else if (answer.Status is < 200 or > 299)
                 problems.Add($"GET {next.Address} answered {answer.Status}" + (next.LinkedFrom == AnEndpointOfTheApp ? "" : $", a link on {next.LinkedFrom}"));
@@ -329,6 +348,9 @@ public class WhenAnAppRendersItsPages
     }
 
     private static bool IsARefusalPage(string address) => address.StartsWith(RefusalPages.Area, StringComparison.Ordinal);
+
+    private static bool Refuses(Exception thrown)
+        => thrown is InvalidOperationException || (thrown is TypeInitializationException { InnerException: { } inner } && Refuses(inner));
 
     private static bool HoldsADoorThatIsNotBuilt(Exception thrown)
         => thrown is NotImplementedException || (thrown.InnerException is { } inner && HoldsADoorThatIsNotBuilt(inner));

@@ -25,12 +25,15 @@ interface NumberStyle {
   readonly decimalPoint: boolean;
   readonly thousands: boolean;
   readonly exponent: boolean;
-  readonly whole: boolean;
 }
 
-const invariantFloat: NumberStyle = { decimal: ".", group: ",", decimalPoint: true, thousands: false, exponent: true, whole: false };
+interface DecimalText {
+  readonly negative: boolean;
+  readonly digits: string;
+  readonly exponent: number;
+}
 
-const invariantInteger: NumberStyle = { ...invariantFloat, whole: true };
+const invariantFloat: NumberStyle = { decimal: ".", group: ",", decimalPoint: true, thousands: false, exponent: true };
 
 const earliestInstant = -62_135_596_800_000;
 
@@ -125,7 +128,7 @@ function asNumber(held: unknown, shape: NumberShape, culture: Culture): Read {
   if (typeof held === "boolean") return value(held ? 1 : 0);
   if (held instanceof Date) return isMoment(held) ? value(held.getTime()) : nothing;
   if (typeof held !== "string" || isBlank(held)) return nothing;
-  return numberOf(held, styleOf(shape, culture), shape.overflow);
+  return numberOf(held, styleOf(shape, culture), shape);
 }
 
 function styleOf(shape: NumberShape, culture: Culture): NumberStyle {
@@ -133,35 +136,46 @@ function styleOf(shape: NumberShape, culture: Culture): NumberStyle {
     case "view":
       return viewStyle(shape.of, culture);
     case "invariant":
-      return invariantStyle(shape.of);
-    default:
-      return assertNever(shape.text);
-  }
-}
-
-function invariantStyle(of: NumberOf): NumberStyle {
-  switch (of) {
-    case "integer":
-      return invariantInteger;
-    case "fraction":
       return invariantFloat;
     default:
-      return assertNever(of);
+      return assertNever(shape.text);
   }
 }
 
 function viewStyle(of: NumberOf, culture: Culture): NumberStyle {
   switch (of) {
     case "integer":
-      return { decimal: culture.decimal, group: culture.group, decimalPoint: false, thousands: culture.integer.group, exponent: culture.integer.exponent, whole: true };
+      return { decimal: culture.decimal, group: culture.group, decimalPoint: false, thousands: culture.integer.group, exponent: culture.integer.exponent };
     case "fraction":
-      return { decimal: culture.decimal, group: culture.group, decimalPoint: true, thousands: culture.fraction.group, exponent: culture.fraction.exponent, whole: false };
+      return { decimal: culture.decimal, group: culture.group, decimalPoint: true, thousands: culture.fraction.group, exponent: culture.fraction.exponent };
     default:
       return assertNever(of);
   }
 }
 
-function numberOf(text: string, style: NumberStyle, overflow: NumberOverflow): Read {
+export function readsAWholeNumberPastItsBounds(text: string, shape: Shape, culture: Culture): boolean {
+  if (shape.kind === "nullable") return readsAWholeNumberPastItsBounds(text, shape.inner, culture);
+  if (shape.kind !== "number" || shape.of !== "integer") return false;
+  const written = writtenNumber(text, styleOf(shape, culture));
+  if (written === undefined) return false;
+  const exact = decimalText(written);
+  return exact.digits.length <= exact.exponent && sideOfBounds(exact, shape) !== 0;
+}
+
+function numberOf(text: string, style: NumberStyle, shape: NumberShape): Read {
+  const written = writtenNumber(text, style);
+  if (written === undefined) return nothing;
+  switch (shape.of) {
+    case "integer":
+      return wholeNumberOf(written, shape);
+    case "fraction":
+      return fractionOf(Number(written), shape);
+    default:
+      return assertNever(shape.of);
+  }
+}
+
+function writtenNumber(text: string, style: NumberStyle): string | undefined {
   let at = pastNumberWhite(text, 0);
   let written = "";
   if (text.startsWith("+", at)) at += 1;
@@ -184,7 +198,7 @@ function numberOf(text: string, style: NumberStyle, overflow: NumberOverflow): R
       at += style.group.length;
     } else break;
   }
-  if (!digits) return nothing;
+  if (!digits) return undefined;
   if (style.exponent && (text.startsWith("e", at) || text.startsWith("E", at))) {
     const power = exponentAt(text, at + 1);
     if (power !== undefined) {
@@ -192,20 +206,76 @@ function numberOf(text: string, style: NumberStyle, overflow: NumberOverflow): R
       at = power.end;
     }
   }
-  if (pastNumberWhite(text, at) !== text.length) return nothing;
-  const read = Number(written);
-  if (!Number.isFinite(read)) {
-    switch (overflow) {
-      case "nothing":
-        return nothing;
-      case "infinity":
-        return value(read);
-      default:
-        return assertNever(overflow);
-    }
+  return pastNumberWhite(text, at) === text.length ? written : undefined;
+}
+
+function wholeNumberOf(written: string, shape: NumberShape): Read {
+  const exact = decimalText(written);
+  if (exact.digits.length > exact.exponent) return nothing;
+  const side = sideOfBounds(exact, shape);
+  if (side < 0) return overflowed(shape.overflow, Number.NEGATIVE_INFINITY);
+  if (side > 0) return overflowed(shape.overflow, Number.POSITIVE_INFINITY);
+  return value(Number(written) + 0);
+}
+
+function sideOfBounds(exact: DecimalText, shape: NumberShape): number {
+  if (compared(exact, decimalText(shape.least)) < 0) return -1;
+  if (compared(exact, decimalText(shape.most)) > 0) return 1;
+  return 0;
+}
+
+function fractionOf(read: number, shape: NumberShape): Read {
+  if (read < Number(shape.least)) return overflowed(shape.overflow, Number.NEGATIVE_INFINITY);
+  if (read > Number(shape.most)) return overflowed(shape.overflow, Number.POSITIVE_INFINITY);
+  return value(read);
+}
+
+function overflowed(overflow: NumberOverflow, infinity: number): Read {
+  switch (overflow) {
+    case "nothing":
+      return nothing;
+    case "infinity":
+      return value(infinity);
+    default:
+      return assertNever(overflow);
   }
-  if (!style.whole) return value(read);
-  return Number.isInteger(read) ? value(read + 0) : nothing;
+}
+
+function decimalText(text: string): DecimalText {
+  const negative = text.startsWith("-");
+  const unsigned = negative || text.startsWith("+") ? text.slice(1) : text;
+  const marker = Math.max(unsigned.indexOf("e"), unsigned.indexOf("E"));
+  const mantissa = marker < 0 ? unsigned : unsigned.slice(0, marker);
+  const power = marker < 0 ? 0 : Number(unsigned.slice(marker + 1));
+  const point = mantissa.indexOf(".");
+  const whole = point < 0 ? mantissa : mantissa.slice(0, point);
+  const all = point < 0 ? mantissa : whole + mantissa.slice(point + 1);
+  let first = 0;
+  while (first < all.length && all.charAt(first) === "0") first += 1;
+  let last = all.length;
+  while (last > first && all.charAt(last - 1) === "0") last -= 1;
+  return { negative, digits: all.slice(first, last), exponent: whole.length - first + power };
+}
+
+function compared(one: DecimalText, other: DecimalText): number {
+  const oneSign = signOf(one);
+  const otherSign = signOf(other);
+  if (oneSign !== otherSign || oneSign === 0) return oneSign - otherSign;
+  return oneSign * magnitudeCompared(one, other);
+}
+
+function signOf(text: DecimalText): number {
+  if (text.digits.length === 0) return 0;
+  return text.negative ? -1 : 1;
+}
+
+function magnitudeCompared(one: DecimalText, other: DecimalText): number {
+  if (one.exponent !== other.exponent) return one.exponent < other.exponent ? -1 : 1;
+  const length = Math.max(one.digits.length, other.digits.length);
+  const oneDigits = one.digits.padEnd(length, "0");
+  const otherDigits = other.digits.padEnd(length, "0");
+  if (oneDigits === otherDigits) return 0;
+  return oneDigits < otherDigits ? -1 : 1;
 }
 
 function exponentAt(text: string, from: number): { readonly written: string; readonly end: number } | undefined {

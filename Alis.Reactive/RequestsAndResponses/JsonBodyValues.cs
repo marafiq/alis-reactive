@@ -305,7 +305,7 @@ internal static class JsonBodyValues
         return item.Type == typeof(bool) || item.Type == typeof(bool?) ? BooleanShape.Instance : Texts;
     }
 
-    private static NumberShape Numbers => new(NumberOf.Fraction, NumberCulture.Invariant, NumberOverflow.Nothing);
+    private static NumberShape Numbers => ConversionShapes.Number(NumberOf.Fraction, NumberCulture.Invariant, NumberOverflow.Nothing);
 
     private static StringShape Texts => new(DateMeaning.None, "0");
 

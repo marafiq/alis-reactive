@@ -11,4 +11,9 @@ public static partial class RefusalPages
     public const string Ward = Area + "schema/ward";
     public const string LedgerPastWholeNumbers = Area + "values-and-sources/ledger/past-whole-numbers";
     public const string LedgerWithinWholeNumbers = Area + "values-and-sources/ledger/within-whole-numbers";
+    public const string AccountFallingBackPastWholeNumbers = Area + "values-and-sources/account/falling-back-past-whole-numbers";
+    public const string AccountClosedPastWholeNumbers = Area + "values-and-sources/account/closed-past-whole-numbers";
+    public const string AccountWithinWholeNumbers = Area + "values-and-sources/account/within-whole-numbers";
+    public const string AccountLedgerClosedPastWholeNumbers = Area + "array-lambdas/account-ledger/closed-past-whole-numbers";
+    public const string AccountLedgerClosedWithinWholeNumbers = Area + "array-lambdas/account-ledger/closed-within-whole-numbers";
 }

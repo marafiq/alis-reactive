@@ -41,12 +41,13 @@ internal sealed class Registration
 
 internal sealed class BoundScalar
 {
-    internal BoundScalar(IReadOnlyList<RegistrationStep> path, Shape shape, string before, string after)
+    internal BoundScalar(IReadOnlyList<RegistrationStep> path, Shape shape, string before, string after, string past)
     {
         Path = path;
         Shape = shape;
         Before = before;
         After = after;
+        Past = past;
     }
 
     public IReadOnlyList<RegistrationStep> Path { get; }
@@ -56,6 +57,8 @@ internal sealed class BoundScalar
     public string Before { get; }
 
     public string After { get; }
+
+    public string Past { get; }
 }
 
 internal sealed class BoundObject

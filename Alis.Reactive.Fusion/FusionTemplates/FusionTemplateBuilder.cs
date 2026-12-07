@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using Alis.Reactive.RenderingAndDelivery;
 using Alis.Reactive.TriggersAndPipelines;
@@ -32,7 +33,7 @@ public sealed class FusionTemplateBuilder<TModel>
     /// <param name="id">The id the view gives the root element.</param>
     /// <returns>The builder.</returns>
     public FusionTemplateBuilder<TModel> Id(string id)
-        => Sets(() => _id = " id=\"" + TemplateParts<TModel>.Encoded(TemplateParts<TModel>.Given(id, nameof(id))) + "\"");
+        => Sets(() => _id = " id=\"" + TemplateLiterals.Text(TemplateParts<TModel>.Given(id, nameof(id))) + "\"");
 
     /// <summary>Adds a CSS class to the template's root element.</summary>
     /// <param name="cssClass">The class name.</param>
@@ -41,7 +42,10 @@ public sealed class FusionTemplateBuilder<TModel>
         => Sets(() => _classes.Add(TemplateParts<TModel>.Given(cssClass, nameof(cssClass))));
 
     /// <summary>Sets an attribute of the template's root element to the view's own text.</summary>
-    /// <remarks>An attribute whose name starts with <c>on</c> is refused where the view renders, since a view carries no JavaScript.</remarks>
+    /// <remarks>
+    /// An attribute whose name starts with <c>on</c> is refused where the view renders, since a view carries no
+    /// JavaScript, and so is a name that holds a character other than an ASCII letter, a digit, -, _, . and :.
+    /// </remarks>
     /// <param name="name">The attribute's name.</param>
     /// <param name="value">The attribute's text.</param>
     /// <returns>The builder.</returns>
@@ -234,7 +238,7 @@ public sealed class FusionTemplateBuilder<TModel>
         => Sets(() => _parts.When(condition, then, @else));
 
     /// <summary>Adds markup the view writes, as the view writes it.</summary>
-    /// <remarks>It is written with no encoding, so it holds only markup the app writes, never data.</remarks>
+    /// <remarks>It is written as markup, not as text, so it holds only markup the app writes, never data.</remarks>
     /// <param name="html">The markup.</param>
     /// <returns>The builder.</returns>
     public FusionTemplateBuilder<TModel> Raw(string html)
@@ -257,8 +261,13 @@ public sealed class FusionTemplateBuilder<TModel>
         var written = TemplateParts<TModel>.Given(value, nameof(value));
         if (named.StartsWith("on", StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException($"Attr names '{named}', which the browser runs as JavaScript, and a view carries no JavaScript; raise an app event with EventButton, or do the work in a plugin.");
-        return " " + named + "=\"" + TemplateParts<TModel>.Encoded(written) + "\"";
+        if (named.Length == 0 || !named.All(IsInAName))
+            throw new InvalidOperationException($"Attr names '{named}', and an attribute's name holds only ASCII letters, digits, -, _, . and :, so the browser reads one attribute and Syncfusion's template engine no code.");
+        return " " + named + "=\"" + TemplateLiterals.Text(written) + "\"";
     }
+
+    private static bool IsInAName(char character)
+        => character is (>= 'a' and <= 'z') or (>= 'A' and <= 'Z') or (>= '0' and <= '9') or '-' or '_' or '.' or ':';
 
     private FusionTemplateBuilder<TModel> Sets(Action written)
     {

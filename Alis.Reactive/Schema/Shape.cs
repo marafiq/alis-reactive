@@ -38,11 +38,13 @@ internal sealed class StringShape : Shape
 
 internal sealed class NumberShape : Shape
 {
-    internal NumberShape(NumberOf of, NumberCulture text, NumberOverflow overflow)
+    internal NumberShape(NumberOf of, NumberCulture text, NumberOverflow overflow, string least, string most)
     {
         Of = of;
         Text = text;
         Overflow = overflow;
+        Least = least;
+        Most = most;
     }
 
     public NumberOf Of { get; }
@@ -50,6 +52,10 @@ internal sealed class NumberShape : Shape
     public NumberCulture Text { get; }
 
     public NumberOverflow Overflow { get; }
+
+    public string Least { get; }
+
+    public string Most { get; }
 }
 
 [JsonConverter(typeof(ChoiceConverter<NumberOf>))]

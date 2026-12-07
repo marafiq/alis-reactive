@@ -26,6 +26,8 @@ public static partial class CarePages
 
     public const string ResidentNamesRenamed = BedBoard + "resident-names-renamed";
 
+    public const string StatusNames = BedBoard + "status-names";
+
     public const string ResidentCities = BedBoard + "resident-cities";
 
     public const string ResidentCitiesAllPlaced = BedBoard + "resident-cities-all-placed";

@@ -83,7 +83,9 @@ internal static partial class BrowserRegistrations
             if (contract.Kind != JsonTypeInfoKind.None) return;
             var shape = InputShapes.Of(contract, JsonSerializer.SerializeToElement(start, contract), clrAt, json);
             if (shape is StringShape) return;
-            Scalars.Add(new BoundScalar(at, shape, Before, "' is not valid for " + clrName + "."));
+            var notValid = "' is not valid for " + clrName + ".";
+            var past = ConversionShapes.HeldToTheWholeNumbersJavaScriptHolds(contract) ? "' for " + clrName + " is past ±9007199254740991, the whole numbers a browser holds exactly." : notValid;
+            Scalars.Add(new BoundScalar(at, shape, Before, notValid, past));
         }
     }
 }

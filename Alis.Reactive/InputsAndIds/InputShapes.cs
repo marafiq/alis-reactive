@@ -31,8 +31,8 @@ internal static partial class InputShapes
         JsonTypeInfo<DateTimeOffset> or JsonTypeInfo<DateTimeOffset?> => new InstantShape(DateMeaning.None),
         _ when IsAHostsFile(member) => FileShape.Instance,
         _ when EnumRows.IsEnum(member.Type) => LiveRows(member, input, json),
-        _ when Integers.Contains(member.Type) => new NumberShape(NumberOf.Integer, numbers, ConversionShapes.OverflowOf(member)),
-        _ when Fractions.Contains(member.Type) => new NumberShape(NumberOf.Fraction, numbers, ConversionShapes.OverflowOf(member)),
+        _ when Integers.Contains(member.Type) => ConversionShapes.Number(NumberOf.Integer, numbers, member),
+        _ when Fractions.Contains(member.Type) => ConversionShapes.Number(NumberOf.Fraction, numbers, member),
         _ when member.IsList(out var item) && HoldsOneValue(item) => new ArrayShape(Nullable.GetUnderlyingType(item.Type) is null ? Of(item, NoStart, numbers, input, json) : new NullableShape(Of(item, NoStart, numbers, input, json))),
         _ when member.Kind == JsonTypeInfoKind.None => WrittenAs(start, numbers),
         _ => throw SentAsMoreThanOneText(input, member),
@@ -81,7 +81,7 @@ internal static partial class InputShapes
 
     private static Shape WrittenAs(JsonElement start, NumberCulture numbers) => start.ValueKind switch
     {
-        JsonValueKind.Number => new NumberShape(NumberOf.Integer, numbers, NumberOverflow.Nothing),
+        JsonValueKind.Number => ConversionShapes.Number(NumberOf.Integer, numbers, NumberOverflow.Nothing),
         _ => new StringShape(DateMeaning.None, "0"),
     };
 }

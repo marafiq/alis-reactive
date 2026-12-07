@@ -195,6 +195,11 @@
           "id": "M2.X7",
           "rung": "refusal",
           "defect": "A choice that joins a value the app's JSON converter writes with one read from the page is refused with the sentence of a live object's member, which names no choice; it is refused where the view renders with X7.11's sentence, the app's converter its cause: \"A choice joins '{read}', which the app's JSON converter writes unlike JavaScript's value, with another value read from the page; choose between it and a value the view writes, or choose on the server.\" (D7.7)."
+        },
+        {
+          "id": "M2.X8",
+          "rung": "refusal",
+          "defect": "A literal a choice falls back to or chooses beside a live number is written into the plan though JavaScript reads it as another value, so a fallback of 9007199254740993 for a live long reads 9007199254740992; it is refused where the view renders, as D7.7 refuses such a literal written into a live number: \"A value the view writes beside one read from the page holds a JavaScript number, and {value} is {NaN or an infinity, which no JSON number holds | a decimal of more than 15 significant digits | a whole number past 9007199254740991}, which JavaScript reads as another value; write a finite number of at most 15 significant digits.\" (D7.7)."
         }
       ],
       "promises": [
@@ -429,6 +434,14 @@
           "outcome": "The page is refused where the view renders with M2.X7's message, naming visit.Rescheduled.",
           "opposite": "On the same host the visit ward page renders, and Show the visit ward writes North into ward.",
           "defect": "The choice is refused with the sentence of a live object's member, which names no choice, so the heading reads A live object takes 'visit.Rescheduled' as JavaScript holds its type."
+        },
+        {
+          "for": "M2.X8",
+          "page": "The account page on the refusals screen, whose on-load writes into account the page's URL's Account, a long?, IfNull the view's fallback account number, and When that Account Eq the view's closed account number, status reads closed, Else open; one view at three addresses, its fallback and closed numbers 9007199254740993 and 9007199254740991, 9007199254740991 and 9007199254740993, and both 9007199254740991.",
+          "gesture": "Open the account page whose fallback is 9007199254740993, its URL holding no account.",
+          "outcome": "The page is refused where the view renders with M2.X8's message, naming 9007199254740993.",
+          "opposite": "The account page whose numbers are both 9007199254740991 renders, and account reads 9007199254740991.",
+          "defect": "JavaScript reads the fallback as 9007199254740992, so the page renders and account reads 9007199254740992."
         }
       ],
       "verdicts": [
@@ -596,6 +609,14 @@
           "outcome": "The beds text reads 2 after the first, and 7 after the second.",
           "opposite": "Opened with no beds key, the beds text reads 2.",
           "defect": "The unconvertible text reads nothing or NaN, so the beds text is empty or shows NaN after the first."
+        },
+        {
+          "for": "M2.X2",
+          "page": "The ward page typed by WardPage, whose int Beds member starts as 2, and whose on-load sets the beds text from the page's URL's Beds.",
+          "gesture": "Open the page at ?beds=2147483648, one past the largest int.",
+          "outcome": "The beds text reads 2, the start the action bound, since neither host binds an int past 2147483647 (D3.11).",
+          "opposite": "Opened at ?beds=2147483647, the largest int, the beds text reads 2147483647.",
+          "defect": "The text's number is read without its type's range, so the beds text reads 2147483648, a number the action never bound."
         },
         {
           "for": "M2.X3",

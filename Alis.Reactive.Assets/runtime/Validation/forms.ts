@@ -1,10 +1,10 @@
 import type { LiveCheck } from "../InputsAndIds/index";
 import type { Owner } from "../OwnershipAndState/index";
 import {
-  assertNever, type BoundListEmptyField, type CheckedBody, type FnExpression, type FormCheck, type FormPlace, type InputEntry, type PathStep, type PlanDocument,
+  assertNever, type BoundListEmptyField, type CheckedBody, type Culture, type FnExpression, type FormCheck, type FormPlace, type InputEntry, type PathStep, type PlanDocument,
   type Registration, type RegistrationStep, type RuleGroup, type SentInput,
 } from "../Schema/index";
-import { called, Stop, value } from "../ValuesAndSources/index";
+import { called, readsAWholeNumberPastItsBounds, Stop, value } from "../ValuesAndSources/index";
 
 type Apply = (fn: FnExpression, args: readonly unknown[]) => unknown;
 type TypedText = (input: SentInput) => string | null;
@@ -35,6 +35,7 @@ const notAProblem = "The body ShowValidationErrors shows is no validation proble
 interface Carried {
   readonly registration: Registration;
   readonly apply: Apply;
+  readonly culture: Culture;
 }
 
 interface Reached {
@@ -55,7 +56,7 @@ export class PageForms {
   join(plan: PlanDocument, owner: Owner, apply: Apply): void {
     for (const locator of Object.values(plan.objects)) {
       if (locator.kind !== "plugin" || locator.name !== "alis.form" || locator.data.kind !== "form") continue;
-      const carried: Carried = { registration: locator.data.registration, apply };
+      const carried: Carried = { registration: locator.data.registration, apply, culture: plan.culture };
       const key = locator.key;
       this.#carried.set(key, [...this.#carried.get(key) ?? [], carried]);
       owner.registers(() => { this.#drop(key, carried); });
@@ -134,6 +135,7 @@ class Run {
   readonly #body: CheckedBody;
   readonly #inputs: readonly SentInput[];
   readonly #typedText: TypedText;
+  readonly #culture: Culture;
   readonly #failures: Failure[] = [];
   readonly #refused: (readonly PathStep[])[] = [];
 
@@ -143,6 +145,7 @@ class Run {
     this.#body = body;
     this.#inputs = inputs;
     this.#typedText = typedText;
+    this.#culture = carried.culture;
   }
 
   failures(): readonly Failure[] {
@@ -157,7 +160,8 @@ class Run {
     if (scalar === undefined) return;
     const text = this.#typedText(input);
     if (text === null) return;
-    this.#failures.push({ name: input.name, message: scalar.before + text + scalar.after });
+    const after = readsAWholeNumberPastItsBounds(text, scalar.shape, this.#culture) ? scalar.past : scalar.after;
+    this.#failures.push({ name: input.name, message: scalar.before + text + after });
     this.#refused.push(path);
   }
 

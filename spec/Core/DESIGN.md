@@ -270,6 +270,10 @@ Terms used throughout:
     So under de-DE, `1.5` reads 15 on net10 and nothing on net48, as each server binds it. C# writes a number shape's
     `overflow` from that host's parsing of the member's .NET type: text past the double's range binds infinity for
     net10's `float` and `double`, and nothing for integers, `decimal` and net48's numbers.
+    A `long`'s or `ulong`'s text past ±9007199254740991, the whole numbers a JavaScript number holds exactly
+    (`probe:js-number-safe-integer`), is refused in the browser with a message of its own, as D7.7 refuses such a
+    literal: C# writes those bounds as its shape's `least` and `most`, and a checked input shows "The value '{text}'
+    for {name} is past ±9007199254740991, the whole numbers a browser holds exactly." and is not sent.
   - A URL parameter's text converts to a number under the invariant culture, as both hosts bind the query.
   - A number shows as text the way .NET writes it under the view's culture: JavaScript's shortest digits,
     the culture's decimal separator, no group separator. A double below 1E-04 or from 1E+17 up is written in

@@ -12,4 +12,8 @@ public static partial class RefusalPages
     public const string BedTurnoverCompared = Area + "fusion-templates/bed-turnover/compared";
     public const string BedChecksByStage = Area + "fusion-templates/bed-checks/by-stage";
     public const string BedChecksByCount = Area + "fusion-templates/bed-checks/by-count";
+    public const string WardNotesBySpacedName = Area + "fusion-templates/ward-notes/spaced-name";
+    public const string WardNotesByHyphenedName = Area + "fusion-templates/ward-notes/hyphened-name";
+    public const string ReviewBoardByTemplatedEvent = Area + "fusion-templates/review-board/templated-event";
+    public const string ReviewBoardByPlainEvent = Area + "fusion-templates/review-board/plain-event";
 }

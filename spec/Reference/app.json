@@ -6374,6 +6374,36 @@
       ]
     },
     {
+      "feature": "M22.F1",
+      "for": "M22.X12",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M22.F1",
+      "for": "M22.X13",
+      "index": 0,
+      "screen": "fusion-refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalFusion"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M22.F2",
       "for": "X15.3",
       "index": 0,
@@ -6443,6 +6473,21 @@
       ],
       "parts": [
         "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M22.F3",
+      "for": "M22.X14",
+      "index": 0,
+      "screen": "fusion-refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalFusion"
       ],
       "harness": [
         "seed"
@@ -10980,6 +11025,67 @@
     },
     {
       "feature": "M1.F2",
+      "for": "M1.X4",
+      "index": 1,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "notes",
+        "carePanel"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M1.F2",
+      "for": "M1.X4",
+      "index": 2,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "notes"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M1.F2",
+      "for": "M1.X4",
+      "index": 3,
+      "screen": "moveIn",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "receptionRoom"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M1.F2",
+      "for": "M1.X4",
+      "index": 4,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "notes"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M1.F2",
       "for": "M1.X5",
       "index": 0,
       "screen": "record",
@@ -11026,6 +11132,45 @@
       "feature": "M1.F2",
       "for": "M1.X9",
       "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M1.F2",
+      "for": "M1.X11",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M1.F2",
+      "for": "M1.X11",
+      "index": 1,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M1.F2",
+      "for": "M1.X11",
+      "index": 2,
       "screen": "refusals",
       "hosts": [
         "net10"
@@ -11298,6 +11443,23 @@
       "hosts": [
         "net10",
         "net48"
+      ],
+      "parts": [
+        "doses",
+        "roundEndpoint",
+        "doseInputs"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M8.F3",
+      "for": "X16.4",
+      "index": 2,
+      "screen": "round",
+      "hosts": [
+        "net10"
       ],
       "parts": [
         "doses",
@@ -12189,6 +12351,22 @@
       "feature": "M2.F2",
       "for": "M2.X2",
       "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "filters",
+        "list"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F2",
+      "for": "M2.X2",
+      "index": 1,
       "screen": "residents",
       "hosts": [
         "net10"
@@ -20896,6 +21074,62 @@
       "parts": [
         "refusalEndpoint"
       ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M3.F1",
+      "for": "M3.X11",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M4.F1",
+      "for": "M4.X14",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M8.F3",
+      "for": "M8.X1",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "doses",
+        "roundEndpoint",
+        "doseInputs"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F1",
+      "for": "M2.X8",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [],
       "harness": [
         "seed"
       ]

@@ -837,7 +837,7 @@
         {
           "js": "opened",
           "kind": "event",
-          "ts": "opened: a CustomEvent its Open with room button dispatches with the detail { room }, and its Open with no room button with none",
+          "ts": "opened: a CustomEvent that bubbles, which its Open with room button dispatches with the detail { room }, and its Open with no room button with none",
           "door": "Event<ElementSignal>",
           "csharp": "Opened",
           "type": "ElementSignal"
@@ -853,10 +853,11 @@
       ],
       "behaviors": [
         {
-          "behavior": "Its Open with room button dispatches the CustomEvent opened with the detail {\"room\": \"12\"}, and its Open with no room button dispatches opened with no detail.",
+          "behavior": "Its Open with room button dispatches the CustomEvent opened with the detail {\"room\": \"12\"}, and its Open with no room button dispatches opened with no detail; each bubbles from the element to the document.",
           "tests": [
             "X17.3",
-            "X19.4"
+            "X19.4",
+            "M1.X4 #3"
           ]
         },
         {

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Net;
 using System.Text;
 using Alis.Reactive.Fusion.FusionTemplates;
 
@@ -148,14 +147,14 @@ public sealed class FusionGridDialogFormBuilder<TRow>
     {
         _ = field ?? throw new ArgumentNullException(nameof(field));
         var named = GridEditors.Named(label ?? throw new ArgumentNullException(nameof(label)));
-        _fields.Add(names => "<label class=\"e-form-group\"><span>" + WebUtility.HtmlEncode(label) + "</span>" + editor(names.Of(field), named) + "</label>");
+        _fields.Add(names => "<label class=\"e-form-group\"><span>" + TemplateLiterals.Text(label) + "</span>" + editor(names.Of(field), named) + "</label>");
         return this;
     }
 }
 
 internal static class GridEditors
 {
-    internal static string Named(string label) => " aria-label=\"" + WebUtility.HtmlEncode(label) + "\"";
+    internal static string Named(string label) => " aria-label=\"" + TemplateLiterals.Text(label) + "\"";
 
     internal static string Input(string type, IReadOnlyList<string> path, string named)
         => "<input type=\"" + type + "\" name=\"" + Name(path) + "\" value=\"" + TemplateReads.Text(path) + "\" class=\"e-field e-input\"" + named + ">";
@@ -165,13 +164,13 @@ internal static class GridEditors
         var select = new StringBuilder("<select name=\"" + Name(path) + "\" class=\"e-field e-input\"" + named + ">");
         foreach (var (text, value) in offered)
         {
-            select.Append("<option value=\"").Append(WebUtility.HtmlEncode(value)).Append('"')
+            select.Append("<option value=\"").Append(TemplateLiterals.Text(value)).Append('"')
                 .Append(TemplateReads.Guarded(path, "${if(" + TemplateReads.Path(path) + "==='" + value + "')} selected${/if}"))
-                .Append('>').Append(WebUtility.HtmlEncode(text)).Append("</option>");
+                .Append('>').Append(TemplateLiterals.Text(text)).Append("</option>");
         }
 
         return select.Append("</select>").ToString();
     }
 
-    private static string Name(IReadOnlyList<string> path) => WebUtility.HtmlEncode(TemplateReads.Path(path));
+    private static string Name(IReadOnlyList<string> path) => TemplateLiterals.Text(TemplateReads.Path(path));
 }

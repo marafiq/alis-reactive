@@ -2,6 +2,8 @@ import { queried, routed, type PageAddress } from "../ValuesAndSources/index";
 
 type Listener = (...args: unknown[]) => void;
 
+type Heard = (raised: Event) => void;
+
 export interface MarkedAttribute {
   readonly name: string;
   readonly value: string;
@@ -17,6 +19,7 @@ export class DocumentPlugin {
   readonly #events: EventTarget;
   readonly #address: PageAddress;
   readonly #waitingForTheStart: Listener[] = [];
+  readonly #appEvents = new Map<string, Map<Listener, Heard>>();
 
   constructor(events: EventTarget, address: PageAddress) {
     this.#events = events;
@@ -24,13 +27,26 @@ export class DocumentPlugin {
   }
 
   addEventListener(event: string, listener: Listener): void {
-    if (event === ready) this.#waitingForTheStart.push(listener);
-    else this.#events.addEventListener(event, listener);
+    if (event === ready) {
+      this.#waitingForTheStart.push(listener);
+      return;
+    }
+    const heard = this.#heardOf(event);
+    if (heard.has(listener)) return;
+    const raisedOnTheDocument: Heard = (raised) => {
+      if (raised instanceof CustomEvent && raised.target === this.#events) listener(raised);
+    };
+    heard.set(listener, raisedOnTheDocument);
+    this.#events.addEventListener(event, raisedOnTheDocument);
   }
 
   removeEventListener(event: string, listener: Listener): void {
     if (event !== ready) {
-      this.#events.removeEventListener(event, listener);
+      const heard = this.#heardOf(event);
+      const raisedOnTheDocument = heard.get(listener);
+      if (raisedOnTheDocument === undefined) return;
+      heard.delete(listener);
+      this.#events.removeEventListener(event, raisedOnTheDocument);
       return;
     }
     const place = this.#waitingForTheStart.indexOf(listener);
@@ -51,6 +67,12 @@ export class DocumentPlugin {
 
   started(): void {
     for (const listener of this.#waitingForTheStart.splice(0)) listener();
+  }
+
+  #heardOf(event: string): Map<Listener, Heard> {
+    const heard = this.#appEvents.get(event) ?? new Map<Listener, Heard>();
+    this.#appEvents.set(event, heard);
+    return heard;
   }
 }
 

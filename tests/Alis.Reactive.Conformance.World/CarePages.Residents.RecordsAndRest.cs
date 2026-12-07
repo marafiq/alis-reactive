@@ -20,6 +20,8 @@ public static partial class CarePages
     public const string WardBeds = Residents + "ward-beds";
     public const string WardBedsAskedAsNoNumber = WardBeds + "?beds=abc";
     public const string WardBedsAskedAsSeven = WardBeds + "?beds=7";
+    public const string WardBedsAskedPastTheLargestInt = WardBeds + "?beds=2147483648";
+    public const string WardBedsAskedAsTheLargestInt = WardBeds + "?beds=2147483647";
     public const string WardsOnFile = Residents + "wards";
     public const string WardOnFile = WardsOnFile + "/{Ward}";
     public const string TheEastWardAskedAsWest = WardsOnFile + "/East?ward=West";

@@ -33,10 +33,10 @@ internal static class LiveShapes
         JsonTypeInfo<DateTimeOffset> => new InstantShape(DateMeaning.Instant),
         JsonTypeInfo<DateTimeOffset?> => new NullableShape(new InstantShape(DateMeaning.Instant)),
         _ when (handling & JsonNumberHandling.WriteAsString) == 0 => null,
-        _ when Integers.Contains(type.Type) => new NumberShape(NumberOf.Integer, NumberCulture.Invariant, ConversionShapes.OverflowOf(type)),
-        _ when Fractions.Contains(type.Type) => new NumberShape(NumberOf.Fraction, NumberCulture.Invariant, ConversionShapes.OverflowOf(type)),
-        _ when NullableIntegers.Contains(type.Type) => new NullableShape(new NumberShape(NumberOf.Integer, NumberCulture.Invariant, ConversionShapes.OverflowOf(type))),
-        _ when NullableFractions.Contains(type.Type) => new NullableShape(new NumberShape(NumberOf.Fraction, NumberCulture.Invariant, ConversionShapes.OverflowOf(type))),
+        _ when Integers.Contains(type.Type) => ConversionShapes.Number(NumberOf.Integer, NumberCulture.Invariant, type),
+        _ when Fractions.Contains(type.Type) => ConversionShapes.Number(NumberOf.Fraction, NumberCulture.Invariant, type),
+        _ when NullableIntegers.Contains(type.Type) => new NullableShape(ConversionShapes.Number(NumberOf.Integer, NumberCulture.Invariant, type)),
+        _ when NullableFractions.Contains(type.Type) => new NullableShape(ConversionShapes.Number(NumberOf.Fraction, NumberCulture.Invariant, type)),
         _ => null,
     };
 

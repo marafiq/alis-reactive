@@ -154,9 +154,11 @@ internal static class CarePlans
 
     internal const string Payload = """{"kind":"ref","name":"e"}""";
 
-    internal const string AnInteger = """{"kind":"number","of":"integer","text":"invariant","overflow":"nothing"}""";
+    internal const string AnInteger = """{"kind":"number","of":"integer","text":"invariant","overflow":"nothing","least":"-2147483648","most":"2147483647"}""";
 
-    internal const string AFraction = """{"kind":"number","of":"fraction","text":"invariant","overflow":"nothing"}""";
+    internal const string AnEnumsNumber = """{"kind":"number","of":"integer","text":"invariant","overflow":"nothing","least":"-1.7976931348623157E308","most":"1.7976931348623157E308"}""";
+
+    internal const string AFraction = """{"kind":"number","of":"fraction","text":"invariant","overflow":"nothing","least":"-1.7976931348623157E308","most":"1.7976931348623157E308"}""";
 
     internal static string JsonOf(IHtmlContent script)
         => Views.TextOf(script)["<script type=\"application/json\" data-reactive-plan>".Length..^"</script>".Length];

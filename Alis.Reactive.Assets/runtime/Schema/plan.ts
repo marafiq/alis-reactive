@@ -136,6 +136,8 @@ export interface NumberShape {
   readonly of: NumberOf;
   readonly text: NumberCulture;
   readonly overflow: NumberOverflow;
+  readonly least: string;
+  readonly most: string;
 }
 
 export type NumberOf = "integer" | "fraction";
@@ -352,6 +354,7 @@ export interface BoundScalar {
   readonly shape: Shape;
   readonly before: string;
   readonly after: string;
+  readonly past: string;
 }
 
 export type RegistrationStep = PathStep | EachRegistrationStep;

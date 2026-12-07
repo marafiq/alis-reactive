@@ -24,12 +24,12 @@ public sealed class WhenAnAppEventIsDeclared
     [Test]
     public void a_member_named_ready_is_refused_since_the_on_load_is_heard_by_that_name()
         => Assert.That(() => AppEvent.Declare(declaredBy: "Ready"),
-            Throws.ArgumentException.With.Message.EqualTo(NamedAsTheOnLoad + " (Parameter 'declaredBy')"));
+            Throws.InvalidOperationException.With.Message.EqualTo(NamedAsTheOnLoad));
 
     [Test]
     public void the_name_ready_is_refused_since_the_on_load_is_heard_by_it()
         => Assert.That(() => AppEvent.Declare<ResidentFlagged>(name: "ready"),
-            Throws.ArgumentException.With.Message.EqualTo(NamedAsTheOnLoad + " (Parameter 'name')"));
+            Throws.InvalidOperationException.With.Message.EqualTo(NamedAsTheOnLoad));
 
     [Test]
     public void a_name_that_differs_from_ready_by_case_is_declared()

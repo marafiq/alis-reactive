@@ -77,7 +77,7 @@ public sealed class WhenAnAppEventIsHandled
                 SetsTheDesk("paged", ReadAs(PayloadMember("paged", "false"), """{"kind":"boolean"}""")) + "," +
                 SetsTheDesk("bed", ReadAs(PayloadMember("bed", "null"), "{\"kind\":\"nullable\",\"inner\":" + AnInteger + "}")) + "," +
                 SetsTheDesk("due", ReadAs(PayloadMember("due", "\"0001-01-01T00:00:00\""), """{"kind":"date"}""")) + "," +
-                SetsTheDesk("level", ReadAs(PayloadMember("level", "0"), AnInteger)) + "," +
+                SetsTheDesk("level", ReadAs(PayloadMember("level", "0"), AnEnumsNumber)) + "," +
                 SetsTheDesk("dose", ReadAs(PayloadMember("dose", "0"), AFraction)) + "," +
                 SetsTheDesk("note", PayloadMember("note", "null"))));
         Assert.That(json, Is.EqualTo(expected));

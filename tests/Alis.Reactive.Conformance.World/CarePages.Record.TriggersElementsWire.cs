@@ -10,6 +10,8 @@ public static partial class CarePages
     public const string ArrivalsBoard = Record + "arrivals-board";
     public const string PartyBell = Record + "party-bell";
     public const string EscortDesk = Record + "escort-desk";
+    public const string MobilityDesk = Record + "mobility-desk";
+    public const string NightTimeline = Record + "night-timeline";
     public const string NotesDesk = Record + "notes-desk";
     public const string RoundNote = Record + "round-note";
     public const string PanelAcknowledgement = Record + "panel-acknowledgement";

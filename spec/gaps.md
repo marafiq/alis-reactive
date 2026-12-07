@@ -38,6 +38,31 @@ leaves this file with the unit that closes it, or with the owner's decision that
     when the function runs and is never compiled, so a cell's text does not reach it. It closes with each literal
     written so the engine never reads it, as `$` written `&#36;`, which the browser shows as `$`, then a browser
     test whose option text holds `${`.
+13. **A number a component hands as a JavaScript number is held to neither its type's bounds nor wholeness.** A
+    number shape's `least` and `most` and an integer's wholeness are read from a text (D3.11); a value the component
+    already holds as a number passes as it is (`asNumber` in `Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts`).
+    A numeric box bound to an `int` that hands 3000000000 or 2.5 sends it, and the endpoint's binder refuses it after
+    the request goes, where a typed text past the bounds is refused in the browser. Found in IntegerRangeAndDigits,
+    read at the source and not run. It closes with the number held to the shape's bounds and, for an integer, to
+    wholeness, as a text is, then a browser test with a component that hands a number past an `int`.
+14. **A `decimal`'s and a `float`'s own bounds are not carried.** A fraction's shape carries the double's `least` and
+    `most`, so a `decimal` typed 1e29, past ±79228162514264337593543950335, reads a value the endpoint's binder
+    refuses, and a net10 `float` typed 1e39 reads 1e39 where the host binds infinity. Found in IntegerRangeAndDigits,
+    read at the source and not run. The rounding at a bound differs from an integer's exact digits: a `float`'s text
+    just past its largest value rounds back to it, so its bound is the rounding edge, not the largest value. It closes
+    with each host's parse of a `decimal` and a `float` at their bounds probed, the bounds those probes read written
+    into the shape, and a browser test for each.
+
+15. **A payload member of Int128, UInt128 or Half that markup raises on net10.** A handler reads a payload member
+    by the shape `PayloadShapes` names for its type, its lists first and then the start the live form writes
+    (`Alis.Reactive/Declarations/PayloadShapes.cs` and `Alis.Reactive/Declarations/Data.cs`), and markup carries
+    each member as text (M1.D3). The lists name none of the three, so a nullable Int128, UInt128 or Half member,
+    whose start is null, reads as text, and a Half member, whose start is the number 0, takes the integer shape where
+    the fractions take their own. A ward's wearable that keeps a resident's skin temperature as a Half of 36.5,
+    raised from a reading's button by `Html.Raises`, is read by the integer shape, and a nullable Int128 ledger total
+    as text, where Dispatch of the same payload carries a number; read at the source and not run. It closes with the
+    three and their nullables on the lists in a net10 file of their own, Half among the fractions, then a browser
+    test that raises each from markup.
 
 ## The onboarding tool (module 21)
 

@@ -500,6 +500,11 @@
           "defect": "Markup hands a handler another payload than Dispatch of the same value: a member that holds null reads its start, or a payload whose members all hold null raises a detail of null, so its members read nothing (M1.D3, D4.2)."
         },
         {
+          "id": "M1.X11",
+          "rung": "refusal",
+          "defect": "An app event declared by a name the core raises on the document, alis:mount, alis:unmount or ready, renders, so its handlers run when the core mounts or releases content or the page starts, where the declaration is refused where the view renders with a message that names the core's event and ends \"give the event another name\" with a name to give (M1.D2)."
+        },
+        {
           "id": "M1.X6",
           "rung": "analyzer",
           "defect": "Two AppEvent declarations of one event name in one compilation compile, so a handler of one hears the other's dispatch with another payload type: ALIS039, new:M1.N6."
@@ -536,6 +541,38 @@
           "defect": "The nested click raises the outer item's payload or raises twice, the two numbers are read as the texts 12 and 9 and compare 12 below 9 so Over capacity never shows, or the paragraph's click raises an event."
         },
         {
+          "for": "M1.X4",
+          "page": "A night panel whose button raises Copy, an app event whose declaring member names it copy in the browser, the name of the browser's own copy event; its handler copies the day panel's days into the night panel and sets the copied line from no to yes.",
+          "gesture": "Press the select-all shortcut and the copy shortcut, then click the button.",
+          "outcome": "After the copy shortcut the copied line still reads no; after the click it reads yes.",
+          "opposite": "The button's click raises Copy, so the copied line reads yes.",
+          "defect": "The browser's own copy event, which bubbles to the document under the app event's name, runs the handler, so the copied line reads yes before the button is clicked."
+        },
+        {
+          "for": "M1.X4",
+          "page": "A mobility desk whose handler of an aid request, whose Aid is a nullable enum of the frame, the wheelchair and the hoist, sets the porter line to Bring the hoist when the aid equals the hoist, else to No hoist needed; one button raises it from markup with the hoist, one with the frame, and a third raises an event whose handler dispatches the hoist with Dispatch.",
+          "gesture": "Click the three buttons in turn, reading the porter line after each.",
+          "outcome": "The first click shows Bring the hoist, the second No hoist needed and the third Bring the hoist.",
+          "opposite": "Raised from markup with the frame, the porter line reads No hoist needed.",
+          "defect": "Markup carries the nullable enum as the text 2, which the handler reads as text and compares unequal to the hoist, so the first click shows No hoist needed where Dispatch of the same payload shows Bring the hoist."
+        },
+        {
+          "for": "M1.X4",
+          "page": "A reception door whose reader, the conformance element, opens the visitor's apartment with its own opened, a CustomEvent raised on the reader that bubbles to the document, and whose Open the visitor book button raises Opened, the desk's app event named opened in the browser; its handler sets the visitor book line from closed to open.",
+          "gesture": "Click the reader's Open with room button, then the Open the visitor book button.",
+          "outcome": "After the reader's click the apartment line reads 4B and the visitor book line still reads closed; after the book's click it reads open.",
+          "opposite": "The book's button raises Opened, so the visitor book line reads open.",
+          "defect": "The reader's opened, a CustomEvent whose target is the reader and which bubbles to the document under the app event's name, runs the desk's handler, so the visitor book line reads open before its button is clicked."
+        },
+        {
+          "for": "M1.X4",
+          "page": "A night timeline whose list of the night's checks runs past the screen, whose Show the latest check button raises Scroll, an app event whose declaring member names it scroll in the browser, the name of the event the browser raises on the document itself when the page scrolls, and whose Sign the timeline button at the list's end raises Signed; Scroll's handler sets the latest check line from no to yes, and Signed's handler sets the signed line from no to yes.",
+          "gesture": "Press the End key, click Sign the timeline, then click Show the latest check.",
+          "outcome": "After the End key and the signing the signed line reads yes and the latest check line still reads no; after Show the latest check it reads yes.",
+          "opposite": "The Show the latest check button raises Scroll, so the latest check line reads yes.",
+          "defect": "The browser's own scroll event, an Event whose target is the document and whose name is the app event's, runs the handler, so the latest check line reads yes before its button is clicked."
+        },
+        {
           "for": "M1.X5",
           "page": "A gate whose bell button raises Announced with no payload; its handler writes the party size's text, then writes Rung.",
           "gesture": "Click the bell button.",
@@ -568,6 +605,30 @@
           "opposite": "The same member named visitorName renders, and a click shows the visitor's name.",
           "defect": "The browser lowercases the attribute's name, so the page renders and the handler reads nothing for VisitorName.",
           "existing_test": "redesign WhenMarkupRaisesAnEvent.markup_raising_a_member_named_so_no_attribute_carries_it_back_is_refused_naming_the_fix"
+        },
+        {
+          "for": "M1.X11",
+          "page": "A lab board whose app event Mounted is declared by the name alis:mount, to hear the board's content mount, and raised by its Results are in button.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with one error naming alis:mount as the core's event raised each time content mounts, and no board renders.",
+          "opposite": "The same board declaring its event as resultsIn renders, and its button's click shows Results ready.",
+          "defect": "The page renders, and each mount the core raises on the document after the board starts, a partial's load into a slot among them, runs the handler as the button's raise does."
+        },
+        {
+          "for": "M1.X11",
+          "page": "A lab board whose app event Released is declared by the name alis:unmount, to hear the board's content released, and raised by its Results are in button.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with one error naming alis:unmount as the core's event raised each time content is released, and no board renders.",
+          "opposite": "The same board declaring its event as resultsIn renders, and its button's click shows Results ready.",
+          "defect": "The page renders, and each release the core raises on the document, a slot's content replaced among them, runs the handler as the button's raise does."
+        },
+        {
+          "for": "M1.X11",
+          "page": "A lab board whose app event is declared as the member Ready, named ready in the browser, and raised by its Results are in button.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with one error naming ready as the page's on load, and no board renders.",
+          "opposite": "The same board declaring its event as resultsIn renders, and its button's click shows Results ready.",
+          "defect": "The page renders, and its handler runs as the page's on load, so the board reads Results ready before any click, while the button's raise never reaches it."
         }
       ],
       "verdicts": [
