@@ -1,35 +1,35 @@
 # Handoff
 
-Written at `date`: Sun Dec  6 21:44:15 EST 2026
+Written at `date`: Sun Dec  6 22:56:18 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 58, each in the notes block below
-unit: ready (7): VendorsAndConnectionsRelease, KanbanColumns, NumbersWrittenAsText, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
-unit: returned (8): EChecksScripts, NamesPathsAndDates, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
-unit: building (5): SlotsReleaseInOrder, ValidationReadsWhatItChecks, RequestsSendWhatTheyDeclare, MoveInOwners, FusionSwitchLunaExperiment
+unit: ready (7): KanbanColumns, NumbersWrittenAsText, RequestsSendWhatTheyDeclare, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
+unit: returned (7): EChecksScripts, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: unbriefed (25): SlicesViews, ProgressButtonEnd, SlicesInputs, Phase4Prune, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
+unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
 unit: briefed (1): EChecksScripts
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-unit: landed: 180
-lane: pushed at 5a2b60197 on feature/rewrite: equal to the remote
+unit: landed: 188
+lane: pushed at a8c7301be on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at 5a2b60197
+ci: unread at a8c7301be
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: 5a2b60197 Template text, integer bounds and app events close the rerun reviews' first findings
-- Full check: spec check at 5a2b60197: 40 of 40 checks pass
-- .work/last-run.txt: 20261206-212108-33424 5a2b60197
+- HEAD: a8c7301be Connections, validation, names, paths and dates, and slots close the rerun reviews' findings
+- Full check: spec check at a8c7301be: 40 of 40 checks pass
+- .work/last-run.txt: 20261206-223419-92356 a8c7301be
 
 ## Landed since the commit before the last spec: STATE commit
-5a2b60197 Template text, integer bounds and app events close the rerun reviews' first findings
-1c8f8a295 spec: STATE and handoff at 514e36923
+a8c7301be Connections, validation, names, paths and dates, and slots close the rerun reviews' findings
+f2e62fb65 spec: STATE and handoff at 5a2b60197
 
 ## Open
 open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
