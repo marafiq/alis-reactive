@@ -51,7 +51,7 @@
       "counts": {
         "problems": 0
       },
-      "detail": "root CLAUDE.md is spec-first: the 7 lines replaced, the thesis, principles, stability rules and modules named, and a unit's order test-first: spec lines, TLC, tests from their promises failing, code, planted defects, commit",
+      "detail": "root CLAUDE.md is spec-first: the 4 lines replaced, the thesis, principles and stability rules named, and a unit's order test-first: spec lines, TLC, tests from their promises failing, code, planted defects, commit",
       "pass": true
     },
     "core_questions": {
@@ -1633,7 +1633,7 @@
     },
     "hedges": {
       "counts": {
-        "files": 158,
+        "files": 127,
         "hedges": 0
       },
       "detail": "no hedge word in the spec's prose",
@@ -1727,10 +1727,10 @@
         "modules": 26,
         "problems": 0,
         "slice_rows": 16,
-        "spec_entries": 44,
+        "spec_entries": 41,
         "tla": 17
       },
-      "detail": "each of the module table's 20 core modules is a folder of section 2.1's Alis.Reactive/ and in one of 16 SliceTree rows, each of its 26 modules a folder of section 2.1's projects and spec/<Module>/module.md; each of 17 TLA+ specs in section 2.6 sits at spec/<Owner>/ and TLC runs it; each of spec/'s 44 entries is a module folder or named by section 2.1's spec line",
+      "detail": "each of the module table's 20 core modules is a folder of section 2.1's Alis.Reactive/ and in one of 16 SliceTree rows, each of its 26 modules a folder of section 2.1's projects and spec/<Module>/module.md; each of 17 TLA+ specs in section 2.6 sits at spec/<Owner>/ and TLC runs it; each of spec/'s 41 entries is a module folder or named by section 2.1's spec line",
       "pass": true
     },
     "native_behaviors": {
@@ -1760,24 +1760,24 @@
     },
     "paths": {
       "counts": {
-        "paths": 221,
+        "paths": 202,
         "problems": 0
       },
-      "detail": "each of 221 paths of the staged tree and main's tip, down to tests, tools, build, examples, scripts, .github and .claude's folders, is kept by section 2 or retired by section 3, never both",
+      "detail": "each of 202 paths of the staged tree and main's tip, down to tests, tools, build, examples, scripts, .github and .claude's folders, is kept by section 2 or retired by section 3, never both",
       "pass": true
     },
     "plants": {
       "counts": {
-        "caught": 276,
+        "caught": 271,
         "checks": 39,
         "failed": 0,
-        "kept": 89,
+        "kept": 87,
         "proven": 39,
         "unaccepted": 0,
         "unrefused": 0
       },
-      "detail": "276 refused plants caught and 89 accepted plants kept green; 39 of 39 checks proven both ways",
-      "digest": "2e192e2a5760e7ecb542e2d4822e4b44697b1768ecdb44ecd25a012769e263fc",
+      "detail": "271 refused plants caught and 87 accepted plants kept green; 39 of 39 checks proven both ways",
+      "digest": "44eede675e36a1d7917136d3eb93ad33c5813de9a70dd477c07e0df4d5aee93c",
       "pass": true
     },
     "probes": {
@@ -1843,19 +1843,18 @@
     },
     "survival": {
       "counts": {
-        "files": 4
+        "files": 3
       },
-      "detail": "brief, notes, map, check, hook and branch in place",
+      "detail": "brief, notes, check and branch in place",
       "pass": true
     },
     "test_rules": {
       "counts": {
         "ids": 13,
         "problems": 0,
-        "rules": 10,
-        "smells": 13
+        "rules": 23
       },
-      "detail": "tests.md's 10 rules and 13 smells each held in REWRITE.md by test rules TEST001 to TEST013 or a named check, every test rule holding one",
+      "detail": "each of section 2.10's 23 rules and smells held once by test rules TEST001 to TEST013 or a named check, every test rule holding one",
       "pass": true
     },
     "tlc": {
@@ -4962,11 +4961,11 @@
     }
   },
   "passed": 40,
-  "read_at_head": "3995f599b7837d404fb3755359e758d978e1b55f",
+  "read_at_head": "40cbb2b54d1a9ca2b99491405dfbed75b055a550",
   "step": {
     "failing": [],
     "name": "End of session",
-    "next": "Write the report and copy the handoff with pbcopy.",
+    "next": "Write the report.",
     "number": 13,
     "phase": "E"
   },
