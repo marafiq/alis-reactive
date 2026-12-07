@@ -105,6 +105,7 @@ function context(owner: Card, bindings: Readonly<Record<string, unknown>>): Cont
       },
       objects: { pump: { kind: "element", id: "pump-element", vendor: "feed" } }, handlers: [],
     },
+    pluginFor: noPlugin,
     scope: new Map(Object.entries(bindings).map(([name, value]) => [name, { kind: "value", value }])),
     signal: new AbortController().signal,
     trace: untraced,
@@ -576,3 +577,7 @@ test("NoRemoveOnCollected: a returned remover retains only what the vendor's fun
 
   expect(removed).toStrictEqual([]);
 });
+
+function noPlugin(): never {
+  throw new Error("This test's plan reads no plugin.");
+}

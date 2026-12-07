@@ -5,9 +5,12 @@ import type { Read } from "../ValuesAndSources/index";
 
 export type Binding = Read | (() => Read);
 
+export type PluginFor = (name: string, key: string) => unknown;
+
 export interface Context {
   readonly owner: Owner;
   readonly plan: PlanDocument;
+  readonly pluginFor: PluginFor;
   readonly scope: ReadonlyMap<string, Binding>;
   readonly signal: AbortSignal;
   readonly trace: Traced;

@@ -11,6 +11,21 @@ function vendorFailure(value: unknown): never {
   throw value;
 }
 
+function collector(): () => void {
+  const host = Reflect.get(globalThis, "process") as {
+    getBuiltinModule(name: "v8"): { setFlagsFromString(flags: string): void };
+    getBuiltinModule(name: "vm"): { runInNewContext(source: string): unknown };
+  };
+  host.getBuiltinModule("v8").setFlagsFromString("--expose-gc");
+  const collect = host.getBuiltinModule("vm").runInNewContext("gc");
+  if (typeof collect !== "function") throw new Error("V8 did not expose collection.");
+  return () => { Reflect.apply(collect, undefined, []); };
+}
+
+function nextTask(): Promise<void> {
+  return new Promise((resolve) => { setTimeout(resolve, 0); });
+}
+
 function thrownBy(action: () => unknown): unknown {
   try {
     action();
@@ -438,5 +453,41 @@ describe("when listeners share a callback property", () => {
     release();
 
     expect(heard).toStrictEqual(["own", "listener", "own"]);
+  });
+});
+
+describe("when the last listener of a callback a script replaced leaves (D12.5)", () => {
+  function replacedAndReleased(bell: { onRaised: unknown }, scripts: () => string): WeakRef<object> {
+    const own = { chart: new Array<string>(1000).fill("Ada's chart") };
+    bell.onRaised = () => own.chart.length;
+    const release = subscribe(bell, { kind: "assignment" }, "onRaised", () => undefined);
+    bell.onRaised = scripts;
+    release();
+    return new WeakRef(own);
+  }
+
+  test("the callback held before the script's and what it holds are let go while the raiser lives", async () => {
+    const collect = collector();
+    const bell: { onRaised: unknown } = { onRaised: undefined };
+    const own = replacedAndReleased(bell, () => "the script's own");
+
+    await nextTask();
+    collect();
+
+    expect(own.deref()).toBeUndefined();
+    expect(ring(bell)).toBe("the script's own");
+  });
+
+  test("TheLastReleasePutsBackItsValue: a callback no script replaced is put back and still held by the raiser", async () => {
+    const collect = collector();
+    const chart = { lines: ["Ada's chart"] };
+    const bell: { onRaised: unknown } = { onRaised: () => chart.lines[0] };
+    const release = subscribe(bell, { kind: "assignment" }, "onRaised", () => undefined);
+    release();
+
+    await nextTask();
+    collect();
+
+    expect(ring(bell)).toBe("Ada's chart");
   });
 });

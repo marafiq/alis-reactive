@@ -1,5 +1,5 @@
 import { assertNever, type PathMembers, type PathStep } from "../Schema/index";
-import { nothing, Stop, value, type Read } from "./read";
+import { Absent, isAPromise, nothing, Stop, stoppedAt, value, type Read } from "./read";
 
 export function got(target: Read, path: readonly PathStep[], members: PathMembers): Read {
   return path.reduce((holder, step) => member(holder, step, members), target);
@@ -36,9 +36,8 @@ function returned(returns: Returns, callee: string, result: unknown): Read {
 }
 
 function readAsAValue(callee: string, result: unknown): Read {
-  if (!(result instanceof Promise)) return value(result);
-  void result.catch(() => undefined);
-  throw new Stop(callee + " returned a promise where its declaration reads a value; a method that returns one is declared with MethodAsync.");
+  if (!isAPromise(result)) return value(result);
+  throw stoppedAt(result, callee + " returned a promise where its declaration reads a value; a method that returns one is declared with MethodAsync.");
 }
 
 function absentMethod(method: PathStep, members: PathMembers, held: boolean): Read {
@@ -59,7 +58,7 @@ function member(holder: Read, step: PathStep, members: PathMembers): Read {
   const box = boxed(holder.value);
   if (!(step in box)) return lacked(step, members);
   const held: unknown = Reflect.get(box, step);
-  if (held instanceof Promise) throw new Stop("The member '" + String(step) + "' holds a promise where its declaration reads a value.");
+  if (isAPromise(held)) throw stoppedAt(held, "The member '" + String(step) + "' holds a promise where its declaration reads a value.");
   return value(held);
 }
 
@@ -72,7 +71,7 @@ function ofNothing(step: PathStep, members: PathMembers): Read {
   switch (members) {
     case "required":
     case "optionalMember":
-      throw new Stop("Nothing holds the member '" + String(step) + "'.");
+      throw new Absent("Nothing holds the member '" + String(step) + "'.");
     case "optional":
     case "requiredIfHeld":
       return nothing;
@@ -85,7 +84,7 @@ function lacked(step: PathStep, members: PathMembers): Read {
   switch (members) {
     case "required":
     case "requiredIfHeld":
-      throw new Stop("The member '" + String(step) + "' is not on the object that should hold it.");
+      throw new Absent("The member '" + String(step) + "' is not on the object that should hold it.");
     case "optional":
     case "optionalMember":
       return nothing;

@@ -11,8 +11,9 @@ namespace Alis.Reactive.Validation;
 /// </summary>
 /// <remarks>
 /// A check that compares a member with a value or with another member compares a date or a time as .NET does, to
-/// the tick, on the server and in the browser. A member that holds null passes an ordering and a range, fails
-/// <c>Equal</c> and passes <c>NotEqual</c>.
+/// the tick, on the server and in the browser. A member that holds null passes an ordering and a range. Against a
+/// value it fails <c>Equal</c> and passes <c>NotEqual</c>; against another member that holds null too it passes
+/// <c>Equal</c> and fails <c>NotEqual</c>.
 /// </remarks>
 public static class RuleBuilderExtensions
 {

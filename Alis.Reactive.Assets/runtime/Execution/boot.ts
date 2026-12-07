@@ -6,7 +6,7 @@ import { hubClient, Hubs, reconnectContract, ReconnectOffer, Streams, type HubCl
 import type { PlanDocument } from "../Schema/index";
 import { tracing } from "../Tracing/index";
 import { DocumentPlugin, raisesOnClick } from "../TriggersAndPipelines/index";
-import { checksLive, pageForms } from "../Validation/index";
+import { checksLive } from "../Validation/index";
 import { elementById } from "./objects";
 import { scriptsOtherThanPlansWithin } from "./plan-scripts";
 import { planReadsWithin, plansWithin } from "./plans";
@@ -29,9 +29,10 @@ function announces(event: Announced): (root: Placed) => void {
 
 function startsWith(streams: Streams, hubs: Hubs): (plan: PlanDocument, owner: Owner) => void {
   return (plan, owner) => {
-    streams.holds(plan, owner);
-    hubs.holds(plan, owner);
-    start(plan, owner, elementById, plugin, (trace) => tracing.planTrace(trace));
+    start(plan, owner, elementById, plugin, (trace) => tracing.planTrace(trace), (admitted, holder) => {
+      streams.holds(admitted, holder);
+      hubs.holds(admitted, holder);
+    });
   };
 }
 
@@ -39,6 +40,10 @@ function parsed(html: string): DocumentFragment {
   const template = document.createElement("template");
   template.innerHTML = html;
   return template.content;
+}
+
+function holdsContent(container: HTMLElement): boolean {
+  return [...container.childNodes].some((node) => node instanceof Element || (node instanceof Text && node.data.trim() !== ""));
 }
 
 function runsScripts(container: HTMLElement): void {
@@ -90,8 +95,12 @@ export function boot(): void {
   const streams = new Streams({ opens: (url) => new EventSource(url), logs }, offer);
   const hubs = new Hubs({
     client: clientsByAsset(),
-    waits: (milliseconds) => new Promise((resolve) => {
-      setTimeout(resolve, milliseconds);
+    waits: (milliseconds, cancelled) => new Promise((resolve) => {
+      const timer = setTimeout(resolve, milliseconds);
+      cancelled.addEventListener("abort", () => {
+        clearTimeout(timer);
+        resolve();
+      }, { once: true });
     }),
     logs,
   }, offer);
@@ -101,6 +110,7 @@ export function boot(): void {
   checksLive(document);
   const slots = new Slots<HTMLElement, DocumentFragment>({
     elementById,
+    holdsContent,
     parsed,
     plansIn: planReadsWithin,
     replaces: (container, content) => {
@@ -123,7 +133,6 @@ export function boot(): void {
   });
   provide("alis.document", () => documentPlugin);
   provide("alis.model", () => pageInputs);
-  provide("alis.form", () => pageForms);
   provide("alis.slot", (key) => slots.of(key));
   provide("alis.stream", (key) => streams.of(key));
   provide("alis.hub", (key) => hubs.of(key));
@@ -131,6 +140,7 @@ export function boot(): void {
   announces("alis:mount")(document.body);
   const found = plansWithin(document);
   const named = new Set(found.flatMap(({ plan }) => slotsNamedBy(plan)));
+  slots.holdsWhatTheServerRendered(named);
   for (const { plan, script } of found) starts(plan, slots.ownerAround(script, named));
   documentPlugin.started();
 }

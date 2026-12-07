@@ -1,0 +1,24 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model VisitArrival
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Visit arrival";
+    var plan = Html.ReactivePlan<VisitArrival>();
+}
+<h1>Visit arrival</h1>
+<p>The link names <span id="day-check"></span></p>
+<p>The visitor arrives at <span id="arrives"></span></p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline =>
+    {
+        var link = pipeline.PageUrl<VisitArrivalLink>();
+        pipeline.When(link.Read(visit => visit.Day).Eq(Model.Booked))
+            .Then(pipeline => pipeline.Element("day-check").Text.Set("the booked day"))
+            .Else(pipeline => pipeline.Element("day-check").Text.Set("another day"));
+        pipeline.Element("arrives").Text.Set(link.Read(visit => visit.Arrives));
+    }));
+}
+@Html.RenderPlan(plan)

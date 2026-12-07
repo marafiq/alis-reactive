@@ -29,6 +29,8 @@ public sealed class RoundFeed : SignalRHub
     public HubPush<Welcome> Welcome => Push<Welcome>();
 
     public HubPush<StatusChange> StatusChanged => Push<StatusChange>();
+
+    public HubPush<WardNote> RoundClosed => Push<WardNote>("closed");
 }
 
 public sealed class BedLine : SignalRHub

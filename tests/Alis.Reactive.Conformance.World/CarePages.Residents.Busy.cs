@@ -8,6 +8,7 @@ public static partial class CarePages
     public const string CensusPanelsBusyInTheirPanel = Residents + "census-panels/busy-in-their-panel";
     public const string LoadWithNoBusyIndicator = Residents + "load/no-busy-indicator";
     public const string LoadWithTheBusyIndicator = Residents + "load/busy-indicator";
+    public const string LoadWithAJammedBusyIndicator = Residents + "load/jammed-busy-indicator";
     public const string CensusRetried = Residents + "census-retried";
     public const string CensusRetriedOnce = Residents + "census-retried/once";
     public const string AttemptsCounted = Residents + "attempts";

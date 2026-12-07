@@ -26,4 +26,6 @@ public static class VisitPlanners
     public static readonly AppEvent LogText = AppEvent.Declare();
 
     public static readonly AppEvent FallBackToTheVisitDay = AppEvent.Declare();
+
+    public static readonly AppEvent TakeTheBuiltRecord = AppEvent.Declare();
 }

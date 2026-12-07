@@ -1,6 +1,7 @@
 #if NET10_0_OR_GREATER
 using System;
 using System.Linq;
+using Alis.Reactive.InputsAndIds;
 using Alis.Reactive.PathsAndWire;
 using Alis.Reactive.Tracing;
 using Alis.Reactive.TriggersAndPipelines;
@@ -28,7 +29,7 @@ public static class PlanHtml
         => ViewPlans.Open<TModel>(RequestTimeZone.Of(html.ViewContext.HttpContext), new AppJson(() => html.ViewContext.HttpContext.RequestServices.GetRequiredService<IOptions<JsonOptions>>().Value.JsonSerializerOptions),
             () => html.ViewData.TemplateInfo.HtmlFieldPrefix,
             text => html.ViewData.TemplateInfo.GetFullHtmlFieldName(text),
-            html.GenerateIdFromName,
+            MvcText.IdFromName,
             () => ViewPaths.Of(html),
             () => html.ViewContext.HttpContext.RequestServices,
             () => RequestAntiforgery.Of(html.ViewContext.HttpContext),

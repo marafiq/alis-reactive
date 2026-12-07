@@ -1,0 +1,22 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model LiveRound
+@{
+    Layout = Model.Layout;
+    ViewData["Title"] = "Ward notes";
+    var plan = Html.ReactivePlan<LiveRound>();
+}
+<h1>Ward notes of the @Model.Ward ward</h1>
+<p>Board call: <span id="board-call"></span></p>
+<p>Ward note: <span id="ward-note"></span></p>
+<p>Board: <span id="board-given-up"></span></p>
+<p>Round feed note: <span id="feed-note"></span></p>
+@{
+    Html.On(plan, trigger => trigger
+        .ServerPush(WardBoardStream.Live, board => board.Welcome, (welcome, pipeline) => pipeline.Element("board-call").Text.Set(welcome.Read(w => w.Accepted)))
+        .ServerPush(WardBoardStream.Live, board => board.WardClosed, (note, pipeline) => pipeline.Element("ward-note").Text.Set(note.Read(n => n.Text)))
+        .ServerPush(WardBoardStream.Live, board => board.Closed, pipeline => pipeline.Element("board-given-up").Text.Set("given up"))
+        .SignalR(RoundFeed.Live, feed => feed.RoundClosed, (note, pipeline) => pipeline.Element("feed-note").Text.Set(note.Read(n => n.Text))));
+}
+@Html.RenderPlan(plan)

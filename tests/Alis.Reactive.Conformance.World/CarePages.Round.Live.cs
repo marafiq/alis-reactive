@@ -22,4 +22,7 @@ public static partial class CarePages
     public const string LiveLine = LiveRound + "line";
     public const string LiveNurseLine = LiveRound + "nurse-line";
     public const string LiveTracedNurseLine = LiveRound + "traced-nurse-line";
+    public const string LiveAdmission = LiveRound + "admission";
+    public const string LiveWardNotes = LiveRound + "ward-notes";
+    public const string LiveCardBulletins = LiveRound + "card-bulletins";
 }

@@ -52,6 +52,7 @@ internal static class AppHost
             case HostNames.RealtimeNoOffer:
             case HostNames.NoReconnectComponent:
             case HostNames.NoReconnectOffer:
+            case HostNames.DashedIds:
                 WriteEnumNames(json);
                 return;
             case HostNames.NumbersAsText:
@@ -82,7 +83,7 @@ internal static class AppHost
                 json.TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { LeaveOutTheAdmissionsPharmacy } };
                 return;
             default:
-                throw new InvalidOperationException($"The conformance app serves no host '{host}'; it serves {HostNames.Net10}, {HostNames.FusionShell}, {HostNames.NumbersAsText}, {HostNames.DateConverter}, {HostNames.SnakeCase}, {HostNames.PascalCase}, {HostNames.EnumsAsNumbers}, {HostNames.EnumNamesAlone}, {HostNames.JsonContract}, {HostNames.NoRequests}, {HostNames.NoAntiforgeryChoice}, {HostNames.SiteHeader}, {HostNames.AntiforgeryField}, {HostNames.NoShowValidationErrors}, {HostNames.ClassNames}, {HostNames.DefaultHooks}, {HostNames.Tracing}, {HostNames.TracingSinkThrows}, {HostNames.RealtimeNoOffer}, {HostNames.NoReconnectComponent} and {HostNames.NoReconnectOffer}.");
+                throw new InvalidOperationException($"The conformance app serves no host '{host}'; it serves {HostNames.Net10}, {HostNames.FusionShell}, {HostNames.NumbersAsText}, {HostNames.DateConverter}, {HostNames.SnakeCase}, {HostNames.PascalCase}, {HostNames.EnumsAsNumbers}, {HostNames.EnumNamesAlone}, {HostNames.JsonContract}, {HostNames.NoRequests}, {HostNames.NoAntiforgeryChoice}, {HostNames.SiteHeader}, {HostNames.AntiforgeryField}, {HostNames.NoShowValidationErrors}, {HostNames.ClassNames}, {HostNames.DefaultHooks}, {HostNames.Tracing}, {HostNames.TracingSinkThrows}, {HostNames.RealtimeNoOffer}, {HostNames.NoReconnectComponent}, {HostNames.NoReconnectOffer} and {HostNames.DashedIds}.");
         }
     }
 
@@ -170,6 +171,12 @@ internal static class AppHost
         });
     }
 
+    internal static void AddIdReplacement(string host, IServiceCollection services)
+    {
+        if (host != HostNames.DashedIds) return;
+        services.Configure<MvcViewOptions>(views => views.HtmlHelperOptions.IdAttributeDotReplacement = "-");
+    }
+
     internal static void AddTracing(string host, WebApplicationBuilder builder)
     {
         builder.Services.AddSingleton(host == HostNames.TracingSinkThrows ? Care.TracedLayoutSink.TheAppsThrowingObject : Care.TracedLayoutSink.TheOpenTelemetryAdapter);
@@ -249,6 +256,7 @@ internal static class AppHost
             .Add<Care.RepeatDoseOrderRules>()
             .Add<Care.ShiftPlanRules>()
             .Add<Care.LeastDoseRoundRules>()
+            .Add<Care.PrescribedDoseRules>()
             .Add<Care.ServiceChargeApprovalRules>()
             .Add<Care.WardBedCountRules>()
             .Add<Care.ContactEmailRules>()

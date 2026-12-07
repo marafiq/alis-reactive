@@ -65,7 +65,7 @@ const aRoundsOwner: ConstructorParameters<typeof Lane>[2] = {
 function raisedWith(bound: Readonly<Record<string, unknown>>, plan: Raised["plan"] = ward): Raised {
   const scope = new Map<string, Held>();
   for (const [name, value] of Object.entries(bound)) scope.set(name, { kind: "value", value });
-  return { plan, scope, signal: new AbortController().signal, trace: untraced };
+  return { plan, pluginFor: noPlugin, scope, signal: new AbortController().signal, trace: untraced };
 }
 
 function charted(bound: Readonly<Record<string, unknown>>, read: Source, plan: Raised["plan"] = ward): unknown[] {
@@ -308,3 +308,7 @@ describe("when a step builds an object from fields", () => {
     expect(charted({}, record)).toStrictEqual([{ ["__proto__"]: { ward: "North" }, constructor: "Ada Hart", "why.now": "fall" }]);
   });
 });
+
+function noPlugin(): never {
+  throw new Error("This test's plan reads no plugin.");
+}

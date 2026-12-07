@@ -47,10 +47,27 @@ function listen(raiser: object, listening: Listening, event: string, listener: L
 function methodPair(raiser: object, subscribe: string, unsubscribe: string, event: string, listener: Listener): Unsubscribe {
   const add = methodOf(raiser, subscribe);
   const remove = methodOf(raiser, unsubscribe);
-  add(event, listener);
+  try {
+    add(event, listener);
+  } catch (thrown) {
+    takesBack(() => { remove(event, listener); }, thrown, subscribe, unsubscribe);
+    throw thrown;
+  }
   return () => {
     remove(event, listener);
   };
+}
+
+function takesBack(removes: () => void, thrown: unknown, subscribe: string, unsubscribe: string): void {
+  try {
+    removes();
+  } catch (removal) {
+    throw new Error("The method '" + subscribe + "' threw (" + messageOf(thrown) + "), and the method '" + unsubscribe + "' threw as it took the listener back (" + messageOf(removal) + ").", { cause: removal });
+  }
+}
+
+function messageOf(thrown: unknown): string {
+  return thrown instanceof Error ? thrown.message : String(thrown);
 }
 
 function returned(remove: unknown, subscribe: string): Unsubscribe {

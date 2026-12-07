@@ -75,6 +75,7 @@ public static class Promises
         public const string M2_X2_0 = "M2.F2 M2.X2 0";
         public const string M2_X2_1 = "M2.F2 M2.X2 1";
         public const string M2_X3_0 = "M2.F2 M2.X3 0";
+        public const string M2_X9_0 = "M2.F2 M2.X9 0";
     }
 
     public static class M3_F1
@@ -104,6 +105,7 @@ public static class Promises
         public const string M3_X7_0 = "M3.F1 M3.X7 0";
         public const string M3_X8_0 = "M3.F1 M3.X8 0";
         public const string M3_X11_0 = "M3.F1 M3.X11 0";
+        public const string M3_X12_0 = "M3.F1 M3.X12 0";
     }
 
     public static class M3_F2
@@ -179,6 +181,7 @@ public static class Promises
         public const string X12_12_2 = "M5.F1 X12.12 2";
         public const string X12_12_3 = "M5.F1 X12.12 3";
         public const string X12_12_4 = "M5.F1 X12.12 4";
+        public const string X12_12_5 = "M5.F1 X12.12 5";
         public const string M5_X5_0 = "M5.F1 M5.X5 0";
         public const string M5_X5_1 = "M5.F1 M5.X5 1";
         public const string M5_X5_2 = "M5.F1 M5.X5 2";
@@ -274,6 +277,7 @@ public static class Promises
         public const string X10_31_0 = "M6.F2 X10.31 0";
         [Holds(CompositionGate.Answer)]
         public const string X10_32_0 = "M6.F2 X10.32 0";
+        public const string X10_43_0 = "M6.F2 X10.43 0";
     }
 
     public static class M7_F1
@@ -299,6 +303,8 @@ public static class Promises
         public const string X14_8_0 = "M7.F2 X14.8 0";
         public const string X14_12_0 = "M7.F2 X14.12 0";
         public const string M7_X4_0 = "M7.F2 M7.X4 0";
+        public const string X14_17_0 = "M7.F2 X14.17 0";
+        public const string M7_X11_0 = "M7.F2 M7.X11 0";
     }
 
     public static class M7_F3
@@ -341,6 +347,7 @@ public static class Promises
         public const string X16_47_0 = "M8.F3 X16.47 0";
         public const string X16_47_1 = "M8.F3 X16.47 1";
         public const string M8_X1_0 = "M8.F3 M8.X1 0";
+        public const string M8_X2_0 = "M8.F3 M8.X2 0";
     }
 
     public static class M8_F4
@@ -380,6 +387,7 @@ public static class Promises
         public const string X16_56_0 = "M8.F4 X16.56 0";
         public const string X16_57_0 = "M8.F4 X16.57 0";
         public const string X16_57_1 = "M8.F4 X16.57 1";
+        public const string M8_X3_0 = "M8.F4 M8.X3 0";
     }
 
     public static class M9_F2
@@ -629,6 +637,8 @@ public static class Promises
         public const string M9_X269_0 = "M9.F2 M9.X269 0";
         [Holds(RunGate.Settle)]
         public const string M9_X270_0 = "M9.F2 M9.X270 0";
+        public const string M9_X271_0 = "M9.F2 M9.X271 0";
+        public const string M9_X272_0 = "M9.F2 M9.X272 0";
     }
 
     public static class M10_F1
@@ -654,6 +664,7 @@ public static class Promises
         public const string X21_16_0 = "M10.F1 X21.16 0";
         public const string M10_X5_0 = "M10.F1 M10.X5 0";
         public const string M10_X6_0 = "M10.F1 M10.X6 0";
+        public const string X21_17_0 = "M10.F1 X21.17 0";
     }
 
     public static class M10_F2
@@ -667,6 +678,7 @@ public static class Promises
         public const string M10_X3_0 = "M10.F2 M10.X3 0";
         public const string X12_6_1 = "M10.F2 X12.6 1";
         public const string X21_13_0 = "M10.F2 X21.13 0";
+        public const string X12_21_0 = "M10.F2 X12.21 0";
     }
 
     public static class M11_F1
@@ -717,6 +729,7 @@ public static class Promises
         public const string X17_49_2 = "M12.F1 X17.49 2";
         public const string X17_50_1 = "M12.F1 X17.50 1";
         public const string X12_18_0 = "M12.F1 X12.18 0";
+        public const string X12_20_0 = "M12.F1 X12.20 0";
     }
 
     public static class M12_F2
@@ -765,6 +778,8 @@ public static class Promises
         public const string X3_13_0 = "M15.F1 X3.13 0";
         public const string X3_14_0 = "M15.F1 X3.14 0";
         public const string X2_6_0 = "M15.F1 X2.6 0";
+        public const string M15_X1_0 = "M15.F1 M15.X1 0";
+        public const string M15_X2_0 = "M15.F1 M15.X2 0";
     }
 
     public static class M16_F1

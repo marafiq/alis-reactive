@@ -591,6 +591,11 @@
           "id": "M2.X4",
           "rung": "type",
           "defect": "A read of a member the page's class does not declare, or of the URL by a string that names a key, does not compile: Read takes a member lambda over the page's class, N10.7."
+        },
+        {
+          "id": "M2.X9",
+          "rung": "behavior",
+          "defect": "A wall time the view's zone repeats, read as a DateTimeOffset from the page's URL under the browser's clock, takes the offset the browser's Date gives its first occurrence, the daylight offset, where D3.12 gives it the zone's standard offset; the clock's offsets resolve a repeated or skipped wall time as a named zone's do (D3.12)."
         }
       ],
       "promises": [
@@ -625,6 +630,14 @@
           "outcome": "The ward text reads East.",
           "opposite": "Read without the template, the ward text reads West, from the query.",
           "defect": "The placeholder is read from the query, so the ward text reads West, or from nowhere, so it is empty."
+        },
+        {
+          "for": "M2.X9",
+          "page": "The visit arrival page, whose DomReady writes the page URL's Arrives, a DateTimeOffset, into arrives, in an app that names no zone, opened in a browser on New York's clock at ?arrives=2026-11-01T01:30, a wall time New York repeats as daylight saving ends.",
+          "gesture": "Open the visit arrival page at that URL.",
+          "outcome": "arrives reads 2026-11-01T01:30:00-05:00, the zone's standard offset.",
+          "opposite": "At ?arrives=2026-11-01T00:30, a wall time New York holds once, arrives reads 2026-11-01T00:30:00-04:00.",
+          "defect": "The browser's Date resolves the repeated wall time to its first occurrence, so arrives reads 2026-11-01T01:30:00-04:00."
         }
       ],
       "verdicts": [

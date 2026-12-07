@@ -1,0 +1,25 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model PrescribedDose
+@{
+    var plan = Html.ReactivePlan<PrescribedDose>();
+}
+<h2>Ben</h2>
+@using (var dose = Html.BeginRequestContainer(plan, "bens-dose"))
+{
+    <fieldset>
+        <legend>Ben's dose</legend>
+        @(Html.InputField(plan, m => m.Amount, options => options.Label("Amount")).NativeTextBox())
+    </fieldset>
+    @(Html.NativeButton("give-bens-dose", "Give Ben's dose").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<PrescribedDose>(CareEndpoints.BensDoses, request => request.Inputs(dose.Container))
+        .Validate<PrescribedDoseRules>()
+        .OnSuccess(Content.Text, (given, pipeline) => pipeline.Element("bens-given").Text.Set(given.Body))
+        .OnError<ValidationProblem>(400, (refused, pipeline) => pipeline.ShowValidationErrors(refused.Body))))
+}
+<p>Given: <span id="bens-given"></span></p>
+@Html.RenderPlan(plan)

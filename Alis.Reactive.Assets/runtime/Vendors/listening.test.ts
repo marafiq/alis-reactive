@@ -114,6 +114,42 @@ describe("when a vendor listens by a method pair", () => {
   });
 });
 
+describe("when a vendor's subscribe registers the listener and then throws (D12.5)", () => {
+  test("ListenLeavesWithItsOwner: the pair's unsubscribe takes the listener back and the subscribe's error leaves unchanged", () => {
+    const feed = new WardFeed();
+    const jammed = new Error("The feed jammed as it tuned in.");
+    const vendor = {
+      on(event: string, listener: Listener): void {
+        feed.on(event, listener);
+        throw jammed;
+      },
+      off(event: string, listener: Listener): void {
+        feed.off(event, listener);
+      },
+    };
+
+    expect(() => subscribe(vendor, { kind: "method", subscribe: "on", unsubscribe: "off" }, "posted", () => undefined)).toThrow(jammed);
+
+    expect(feed.removals).toStrictEqual(["posted"]);
+    expect(feed.listeners.get("posted")?.size).toBe(0);
+  });
+
+  test("ListenLeavesWithItsOwner: an unsubscribe that throws as it takes the listener back is named beside the subscribe's error", () => {
+    const vendor = {
+      on(): void {
+        throw new Error("The feed jammed as it tuned in.");
+      },
+      off(): void {
+        throw new Error("The feed's dial is stuck.");
+      },
+    };
+
+    expect(() => subscribe(vendor, { kind: "method", subscribe: "on", unsubscribe: "off" }, "posted", () => undefined)).toThrow(
+      "The method 'on' threw (The feed jammed as it tuned in.), and the method 'off' threw as it took the listener back (The feed's dial is stuck.).",
+    );
+  });
+});
+
 describe("when a vendor returns its unsubscriber", () => {
   test("ListenLeavesWithItsOwner: release calls the returned function for its own listener", () => {
     const feed = new WardFeed();

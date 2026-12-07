@@ -57,7 +57,7 @@ class Chart {
 function raisedWith(bound: Readonly<Record<string, unknown>>): Raised {
   const scope = new Map<string, Held>();
   for (const [name, value] of Object.entries(bound)) scope.set(name, { kind: "value", value });
-  return { plan: ward, scope, signal: new AbortController().signal, trace: untraced };
+  return { plan: ward, pluginFor: noPlugin, scope, signal: new AbortController().signal, trace: untraced };
 }
 
 function stopsLogged() {
@@ -144,6 +144,14 @@ describe("when a data read meets its record, it keeps Absence.tla's reads", () =
     expect(logged).toHaveBeenCalledOnce();
   });
 
+  test("PromiseWhereValueStops: a member that holds another realm's promise stops the pipeline", () => {
+    const host = Reflect.get(globalThis, "process") as { getBuiltinModule(name: "vm"): { runInNewContext(source: string): unknown } };
+    const logged = stopsLogged();
+
+    expect(charted({ shift: host.getBuiltinModule("vm").runInNewContext("Promise.resolve('day')") }, step("shift", starts("night")))).toStrictEqual(["before"]);
+    expect(logged.mock.calls).toStrictEqual([["The data's member 'shift' holds a promise where its type reads a value."]]);
+  });
+
   test("what every object inherits is no member of the record, so it reads the start", () => {
     expect(charted({}, step("constructor", starts("none")))).toStrictEqual(["before", "none"]);
   });
@@ -170,3 +178,7 @@ describe("when a container's data read uses the sent body", () => {
     expect(chart.lines).toStrictEqual(["before", 5]);
   });
 });
+
+function noPlugin(): never {
+  throw new Error("This test's plan reads no plugin.");
+}

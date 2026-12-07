@@ -50,6 +50,21 @@ public sealed class LiveRoundController : Controller
     [HttpGet(CarePages.LiveFeedItems)]
     public IActionResult FeedItems() => View("/Care/Round/LiveFeedItems.cshtml", new LiveRound("North", Live));
 
+    [HttpGet(CarePages.LiveAdmission)]
+    public IActionResult Admission() => View("/Care/Round/LiveAdmission.cshtml", new LiveAdmission());
+
+    [HttpGet(CarePages.LiveWardNotes)]
+    public IActionResult WardNotes() => View("/Care/Round/LiveWardNotes.cshtml", new LiveRound("North", Live));
+
+    [HttpGet(CarePages.LiveCardBulletins)]
+    public IActionResult CardBulletins() => View("/Care/Round/LiveCardBulletins.cshtml", new LiveRound("North", Live));
+
+    [HttpGet(CareEndpoints.RefusedWardCard)]
+    public IActionResult RefusedWardCard() => PartialView("/Care/Round/LiveRefusedWardCard.cshtml", new LiveAdmission());
+
+    [HttpGet(CareEndpoints.BulletinCard)]
+    public IActionResult BulletinCard() => PartialView("/Care/Round/LiveBulletinCard.cshtml", new BedCard("Bed 4"));
+
     [HttpGet(CareEndpoints.BedCard)]
     public IActionResult BedCard() => PartialView("/Care/Round/LiveBedCard.cshtml", new BedCard("Bed 4"));
 

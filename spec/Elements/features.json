@@ -285,6 +285,14 @@
           "defect": "Content a load put in a slot is held only while the plan that loaded it lives, so closing the desk lets the click replace the entry."
         },
         {
+          "for": "X12.12",
+          "page": "The handback desk: the night card, which the server rendered into the card slot and whose plan unloads the notes, and the notes, a slot outside the card that holds what the server rendered there; the card's Hand back the card raises an event the page answers by unloading the card; the page's Replace the notes sets the desk's status to Replacing the notes, then the notes' text, then the status to Notes replaced.",
+          "gesture": "Click Hand back the card, then Replace the notes.",
+          "outcome": "The step stops with one console error naming the notes: the status reads Replacing the notes and the notes still read Ada slept through the night.",
+          "opposite": "At the desk whose notes the server rendered empty, the same clicks show No notes tonight in the notes and Notes replaced in the status, with no console error.",
+          "defect": "Content the server rendered in a slot is held only while a plan that names the slot lives, so once the card is handed back the click replaces the notes."
+        },
+        {
           "for": "M5.X1",
           "page": "A note with Show and Hide buttons, and a button whose step sets text on an element the page lacks before it sets the status.",
           "gesture": "Click Hide, then Show, then the button with the missing element.",

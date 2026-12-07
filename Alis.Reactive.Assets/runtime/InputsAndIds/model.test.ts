@@ -230,6 +230,32 @@ describe("when a check reads what a container sends", () => {
     }
   });
 
+  test("NoTypedValueLost: the check reads the text its capture read, though the input reads another text after it", () => {
+    const inputs = page(new Map([["intake", new Set(["own"])]]));
+    const texts = ["12a", "7", "7", "7"];
+    const typedOnce = (expression: Source): unknown => {
+      if (expression.kind === "ref") return texts.shift() ?? null;
+      if (expression.kind === "as" && expression.expr.kind === "ref") return read({ ...expression, expr: { kind: "lit", value: texts.shift() ?? null } });
+      return read(expression);
+    };
+    inputs.join(plan({ own: field("Count", ["count"], { ...typed("12a"), expr: { kind: "ref", name: "count" } }, literal(0)) }), new Visit(), "on the page", typedOnce);
+    const captured = inputs.captured("intake", "Admission");
+    const [input] = captured.inputs;
+    if (input === undefined) throw new Error("The container sends one input.");
+    expect(captured.body).toStrictEqual({ count: 0 });
+    expect(inputs.typedText(input)).toBe("12a");
+  });
+
+  test("NoTypedValueLost: a text is blank as .NET reads it, so a next line reads none and a zero width no-break space is the typed text", () => {
+    for (const [text, refused] of [["\u0085", null], ["\uFEFF", "\uFEFF"]] as const) {
+      const inputs = page(new Map([["intake", new Set(["own"])]]));
+      inputs.join(plan(counted(text)), new Visit(), "on the page", read);
+      const [input] = inputs.captured("intake", "Admission").inputs;
+      if (input === undefined) throw new Error("The container sends one input.");
+      expect(inputs.typedText(input)).toBe(refused);
+    }
+  });
+
   test("NoTypedValueLost: an input that left the page stops its check", () => {
     const inputs = page(new Map([["intake", new Set(["own"])]]));
     const owner = new Visit();
@@ -251,26 +277,28 @@ describe("when an input is checked live", () => {
 
   test("each container that holds the input gives its live check over its own inputs, and a container that does not hold it gives none", () => {
     const inputs = page(new Map([["intake", new Set(["own", "second"])], ["kin", new Set(["own"])], ["ward", new Set(["second"])], ["bare", new Set(["own"])]]));
-    inputs.join(plan(held, {
+    const joined = plan(held, {
       intake: { model: "Admission", prefix: { name: "", path: [] }, summary: "intake_summary", live: [live("AdmissionRules", "the intake's body")] },
       kin: { model: "Admission", prefix: { name: "", path: [] }, summary: "kin_summary", live: [live("KinRules", "the kin's body")] },
       ward: { model: "Admission", prefix: { name: "", path: [] }, summary: "ward_summary", live: [live("WardRules", "the ward's body")] },
       bare: { model: "Admission", prefix: { name: "", path: [] }, summary: "bare_summary", live: [] },
-    }), new Visit(), "on the page", literalValue);
+    });
+    inputs.join(joined, new Visit(), "on the page", literalValue);
     expect(inputs.liveChecksOf("own")).toStrictEqual([
-      { registration: "AdmissionRules:default", body: "the intake's body", inputs: [sentOwn, sentSecond] },
-      { registration: "KinRules:default", body: "the kin's body", inputs: [sentOwn] },
+      { plan: joined, registration: "AdmissionRules:default", body: "the intake's body", inputs: [sentOwn, sentSecond] },
+      { plan: joined, registration: "KinRules:default", body: "the kin's body", inputs: [sentOwn] },
     ]);
   });
 
   test("a container whose element the page lacks gives no live check, and a released one gives none", () => {
     const inputs = page(new Map([["kin", new Set(["own"])]]));
     const owner = new Visit();
-    inputs.join(plan(held, {
+    const joined = plan(held, {
       intake: { model: "Admission", prefix: { name: "", path: [] }, summary: "intake_summary", live: [live("AdmissionRules", "the intake's body")] },
       kin: { model: "Admission", prefix: { name: "", path: [] }, summary: "kin_summary", live: [live("KinRules", "the kin's body")] },
-    }), owner, "on the page", literalValue);
-    expect(inputs.liveChecksOf("own")).toStrictEqual([{ registration: "KinRules:default", body: "the kin's body", inputs: [sentOwn] }]);
+    });
+    inputs.join(joined, owner, "on the page", literalValue);
+    expect(inputs.liveChecksOf("own")).toStrictEqual([{ plan: joined, registration: "KinRules:default", body: "the kin's body", inputs: [sentOwn] }]);
     owner.release();
     expect(inputs.liveChecksOf("own")).toStrictEqual([]);
     expect(inputs.entries()).toStrictEqual([]);

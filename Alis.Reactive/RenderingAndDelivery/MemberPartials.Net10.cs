@@ -41,7 +41,9 @@ public static class MemberPartials
         var name = html.ViewData.TemplateInfo.GetFullHtmlFieldName(text);
         var lambda = MemberLambda.Of(member, text, name, typeof(TModel));
         var services = html.ViewContext.HttpContext.RequestServices;
-        BoundInput.RefuseAPrefixNamedApart(lambda, services.GetRequiredService<IOptions<JsonOptions>>().Value.JsonSerializerOptions);
+        var app = services.GetRequiredService<IOptions<JsonOptions>>().Value.JsonSerializerOptions;
+        BoundInput.RefuseAPrefixNamedApart(lambda, app);
+        BoundInput.RefuseAKeyReadAsAPosition(lambda, name, app);
         var model = services.GetRequiredService<ModelExpressionProvider>().CreateModelExpression(html.ViewData, member).Model;
         var data = new ViewDataDictionary<TMember>(html.ViewData, model);
         data.TemplateInfo.HtmlFieldPrefix = name;

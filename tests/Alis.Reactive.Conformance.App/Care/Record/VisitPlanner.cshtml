@@ -15,6 +15,7 @@
 <button type="button" @Html.Raises(plan, VisitPlanners.TakeTheWeek)>Take the week</button>
 <button type="button" @Html.Raises(plan, VisitPlanners.LogText)>Log text</button>
 <button type="button" @Html.Raises(plan, VisitPlanners.FallBackToTheVisitDay)>Fall back to the visit day</button>
+<button type="button" @Html.Raises(plan, VisitPlanners.TakeTheBuiltRecord)>Take the built record</button>
 @{
     Html.On(plan, trigger => trigger
         .CustomEvent(VisitPlanners.TakeTheWeek, pipeline =>
@@ -33,6 +34,8 @@
         {
             var panel = pipeline.Component<ConformanceComponent>("care-panel");
             panel.Day.Set(panel.NullableDay.IfNull(new DateTime(2026, 11, 12)));
-        }));
+        })
+        .CustomEvent(VisitPlanners.TakeTheBuiltRecord, pipeline => pipeline.Component<ConformanceComponent>("care-panel")
+            .Take(pipeline.Object<Record>(record => record.Set(visit => visit.Name, Model.Visitor).Set(visit => visit.Code, "C1").Set(visit => visit.Day, Model.Starts)))));
 }
 @Html.RenderPlan(plan)

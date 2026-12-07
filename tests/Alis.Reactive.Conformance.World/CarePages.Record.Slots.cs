@@ -13,4 +13,9 @@ public static partial class CarePages
     public const string StandingNote = Record + "standing-note";
     public const string Noticeboard = Record + "noticeboard";
     public const string PinBoard = Record + "pin-board";
+    public const string HandbackDesk = Record + "handback-desk";
+    public const string HandbackDeskWithAStuckRadio = Record + "handback-desk/stuck-radio";
+    public const string HandbackDeskWithNoNotes = Record + "handback-desk/no-notes";
+    public const string CheckRound = Record + "check-round";
+    public const string CheckRoundWithAStuckRadio = Record + "check-round/stuck-radio";
 }

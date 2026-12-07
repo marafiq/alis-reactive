@@ -98,6 +98,10 @@ public static class Hosts
 
     public static readonly string[] NoReconnectOffer = [NoReconnectOfferName];
 
+    public const string DashedIdsName = HostNames.DashedIds;
+
+    public static readonly string[] DashedIds = [DashedIdsName];
+
     public const string Net48Name = HostNames.Net48;
 
     public static readonly string[] Net48 = [Net48Name];

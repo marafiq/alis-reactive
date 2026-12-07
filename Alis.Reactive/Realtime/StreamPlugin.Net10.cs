@@ -15,6 +15,8 @@ internal static class StreamPlugin
 
     internal static readonly IReadOnlyList<PathStep> MessageData = [new IndexStep(0), new MemberStep("data")];
 
+    internal static readonly IReadOnlyList<PathStep> Messages = [new MemberStep("messages")];
+
     internal static (TStream Stream, string ObjectId) Reached<TStream>(BlockWriter writer, ServerPushSource<TStream> source)
         where TStream : ServerPushStream, new()
     {

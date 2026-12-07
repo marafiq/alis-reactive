@@ -7,6 +7,7 @@ export interface HubConnection {
   start(): Promise<void>;
   stop(): Promise<void>;
   on(name: string, handler: (...args: unknown[]) => void): void;
+  off(name: string, handler: (...args: unknown[]) => void): void;
   invoke(method: string, ...args: unknown[]): Promise<unknown>;
   send(method: string, ...args: unknown[]): Promise<void>;
   onreconnecting(callback: () => void): void;
@@ -20,7 +21,7 @@ export interface HubClient {
 
 export interface HubPorts {
   readonly client: (asset: string) => Promise<HubClient>;
-  readonly waits: (milliseconds: number) => Promise<void>;
+  readonly waits: (milliseconds: number, cancelled: AbortSignal) => Promise<void>;
   readonly logs: (error: string) => void;
 }
 
@@ -33,23 +34,43 @@ interface HubHold {
 
 type Listener = (...args: unknown[]) => void;
 
-type Link = { readonly kind: "none" } | { readonly kind: "live"; readonly connection: HubConnection; readonly heard: Set<string> };
+export interface HubMessages {
+  addEventListener(name: string, listener: Listener): void;
+  removeEventListener(name: string, listener: Listener): void;
+}
 
-const lifecycle: ReadonlySet<string> = new Set(["reconnecting", "reconnected", "closed"]);
+interface Live {
+  readonly kind: "live";
+  readonly connection: HubConnection;
+  readonly heard: Map<string, Listener>;
+}
+
+type Link = { readonly kind: "none" } | Live;
 
 export class LiveHub {
+  readonly messages: HubMessages;
   readonly #hold: HubHold;
   readonly #page: Hubs;
-  readonly #listeners = new Map<string, Set<Listener>>();
+  readonly #lifecycle = new Map<string, Set<Listener>>();
+  readonly #messages = new Map<string, Set<Listener>>();
   #link: Link = { kind: "none" };
   #state: ConnectionState = "connecting";
   #lost = false;
   #generation = 0;
+  #cancels = new AbortController();
   #first: Promise<void> = Promise.resolve();
 
   constructor(hold: HubHold, page: Hubs) {
     this.#hold = hold;
     this.#page = page;
+    this.messages = {
+      addEventListener: (name, listener) => {
+        this.#listensTo(name, listener);
+      },
+      removeEventListener: (name, listener) => {
+        this.#leaves(name, listener);
+      },
+    };
   }
 
   get state(): ConnectionState {
@@ -69,14 +90,13 @@ export class LiveHub {
   }
 
   addEventListener(name: string, listener: Listener): void {
-    const listeners = this.#listeners.get(name) ?? new Set<Listener>();
+    const listeners = this.#lifecycle.get(name) ?? new Set<Listener>();
     listeners.add(listener);
-    this.#listeners.set(name, listeners);
-    if (this.#link.kind === "live") this.#hears(this.#link, name);
+    this.#lifecycle.set(name, listeners);
   }
 
   removeEventListener(name: string, listener: Listener): void {
-    this.#listeners.get(name)?.delete(listener);
+    this.#lifecycle.get(name)?.delete(listener);
   }
 
   invoke(method: string, ...args: unknown[]): Promise<unknown> {
@@ -100,6 +120,8 @@ export class LiveHub {
 
   releases(): void {
     this.#generation += 1;
+    this.#cancels.abort();
+    this.#cancels = new AbortController();
     if (this.#link.kind === "live") this.#stops(this.#link.connection);
     this.#link = { kind: "none" };
     this.#lost = false;
@@ -128,7 +150,7 @@ export class LiveHub {
         this.#givesUp();
         return;
       }
-      await this.#page.ports.waits(wait);
+      await this.#page.ports.waits(wait, this.#cancels.signal);
       if (generation !== this.#generation) return;
     }
   }
@@ -160,10 +182,10 @@ export class LiveHub {
     try {
       const client = await this.#page.ports.client(this.#hold.client);
       if (generation !== this.#generation) return { kind: "none" };
-      const link = { kind: "live", connection: client.connection(this.#hold.url, this.#hold.waits), heard: new Set<string>() } as const;
+      const link: Live = { kind: "live", connection: client.connection(this.#hold.url, this.#hold.waits), heard: new Map<string, Listener>() };
       this.#link = link;
       this.#follows(link.connection);
-      for (const name of this.#listeners.keys()) this.#hears(link, name);
+      for (const name of this.#messages.keys()) this.#hears(link, name);
       return link;
     } catch (error) {
       this.#page.ports.logs("The hub '" + this.#hold.url + "' did not start: " + messageOf(error));
@@ -177,14 +199,14 @@ export class LiveHub {
       if (generation !== this.#generation) return;
       this.#state = "reconnecting";
       this.#page.counts(this);
-      this.#dispatches("reconnecting", []);
+      dispatches(this.#lifecycle, "reconnecting", []);
     });
     connection.onreconnected((connectionId) => {
       if (generation !== this.#generation) return;
       this.#state = "open";
       this.#lost = false;
       this.#page.counts(this);
-      this.#dispatches("reconnected", [{ connectionId: connectionId ?? null }]);
+      dispatches(this.#lifecycle, "reconnected", [{ connectionId: connectionId ?? null }]);
     });
     connection.onclose(() => {
       if (generation !== this.#generation) return;
@@ -192,13 +214,37 @@ export class LiveHub {
     });
   }
 
-  #hears(link: { readonly connection: HubConnection; readonly heard: Set<string> }, name: string): void {
-    if (lifecycle.has(name) || link.heard.has(name)) return;
-    link.heard.add(name);
-    link.connection.on(name, (...args: unknown[]) => {
+  #listensTo(name: string, listener: Listener): void {
+    const listeners = this.#messages.get(name) ?? new Set<Listener>();
+    listeners.add(listener);
+    this.#messages.set(name, listeners);
+    if (this.#link.kind === "live") this.#hears(this.#link, name);
+  }
+
+  #leaves(name: string, listener: Listener): void {
+    const listeners = this.#messages.get(name);
+    if (listeners === undefined) return;
+    listeners.delete(listener);
+    if (listeners.size > 0) return;
+    this.#messages.delete(name);
+    if (this.#link.kind === "live") this.#unhears(this.#link, name);
+  }
+
+  #hears(link: Live, name: string): void {
+    if (link.heard.has(name)) return;
+    const handler: Listener = (...args) => {
       if (this.#link !== link) return;
       this.#received(name, args);
-    });
+    };
+    link.heard.set(name, handler);
+    link.connection.on(name, handler);
+  }
+
+  #unhears(link: Live, name: string): void {
+    const handler = link.heard.get(name);
+    if (handler === undefined) return;
+    link.heard.delete(name);
+    link.connection.off(name, handler);
   }
 
   #received(name: string, args: readonly unknown[]): void {
@@ -207,7 +253,7 @@ export class LiveHub {
       this.#page.ports.logs("The hub '" + this.#hold.url + "' pushed '" + name + "' with " + shapeOf(args) + ", where its handlers read one object.");
       return;
     }
-    this.#dispatches(name, [{ data: message }]);
+    dispatches(this.#messages, name, [{ data: message }]);
   }
 
   #opened(connection: HubConnection): void {
@@ -215,14 +261,14 @@ export class LiveHub {
     this.#state = "open";
     this.#lost = false;
     this.#page.counts(this);
-    if (wasLost) this.#dispatches("reconnected", [{ connectionId: connection.connectionId }]);
+    if (wasLost) dispatches(this.#lifecycle, "reconnected", [{ connectionId: connection.connectionId }]);
   }
 
   #givesUp(): void {
     this.#state = "closed";
     this.#lost = true;
     this.#page.counts(this);
-    this.#dispatches("closed", []);
+    dispatches(this.#lifecycle, "closed", []);
   }
 
   #stops(connection: HubConnection): void {
@@ -230,10 +276,10 @@ export class LiveHub {
       this.#page.ports.logs("The hub '" + this.#hold.url + "' did not stop: " + messageOf(error));
     });
   }
+}
 
-  #dispatches(name: string, args: readonly unknown[]): void {
-    for (const listener of [...(this.#listeners.get(name) ?? [])]) listener(...args);
-  }
+function dispatches(listeners: ReadonlyMap<string, ReadonlySet<Listener>>, name: string, args: readonly unknown[]): void {
+  for (const listener of [...(listeners.get(name) ?? [])]) listener(...args);
 }
 
 function shapeOf(args: readonly unknown[]): string {

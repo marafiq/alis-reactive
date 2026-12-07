@@ -21,6 +21,7 @@ export interface PlanScript {
 
 export interface SlotPage<Element extends Placed, Content> {
   readonly elementById: (id: string) => Element | null;
+  readonly holdsContent: (container: Element) => boolean;
   readonly parsed: (html: string) => Content;
   readonly plansIn: (content: Content) => readonly PlanScript[];
   readonly replaces: (container: Element, content: Content) => void;
@@ -30,19 +31,30 @@ export interface SlotPage<Element extends Placed, Content> {
   readonly unmounts: (root: Placed) => void;
   readonly starts: (plan: PlanDocument, owner: Owner) => void;
   readonly started: () => void;
-  readonly cuts: (owners: readonly Owner[], returned: () => void) => boolean;
+  readonly cuts: (owners: readonly Owner[], returned: () => void) => Asker;
   readonly logs: (error: string) => void;
 }
 
+export type Asker = "goes on" | "ends" | "waits";
+
+export interface Placement {
+  readonly asker: Asker;
+  readonly placed: Promise<boolean>;
+}
+
 export interface Slot {
-  load(html: unknown): Promise<boolean>;
-  unload(): Promise<boolean>;
+  load(html: unknown): Placement;
+  unload(): Placement;
 }
 
 interface Loaded {
   readonly plan: PlanDocument;
   readonly script: Placed;
 }
+
+type Released =
+  | { readonly kind: "placed" }
+  | { readonly kind: "stopped"; readonly placed: boolean; readonly stop: Stop };
 
 export class Slots<Element extends Placed, Content> {
   readonly #page: SlotPage<Element, Content>;
@@ -66,7 +78,14 @@ export class Slots<Element extends Placed, Content> {
     return ownerAround(placed, named, this.#announcesUnmount);
   }
 
-  #loads(key: string, html: unknown): Promise<boolean> {
+  holdsWhatTheServerRendered(named: ReadonlySet<string>): void {
+    for (const key of named) {
+      const container = this.#page.elementById(key);
+      if (container !== null && this.#page.holdsContent(container)) slotOwner(container, this.#announcesUnmount);
+    }
+  }
+
+  #loads(key: string, html: unknown): Placement {
     const container = this.#containerOf(key);
     if (typeof html !== "string") throw new Stop("The slot '" + key + "' was handed no HTML to load.");
     const content = this.#page.parsed(html);
@@ -82,7 +101,7 @@ export class Slots<Element extends Placed, Content> {
     });
   }
 
-  #unloads(key: string): Promise<boolean> {
+  #unloads(key: string): Placement {
     const container = this.#containerOf(key);
     return this.#releases(key, container, () => {
       this.#page.empties(container);
@@ -108,35 +127,50 @@ export class Slots<Element extends Placed, Content> {
     });
   }
 
-  #releases(key: string, container: Element, fills: () => void): Promise<boolean> {
+  #releases(key: string, container: Element, fills: () => void): Placement {
     const endedAtTheCut: Thrown[] = [];
-    let settles: (placed: boolean) => void = placesNothing;
-    const placed = new Promise<boolean>((settled) => {
+    let settles: (released: Released) => void = releasesNothing;
+    const released = new Promise<Released>((settled) => {
       settles = settled;
     });
-    const waits = this.#page.cuts(ownersEndedBy(container), () => {
+    const asker = this.#page.cuts(ownersEndedBy(container), () => {
       settles(this.#releasesAfterTheWait(key, container, endedAtTheCut, fills));
     });
-    if (waits) {
-      endedAtTheCut.push(...endRunsWith(container));
-      return placed;
+    switch (asker) {
+      case "goes on": {
+        const thrown = this.#released(container);
+        fills();
+        if (thrown.length > 0) throw new Stop(releasedPast(key, thrown));
+        return { asker, placed: Promise.resolve(true) };
+      }
+      case "ends":
+        endedAtTheCut.push(...endRunsWith(container));
+        return { asker, placed: released.then((after) => this.#logged(after)) };
+      case "waits":
+        endedAtTheCut.push(...endRunsWith(container));
+        return { asker, placed: released.then(stopsTheAsker) };
+      default:
+        return assertNever(asker);
     }
-    const thrown = this.#released(container);
-    fills();
-    settles(true);
-    if (thrown.length > 0) throw new Stop(releasedPast(key, thrown));
-    return placed;
   }
 
-  #releasesAfterTheWait(key: string, container: Element, endedAtTheCut: readonly Thrown[], fills: () => void): boolean {
-    if (this.#page.elementById(key) !== container) {
-      this.#page.logs(noElement(key));
-      return false;
-    }
+  #releasesAfterTheWait(key: string, container: Element, endedAtTheCut: readonly Thrown[], fills: () => void): Released {
+    if (this.#page.elementById(key) !== container) return { kind: "stopped", placed: false, stop: new Stop(noElement(key)) };
     const thrown = [...endedAtTheCut, ...this.#released(container)];
     fills();
-    if (thrown.length > 0) this.#page.logs(releasedPast(key, thrown));
-    return true;
+    return thrown.length > 0 ? { kind: "stopped", placed: true, stop: new Stop(releasedPast(key, thrown)) } : { kind: "placed" };
+  }
+
+  #logged(released: Released): boolean {
+    switch (released.kind) {
+      case "placed":
+        return true;
+      case "stopped":
+        this.#page.logs(released.stop.reason);
+        return released.placed;
+      default:
+        return assertNever(released);
+    }
   }
 
   #released(container: Element): Thrown[] {
@@ -145,8 +179,19 @@ export class Slots<Element extends Placed, Content> {
   }
 }
 
-function placesNothing(): void {
+function releasesNothing(): void {
   return undefined;
+}
+
+function stopsTheAsker(released: Released): boolean {
+  switch (released.kind) {
+    case "placed":
+      return true;
+    case "stopped":
+      throw released.stop;
+    default:
+      return assertNever(released);
+  }
 }
 
 function noElement(key: string): string {

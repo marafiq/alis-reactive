@@ -1,0 +1,19 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model CheckRound
+@{
+    Layout = "/Care/Record/_ScriptedLayout.cshtml";
+    ViewData["Title"] = "Check round";
+    var plan = Html.ReactivePlan<CheckRound>();
+}
+<h1>Check round of @Model.Ward</h1>
+<button type="button" @Html.Raises(plan, CheckRounds.OpenTheRoundCard)>Open the card</button>
+<button type="button" @Html.Raises(plan, CheckRounds.CallTheRound)>Call the ward</button>
+<section id="check-round-card" aria-label="Card"></section>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(CheckRounds.OpenTheRoundCard, pipeline => pipeline.Get(CheckRoundEndpoints.Card).Into("check-round-card"))
+        .CustomEvent(CheckRounds.CallTheRound, pipeline => pipeline.Plugin<CardRadio>().Transmit()));
+}
+@Html.RenderPlan(plan)

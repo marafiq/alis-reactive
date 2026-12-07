@@ -106,6 +106,8 @@ const quiet: Traced = {
 
 const untraced: TraceOf = () => quiet;
 
+const holdsNothing: Parameters<typeof start>[5] = () => undefined;
+
 class Spans {
   readonly recorded: string[] = [];
 
@@ -159,7 +161,7 @@ describe("when a plan starts, a handler subscribes to the object its row names",
     const monitor = new Monitor();
     const lines: unknown[] = [];
     const note = (line: unknown) => { lines.push(line); };
-    start(planOf(handler("bell", "sounded", ["alarm"])), ward, elementsOf(new Map([["bell-element", { current: monitor }]])), deskOf(undefined), untraced);
+    start(planOf(handler("bell", "sounded", ["alarm"])), ward, elementsOf(new Map([["bell-element", { current: monitor }]])), deskOf(undefined), untraced, holdsNothing);
 
     monitor.raise("sounded", { text: "the monitor" }, note);
     monitor.alarm.raise("sounded", { text: "Ada" }, note);
@@ -173,7 +175,7 @@ describe("when a plan starts, a handler subscribes to the object its row names",
     const monitor = new Monitor();
     const lines: unknown[] = [];
     const note = (line: unknown) => { lines.push(line); };
-    start(planOf(handler("bell", "sounded", ["alarm"])), ward, elementsOf(new Map([["bell-element", { current: monitor }]])), deskOf(undefined), untraced);
+    start(planOf(handler("bell", "sounded", ["alarm"])), ward, elementsOf(new Map([["bell-element", { current: monitor }]])), deskOf(undefined), untraced, holdsNothing);
 
     ward.release();
     monitor.alarm.raise("sounded", { text: "after" }, note);
@@ -188,7 +190,7 @@ describe("when a plan starts, a handler subscribes to the object its row names",
     const lines: unknown[] = [];
     const note = (line: unknown) => { lines.push(line); };
     const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    start(planOf(handler("bell", "sounded", ["siren"]), handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", { current: monitor }]])), deskOf(undefined), untraced);
+    start(planOf(handler("bell", "sounded", ["siren"]), handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", { current: monitor }]])), deskOf(undefined), untraced, holdsNothing);
 
     monitor.raise("rang", { text: "Ada" }, note);
 
@@ -206,7 +208,7 @@ describe("when a plan starts, a handler subscribes to the object its row names",
     const lines: unknown[] = [];
     const note = (line: unknown) => { lines.push(line); };
     const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    start(planOf(handler("bell", "rang"), handler("desk", "called")), ward, elementsOf(page), deskOf(desk), untraced);
+    start(planOf(handler("bell", "rang"), handler("desk", "called")), ward, elementsOf(page), deskOf(desk), untraced, holdsNothing);
 
     page.set("bell-element", { current: bell });
     bell.raise("rang", { text: "the bell" }, note);
@@ -222,7 +224,7 @@ describe("when a plan starts, a handler subscribes to the object its row names",
     const desk = new Bell();
     const lines: unknown[] = [];
     const note = (line: unknown) => { lines.push(line); };
-    start(planOf(handler("desk", "called")), ward, elementsOf(new Map()), deskOf(desk), untraced);
+    start(planOf(handler("desk", "called")), ward, elementsOf(new Map()), deskOf(desk), untraced, holdsNothing);
 
     desk.raise("called", { text: "before" }, note);
     ward.release();
@@ -232,17 +234,53 @@ describe("when a plan starts, a handler subscribes to the object its row names",
     expect(desk.removed).toStrictEqual(["called"]);
   });
 
+  test("a subscribe that throws an error that is no stop starts no handler, the console naming the handler and the value thrown, and the plan's other handlers subscribe (D4.8)", () => {
+    const ward = new Ward();
+    const bell = new Bell();
+    const desk = new Bell();
+    const lines: unknown[] = [];
+    const note = (line: unknown) => { lines.push(line); };
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    Object.defineProperty(desk, "on", { value: () => { throw new Error("The desk's line is jammed."); } });
+    start(planOf(handler("desk", "called"), handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", { current: bell }]])), deskOf(desk), untraced, holdsNothing);
+
+    bell.raise("rang", { text: "Ada" }, note);
+
+    expect(logged.mock.calls).toStrictEqual([["The handler of 'called' on the plugin 'ward.desk' did not start: The desk's line is jammed."]]);
+    expect(lines).toStrictEqual(["Ada"]);
+  });
+
   test("a plugin that hands no object starts no handler, the console naming the plugin, and the plan's other handlers subscribe", () => {
     const ward = new Ward();
     const bell = new Bell();
     const lines: unknown[] = [];
     const note = (line: unknown) => { lines.push(line); };
     const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    start(planOf(handler("desk", "called"), handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", { current: bell }]])), deskOf(undefined), untraced);
+    start(planOf(handler("desk", "called"), handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", { current: bell }]])), deskOf(undefined), untraced, holdsNothing);
 
     bell.raise("rang", { text: "Ada" }, note);
 
     expect(logged.mock.calls).toStrictEqual([["The handler of 'called' on the plugin 'ward.desk' did not start: The object that raises 'called' is not on the page."]]);
+    expect(lines).toStrictEqual(["Ada"]);
+  });
+
+  test("D12.8, D4.8: a plugin whose subscribe throws starts no handler, the console naming the plugin with the plugin's own message once, and the plan's other handlers subscribe", () => {
+    const ward = new Ward();
+    const bell = new Bell();
+    const stuck = {
+      on: (event: string) => {
+        throw new Error("The desk is stuck, so it hears no '" + event + "'.");
+      },
+      off: () => undefined,
+    };
+    const lines: unknown[] = [];
+    const note = (line: unknown) => { lines.push(line); };
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    start(planOf(handler("desk", "called"), handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", { current: bell }]])), deskOf(stuck), untraced, holdsNothing);
+
+    bell.raise("rang", { text: "Ada" }, note);
+
+    expect(logged.mock.calls).toStrictEqual([["The handler of 'called' on the plugin 'ward.desk' did not start: The desk is stuck, so it hears no 'called'."]]);
     expect(lines).toStrictEqual(["Ada"]);
   });
 });
@@ -253,7 +291,7 @@ describe("when a handler's object raises, each raise reads its own payload", () 
     const bell = new Bell();
     const lines: unknown[] = [];
     const note = (line: unknown) => { lines.push(line); };
-    start(planOf(handler("bell", "rang", [], [2, "detail"])), ward, elementsOf(new Map([["bell-element", { current: bell }]])), deskOf(undefined), untraced);
+    start(planOf(handler("bell", "rang", [], [2, "detail"])), ward, elementsOf(new Map([["bell-element", { current: bell }]])), deskOf(undefined), untraced, holdsNothing);
 
     bell.raise("rang", { detail: { text: "the first argument" } }, note, { detail: { text: "Ada" } });
 
@@ -266,7 +304,7 @@ describe("when a handler's object raises, each raise reads its own payload", () 
     const lines: unknown[] = [];
     const note = (line: unknown) => { lines.push(line); };
     const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    start(planOf(handler("bell", "rang", [], [0, "detail"])), ward, elementsOf(new Map([["bell-element", { current: bell }]])), deskOf(undefined), untraced);
+    start(planOf(handler("bell", "rang", [], [0, "detail"])), ward, elementsOf(new Map([["bell-element", { current: bell }]])), deskOf(undefined), untraced, holdsNothing);
 
     bell.raise("rang", {}, note);
     bell.raise("rang", { detail: { text: "Ben" } }, note);
@@ -282,7 +320,7 @@ describe("when a handler's owner releases it, Ownership.tla's release holds", ()
     const bell = new Bell();
     const lines: unknown[] = [];
     const note = (line: unknown) => { lines.push(line); };
-    start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", { current: bell }]])), deskOf(undefined), untraced);
+    start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", { current: bell }]])), deskOf(undefined), untraced, holdsNothing);
 
     ward.release();
     bell.raise("rang", { text: "after" }, note);
@@ -295,7 +333,7 @@ describe("when a handler's owner releases it, Ownership.tla's release holds", ()
     const ward = new Ward();
     const bell = new Bell();
     const element: Host = { current: bell };
-    start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", element]])), deskOf(undefined), untraced);
+    start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", element]])), deskOf(undefined), untraced, holdsNothing);
     element.current = null;
     Object.defineProperty(bell, "off", { value: () => { throw new Error("The destroyed bell was called."); } });
 
@@ -308,7 +346,7 @@ describe("when a handler's owner releases it, Ownership.tla's release holds", ()
     const ward = new Ward();
     const bell = new Bell();
     const element: Host = { current: bell };
-    start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", element]])), deskOf(undefined), untraced);
+    start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", element]])), deskOf(undefined), untraced, holdsNothing);
     Reflect.deleteProperty(element, "current");
     Object.defineProperty(bell, "off", { value: () => { throw new Error("The destroyed bell was called."); } });
 
@@ -324,7 +362,7 @@ describe("when a handler's owner releases it, Ownership.tla's release holds", ()
     const element: Host = { current: bell };
     const lines: unknown[] = [];
     const note = (line: unknown) => { lines.push(line); };
-    start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", element]])), deskOf(undefined), untraced);
+    start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", element]])), deskOf(undefined), untraced, holdsNothing);
     element.current = restarted;
     restarted.on("rang", () => { lines.push("the restarted bell's own listener"); });
 
@@ -343,7 +381,7 @@ describe("when a handler's owner releases it, Ownership.tla's release holds", ()
     const element: Host = { current: bell };
     const lines: unknown[] = [];
     const note = (line: unknown) => { lines.push(line); };
-    start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", element]])), deskOf(undefined), untraced);
+    start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", element]])), deskOf(undefined), untraced, holdsNothing);
     const [release] = ward.removals;
     if (release === undefined) throw new Error("The handler has no release.");
     Object.defineProperty(element, "current", {
@@ -365,12 +403,30 @@ describe("when a handler's owner releases it, Ownership.tla's release holds", ()
     const element: Host = { current: bell };
     const lines: unknown[] = [];
     const note = (line: unknown) => { lines.push(line); };
-    start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", element]])), deskOf(undefined), untraced);
+    start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", element]])), deskOf(undefined), untraced, holdsNothing);
     const [release] = ward.removals;
     if (release === undefined) throw new Error("The handler has no release.");
     Object.defineProperty(element, "current", { get: () => { throw new Error("The lookup failed."); } });
 
     expect(release).toThrow("The lookup failed.");
+    bell.raise("rang", { text: "after" }, note);
+
+    expect(lines).toStrictEqual([]);
+    expect(bell.removed).toStrictEqual([]);
+  });
+
+  test("ThrownListenerRunsNothing: a lookup whose member holds a promise is that listener's error, not a component taken off its element (D12.5)", () => {
+    const ward = new Ward();
+    const bell = new Bell();
+    const element: Host = { current: bell };
+    const lines: unknown[] = [];
+    const note = (line: unknown) => { lines.push(line); };
+    start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", element]])), deskOf(undefined), untraced, holdsNothing);
+    const [release] = ward.removals;
+    if (release === undefined) throw new Error("The handler has no release.");
+    Object.defineProperty(element, "current", { value: new Promise<Bell>(() => undefined) });
+
+    expect(release).toThrow(expect.objectContaining({ name: "Stop", message: "The member 'current' holds a promise where its declaration reads a value." }));
     bell.raise("rang", { text: "after" }, note);
 
     expect(lines).toStrictEqual([]);
@@ -394,7 +450,7 @@ describe("when a handler's owner releases it, Ownership.tla's release holds", ()
 
 function startedOn(ward: Ward, bell: Bell): WeakRef<Host> {
   const element: Host = { current: bell };
-  start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", element]])), deskOf(undefined), untraced);
+  start(planOf(handler("bell", "rang")), ward, elementsOf(new Map([["bell-element", element]])), deskOf(undefined), untraced, holdsNothing);
   return new WeakRef(element);
 }
 
@@ -402,7 +458,7 @@ describe("when a plan binds an input", () => {
   test("the input's commit is heard through its own object until its plan's owner releases it", () => {
     const ward = new Ward();
     const picker = new Bell();
-    start(withInput("first", "first"), ward, elementsOf(aPicker(picker)), deskOf(new Bell()), untraced);
+    start(withInput("first", "first"), ward, elementsOf(aPicker(picker)), deskOf(new Bell()), untraced, holdsNothing);
     expect([...(picker.listeners.get("change") ?? [])]).toHaveLength(1);
     ward.release();
     expect([picker.removed, [...(picker.listeners.get("change") ?? [])]]).toStrictEqual([["change"], []]);
@@ -411,8 +467,26 @@ describe("when a plan binds an input", () => {
   test("an input whose element the page lacks is not heard, and the console says why", () => {
     const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
     const ward = new Ward();
-    start(withInput("first", "first"), ward, elementsOf(new Map()), deskOf(new Bell()), untraced);
+    start(withInput("first", "first"), ward, elementsOf(new Map()), deskOf(new Bell()), untraced, holdsNothing);
     expect(logged.mock.calls).toStrictEqual([["The commit of input 'repeated' is not heard: No element has the id 'repeated'."]]);
+    ward.release();
+  });
+
+  test("D4.8: an input whose object's subscribe throws is not heard, the console saying why with the object's own message once, and the plan's handlers subscribe", () => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const ward = new Ward();
+    const desk = new Bell();
+    const stuck = {
+      on: (event: string) => {
+        throw new Error("The picker is stuck, so it hears no '" + event + "'.");
+      },
+      off: () => undefined,
+    };
+    start(withInput("first", "first"), ward, elementsOf(new Map([["repeated", { current: stuck }]])), deskOf(desk), untraced, holdsNothing);
+    expect([logged.mock.calls, desk.listeners.get("first")?.size]).toStrictEqual([
+      [["The commit of input 'repeated' is not heard: The picker is stuck, so it hears no 'change'."]],
+      1,
+    ]);
     ward.release();
   });
 });
@@ -425,8 +499,8 @@ describe("when a plan contributes an input already held on the page", () => {
     const lines: unknown[] = [];
     const note = (line: unknown) => { lines.push(line); };
     const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    start(withInput("first", "first"), first, elementsOf(aPicker()), deskOf(desk), untraced);
-    start(withInput("second", "second"), second, elementsOf(aPicker()), deskOf(desk), untraced);
+    start(withInput("first", "first"), first, elementsOf(aPicker()), deskOf(desk), untraced, holdsNothing);
+    start(withInput("second", "second"), second, elementsOf(aPicker()), deskOf(desk), untraced, holdsNothing);
     desk.raise("first", { text: "first heard" }, note);
     desk.raise("second", { text: "second heard" }, note);
     second.release();
@@ -434,9 +508,24 @@ describe("when a plan contributes an input already held on the page", () => {
     expect(lines).toStrictEqual(["first heard"]);
     expect(logged.mock.calls).toStrictEqual([["Input 'repeated' is already held by plan 'first' on the page; plan 'second' on the page did not start."]]);
     first.release();
-    start(withInput("third", "third"), second, elementsOf(aPicker()), deskOf(desk), untraced);
+    start(withInput("third", "third"), second, elementsOf(aPicker()), deskOf(desk), untraced, holdsNothing);
     desk.raise("third", { text: "after release" }, note);
     expect(lines).toStrictEqual(["first heard", "after release"]);
+    second.release();
+  });
+
+  test("R14.6 the refused plan's connections are never held, and an admitted plan's are held before its handlers listen (D12.6)", () => {
+    const first = new Ward();
+    const second = new Ward();
+    const desk = new Bell();
+    const held: string[] = [];
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const holds = (plan: Parameters<typeof start>[0]): void => { held.push(plan.planId + " with " + String(desk.listeners.size) + " listening"); };
+    start(withInput("first", "first"), first, elementsOf(aPicker()), deskOf(desk), untraced, holds);
+    start(withInput("second", "second"), second, elementsOf(aPicker()), deskOf(desk), untraced, holds);
+
+    expect(held).toStrictEqual(["first with 0 listening"]);
+    first.release();
     second.release();
   });
 });
@@ -488,7 +577,7 @@ describe("when an app event's handler hears the event on the document, its polic
     const events = new EventTarget();
     const chart = new Chart();
     const first = settled();
-    start(anAppEventsPlan("skip"), new Ward(), elementsOf(new Map()), theDocument(events), untraced);
+    start(anAppEventsPlan("skip"), new Ward(), elementsOf(new Map()), theDocument(events), untraced, holdsNothing);
 
     events.dispatchEvent(new CustomEvent("chartSaveRequested", { detail: { chart, settle: () => first.held, starts: "saving 1", ends: "saved 1" } }));
     events.dispatchEvent(new CustomEvent("chartSaveRequested", { detail: { chart, settle: () => settled().held, starts: "saving 2", ends: "saved 2" } }));
@@ -504,7 +593,7 @@ describe("when an app event's handler hears the event on the document, its polic
     const chart = new Chart();
     const first = settled();
     const second = settled();
-    start(anAppEventsPlan("replace"), new Ward(), elementsOf(new Map()), theDocument(events), untraced);
+    start(anAppEventsPlan("replace"), new Ward(), elementsOf(new Map()), theDocument(events), untraced, holdsNothing);
 
     events.dispatchEvent(new CustomEvent("chartSaveRequested", { detail: { chart, settle: () => first.held, starts: "saving 1", ends: "saved 1" } }));
     events.dispatchEvent(new CustomEvent("chartSaveRequested", { detail: { chart, settle: () => second.held, starts: "saving 2", ends: "saved 2" } }));
@@ -521,7 +610,7 @@ describe("when an app event's handler hears the event on the document, its polic
     const chart = new Chart();
     const first = settled();
     const second = settled();
-    start(anAppEventsPlan("overlap"), new Ward(), elementsOf(new Map()), theDocument(events), untraced);
+    start(anAppEventsPlan("overlap"), new Ward(), elementsOf(new Map()), theDocument(events), untraced, holdsNothing);
 
     events.dispatchEvent(new CustomEvent("chartSaveRequested", { detail: { chart, settle: () => first.held, starts: "saving 1", ends: "saved 1" } }));
     events.dispatchEvent(new CustomEvent("chartSaveRequested", { detail: { chart, settle: () => second.held, starts: "saving 2", ends: "saved 2" } }));
@@ -539,7 +628,7 @@ describe("when a traced plan boots, its boot is a span that records no value (D2
     const spans = new Spans();
     const bell = new Bell();
 
-    start(planOf(handler("bell", "rang"), handler("bell", "sounded")), new Ward(), elementsOf(new Map([["bell-element", { current: bell }]])), deskOf(undefined), spans.traceOf);
+    start(planOf(handler("bell", "rang"), handler("bell", "sounded")), new Ward(), elementsOf(new Map([["bell-element", { current: bell }]])), deskOf(undefined), spans.traceOf, holdsNothing);
 
     expect(spans.recorded).toStrictEqual(["alis.boot starts {\"alis.plan_id\":\"round\"}", "handler 0 rang", "handler 1 sounded", "alis.boot completed"]);
   });
@@ -548,7 +637,7 @@ describe("when a traced plan boots, its boot is a span that records no value (D2
     const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
     const spans = new Spans();
 
-    start(planOf(handler("desk", "called"), handler("bell", "rang")), new Ward(), elementsOf(new Map([["bell-element", { current: new Bell() }]])), deskOf(undefined), spans.traceOf);
+    start(planOf(handler("desk", "called"), handler("bell", "rang")), new Ward(), elementsOf(new Map([["bell-element", { current: new Bell() }]])), deskOf(undefined), spans.traceOf, holdsNothing);
 
     expect([spans.recorded, logged.mock.calls.length]).toStrictEqual([
       ["alis.boot starts {\"alis.plan_id\":\"round\"}", "handler 0 called", "alis.boot alis.error {}", "handler 1 rang", "alis.boot completed"],
@@ -560,9 +649,9 @@ describe("when a traced plan boots, its boot is a span that records no value (D2
     const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
     const spans = new Spans();
     const first = new Ward();
-    start(withInput("first", "first"), first, elementsOf(aPicker()), deskOf(new Bell()), untraced);
+    start(withInput("first", "first"), first, elementsOf(aPicker()), deskOf(new Bell()), untraced, holdsNothing);
 
-    start(withInput("second", "second"), new Ward(), elementsOf(aPicker()), deskOf(new Bell()), spans.traceOf);
+    start(withInput("second", "second"), new Ward(), elementsOf(aPicker()), deskOf(new Bell()), spans.traceOf, holdsNothing);
 
     expect([spans.recorded, logged.mock.calls]).toStrictEqual([
       ["alis.boot starts {\"alis.plan_id\":\"second\"}", "alis.boot alis.stop {}", "alis.boot stopped"],

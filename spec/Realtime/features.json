@@ -287,6 +287,10 @@
           "id": "M10.X6",
           "rung": "behavior",
           "defect": "A DateTime of a pushed message is read as a JavaScript Date while its form stays the app's, whose key reads text alone, so a condition on it stops the handler: an escalation due after the round's start writes nothing. A DateTime in the app's form is keyed as its text (D6.12, D7.7, D8.10)."
+        },
+        {
+          "id": "X21.17",
+          "rung": "behavior"
         }
       ],
       "promises": [
@@ -428,6 +432,15 @@
           "outcome": "due reads after the round starts.",
           "opposite": "Pushing one due at 2026-11-12T08:00:00, due reads before the round starts.",
           "defect": "The Due is read as a Date and keyed as the app's text, so the key stops the handler and due stays empty."
+        },
+        {
+          "for": "X21.17",
+          "page": "The medication round under ShowReconnect() whose stream WardBoard declares a message WardClosed sent as closed, and whose hub RoundFeed declares a push RoundClosed sent as closed, each with a note's text; the page's plan writes Welcome's count into board-call, each WardClosed note's text into ward-note, given up into board-given-up on the stream's Closed, and each RoundClosed note's text into feed-note. The harness pushes on WardBoard and on RoundFeed the event and data the test names, and refuses WardBoard: it ends the open connection and answers each next one 503 until it reopens, so the stream gives up (Realtime.tla's GiveUp).",
+          "gesture": "Push the event closed with the text The ward closes for cleaning at noon. on WardBoard and the push closed with the text The round feed closes at noon. on RoundFeed through the harness, then refuse WardBoard.",
+          "outcome": "ward-note reads The ward closes for cleaning at noon. and feed-note The round feed closes at noon. after the pushes, and board-given-up reads given up once the stream gives up, while ward-note keeps the note.",
+          "opposite": "The stream giving up runs only its Closed steps: board-given-up reads given up and ward-note keeps the text the message wrote.",
+          "defect": "A message or a push named closed shares the connection's lifecycle event, so the browser never listens for it on the wire and ward-note or feed-note stays empty; or the stream giving up runs the message's handler with no data.",
+          "observes": "Realtime.tla:Message"
         }
       ],
       "verdicts": [
@@ -716,6 +729,10 @@
         {
           "id": "X21.13",
           "rung": "behavior"
+        },
+        {
+          "id": "X12.21",
+          "rung": "behavior"
         }
       ],
       "promises": [
@@ -799,6 +816,15 @@
           "opposite": "With the harness reopening NurseLine after the third refusal, the try at 12 seconds connects and line-state reads open, and no closed step runs.",
           "defect": "The first start is tried once or on waits the plan does not carry, so line-state reads closed at the first refusal, or the fifth try never comes and line-state never reads closed (M10.D1); or the reconnect offer shows before the hub gives up.",
           "observes": "Realtime.tla:GiveUp"
+        },
+        {
+          "for": "X12.21",
+          "page": "The medication round under ShowReconnect(), whose plan writes clear into all-clear on WardBoard's AllClear and the accepted count into feed-accepted on RoundFeed's Welcome; Open the bed card loads into bed-slot a card whose plan writes 1 into its own bulletins line on WardBoard's Bulletin and into its own statuses line on RoundFeed's StatusChanged, and Close the bed card unloads it. The harness pushes on WardBoard and on RoundFeed the event and data the test names.",
+          "gesture": "Click Open the bed card, then Close the bed card; push bulletin with the data a bulletin, which is not JSON, then allClear with an empty object on WardBoard, then statusChanged with two arguments, then welcome with an accepted count of 7 on RoundFeed, through the harness.",
+          "outcome": "all-clear reads clear, feed-accepted reads 7, and the console holds no error.",
+          "opposite": "With the card left open, the same pushes show clear and 7, and the console's two errors name the stream and the event bulletin, then the hub and the push statusChanged with 2 arguments.",
+          "defect": "The browser's listener of bulletin, or the hub client's handler of statusChanged, stays on the connection after the card that alone heard it leaves, so the data that is not JSON, or the push of two arguments, is still read and logged.",
+          "observes": "Realtime.tla:Message"
         }
       ],
       "verdicts": [

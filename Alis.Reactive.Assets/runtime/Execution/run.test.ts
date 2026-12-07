@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { cutsRunsInTheirStep, Lane } from "./index";
 
 type AnOwner = ConstructorParameters<typeof Lane>[2];
+type Asker = ReturnType<typeof cutsRunsInTheirStep>;
 
 function anOwner(): AnOwner {
   return {
@@ -106,7 +107,7 @@ function gate(): Gate {
 function raisedWith(bound: Readonly<Record<string, unknown>>): Raised {
   const scope = new Map<string, Held>();
   for (const [name, value] of Object.entries(bound)) scope.set(name, { kind: "value", value });
-  return { plan: ward, scope, signal: new AbortController().signal, trace: untraced };
+  return { plan: ward, pluginFor: noPlugin, scope, signal: new AbortController().signal, trace: untraced };
 }
 
 class Spans {
@@ -153,7 +154,7 @@ function endsOn(chart: Chart, whose: string, bound: Readonly<Record<string, unkn
   return { ...raisedWith(bound), trace: { ...untraced, run: () => ended } };
 }
 
-function aSlotEnding(owner: AnOwner, chart: Chart, waited: boolean[]): { readonly unload: () => void } {
+function aSlotEnding(owner: AnOwner, chart: Chart, waited: Asker[]): { readonly unload: () => void } {
   return {
     unload: () => {
       waited.push(
@@ -771,7 +772,7 @@ describe("when a release ends the runs of its owners that are in their own step 
   test("NothingRunsAfterAnAbort, DisposedRunNeverWaits: a run whose own step unloads its owner's slot runs no step after it, runs each loaded Finally layer once, innermost first and to its first awaited step, ends, and then the release runs", async () => {
     const chart = new Chart();
     const flush = gate();
-    const waited: boolean[] = [];
+    const waited: Asker[] = [];
     const beds = request(
       layer([], [charts(text("the inner defaults' Finally"))]),
       layer([], [charts(text("the inner Finally starts")), awaits("flush"), charts(text("the inner Finally flushed"))]),
@@ -792,13 +793,13 @@ describe("when a release ends the runs of its owners that are in their own step 
 
     expect([chart.lines, waited]).toStrictEqual([
       ["the inner Finally starts", "the inner defaults' Finally", "the outer Finally", "the outer defaults' Finally", "the card's run ended disposed", "the slot released"],
-      [true],
+      ["ends"],
     ]);
   });
 
   test("FinallyRunsBeforeRelease: a release asked inside two runs of its owner, the inner one asking, waits until the outermost has run its Finally and ended", () => {
     const chart = new Chart();
-    const waited: boolean[] = [];
+    const waited: Asker[] = [];
     const inner = new Lane("overlap", [
       request(layer([], [charts(text("the inner Finally"))]), layer([unloads, charts(text("the inner run after its unload"))], [])),
     ], theCard);
@@ -813,13 +814,13 @@ describe("when a release ends the runs of its owners that are in their own step 
 
     expect([chart.lines, waited]).toStrictEqual([
       ["the inner Finally", "the inner run ended disposed", "the outer Finally", "the outer run ended disposed", "the slot released"],
-      [true],
+      ["ends"],
     ]);
   });
 
-  test("a card's step raises an event the page's handler hears by unloading the card: the page's run is not cut and goes on, and the card's run ends at its step's return before the release", () => {
+  test("a card's step raises an event the page's handler hears by unloading the card: the page's run is not cut and is told to wait for the release, and the card's run ends at its step's return before the release", () => {
     const chart = new Chart();
-    const waited: boolean[] = [];
+    const waited: Asker[] = [];
     const pageHandler = new Lane("overlap", [unloads, charts(text("the page goes on"))], thePage);
     const bell = new Bell(() => {
       pageHandler.raise(raisedWith({ chart, slot: aSlotEnding(theCard, chart, waited) }));
@@ -831,12 +832,12 @@ describe("when a release ends the runs of its owners that are in their own step 
 
     cardHandler.raise(endsOn(chart, "the card's run", { chart, bell }));
 
-    expect([chart.lines, waited]).toStrictEqual([["the page goes on", "the card's Finally", "the card's run ended disposed", "the slot released"], [true]]);
+    expect([chart.lines, waited]).toStrictEqual([["the page goes on", "the card's Finally", "the card's run ended disposed", "the slot released"], ["waits"]]);
   });
 
   test("Lanes.tla's Dispose: a step that raises its own handler under replace and meets its owner's slot unloaded begins no new run, since the owner's runs end at the cut", () => {
     const chart = new Chart();
-    const waited: boolean[] = [];
+    const waited: Asker[] = [];
     const ends: (() => void)[] = [];
     const theRound: AnOwner = {
       ...anOwner(),
@@ -861,13 +862,13 @@ describe("when a release ends the runs of its owners that are in their own step 
 
     lane.raise(raisedWith({ chart, bell, round: "round 1", after: "after 1" }));
 
-    expect([chart.lines, waited]).toStrictEqual([["round 1", "the slot released"], [true]]);
+    expect([chart.lines, waited]).toStrictEqual([["round 1", "the slot released"], ["ends"]]);
   });
 
   test("a release whose owners have no run in its own step is told so and calls nothing back, and a run of its owner that waits goes on", async () => {
     const chart = new Chart();
     const settle = gate();
-    const waited: boolean[] = [];
+    const waited: Asker[] = [];
     const cardHandler = new Lane("overlap", [awaits("settle"), charts(text("the card goes on"))], theCard);
     const pageHandler = new Lane("overlap", [unloads, charts(text("the page goes on"))], thePage);
     cardHandler.raise(raisedWith({ chart, settle: settle.held }));
@@ -876,19 +877,23 @@ describe("when a release ends the runs of its owners that are in their own step 
     settle.opens(null);
     await everyPromiseJobRan();
 
-    expect([chart.lines, waited]).toStrictEqual([["the page goes on", "the card goes on"], [false]]);
+    expect([chart.lines, waited]).toStrictEqual([["the page goes on", "the card goes on"], ["goes on"]]);
   });
 
   test("a run whose step throws ends at that step, so a release of its owner after it finds no run in its own step", () => {
     const logged = stopsLogged();
     const chart = new Chart();
-    const waited: boolean[] = [];
+    const waited: Asker[] = [];
     const cardHandler = new Lane("overlap", [jams, charts(text("the card goes on"))], theCard);
     const pageHandler = new Lane("overlap", [unloads, charts(text("the page goes on"))], thePage);
 
     cardHandler.raise(raisedWith({ chart, desk: jammedDesk }));
     pageHandler.raise(raisedWith({ chart, slot: aSlotEnding(theCard, chart, waited) }));
 
-    expect([chart.lines, waited, logged.mock.calls]).toStrictEqual([["the page goes on"], [false], [["The desk jammed."]]]);
+    expect([chart.lines, waited, logged.mock.calls]).toStrictEqual([["the page goes on"], ["goes on"], [["The desk jammed."]]]);
   });
 });
+
+function noPlugin(): never {
+  throw new Error("This test's plan reads no plugin.");
+}

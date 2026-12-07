@@ -1,10 +1,9 @@
 import { assertNever, type ElementLocator, type Listening, type Locator, type Vendor } from "../Schema/index";
-import { Stop } from "../ValuesAndSources/index";
+import { Absent, Stop } from "../ValuesAndSources/index";
 import { isAnObject, type Context } from "./context";
 import { applied } from "./expressions";
 
 export type ElementFor = (id: string) => object | null;
-export type PluginFor = (name: string, key: string) => unknown;
 export type StillHeld = (object: object) => boolean;
 
 type Locate = (element: object) => unknown;
@@ -13,7 +12,7 @@ export type Located =
   | { readonly kind: "element"; readonly object: object; readonly listen: Listening; readonly element: object; readonly vendor: string }
   | { readonly kind: "plugin"; readonly object: unknown; readonly listen: Listening };
 
-export function located(context: Context, id: string, elementFor: ElementFor, pluginFor: PluginFor): Located {
+export function located(context: Context, id: string, elementFor: ElementFor): Located {
   const locator = locatorOf(context, id);
   switch (locator.kind) {
     case "element": {
@@ -21,7 +20,7 @@ export function located(context: Context, id: string, elementFor: ElementFor, pl
       return { kind: "element", object: heldOn(element, locator, locateOf(context, locator.vendor)), listen: vendorOf(context, locator.vendor).listen, element, vendor: locator.vendor };
     }
     case "plugin":
-      return { kind: "plugin", object: pluginFor(locator.name, locator.key), listen: locator.listen };
+      return { kind: "plugin", object: context.pluginFor(locator.name, locator.key), listen: locator.listen };
     default:
       return assertNever(locator);
   }
@@ -56,7 +55,7 @@ function holdsAt(element: object, locate: Locate, object: object): boolean {
   try {
     return locate(element) === object;
   } catch (stopped) {
-    if (!(stopped instanceof Stop)) throw stopped;
+    if (!(stopped instanceof Absent)) throw stopped;
     return false;
   }
 }

@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from "vitest";
-import type { PlanScript, SlotPage } from "./index";
+import type { Asker, PlanScript, SlotPage } from "./index";
 
 async function theSlots() {
   vi.resetModules();
@@ -59,7 +59,7 @@ class Hall implements Page {
   readonly chart: string[] = [];
   readonly body = new Box("", null);
   readonly stuck = new Set<string>();
-  aRunIsInItsStep = false;
+  asker: Asker = "goes on";
   readonly #boxes: Box[] = [];
   readonly #contents = new Map<string, Content>();
   readonly #inside = new Map<Box, Content>();
@@ -82,6 +82,8 @@ class Hall implements Page {
   }
 
   readonly elementById = (id: string): Box | null => this.#boxes.find((box) => box.id === id && this.#isOnThePage(box)) ?? null;
+
+  readonly holdsContent = (container: Box): boolean => this.#boxes.some((box) => box.parentElement === container);
 
   readonly parsed = (html: string): Content => {
     const content = this.#contents.get(html);
@@ -131,11 +133,11 @@ class Hall implements Page {
     this.chart.push("the on loads ran");
   };
 
-  readonly cuts = (_owners: readonly Owner[], returned: () => void): boolean => {
-    if (!this.aRunIsInItsStep) return false;
+  readonly cuts = (_owners: readonly Owner[], returned: () => void): Asker => {
+    if (this.asker === "goes on") return this.asker;
     this.#waiting.push(returned);
     this.chart.push("the release waits for the run in its step");
-    return true;
+    return this.asker;
   };
 
   readonly logs = (error: string): void => {
@@ -316,6 +318,29 @@ describe("when a slot loads (D12.4, M9.D1, M1.D1)", () => {
   });
 });
 
+describe("when the page boots (D12.9, SlotHolds.tla's Init)", () => {
+  test("a slot a boot plan names that holds what the server rendered gets its own owner, so a plan in that content belongs to it and ends at the slot's unload, and a named slot not on the page is passed over", async () => {
+    const { Slots } = await theSlots();
+    const hall = new Hall();
+    const notes = hall.box("notes", hall.body);
+    hall.box("Ada slept through the night.", notes);
+    const script = hall.box("", notes);
+    const slots = new Slots(hall);
+
+    slots.holdsWhatTheServerRendered(new Set(["notes", "drawer"]));
+    hall.starts(aPlan("the notes' plan", []), slots.ownerAround(script, new Set()));
+    hall.chart.splice(0);
+    void slots.of("notes").unload();
+
+    expect(hall.chart).toStrictEqual([
+      "the notes' plan's runs ended",
+      "the unmount of 'notes' announced",
+      "the notes' plan's listeners removed",
+      "'notes' emptied",
+    ]);
+  });
+});
+
 describe("when a slot unloads (D12.4, D12.9)", () => {
   test("it releases its owner and empties its content, starts nothing, and a slot nothing loaded into announces its unmount and empties as well", async () => {
     const { Slots } = await theSlots();
@@ -379,7 +404,7 @@ describe("when a release meets a run of its owners in its own step (D12.4, D11.1
     void slots.of("board-slot").load(aBoard(hall, "the board"));
     void slots.of("note-slot").load(aNote(hall, "the note"));
     hall.chart.splice(0);
-    hall.aRunIsInItsStep = true;
+    hall.asker = "ends";
 
     void slots.of("board-slot").load(aBoard(hall, "the second board"));
     hall.returns();
@@ -409,10 +434,11 @@ describe("when a release meets a run of its owners in its own step (D12.4, D11.1
     void slots.of("card-slot").load(aNote(hall, "the card"));
     hall.stuck.add("the card");
     hall.chart.splice(0);
-    hall.aRunIsInItsStep = true;
+    hall.asker = "ends";
 
-    void slots.of("card-slot").unload();
+    const unloaded = slots.of("card-slot").unload();
     hall.returns();
+    await unloaded.placed;
 
     expect(hall.chart).toStrictEqual([
       "the release waits for the run in its step",
@@ -432,12 +458,13 @@ describe("when a release meets a run of its owners in its own step (D12.4, D11.1
     void slots.of("board-slot").load(aBoard(hall, "the board"));
     void slots.of("note-slot").load(aNote(hall, "the note"));
     hall.chart.splice(0);
-    hall.aRunIsInItsStep = true;
-    void slots.of("note-slot").load(aNote(hall, "the second note"));
-    hall.aRunIsInItsStep = false;
+    hall.asker = "ends";
+    const loading = slots.of("note-slot").load(aNote(hall, "the second note"));
+    hall.asker = "goes on";
 
     void slots.of("board-slot").unload();
     hall.returns();
+    await loading.placed;
 
     expect(hall.chart).toStrictEqual([
       "the release waits for the run in its step",
@@ -454,6 +481,92 @@ describe("when a release meets a run of its owners in its own step (D12.4, D11.1
   });
 });
 
+describe("when a release meets a run of its owners in its step that another run's step asked for (D12.4)", () => {
+  test("the asker waits, and its placement settles as placed once the run in its step returned and the slot shows its content", async () => {
+    const { Slots } = await theSlots();
+    const hall = new Hall();
+    hall.box("card-slot", hall.body);
+    const slots = new Slots(hall);
+    void slots.of("card-slot").load(aNote(hall, "the card"));
+    hall.chart.splice(0);
+    hall.asker = "waits";
+
+    const unloaded = slots.of("card-slot").unload();
+    const settled = unloaded.placed.then((placed) => {
+      hall.chart.push("the unload settled as placed: " + String(placed));
+    });
+    hall.returns();
+    await settled;
+
+    expect([unloaded.asker, hall.chart]).toStrictEqual([
+      "waits",
+      [
+        "the release waits for the run in its step",
+        "the card's runs ended",
+        "the run in its step returned",
+        "the unmount of 'card-slot' announced",
+        "the card's listeners removed",
+        "'card-slot' emptied",
+        "the unload settled as placed: true",
+      ],
+    ]);
+  });
+
+  test("X12.15: a throw the release meets stops the asker with one error naming each slot and its step, after the content is replaced, and nothing is logged", async () => {
+    const { Slots } = await theSlots();
+    const hall = new Hall();
+    hall.box("card-slot", hall.body);
+    const slots = new Slots(hall);
+    void slots.of("card-slot").load(aNote(hall, "the card"));
+    hall.stuck.add("the card");
+    hall.chart.splice(0);
+    hall.asker = "waits";
+
+    const unloaded = slots.of("card-slot").unload();
+    hall.returns();
+
+    await expect(unloaded.placed).rejects.toThrow(
+      "Releasing the slot 'card-slot' threw, and every owner was released past it: the slot 'card-slot' threw while removing its listeners (The radio is stuck.)",
+    );
+    expect(hall.chart).toStrictEqual([
+      "the release waits for the run in its step",
+      "the card's runs ended",
+      "the run in its step returned",
+      "the unmount of 'card-slot' announced",
+      "'card-slot' emptied",
+    ]);
+  });
+
+  test("a slot whose element left with the slot around it while the release waited stops the asker with the error that no element has its id, and runs nothing more", async () => {
+    const { Slots } = await theSlots();
+    const hall = new Hall();
+    hall.box("board-slot", hall.body);
+    const slots = new Slots(hall);
+    void slots.of("board-slot").load(aBoard(hall, "the board"));
+    void slots.of("note-slot").load(aNote(hall, "the note"));
+    hall.chart.splice(0);
+    hall.asker = "waits";
+    const loading = slots.of("note-slot").load(aNote(hall, "the second note"));
+    hall.asker = "goes on";
+
+    void slots.of("board-slot").unload();
+    hall.returns();
+
+    await expect(loading.placed).rejects.toThrow("No element has the id 'note-slot'.");
+    expect(hall.chart).toStrictEqual([
+      "the release waits for the run in its step",
+      "the note's runs ended",
+      "the unmount of 'note-slot' announced",
+      "the note's listeners removed",
+      "the board's runs ended",
+      "the unmount of 'board-slot' announced",
+      "the board's listeners removed",
+      "'board-slot' emptied",
+      "the run in its step returned",
+    ]);
+  });
+});
+
 describe("when a slot's load or unload is traced (D20.4, Tracing.tla's SlotCall)", () => {
   test("a load settles as placed in the step that shows its content, and an unload in the step that empties it", async () => {
     const { Slots } = await theSlots();
@@ -464,7 +577,7 @@ describe("when a slot's load or unload is traced (D20.4, Tracing.tla's SlotCall)
     const loaded = slots.of("card-slot").load(aNote(hall, "the card"));
     const unloaded = slots.of("card-slot").unload();
 
-    expect(await Promise.all([loaded, unloaded])).toStrictEqual([true, true]);
+    expect([loaded.asker, unloaded.asker, await Promise.all([loaded.placed, unloaded.placed])]).toStrictEqual(["goes on", "goes on", [true, true]]);
   });
 
   test("a load that waits for the run in its step settles as placed only once the run returned and the slot shows its content", async () => {
@@ -472,9 +585,9 @@ describe("when a slot's load or unload is traced (D20.4, Tracing.tla's SlotCall)
     const hall = new Hall();
     hall.box("card-slot", hall.body);
     const slots = new Slots(hall);
-    hall.aRunIsInItsStep = true;
+    hall.asker = "ends";
 
-    const settled = slots.of("card-slot").load(aNote(hall, "the card")).then((placed) => {
+    const settled = slots.of("card-slot").load(aNote(hall, "the card")).placed.then((placed) => {
       hall.chart.push("the load settled as placed: " + String(placed));
     });
     await Promise.resolve();
@@ -501,11 +614,11 @@ describe("when a slot's load or unload is traced (D20.4, Tracing.tla's SlotCall)
     void slots.of("board-slot").load(aBoard(hall, "the board"));
     void slots.of("note-slot").load(aNote(hall, "the note"));
     hall.chart.splice(0);
-    hall.aRunIsInItsStep = true;
-    const settled = slots.of("note-slot").load(aNote(hall, "the second note")).then((placed) => {
+    hall.asker = "ends";
+    const settled = slots.of("note-slot").load(aNote(hall, "the second note")).placed.then((placed) => {
       hall.chart.push("the load settled as placed: " + String(placed));
     });
-    hall.aRunIsInItsStep = false;
+    hall.asker = "goes on";
 
     void slots.of("board-slot").unload();
     hall.returns();

@@ -356,6 +356,16 @@
         {
           "id": "X2.6",
           "rung": "refusal"
+        },
+        {
+          "id": "M15.X1",
+          "rung": "behavior",
+          "defect": "An object a step builds with Object<T> writes a literal member that holds a date as its wire text, where a source given to the same member is written as a date, so a live member handed the object receives text where its declaration holds a Date; each literal member the live form converts is written as(value, shape), as a literal argument is (D3.13)."
+        },
+        {
+          "id": "M15.X2",
+          "rung": "refusal",
+          "defect": "On net10 a partial PartialFor renders under a dictionary entry whose key text reads as a list position, as m => m.Doses[\"0\"], holds its prefix Doses[0] as text, so a JSON body reads the key as list position 0 and sends the entry's inputs in a list the endpoint, binding the dictionary, never reads; PartialFor refuses such a key where the view renders, as it refuses a member named apart (D2.4, X2.6): \"'Doses[0]' renders a partial under the dictionary key '0', which its prefix holds as text and a JSON body reads as list position 0\"."
         }
       ],
       "promises": [
@@ -478,6 +488,22 @@
           "outcome": "The kin's view is refused where it renders with \"'m => m.Kin' renders a partial whose inputs a JSON body names under 'kin', the C# name Kin as the app's naming policy writes it, and the endpoint binds Kin by its JSON name 'nextOfKin'; give Kin a JSON name that differs from 'kin' by case alone, or bind its members in this view.\"",
           "opposite": "The deputy's view, whose JSON name differs from deputy by case alone, renders, and Save shows Ada in saved.",
           "defect": "The kin's view renders, and its partial's input is sent under kin.name, which the endpoint, binding Kin by nextOfKin, never reads, so the kin's name is lost with no refusal."
+        },
+        {
+          "for": "M15.X1",
+          "page": "The resident record's visit planner of X3.10, its care panel a ConformanceComponent whose Take(Arg<Record> record) logs Date and the local yyyy-MM-dd HH:mm of the record's Day when that Day is a Date and shows the record's Name in its Code in its status Records, and its Take the built record button, which calls Take with the object Object<Record> builds from three literals: Name, the visitor Ruth Hart, Code, C1, and Day, the visit's 2026-11-09 09:00.",
+          "gesture": "Click Take the built record.",
+          "outcome": "The panel's log reads Date 2026-11-09 09:00.",
+          "opposite": "The panel's Records reads Ruth Hart in C1, so a literal text member reaches the panel as the text it is.",
+          "defect": "The literal Day is written as its wire text with no as, so Take receives text and the log holds no line; or every literal member is converted as a date, so Records reads no name and no code."
+        },
+        {
+          "for": "M15.X2",
+          "page": "A net10 dose book whose model holds Doses, a dictionary of entries keyed by text, each with an Amount; one view renders Html.PartialFor(m => m.Doses[\"0\"]) and the other Html.PartialFor(m => m.Doses[\"am\"]), each inside a request container whose Save posts it as JSON to an endpoint that shows each entry it bound.",
+          "gesture": "Open the dose book keyed by number; open the one keyed by name, type 8 mg into Amount and click Save.",
+          "outcome": "The dose book keyed by number is refused where it renders with \"'Doses[0]' renders a partial under the dictionary key '0', which its prefix holds as text and a JSON body reads as list position 0, so the endpoint never binds the entry: key the dictionary by a text that is not digits alone, or bind the entry's members in this view.\"",
+          "opposite": "The dose book keyed by name renders, and Save shows dose am 8 mg in saved.",
+          "defect": "The view renders, and its partial's input is sent in a list under doses, which the endpoint binding the dictionary never reads, so the dose is lost with no refusal."
         }
       ],
       "verdicts": []

@@ -51,7 +51,8 @@ public sealed class ObjectMembers<T>
         if (!hasOwnForm) Literals.RefuseAtAnyDepth(value, _form.DataOptions, member.Body.ToString());
         var written = path.Member.Written(value, typeof(TValue));
         if (hasOwnForm && written.ValueKind == JsonValueKind.Number) Literals.RefuseWhereJavaScriptReadsAnother(value, member.Body.ToString());
-        return Add(path.WireNames, new LitExpression(written), member);
+        var literal = new LitExpression(written);
+        return Add(path.WireNames, hasOwnForm ? literal : AsTheLiveFormHoldsIt(literal, typeof(TValue)), member);
     }
 
     /// <summary>Gives a member of a nullable value type what a source of the type itself reads when the step runs.</summary>
@@ -81,6 +82,9 @@ public sealed class ObjectMembers<T>
 
         return Add(path.WireNames, expression, member);
     }
+
+    private Expression AsTheLiveFormHoldsIt(LitExpression literal, Type type)
+        => LiveShapes.Converts(_form.DataOptions.GetTypeInfo(type), out var shape) ? new AsExpression(literal, shape) : literal;
 
     private MemberPath Path(LambdaExpression member)
     {

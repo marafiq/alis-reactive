@@ -48,7 +48,7 @@ public sealed partial class Trigger<TModel>
         var heard = message(declared);
         var data = new Data<TMessage>(_writer, HeldForm.App(_writer.Content.Json, _writer.Content.RendersUnder));
         var steps = _writer.Handler(() => pipeline(data, new Pipeline<TModel>(_writer)));
-        _writer.Content.Handles(new Handler(objectId, [], heard.Name, StreamPlugin.MessageData, PathMembers.Required, policy.Grammar, steps), callerFile, callerLine);
+        _writer.Content.Handles(new Handler(objectId, StreamPlugin.Messages, heard.Name, StreamPlugin.MessageData, PathMembers.Required, policy.Grammar, steps), callerFile, callerLine);
         return this;
     }
 
@@ -121,7 +121,7 @@ public sealed partial class Trigger<TModel>
         var heard = push(declared);
         var data = new Data<TMessage>(_writer, HeldForm.App(_writer.Content.Json, _writer.Content.RendersUnder));
         var steps = _writer.Handler(() => pipeline(data, new Pipeline<TModel>(_writer)));
-        _writer.Content.Handles(new Handler(objectId, [], heard.Name, HubPlugin.MessageData, PathMembers.Required, policy.Grammar, steps), callerFile, callerLine);
+        _writer.Content.Handles(new Handler(objectId, HubPlugin.Messages, heard.Name, HubPlugin.MessageData, PathMembers.Required, policy.Grammar, steps), callerFile, callerLine);
         return this;
     }
 

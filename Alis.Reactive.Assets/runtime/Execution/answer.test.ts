@@ -46,7 +46,7 @@ const ward: Raised["plan"] = {
 function raisedWith(bound: Readonly<Record<string, unknown>>): Raised {
   const scope = new Map<string, Held>();
   for (const [name, value] of Object.entries(bound)) scope.set(name, { kind: "value", value });
-  return { plan: ward, scope, signal: new AbortController().signal, trace: untraced };
+  return { plan: ward, pluginFor: noPlugin, scope, signal: new AbortController().signal, trace: untraced };
 }
 
 function invoke(answer: unknown, ...args: unknown[]): unknown {
@@ -271,3 +271,7 @@ describe("when a vendor calls an answer", () => {
     expect(after.status).toBe("Finished");
   });
 });
+
+function noPlugin(): never {
+  throw new Error("This test's plan reads no plugin.");
+}

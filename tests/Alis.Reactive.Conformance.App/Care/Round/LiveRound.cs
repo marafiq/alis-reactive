@@ -8,6 +8,11 @@ public sealed record LiveRound(string Ward, string Layout);
 
 public sealed record BedCard(string Bed);
 
+public sealed class LiveAdmission
+{
+    public string? Ward { get; set; }
+}
+
 public sealed record GivenDose(string Name);
 
 public sealed record SavedItem(string Name);
@@ -23,6 +28,8 @@ public sealed class WardBoardStream : ServerPushStream
     public ServerEvent<AllClear> AllClear => Message<AllClear>();
 
     public ServerEvent<News> News => Message<News>();
+
+    public ServerEvent<WardNote> WardClosed => Message<WardNote>("closed");
 }
 
 public sealed class RoundNews : ServerPushStream
@@ -92,6 +99,11 @@ public sealed class News
     public string Text { get; set; } = "";
 }
 
+public sealed class WardNote
+{
+    public string Text { get; set; } = "";
+}
+
 public sealed class Dose
 {
     public string Name { get; set; } = "";
@@ -137,4 +149,6 @@ public static class LiveRoundButtons
     public static readonly AppEvent ShowTheBoardsState = AppEvent.Declare();
 
     public static readonly AppEvent Load = AppEvent.Declare();
+
+    public static readonly AppEvent OpenTheRefusedCard = AppEvent.Declare();
 }

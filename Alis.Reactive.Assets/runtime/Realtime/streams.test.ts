@@ -20,6 +20,14 @@ class Source implements MessageSource {
     this.#heard.set(type, [...(this.#heard.get(type) ?? []), listener]);
   }
 
+  removeEventListener(type: string, listener: (event: MessageEvent<unknown>) => void): void {
+    this.#heard.set(type, (this.#heard.get(type) ?? []).filter((held) => held !== listener));
+  }
+
+  listening(type: string): number {
+    return (this.#heard.get(type) ?? []).length;
+  }
+
   close(): void {
     this.ended = true;
     this.readyState = closed;
@@ -117,10 +125,13 @@ function page() {
   const hears = (url: string, ...names: string[]) => {
     for (const name of names) streams.of(url).addEventListener(name, (...args: unknown[]) => heard.push(name + (args.length === 0 ? "" : " " + JSON.stringify(args))));
   };
+  const hearsMessages = (url: string, ...names: string[]) => {
+    for (const name of names) streams.of(url).messages.addEventListener(name, (...args: unknown[]) => heard.push("message " + name + " " + JSON.stringify(args)));
+  };
   const retry = () => {
     retries.at(-1)?.();
   };
-  return { streams, latest, offer, errors, heard, hears, retry, opened: () => sources.length };
+  return { streams, latest, offer, errors, heard, hears, hearsMessages, retry, opened: () => sources.length };
 }
 
 describe("a server-sent event stream", () => {
@@ -189,7 +200,8 @@ describe("a server-sent event stream", () => {
   test("a step's close ends the connection, runs no closed steps, shows no offer and hears no later message", () => {
     const alerts = page();
     alerts.streams.holds(planNaming("/alerts"), new SlotOwner());
-    alerts.hears("/alerts", "closed", "alert");
+    alerts.hears("/alerts", "closed");
+    alerts.hearsMessages("/alerts", "alert");
     alerts.latest("/alerts").opens();
     alerts.streams.of("/alerts").close();
     alerts.latest("/alerts").sends("alert", "{}");
@@ -202,12 +214,52 @@ describe("a server-sent event stream", () => {
   test("data that is not JSON runs no handler and logs one error, and the next message runs", () => {
     const board = page();
     board.streams.holds(planNaming("/board"), new SlotOwner());
-    board.hears("/board", "bulletin", "allClear");
+    board.hearsMessages("/board", "bulletin", "allClear");
     board.latest("/board").opens();
     board.latest("/board").sends("bulletin", "a bulletin");
     board.latest("/board").sends("allClear", "{}");
-    expect(board.heard).toEqual(['allClear [{"data":{}}]']);
+    expect(board.heard).toEqual(['message allClear [{"data":{}}]']);
     expect(board.errors).toEqual(["The stream '/board' sent the event 'bulletin', whose data is not JSON."]);
+  });
+
+  test("a message named closed runs its handlers with its data, and the stream giving up runs only its closed steps (D21.4, D21.5)", () => {
+    const board = page();
+    board.streams.holds(planNaming("/board"), new SlotOwner());
+    board.hears("/board", "closed");
+    board.hearsMessages("/board", "closed");
+    board.latest("/board").opens();
+    board.latest("/board").sends("closed", '{"text":"The ward closes at noon."}');
+    board.latest("/board").givesUp();
+    expect(board.heard).toEqual(['message closed [{"data":{"text":"The ward closes at noon."}}]', "closed"]);
+    expect(board.errors).toEqual([]);
+  });
+
+  test("the last listener of a message leaving takes the browser's listener off the connection, while another message's stays (D12.4)", () => {
+    const board = page();
+    board.streams.holds(planNaming("/board"), new SlotOwner());
+    const card = (): void => { board.heard.push("card"); };
+    board.streams.of("/board").messages.addEventListener("bulletin", card);
+    board.hearsMessages("/board", "allClear");
+    board.latest("/board").opens();
+    board.streams.of("/board").messages.removeEventListener("bulletin", card);
+    board.latest("/board").sends("bulletin", "a bulletin");
+    board.latest("/board").sends("allClear", "{}");
+    expect(board.latest("/board").listening("bulletin")).toBe(0);
+    expect(board.heard).toEqual(['message allClear [{"data":{}}]']);
+    expect(board.errors).toEqual([]);
+  });
+
+  test("a message that gains a listener again after its last left is heard once on the open connection", () => {
+    const board = page();
+    board.streams.holds(planNaming("/board"), new SlotOwner());
+    const card = (): void => { board.heard.push("card"); };
+    board.latest("/board").opens();
+    board.streams.of("/board").messages.addEventListener("bulletin", card);
+    board.streams.of("/board").messages.removeEventListener("bulletin", card);
+    board.hearsMessages("/board", "bulletin");
+    board.latest("/board").sends("bulletin", "{}");
+    expect(board.latest("/board").listening("bulletin")).toBe(1);
+    expect(board.heard).toEqual(['message bulletin [{"data":{}}]']);
   });
 
   test("two owners naming one stream share one connection, held until both release it", () => {

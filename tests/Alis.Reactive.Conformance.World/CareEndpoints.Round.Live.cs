@@ -25,4 +25,6 @@ public static partial class CareEndpoints
     public const string BensStatusCard = Live + "status-card/ben";
     public const string BedLineCard = Live + "bed-line-card";
     public const string LineCard = Live + "line-card";
+    public const string RefusedWardCard = Live + "refused-ward-card";
+    public const string BulletinCard = Live + "bulletin-card";
 }

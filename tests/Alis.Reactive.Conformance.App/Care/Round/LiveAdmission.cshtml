@@ -1,0 +1,27 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model LiveAdmission
+@{
+    Layout = "/Care/Round/_LiveLayout.cshtml";
+    ViewData["Title"] = "Ward admission";
+    var plan = Html.ReactivePlan<LiveAdmission>();
+}
+<h1>Admission to the North ward</h1>
+@(Html.InputField(plan, m => m.Ward, options => options.Label("Ward")).NativeTextBox())
+<p>Board lines: <span id="board-lines"></span></p>
+<button type="button" @Html.Raises(plan, LiveRoundButtons.OpenTheRefusedCard)>Open the refused card</button>
+<button type="button" @Html.Raises(plan, LiveRoundButtons.OpenTheBedCard)>Open the bed card</button>
+<button type="button" @Html.Raises(plan, LiveRoundButtons.CloseTheBedCard)>Close the bed card</button>
+<section id="refused-slot" aria-label="Second admission"></section>
+<div id="bed-slot"></div>
+@{
+    Html.On(plan, trigger => trigger
+        .ServerPush(Switchboard.Live, lines => lines.Lines, (lines, pipeline) => pipeline.Element("board-lines").Text.Set(lines.Read(l => l.Open)))
+        .CustomEvent(LiveRoundButtons.OpenTheRefusedCard, pipeline => pipeline.Get(CareEndpoints.RefusedWardCard).Into("refused-slot"))
+        .CustomEvent(LiveRoundButtons.OpenTheBedCard, pipeline => pipeline.Get(CareEndpoints.BoardCard).Into("bed-slot"))
+        .CustomEvent(LiveRoundButtons.CloseTheBedCard, pipeline => pipeline.Unload("bed-slot")));
+}
+@Html.RenderPlan(plan)

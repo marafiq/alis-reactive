@@ -10,6 +10,8 @@ type Apply = (fn: FnExpression, args: readonly unknown[]) => unknown;
 type TypedText = (input: SentInput) => string | null;
 type Fill = "form" | "json";
 
+export type ObjectOf = (name: string, key: string) => unknown;
+
 export interface Failure {
   readonly name: string;
   readonly message: string;
@@ -22,6 +24,11 @@ export interface InputsTable {
   liveChecksOf(inputId: string): readonly LiveCheck[];
 }
 
+export interface PlanForms {
+  validate(check: FormCheck): readonly Failure[];
+  showErrors(problem: unknown, inputs: readonly SentInput[], place: FormPlace): void;
+}
+
 export interface Places {
   showMessage(entry: InputEntry, message: string): void;
   clearMessage(entry: InputEntry): void;
@@ -29,6 +36,7 @@ export interface Places {
   notice(): unknown;
 }
 
+const formPlugin = "alis.form";
 const noticeKind = "error";
 const notAProblem = "The body ShowValidationErrors shows is no validation problem, {\"errors\": {\"<binding name>\": [\"message\"]}}.";
 
@@ -46,7 +54,7 @@ interface Reached {
 export class PageForms {
   readonly #table: InputsTable;
   readonly #places: Places;
-  readonly #carried = new Map<string, Carried[]>();
+  readonly #plans = new Map<PlanDocument, ReadonlyMap<string, Carried>>();
 
   constructor(table: InputsTable, places: Places) {
     this.#table = table;
@@ -54,21 +62,26 @@ export class PageForms {
   }
 
   join(plan: PlanDocument, owner: Owner, apply: Apply): void {
+    const carried = new Map<string, Carried>();
     for (const locator of Object.values(plan.objects)) {
-      if (locator.kind !== "plugin" || locator.name !== "alis.form" || locator.data.kind !== "form") continue;
-      const carried: Carried = { registration: locator.data.registration, apply, culture: plan.culture };
-      const key = locator.key;
-      this.#carried.set(key, [...this.#carried.get(key) ?? [], carried]);
-      owner.registers(() => { this.#drop(key, carried); });
+      if (locator.kind !== "plugin" || locator.name !== formPlugin || locator.data.kind !== "form") continue;
+      carried.set(locator.key, { registration: locator.data.registration, apply, culture: plan.culture });
     }
+    if (carried.size === 0) return;
+    this.#plans.set(plan, carried);
+    owner.registers(() => { this.#plans.delete(plan); });
   }
 
-  validate(check: FormCheck): readonly Failure[] {
-    const [carried] = this.#carried.get(check.registration) ?? [];
-    if (carried === undefined) throw new Stop("No live plan carries the rules of '" + check.registration + "'.");
-    const failures = new Run(carried, check.body, check.inputs, input => this.#table.typedText(input)).failures();
-    this.#show(failures, check.inputs, check.place);
-    return failures;
+  formsOf(plan: PlanDocument): PlanForms {
+    return {
+      validate: (check) => this.#validate(plan, check),
+      showErrors: (problem, inputs, place) => { this.showErrors(problem, inputs, place); },
+    };
+  }
+
+  objectsOf(plan: PlanDocument, objects: ObjectOf): ObjectOf {
+    const own = this.formsOf(plan);
+    return (name, key) => (name === formPlugin ? own : objects(name, key));
   }
 
   clear(entry: InputEntry): void {
@@ -88,10 +101,20 @@ export class PageForms {
     if (first !== undefined) this.#places.showMessage(entry, first.message);
   }
 
+  #validate(plan: PlanDocument, check: FormCheck): readonly Failure[] {
+    const failures = new Run(this.#carried(plan, check.registration), check.body, check.inputs, input => this.#table.typedText(input)).failures();
+    this.#show(failures, check.inputs, check.place);
+    return failures;
+  }
+
   #liveFailures(check: LiveCheck): readonly Failure[] {
-    const [carried] = this.#carried.get(check.registration) ?? [];
-    if (carried === undefined) throw new Stop("No live plan carries the rules of '" + check.registration + "'.");
-    return new Run(carried, check.body, check.inputs, input => this.#table.typedText(input)).failures();
+    return new Run(this.#carried(check.plan, check.registration), check.body, check.inputs, input => this.#table.typedText(input)).failures();
+  }
+
+  #carried(plan: PlanDocument, registration: string): Carried {
+    const carried = this.#plans.get(plan)?.get(registration);
+    if (carried === undefined) throw new Stop("Plan '" + plan.planId + "' carries no live rules of '" + registration + "'.");
+    return carried;
   }
 
   showErrors(problem: unknown, inputs: readonly SentInput[], place: FormPlace): void {
@@ -120,12 +143,6 @@ export class PageForms {
       default:
         assertNever(destination);
     }
-  }
-
-  #drop(key: string, carried: Carried): void {
-    const left = (this.#carried.get(key) ?? []).filter(held => held !== carried);
-    if (left.length === 0) this.#carried.delete(key);
-    else this.#carried.set(key, left);
   }
 }
 

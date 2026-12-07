@@ -562,6 +562,15 @@
           "id": "M7.X4",
           "rung": "behavior",
           "defect": "The id is scoped by the view's model class, as main's TypeScope(typeof(TModel)) scopes it, so a partial typed to a base class of the page's model renders its input under another id than the page's read names, and the read finds no element (D14.3)."
+        },
+        {
+          "id": "X14.17",
+          "rung": "behavior"
+        },
+        {
+          "id": "M7.X11",
+          "rung": "behavior",
+          "defect": "In an app whose MVC view options write a dot in an id as another text than _, IdAttributeDotReplacement, an input field renders its component at the id MVC's generator gives the full name, while IdGenerator.For writes the framework's id with _, so a pipeline that reaches the input by IdGenerator.For finds no component; every door writes the framework's id by one derivation, MvcText.IdFromName, whatever the app's MVC id options (D2.3, D14.3)."
         }
       ],
       "promises": [
@@ -608,6 +617,22 @@
           "opposite": "With the input emptied and Greet clicked again, the greeting reads nothing.",
           "defect": "The id is scoped by the model class each view names, Person in the partial and Resident in the page, so Greet finds no element, its pipeline stops, and the greeting stays empty.",
           "existing_test": "redesign WhenAPartialIsTypedToABaseClassOfThePagesModel.the_page_reads_the_partials_input_by_the_member"
+        },
+        {
+          "for": "X14.17",
+          "page": "The medication round's admission page under ShowReconnect(), whose plan renders an input of Ward and writes the Switchboard stream's count of open WardBoard connections into board-lines; Open the refused card loads into refused-slot a second admission form whose own plan renders an input of Ward of the page's model class, which takes the same id, and names WardBoard in a handler of its Welcome; Open the bed card loads into bed-slot the ward card, whose plan reads WardBoard's state, and Close the bed card unloads it.",
+          "gesture": "Click Open the refused card, then Open the bed card, then Close the bed card.",
+          "outcome": "board-lines reads 1 once the ward card shows and 0 once it is closed, and the console's one error names the id and both plans: Input 'Alis_Reactive_Conformance_App_Care_LiveAdmission__Ward' is already held by plan 'Alis.Reactive.Conformance.App.Care.LiveAdmission' on the page; plan 'Alis.Reactive.Conformance.App.Care.LiveAdmission' in slot 'refused-slot' did not start.",
+          "opposite": "Without the refused form, Open the bed card shows 1 and Close the bed card 0, with no console error.",
+          "defect": "The refused plan holds WardBoard before admission refuses it, so its owner keeps the connection open after the ward card closes and board-lines stays at 1."
+        },
+        {
+          "for": "M7.X11",
+          "page": "A next-of-kin lookup page, on the host whose MVC view options write a dot in an id as -, whose input field binds m => m.Kin.Name as a NativeTextBox labelled Kin's name; its Read the kin's name button writes the NativeTextBox found by IdGenerator.For(m => m.Kin.Name) into kin-on-file, its Read the kin's name by its member button writes the NativeTextBox pipeline.Input(m => m.Kin.Name) reaches into kin-by-member, and it shows MVC's own Html.IdFor of the member in mvc-id.",
+          "gesture": "Type Ada in Kin's name, then click Read the kin's name and Read the kin's name by its member.",
+          "outcome": "kin-on-file reads Ada and kin-by-member reads Ada.",
+          "opposite": "mvc-id reads Kin-Name, so the app's own MVC ids keep its replacement.",
+          "defect": "The input renders at the id MVC's generator writes with -, so the lookup by IdGenerator.For finds no component and kin-on-file keeps -; or the plan names the member's input by MVC's generator, so kin-by-member keeps -."
         }
       ],
       "verdicts": [

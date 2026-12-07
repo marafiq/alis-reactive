@@ -188,3 +188,59 @@ describe("when a call runs a declared method, it calls it on its holder as the m
     expect(() => called(nothing, [], "required", unread, "value")).toThrow(new Stop("The object called as a function is no function."));
   });
 });
+
+function ofAnotherRealm(source: string): unknown {
+  const host = Reflect.get(globalThis, "process") as { getBuiltinModule(name: "vm"): { runInNewContext(source: string): unknown } };
+  return host.getBuiltinModule("vm").runInNewContext(source);
+}
+
+async function rejectionsLeftUnheard(act: () => void): Promise<unknown[]> {
+  const host = Reflect.get(globalThis, "process") as {
+    on(event: "unhandledRejection", listener: (reason: unknown) => void): void;
+    off(event: "unhandledRejection", listener: (reason: unknown) => void): void;
+  };
+  const unheard: unknown[] = [];
+  const hears = (reason: unknown): void => { unheard.push(reason); };
+  host.on("unhandledRejection", hears);
+  try {
+    act();
+    await new Promise((settled) => { setTimeout(settled, 20); });
+  } finally {
+    host.off("unhandledRejection", hears);
+  }
+  return unheard;
+}
+
+describe("when a read meets a promise where a value is declared (D4.3, D4.4)", () => {
+  test("PromiseWhereValueStops: a member that holds another realm's promise stops the pipeline", () => {
+    expect(() => got(value({ ward: ofAnotherRealm("Promise.resolve('North')") }), ["ward"], "required")).toThrow(
+      new Stop("The member 'ward' holds a promise where its declaration reads a value."),
+    );
+  });
+
+  test("PromiseWhereValueStops: a method that returns another realm's promise where a value is declared stops the pipeline", () => {
+    const frame = { later: (): unknown => ofAnotherRealm("Promise.resolve('North')") };
+
+    expect(() => called(value(frame), ["later"], "required", () => [], "value")).toThrow(
+      new Stop("The method 'later' returned a promise where its declaration reads a value; a method that returns one is declared with MethodAsync."),
+    );
+  });
+
+  test("PromiseWhereValueStops: a member's promise that rejects after its read stopped adds no second error", async () => {
+    let rejects: (reason: Error) => void = () => undefined;
+    const later = new Promise<string>((_, reject) => { rejects = reject; });
+
+    const unheard = await rejectionsLeftUnheard(() => {
+      expect(() => got(value({ ward: later }), ["ward"], "required")).toThrow(new Stop("The member 'ward' holds a promise where its declaration reads a value."));
+      rejects(new Error("The ward list is out of order."));
+    });
+
+    expect(unheard).toStrictEqual([]);
+  });
+
+  test("an object that is no promise and holds a then member reads as its value", () => {
+    const booking = { then: "Tuesday" };
+
+    expect(got(value({ booking }), ["booking"], "required")).toStrictEqual(value(booking));
+  });
+});

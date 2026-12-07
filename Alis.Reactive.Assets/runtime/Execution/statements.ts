@@ -1,4 +1,5 @@
 import { callsASlot, heldSlotsAtOrIn } from "../OwnershipAndState/index";
+import type { Placement } from "../PartialsAndSlots/index";
 import {
   assertNever,
   type CallExpression,
@@ -54,8 +55,8 @@ export function execute(statement: Statement, context: Context): Step {
 
 function done(statement: DoStatement, context: Context): Step {
   if (!statement.await) {
-    if (callsASlotIn(statement.expr, context)) loadsOrUnloads(statement.expr, context);
-    else evaluate(statement.expr, context);
+    if (callsASlotIn(statement.expr, context)) return loadsOrUnloads(statement.expr, context);
+    evaluate(statement.expr, context);
     return { kind: "completed", context };
   }
   const method = spanOf(statement.expr, context);
@@ -84,11 +85,18 @@ function callsASlotIn(expr: Expression, context: Context): expr is CallExpressio
   return expr.kind === "call" && expr.target.kind === "obj" && callsASlot(locatorOf(context, expr.target.id));
 }
 
-function loadsOrUnloads(call: CallExpression, context: Context): void {
+function loadsOrUnloads(call: CallExpression, context: Context): Step {
   const slot = context.trace.span(slotSpanOf(call.path), {});
-  void Promise.resolve(heldOrNull(awaited(call, context))).then((placed) => {
-    slot.end(placed === true ? "completed" : "stopped");
-  });
+  const { asker, placed } = heldOrNull(awaited(call, context)) as Placement;
+  void placed.then(
+    (shown) => {
+      slot.end(shown ? "completed" : "stopped");
+    },
+    () => {
+      slot.end("stopped");
+    },
+  );
+  return asker === "waits" ? { kind: "wait", on: placed, settled: () => context } : { kind: "completed", context };
 }
 
 function slotSpanOf(path: readonly PathStep[]): SpanName {

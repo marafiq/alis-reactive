@@ -1348,6 +1348,16 @@
           "id": "M9.X270",
           "rung": "behavior",
           "defect": "A failed handover flush reads the chained receipt or treats the saved draft as already handed over."
+        },
+        {
+          "id": "M9.X271",
+          "rung": "behavior",
+          "defect": "A page handler that a card's own step starts, by raising an event the page answers with the card's unload, runs its next step before the card is released, so it reads the card the unload empties, and a throw that release meets is logged while the page handler goes on as if the release had been clean (D12.4)."
+        },
+        {
+          "id": "M9.X272",
+          "rung": "behavior",
+          "defect": "A card that loads itself again into its slot, whose new content listens to a plugin whose subscribe throws, lets that throw end the load once the content shows: the new card's other handlers never start, the load never settles, and the releases queued behind it never run (D12.4, D12.8, D4.8)."
         }
       ],
       "promises": [
@@ -2853,6 +2863,22 @@
           "outcome": "Save records SAVE8, restores Ready and explains the failed handover. No chained receipt was requested. Handover shows version 8 and no handed over work; the separate admission history retains SAVE8.",
           "opposite": "A successful flush makes the saved history available to the next shift.",
           "defect": "A failed handover flush reads the chained receipt or treats the saved draft as already handed over."
+        },
+        {
+          "for": "M9.X271",
+          "page": "The handback desk: the night card, which the server rendered into the card slot, listens to the card radio, and its Hand back the card writes Handing back into its line and raises an event the page answers by unloading the card, then writing into Left on the desk how many elements the card slot still holds.",
+          "gesture": "Click Hand back the card.",
+          "outcome": "At the desk whose card radio's unsubscribe throws, the card slot empties, Left on the desk keeps its dash, and the console's one error reads that releasing the slot 'handback-card' threw while removing its listeners, with the radio's own message.",
+          "opposite": "With a radio whose unsubscribe returns normally, the same click shows 0 in Left on the desk, with no console error.",
+          "defect": "The page handler runs its next step before the release, so Left on the desk counts the elements of the card it handed back; or the release's throw is only logged, and Left on the desk reads 0 as if the release had been clean."
+        },
+        {
+          "for": "M9.X272",
+          "page": "The check round: Open the card loads Ada Hart's round card, whose Start the round loads the round in progress into the card's own slot; the round in progress listens to the card radio and writes Called on its call, and its Check adds one to the tally and shows it in its checks; the page's Call the ward makes the radio transmit.",
+          "gesture": "Click Open the card, Start the round, then Check.",
+          "outcome": "At the round whose card radio's subscribe throws, the round in progress shows its checks at 1, and the console's one error reads that the handler of 'call' on the plugin 'card-radio' did not start, with the radio's own message.",
+          "opposite": "With a radio that subscribes, the same clicks and Call the ward show the checks at 1 and Called, with no console error.",
+          "defect": "The subscribe's throw escapes the new card's start, so its Check never starts and its checks stay at 0, and the error reaches the page as an uncaught exception rather than as the handler that did not start."
         }
       ],
       "verdicts": []

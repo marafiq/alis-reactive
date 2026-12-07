@@ -58,7 +58,7 @@ function raised(chart: Chart, bindings: Readonly<Record<string, unknown>> = {}):
   const scope = new Map<string, Held>();
   scope.set("chart", { kind: "value", value: chart });
   for (const [name, value] of Object.entries(bindings)) scope.set(name, { kind: "value", value });
-  return { plan, scope, signal: new AbortController().signal, trace: untraced };
+  return { plan, pluginFor: noPlugin, scope, signal: new AbortController().signal, trace: untraced };
 }
 
 function gate<T>() {
@@ -250,3 +250,7 @@ describe("when a request frame runs, it keeps Request.tla's order and its own re
     expect(logged.mock.calls).toStrictEqual([]);
   });
 });
+
+function noPlugin(): never {
+  throw new Error("This test's plan reads no plugin.");
+}

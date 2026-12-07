@@ -30,6 +30,14 @@ class Connection implements HubConnection {
     this.#handlers.set(name, [...(this.#handlers.get(name) ?? []), handler]);
   }
 
+  off(name: string, handler: (...args: unknown[]) => void): void {
+    this.#handlers.set(name, (this.#handlers.get(name) ?? []).filter((held) => held !== handler));
+  }
+
+  listening(name: string): number {
+    return (this.#handlers.get(name) ?? []).length;
+  }
+
   invoke(method: string, ...args: unknown[]): Promise<unknown> {
     if (!this.#connected) return Promise.reject(new Error("Cannot send data if the connection is not in the 'Connected' State."));
     return Promise.resolve(method + " " + JSON.stringify(args));
@@ -134,7 +142,11 @@ async function settles(): Promise<void> {
   for (let turn = 0; turn < 10; turn += 1) await Promise.resolve();
 }
 
-function page() {
+type Waits = ConstructorParameters<typeof Hubs>[0]["waits"];
+
+const waitsNothing: Waits = () => Promise.resolve();
+
+function page(waits: Waits = waitsNothing) {
   const connections: [string, Connection][] = [];
   const waited: number[] = [];
   const offer: string[] = [];
@@ -157,9 +169,9 @@ function page() {
         return connection;
       },
     }),
-    waits: (milliseconds) => {
+    waits: (milliseconds, cancelled) => {
       waited.push(milliseconds);
-      return Promise.resolve();
+      return waits(milliseconds, cancelled);
     },
     logs: (error) => {
       errors.push(error);
@@ -170,10 +182,13 @@ function page() {
   const hears = (url: string, ...names: string[]) => {
     for (const name of names) hubs.of(url).addEventListener(name, (...args: unknown[]) => heard.push(name + (args.length === 0 ? "" : " " + JSON.stringify(args))));
   };
+  const hearsMessages = (url: string, ...names: string[]) => {
+    for (const name of names) hubs.of(url).messages.addEventListener(name, (...args: unknown[]) => heard.push("message " + name + " " + JSON.stringify(args)));
+  };
   const retry = () => {
     retries.at(-1)?.();
   };
-  return { hubs, connection, waited, offer, errors, heard, hears, retry };
+  return { hubs, connection, waited, offer, errors, heard, hears, hearsMessages, retry };
 }
 
 describe("a SignalR hub", () => {
@@ -233,13 +248,13 @@ describe("a SignalR hub", () => {
   test("a push with one object runs its handlers with it as data, and one with two arguments logs one error and runs nothing", async () => {
     const line = page();
     line.hubs.holds(planNaming("/line"), new SlotOwner());
-    line.hears("/line", "statusChanged");
+    line.hearsMessages("/line", "statusChanged");
     await settles();
     line.connection("/line").accepts("first");
     await settles();
     line.connection("/line").pushes("statusChanged", { resident: "Ada" }, { resident: "Ben" });
     line.connection("/line").pushes("statusChanged", { resident: "Ada" });
-    expect(line.heard).toEqual(["statusChanged [{\"data\":{\"resident\":\"Ada\"}}]"]);
+    expect(line.heard).toEqual(["message statusChanged [{\"data\":{\"resident\":\"Ada\"}}]"]);
     expect(line.errors).toEqual(["The hub '/line' pushed 'statusChanged' with 2 arguments, where its handlers read one object."]);
   });
 
@@ -276,5 +291,55 @@ describe("a SignalR hub", () => {
     held.connection("/bed").givesUp();
     heldCard.release();
     expect(held.offer).toEqual(["show"]);
+  });
+
+  test("unloading the only card that holds a hub waiting to try its first start again cancels the wait, and no try follows (D12.6)", async () => {
+    const pending: AbortSignal[] = [];
+    const line = page((_, cancelled) => new Promise<void>((settled) => {
+      pending.push(cancelled);
+      cancelled.addEventListener("abort", () => { settled(); });
+    }));
+    const card = new SlotOwner();
+    line.hubs.holds(planNaming("/line"), card);
+    await settles();
+    line.connection("/line").refuses();
+    await settles();
+    expect(pending.map((cancelled) => cancelled.aborted)).toEqual([false]);
+    card.release();
+    await settles();
+    expect(pending.map((cancelled) => cancelled.aborted)).toEqual([true]);
+    expect(line.connection("/line").tries).toBe(1);
+    expect(line.waited).toEqual([0]);
+  });
+
+  test("a push named closed runs its handlers with its data, and the hub giving up runs only its closed steps (D21.4, D21.5)", async () => {
+    const line = page();
+    line.hubs.holds(planNaming("/line"), new SlotOwner());
+    line.hears("/line", "closed");
+    line.hearsMessages("/line", "closed");
+    await settles();
+    line.connection("/line").accepts("first");
+    await settles();
+    line.connection("/line").pushes("closed", { text: "The ward closes at noon." });
+    line.connection("/line").givesUp();
+    expect(line.heard).toEqual(["message closed [{\"data\":{\"text\":\"The ward closes at noon.\"}}]", "closed"]);
+    expect(line.errors).toEqual([]);
+  });
+
+  test("the last listener of a push leaving takes the client's handler off the connection, while another push's stays (D12.4)", async () => {
+    const line = page();
+    line.hubs.holds(planNaming("/line"), new SlotOwner());
+    const card = (): void => { line.heard.push("card"); };
+    line.hubs.of("/line").messages.addEventListener("statusChanged", card);
+    line.hearsMessages("/line", "rosterChanged");
+    await settles();
+    line.connection("/line").accepts("first");
+    await settles();
+    line.hubs.of("/line").messages.removeEventListener("statusChanged", card);
+    line.connection("/line").pushes("statusChanged", { resident: "Ada" }, { resident: "Ben" });
+    line.connection("/line").pushes("rosterChanged", { ward: "North" });
+    expect(line.connection("/line").listening("statusChanged")).toBe(0);
+    expect(line.heard).toEqual(["message rosterChanged [{\"data\":{\"ward\":\"North\"}}]"]);
+    expect(line.errors).toEqual([]);
   });
 });

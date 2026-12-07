@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model RadioDesk
+@{
+    Layout = "/Care/Record/_ScriptedLayout.cshtml";
+    ViewData["Title"] = "Ward radio desk";
+    var plan = Html.ReactivePlan<RadioDesk>();
+}
+<h1>Radio desk of @Model.Ward</h1>
+<button type="button" @Html.Raises(plan, RadioDeskButtons.OpenTheDeskCard)>Open the desk card</button>
+<button type="button" @Html.Raises(plan, RadioDeskButtons.CallTheWard)>Call the ward</button>
+<p>Card heard: <span id="card-heard"></span></p>
+<section id="desk-slot" aria-label="Desk card"></section>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(RadioDeskButtons.OpenTheDeskCard, pipeline => pipeline.Get(RadioDeskEndpoints.DeskCard).Into("desk-slot"))
+        .CustomEvent(RadioDeskButtons.CallTheWard, pipeline => pipeline.Plugin<CardRadio>().Transmit()));
+}
+@Html.RenderPlan(plan)

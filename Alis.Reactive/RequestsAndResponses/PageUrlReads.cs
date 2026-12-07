@@ -26,7 +26,8 @@ internal static class PageUrlReads
         var shape = InputShapes.Of(leaf, startWritten, NumberCulture.Invariant, name, plan.Json);
         var start = new LitExpression(AsTheShapeHoldsIt(startWritten, shape));
         var read = new OpExpression(Operator.Coalesce, [new AsExpression(textOf(name), shape), start]);
-        return new Computed<TValue>(read, HeldForm.PageText(plan.Json, plan.RendersUnder, read, start));
+        var keyed = shape is DateShape ? new OpExpression(Operator.Coalesce, [textOf(name), start]) : read;
+        return new Computed<TValue>(read, HeldForm.PageText(plan.Json, plan.RendersUnder, read, keyed, start));
     }
 
     private static IReadOnlyList<WrittenMember> WrittenAlong<TPage, TValue>(Expression<Func<TPage, TValue>> member, JsonSerializerOptions live)

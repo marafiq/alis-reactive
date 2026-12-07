@@ -3,7 +3,7 @@ import {
   assertNever, type CheckedBody as CheckedForm, type Container, type ContainerCapture, type Expression, type FieldPrefix, type InputBinding, type InputCapture, type InputEntry, type InputSent,
   type ItemWhenNothing, type ModelPluginData, type PathStep, type PlanDocument, type SentInput, type SentInputs, type ValueRead, type WhenBlank,
 } from "../Schema/index";
-import { Stop } from "../ValuesAndSources/index";
+import { isBlank, Stop } from "../ValuesAndSources/index";
 
 type ReadValue = (expression: Expression) => unknown;
 type Inside = (containerId: string) => ((inputId: string) => boolean) | null;
@@ -30,7 +30,7 @@ export interface CheckedBody {
 }
 
 interface Contribution {
-  readonly planId: string;
+  readonly plan: PlanDocument;
   readonly place: string;
   readonly data: ModelPluginData;
   readonly read: ReadValue;
@@ -45,9 +45,11 @@ interface Input {
 interface Bound {
   readonly value: unknown;
   readonly blank: boolean;
+  readonly refused: string | null;
 }
 
 export interface LiveCheck {
+  readonly plan: PlanDocument;
   readonly registration: string;
   readonly body: CheckedForm;
   readonly inputs: readonly SentInput[];
@@ -65,6 +67,7 @@ export class PageInputs {
   readonly #hiddenOf: HiddenOf;
   readonly #inputs = new Map<string, Input>();
   readonly #containers = new Map<string, Map<Contribution, Container>>();
+  readonly #refused = new Map<string, string | null>();
 
   constructor(inside: Inside, hiddenOf: HiddenOf) {
     this.#inside = inside;
@@ -78,13 +81,13 @@ export class PageInputs {
       for (const id of Object.keys(model.inputs)) {
         const first = this.#inputs.get(id);
         if (first !== undefined) {
-          throw new Stop("Input '" + id + "' is already held by plan '" + first.contribution.planId + "' " + first.contribution.place +
+          throw new Stop("Input '" + id + "' is already held by plan '" + first.contribution.plan.planId + "' " + first.contribution.place +
             "; plan '" + plan.planId + "' " + place + " did not start.");
         }
       }
     }
     for (const model of data) {
-      const contribution: Contribution = { planId: plan.planId, place, data: model, read };
+      const contribution: Contribution = { plan, place, data: model, read };
       for (const [id, binding] of Object.entries(model.inputs)) this.#inputs.set(id, { binding, sent: read(binding.sent) as InputSent, contribution });
       for (const [id, container] of Object.entries(model.containers)) {
         let renderings = this.#containers.get(id);
@@ -122,7 +125,7 @@ export class PageInputs {
     const body = first !== undefined && typeof first.sent.path[0] === "number" ? [] : {};
     const leftUnlessAlone: SentInput[] = [];
     for (const { input, sent } of held) {
-      const bound = boundOf(input);
+      const bound = this.#bound(sent.entry.id, input);
       const whenBlank = bound.blank ? whenBlankOf(input.sent) : "send";
       if (whenBlank === "leaveUnlessAlone") leftUnlessAlone.push(sent);
       if (whenBlank !== "send") continue;
@@ -141,7 +144,7 @@ export class PageInputs {
       return [...renderings].flatMap(([contribution, container]) => {
         if (container.live.length === 0) return [];
         const { inputs } = this.captured(containerId, container.model);
-        return container.live.map(live => ({ registration: live.validator + ":" + live.ruleSet, body: contribution.read(live.body) as CheckedForm, inputs }));
+        return container.live.map(live => ({ plan: contribution.plan, registration: live.validator + ":" + live.ruleSet, body: contribution.read(live.body) as CheckedForm, inputs }));
       });
     });
   }
@@ -167,7 +170,7 @@ export class PageInputs {
 
   valueOf(inputId: string): unknown {
     const input = this.#inputs.get(inputId);
-    return input === undefined ? undefined : boundOf(input).value;
+    return input === undefined ? undefined : this.#bound(inputId, input).value;
   }
 
   checked(inputs: SentInputs, sentValue: unknown, entries: readonly CheckedEntry[]): CheckedBody | null {
@@ -215,12 +218,17 @@ export class PageInputs {
   }
 
   typedText(sent: SentInput): string | null {
-    const input = this.#inputs.get(sent.entry.id);
-    if (input === undefined) throw new Stop("Input '" + sent.entry.id + "' left the page before its check read it.");
-    const { converted } = input.binding;
-    const typed = input.contribution.read(converted.expr);
-    if (typeof typed !== "string" || typed.trim() === "") return null;
-    return input.contribution.read(converted) === null ? typed : null;
+    const refused = this.#refused.get(sent.entry.id);
+    if (refused === undefined || this.#inputs.get(sent.entry.id)?.binding !== sent.entry.binding) {
+      throw new Stop("Input '" + sent.entry.id + "' left the page before its check read it.");
+    }
+    return refused;
+  }
+
+  #bound(inputId: string, input: Input): Bound {
+    const bound = boundOf(input);
+    this.#refused.set(inputId, bound.refused);
+    return bound;
   }
 
   #prefixOf(containerId: string, modelKey: string): FieldPrefix {
@@ -241,7 +249,10 @@ export class PageInputs {
   }
 
   #drop(contribution: Contribution): void {
-    for (const id of Object.keys(contribution.data.inputs)) this.#inputs.delete(id);
+    for (const id of Object.keys(contribution.data.inputs)) {
+      this.#inputs.delete(id);
+      this.#refused.delete(id);
+    }
     for (const id of Object.keys(contribution.data.containers)) {
       const renderings = this.#containers.get(id);
       renderings?.delete(contribution);
@@ -262,8 +273,15 @@ function opens(prefix: FieldPrefix, binding: InputBinding): boolean {
 }
 
 function boundOf(input: Input): Bound {
-  const converted = input.contribution.read(input.binding.converted);
-  return converted === null ? { value: input.contribution.read(input.binding.blank), blank: true } : { value: converted, blank: false };
+  const { converted } = input.binding;
+  const typed = input.contribution.read(converted.expr);
+  if (typeof typed !== "string") return heldAs(input, input.contribution.read(converted), null);
+  const read = input.contribution.read({ ...converted, expr: { kind: "lit", value: typed } });
+  return heldAs(input, read, read === null && !isBlank(typed) ? typed : null);
+}
+
+function heldAs(input: Input, converted: unknown, refused: string | null): Bound {
+  return converted === null ? { value: input.contribution.read(input.binding.blank), blank: true, refused } : { value: converted, blank: false, refused };
 }
 
 function whenBlankOf(sent: InputSent): WhenBlank {

@@ -4,7 +4,8 @@ import { PageForms } from "./index";
 type Plan = Parameters<PageForms["join"]>[0];
 type Owner = Parameters<PageForms["join"]>[1];
 type Fn = Parameters<Parameters<PageForms["join"]>[2]>[0];
-type Check = Parameters<PageForms["validate"]>[0];
+type Forms = ReturnType<PageForms["formsOf"]>;
+type Check = Parameters<Forms["validate"]>[0];
 type Sent = Check["inputs"][number];
 type Entry = Sent["entry"];
 type Place = Check["place"];
@@ -174,16 +175,20 @@ function check(validator: string, value: unknown, inputs: Sent[] = [], format: F
   return { registration: validator + ":default", body: { format, value }, inputs, place };
 }
 
-function forms(registrations: Registration[], typed: Record<string, string> = {}): PageForms {
-  const page = new PageForms(new InputsTable(typed), new Page());
-  page.join(plan(registrations), new Visit(), read);
-  return page;
+function forms(registrations: Registration[], typed: Record<string, string> = {}): Forms {
+  return placed(registrations, new InputsTable(typed), new Page());
 }
 
-function placed(registrations: Registration[], table: InputsTable, page: Page): PageForms {
-  const placing = new PageForms(table, page);
-  placing.join(plan(registrations), new Visit(), read);
-  return placing;
+function placed(registrations: Registration[], table: InputsTable, page: Page): Forms {
+  const { forms, joined } = checking(registrations, table, page);
+  return forms.formsOf(joined);
+}
+
+function checking(registrations: Registration[], table: InputsTable, page: Page): { readonly forms: PageForms; readonly joined: Plan } {
+  const forms = new PageForms(table, page);
+  const joined = plan(registrations);
+  forms.join(joined, new Visit(), read);
+  return { forms, joined };
 }
 
 describe("when alis.form checks the body a container sends", () => {
@@ -291,15 +296,27 @@ describe("when alis.form checks the body a container sends", () => {
   test("OnlyTheNamedValidator: a check runs the registration it names and no other", () => {
     const page = forms([supplies, intakeCard("replace")]);
     expect(page.validate(check("Supplies", { count: 3 }))).toStrictEqual([]);
-    expect(() => page.validate(check("Deputy", {}))).toThrow(/^No live plan carries the rules of 'Deputy:default'\.$/);
+    expect(() => page.validate(check("Deputy", {}))).toThrow(/^Plan 'Page' carries no live rules of 'Deputy:default'\.$/);
   });
 
   test("OnlyTheNamedValidator: a registration leaves with the plan that carried it", () => {
     const page = new PageForms(new InputsTable(), new Page());
     const owner = new Visit();
-    page.join(plan([supplies]), owner, read);
+    const joined = plan([supplies]);
+    page.join(joined, owner, read);
     owner.release();
-    expect(() => page.validate(check("Supplies", {}))).toThrow(/^No live plan carries the rules of 'Supplies:default'\.$/);
+    expect(() => page.formsOf(joined).validate(check("Supplies", {}))).toThrow(/^Plan 'Page' carries no live rules of 'Supplies:default'\.$/);
+  });
+
+  test("OnlyTheNamedValidator: two plans that carry one validator's key and rule set each check by their own", () => {
+    const page = new PageForms(new InputsTable(), new Page());
+    const atMostFive: Registration = { ...supplies, rules: group([field(["count"], "Count five at most.", fn(value => typeof value === "number" && value <= 5))]) };
+    const card = plan([atMostFive]);
+    const own = plan([supplies]);
+    page.join(own, new Visit(), read);
+    page.join(card, new Visit(), read);
+    expect(page.formsOf(card).validate(check("Supplies", { count: 8 }, [], "none"))).toStrictEqual([{ name: "", message: "Count five at most." }]);
+    expect(page.formsOf(own).validate(check("Supplies", { count: 8 }, [], "none"))).toStrictEqual([]);
   });
 
   test("Agreement: a date and a file the body sends are checked as the values they hold, never as holders of members", () => {
@@ -450,14 +467,16 @@ describe("when an input is checked live", () => {
   };
   const nameInput = shown("Name", ["name"]);
   const roomInput = shown("Room", ["room"]);
-  const live = (validator: string, value: object, inputs: Sent[] = [nameInput, roomInput]): LiveCheck => ({ registration: validator + ":default", body: { format: "urlEncoded", value }, inputs });
+  const live = (joined: Plan, validator: string, value: object, inputs: Sent[] = [nameInput, roomInput]): LiveCheck =>
+    ({ plan: joined, registration: validator + ":default", body: { format: "urlEncoded", value }, inputs });
 
   test("a live check shows the first failure of the input's own member at its input, once when two containers give it, and leaves the other members and the summary", () => {
     const table = new InputsTable();
     const page = new Page();
     page.showMessage(roomInput.entry, "Earlier");
-    table.checksLive(nameInput.entry.id, live("Admission", { name: "", room: "" }), live("Admission", { name: "", room: "" }));
-    placed([admission], table, page).checkLive(nameInput.entry);
+    const { forms: checks, joined } = checking([admission], table, page);
+    table.checksLive(nameInput.entry.id, live(joined, "Admission", { name: "", room: "" }), live(joined, "Admission", { name: "", room: "" }));
+    checks.checkLive(nameInput.entry);
     expect(Object.fromEntries(page.messages)).toStrictEqual({ input_Room_message: "Earlier", input_Name_message: "Name is required." });
     expect(Object.fromEntries(page.summaries)).toStrictEqual({});
   });
@@ -465,8 +484,9 @@ describe("when an input is checked live", () => {
   test("two containers that give the member two messages show the first container's at its input", () => {
     const table = new InputsTable();
     const page = new Page();
-    table.checksLive(nameInput.entry.id, live("Ward", { name: "" }, [nameInput]), live("Admission", { name: "", room: "Oak" }));
-    placed([admission, ward], table, page).checkLive(nameInput.entry);
+    const { forms: checks, joined } = checking([admission, ward], table, page);
+    table.checksLive(nameInput.entry.id, live(joined, "Ward", { name: "" }, [nameInput]), live(joined, "Admission", { name: "", room: "Oak" }));
+    checks.checkLive(nameInput.entry);
     expect(Object.fromEntries(page.messages)).toStrictEqual({ input_Name_message: "Name the resident on the ward." });
   });
 
@@ -474,15 +494,16 @@ describe("when an input is checked live", () => {
     const table = new InputsTable();
     const page = new Page();
     page.showMessage(nameInput.entry, "Name is required.");
-    table.checksLive(nameInput.entry.id, live("Admission", { name: "Ann", room: "" }));
-    placed([admission], table, page).checkLive(nameInput.entry);
+    const { forms: checks, joined } = checking([admission], table, page);
+    table.checksLive(nameInput.entry.id, live(joined, "Admission", { name: "Ann", room: "" }));
+    checks.checkLive(nameInput.entry);
     expect(Object.fromEntries(page.messages)).toStrictEqual({});
   });
 
   test("an input no live container holds keeps the message a request showed", () => {
     const page = new Page();
     page.showMessage(nameInput.entry, "Name is required.");
-    placed([admission], new InputsTable(), page).checkLive(nameInput.entry);
+    checking([admission], new InputsTable(), page).forms.checkLive(nameInput.entry);
     expect(Object.fromEntries(page.messages)).toStrictEqual({ input_Name_message: "Name is required." });
   });
 
@@ -490,13 +511,14 @@ describe("when an input is checked live", () => {
     const page = new Page();
     page.showMessage(nameInput.entry, "Name is required.");
     page.showMessage(roomInput.entry, "Pick a room.");
-    placed([admission], new InputsTable(), page).clear(nameInput.entry);
+    checking([admission], new InputsTable(), page).forms.clear(nameInput.entry);
     expect(Object.fromEntries(page.messages)).toStrictEqual({ input_Room_message: "Pick a room." });
   });
 
   test("a live check whose rules no live plan carries stops", () => {
     const table = new InputsTable();
-    table.checksLive(nameInput.entry.id, live("Admission", { name: "" }));
-    expect(() => { placed([], table, new Page()).checkLive(nameInput.entry); }).toThrow(/^No live plan carries the rules of 'Admission:default'\.$/);
+    const { forms: checks, joined } = checking([], table, new Page());
+    table.checksLive(nameInput.entry.id, live(joined, "Admission", { name: "" }));
+    expect(() => { checks.checkLive(nameInput.entry); }).toThrow(/^Plan 'Page' carries no live rules of 'Admission:default'\.$/);
   });
 });

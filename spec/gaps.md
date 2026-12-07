@@ -64,6 +64,21 @@ leaves this file with the unit that closes it, or with the owner's decision that
     three and their nullables on the lists in a net10 file of their own, Half among the fractions, then a browser
     test that raises each from markup.
 
+19. **The schema takes a `set` with no step in its path.** `spec/Core/schema.md` states a `set` takes a `path` of at
+    least one step, and no producer writes another: `SetStatement` is sealed with an internal constructor, and each
+    door that builds one writes its member as the path's one step (`Members.cs`, `Element.cs`), so no page reaches
+    `path: []`, read at the source on 2026-12-06. `SetStatement.Path` in `Alis.Reactive/Schema/Statement.cs` carries
+    no minimum, so the schema holds no `minItems` for it. Refusing an empty path there changes the grammar, the owner's choice; it closes with that choice, the
+    schema's `minItems: 1` and a pure test of a plan whose `set` holds an empty path, or the line recorded as the
+    producers hold it.
+
+20. **No TLA+ spec holds that a page holds its connections after admission.** `start` calls `holds(plan, owner)`
+    after the plan's admission and before its slots and handlers, so a refused slot plan holds no stream or hub (X14.17,
+    `Alis.Reactive.Assets/runtime/Execution/start.ts`). The browser test of X14.17 proves the order, read at the source on
+    2026-12-07, and no spec under `spec/` checks it with its mutant, where an ordering is written as a spec before its
+    door. It closes with the order written into `spec/OwnershipAndState/Ownership.tla` with a mutant that holds before
+    admission failing TLC.
+
 ## The onboarding tool (module 21)
 
 4. **The analyzers for value types, Argument doors and members only the probe saw are not built.** The owner's
@@ -104,3 +119,33 @@ leaves this file with the unit that closes it, or with the owner's decision that
    "Amounts[0]", so a message per index is a new production, the owner's call. The two choices: a scalar whose
    message carries the item's index, or one message that names the list. It closes with each host's binder message
    for Amounts[0]=12a probed first (the recommendation), then the owner's choice built and proved.
+
+16. **A text a Guid, TimeOnly or TimeSpan cannot hold passes the browser's check.** `InputShapes` gives these types the
+    text shape their JSON writes, and the registration's walk names no bound scalar for a text shape, so "bad" typed
+    in a `Guid` input, or "noon!" in ShiftPlan's `TimeOnly?` Starts, is sent and the endpoint's binder answers with
+    its message in a 400, where D16.16 fails such a text first with the binder's message, before the request. Found
+    by the review at 514e36923, read at the source and not run in a browser. A scalar the browser parses as .NET
+    parses that type is a new production, the owner's call. The two choices: a bound scalar that names its type's
+    parser (`Guid`, `TimeOnly`, `TimeSpan`), the recommendation, since D16.7 holds the request back; or these types
+    left to the endpoint's message after the request, with D16.16 saying so. It closes with the choice built and
+    proved on ShiftPlan's Starts.
+
+17. **A text in a member of a repeated type shows no message.** `BrowserRegistrations.Creates` stops its walk at a
+    type it is already inside, so in a model whose member holds its own type an input bound on the finite path
+    `m => m.Child.Count` gets no bound scalar: "12a" typed there is sent as the start, 0, where D16.7 holds the request
+    back. No page of the conformance app binds such a path; found by the review at 514e36923, read at the source and
+    not run. The registration is the validator's and holds no input's path, so a scalar for that path is a new
+    carrier, the owner's call with gap 9's. The two choices: the input's binding carries its binder message, which
+    checks every bound path whatever the walk reaches and closes gap 9's items too, the recommendation; or the walk
+    descends a repeated type as deep as the deepest bound input. It closes with the choice built and proved on a page
+    whose model holds its own type.
+
+18. **A `DateOnly` sent in form data sends the day alone.** `SentForms.Scalar` gives `DateOnly` the written wire form,
+    so a form body sends 2026-10-27 where D3.9 and `DateWire.tla`'s DateInFormCarriesItsTime send
+    2026-10-27T00:00:00, and under th-TH the day alone binds as 1483-10-27 (`probe:core-form-day-calendar`). The
+    conformance app's cultures hold no culture whose calendar is not Gregorian, and no browser test reads it; found
+    by the review at 514e36923. A `DateOnly` input holds text, and the date wire form writes a `Date`, so the date
+    form cannot take it: a day form is a new wire form kind, the owner's call. The two choices: a day wire form that
+    writes the held day with T00:00:00 in form data and alone in a query, the recommendation, since RoundLookup's
+    query sends the day alone as D3.9 keeps it; or a `DateOnly` input read as a date, so the date form takes it. It
+    closes with th-TH among the app's cultures and a test that sends a `DateOnly` in a form under it.

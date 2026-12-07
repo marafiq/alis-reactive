@@ -230,6 +230,13 @@
       "/Care/Round/_LiveTracedLayout.cshtml"
     ]
   },
+  "M10.F1 X21.17 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/LiveWardNotes.cshtml",
+      "/Care/Round/_LiveLayout.cshtml"
+    ]
+  },
   "M10.F1 X21.2 0": {
     "modules": [],
     "views": [
@@ -299,6 +306,14 @@
     "modules": [],
     "views": [
       "/Care/Round/LiveWardLine.cshtml",
+      "/Care/Round/_LiveLayout.cshtml"
+    ]
+  },
+  "M10.F2 X12.21 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/LiveBulletinCard.cshtml",
+      "/Care/Round/LiveCardBulletins.cshtml",
       "/Care/Round/_LiveLayout.cshtml"
     ]
   },
@@ -482,6 +497,14 @@
       "/Bench/Vendors/CollectedPeer.cshtml",
       "/Bench/Vendors/CollectedPeerHolder.cshtml",
       "/Bench/Vendors/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M12.F1 X12.20 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/RadioDesk.cshtml",
+      "/Care/Record/RadioDeskCard.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
     ]
   },
   "M12.F1 X12.9 0": {
@@ -725,6 +748,23 @@
       "/Bench/Schema/ElementKeypad.cshtml",
       "/Bench/Schema/ElementOpenedSignal.cshtml",
       "/Bench/Schema/ElementPartials.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M15.F1 M15.X1 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/VisitPlanner.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M15.F1 M15.X2 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/Index/Index.cshtml",
+      "/Refusals/PathsAndWire/DoseBookEntry.cshtml",
+      "/Refusals/PathsAndWire/DoseBookKeyedByName.cshtml",
+      "/Refusals/PathsAndWire/DoseBookKeyedByNumber.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -1349,6 +1389,13 @@
     "modules": [],
     "views": [
       "/Care/Residents/WardOnFile.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F2 M2.X9 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/VisitArrival.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -4791,6 +4838,13 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M3.F1 M3.X12 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/VisitArrival.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M3.F1 M3.X5 0": {
     "modules": [],
     "views": [
@@ -5426,6 +5480,14 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M5.F1 X12.12 5": {
+    "modules": [],
+    "views": [
+      "/Care/Record/HandbackCard.cshtml",
+      "/Care/Record/HandbackDesk.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
+    ]
+  },
   "M5.F1 X6.56 0": {
     "modules": [],
     "views": [
@@ -5937,6 +5999,14 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M6.F2 X10.43 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/ResidentsLoad.cshtml",
+      "/Care/Residents/_JammedBusyLayout.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M6.F2 X10.5 0": {
     "modules": [],
     "views": [
@@ -6060,6 +6130,13 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M7.F2 M7.X11 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/KinLookup.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M7.F2 M7.X4 0": {
     "modules": [],
     "views": [
@@ -6074,6 +6151,15 @@
       "/Care/Record/FluidsChart.cshtml",
       "/Care/Record/FluidsChartLabelledByArity.cshtml",
       "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M7.F2 X14.17 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/LiveAdmission.cshtml",
+      "/Care/Round/LiveRefusedWardCard.cshtml",
+      "/Care/Round/LiveWardCard.cshtml",
+      "/Care/Round/_LiveLayout.cshtml"
     ]
   },
   "M7.F2 X14.5 0": {
@@ -6229,6 +6315,13 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M8.F3 M8.X2 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/LeastDoseRound.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M8.F3 X16.2 0": {
     "modules": [],
     "views": [
@@ -6290,6 +6383,14 @@
     "modules": [],
     "views": [
       "/Care/Admission/DeputyCode.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M8.F4 M8.X3 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/PrescribedDoseCard.cshtml",
+      "/Care/Round/PrescribedDoses.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -16000,6 +16101,23 @@
       "/Care/MoveIn/WaitlistRecord.cshtml",
       "/Care/MoveIn/WaitlistTerms.cshtml",
       "/Care/MoveIn/_MoveInLayout.cshtml"
+    ]
+  },
+  "M9.F2 M9.X271 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/HandbackCard.cshtml",
+      "/Care/Record/HandbackDesk.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M9.F2 M9.X272 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/CheckRound.cshtml",
+      "/Care/Record/CheckRoundCard.cshtml",
+      "/Care/Record/CheckRoundInProgress.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
     ]
   },
   "M9.F2 M9.X28 0": {

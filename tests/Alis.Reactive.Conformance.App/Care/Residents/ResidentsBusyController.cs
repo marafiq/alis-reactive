@@ -9,6 +9,7 @@ public sealed class ResidentsBusyController : Controller
 {
     private const string NoBusyLayout = "/Care/Residents/_NoBusyLayout.cshtml";
     private const string SharedLayout = "/Shared/_Layout.cshtml";
+    private const string JammedBusyLayout = "/Care/Residents/_JammedBusyLayout.cshtml";
 
     [HttpGet(CarePages.SummaryOfOneCard)]
     public IActionResult OneCard() => View("/Care/Residents/SummaryOfOneCard.cshtml", new ResidentsSummary("North wing"));
@@ -47,6 +48,9 @@ public sealed class ResidentsBusyController : Controller
 
     [HttpGet(CarePages.LoadWithTheBusyIndicator)]
     public IActionResult LoadWithTheBusyIndicator() => View("/Care/Residents/ResidentsLoad.cshtml", new ResidentsLoad("North wing", SharedLayout));
+
+    [HttpGet(CarePages.LoadWithAJammedBusyIndicator)]
+    public IActionResult LoadWithAJammedBusyIndicator() => View("/Care/Residents/ResidentsLoad.cshtml", new ResidentsLoad("North wing", JammedBusyLayout));
 
     [HttpGet(CareEndpoints.ResidentsLoaded)]
     public IActionResult Loaded() => NoContent();

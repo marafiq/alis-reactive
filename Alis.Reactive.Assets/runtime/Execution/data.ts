@@ -1,5 +1,5 @@
 import { assertNever, type Absence, type DataStep } from "../Schema/index";
-import { nothing, Stop, value, type Read } from "../ValuesAndSources/index";
+import { isAPromise, nothing, Stop, stoppedAt, value, type Read } from "../ValuesAndSources/index";
 import { isAnObject } from "./context";
 
 export function read(target: Read, path: readonly DataStep[]): Read {
@@ -13,7 +13,7 @@ export function read(target: Read, path: readonly DataStep[]): Read {
   if (lacking !== undefined) throw new Stop("The data that holds '" + step.name + "' lacks '" + lacking + "', which its type requires.");
   if (!holds(holder, step.name)) return absent(step.absent, step.name);
   const held: unknown = Reflect.get(holder, step.name);
-  if (held instanceof Promise) throw new Stop("The data's member '" + step.name + "' holds a promise where its type reads a value.");
+  if (isAPromise(held)) throw stoppedAt(held, "The data's member '" + step.name + "' holds a promise where its type reads a value.");
   return read(value(held), past);
 }
 

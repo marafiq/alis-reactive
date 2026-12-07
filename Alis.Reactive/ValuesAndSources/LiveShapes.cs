@@ -44,6 +44,8 @@ internal static class LiveShapes
 
     private static bool HoldsAnEnum(Shape shape) => Holds(shape, held => held is EnumShape);
 
+    private static bool HoldsANumber(Shape shape) => Holds(shape, held => held is NumberShape);
+
     private static bool Holds(Shape shape, Func<Shape, bool> isOne) => shape switch
     {
         _ when isOne(shape) => true,
@@ -122,6 +124,12 @@ internal static class LiveShapes
             {
                 throw new InvalidOperationException(
                     "A value written into a live member is a dictionary whose values hold an enum the app's JSON converter writes. Such an enum reaches a live member by its member's name: pass the entries as a list of objects that name each key.");
+            }
+
+            if (into is not null && HoldsANumber(valueShape))
+            {
+                throw new InvalidOperationException(
+                    "A value written into a live member is a dictionary whose values hold numbers written as text. Such a number reaches a live member by its member's name: pass the entries as a list of objects that name each key.");
             }
 
             return null;

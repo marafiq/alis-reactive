@@ -54,7 +54,7 @@ class Chart {
 function raisedWith(bound: Readonly<Record<string, unknown>>): Raised {
   const scope = new Map<string, Held>();
   for (const [name, value] of Object.entries(bound)) scope.set(name, { kind: "value", value });
-  return { plan: ward, scope, signal: new AbortController().signal, trace: untraced };
+  return { plan: ward, pluginFor: noPlugin, scope, signal: new AbortController().signal, trace: untraced };
 }
 
 function stopsLogged() {
@@ -133,3 +133,7 @@ describe("when a set writes at a path below its target, it writes as its member'
     expect(logged).toHaveBeenCalledOnce();
   });
 });
+
+function noPlugin(): never {
+  throw new Error("This test's plan reads no plugin.");
+}

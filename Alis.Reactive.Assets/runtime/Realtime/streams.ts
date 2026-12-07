@@ -7,13 +7,14 @@ const closed = 2;
 
 type Listener = (...args: unknown[]) => void;
 
-type Lifecycle = "reconnecting" | "reconnected" | "closed";
+type Wire = (event: MessageEvent<unknown>) => void;
 
 export interface MessageSource {
   readonly readyState: number;
   onopen: ((event: Event) => void) | null;
   onerror: ((event: Event) => void) | null;
-  addEventListener(type: string, listener: (event: MessageEvent<unknown>) => void): void;
+  addEventListener(type: string, listener: Wire): void;
+  removeEventListener(type: string, listener: Wire): void;
   close(): void;
 }
 
@@ -22,19 +23,30 @@ export interface StreamPorts {
   readonly logs: (error: string) => void;
 }
 
+export interface StreamMessages {
+  addEventListener(name: string, listener: Listener): void;
+  removeEventListener(name: string, listener: Listener): void;
+}
+
 interface StreamHold {
   readonly url: string;
   readonly offer: boolean;
 }
 
-type Connection = { readonly kind: "none" } | { readonly kind: "live"; readonly source: MessageSource; readonly heard: Set<string> };
+interface Live {
+  readonly kind: "live";
+  readonly source: MessageSource;
+  readonly heard: Map<string, Wire>;
+}
 
-const lifecycle: ReadonlySet<string> = new Set<Lifecycle>(["reconnecting", "reconnected", "closed"]);
+type Connection = { readonly kind: "none" } | Live;
 
 export class LiveStream {
+  readonly messages: StreamMessages;
   readonly #url: string;
   readonly #page: Streams;
-  readonly #listeners = new Map<string, Set<Listener>>();
+  readonly #lifecycle = new Map<string, Set<Listener>>();
+  readonly #messages = new Map<string, Set<Listener>>();
   #connection: Connection = { kind: "none" };
   #state: ConnectionState = "connecting";
   #lost = false;
@@ -43,6 +55,14 @@ export class LiveStream {
   constructor(url: string, page: Streams) {
     this.#url = url;
     this.#page = page;
+    this.messages = {
+      addEventListener: (name, listener) => {
+        this.#listensTo(name, listener);
+      },
+      removeEventListener: (name, listener) => {
+        this.#leaves(name, listener);
+      },
+    };
   }
 
   get state(): ConnectionState {
@@ -58,14 +78,13 @@ export class LiveStream {
   }
 
   addEventListener(name: string, listener: Listener): void {
-    const listeners = this.#listeners.get(name) ?? new Set<Listener>();
+    const listeners = this.#lifecycle.get(name) ?? new Set<Listener>();
     listeners.add(listener);
-    this.#listeners.set(name, listeners);
-    if (this.#connection.kind === "live") this.#hears(this.#connection, name);
+    this.#lifecycle.set(name, listeners);
   }
 
   removeEventListener(name: string, listener: Listener): void {
-    this.#listeners.get(name)?.delete(listener);
+    this.#lifecycle.get(name)?.delete(listener);
   }
 
   close(): void {
@@ -92,9 +111,25 @@ export class LiveStream {
     this.#state = "closed";
   }
 
+  #listensTo(name: string, listener: Listener): void {
+    const listeners = this.#messages.get(name) ?? new Set<Listener>();
+    listeners.add(listener);
+    this.#messages.set(name, listeners);
+    if (this.#connection.kind === "live") this.#hears(this.#connection, name);
+  }
+
+  #leaves(name: string, listener: Listener): void {
+    const listeners = this.#messages.get(name);
+    if (listeners === undefined) return;
+    listeners.delete(listener);
+    if (listeners.size > 0) return;
+    this.#messages.delete(name);
+    if (this.#connection.kind === "live") this.#unhears(this.#connection, name);
+  }
+
   #connects(): void {
     const source = this.#page.ports.opens(this.#url);
-    const connection = { kind: "live", source, heard: new Set<string>() } as const;
+    const connection: Live = { kind: "live", source, heard: new Map<string, Wire>() };
     this.#connection = connection;
     source.onopen = () => {
       if (this.#connection !== connection) return;
@@ -104,16 +139,24 @@ export class LiveStream {
       if (this.#connection !== connection) return;
       this.#failed(source);
     };
-    for (const name of this.#listeners.keys()) this.#hears(connection, name);
+    for (const name of this.#messages.keys()) this.#hears(connection, name);
   }
 
-  #hears(connection: { readonly source: MessageSource; readonly heard: Set<string> }, name: string): void {
-    if (lifecycle.has(name) || connection.heard.has(name)) return;
-    connection.heard.add(name);
-    connection.source.addEventListener(name, (event) => {
-      if (this.#connection.kind !== "live" || this.#connection.source !== connection.source) return;
+  #hears(connection: Live, name: string): void {
+    if (connection.heard.has(name)) return;
+    const wire: Wire = (event) => {
+      if (this.#connection !== connection) return;
       this.#received(name, event.data);
-    });
+    };
+    connection.heard.set(name, wire);
+    connection.source.addEventListener(name, wire);
+  }
+
+  #unhears(connection: Live, name: string): void {
+    const wire = connection.heard.get(name);
+    if (wire === undefined) return;
+    connection.heard.delete(name);
+    connection.source.removeEventListener(name, wire);
   }
 
   #received(name: string, data: unknown): void {
@@ -122,7 +165,7 @@ export class LiveStream {
       this.#page.ports.logs("The stream '" + this.#url + "' sent the event '" + name + "', whose data is not JSON.");
       return;
     }
-    this.#dispatches(name, [{ data: parsed.value }]);
+    dispatches(this.#messages, name, [{ data: parsed.value }]);
   }
 
   #opened(): void {
@@ -130,14 +173,14 @@ export class LiveStream {
     this.#state = "open";
     this.#lost = false;
     this.#page.counts(this);
-    if (wasLost) this.#dispatches("reconnected", []);
+    if (wasLost) dispatches(this.#lifecycle, "reconnected", []);
   }
 
   #failed(source: MessageSource): void {
     if (source.readyState === connecting) {
       if (this.#state !== "open") return;
       this.#state = "reconnecting";
-      this.#dispatches("reconnecting", []);
+      dispatches(this.#lifecycle, "reconnecting", []);
       return;
     }
     if (source.readyState !== closed) return;
@@ -145,17 +188,17 @@ export class LiveStream {
     this.#state = "closed";
     this.#lost = true;
     this.#page.counts(this);
-    this.#dispatches("closed", []);
+    dispatches(this.#lifecycle, "closed", []);
   }
 
   #ends(): void {
     if (this.#connection.kind === "live") this.#connection.source.close();
     this.#connection = { kind: "none" };
   }
+}
 
-  #dispatches(name: string, args: readonly unknown[]): void {
-    for (const listener of [...(this.#listeners.get(name) ?? [])]) listener(...args);
-  }
+function dispatches(listeners: ReadonlyMap<string, ReadonlySet<Listener>>, name: string, args: readonly unknown[]): void {
+  for (const listener of [...(listeners.get(name) ?? [])]) listener(...args);
 }
 
 type Parsed = { readonly kind: "parsed"; readonly value: unknown } | { readonly kind: "unreadable" };

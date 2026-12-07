@@ -1433,6 +1433,11 @@
           "id": "M8.X1",
           "rung": "behavior",
           "defect": "A long's or ulong's text past ±9007199254740991 is read as the nearest double, so an invoice number typed 9007199254740993 is sent and saved as 9007199254740992; the browser refuses it with a message of its own, \"The value '{text}' for {name} is past ±9007199254740991, the whole numbers a browser holds exactly.\", and sends nothing (D3.11, D16.7)."
+        },
+        {
+          "id": "M8.X2",
+          "rung": "behavior",
+          "defect": "A check reads an input's typed text as blank by JavaScript's trim, where .NET's string.IsNullOrWhiteSpace reads it: U+FEFF alone in an int input reads blank, so no message shows and the request sends the start, where the endpoint's binder cannot hold the text; and U+0085 alone shows the binder's message, where .NET reads it blank and the input sends its start; the check reads blank by the one predicate the conversion reads (D3.5, D16.7)."
         }
       ],
       "promises": [
@@ -1515,6 +1520,14 @@
           "outcome": "\"The value '9007199254740993' for Invoice is past ±9007199254740991, the whole numbers a browser holds exactly.\" shows beside Invoice, saved stays empty, and no request reaches the endpoint (D3.11).",
           "opposite": "Typing Medline in Supplier and 9007199254740991 in Invoice and clicking Save shows Medline: 9007199254740991 in saved with no message.",
           "defect": "The browser reads 9007199254740993 as 9007199254740992 and sends it, so saved shows Medline: 9007199254740992 and no message shows."
+        },
+        {
+          "for": "M8.X2",
+          "page": "The medication round page whose round form holds a Least number input and two Amount rows, each starting at 0, under a validator with RuleForEach(r => r.Amounts).GreaterThanOrEqualTo(r => r.Least); Save posts the form and the page writes the endpoint's answer, the amounts comma separated, into saved.",
+          "gesture": "Type U+FEFF, the zero width no-break space, alone in Least and click Save.",
+          "outcome": "\"The value '﻿' is not valid for Least.\" shows beside Least, saved stays empty, and no request reaches the round's endpoint.",
+          "opposite": "Typing U+0085, the next line character, alone in Least and clicking Save shows 0, 0 in saved with no message, since .NET reads that text blank and the input sends its start.",
+          "defect": "The check reads blank by JavaScript's trim, which removes U+FEFF and keeps U+0085, so U+FEFF sends the start with no message and U+0085 shows \"The value '' is not valid for Least.\" and sends nothing."
         }
       ],
       "verdicts": [
@@ -2313,6 +2326,11 @@
         {
           "id": "X16.57",
           "rung": "behavior"
+        },
+        {
+          "id": "M8.X3",
+          "rung": "behavior",
+          "defect": "Two plans carry a registration under one validator's key and rule set, a page's and that of a card a slot loads by its own request, and a scoped validator holds another limit for each request: each check runs the first registration the page joined under the key, so the card's check passes a dose over the card's own limit and sends it. Each plan's check, a request's, a container's with no request and a container's live check, runs the registration its own plan carries (D16.2, D16.15)."
         }
       ],
       "promises": [
@@ -2592,6 +2610,14 @@
           "outcome": "The handover is sent and saved: the status reads 3 notes handed over by Ann, and after a reload the handover on record holds Note 2 as an empty text, since MVC 5 binds an empty item of a list of texts as an empty text.",
           "opposite": "With every note written and Handed over by left empty, \"Name who hands over.\" shows beside Handed over by and in the summary and no request reaches the endpoint, since MVC 5 binds an empty text member as null.",
           "defect": "The empty note read as null, so the browser refuses a handover the endpoint accepts and nothing is sent; or every empty field read as an empty text, so the empty Handed over by passes in the browser and the endpoint refuses it."
+        },
+        {
+          "for": "M8.X3",
+          "page": "A prescribed doses page on the round for Ruth, whose prescribed maximum is 10 units: Ruth's Amount, an input of the round's own model, and Give Ruth's dose, which POSTs that input as a PrescribedDose's Amount to Ruth's doses under .Validate<PrescribedDoseRules>() and writes the answer into Ruth's given line; Open Ben's card loads into the card slot Ben's card, rendered by its own request for Ben, whose prescribed maximum is 5, whose container holds Ben's Amount, an input of PrescribedDose, and Give Ben's dose, which POSTs the container to Ben's doses under the same .Validate<PrescribedDoseRules>() and writes the answer into Ben's given line. PrescribedDoseRules is a scoped validator whose one rule, RuleFor(dose => dose.Amount).LessThanOrEqualTo(maximum.Units).WithMessage(\"Give at most the prescribed dose.\"), reads the maximum its request set, and each resident's endpoint checks the dose under that resident's maximum and answers the resident and the amount it saved.",
+          "gesture": "Click Open Ben's card, type 8 in Ben's Amount and press Tab, then click Give Ben's dose.",
+          "outcome": "\"Give at most the prescribed dose.\" shows beside Ben's Amount once Tab leaves it, then in Ben's card's summary after Give Ben's dose, Ben's given line stays empty, and no request reaches Ben's doses.",
+          "opposite": "With Ben's card open, typing 8 in Ruth's Amount and clicking Give Ruth's dose shows Ruth: 8 units in Ruth's given line.",
+          "defect": "Ben's card's checks run the page's registration, the first joined under the key, so Ben's 8 passes Ruth's maximum: no message shows when Tab leaves it, and Give Ben's dose sends it, the message coming back in Ben's doses' 400; or the page's check runs the card's, so Ruth's 8 is refused."
         }
       ],
       "verdicts": []

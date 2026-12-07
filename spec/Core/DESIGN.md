@@ -2883,6 +2883,8 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
   position, `Request.Read(r => r.Members[1].Name)`.
 - `X10.32` behavior (D10.21): a request that sends a container holds its element busy beside the elements its success
   route writes, and `Busy(elementId)` holds the element it names alone.
+- `X10.43` behavior (D10.21, D4.8): a request whose page's busy indicator throws as it shows, and throws again as the
+  hold is rolled back and it hides, stops before it sends, and the console's one error holds both values thrown.
 
 ## Q11. Lanes and time
 
@@ -3526,6 +3528,12 @@ plans name.
   sign-off's success route unloading the card: the save's `Finally`, which writes a note in the card and then the
   page's status, writes the status once, so it ran while the card was on the page, and the card empties
   (`Lanes.tla:FinallyRunsBeforeRelease`, `Run.tla:DisposedRunNeverWaits`).
+- `X12.20` behavior (D12.5, D4.8): a card whose page plugin's `on` registers the card's listener and then throws
+  starts the card's other handlers, and the console's one error names the handler that did not start and the value
+  thrown.
+- `X12.21` behavior (D12.4): a stream's message or a hub's push heard only by a card's handler is no longer heard once
+  the card is unloaded while the page keeps the connection: data under that event that is not JSON, or a push of two
+  arguments, logs nothing, and the page's own handler of the connection runs on.
 
 ## Q13. Where state lives
 
@@ -3923,6 +3931,8 @@ and a request's state, which no node holds: it is its `request` statement's, in 
 - `X14.16` refusal (R14.2): a plan rendered after its view's prefix moved is refused with "The field prefix of
   {view} changed from {old} to {new} inside its plan, so what the view renders after the change posts under names its
   plan does not send or check: render a member's view with Html.PartialFor, which leaves the view's prefix as it is."
+- `X14.17` behavior (R14.6, D12.6): a slot's plan refused for an input id the page holds, which names a stream, holds
+  no connection: the stream closes when the last plan that started holding it leaves.
 
 ## Q15. Templates
 
@@ -4224,8 +4234,10 @@ and a request's state, which no node holds: it is its `request` statement's, in 
   - C# writes each operand as its type's key over the checked body's value, picked by the member's source as
     `spec/Core/conversions.md`'s Keys pick it, and a member the body lacks over its start (D16.6); a fixed value is
     written in the form its member holds, an item's in its list's, and keyed as the member (D7.7).
-  - A null member passes an ordering and a range, fails `Equal` and passes `NotEqual`, as FluentValidation's
-    comparison checks read it (`probe:fv-date-comparisons`), where a condition holds no ordering with null (D8.9).
+  - A null member passes an ordering and a range, as FluentValidation's comparison checks read it
+    (`probe:fv-date-comparisons`), where a condition holds no ordering with null (D8.9). Against a fixed value or a
+    peer that holds a value it fails `Equal` and passes `NotEqual`; against a peer that holds null too it passes
+    `Equal` and fails `NotEqual`, as `Equals(null, null)` reads it on both lines.
   - Over each item of a list (`RuleForEach`), the other member is read from the model the validator checks, which
     the browser's test is handed beside the item, so an item is compared with its peer as the endpoint compares it,
     under the same null rules (X16.39).
@@ -5902,3 +5914,5 @@ and lifecycle triggers, and `call` for a hub's invoke and send.
 - `X21.16` behavior (D21.8): with the trace on, a click that invokes a hub method lists its run span under the page's
   trace id, and no request of the hub's connection, its negotiate included, carries a trace header, so no invoke's server
   activity takes the page's trace as its parent.
+- `X21.17` behavior (D21.4, D21.5): a declared message or push named `closed` runs its handler with its data, and
+  the stream giving up runs its `closed` steps alone, never the message's handler.

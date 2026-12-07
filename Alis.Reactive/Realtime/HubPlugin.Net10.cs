@@ -21,6 +21,8 @@ internal static class HubPlugin
 
     internal static readonly IReadOnlyList<PathStep> MessageData = [new IndexStep(0), new MemberStep("data")];
 
+    internal static readonly IReadOnlyList<PathStep> Messages = [new MemberStep("messages")];
+
     internal static (THub Hub, string ObjectId) Reached<THub>(BlockWriter writer, SignalRSource<THub> source)
         where THub : SignalRHub, new()
     {

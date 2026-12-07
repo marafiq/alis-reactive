@@ -506,6 +506,10 @@
         {
           "id": "X17.54",
           "rung": "type"
+        },
+        {
+          "id": "X12.20",
+          "rung": "behavior"
         }
       ],
       "promises": [
@@ -695,6 +699,14 @@
           "opposite": "Without Drop the peer, peer-state reads alive after the collection, and after Close the slot a change of the peer leaves heard unchanged.",
           "defect": "The listen step holds the peer strongly, so peer-state reads alive after the collection; or the unload calls the collected peer's removeEventListener, so the console shows the TypeError and slot-state stays empty.",
           "observes": "Ownership.tla:Collect"
+        },
+        {
+          "for": "X12.20",
+          "page": "A ward radio desk whose page provides the plugin card-radio, subscribed with on and off, whose on adds its listener and then throws The card radio jammed as it tuned to 'call'.; Open the desk card loads a card whose plan first listens to the radio's Call, writing into card-heard, and then counts on its Count button through the page's tally into desk-tally; Call the ward makes the radio raise Call.",
+          "gesture": "Click Open the desk card, then Count.",
+          "outcome": "desk-tally reads 1, and the console's one error is The handler of 'call' on the plugin 'card-radio' did not start: The card radio jammed as it tuned to 'call'.",
+          "opposite": "With a radio whose on returns, Open the desk card, Count and Call the ward show 1 in desk-tally, The desk card heard the call in card-heard, and no console error.",
+          "defect": "The throw that is no stop leaves the plan's start, so the card's Count handler never starts and desk-tally stays at 0, and the error names no handler."
         }
       ],
       "verdicts": []

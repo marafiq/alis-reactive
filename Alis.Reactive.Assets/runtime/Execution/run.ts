@@ -1,4 +1,5 @@
 import type { Owner } from "../OwnershipAndState/index";
+import type { Asker } from "../PartialsAndSlots/index";
 import type { Statement } from "../Schema/index";
 import type { Attributes, EventName, SpanOutcome, Traced } from "../Tracing/index";
 import { Stop, value, type Read } from "../ValuesAndSources/index";
@@ -51,13 +52,14 @@ function outcomeOf(cause: Cut): SpanOutcome {
 
 const inTheirStep: Run[] = [];
 
-export function cutsRunsInTheirStep(owners: readonly Owner[], returned: () => void): boolean {
+export function cutsRunsInTheirStep(owners: readonly Owner[], returned: () => void): Asker {
   const ending = inTheirStep.filter((run) => owners.includes(run.owner));
   const [outermost] = ending;
-  if (outermost === undefined) return false;
+  const asker = inTheirStep.at(-1);
+  if (outermost === undefined || asker === undefined) return "goes on";
   for (const run of ending) run.cut("dispose");
   outermost.afterItReturns(returned);
-  return true;
+  return ending.includes(asker) ? "ends" : "waits";
 }
 
 export class Run {
@@ -239,7 +241,8 @@ export class Run {
       },
       (error: unknown) => {
         this.#settles(wait, () => {
-          this.#stops(rejected(error), anError);
+          if (error instanceof Stop) this.#stops(error.reason, aPageMismatch);
+          else this.#stops(rejected(error), anError);
         });
       },
     );

@@ -1,5 +1,4 @@
 import { operated } from "../Conditions/index";
-import { plugin } from "../Plugins/index";
 import { assertNever, type CallExpression, type Expression, type FnExpression } from "../Schema/index";
 import { called, converted, got, heldOrNull, value, type Read, type Returns } from "../ValuesAndSources/index";
 import type { Context } from "./context";
@@ -11,7 +10,7 @@ export function evaluate(expression: Expression, context: Context): Read {
     case "lit":
       return value(expression.value);
     case "obj":
-      return value(located(context, expression.id, elementById, plugin).object);
+      return value(located(context, expression.id, elementById).object);
     case "ref":
       return bound(expression.name, context);
     case "fn":

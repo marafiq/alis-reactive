@@ -174,6 +174,11 @@
       "id": "publicInformation",
       "what": "the public admissions information service with an explicit NoAntiforgery choice and no private admission routes",
       "framework": "net10"
+    },
+    {
+      "id": "dashedIds",
+      "what": "MVC's view options writing a dot in an id as -, IdAttributeDotReplacement",
+      "framework": "net10"
     }
   ],
   "screens": [
@@ -3057,6 +3062,23 @@
       "parts": [
         "tabSlot",
         "notes"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M5.F1",
+      "for": "X12.12",
+      "index": 5,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabSlot",
+        "notes",
+        "radio"
       ],
       "harness": [
         "seed"
@@ -20252,6 +20274,41 @@
       ]
     },
     {
+      "feature": "M9.F2",
+      "for": "M9.X271",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabSlot",
+        "notes",
+        "radio"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X272",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabSlot",
+        "notes",
+        "radio",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M6.F1",
       "for": "X9.36",
       "index": 0,
@@ -21130,6 +21187,226 @@
         "net10"
       ],
       "parts": [],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M7.F2",
+      "for": "X14.17",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "board",
+        "doseInputs",
+        "cardSlot"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M10.F1",
+      "for": "X21.17",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "board",
+        "nurseLine",
+        "doses"
+      ],
+      "harness": [
+        "seed",
+        "push",
+        "refuse"
+      ],
+      "held": [
+        {
+          "verb": "push",
+          "action": "Realtime.tla:Message",
+          "on": "closed on WardBoard and on RoundFeed"
+        },
+        {
+          "verb": "refuse",
+          "action": "Realtime.tla:GiveUp",
+          "on": "WardBoard"
+        }
+      ]
+    },
+    {
+      "feature": "M10.F2",
+      "for": "X12.21",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "board",
+        "nurseLine",
+        "doses",
+        "cardSlot"
+      ],
+      "harness": [
+        "seed",
+        "push"
+      ],
+      "held": [
+        {
+          "verb": "push",
+          "action": "Realtime.tla:Message",
+          "on": "bulletin and allClear on WardBoard, statusChanged and welcome on RoundFeed"
+        }
+      ]
+    },
+    {
+      "feature": "M12.F1",
+      "for": "X12.20",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabSlot",
+        "notes",
+        "radio",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F2",
+      "for": "X10.43",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "list",
+        "residentsEndpoint",
+        "busy"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M8.F4",
+      "for": "M8.X3",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "doseInputs",
+        "cardSlot",
+        "roundEndpoint",
+        "roundValidator"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M8.F3",
+      "for": "M8.X2",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "doseInputs",
+        "roundEndpoint",
+        "roundValidator"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M15.F1",
+      "for": "M15.X1",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "notes",
+        "carePanel"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M7.F2",
+      "for": "M7.X11",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "dashedIds"
+      ],
+      "parts": [
+        "inputs"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M3.F1",
+      "for": "M3.X12",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "notes"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F2",
+      "for": "M2.X9",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "notes"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M15.F1",
+      "for": "M15.X2",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalEndpoint"
+      ],
       "harness": [
         "seed"
       ]

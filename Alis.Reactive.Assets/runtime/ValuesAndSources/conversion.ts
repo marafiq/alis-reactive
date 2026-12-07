@@ -318,7 +318,7 @@ function asBoolean(held: unknown): Read {
   return nothing;
 }
 
-function isBlank(held: unknown): held is string {
+export function isBlank(held: unknown): held is string {
   return typeof held === "string" && trimmed(held).length === 0;
 }
 
@@ -412,11 +412,15 @@ function shownInstant(held: Date, timeZone: TimeZone): string {
 }
 
 function shownOffset(held: Date, timeZone: TimeZone): number {
+  return zoneOffsetAt(timeZone, held.getTime());
+}
+
+function zoneOffsetAt(timeZone: TimeZone, moment: number): number {
   switch (timeZone.kind) {
     case "clock":
-      return -held.getTimezoneOffset() * 60_000;
+      return -new Date(moment).getTimezoneOffset() * 60_000;
     case "zone":
-      return offsetIn(timeZone.id, held.getTime());
+      return offsetIn(timeZone.id, moment);
     default:
       return assertNever(timeZone);
   }
@@ -444,24 +448,16 @@ function momentOf(text: DateText, timeZone: TimeZone): number {
 }
 
 function zonedMoment(wall: WallTime, timeZone: TimeZone): number {
-  switch (timeZone.kind) {
-    case "clock":
-      return localDate(wall).getTime();
-    case "zone": {
-      const asIfUtc = utcOf(wall);
-      return asIfUtc - wallOffset(timeZone.id, asIfUtc);
-    }
-    default:
-      return assertNever(timeZone);
-  }
+  const asIfUtc = utcOf(wall);
+  return asIfUtc - wallOffset(timeZone, asIfUtc);
 }
 
-function wallOffset(zone: string, asIfUtc: number): number {
-  const before = offsetIn(zone, asIfUtc - dayMilliseconds);
-  const after = offsetIn(zone, asIfUtc + dayMilliseconds);
+function wallOffset(timeZone: TimeZone, asIfUtc: number): number {
+  const before = zoneOffsetAt(timeZone, asIfUtc - dayMilliseconds);
+  const after = zoneOffsetAt(timeZone, asIfUtc + dayMilliseconds);
   if (before === after) return before;
-  const beforeHolds = offsetIn(zone, asIfUtc - before) === before;
-  const afterHolds = offsetIn(zone, asIfUtc - after) === after;
+  const beforeHolds = zoneOffsetAt(timeZone, asIfUtc - before) === before;
+  const afterHolds = zoneOffsetAt(timeZone, asIfUtc - after) === after;
   if (beforeHolds !== afterHolds) return beforeHolds ? before : after;
   return Math.min(before, after);
 }

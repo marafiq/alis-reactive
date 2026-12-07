@@ -1647,6 +1647,10 @@
         {
           "id": "X10.32",
           "rung": "behavior"
+        },
+        {
+          "id": "X10.43",
+          "rung": "behavior"
         }
       ],
       "promises": [
@@ -1852,6 +1856,15 @@
           "opposite": "Save, busy on its answer, held the same way, shows the indicator on bound alone and leaves the container's element not busy.",
           "defect": "The container's element left out of the targets the C# derives, so the indicator shows on bound, first-sent and second-sent while the inputs the request sent stay editable and not busy.",
           "observes": "Composition.tla:Begin"
+        },
+        {
+          "for": "X10.43",
+          "page": "A residents page under ShowBusy() whose layout's own script provides busy, a busy light whose show throws The busy light's bulb is out. and whose hide throws The busy light's switch is stuck.; a GET whose WhileLoading writes Loading.",
+          "gesture": "Click Load.",
+          "outcome": "The network log holds no request, the status reads Loading, and the console's one error is Holding the request's busy targets threw, and every target was released past it: show threw (The busy light's bulb is out.); hide threw (The busy light's switch is stuck.)",
+          "opposite": "Under the layout that renders the conformance busy indicator, Load is sent and the status reads Loaded with no console error.",
+          "defect": "The rollback's hide error is dropped, so the console's one error names the bulb alone.",
+          "observes": "Request.tla:DefaultLoading"
         }
       ],
       "verdicts": [

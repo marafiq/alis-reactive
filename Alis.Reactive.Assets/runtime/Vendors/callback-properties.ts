@@ -12,21 +12,25 @@ const callbacks = new WeakMap<object, Map<string, Chain>>();
 export function assignListener(raiser: object, property: string, listener: Listener): Unsubscribe {
   if (!(property in raiser)) throw new Stop("The callback property '" + property + "' is not on the object that should hold it.");
   const held: unknown = Reflect.get(raiser, property);
-  let properties = callbacks.get(raiser);
-  if (properties === undefined) {
-    properties = new Map();
-    callbacks.set(raiser, properties);
-  }
+  const properties = chainsOf(raiser);
   const current = properties.get(property);
   const chain = current !== undefined && current.invoke === held ? current : install(raiser, property, held);
   properties.set(property, chain);
   chain.listeners.add(listener);
   return () => {
     chain.listeners.delete(listener);
-    if (chain.listeners.size === 0 && Reflect.get(raiser, property) === chain.invoke) {
-      assign(raiser, property, chain.held);
-    }
+    if (chain.listeners.size > 0) return;
+    if (Reflect.get(raiser, property) === chain.invoke) assign(raiser, property, chain.held);
+    if (properties.get(property) === chain) properties.delete(property);
   };
+}
+
+function chainsOf(raiser: object): Map<string, Chain> {
+  const held = callbacks.get(raiser);
+  if (held !== undefined) return held;
+  const properties = new Map<string, Chain>();
+  callbacks.set(raiser, properties);
+  return properties;
 }
 
 function install(raiser: object, property: string, held: unknown): Chain {
