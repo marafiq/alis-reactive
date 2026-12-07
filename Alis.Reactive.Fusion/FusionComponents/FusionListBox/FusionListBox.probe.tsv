@@ -22,13 +22,6 @@ observed	drop
 argument	drop	0	object	false
 observed	filtering
 argument	filtering	0	object	false
-unraised	select
-unraised	actionFailureTemplate
-observed	groupTemplate
-argument	groupTemplate	0	object	false
-argument	groupTemplate	1	object	false
-argument	groupTemplate	2	string	false
-argument	groupTemplate	3	element	false
 observed	itemTemplate
 argument	itemTemplate	0	row	false
 argument	itemTemplate	1	object	false
@@ -114,9 +107,6 @@ member	@syncfusion/ej2-dropdowns	FilteringEventArgs	name	property	false	false	fa
 member	@syncfusion/ej2-dropdowns	FilteringEventArgs	preventDefaultAction	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	FilteringEventArgs	text	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	FilteringEventArgs	updateData	method	false	false	true	function
-type	@syncfusion/ej2-dropdowns	ListBox.groupTemplate
-plain	@syncfusion/ej2-dropdowns	ListBox.groupTemplate
-member	@syncfusion/ej2-dropdowns	ListBox.groupTemplate	table	property	false	false	false	string
 type	@syncfusion/ej2-dropdowns	ListBox.itemTemplate
 type	@syncfusion/ej2-dropdowns	ListBox.noRecordsTemplate
 plain	@syncfusion/ej2-dropdowns	ListBox.noRecordsTemplate

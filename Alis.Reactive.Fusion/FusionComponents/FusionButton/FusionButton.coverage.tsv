@@ -27,12 +27,29 @@ FusionButton	isReact	skip	EJ2 base plumbing
 FusionButton	isServerRendered	skip	EJ2 base plumbing
 FusionButton	isToggle	door	Property<bool>
 FusionButton	isVue	skip	EJ2 base plumbing
-FusionButton	locale	door	Property<string>
 FusionButton	portals	skip	EJ2 base plumbing
 FusionButton	refresh	door	1 overload
 FusionButton	removeEventListener	skip	EJ2 base plumbing
 FusionButton	root	skip	EJ2 base plumbing
 FusionButton	serverDataBind	skip	EJ2 base plumbing
+FusionButton	attachUnloadEvent	skip	@private
+FusionButton	createElement	skip	@private
+FusionButton	detachUnloadEvent	skip	@private
+FusionButton	getInjectedModules	skip	@private
+FusionButton	getLocalData	skip	@private
+FusionButton	getModuleName	skip	@private
+FusionButton	getPersistData	skip	@private
+FusionButton	handleUnload	skip	@private
+FusionButton	isStringTemplate	skip	@private
+FusionButton	locale	skip	@private
+FusionButton	notify	skip	@private
+FusionButton	off	skip	@private
+FusionButton	on	skip	@private
+FusionButton	onPropertyChanged	skip	@private
+FusionButton	render	skip	@private
+FusionButton	setProperties	skip	@private
+FusionButton	trigger	skip	@private
+FusionButton	triggerStateChange	skip	@private
 HTMLButtonElement	blur	door	1 overload
 HTMLButtonElement	className	door	Property<string>
 HTMLButtonElement	click	door	1 overload

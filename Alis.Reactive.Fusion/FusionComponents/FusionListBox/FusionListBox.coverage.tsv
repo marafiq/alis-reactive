@@ -2,10 +2,7 @@ coverage	1
 FusionListBox	actionBegin	door	Event<ActionBeginEventArgs>
 FusionListBox	actionComplete	door	Event<ActionCompleteEventArgs>
 FusionListBox	actionFailure	skip	the probe's gestures did not raise it
-FusionListBox	actionFailureTemplate	door	WriteOnly<string>
-FusionListBox	actionFailureTemplate as a function	skip	a template the probe never saw called
 FusionListBox	addEventListener	skip	EJ2 base plumbing
-FusionListBox	addItem	door	16 overloads
 FusionListBox	addItems	door	4 overloads
 FusionListBox	allowDragAndDrop	door	Property<bool>
 FusionListBox	allowFiltering	door	Property<bool>
@@ -42,15 +39,9 @@ FusionListBox	getDataList	door	1 overload
 FusionListBox	getItems	door	1 overload
 FusionListBox	getRootElement	door	1 overload
 FusionListBox	getSortedList	door	1 overload
-FusionListBox	groupTemplate	door	WriteOnly<string>
-GroupTemplateArgs	propName	door	Argument
-GroupTemplateArgs	data	door	Argument
-FusionListBox	groupTemplate	door	Callback<GroupTemplateArgs, string>
 FusionListBox	height	door	WriteOnly<double>
 FusionListBox	height	door	WriteOnly<string>
 FusionListBox	hideSpinner	door	1 overload
-FusionListBox	ignoreAccent	door	Property<bool>
-FusionListBox	ignoreCase	door	Property<bool>
 FusionListBox	ignoreCollectionWatch	skip	EJ2 base plumbing
 FusionListBox	isAngular	skip	EJ2 base plumbing
 FusionListBox	isDestroyed	door	Property<bool>
@@ -82,7 +73,6 @@ FusionListBox	removeItems	door	5 overloads
 FusionListBox	requiredModules	door	1 overload
 FusionListBox	root	skip	EJ2 base plumbing
 FusionListBox	scope	door	Property<string>
-FusionListBox	select	door	Event<SelectEventArgs>
 FusionListBox	selectAll	door	2 overloads
 FusionListBox	selectItems	door	3 overloads
 FusionListBox	selectionSettings	door	LiveObject<SelectionSettingsModel>
@@ -91,7 +81,29 @@ FusionListBox	showSpinner	door	1 overload
 FusionListBox	sortOrder	door	Property<FusionListBoxSortOrder?>
 FusionListBox	toolbarSettings	door	LiveObject<ToolbarSettingsModel>
 FusionListBox	value	skip	a union of values IReadOnlyList<bool>, values IReadOnlyList<double>, values IReadOnlyList<string>
-FusionListBox	zIndex	door	Property<int>
+FusionListBox	actionFailureTemplate	skip	@private
+FusionListBox	addItem	skip	@private
+FusionListBox	attachUnloadEvent	skip	@private
+FusionListBox	createElement	skip	@private
+FusionListBox	detachUnloadEvent	skip	@private
+FusionListBox	getInjectedModules	skip	@private
+FusionListBox	getLocalData	skip	@private
+FusionListBox	getModuleName	skip	@private
+FusionListBox	groupTemplate	skip	@private
+FusionListBox	handleUnload	skip	@private
+FusionListBox	ignoreAccent	skip	@private
+FusionListBox	ignoreCase	skip	@private
+FusionListBox	isStringTemplate	skip	@private
+FusionListBox	notify	skip	@private
+FusionListBox	off	skip	@private
+FusionListBox	on	skip	@private
+FusionListBox	onPropertyChanged	skip	@private
+FusionListBox	render	skip	@private
+FusionListBox	select	skip	@private
+FusionListBox	setProperties	skip	@private
+FusionListBox	trigger	skip	@private
+FusionListBox	triggerStateChange	skip	@private
+FusionListBox	zIndex	skip	@private
 ActionBeginEventArgs	cancel	door	Property<bool>
 ActionBeginEventArgs	data	door	Property<IReadOnlyList<TRow>>
 ActionBeginEventArgs	name	door	Property<string>
@@ -224,16 +236,10 @@ ElementObject	scrollTop	door	Property<double>
 ElementObject	scrollWidth	door	ReadOnly<double>
 ElementObject	tagName	door	ReadOnly<string>
 ElementObject	textContent	door	Property<string>
-GroupTemplateArgs	table	door	Property<string>
 ModuleDeclaration	args	skip	untyped (any or Object), not observed by the probe
 ModuleDeclaration	isProperty	door	Property<bool>
 ModuleDeclaration	member	door	Property<string>
 ModuleDeclaration	name	door	Property<string>
-SelectEventArgs	cancel	door	Property<bool>
-SelectEventArgs	e	door	LiveObject<EventObject>
-SelectEventArgs	isInteracted	door	Property<bool>
-SelectEventArgs	item	door	LiveObject<HTMLLIElement>
-SelectEventArgs	itemData	door	Property<TRow>
 SelectionSettingsModel	checkboxPosition	door	Property<FusionListBoxCheckBoxPosition>
 SelectionSettingsModel	mode	door	Property<FusionListBoxSelectionMode>
 SelectionSettingsModel	showCheckbox	door	Property<bool>
@@ -284,27 +290,4 @@ KeyboardEvent	preventDefault	door	1 overload
 KeyboardEvent	shiftKey	door	ReadOnly<bool>
 KeyboardEvent	stopPropagation	door	1 overload
 KeyboardEvent	type	door	ReadOnly<string>
-HTMLLIElement	blur	door	1 overload
-HTMLLIElement	className	door	Property<string>
-HTMLLIElement	click	door	1 overload
-HTMLLIElement	clientHeight	door	ReadOnly<double>
-HTMLLIElement	clientWidth	door	ReadOnly<double>
-HTMLLIElement	focus	door	1 overload
-HTMLLIElement	getAttribute	door	1 overload
-HTMLLIElement	hasAttribute	door	1 overload
-HTMLLIElement	id	door	Property<string>
-HTMLLIElement	innerText	door	Property<string>
-HTMLLIElement	nodeName	door	ReadOnly<string>
-HTMLLIElement	nodeType	door	ReadOnly<double>
-HTMLLIElement	offsetHeight	door	ReadOnly<double>
-HTMLLIElement	offsetLeft	door	ReadOnly<double>
-HTMLLIElement	offsetTop	door	ReadOnly<double>
-HTMLLIElement	offsetWidth	door	ReadOnly<double>
-HTMLLIElement	scrollHeight	door	ReadOnly<double>
-HTMLLIElement	scrollLeft	door	Property<double>
-HTMLLIElement	scrollTop	door	Property<double>
-HTMLLIElement	scrollWidth	door	ReadOnly<double>
-HTMLLIElement	tagName	door	ReadOnly<string>
-HTMLLIElement	textContent	door	Property<string>
-HTMLLIElement	title	door	Property<string>
 FusionListBox	query	door	ReadOnly<QueryObject?>

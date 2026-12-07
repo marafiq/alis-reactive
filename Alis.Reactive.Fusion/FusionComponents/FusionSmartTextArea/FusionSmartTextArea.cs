@@ -30,7 +30,7 @@ public sealed class FusionSmartTextArea : FusionComponent, IInputComponent
     /// <summary>Specifies the HTML template to append inside the TextArea wrapper.</summary>
     public WriteOnly<string> AppendTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the HTML template to append inside the TextArea wrapper.</summary>
+    /// <summary>Specifies the HTML template to append inside the TextArea wrapper. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<AppendTemplateArgs, string> AppendTemplateCallback => Callback<AppendTemplateArgs, string>(name: "appendTemplate");
 
     /// <summary>Triggered before suggestions are shown as the user types in the SmartTextArea component.</summary>
@@ -50,9 +50,6 @@ public sealed class FusionSmartTextArea : FusionComponent, IInputComponent
 
     /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
     public void DataBind() => Method();
-
-    /// <summary>Removes the component from the DOM and detaches all its related event handlers.</summary>
-    public void Destroy() => Method();
 
     /// <summary>Triggers when the TextArea component is destroyed.</summary>
     public Event<DestroyedEventArgs> Destroyed => Event<DestroyedEventArgs>();
@@ -81,9 +78,6 @@ public sealed class FusionSmartTextArea : FusionComponent, IInputComponent
     /// <summary>Remove the focus from widget, if the widget is in focus state.</summary>
     public void FocusOut() => Method();
 
-    /// <summary>Mirrors EJ2's getModuleName.</summary>
-    public MethodResult<string> GetModuleName() => Method<string>();
-
     /// <summary>Gets the properties to be maintained in the persisted state.</summary>
     public MethodResult<string> GetPersistData() => Method<string>();
 
@@ -111,7 +105,7 @@ public sealed class FusionSmartTextArea : FusionComponent, IInputComponent
     /// <summary>Specifies the HTML template to prepend inside the TextArea wrapper.</summary>
     public WriteOnly<string> PrependTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the HTML template to prepend inside the TextArea wrapper.</summary>
+    /// <summary>Specifies the HTML template to prepend inside the TextArea wrapper. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<PrependTemplateArgs, string> PrependTemplateCallback => Callback<PrependTemplateArgs, string>(name: "prependTemplate");
 
     /// <summary>Specifies the boolean value whether the TextArea allows user to change the text.</summary>

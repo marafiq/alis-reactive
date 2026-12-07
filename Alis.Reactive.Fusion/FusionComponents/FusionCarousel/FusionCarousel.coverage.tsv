@@ -71,6 +71,19 @@ FusionCarousel	slideChanging	door	Event<SlideChangingEventArgs>
 FusionCarousel	swipeMode	door	Property<FusionCarouselCarouselSwipeMode>
 FusionCarousel	width	door	WriteOnly<double>
 FusionCarousel	width	door	WriteOnly<string>
+FusionCarousel	attachUnloadEvent	skip	@private
+FusionCarousel	createElement	skip	@private
+FusionCarousel	detachUnloadEvent	skip	@private
+FusionCarousel	getInjectedModules	skip	@private
+FusionCarousel	getLocalData	skip	@private
+FusionCarousel	handleUnload	skip	@private
+FusionCarousel	isStringTemplate	skip	@private
+FusionCarousel	notify	skip	@private
+FusionCarousel	off	skip	@private
+FusionCarousel	on	skip	@private
+FusionCarousel	setProperties	skip	@private
+FusionCarousel	trigger	skip	@private
+FusionCarousel	triggerStateChange	skip	@private
 HTMLElement	blur	door	1 overload
 HTMLElement	className	door	Property<string>
 HTMLElement	click	door	1 overload
@@ -134,8 +147,8 @@ CarouselModel	previousButtonTemplate	door	Callback<PreviousButtonTemplateArgs, s
 CarouselModel	selectedIndex	door	Property<int>
 CarouselModel	showIndicators	door	Property<bool>
 CarouselModel	showPlayButton	door	Property<bool>
-CarouselModel	slideChanged	door	Event<SlideChangedEventArgs>
-CarouselModel	slideChanging	door	Event<SlideChangingEventArgs>
+CarouselModel	slideChanged	skip	an event of a nested object: only the component's own events are listened to
+CarouselModel	slideChanging	skip	an event of a nested object: only the component's own events are listened to
 CarouselModel	swipeMode	door	Property<FusionCarouselCarouselSwipeMode>
 CarouselModel	width	door	WriteOnly<double>
 CarouselModel	width	door	WriteOnly<string>

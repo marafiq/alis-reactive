@@ -38,6 +38,7 @@ const scalarSuffix: ReadonlyMap<string, string> = new Map([
   ["double", "Number"],
   ["int", "Number"],
   ["bool", "Boolean"],
+  ["DateTime", "Date"],
 ]);
 const stringType = named("string");
 const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -178,11 +179,12 @@ export function declare(context: Context, member: TableMember, owner: ClassEntry
       ...records.flatMap((record) => door(context, { kind: "WriteOnly", ...plain, cs: record.cs, type: record.type, rowGeneric: true })),
     ];
   }
-  if (found.length > 1 && member.kind !== "readonly" && found.every((branch) => branch.kind === "value") && found.some((branch) => branch.kind === "value" && sameType(branch.type, stringType))) {
-    return found.flatMap((branch) => {
-      const suffix = branch.kind === "value" ? scalarSuffix.get(scalarName(branch.type)) : undefined;
-      if (branch.kind !== "value" || suffix === undefined) return [];
-      return door(context, { kind: "WriteOnly", ...plain, cs: cs + suffix, type: orNull(branch.type, takesNull), rowGeneric: false });
+  const scalars = found.flatMap((branch) => (branch.kind === "value" ? [branch.type] : []));
+  if (found.length > 1 && member.kind !== "readonly" && scalars.length === found.length && scalars.some((type) => sameType(type, stringType))) {
+    return scalars.flatMap((type) => {
+      const suffix = scalarSuffix.get(scalarName(type));
+      if (suffix === undefined) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "unwrittenBranch", branch: { kind: "value", type } });
+      return door(context, { kind: "WriteOnly", ...plain, cs: cs + suffix, type: orNull(type, takesNull), rowGeneric: false });
     });
   }
   if (pair !== null) {

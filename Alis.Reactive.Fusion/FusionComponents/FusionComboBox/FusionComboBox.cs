@@ -190,9 +190,6 @@ public sealed class FusionComboBox<TValue> : FusionComponent, IInputComponent
     /// <summary>To filter the data from given data source by using query.</summary>
     public void Filter<TRow>(Arg<IReadOnlyList<TRow>> dataSource) => Method([dataSource]);
 
-    /// <summary>Accepts the value to be displayed as a watermark text on the filter bar.</summary>
-    public Property<string?> FilterBarPlaceholder => Property<string?>();
-
     /// <summary>Determines on which filter type, the component needs to be considered on search action.</summary>
     public Property<FusionComboBoxFilterType> FilterType => Property<FusionComboBoxFilterType>();
 
@@ -220,7 +217,7 @@ public sealed class FusionComboBox<TValue> : FusionComponent, IInputComponent
     /// <summary>Accepts the template design and assigns it to the footer container of the popup list.</summary>
     public WriteOnly<string> FooterTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to the footer container of the popup list.</summary>
+    /// <summary>Accepts the template design and assigns it to the footer container of the popup list. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionComboBox.FooterTemplateArgs, string> FooterTemplateCallback => Callback<FusionComboBox.FooterTemplateArgs, string>(name: "footerTemplate");
 
     /// <summary>Gets the data Object that matches the given value.</summary>
@@ -241,13 +238,13 @@ public sealed class FusionComboBox<TValue> : FusionComponent, IInputComponent
     /// <summary>Accepts the template design and assigns it to the group headers present in the popup list.</summary>
     public WriteOnly<string> GroupTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to the group headers present in the popup list.</summary>
+    /// <summary>Accepts the template design and assigns it to the group headers present in the popup list. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionComboBox.GroupTemplateArgs, string> GroupTemplateCallback => Callback<FusionComboBox.GroupTemplateArgs, string>(name: "groupTemplate");
 
     /// <summary>Accepts the template design and assigns it to the header container of the popup list.</summary>
     public WriteOnly<string> HeaderTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to the header container of the popup list.</summary>
+    /// <summary>Accepts the template design and assigns it to the header container of the popup list. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionComboBox.HeaderTemplateArgs, string> HeaderTemplateCallback => Callback<FusionComboBox.HeaderTemplateArgs, string>(name: "headerTemplate");
 
     /// <summary>Hides the popup if it is in open state.</summary>
@@ -283,7 +280,7 @@ public sealed class FusionComboBox<TValue> : FusionComponent, IInputComponent
     /// <summary>Accepts the template design and assigns it to each list item present in the popup.</summary>
     public WriteOnly<string> ItemTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to each list item present in the popup.</summary>
+    /// <summary>Accepts the template design and assigns it to each list item present in the popup. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionComboBox.ItemTemplateArgs, string> ItemTemplateCallback => Callback<FusionComboBox.ItemTemplateArgs, string>(name: "itemTemplate");
 
     /// <summary>Overrides the global culture and localization value for this component.</summary>
@@ -292,7 +289,7 @@ public sealed class FusionComboBox<TValue> : FusionComponent, IInputComponent
     /// <summary>Accepts the template design and assigns it to popup list of component when no data is available on the component.</summary>
     public WriteOnly<string> NoRecordsTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to popup list of component when no data is available on the component.</summary>
+    /// <summary>Accepts the template design and assigns it to popup list of component when no data is available on the component. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionComboBox.NoRecordsTemplateArgs, string> NoRecordsTemplateCallback => Callback<FusionComboBox.NoRecordsTemplateArgs, string>(name: "noRecordsTemplate");
 
     /// <summary>Triggers when the popup opens.</summary>
@@ -360,12 +357,6 @@ public sealed class FusionComboBox<TValue> : FusionComponent, IInputComponent
 
     /// <summary>Gets or sets the value of the selected item in the component.</summary>
     public Property<TValue?> Value => Property<TValue?>();
-
-    /// <summary>Accepts the template design and assigns it to the selected list item in the input element of the component.</summary>
-    public WriteOnly<string> ValueTemplate => WriteOnly<string>();
-
-    /// <summary>Accepts the template design and assigns it to the selected list item in the input element of the component.</summary>
-    public Callback<FusionComboBox.ValueTemplateArgs, string> ValueTemplateCallback => Callback<FusionComboBox.ValueTemplateArgs, string>(name: "valueTemplate");
 
     /// <summary>Specifies the width of the component.</summary>
     public WriteOnly<double> WidthNumber => WriteOnly<double>(name: "width");
@@ -1314,41 +1305,18 @@ public static class FusionComboBox
         public ReadOnly<HTMLLIElement> ItemSource => ReadOnly<HTMLLIElement>(name: "item");
     }
 
-    /// <summary>What EJ2 passes or holds as ComboBox.valueTemplate.</summary>
-    [Mirrors("@syncfusion/ej2-dropdowns", "ComboBox.valueTemplate")]
-    public sealed class ValueTemplateArgs : JsObject
-    {
-        /// <summary>Gets argument 0 EJ2 passes here (seen by the probe).</summary>
-        public ReadOnly<TRow> Data<TRow>() => Argument<TRow>(0);
-
-        /// <summary>Gets argument 2 EJ2 passes here (seen by the probe).</summary>
-        public ReadOnly<string> PropName => Argument<string>(2);
-    }
-
     /// <summary>Interface for a class Animation.</summary>
     [Mirrors("@syncfusion/ej2-base", "AnimationModel")]
     public sealed class AnimationModel : JsObject
     {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
         /// <summary>Specify the delay to start animation.</summary>
         public Property<double> Delay => Property<double>(optional: true);
 
         /// <summary>Specify the duration to animate.</summary>
         public Property<double> Duration => Property<double>(optional: true);
 
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
         /// <summary>Specify the type of animation.</summary>
         public Property<FusionComboBoxEffect> Name => Property<FusionComboBoxEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
 
         /// <summary>Specify the animation timing function.</summary>
         public Property<string> TimingFunction => Property<string>(optional: true);
@@ -1936,44 +1904,6 @@ public static class FusionComboBox
     [Mirrors("lib.dom", "EventTarget")]
     public sealed class EventTarget : JsObject
     {
-    }
-
-    /// <summary>Animation event argument for progress event handler.</summary>
-    [Mirrors("@syncfusion/ej2-base", "AnimationOptions")]
-    public sealed class AnimationOptions : JsObject
-    {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
-        /// <summary>Specify the delay to start animation.</summary>
-        public Property<double> Delay => Property<double>(optional: true);
-
-        /// <summary>Specify the duration to animate.</summary>
-        public Property<double> Duration => Property<double>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
-        /// <summary>Specify the type of animation.</summary>
-        public Property<FusionComboBoxEffect> Name => Property<FusionComboBoxEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
-
-        /// <summary>Get current time-stamp in progress EventHandler.</summary>
-        public Property<double> TimeStamp => Property<double>(optional: true);
-
-        /// <summary>Specify the animation timing function.</summary>
-        public Property<string> TimingFunction => Property<string>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
     }
 
     /// <summary>Provides information about a CollisionAxis.</summary>

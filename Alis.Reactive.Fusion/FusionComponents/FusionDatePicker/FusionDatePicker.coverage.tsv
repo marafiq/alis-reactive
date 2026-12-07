@@ -1,5 +1,4 @@
 coverage	1
-FusionDatePicker	addDate	door	2 overloads
 FusionDatePicker	addEventListener	skip	EJ2 base plumbing
 FusionDatePicker	allowEdit	door	Property<bool>
 FusionDatePicker	allowServerDataBinding	skip	EJ2 base plumbing
@@ -42,7 +41,6 @@ FusionDatePicker	inputFormats	door	Property<IReadOnlyList<string>?>
 FusionDatePicker	inputFormats	door	WriteOnly<IReadOnlyList<FusionDatePickerFormatObject>?>
 FusionDatePicker	isAngular	skip	EJ2 base plumbing
 FusionDatePicker	isDestroyed	door	Property<bool>
-FusionDatePicker	isMultiSelection	door	Property<bool>
 FusionDatePicker	isReact	skip	EJ2 base plumbing
 FusionDatePicker	isServerRendered	skip	EJ2 base plumbing
 FusionDatePicker	isVue	skip	EJ2 base plumbing
@@ -73,12 +71,30 @@ FusionDatePicker	showTodayButton	door	Property<bool>
 FusionDatePicker	start	door	Property<FusionDatePickerCalendarView>
 FusionDatePicker	strictMode	door	Property<bool>
 FusionDatePicker	value	door	Property<TValue?>
-FusionDatePicker	values	door	Property<IReadOnlyList<DateTime>?>
 FusionDatePicker	weekNumber	door	Property<bool>
 FusionDatePicker	weekRule	door	Property<FusionDatePickerWeekRule>
 FusionDatePicker	width	door	WriteOnly<double?>
 FusionDatePicker	width	door	WriteOnly<string?>
 FusionDatePicker	zIndex	door	Property<int>
+FusionDatePicker	addDate	skip	@private
+FusionDatePicker	attachUnloadEvent	skip	@private
+FusionDatePicker	createElement	skip	@private
+FusionDatePicker	detachUnloadEvent	skip	@private
+FusionDatePicker	getInjectedModules	skip	@private
+FusionDatePicker	getLocalData	skip	@private
+FusionDatePicker	handleUnload	skip	@private
+FusionDatePicker	isMultiSelection	skip	@private
+FusionDatePicker	isStringTemplate	skip	@private
+FusionDatePicker	notify	skip	@private
+FusionDatePicker	off	skip	@private
+FusionDatePicker	on	skip	@private
+FusionDatePicker	onPropertyChanged	skip	@private
+FusionDatePicker	render	skip	@private
+FusionDatePicker	setProperties	skip	@private
+FusionDatePicker	setTodayDate	skip	@private
+FusionDatePicker	trigger	skip	@private
+FusionDatePicker	triggerStateChange	skip	@private
+FusionDatePicker	values	skip	@private
 BlurEventArgs	model	door	LiveObject<BlurEventArgsModel>
 BlurEventArgs	name	door	Property<string>
 ChangedEventArgs	element	door	LiveObject<HTMLElement>
@@ -250,7 +266,7 @@ Popup	actionOnScroll	door	Property<FusionDatePickerActionOnScrollType>
 Popup	addEventListener	skip	parameter handler has no usable type
 Popup	allowServerDataBinding	door	Property<bool>
 Popup	appendTo	door	3 overloads
-Popup	close	door	Event<CloseEventArgs>
+Popup	close	skip	an event of a nested object: only the component's own events are listened to
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
 Popup	content	door	LiveObject<HTMLElement>
@@ -276,7 +292,7 @@ Popup	isVue	door	Property<bool>
 Popup	locale	door	Property<string>
 Popup	offsetX	door	Property<double>
 Popup	offsetY	door	Property<double>
-Popup	open	door	Event<OpenEventArgs>
+Popup	open	skip	an event of a nested object: only the component's own events are listened to
 Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
@@ -289,7 +305,7 @@ Popup	root	skip	untyped (any or Object), not observed by the probe
 Popup	serverDataBind	door	1 overload
 Popup	show	door	3 overloads
 Popup	showAnimation	door	LiveObject<AnimationModel>
-Popup	targetExitViewport	skip	its payload has no type and the probe saw none
+Popup	targetExitViewport	skip	an event of a nested object: only the component's own events are listened to
 Popup	targetType	door	Property<FusionDatePickerTargetType>
 Popup	unwireScrollEvents	door	1 overload
 Popup	viewPortElement	door	LiveObject<HTMLElement>
@@ -297,6 +313,22 @@ Popup	width	door	WriteOnly<double>
 Popup	width	door	WriteOnly<string>
 Popup	wireScrollEvents	door	1 overload
 Popup	zIndex	door	Property<int>
+Popup	attachUnloadEvent	skip	@private
+Popup	createElement	skip	@private
+Popup	detachUnloadEvent	skip	@private
+Popup	getInjectedModules	skip	@private
+Popup	getLocalData	skip	@private
+Popup	getModuleName	skip	@private
+Popup	handleUnload	skip	@private
+Popup	isStringTemplate	skip	@private
+Popup	notify	skip	@private
+Popup	off	skip	@private
+Popup	on	skip	@private
+Popup	onPropertyChanged	skip	@private
+Popup	render	skip	@private
+Popup	setProperties	skip	@private
+Popup	trigger	skip	@private
+Popup	triggerStateChange	skip	@private
 FocusEventArgsModel	allowEdit	door	Property<bool>
 FocusEventArgsModel	calendarMode	door	Property<string>
 FocusEventArgsModel	cssClass	skip	the probe saw null
@@ -332,28 +364,18 @@ FocusEventArgsModel	width	skip	the probe saw null
 FocusEventArgsModel	zIndex	door	Property<int>
 CollisionAxis	X	door	Property<FusionDatePickerCollisionType>
 CollisionAxis	Y	door	Property<FusionDatePickerCollisionType>
-AnimationModel	begin	door	Event<AnimationOptions>
+AnimationModel	begin	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	delay	door	Property<double>
 AnimationModel	duration	door	Property<double>
-AnimationModel	end	door	Event<AnimationOptions>
-AnimationModel	fail	door	Event<AnimationOptions>
+AnimationModel	end	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	fail	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	name	door	Property<FusionDatePickerEffect>
-AnimationModel	progress	door	Event<AnimationOptions>
+AnimationModel	progress	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	timingFunction	door	Property<string>
 PositionDataModel	X	door	WriteOnly<double>
 PositionDataModel	X	door	WriteOnly<string>
 PositionDataModel	Y	door	WriteOnly<double>
 PositionDataModel	Y	door	WriteOnly<string>
-AnimationOptions	begin	door	Event<AnimationOptions>
-AnimationOptions	delay	door	Property<double>
-AnimationOptions	duration	door	Property<double>
-AnimationOptions	element	door	LiveObject<HTMLElement>
-AnimationOptions	end	door	Event<AnimationOptions>
-AnimationOptions	fail	door	Event<AnimationOptions>
-AnimationOptions	name	door	Property<FusionDatePickerEffect>
-AnimationOptions	progress	door	Event<AnimationOptions>
-AnimationOptions	timeStamp	door	Property<double>
-AnimationOptions	timingFunction	door	Property<string>
 FusionDatePicker	element	door	ReadOnly<HTMLElement>
 ChangedEventArgs	element	door	ReadOnly<HTMLElement?>
 ChangedEventArgs	event	door	ReadOnly<EventObject?>
@@ -369,4 +391,3 @@ Popup	hideAnimation	door	ReadOnly<AnimationModel>
 Popup	relateTo	door	ReadOnly<HTMLElement>
 Popup	showAnimation	door	ReadOnly<AnimationModel>
 Popup	viewPortElement	door	ReadOnly<HTMLElement?>
-AnimationOptions	element	door	ReadOnly<HTMLElement?>

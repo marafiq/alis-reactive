@@ -70,9 +70,6 @@ public sealed class FusionSidebar : FusionComponent
     /// <summary>Gets or sets the Sidebar component is open or close.</summary>
     public Property<bool> IsOpen => Property<bool>();
 
-    /// <summary>Overrides the global culture and localization value for this component.</summary>
-    public Property<string> Locale => Property<string>();
-
     /// <summary>Triggers when component is opened.</summary>
     public Event<EventArgs> Open => Event<EventArgs>();
 
@@ -261,17 +258,8 @@ public sealed class FusionSidebar : FusionComponent
         /// <summary>Enable or disable the animation transitions on expanding or collapsing the Sidebar.</summary>
         public Property<bool> Animate => Property<bool>(optional: true);
 
-        /// <summary>Triggers when the state(expand/collapse) of the component is changed.</summary>
-        public Event<ChangeEventArgs> Change => Event<ChangeEventArgs>();
-
-        /// <summary>Triggers when component is closed.</summary>
-        public Event<EventArgs> Close => Event<EventArgs>();
-
         /// <summary>Specifies whether the Sidebar need to be closed or not when document area is clicked.</summary>
         public Property<bool> CloseOnDocumentClick => Property<bool>(optional: true);
-
-        /// <summary>Triggers when component gets destroyed.</summary>
-        public Event<DestroyedEventArgs> Destroyed => Event<DestroyedEventArgs>();
 
         /// <summary>Specifies the size of the Sidebar in dock state.</summary>
         public WriteOnly<double> DockSizeNumber => WriteOnly<double>(name: "dockSize", optional: true);
@@ -293,12 +281,6 @@ public sealed class FusionSidebar : FusionComponent
 
         /// <summary>Gets or sets the Sidebar component is open or close.</summary>
         public Property<bool> IsOpen => Property<bool>(optional: true);
-
-        /// <summary>Overrides the global culture and localization value for this component.</summary>
-        public Property<string> Locale => Property<string>(optional: true);
-
-        /// <summary>Triggers when component is opened.</summary>
-        public Event<EventArgs> Open => Event<EventArgs>();
 
         /// <summary>Specifies the position of the Sidebar (Left/Right) corresponding to the main content.</summary>
         public Property<FusionSidebarSidebarPosition> Position => Property<FusionSidebarSidebarPosition>(optional: true);

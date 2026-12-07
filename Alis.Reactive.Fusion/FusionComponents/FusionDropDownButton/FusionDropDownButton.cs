@@ -86,7 +86,7 @@ public sealed class FusionDropDownButton : FusionComponent
     /// <summary>Specifies the template content to be displayed.</summary>
     public WriteOnly<string> ItemTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template content to be displayed.</summary>
+    /// <summary>Specifies the template content to be displayed. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ItemTemplateArgs, string> ItemTemplateCallback => Callback<ItemTemplateArgs, string>(name: "itemTemplate");
 
     /// <summary>Specifies action items with its properties which will be rendered as DropDownButton popup.</summary>

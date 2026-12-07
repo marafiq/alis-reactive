@@ -1,4 +1,4 @@
-import { createContext, door, type ClassEntry } from "./context.ts";
+import { createContext, door, skip, type ClassEntry, type Context } from "./context.ts";
 import { summary, xml } from "./docs.ts";
 import { nameEnums } from "./enums.ts";
 import type { GenerateConfig } from "./facts.ts";
@@ -8,7 +8,7 @@ import { refusal } from "./reasons.ts";
 import { emptyRecord, type ProbeRecord } from "./record.ts";
 import { recordList } from "./records.ts";
 import { declareSeen } from "./seen.ts";
-import { membersOf, type ContractTable } from "./table.ts";
+import { membersOf, privatesOf, type ContractTable } from "./table.ts";
 
 const sections = ["fixed", "literals", "returns", "arguments"] as const;
 
@@ -16,9 +16,16 @@ function bindsValue(entry: ClassEntry, bound: ReadonlySet<string>): boolean {
   return entry.doors.some((door) => typesOf(door).some((type) => mentions(type, "TValue")) || mirrorsOf(door).some((mirror) => bound.has(mirror)));
 }
 
+function privates(context: Context, entry: ClassEntry): readonly string[] {
+  const names = privatesOf(context.table, entry.key);
+  for (const name of names) skip(context, { kind: "skip", owner: entry.name, js: name, reason: "private" });
+  return names;
+}
+
 export function generate(table: ContractTable, config: GenerateConfig, probe: ProbeRecord = emptyRecord()): SliceModel {
   const context = createContext(table, config, probe);
   for (const member of membersOf(table, context.rootId)) context.root.doors.push(...declare(context, member, context.root));
+  privates(context, context.root);
   for (let entry = context.queue.shift(); entry !== undefined; entry = context.queue.shift()) {
     if (entry.probed) {
       for (const seen of probe.members.get(entry.key) ?? []) entry.doors.push(...declareSeen(context, { ...seen, refusesNull: false }, entry));
@@ -31,6 +38,7 @@ export function generate(table: ContractTable, config: GenerateConfig, probe: Pr
       entry.doors.push(...declare(context, member, entry));
     }
     if (entry.only !== null) continue;
+    for (const name of privates(context, entry)) declared.add(name);
     for (const seen of probe.members.get(entry.module + "|" + entry.mirror) ?? []) if (!declared.has(seen.name)) entry.doors.push(...declareSeen(context, { ...seen, refusesNull: false }, entry));
   }
   const owners = [context.root, ...context.classes.values()];

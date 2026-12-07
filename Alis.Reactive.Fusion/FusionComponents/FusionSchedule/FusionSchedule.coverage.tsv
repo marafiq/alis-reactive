@@ -271,6 +271,81 @@ FusionSchedule	workDays	door	Property<IReadOnlyList<double>>
 FusionSchedule	workHours	door	LiveObject<WorkHoursModel>
 FusionSchedule	workWeekModule	door	LiveObject<WorkWeek>
 FusionSchedule	yearModule	door	LiveObject<Year>
+FusionSchedule	addSelectedClass	skip	@private
+FusionSchedule	attachUnloadEvent	skip	@private
+FusionSchedule	boundaryValidation	skip	@private
+FusionSchedule	changeDate	skip	@private
+FusionSchedule	changeView	skip	@private
+FusionSchedule	createElement	skip	@private
+FusionSchedule	detachUnloadEvent	skip	@private
+FusionSchedule	getAllDayRow	skip	@private
+FusionSchedule	getAnnouncementString	skip	@private
+FusionSchedule	getAppointmentTemplate	skip	@private
+FusionSchedule	getCalendarMode	skip	@private
+FusionSchedule	getCellHeaderTemplate	skip	@private
+FusionSchedule	getCellTemplate	skip	@private
+FusionSchedule	getContentTable	skip	@private
+FusionSchedule	getCssProperties	skip	@private
+FusionSchedule	getCurrentTime	skip	@private
+FusionSchedule	getDateFromElement	skip	@private
+FusionSchedule	getDateHeaderTemplate	skip	@private
+FusionSchedule	getDateRangeTemplate	skip	@private
+FusionSchedule	getDateTime	skip	@private
+FusionSchedule	getDayHeaderTemplate	skip	@private
+FusionSchedule	getDayNames	skip	@private
+FusionSchedule	getEditorFooterTemplate	skip	@private
+FusionSchedule	getEditorHeaderTemplate	skip	@private
+FusionSchedule	getEditorTemplate	skip	@private
+FusionSchedule	getElementHeight	skip	@private
+FusionSchedule	getElementHeightFromClass	skip	@private
+FusionSchedule	getElementWidth	skip	@private
+FusionSchedule	getEventTooltipTemplate	skip	@private
+FusionSchedule	getHeaderIndentTemplate	skip	@private
+FusionSchedule	getHeaderTooltipTemplate	skip	@private
+FusionSchedule	getIndexOfDate	skip	@private
+FusionSchedule	getInjectedModules	skip	@private
+FusionSchedule	getLocalData	skip	@private
+FusionSchedule	getMajorSlotTemplate	skip	@private
+FusionSchedule	getMinorSlotTemplate	skip	@private
+FusionSchedule	getModuleName	skip	@private
+FusionSchedule	getMonthHeaderTemplate	skip	@private
+FusionSchedule	getNavigateView	skip	@private
+FusionSchedule	getQuickInfoTemplatesContent	skip	@private
+FusionSchedule	getQuickInfoTemplatesFooter	skip	@private
+FusionSchedule	getQuickInfoTemplatesHeader	skip	@private
+FusionSchedule	getResourceHeaderTemplate	skip	@private
+FusionSchedule	getSelectedCells	skip	@private
+FusionSchedule	getStartEndTime	skip	@private
+FusionSchedule	getTableRows	skip	@private
+FusionSchedule	getTargetElement	skip	@private
+FusionSchedule	getTimeString	skip	@private
+FusionSchedule	getWeekNumberContent	skip	@private
+FusionSchedule	getWorkCellElements	skip	@private
+FusionSchedule	handleUnload	skip	@private
+FusionSchedule	isAllDayCell	skip	@private
+FusionSchedule	isMinMaxDate	skip	@private
+FusionSchedule	isResourceCollectionEmpty	skip	@private
+FusionSchedule	isSelectedDate	skip	@private
+FusionSchedule	isSpecificResourceEvents	skip	@private
+FusionSchedule	isStringTemplate	skip	@private
+FusionSchedule	notify	skip	@private
+FusionSchedule	off	skip	@private
+FusionSchedule	on	skip	@private
+FusionSchedule	onPropertyChanged	skip	@private
+FusionSchedule	removeNewEventElement	skip	@private
+FusionSchedule	removeSelectedClass	skip	@private
+FusionSchedule	render	skip	@private
+FusionSchedule	renderElements	skip	@private
+FusionSchedule	renderHeaderIndentTemplate	skip	@private
+FusionSchedule	renderTemplates	skip	@private
+FusionSchedule	requiredModules	skip	@private
+FusionSchedule	resetTemplates	skip	@private
+FusionSchedule	sanitize	skip	@private
+FusionSchedule	selectCell	skip	@private
+FusionSchedule	setProperties	skip	@private
+FusionSchedule	templateParser	skip	@private
+FusionSchedule	trigger	skip	@private
+FusionSchedule	triggerStateChange	skip	@private
 ActionEventArgs	addedRecords	door	Property<IReadOnlyList<TRow>>
 ActionEventArgs	cancel	door	Property<bool>
 ActionEventArgs	changedRecords	door	Property<IReadOnlyList<TRow>>
@@ -526,6 +601,7 @@ Crud	deleteEvent	door	2 overloads
 Crud	refreshDataManager	door	1 overload
 Crud	refreshProcessedData	door	2 overloads
 Crud	saveEvent	skip	parameter eventData has no usable type
+Crud	destroy	skip	@private
 ReturnType	aggregates	skip	untyped (any or Object), not observed by the probe
 ReturnType	cancel	door	Property<bool>
 ReturnType	count	door	Property<int>
@@ -533,6 +609,11 @@ ReturnType	result	door	Property<IReadOnlyList<TRow>>
 ReturnType	name	door	Property<string>
 ReturnType	query	door	LiveObject<ReturnTypeQuery>
 Data	dataManager	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Data	destroy	skip	@private
+Data	generateQuery	skip	@private
+Data	getData	skip	@private
+Data	getStartEndQuery	skip	@private
+Data	initDataManager	skip	@private
 DateHeaderTemplateArgs	date	skip	the probe saw date
 DateHeaderTemplateArgs	groupIndex	skip	the probe saw null
 DateHeaderTemplateArgs	type	door	Property<string>
@@ -888,6 +969,8 @@ Internationalization	getNumberFormat	door	2 overloads
 Internationalization	getNumberParser	door	2 overloads
 Internationalization	parseDate	door	2 overloads
 Internationalization	parseNumber	door	2 overloads
+Internationalization	getDatePattern	skip	@private
+Internationalization	getNumberPattern	skip	@private
 GroupModel	allowGroupEdit	door	Property<bool>
 GroupModel	byDate	door	Property<bool>
 GroupModel	byGroupID	door	Property<bool>
@@ -940,6 +1023,8 @@ KeyboardInteraction	onMouseSelection	door	1 overload
 KeyboardInteraction	pasteHandler	door	2 overloads
 KeyboardInteraction	processClipboardAction	door	1 overload
 KeyboardInteraction	selectedCells	door	LiveObjects<HTMLTableCellElement>
+KeyboardInteraction	destroy	skip	@private
+KeyboardInteraction	selectCells	skip	@private
 L10n	getConstant	door	1 overload
 L10n	setLocale	door	1 overload
 MonthAgenda	addAttributes	door	1 overload
@@ -1172,9 +1257,9 @@ PopupCloseEventArgs	event	door	LiveObject<EventObject>
 PopupCloseEventArgs	name	door	Property<string>
 PopupCloseEventArgs	target	door	LiveObject<ElementObject>
 PopupCloseEventArgs	type	door	Property<FusionSchedulePopupType>
-ScheduleModel	actionBegin	door	Event<ActionEventArgs>
-ScheduleModel	actionComplete	door	Event<ActionEventArgs>
-ScheduleModel	actionFailure	door	Event<ActionEventArgs>
+ScheduleModel	actionBegin	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	actionComplete	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	actionFailure	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	agendaDaysCount	door	Property<int>
 ScheduleModel	allowClipboard	door	Property<bool>
 ScheduleModel	allowDragAndDrop	door	Property<bool>
@@ -1186,20 +1271,20 @@ ScheduleModel	allowMultiRowSelection	door	Property<bool>
 ScheduleModel	allowOverlap	door	Property<bool>
 ScheduleModel	allowResizing	door	Property<bool>
 ScheduleModel	allowSwiping	door	Property<bool>
-ScheduleModel	beforePaste	door	Event<BeforePasteEventArgs>
-ScheduleModel	beforePrint	door	Event<BeforePrintEventArgs>
+ScheduleModel	beforePaste	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	beforePrint	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	calendarMode	door	Property<FusionScheduleCalendarType>
-ScheduleModel	cellClick	door	Event<CellClickEventArgs>
-ScheduleModel	cellDoubleClick	door	Event<CellClickEventArgs>
+ScheduleModel	cellClick	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	cellDoubleClick	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	cellHeaderTemplate	door	WriteOnly<string>
 ScheduleModel	cellHeaderTemplate	door	Callback<CellHeaderTemplateArgs, string>
 ScheduleModel	cellTemplate	door	WriteOnly<string>
 ScheduleModel	cellTemplate	door	Callback<CellTemplateArgs, string>
-ScheduleModel	created	skip	its payload has no type and the probe saw none
+ScheduleModel	created	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	cssClass	door	Property<string?>
 ScheduleModel	currentView	door	Property<FusionScheduleView>
-ScheduleModel	dataBinding	door	Event<ReturnType>
-ScheduleModel	dataBound	door	Event<ReturnType>
+ScheduleModel	dataBinding	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	dataBound	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	dateFormat	door	Property<string?>
 ScheduleModel	dateHeaderTemplate	door	WriteOnly<string>
 ScheduleModel	dateHeaderTemplate	door	Callback<DateHeaderTemplateArgs, string>
@@ -1207,10 +1292,10 @@ ScheduleModel	dateRangeTemplate	door	WriteOnly<string>
 ScheduleModel	dateRangeTemplate	door	Callback<DateRangeTemplateArgs, string>
 ScheduleModel	dayHeaderTemplate	door	WriteOnly<string>
 ScheduleModel	dayHeaderTemplate	door	Callback<DayHeaderTemplateArgs, string>
-ScheduleModel	destroyed	door	Event<DestroyedEventArgs>
-ScheduleModel	drag	door	Event<DragEventArgs>
-ScheduleModel	dragStart	door	Event<DragEventArgs>
-ScheduleModel	dragStop	door	Event<DragEventArgs>
+ScheduleModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	drag	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	dragStart	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	dragStop	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	editorFooterTemplate	door	WriteOnly<string>
 ScheduleModel	editorFooterTemplate	door	Callback<EditorFooterTemplateArgs, string>
 ScheduleModel	editorHeaderTemplate	door	WriteOnly<string>
@@ -1224,12 +1309,12 @@ ScheduleModel	enablePersistence	door	Property<bool>
 ScheduleModel	enableRecurrenceValidation	door	Property<bool>
 ScheduleModel	enableRtl	door	Property<bool>
 ScheduleModel	endHour	door	Property<string>
-ScheduleModel	eventClick	door	Event<EventClickArgs>
-ScheduleModel	eventDoubleClick	door	Event<EventClickArgs>
+ScheduleModel	eventClick	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	eventDoubleClick	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	eventDragArea	door	Property<string?>
-ScheduleModel	eventRendered	door	Event<EventRenderedArgs>
+ScheduleModel	eventRendered	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	eventSettings	door	LiveObject<EventSettingsModel>
-ScheduleModel	excelExport	door	Event<ExcelExportEventArgs>
+ScheduleModel	excelExport	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	firstDayOfWeek	door	Property<double>
 ScheduleModel	firstMonthOfYear	door	Property<double>
 ScheduleModel	group	door	LiveObject<GroupModel>
@@ -1239,31 +1324,31 @@ ScheduleModel	headerRows	door	LiveObjects<HeaderRowsModel>
 ScheduleModel	height	door	WriteOnly<double>
 ScheduleModel	height	door	WriteOnly<string>
 ScheduleModel	hideEmptyAgendaDays	door	Property<bool>
-ScheduleModel	hover	door	Event<HoverEventArgs>
+ScheduleModel	hover	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	locale	door	Property<string>
 ScheduleModel	maxDate	door	Property<DateTime>
 ScheduleModel	minDate	door	Property<DateTime>
 ScheduleModel	monthHeaderTemplate	door	WriteOnly<string>
 ScheduleModel	monthHeaderTemplate	door	Callback<MonthHeaderTemplateArgs, string>
 ScheduleModel	monthsCount	door	Property<int>
-ScheduleModel	moreEventsClick	door	Event<MoreEventsClickArgs>
-ScheduleModel	navigating	door	Event<NavigatingEventArgs>
+ScheduleModel	moreEventsClick	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	navigating	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	overscanCount	door	Property<int>
-ScheduleModel	popupClose	door	Event<PopupCloseEventArgs>
-ScheduleModel	popupOpen	door	Event<PopupOpenEventArgs>
+ScheduleModel	popupClose	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	popupOpen	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	prerenderDialogs	door	Property<bool>
 ScheduleModel	quickInfoOnSelectionEnd	door	Property<bool>
 ScheduleModel	quickInfoTemplates	door	LiveObject<QuickInfoTemplatesModel>
 ScheduleModel	readonly	door	Property<bool>
-ScheduleModel	renderCell	door	Event<RenderCellEventArgs>
-ScheduleModel	resizeStart	door	Event<ResizeEventArgs>
-ScheduleModel	resizeStop	door	Event<ResizeEventArgs>
-ScheduleModel	resizing	door	Event<ResizeEventArgs>
+ScheduleModel	renderCell	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	resizeStart	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	resizeStop	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	resizing	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	resourceHeaderTemplate	door	WriteOnly<string>
 ScheduleModel	resourceHeaderTemplate	door	Callback<ResourceHeaderTemplateArgs, string>
 ScheduleModel	resources	door	LiveObjects<ResourcesModel>
 ScheduleModel	rowAutoHeight	door	Property<bool>
-ScheduleModel	select	door	Event<SelectEventArgs>
+ScheduleModel	select	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	selectedDate	door	Property<DateTime>
 ScheduleModel	showHeaderBar	door	Property<bool>
 ScheduleModel	showQuickInfo	door	Property<bool>
@@ -1276,11 +1361,11 @@ ScheduleModel	timeScale	door	LiveObject<TimeScaleModel>
 ScheduleModel	timezone	door	Property<string?>
 ScheduleModel	timezoneDataSource	door	LiveObjects<TimezoneFields>
 ScheduleModel	toolbarItems	door	LiveObjects<ToolbarItemModel>
-ScheduleModel	tooltipOpen	door	Event<TooltipOpenEventArgs>
+ScheduleModel	tooltipOpen	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	views	door	Property<IReadOnlyList<FusionScheduleView>>
 ScheduleModel	views	door	LiveObjects<ViewsModel>
-ScheduleModel	virtualScrollStart	door	Event<ScrollEventArgs>
-ScheduleModel	virtualScrollStop	door	Event<ScrollEventArgs>
+ScheduleModel	virtualScrollStart	skip	an event of a nested object: only the component's own events are listened to
+ScheduleModel	virtualScrollStop	skip	an event of a nested object: only the component's own events are listened to
 ScheduleModel	weekRule	door	Property<FusionScheduleWeekRule>
 ScheduleModel	width	door	WriteOnly<double>
 ScheduleModel	width	door	WriteOnly<string>
@@ -1423,6 +1508,11 @@ ResourceHeaderTemplateArgs	resource	door	LiveObject<ResourceHeaderTemplateArgsRe
 ResourceHeaderTemplateArgs	resourceData	door	LiveObject<ResourceHeaderTemplateArgsResourceData>
 ScheduleTouch	destroy	door	1 overload
 ScheduleTouch	resetValues	door	1 overload
+Scroll	addEventListener	skip	@private
+Scroll	destroy	skip	@private
+Scroll	removeEventListener	skip	@private
+Scroll	setHeight	skip	@private
+Scroll	setWidth	skip	@private
 SelectEventArgs	allowMultipleRow	door	Property<bool>
 SelectEventArgs	data	door	Property<TRow>
 SelectEventArgs	data	door	Property<IReadOnlyList<TRow>>
@@ -1437,14 +1527,14 @@ RecurrenceEditor	addEventListener	skip	parameter handler has no usable type
 RecurrenceEditor	allowServerDataBinding	door	Property<bool>
 RecurrenceEditor	appendTo	door	3 overloads
 RecurrenceEditor	calendarMode	door	Property<FusionScheduleCalendarType>
-RecurrenceEditor	change	door	Event<RecurrenceEditorChangeEventArgs>
-RecurrenceEditor	created	skip	its payload has no type and the probe saw none
+RecurrenceEditor	change	skip	an event of a nested object: only the component's own events are listened to
+RecurrenceEditor	created	skip	an event of a nested object: only the component's own events are listened to
 RecurrenceEditor	cssClass	door	Property<string?>
 RecurrenceEditor	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 RecurrenceEditor	dataBind	door	1 overload
 RecurrenceEditor	dateFormat	door	Property<string?>
 RecurrenceEditor	destroy	door	1 overload
-RecurrenceEditor	destroyed	door	Event<DestroyedEventArgs>
+RecurrenceEditor	destroyed	skip	an event of a nested object: only the component's own events are listened to
 RecurrenceEditor	ej2StatePersistenceVersion	door	Property<string>
 RecurrenceEditor	element	door	LiveObject<HTMLElement>
 RecurrenceEditor	enablePersistence	door	Property<bool>
@@ -1478,6 +1568,22 @@ RecurrenceEditor	setRecurrenceRule	door	2 overloads
 RecurrenceEditor	startDate	door	Property<DateTime>
 RecurrenceEditor	updateRuleUntilDate	door	1 overload
 RecurrenceEditor	value	door	Property<string?>
+RecurrenceEditor	attachUnloadEvent	skip	@private
+RecurrenceEditor	createElement	skip	@private
+RecurrenceEditor	detachUnloadEvent	skip	@private
+RecurrenceEditor	getInjectedModules	skip	@private
+RecurrenceEditor	getLocalData	skip	@private
+RecurrenceEditor	getModuleName	skip	@private
+RecurrenceEditor	handleUnload	skip	@private
+RecurrenceEditor	isStringTemplate	skip	@private
+RecurrenceEditor	notify	skip	@private
+RecurrenceEditor	off	skip	@private
+RecurrenceEditor	on	skip	@private
+RecurrenceEditor	onPropertyChanged	skip	@private
+RecurrenceEditor	render	skip	@private
+RecurrenceEditor	setProperties	skip	@private
+RecurrenceEditor	trigger	skip	@private
+RecurrenceEditor	triggerStateChange	skip	@private
 TimeScaleModel	enable	door	Property<bool>
 TimeScaleModel	interval	door	Property<double>
 TimeScaleModel	majorSlotTemplate	door	WriteOnly<string>
@@ -1774,7 +1880,7 @@ TimelineYear	wireExpandCollapseIconEvents	door	1 overload
 TimezoneFields	Text	door	Property<string>
 TimezoneFields	Value	door	Property<string>
 ToolbarItemModel	align	door	Property<FusionScheduleItemAlign>
-ToolbarItemModel	click	door	Event<ClickEventArgs>
+ToolbarItemModel	click	skip	an event of a nested object: only the component's own events are listened to
 ToolbarItemModel	cssClass	door	Property<string>
 ToolbarItemModel	disabled	door	Property<bool>
 ToolbarItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
@@ -2187,7 +2293,7 @@ EventObject	preventDefault	door	1 overload
 EventObject	stopPropagation	door	1 overload
 EventObject	type	door	ReadOnly<string>
 ItemModel	align	door	Property<FusionScheduleItemAlign>
-ItemModel	click	door	Event<ClickEventArgs>
+ItemModel	click	skip	an event of a nested object: only the component's own events are listened to
 ItemModel	cssClass	door	Property<string>
 ItemModel	disabled	door	Property<bool>
 ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
@@ -2682,23 +2788,23 @@ Dialog	allowDragging	door	Property<bool>
 Dialog	allowServerDataBinding	door	Property<bool>
 Dialog	animationSettings	door	LiveObject<AnimationSettingsModel>
 Dialog	appendTo	door	3 overloads
-Dialog	beforeClose	door	Event<BeforeCloseEventArgs>
-Dialog	beforeOpen	door	Event<BeforeOpenEventArgs>
-Dialog	beforeSanitizeHtml	door	Event<BeforeSanitizeHtmlArgs>
+Dialog	beforeClose	skip	an event of a nested object: only the component's own events are listened to
+Dialog	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+Dialog	beforeSanitizeHtml	skip	an event of a nested object: only the component's own events are listened to
 Dialog	buttons	door	LiveObjects<ButtonPropsModel>
-Dialog	close	skip	its payload has no type and the probe saw none
+Dialog	close	skip	an event of a nested object: only the component's own events are listened to
 Dialog	closeOnEscape	door	Property<bool>
 Dialog	content	door	WriteOnly<string>
 Dialog	content as a function	skip	a template the probe never saw called
-Dialog	created	skip	its payload has no type and the probe saw none
+Dialog	created	skip	an event of a nested object: only the component's own events are listened to
 Dialog	cssClass	door	Property<string>
 Dialog	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Dialog	dataBind	door	1 overload
 Dialog	destroy	door	1 overload
-Dialog	destroyed	door	Event<EventObject>
-Dialog	drag	skip	its payload has no type and the probe saw none
-Dialog	dragStart	skip	its payload has no type and the probe saw none
-Dialog	dragStop	skip	its payload has no type and the probe saw none
+Dialog	destroyed	skip	an event of a nested object: only the component's own events are listened to
+Dialog	drag	skip	an event of a nested object: only the component's own events are listened to
+Dialog	dragStart	skip	an event of a nested object: only the component's own events are listened to
+Dialog	dragStop	skip	an event of a nested object: only the component's own events are listened to
 Dialog	ej2StatePersistenceVersion	door	Property<string>
 Dialog	element	door	LiveObject<HTMLElement>
 Dialog	enableHtmlSanitizer	door	Property<bool>
@@ -2725,17 +2831,17 @@ Dialog	isVue	door	Property<bool>
 Dialog	locale	door	Property<string>
 Dialog	minHeight	door	WriteOnly<double>
 Dialog	minHeight	door	WriteOnly<string>
-Dialog	open	skip	its payload has no type and the probe saw none
-Dialog	overlayClick	skip	its payload has no type and the probe saw none
+Dialog	open	skip	an event of a nested object: only the component's own events are listened to
+Dialog	overlayClick	skip	an event of a nested object: only the component's own events are listened to
 Dialog	portals	skip	untyped (any or Object), not observed by the probe
 Dialog	position	door	LiveObject<PositionDataModel>
 Dialog	refresh	door	1 overload
 Dialog	refreshPosition	door	1 overload
 Dialog	removeEventListener	skip	parameter handler has no usable type
 Dialog	resizeHandles	door	Property<IReadOnlyList<FusionScheduleResizeHandles>>
-Dialog	resizeStart	skip	its payload has no type and the probe saw none
-Dialog	resizeStop	skip	its payload has no type and the probe saw none
-Dialog	resizing	skip	its payload has no type and the probe saw none
+Dialog	resizeStart	skip	an event of a nested object: only the component's own events are listened to
+Dialog	resizeStop	skip	an event of a nested object: only the component's own events are listened to
+Dialog	resizing	skip	an event of a nested object: only the component's own events are listened to
 Dialog	root	skip	untyped (any or Object), not observed by the probe
 Dialog	sanitizeHelper	door	1 overload
 Dialog	serverDataBind	door	1 overload
@@ -2747,6 +2853,22 @@ Dialog	visible	door	Property<bool>
 Dialog	width	door	WriteOnly<double>
 Dialog	width	door	WriteOnly<string>
 Dialog	zIndex	door	Property<int>
+Dialog	attachUnloadEvent	skip	@private
+Dialog	createElement	skip	@private
+Dialog	detachUnloadEvent	skip	@private
+Dialog	getInjectedModules	skip	@private
+Dialog	getLocalData	skip	@private
+Dialog	getPersistData	skip	@private
+Dialog	handleUnload	skip	@private
+Dialog	isStringTemplate	skip	@private
+Dialog	notify	skip	@private
+Dialog	off	skip	@private
+Dialog	on	skip	@private
+Dialog	onPropertyChanged	skip	@private
+Dialog	render	skip	@private
+Dialog	setProperties	skip	@private
+Dialog	trigger	skip	@private
+Dialog	triggerStateChange	skip	@private
 Worksheets	[Symbol.iterator]	skip	not a C# identifier
 Worksheets	__@unscopables@7821	skip	not a C# identifier
 Worksheets	at	door	1 overload
@@ -2966,7 +3088,7 @@ Popup	actionOnScroll	door	Property<FusionScheduleActionOnScrollType>
 Popup	addEventListener	skip	parameter handler has no usable type
 Popup	allowServerDataBinding	door	Property<bool>
 Popup	appendTo	door	3 overloads
-Popup	close	skip	its payload has no type and the probe saw none
+Popup	close	skip	an event of a nested object: only the component's own events are listened to
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
 Popup	content	door	LiveObject<HTMLElement>
@@ -2992,7 +3114,7 @@ Popup	isVue	door	Property<bool>
 Popup	locale	door	Property<string>
 Popup	offsetX	door	Property<double>
 Popup	offsetY	door	Property<double>
-Popup	open	skip	its payload has no type and the probe saw none
+Popup	open	skip	an event of a nested object: only the component's own events are listened to
 Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
@@ -3005,7 +3127,7 @@ Popup	root	skip	untyped (any or Object), not observed by the probe
 Popup	serverDataBind	door	1 overload
 Popup	show	door	3 overloads
 Popup	showAnimation	door	LiveObject<AnimationModel>
-Popup	targetExitViewport	skip	its payload has no type and the probe saw none
+Popup	targetExitViewport	skip	an event of a nested object: only the component's own events are listened to
 Popup	targetType	door	Property<FusionScheduleTargetType>
 Popup	unwireScrollEvents	door	1 overload
 Popup	viewPortElement	door	LiveObject<HTMLElement>
@@ -3013,6 +3135,22 @@ Popup	width	door	WriteOnly<double>
 Popup	width	door	WriteOnly<string>
 Popup	wireScrollEvents	door	1 overload
 Popup	zIndex	door	Property<int>
+Popup	attachUnloadEvent	skip	@private
+Popup	createElement	skip	@private
+Popup	detachUnloadEvent	skip	@private
+Popup	getInjectedModules	skip	@private
+Popup	getLocalData	skip	@private
+Popup	getModuleName	skip	@private
+Popup	handleUnload	skip	@private
+Popup	isStringTemplate	skip	@private
+Popup	notify	skip	@private
+Popup	off	skip	@private
+Popup	on	skip	@private
+Popup	onPropertyChanged	skip	@private
+Popup	render	skip	@private
+Popup	setProperties	skip	@private
+Popup	trigger	skip	@private
+Popup	triggerStateChange	skip	@private
 ResourceHeaderTemplateArgsResource	allowMultiple	door	Property<bool>
 ResourceHeaderTemplateArgsResource	colorField	door	Property<string>
 ResourceHeaderTemplateArgsResource	cssClassField	door	Property<string>
@@ -3029,7 +3167,6 @@ ResourceHeaderTemplateArgsResource	title	door	Property<string>
 ResourceHeaderTemplateArgsResource	workDaysField	door	Property<string>
 ResourceHeaderTemplateArgsResourceData	Id	door	Property<double>
 ResourceHeaderTemplateArgsResourceData	Text	door	Property<string>
-RecurrenceEditorChangeEventArgs	value	door	Property<string>
 HTMLTableSectionElement	blur	door	1 overload
 HTMLTableSectionElement	className	door	Property<string>
 HTMLTableSectionElement	click	door	1 overload
@@ -3053,10 +3190,6 @@ HTMLTableSectionElement	scrollWidth	door	ReadOnly<double>
 HTMLTableSectionElement	tagName	door	ReadOnly<string>
 HTMLTableSectionElement	textContent	door	Property<string>
 HTMLTableSectionElement	title	door	Property<string>
-ClickEventArgs	cancel	door	Property<bool>
-ClickEventArgs	item	door	LiveObject<ItemModel>
-ClickEventArgs	name	door	Property<string>
-ClickEventArgs	originalEvent	door	LiveObject<EventObject>
 FieldOptionsModel	default	door	Property<string?>
 FieldOptionsModel	name	door	Property<string?>
 FieldOptionsModel	title	door	Property<string?>
@@ -3064,26 +3197,8 @@ FieldOptionsModel	validation	skip	untyped (any or Object), not observed by the p
 AnimationSettingsModel	delay	door	Property<double>
 AnimationSettingsModel	duration	door	Property<double>
 AnimationSettingsModel	effect	door	Property<FusionScheduleDialogEffect>
-BeforeCloseEventArgs	cancel	door	Property<bool>
-BeforeCloseEventArgs	closedBy	door	Property<string>
-BeforeCloseEventArgs	container	door	LiveObject<HTMLElement>
-BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
-BeforeCloseEventArgs	event	door	LiveObject<EventObject>
-BeforeCloseEventArgs	isInteracted	door	Property<bool>
-BeforeCloseEventArgs	preventFocus	door	Property<bool>
-BeforeCloseEventArgs	target	door	Property<string>
-BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
-BeforeOpenEventArgs	cancel	door	Property<bool>
-BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
-BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
-BeforeOpenEventArgs	maxHeight	door	Property<string>
-BeforeOpenEventArgs	target	door	Property<string>
-BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
-BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
-BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
-BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
 ButtonPropsModel	buttonModel	door	LiveObject<ButtonModel>
-ButtonPropsModel	click	skip	its payload has no type and the probe saw none
+ButtonPropsModel	click	skip	an event of a nested object: only the component's own events are listened to
 ButtonPropsModel	isFlat	door	Property<bool>
 ButtonPropsModel	type	door	Property<string>
 PositionDataModel	X	door	WriteOnly<double>
@@ -3104,18 +3219,16 @@ Worksheet	rows	door	LiveObject<Rows>
 Worksheet	showGridLines	door	Property<bool>
 CollisionAxis	X	door	Property<FusionScheduleCollisionType>
 CollisionAxis	Y	door	Property<FusionScheduleCollisionType>
-AnimationModel	begin	door	Event<AnimationOptions>
+AnimationModel	begin	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	delay	door	Property<double>
 AnimationModel	duration	door	Property<double>
-AnimationModel	end	door	Event<AnimationOptions>
-AnimationModel	fail	door	Event<AnimationOptions>
+AnimationModel	end	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	fail	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	name	door	Property<FusionScheduleEffect>
-AnimationModel	progress	door	Event<AnimationOptions>
+AnimationModel	progress	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	timingFunction	door	Property<string>
-SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
-SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
 ButtonModel	content	door	Property<string>
-ButtonModel	created	door	Event<EventObject>
+ButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
 ButtonModel	cssClass	door	Property<string>
 ButtonModel	disabled	door	Property<bool>
 ButtonModel	enableHtmlSanitizer	door	Property<bool>
@@ -3125,7 +3238,7 @@ ButtonModel	iconCss	door	Property<string>
 ButtonModel	iconPosition	door	Property<FusionScheduleIconPosition>
 ButtonModel	isPrimary	door	Property<bool>
 ButtonModel	isToggle	door	Property<bool>
-ButtonModel	locale	door	Property<string>
+ButtonModel	locale	skip	@private
 AutoFilters	column	door	Property<double>
 AutoFilters	lastColumn	door	Property<double>
 AutoFilters	lastRow	door	Property<double>
@@ -3157,73 +3270,12 @@ Image	row	door	Property<double>
 Image	verticalFlip	door	Property<bool>
 Image	width	door	Property<double>
 MergeCells	add	skip	a callback whose answer or argument has no single type
-Rows	add	door	Event<Row>
-AnimationOptions	begin	door	Event<AnimationOptions>
-AnimationOptions	delay	door	Property<double>
-AnimationOptions	duration	door	Property<double>
-AnimationOptions	element	door	LiveObject<HTMLElement>
-AnimationOptions	end	door	Event<AnimationOptions>
-AnimationOptions	fail	door	Event<AnimationOptions>
-AnimationOptions	name	door	Property<FusionScheduleEffect>
-AnimationOptions	progress	door	Event<AnimationOptions>
-AnimationOptions	timeStamp	door	Property<double>
-AnimationOptions	timingFunction	door	Property<string>
-SanitizeRemoveAttrs	attribute	door	Property<string>
-SanitizeRemoveAttrs	selector	door	Property<string>
+Rows	add	skip	an event of a nested object: only the component's own events are listened to
 MergeCell	height	door	Property<double>
 MergeCell	ref	door	Property<string>
 MergeCell	width	door	Property<double>
 MergeCell	x	door	Property<double>
 MergeCell	y	door	Property<double>
-Row	cells	door	LiveObject<Cells>
-Row	grouping	door	LiveObject<Grouping>
-Row	height	door	Property<double>
-Row	index	door	Property<int>
-Row	spans	door	Property<string>
-Cells	add	door	Event<Cell>
-Grouping	isCollapsed	door	Property<bool>
-Grouping	isHidden	door	Property<bool>
-Grouping	outlineLevel	door	Property<double>
-Cell	cellStyle	door	LiveObject<CellStyle>
-Cell	colSpan	door	Property<double>
-Cell	formula	door	Property<string>
-Cell	index	door	Property<int>
-Cell	refName	door	Property<string>
-Cell	rowSpan	door	Property<double>
-Cell	saveType	door	Property<string>
-Cell	sharedStringIndex	door	Property<int>
-Cell	styleIndex	door	Property<int>
-Cell	type	door	Property<string>
-Cell	value	door	WriteOnly<bool>
-Cell	value	door	WriteOnly<double>
-Cell	value	door	WriteOnly<string>
-CellStyle	backColor	door	Property<string>
-CellStyle	bold	door	Property<bool>
-CellStyle	borders	door	LiveObject<Borders>
-CellStyle	fontColor	door	Property<string>
-CellStyle	fontName	door	Property<string>
-CellStyle	fontSize	door	Property<double>
-CellStyle	hAlign	door	Property<FusionScheduleHAlignType>
-CellStyle	indent	door	Property<double>
-CellStyle	index	door	Property<int>
-CellStyle	isGlobalStyle	door	Property<bool>
-CellStyle	italic	door	Property<bool>
-CellStyle	name	door	Property<string>
-CellStyle	numFmtId	door	Property<double>
-CellStyle	numberFormat	door	Property<string>
-CellStyle	rotation	door	Property<double>
-CellStyle	strikeThrough	door	Property<bool>
-CellStyle	type	door	Property<string>
-CellStyle	underline	door	Property<bool>
-CellStyle	vAlign	door	Property<FusionScheduleVAlignType>
-CellStyle	wrapText	door	Property<bool>
-Borders	all	door	LiveObject<Border>
-Borders	bottom	door	LiveObject<Border>
-Borders	left	door	LiveObject<Border>
-Borders	right	door	LiveObject<Border>
-Borders	top	door	LiveObject<Border>
-Border	color	door	Property<string>
-Border	lineStyle	door	Property<FusionScheduleLineStyle>
 FusionSchedule	activeEventData	door	ReadOnly<EventClickArgs>
 FusionSchedule	element	door	ReadOnly<HTMLElement>
 ActionEventArgs	event	door	ReadOnly<EventObject?>
@@ -3279,12 +3331,3 @@ Popup	hideAnimation	door	ReadOnly<AnimationModel>
 Popup	relateTo	door	ReadOnly<HTMLElement>
 Popup	showAnimation	door	ReadOnly<AnimationModel>
 Popup	viewPortElement	door	ReadOnly<HTMLElement?>
-ClickEventArgs	originalEvent	door	ReadOnly<EventObject>
-BeforeCloseEventArgs	container	door	ReadOnly<HTMLElement>
-BeforeCloseEventArgs	element	door	ReadOnly<ElementObject>
-BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
-BeforeCloseEventArgs	target	door	ReadOnly<HTMLElement?>
-BeforeOpenEventArgs	container	door	ReadOnly<HTMLElement>
-BeforeOpenEventArgs	element	door	ReadOnly<ElementObject>
-BeforeOpenEventArgs	target	door	ReadOnly<HTMLElement?>
-AnimationOptions	element	door	ReadOnly<HTMLElement?>

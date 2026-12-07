@@ -45,6 +45,20 @@ FusionToolbar	scrollStep	door	Property<double?>
 FusionToolbar	serverDataBind	skip	EJ2 base plumbing
 FusionToolbar	width	door	WriteOnly<double>
 FusionToolbar	width	door	WriteOnly<string>
+FusionToolbar	attachUnloadEvent	skip	@private
+FusionToolbar	createElement	skip	@private
+FusionToolbar	detachUnloadEvent	skip	@private
+FusionToolbar	getInjectedModules	skip	@private
+FusionToolbar	getLocalData	skip	@private
+FusionToolbar	handleUnload	skip	@private
+FusionToolbar	isStringTemplate	skip	@private
+FusionToolbar	notify	skip	@private
+FusionToolbar	off	skip	@private
+FusionToolbar	on	skip	@private
+FusionToolbar	onPropertyChanged	skip	@private
+FusionToolbar	setProperties	skip	@private
+FusionToolbar	trigger	skip	@private
+FusionToolbar	triggerStateChange	skip	@private
 BeforeCreateArgs	enableCollision	door	Property<bool>
 BeforeCreateArgs	name	door	Property<string>
 BeforeCreateArgs	scrollStep	door	ReadOnly<double?>
@@ -112,7 +126,7 @@ ElementObject	scrollWidth	door	ReadOnly<double>
 ElementObject	tagName	door	ReadOnly<string>
 ElementObject	textContent	door	Property<string>
 ItemModel	align	door	Property<FusionToolbarItemAlign>
-ItemModel	click	door	Event<ClickEventArgs>
+ItemModel	click	skip	an event of a nested object: only the component's own events are listened to
 ItemModel	cssClass	door	Property<string>
 ItemModel	disabled	door	Property<bool>
 ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>

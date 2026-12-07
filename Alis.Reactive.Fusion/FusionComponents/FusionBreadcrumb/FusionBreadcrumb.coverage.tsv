@@ -29,7 +29,6 @@ ItemTemplateArgs	propName	door	Argument
 ItemTemplateArgs	data	door	Argument
 FusionBreadcrumb	itemTemplate	door	Callback<ItemTemplateArgs, string>
 FusionBreadcrumb	items	door	LiveObjects<BreadcrumbItemModel>
-FusionBreadcrumb	locale	door	Property<string>
 FusionBreadcrumb	maxItems	door	Property<double>
 FusionBreadcrumb	overflowMode	door	Property<FusionBreadcrumbBreadcrumbOverflowMode>
 FusionBreadcrumb	portals	skip	EJ2 base plumbing
@@ -42,6 +41,21 @@ SeparatorTemplateArgs	data	door	Argument
 FusionBreadcrumb	separatorTemplate	door	Callback<SeparatorTemplateArgs, string>
 FusionBreadcrumb	serverDataBind	skip	EJ2 base plumbing
 FusionBreadcrumb	url	door	Property<string>
+FusionBreadcrumb	attachUnloadEvent	skip	@private
+FusionBreadcrumb	createElement	skip	@private
+FusionBreadcrumb	detachUnloadEvent	skip	@private
+FusionBreadcrumb	getInjectedModules	skip	@private
+FusionBreadcrumb	getLocalData	skip	@private
+FusionBreadcrumb	handleUnload	skip	@private
+FusionBreadcrumb	isStringTemplate	skip	@private
+FusionBreadcrumb	locale	skip	@private
+FusionBreadcrumb	notify	skip	@private
+FusionBreadcrumb	off	skip	@private
+FusionBreadcrumb	on	skip	@private
+FusionBreadcrumb	onPropertyChanged	skip	@private
+FusionBreadcrumb	setProperties	skip	@private
+FusionBreadcrumb	trigger	skip	@private
+FusionBreadcrumb	triggerStateChange	skip	@private
 BreadcrumbBeforeItemRenderEventArgs	cancel	door	Property<bool>
 BreadcrumbBeforeItemRenderEventArgs	element	door	LiveObject<HTMLElement>
 BreadcrumbBeforeItemRenderEventArgs	item	door	LiveObject<BreadcrumbItemModel>

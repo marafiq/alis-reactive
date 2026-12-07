@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using Alis.Reactive.RenderingAndDelivery;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Alis.Reactive.Native.NativeComponents;
 
@@ -15,6 +17,9 @@ public static partial class NativeCheckListHtml
         if (list.SendsJoinedText) holder.InnerHtml.AppendHtml(InputOf(list.JoinedAttributes));
         return field.Render<NativeCheckList>(holder);
     }
+
+    private static partial object? HeldValue<TModel, TValue>(InputField<TModel, TValue> field)
+        => field.Html.ViewContext.HttpContext.RequestServices.GetRequiredService<ModelExpressionProvider>().CreateModelExpression(field.Html.ViewData, field.Member).Model;
 
     private static TagBuilder OptionOf(ListBox box, CheckListMarkup list)
     {

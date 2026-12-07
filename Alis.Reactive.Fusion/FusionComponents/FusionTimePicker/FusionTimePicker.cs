@@ -772,26 +772,14 @@ public static class FusionTimePicker
     [Mirrors("@syncfusion/ej2-base", "AnimationModel")]
     public sealed class AnimationModel : JsObject
     {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
         /// <summary>Specify the delay to start animation.</summary>
         public Property<double> Delay => Property<double>(optional: true);
 
         /// <summary>Specify the duration to animate.</summary>
         public Property<double> Duration => Property<double>(optional: true);
 
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
         /// <summary>Specify the type of animation.</summary>
         public Property<FusionTimePickerEffect> Name => Property<FusionTimePickerEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
 
         /// <summary>Specify the animation timing function.</summary>
         public Property<string> TimingFunction => Property<string>(optional: true);
@@ -818,44 +806,6 @@ public static class FusionTimePicker
     [Mirrors("@syncfusion/ej2-calendars", "TimePicker.FocusEventArgs.model.htmlAttributes")]
     public sealed class FocusEventArgsModelHtmlAttributes : JsObject
     {
-    }
-
-    /// <summary>Animation event argument for progress event handler.</summary>
-    [Mirrors("@syncfusion/ej2-base", "AnimationOptions")]
-    public sealed class AnimationOptions : JsObject
-    {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
-        /// <summary>Specify the delay to start animation.</summary>
-        public Property<double> Delay => Property<double>(optional: true);
-
-        /// <summary>Specify the duration to animate.</summary>
-        public Property<double> Duration => Property<double>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
-        /// <summary>Specify the type of animation.</summary>
-        public Property<FusionTimePickerEffect> Name => Property<FusionTimePickerEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
-
-        /// <summary>Get current time-stamp in progress EventHandler.</summary>
-        public Property<double> TimeStamp => Property<double>(optional: true);
-
-        /// <summary>Specify the animation timing function.</summary>
-        public Property<string> TimingFunction => Property<string>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
     }
 }
 

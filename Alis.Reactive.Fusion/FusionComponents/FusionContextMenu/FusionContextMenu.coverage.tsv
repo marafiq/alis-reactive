@@ -53,6 +53,22 @@ FusionContextMenu	setItem	door	3 overloads
 FusionContextMenu	showItemOnClick	door	Property<bool>
 FusionContextMenu	showItems	door	2 overloads
 FusionContextMenu	target	door	Property<string>
+FusionContextMenu	attachUnloadEvent	skip	@private
+FusionContextMenu	createElement	skip	@private
+FusionContextMenu	detachUnloadEvent	skip	@private
+FusionContextMenu	fields	skip	@private
+FusionContextMenu	getInjectedModules	skip	@private
+FusionContextMenu	getLocalData	skip	@private
+FusionContextMenu	handleUnload	skip	@private
+FusionContextMenu	isStringTemplate	skip	@private
+FusionContextMenu	notify	skip	@private
+FusionContextMenu	off	skip	@private
+FusionContextMenu	on	skip	@private
+FusionContextMenu	onPropertyChanged	skip	@private
+FusionContextMenu	setProperties	skip	@private
+FusionContextMenu	template	skip	@private
+FusionContextMenu	trigger	skip	@private
+FusionContextMenu	triggerStateChange	skip	@private
 MenuAnimationSettingsModel	duration	door	Property<double>
 MenuAnimationSettingsModel	easing	door	Property<string>
 MenuAnimationSettingsModel	effect	door	Property<FusionContextMenuMenuEffect>

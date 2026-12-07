@@ -56,6 +56,21 @@ TemplateArgs	propName	door	Argument
 TemplateArgs	data	door	Argument
 FusionMenu	template	door	Callback<TemplateArgs, string>
 FusionMenu	title	door	Property<string>
+FusionMenu	attachUnloadEvent	skip	@private
+FusionMenu	createElement	skip	@private
+FusionMenu	detachUnloadEvent	skip	@private
+FusionMenu	filter	skip	@private
+FusionMenu	getInjectedModules	skip	@private
+FusionMenu	getLocalData	skip	@private
+FusionMenu	handleUnload	skip	@private
+FusionMenu	isStringTemplate	skip	@private
+FusionMenu	notify	skip	@private
+FusionMenu	off	skip	@private
+FusionMenu	on	skip	@private
+FusionMenu	onPropertyChanged	skip	@private
+FusionMenu	setProperties	skip	@private
+FusionMenu	trigger	skip	@private
+FusionMenu	triggerStateChange	skip	@private
 MenuAnimationSettingsModel	duration	door	Property<double>
 MenuAnimationSettingsModel	easing	door	Property<string>
 MenuAnimationSettingsModel	effect	door	Property<FusionMenuMenuEffect>

@@ -92,7 +92,7 @@ public sealed class FusionAccordion : FusionComponent
     /// <summary>Specifies the header title template option for accordion items.</summary>
     public WriteOnly<string> HeaderTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the header title template option for accordion items.</summary>
+    /// <summary>Specifies the header title template option for accordion items. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<HeaderTemplateArgs, string> HeaderTemplateCallback => Callback<HeaderTemplateArgs, string>(name: "headerTemplate");
 
     /// <summary>Specifies the height of the Accordion in pixels/number/percentage.</summary>
@@ -113,7 +113,7 @@ public sealed class FusionAccordion : FusionComponent
     /// <summary>Specifies the template option for accordion items.</summary>
     public WriteOnly<string> ItemTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template option for accordion items.</summary>
+    /// <summary>Specifies the template option for accordion items. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ItemTemplateArgs, string> ItemTemplateCallback => Callback<ItemTemplateArgs, string>(name: "itemTemplate");
 
     /// <summary>An array of item that is used to specify Accordion items.</summary>

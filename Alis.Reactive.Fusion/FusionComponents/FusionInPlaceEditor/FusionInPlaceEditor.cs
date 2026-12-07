@@ -160,7 +160,7 @@ public sealed class FusionInPlaceEditor<TValue> : FusionComponent, IInputCompone
     /// <summary>Specifies the HTML element ID as a string that can be added as a editable field.</summary>
     public WriteOnly<string> Template => WriteOnly<string>();
 
-    /// <summary>Specifies the HTML element ID as a string that can be added as a editable field.</summary>
+    /// <summary>Specifies the HTML element ID as a string that can be added as a editable field. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionInPlaceEditor.TemplateArgs, string> TemplateCallback => Callback<FusionInPlaceEditor.TemplateArgs, string>(name: "template");
 
     /// <summary>Specifies the option to be set on initial rendering.</summary>
@@ -324,9 +324,6 @@ public static class FusionInPlaceEditor
         /// <summary>Defines the text content of the Button element.</summary>
         public Property<string> Content => Property<string>(optional: true);
 
-        /// <summary>Triggers once the component rendering is completed.</summary>
-        public Event<EventObject> Created => Event<EventObject>();
-
         /// <summary>Defines class/multiple classes separated by a space in the Button element.</summary>
         public Property<string> CssClass => Property<string>(optional: true);
 
@@ -353,9 +350,6 @@ public static class FusionInPlaceEditor
 
         /// <summary>Makes the Button toggle, when set to true.</summary>
         public Property<bool> IsToggle => Property<bool>(optional: true);
-
-        /// <summary>Overrides the global culture and localization value for this component.</summary>
-        public Property<string> Locale => Property<string>(optional: true);
     }
 
     /// <summary>The MouseEvent interface represents events that occur due to the user interacting with a pointing device (such as a mouse).</summary>
@@ -597,26 +591,8 @@ public static class FusionInPlaceEditor
     [Mirrors("@syncfusion/ej2-popups", "TooltipModel")]
     public sealed class TooltipModel : JsObject
     {
-        /// <summary>We can trigger afterClose event when the Tooltip Component gets closed.</summary>
-        public Event<TooltipEventArgs> AfterClose => Event<TooltipEventArgs>();
-
-        /// <summary>We can trigger afterOpen event after the Tooltip Component gets opened.</summary>
-        public Event<TooltipEventArgs> AfterOpen => Event<TooltipEventArgs>();
-
         /// <summary>We can set the same or different animation option to Tooltip while it is in open or close state.</summary>
         public AnimationModel Animation => LiveObject<AnimationModel>(optional: true);
-
-        /// <summary>We can trigger beforeClose event before the Tooltip hides from the screen.</summary>
-        public Event<TooltipEventArgs> BeforeClose => Event<TooltipEventArgs>();
-
-        /// <summary>We can trigger beforeCollision event for every collision fit calculation.</summary>
-        public Event<TooltipEventArgs> BeforeCollision => Event<TooltipEventArgs>();
-
-        /// <summary>We can trigger beforeOpen event before the Tooltip is displayed over the target element.</summary>
-        public Event<TooltipEventArgs> BeforeOpen => Event<TooltipEventArgs>();
-
-        /// <summary>We can trigger beforeRender event before the Tooltip and its contents are added to the DOM.</summary>
-        public Event<TooltipEventArgs> BeforeRender => Event<TooltipEventArgs>();
 
         /// <summary>It is used to close the Tooltip after a specified delay in milliseconds.</summary>
         public Property<double> CloseDelay => Property<double>(optional: true);
@@ -632,9 +608,6 @@ public static class FusionInPlaceEditor
 
         /// <summary>It is used to customize the Tooltip which accepts custom CSS class names that defines specific user-defined styles and themes to be applied on the Tooltip element.</summary>
         public Property<string?> CssClass => Property<string?>(optional: true);
-
-        /// <summary>We can trigger destroyed event when the Tooltip component is destroyed.</summary>
-        public Event<DestroyedEventArgs> Destroyed => Event<DestroyedEventArgs>();
 
         /// <summary>It enables or disables the parsing of HTML string content into HTML DOM elements for Tooltip.</summary>
         public Property<bool> EnableHtmlParse => Property<bool>(optional: true);
@@ -723,35 +696,6 @@ public static class FusionInPlaceEditor
         public Property<string> Selector => Property<string>(optional: true);
     }
 
-    /// <summary>Interface for Tooltip event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "TooltipEventArgs")]
-    public sealed class TooltipEventArgs : JsObject
-    {
-        /// <summary>It illustrates whether the current action needs to be prevented or not.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>It is used to denote the Collided Tooltip position.</summary>
-        public Property<string> CollidedPosition => Property<string>(optional: true);
-
-        /// <summary>It is used to denote the Tooltip element.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>();
-
-        /// <summary>It is used to specify the current event object.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
-
-        /// <summary>If the event is triggered by interaction, it returns true.</summary>
-        public Property<bool> IsInteracted => Property<bool>(optional: true);
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>It is used to denote the current target element where the Tooltip is to be displayed.</summary>
-        public HTMLElement Target => LiveObject<HTMLElement>();
-
-        /// <summary>It is used to denote the type of the triggered event.</summary>
-        public Property<string> Type => Property<string>();
-    }
-
     /// <summary>Interface for a class Animation.</summary>
     [Mirrors("@syncfusion/ej2-popups", "AnimationModel")]
     public sealed class AnimationModel : JsObject
@@ -761,17 +705,6 @@ public static class FusionInPlaceEditor
 
         /// <summary>Animation settings to be applied on the Tooltip, while it is being shown over the target.</summary>
         public TooltipAnimationSettings Open => LiveObject<TooltipAnimationSettings>(optional: true);
-    }
-
-    /// <summary>What EJ2 passes or holds as InPlaceEditor.destroyed.</summary>
-    [Mirrors("@syncfusion/ej2-inplace-editor", "InPlaceEditor.destroyed")]
-    public sealed class DestroyedEventArgs : JsObject
-    {
-        /// <summary>Gets cancel, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Name => Property<string>();
     }
 
     /// <summary>Animation options that are common for both open and close actions of the Tooltip.</summary>

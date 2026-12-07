@@ -55,6 +55,22 @@ FusionDropDownButton	serverDataBind	skip	EJ2 base plumbing
 FusionDropDownButton	target	door	Property<string>
 FusionDropDownButton	target	door	LiveObject<ElementObject>
 FusionDropDownButton	toggle	door	1 overload
+FusionDropDownButton	attachUnloadEvent	skip	@private
+FusionDropDownButton	createElement	skip	@private
+FusionDropDownButton	detachUnloadEvent	skip	@private
+FusionDropDownButton	getInjectedModules	skip	@private
+FusionDropDownButton	getLocalData	skip	@private
+FusionDropDownButton	getModuleName	skip	@private
+FusionDropDownButton	handleUnload	skip	@private
+FusionDropDownButton	isStringTemplate	skip	@private
+FusionDropDownButton	notify	skip	@private
+FusionDropDownButton	off	skip	@private
+FusionDropDownButton	on	skip	@private
+FusionDropDownButton	onPropertyChanged	skip	@private
+FusionDropDownButton	render	skip	@private
+FusionDropDownButton	setProperties	skip	@private
+FusionDropDownButton	trigger	skip	@private
+FusionDropDownButton	triggerStateChange	skip	@private
 DropDownMenuAnimationSettingsModel	duration	door	Property<double>
 DropDownMenuAnimationSettingsModel	easing	door	Property<string>
 DropDownMenuAnimationSettingsModel	effect	door	Property<FusionDropDownButtonDropDownAnimationEffect>

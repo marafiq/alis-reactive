@@ -36,6 +36,21 @@ FusionRadioButton	removeEventListener	skip	EJ2 base plumbing
 FusionRadioButton	root	skip	EJ2 base plumbing
 FusionRadioButton	serverDataBind	skip	EJ2 base plumbing
 FusionRadioButton	value	door	Property<string>
+FusionRadioButton	attachUnloadEvent	skip	@private
+FusionRadioButton	createElement	skip	@private
+FusionRadioButton	detachUnloadEvent	skip	@private
+FusionRadioButton	getInjectedModules	skip	@private
+FusionRadioButton	getLocalData	skip	@private
+FusionRadioButton	getPersistData	skip	@private
+FusionRadioButton	handleUnload	skip	@private
+FusionRadioButton	isStringTemplate	skip	@private
+FusionRadioButton	notify	skip	@private
+FusionRadioButton	off	skip	@private
+FusionRadioButton	on	skip	@private
+FusionRadioButton	onPropertyChanged	skip	@private
+FusionRadioButton	setProperties	skip	@private
+FusionRadioButton	trigger	skip	@private
+FusionRadioButton	triggerStateChange	skip	@private
 ChangeArgs	event	door	LiveObject<EventObject>
 ChangeArgs	name	door	Property<string>
 ChangeArgs	value	door	Property<string>

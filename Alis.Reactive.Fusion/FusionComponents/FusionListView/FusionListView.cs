@@ -123,13 +123,13 @@ public sealed class FusionListView : FusionComponent
     /// <summary>The ListView has an option to custom design the group header title with the help of groupTemplate property.</summary>
     public WriteOnly<string> GroupTemplate => WriteOnly<string>();
 
-    /// <summary>The ListView has an option to custom design the group header title with the help of groupTemplate property.</summary>
+    /// <summary>The ListView has an option to custom design the group header title with the help of groupTemplate property. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<GroupTemplateArgs, string> GroupTemplateCallback => Callback<GroupTemplateArgs, string>(name: "groupTemplate");
 
     /// <summary>The ListView has an option to custom design the ListView header title with the help of headerTemplate property.</summary>
     public WriteOnly<string> HeaderTemplate => WriteOnly<string>();
 
-    /// <summary>The ListView has an option to custom design the ListView header title with the help of headerTemplate property.</summary>
+    /// <summary>The ListView has an option to custom design the ListView header title with the help of headerTemplate property. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<HeaderTemplateArgs, string> HeaderTemplateCallback => Callback<HeaderTemplateArgs, string>(name: "headerTemplate");
 
     /// <summary>The headerTitle is used to set the title of the ListView component.</summary>
@@ -231,7 +231,7 @@ public sealed class FusionListView : FusionComponent
     /// <summary>The ListView component supports to customize the content of each list items with the help of template property.</summary>
     public WriteOnly<string> Template => WriteOnly<string>();
 
-    /// <summary>The ListView component supports to customize the content of each list items with the help of template property.</summary>
+    /// <summary>The ListView component supports to customize the content of each list items with the help of template property. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<TemplateArgs, string> TemplateCallback => Callback<TemplateArgs, string>(name: "template");
 
     /// <summary>Uncheck all the checked items in ListView.</summary>
@@ -1556,7 +1556,7 @@ public sealed class FusionListView : FusionComponent
         /// <summary>Specifies the group header template.</summary>
         public WriteOnly<string> GroupTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>Specifies the group header template.</summary>
+        /// <summary>Specifies the group header template. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<GroupTemplateArgs, string> GroupTemplateCallback => Callback<GroupTemplateArgs, string>(name: "groupTemplate", optional: true);
 
         /// <summary>Specifies the groupTemplate ID.</summary>
@@ -1565,7 +1565,7 @@ public sealed class FusionListView : FusionComponent
         /// <summary>Specifies the ListView header template.</summary>
         public WriteOnly<string> HeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>Specifies the ListView header template.</summary>
+        /// <summary>Specifies the ListView header template. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<HeaderTemplateArgs, string> HeaderTemplateCallback => Callback<HeaderTemplateArgs, string>(name: "headerTemplate", optional: true);
 
         /// <summary>Force template compiler to compile as string template.</summary>
@@ -1598,7 +1598,7 @@ public sealed class FusionListView : FusionComponent
         /// <summary>Specifies the item template.</summary>
         public WriteOnly<string> Template => WriteOnly<string>(optional: true);
 
-        /// <summary>Specifies the item template.</summary>
+        /// <summary>Specifies the item template. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<TemplateArgs, string> TemplateCallback => Callback<TemplateArgs, string>(name: "template", optional: true);
 
         /// <summary>Specifies the template ID.</summary>

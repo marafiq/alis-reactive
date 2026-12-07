@@ -109,6 +109,22 @@ FusionDropDownList	valueTemplate	door	Callback<ValueTemplateArgs, string>
 FusionDropDownList	width	door	WriteOnly<double>
 FusionDropDownList	width	door	WriteOnly<string>
 FusionDropDownList	zIndex	door	Property<int>
+FusionDropDownList	attachUnloadEvent	skip	@private
+FusionDropDownList	createElement	skip	@private
+FusionDropDownList	detachUnloadEvent	skip	@private
+FusionDropDownList	getInjectedModules	skip	@private
+FusionDropDownList	getLocalData	skip	@private
+FusionDropDownList	getModuleName	skip	@private
+FusionDropDownList	handleUnload	skip	@private
+FusionDropDownList	isStringTemplate	skip	@private
+FusionDropDownList	notify	skip	@private
+FusionDropDownList	off	skip	@private
+FusionDropDownList	on	skip	@private
+FusionDropDownList	onPropertyChanged	skip	@private
+FusionDropDownList	render	skip	@private
+FusionDropDownList	setProperties	skip	@private
+FusionDropDownList	trigger	skip	@private
+FusionDropDownList	triggerStateChange	skip	@private
 ActionBeginEventArgs	cancel	door	Property<bool>
 ActionBeginEventArgs	data	door	Property<IReadOnlyList<TRow>>
 ActionBeginEventArgs	name	door	Property<string>
@@ -321,19 +337,19 @@ SelectEventArgs	isInteracted	door	Property<bool>
 SelectEventArgs	item	door	LiveObject<HTMLLIElement>
 SelectEventArgs	itemData	door	Property<TRow>
 SelectEventArgs	name	door	Property<string>
-AnimationModel	begin	door	Event<AnimationOptions>
+AnimationModel	begin	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	delay	door	Property<double>
 AnimationModel	duration	door	Property<double>
-AnimationModel	end	door	Event<AnimationOptions>
-AnimationModel	fail	door	Event<AnimationOptions>
+AnimationModel	end	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	fail	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	name	door	Property<FusionDropDownListEffect>
-AnimationModel	progress	door	Event<AnimationOptions>
+AnimationModel	progress	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	timingFunction	door	Property<string>
 Popup	actionOnScroll	door	Property<FusionDropDownListActionOnScrollType>
 Popup	addEventListener	skip	parameter handler has no usable type
 Popup	allowServerDataBinding	door	Property<bool>
 Popup	appendTo	door	3 overloads
-Popup	close	skip	its payload has no type and the probe saw none
+Popup	close	skip	an event of a nested object: only the component's own events are listened to
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
 Popup	content	door	LiveObject<HTMLElement>
@@ -359,7 +375,7 @@ Popup	isVue	door	Property<bool>
 Popup	locale	door	Property<string>
 Popup	offsetX	door	Property<double>
 Popup	offsetY	door	Property<double>
-Popup	open	skip	its payload has no type and the probe saw none
+Popup	open	skip	an event of a nested object: only the component's own events are listened to
 Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
@@ -372,7 +388,7 @@ Popup	root	skip	untyped (any or Object), not observed by the probe
 Popup	serverDataBind	door	1 overload
 Popup	show	door	3 overloads
 Popup	showAnimation	door	LiveObject<AnimationModel>
-Popup	targetExitViewport	skip	its payload has no type and the probe saw none
+Popup	targetExitViewport	skip	an event of a nested object: only the component's own events are listened to
 Popup	targetType	door	Property<FusionDropDownListTargetType>
 Popup	unwireScrollEvents	door	1 overload
 Popup	viewPortElement	door	LiveObject<HTMLElement>
@@ -380,6 +396,22 @@ Popup	width	door	WriteOnly<double>
 Popup	width	door	WriteOnly<string>
 Popup	wireScrollEvents	door	1 overload
 Popup	zIndex	door	Property<int>
+Popup	attachUnloadEvent	skip	@private
+Popup	createElement	skip	@private
+Popup	detachUnloadEvent	skip	@private
+Popup	getInjectedModules	skip	@private
+Popup	getLocalData	skip	@private
+Popup	getModuleName	skip	@private
+Popup	handleUnload	skip	@private
+Popup	isStringTemplate	skip	@private
+Popup	notify	skip	@private
+Popup	off	skip	@private
+Popup	on	skip	@private
+Popup	onPropertyChanged	skip	@private
+Popup	render	skip	@private
+Popup	setProperties	skip	@private
+Popup	trigger	skip	@private
+Popup	triggerStateChange	skip	@private
 Predicate	[index]	skip	not a C# identifier
 Predicate	and	door	28 overloads
 Predicate	andnot	door	28 overloads
@@ -411,16 +443,6 @@ FocusEvent	isTrusted	door	ReadOnly<bool>
 FocusEvent	preventDefault	door	1 overload
 FocusEvent	stopPropagation	door	1 overload
 FocusEvent	type	door	ReadOnly<string>
-AnimationOptions	begin	door	Event<AnimationOptions>
-AnimationOptions	delay	door	Property<double>
-AnimationOptions	duration	door	Property<double>
-AnimationOptions	element	door	LiveObject<HTMLElement>
-AnimationOptions	end	door	Event<AnimationOptions>
-AnimationOptions	fail	door	Event<AnimationOptions>
-AnimationOptions	name	door	Property<FusionDropDownListEffect>
-AnimationOptions	progress	door	Event<AnimationOptions>
-AnimationOptions	timeStamp	door	Property<double>
-AnimationOptions	timingFunction	door	Property<string>
 CollisionAxis	X	door	Property<FusionDropDownListCollisionType>
 CollisionAxis	Y	door	Property<FusionDropDownListCollisionType>
 PositionDataModel	X	door	WriteOnly<double>
@@ -444,4 +466,3 @@ Popup	hideAnimation	door	ReadOnly<AnimationModel>
 Popup	relateTo	door	ReadOnly<HTMLElement>
 Popup	showAnimation	door	ReadOnly<AnimationModel>
 Popup	viewPortElement	door	ReadOnly<HTMLElement?>
-AnimationOptions	element	door	ReadOnly<HTMLElement?>

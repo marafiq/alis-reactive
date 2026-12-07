@@ -20,6 +20,9 @@ public static partial class NativeCheckListHtml
         return field.Render<NativeCheckList>(new HtmlString(holder.ToString(TagRenderMode.Normal)));
     }
 
+    private static partial object? HeldValue<TModel, TValue>(InputField<TModel, TValue> field)
+        => ModelMetadata.FromLambdaExpression(field.Member, field.Html.ViewData).Model;
+
     private static TagBuilder OptionOf(ListBox box, CheckListMarkup list)
     {
         var option = new TagBuilder("div");

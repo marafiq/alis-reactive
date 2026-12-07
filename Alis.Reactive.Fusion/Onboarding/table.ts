@@ -63,6 +63,7 @@ export interface ContractTable {
   readonly namespaces: ReadonlyMap<string, string>;
   readonly bases: ReadonlyMap<string, readonly string[]>;
   readonly members: ReadonlyMap<string, readonly TableMember[]>;
+  readonly privates: ReadonlyMap<string, readonly string[]>;
   readonly holds: ReadonlyMap<string, readonly TableHold[]>;
   readonly signatures: ReadonlyMap<string, readonly TableSignature[]>;
   readonly parameters: ReadonlyMap<string, readonly ParameterRow[]>;
@@ -108,6 +109,7 @@ export function parseTable(text: string): ContractTable {
   const namespaces = new Map<string, string>();
   const bases = new Map<string, string[]>();
   const members = new Map<string, TableMember[]>();
+  const privates = new Map<string, string[]>();
   const holds = new Map<string, TableHold[]>();
   const signatures = new Map<string, TableSignature[]>();
   const parameters = new Map<string, ParameterRow[]>();
@@ -132,6 +134,9 @@ export function parseTable(text: string): ContractTable {
       }
       case "member":
         pushed(members, c2, { id: c1, owner: c2, name: c3, kind: c4, optional: c5 === "true", readsNull: c6 === "true", writesNull: c7 === "true", callable: c8 === "true" });
+        break;
+      case "private":
+        pushed(privates, c2, c3);
         break;
       case "holds":
         pushed(holds, c3 + "|" + c4, { kind: c6, ref: c7, text: c8 });
@@ -160,7 +165,7 @@ export function parseTable(text: string): ContractTable {
     }
   }
   const ordered = new Map([...bases].map(([id, list]) => [id, list.filter((base) => base.length > 0)]));
-  return { types, names, namespaces, bases: ordered, members, holds, signatures, parameters, parameterNames, documented, enums, promised, defaultNull };
+  return { types, names, namespaces, bases: ordered, members, privates, holds, signatures, parameters, parameterNames, documented, enums, promised, defaultNull };
 }
 
 export function typeId(table: ContractTable, module: string, name: string): string {
@@ -186,17 +191,22 @@ export function chainTypes(table: ContractTable, chained: string): readonly stri
   );
 }
 
-function membersFrom(table: ContractTable, id: string, seen: Set<string>): readonly TableMember[] {
+interface Walked {
+  readonly name: string;
+  readonly member: TableMember | null;
+}
+
+function walked(table: ContractTable, id: string, seen: Set<string>): readonly Walked[] {
   if (seen.has(id)) return [];
   seen.add(id);
-  const own = table.members.get(id) ?? [];
-  const names = new Set(own.map((member) => member.name));
+  const own: readonly Walked[] = [...(table.members.get(id) ?? []).map((member) => ({ name: member.name, member })), ...(table.privates.get(id) ?? []).map((name) => ({ name, member: null }))];
+  const names = new Set(own.map((entry) => entry.name));
   const all = [...own];
   for (const base of table.bases.get(id) ?? []) {
-    for (const member of membersFrom(table, base, seen)) {
-      if (!names.has(member.name)) {
-        names.add(member.name);
-        all.push(member);
+    for (const entry of walked(table, base, seen)) {
+      if (!names.has(entry.name)) {
+        names.add(entry.name);
+        all.push(entry);
       }
     }
   }
@@ -204,7 +214,15 @@ function membersFrom(table: ContractTable, id: string, seen: Set<string>): reado
 }
 
 export function membersOf(table: ContractTable, id: string): readonly TableMember[] {
-  return membersFrom(table, id, new Set()).toSorted((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0));
+  return walked(table, id, new Set())
+    .flatMap((entry) => (entry.member === null ? [] : [entry.member]))
+    .toSorted((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0));
+}
+
+export function privatesOf(table: ContractTable, id: string): readonly string[] {
+  return walked(table, id, new Set())
+    .flatMap((entry) => (entry.member === null ? [entry.name] : []))
+    .toSorted((left, right) => (left < right ? -1 : left > right ? 1 : 0));
 }
 
 export function parametersOf(table: ContractTable, signatureId: string): readonly TableParameter[] {

@@ -55,6 +55,21 @@ FusionSplitButton	serverDataBind	skip	EJ2 base plumbing
 FusionSplitButton	target	door	Property<string>
 FusionSplitButton	target	door	LiveObject<ElementObject>
 FusionSplitButton	toggle	door	1 overload
+FusionSplitButton	attachUnloadEvent	skip	@private
+FusionSplitButton	createElement	skip	@private
+FusionSplitButton	detachUnloadEvent	skip	@private
+FusionSplitButton	getInjectedModules	skip	@private
+FusionSplitButton	getLocalData	skip	@private
+FusionSplitButton	getModuleName	skip	@private
+FusionSplitButton	handleUnload	skip	@private
+FusionSplitButton	isStringTemplate	skip	@private
+FusionSplitButton	notify	skip	@private
+FusionSplitButton	off	skip	@private
+FusionSplitButton	on	skip	@private
+FusionSplitButton	render	skip	@private
+FusionSplitButton	setProperties	skip	@private
+FusionSplitButton	trigger	skip	@private
+FusionSplitButton	triggerStateChange	skip	@private
 DropDownMenuAnimationSettingsModel	duration	door	Property<double>
 DropDownMenuAnimationSettingsModel	easing	door	Property<string>
 DropDownMenuAnimationSettingsModel	effect	door	Property<FusionSplitButtonDropDownAnimationEffect>
@@ -126,15 +141,15 @@ ItemModel	separator	door	Property<bool>
 ItemModel	text	door	Property<string>
 ItemModel	url	door	Property<string>
 SplitButtonModel	animationSettings	door	LiveObject<DropDownMenuAnimationSettingsModel>
-SplitButtonModel	beforeClose	door	Event<BeforeOpenCloseMenuEventArgs>
-SplitButtonModel	beforeItemRender	door	Event<MenuEventArgs>
-SplitButtonModel	beforeOpen	door	Event<BeforeOpenCloseMenuEventArgs>
-SplitButtonModel	click	door	Event<ClickEventArgs>
-SplitButtonModel	close	door	Event<OpenCloseMenuEventArgs>
+SplitButtonModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
+SplitButtonModel	beforeItemRender	skip	an event of a nested object: only the component's own events are listened to
+SplitButtonModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+SplitButtonModel	click	skip	an event of a nested object: only the component's own events are listened to
+SplitButtonModel	close	skip	an event of a nested object: only the component's own events are listened to
 SplitButtonModel	closeActionEvents	door	Property<string>
 SplitButtonModel	content	door	Property<string>
 SplitButtonModel	createPopupOnClick	door	Property<bool>
-SplitButtonModel	created	door	Event<EventObject>
+SplitButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
 SplitButtonModel	cssClass	door	Property<string>
 SplitButtonModel	disabled	door	Property<bool>
 SplitButtonModel	enableHtmlSanitizer	door	Property<bool>
@@ -146,10 +161,10 @@ SplitButtonModel	itemTemplate	door	WriteOnly<string>
 SplitButtonModel	itemTemplate as a function	skip	a template the probe never saw called
 SplitButtonModel	items	door	LiveObjects<ItemModel>
 SplitButtonModel	locale	door	Property<string>
-SplitButtonModel	open	door	Event<OpenCloseMenuEventArgs>
+SplitButtonModel	open	skip	an event of a nested object: only the component's own events are listened to
 SplitButtonModel	popupWidth	door	WriteOnly<double>
 SplitButtonModel	popupWidth	door	WriteOnly<string>
-SplitButtonModel	select	door	Event<MenuEventArgs>
+SplitButtonModel	select	skip	an event of a nested object: only the component's own events are listened to
 SplitButtonModel	target	door	Property<string>
 SplitButtonModel	target	door	LiveObject<ElementObject>
 ElementObject	className	door	Property<string>

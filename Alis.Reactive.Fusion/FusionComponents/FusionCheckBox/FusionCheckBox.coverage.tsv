@@ -36,6 +36,21 @@ FusionCheckBox	removeEventListener	skip	EJ2 base plumbing
 FusionCheckBox	root	skip	EJ2 base plumbing
 FusionCheckBox	serverDataBind	skip	EJ2 base plumbing
 FusionCheckBox	value	door	Property<string>
+FusionCheckBox	attachUnloadEvent	skip	@private
+FusionCheckBox	createElement	skip	@private
+FusionCheckBox	detachUnloadEvent	skip	@private
+FusionCheckBox	getInjectedModules	skip	@private
+FusionCheckBox	getLocalData	skip	@private
+FusionCheckBox	getPersistData	skip	@private
+FusionCheckBox	handleUnload	skip	@private
+FusionCheckBox	isStringTemplate	skip	@private
+FusionCheckBox	notify	skip	@private
+FusionCheckBox	off	skip	@private
+FusionCheckBox	on	skip	@private
+FusionCheckBox	onPropertyChanged	skip	@private
+FusionCheckBox	setProperties	skip	@private
+FusionCheckBox	trigger	skip	@private
+FusionCheckBox	triggerStateChange	skip	@private
 ChangeEventArgs	checked	door	Property<bool>
 ChangeEventArgs	event	door	LiveObject<EventObject>
 ChangeEventArgs	name	door	Property<string>

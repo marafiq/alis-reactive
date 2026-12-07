@@ -17,4 +17,6 @@ public static partial class RefusalPages
     public const string LedTeamsByName = Area + "fusion-components/led-teams/by-name";
     public const string LedUnitsByLead = Area + "fusion-components/led-units/by-lead";
     public const string LedUnitsByWard = Area + "fusion-components/led-units/by-ward";
+    public const string CareBandsByWeeklyFee = Area + "fusion-components/care-bands/by-weekly-fee";
+    public const string CareBandsByNumber = Area + "fusion-components/care-bands/by-number";
 }

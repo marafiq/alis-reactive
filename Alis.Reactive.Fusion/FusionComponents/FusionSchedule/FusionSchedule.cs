@@ -102,13 +102,13 @@ public sealed class FusionSchedule : FusionComponent
     /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month date cells.</summary>
     public WriteOnly<string> CellHeaderTemplate => WriteOnly<string>();
 
-    /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month date cells.</summary>
+    /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month date cells. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<CellHeaderTemplateArgs, string> CellHeaderTemplateCallback => Callback<CellHeaderTemplateArgs, string>(name: "cellHeaderTemplate");
 
     /// <summary>The template option which is used to render the customized work cells on the Schedule.</summary>
     public WriteOnly<string> CellTemplate => WriteOnly<string>();
 
-    /// <summary>The template option which is used to render the customized work cells on the Schedule.</summary>
+    /// <summary>The template option which is used to render the customized work cells on the Schedule. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<CellTemplateArgs, string> CellTemplateCallback => Callback<CellTemplateArgs, string>(name: "cellTemplate");
 
     /// <summary>Current View could be change based on the provided parameters.</summary>
@@ -168,19 +168,19 @@ public sealed class FusionSchedule : FusionComponent
     /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the date header cells.</summary>
     public WriteOnly<string> DateHeaderTemplate => WriteOnly<string>();
 
-    /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the date header cells.</summary>
+    /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the date header cells. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<DateHeaderTemplateArgs, string> DateHeaderTemplateCallback => Callback<DateHeaderTemplateArgs, string>(name: "dateHeaderTemplate");
 
     /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the header date range.</summary>
     public WriteOnly<string> DateRangeTemplate => WriteOnly<string>();
 
-    /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the header date range.</summary>
+    /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the header date range. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<DateRangeTemplateArgs, string> DateRangeTemplateCallback => Callback<DateRangeTemplateArgs, string>(name: "dateRangeTemplate");
 
     /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the day header cells.</summary>
     public WriteOnly<string> DayHeaderTemplate => WriteOnly<string>();
 
-    /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the day header cells.</summary>
+    /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the day header cells. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<DayHeaderTemplateArgs, string> DayHeaderTemplateCallback => Callback<DayHeaderTemplateArgs, string>(name: "dayHeaderTemplate");
 
     /// <summary>Mirrors EJ2's dayModule.</summary>
@@ -219,19 +219,19 @@ public sealed class FusionSchedule : FusionComponent
     /// <summary>The template option to render the customized footer of the editor window.</summary>
     public WriteOnly<string> EditorFooterTemplate => WriteOnly<string>();
 
-    /// <summary>The template option to render the customized footer of the editor window.</summary>
+    /// <summary>The template option to render the customized footer of the editor window. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<EditorFooterTemplateArgs, string> EditorFooterTemplateCallback => Callback<EditorFooterTemplateArgs, string>(name: "editorFooterTemplate");
 
     /// <summary>The template option to render the customized header of the editor window.</summary>
     public WriteOnly<string> EditorHeaderTemplate => WriteOnly<string>();
 
-    /// <summary>The template option to render the customized header of the editor window.</summary>
+    /// <summary>The template option to render the customized header of the editor window. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<EditorHeaderTemplateArgs, string> EditorHeaderTemplateCallback => Callback<EditorHeaderTemplateArgs, string>(name: "editorHeaderTemplate");
 
     /// <summary>The template option to render the customized editor window.</summary>
     public WriteOnly<string> EditorTemplate => WriteOnly<string>();
 
-    /// <summary>The template option to render the customized editor window.</summary>
+    /// <summary>The template option to render the customized editor window. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<EditorTemplateArgs, string> EditorTemplateCallback => Callback<EditorTemplateArgs, string>(name: "editorTemplate");
 
     /// <summary>Mirrors EJ2's editorTitles.</summary>
@@ -417,7 +417,7 @@ public sealed class FusionSchedule : FusionComponent
     /// <summary>Template option to customize the header indent bar.</summary>
     public WriteOnly<string> HeaderIndentTemplate => WriteOnly<string>();
 
-    /// <summary>Template option to customize the header indent bar.</summary>
+    /// <summary>Template option to customize the header indent bar. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<HeaderIndentTemplateArgs, string> HeaderIndentTemplateCallback => Callback<HeaderIndentTemplateArgs, string>(name: "headerIndentTemplate");
 
     /// <summary>Mirrors EJ2's headerModule.</summary>
@@ -495,7 +495,7 @@ public sealed class FusionSchedule : FusionComponent
     /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month header cells.</summary>
     public WriteOnly<string> MonthHeaderTemplate => WriteOnly<string>();
 
-    /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month header cells.</summary>
+    /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month header cells. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<MonthHeaderTemplateArgs, string> MonthHeaderTemplateCallback => Callback<MonthHeaderTemplateArgs, string>(name: "monthHeaderTemplate");
 
     /// <summary>Mirrors EJ2's monthModule.</summary>
@@ -633,7 +633,7 @@ public sealed class FusionSchedule : FusionComponent
     /// <summary>Template option to customize the resource header bar.</summary>
     public WriteOnly<string> ResourceHeaderTemplate => WriteOnly<string>();
 
-    /// <summary>Template option to customize the resource header bar.</summary>
+    /// <summary>Template option to customize the resource header bar. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ResourceHeaderTemplateArgs, string> ResourceHeaderTemplateCallback => Callback<ResourceHeaderTemplateArgs, string>(name: "resourceHeaderTemplate");
 
     /// <summary>Allows defining the collection of resources to be displayed on the Schedule.</summary>
@@ -1098,7 +1098,7 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month date cells.</summary>
         public WriteOnly<string> CellHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month date cells.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month date cells. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<CellHeaderTemplateArgs, string> CellHeaderTemplateCallback => Callback<CellHeaderTemplateArgs, string>(name: "cellHeaderTemplate", optional: true);
 
         /// <summary>Mirrors EJ2's cellHeaderTemplateName.</summary>
@@ -1107,7 +1107,7 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>The template option which is used to render the customized work cells on the Schedule.</summary>
         public WriteOnly<string> CellTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>The template option which is used to render the customized work cells on the Schedule.</summary>
+        /// <summary>The template option which is used to render the customized work cells on the Schedule. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<CellTemplateArgs, string> CellTemplateCallback => Callback<CellTemplateArgs, string>(name: "cellTemplate", optional: true);
 
         /// <summary>Mirrors EJ2's cellTemplateName.</summary>
@@ -1119,7 +1119,7 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the date header cells.</summary>
         public WriteOnly<string> DateHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the date header cells.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the date header cells. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<DateHeaderTemplateArgs, string> DateHeaderTemplateCallback => Callback<DateHeaderTemplateArgs, string>(name: "dateHeaderTemplate", optional: true);
 
         /// <summary>Mirrors EJ2's dateHeaderTemplateName.</summary>
@@ -1128,7 +1128,7 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the header date range.</summary>
         public WriteOnly<string> DateRangeTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the header date range.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the header date range. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<DateRangeTemplateArgs, string> DateRangeTemplateCallback => Callback<DateRangeTemplateArgs, string>(name: "dateRangeTemplate", optional: true);
 
         /// <summary>Mirrors EJ2's dateRangeTemplateName.</summary>
@@ -1137,7 +1137,7 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the Year view day cell header.</summary>
         public WriteOnly<string> DayHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the Year view day cell header.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the Year view day cell header. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<DayHeaderTemplateArgs, string> DayHeaderTemplateCallback => Callback<DayHeaderTemplateArgs, string>(name: "dayHeaderTemplate", optional: true);
 
         /// <summary>Mirrors EJ2's dayHeaderTemplateName.</summary>
@@ -1173,7 +1173,7 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>The template option which is used to render the customized header indent cell on the schedule.</summary>
         public WriteOnly<string> HeaderIndentTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>The template option which is used to render the customized header indent cell on the schedule.</summary>
+        /// <summary>The template option which is used to render the customized header indent cell on the schedule. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<HeaderIndentTemplateArgs, string> HeaderIndentTemplateCallback => Callback<HeaderIndentTemplateArgs, string>(name: "headerIndentTemplate", optional: true);
 
         /// <summary>Mirrors EJ2's headerIndentTemplateName.</summary>
@@ -1194,7 +1194,7 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the Year view day cell header.</summary>
         public WriteOnly<string> MonthHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the Year view day cell header.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the Year view day cell header. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<MonthHeaderTemplateArgs, string> MonthHeaderTemplateCallback => Callback<MonthHeaderTemplateArgs, string>(name: "monthHeaderTemplate", optional: true);
 
         /// <summary>Mirrors EJ2's monthHeaderTemplateName.</summary>
@@ -1221,7 +1221,7 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>The template option which is used to render the customized header cells on the schedule.</summary>
         public WriteOnly<string> ResourceHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>The template option which is used to render the customized header cells on the schedule.</summary>
+        /// <summary>The template option which is used to render the customized header cells on the schedule. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<ResourceHeaderTemplateArgs, string> ResourceHeaderTemplateCallback => Callback<ResourceHeaderTemplateArgs, string>(name: "resourceHeaderTemplate", optional: true);
 
         /// <summary>Mirrors EJ2's resourceHeaderTemplateName.</summary>
@@ -3960,15 +3960,6 @@ public sealed class FusionSchedule : FusionComponent
     [Mirrors("@syncfusion/ej2-schedule", "ScheduleModel")]
     public sealed class ScheduleModel : JsObject
     {
-        /// <summary>Triggers on beginning of every scheduler action.</summary>
-        public Event<ActionEventArgs> ActionBegin => Event<ActionEventArgs>();
-
-        /// <summary>Triggers on successful completion of the scheduler actions.</summary>
-        public Event<ActionEventArgs> ActionComplete => Event<ActionEventArgs>();
-
-        /// <summary>Triggers when a scheduler action gets failed or interrupted and an error information will be returned.</summary>
-        public Event<ActionEventArgs> ActionFailure => Event<ActionEventArgs>();
-
         /// <summary>Sets the number of days to be displayed by default in Agenda View and in case of virtual scrolling, the number of days will be fetched on each scroll-end based on this count.</summary>
         public Property<int> AgendaDaysCount => Property<int>(optional: true);
 
@@ -4002,31 +3993,19 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Defines whether to enable date navigations via swipe in touch devices or not.</summary>
         public Property<bool> AllowSwiping => Property<bool>(optional: true);
 
-        /// <summary>Triggers once when pasting an event on the scheduler.</summary>
-        public Event<BeforePasteEventArgs> BeforePaste => Event<BeforePasteEventArgs>();
-
-        /// <summary>Triggers when the print event is called.</summary>
-        public Event<BeforePrintEventArgs> BeforePrint => Event<BeforePrintEventArgs>();
-
         /// <summary>It allows the Scheduler to display in other calendar modes.</summary>
         public Property<FusionScheduleCalendarType> CalendarMode => Property<FusionScheduleCalendarType>(optional: true);
-
-        /// <summary>Triggers when the scheduler cells are single clicked or on single tap on the same cells in mobile devices.</summary>
-        public Event<CellClickEventArgs> CellClick => Event<CellClickEventArgs>();
-
-        /// <summary>Triggers when the scheduler cells are double clicked.</summary>
-        public Event<CellClickEventArgs> CellDoubleClick => Event<CellClickEventArgs>();
 
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month date cells.</summary>
         public WriteOnly<string> CellHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month date cells.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month date cells. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<CellHeaderTemplateArgs, string> CellHeaderTemplateCallback => Callback<CellHeaderTemplateArgs, string>(name: "cellHeaderTemplate", optional: true);
 
         /// <summary>The template option which is used to render the customized work cells on the Schedule.</summary>
         public WriteOnly<string> CellTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>The template option which is used to render the customized work cells on the Schedule.</summary>
+        /// <summary>The template option which is used to render the customized work cells on the Schedule. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<CellTemplateArgs, string> CellTemplateCallback => Callback<CellTemplateArgs, string>(name: "cellTemplate", optional: true);
 
         /// <summary>It is used to customize the Schedule which accepts custom CSS class names that defines specific user-defined styles and themes to be applied on the Schedule element.</summary>
@@ -4035,61 +4014,43 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>To set the active view on scheduler, the currentView property can be used and it usually accepts either of the following available view options.</summary>
         public Property<FusionScheduleView> CurrentView => Property<FusionScheduleView>(optional: true);
 
-        /// <summary>Triggers before the data binds to the scheduler.</summary>
-        public Event<ReturnType> DataBinding => Event<ReturnType>();
-
-        /// <summary>Triggers once the event data is bound to the scheduler.</summary>
-        public Event<ReturnType> DataBound => Event<ReturnType>();
-
         /// <summary>By default, Schedule follows the date-format as per the default culture assigned to it.</summary>
         public Property<string?> DateFormat => Property<string?>(optional: true);
 
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the date header cells.</summary>
         public WriteOnly<string> DateHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the date header cells.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the date header cells. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<DateHeaderTemplateArgs, string> DateHeaderTemplateCallback => Callback<DateHeaderTemplateArgs, string>(name: "dateHeaderTemplate", optional: true);
 
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the header date range.</summary>
         public WriteOnly<string> DateRangeTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the header date range.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the header date range. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<DateRangeTemplateArgs, string> DateRangeTemplateCallback => Callback<DateRangeTemplateArgs, string>(name: "dateRangeTemplate", optional: true);
 
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the day header cells.</summary>
         public WriteOnly<string> DayHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the day header cells.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the day header cells. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<DayHeaderTemplateArgs, string> DayHeaderTemplateCallback => Callback<DayHeaderTemplateArgs, string>(name: "dayHeaderTemplate", optional: true);
-
-        /// <summary>Triggers when the scheduler component is destroyed.</summary>
-        public Event<DestroyedEventArgs> Destroyed => Event<DestroyedEventArgs>();
-
-        /// <summary>Triggers when an appointment is being in a dragged state.</summary>
-        public Event<DragEventArgs> Drag => Event<DragEventArgs>();
-
-        /// <summary>Triggers when an appointment is started to drag.</summary>
-        public Event<DragEventArgs> DragStart => Event<DragEventArgs>();
-
-        /// <summary>Triggers when the dragging of appointment is stopped.</summary>
-        public Event<DragEventArgs> DragStop => Event<DragEventArgs>();
 
         /// <summary>The template option to render the customized footer of the editor window.</summary>
         public WriteOnly<string> EditorFooterTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>The template option to render the customized footer of the editor window.</summary>
+        /// <summary>The template option to render the customized footer of the editor window. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<EditorFooterTemplateArgs, string> EditorFooterTemplateCallback => Callback<EditorFooterTemplateArgs, string>(name: "editorFooterTemplate", optional: true);
 
         /// <summary>The template option to render the customized header of the editor window.</summary>
         public WriteOnly<string> EditorHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>The template option to render the customized header of the editor window.</summary>
+        /// <summary>The template option to render the customized header of the editor window. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<EditorHeaderTemplateArgs, string> EditorHeaderTemplateCallback => Callback<EditorHeaderTemplateArgs, string>(name: "editorHeaderTemplate", optional: true);
 
         /// <summary>The template option to render the customized editor window.</summary>
         public WriteOnly<string> EditorTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>The template option to render the customized editor window.</summary>
+        /// <summary>The template option to render the customized editor window. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<EditorTemplateArgs, string> EditorTemplateCallback => Callback<EditorTemplateArgs, string>(name: "editorTemplate", optional: true);
 
         /// <summary>When set to true, the header view navigations are listed under the popup and if we enable resource grouping, the compact view will be enabled.</summary>
@@ -4113,23 +4074,11 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>It is used to specify the end hour, at which the Schedule ends.</summary>
         public Property<string> EndHour => Property<string>(optional: true);
 
-        /// <summary>Triggers when the events are single clicked or on single tapping the events on the mobile devices.</summary>
-        public Event<EventClickArgs> EventClick => Event<EventClickArgs>();
-
-        /// <summary>Triggers when the events are double clicked or on double tapping the events on the desktop devices.</summary>
-        public Event<EventClickArgs> EventDoubleClick => Event<EventClickArgs>();
-
         /// <summary>It enables the external drag and drop support for appointments on scheduler, to be able to move them out of the scheduler layout.</summary>
         public Property<string?> EventDragArea => Property<string?>(optional: true);
 
-        /// <summary>Triggers before each of the event getting rendered on the scheduler user interface.</summary>
-        public Event<EventRenderedArgs> EventRendered => Event<EventRenderedArgs>();
-
         /// <summary>Complete set of settings related to Schedule events to bind it to local or remote dataSource, map applicable database fields and other validation to be carried out on the available fields.</summary>
         public EventSettingsModel EventSettings => LiveObject<EventSettingsModel>(optional: true, nullable: true);
-
-        /// <summary>Triggers before the Excel export process begins.</summary>
-        public Event<ExcelExportEventArgs> ExcelExport => Event<ExcelExportEventArgs>();
 
         /// <summary>This option allows the user to set the first day of a week on Schedule.</summary>
         public Property<double> FirstDayOfWeek => Property<double>(optional: true);
@@ -4143,7 +4092,7 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Template option to customize the header indent bar.</summary>
         public WriteOnly<string> HeaderIndentTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>Template option to customize the header indent bar.</summary>
+        /// <summary>Template option to customize the header indent bar. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<HeaderIndentTemplateArgs, string> HeaderIndentTemplateCallback => Callback<HeaderIndentTemplateArgs, string>(name: "headerIndentTemplate", optional: true);
 
         /// <summary>Allows defining the collection of custom header rows to display the year, month, week, date and hour label as an individual row on the timeline view of the scheduler.</summary>
@@ -4158,9 +4107,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>The days which does not has even a single event to display will be hidden from the UI of Agenda View by default.</summary>
         public Property<bool> HideEmptyAgendaDays => Property<bool>(optional: true);
 
-        /// <summary>Triggers when the scheduler elements are hovered.</summary>
-        public Event<HoverEventArgs> Hover => Event<HoverEventArgs>();
-
         /// <summary>Overrides the global culture and localization value for this component.</summary>
         public Property<string> Locale => Property<string>(optional: true);
 
@@ -4173,26 +4119,14 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month header cells.</summary>
         public WriteOnly<string> MonthHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month header cells.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month header cells. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<MonthHeaderTemplateArgs, string> MonthHeaderTemplateCallback => Callback<MonthHeaderTemplateArgs, string>(name: "monthHeaderTemplate", optional: true);
 
         /// <summary>This option allows the user to set the number of months count to be displayed on the Schedule.</summary>
         public Property<int> MonthsCount => Property<int>(optional: true);
 
-        /// <summary>Triggers when the more events indicator are clicked.</summary>
-        public Event<MoreEventsClickArgs> MoreEventsClick => Event<MoreEventsClickArgs>();
-
-        /// <summary>Triggers before the date or view navigation takes place on scheduler.</summary>
-        public Event<NavigatingEventArgs> Navigating => Event<NavigatingEventArgs>();
-
         /// <summary>Specifies the number of additional rows or columns to render outside the visible area during virtual scrolling.</summary>
         public Property<int> OverscanCount => Property<int>(optional: true);
-
-        /// <summary>Triggers before any of the scheduler popups close on the page.</summary>
-        public Event<PopupCloseEventArgs> PopupClose => Event<PopupCloseEventArgs>();
-
-        /// <summary>Triggers before any of the scheduler popups opens on the page.</summary>
-        public Event<PopupOpenEventArgs> PopupOpen => Event<PopupOpenEventArgs>();
 
         /// <summary>Indicates whether the editor window and quick dialog popups are created and rendered in the DOM by default.</summary>
         public Property<bool> PrerenderDialogs => Property<bool>(optional: true);
@@ -4206,22 +4140,10 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>When set to true, makes the Schedule to render in a read only mode.</summary>
         public Property<bool> Readonly => Property<bool>(optional: true);
 
-        /// <summary>Triggers before each element of the schedule rendering on the page.</summary>
-        public Event<RenderCellEventArgs> RenderCell => Event<RenderCellEventArgs>();
-
-        /// <summary>Triggers when an appointment is started to resize.</summary>
-        public Event<ResizeEventArgs> ResizeStart => Event<ResizeEventArgs>();
-
-        /// <summary>Triggers when the resizing of appointment is stopped.</summary>
-        public Event<ResizeEventArgs> ResizeStop => Event<ResizeEventArgs>();
-
-        /// <summary>Triggers when an appointment is being in a resizing action.</summary>
-        public Event<ResizeEventArgs> Resizing => Event<ResizeEventArgs>();
-
         /// <summary>Template option to customize the resource header bar.</summary>
         public WriteOnly<string> ResourceHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>Template option to customize the resource header bar.</summary>
+        /// <summary>Template option to customize the resource header bar. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<ResourceHeaderTemplateArgs, string> ResourceHeaderTemplateCallback => Callback<ResourceHeaderTemplateArgs, string>(name: "resourceHeaderTemplate", optional: true);
 
         /// <summary>Allows defining the collection of resources to be displayed on the Schedule.</summary>
@@ -4229,9 +4151,6 @@ public sealed class FusionSchedule : FusionComponent
 
         /// <summary>when set to true, allows the height of the work-cells to adjust automatically based on the number of appointments present in those time ranges.</summary>
         public Property<bool> RowAutoHeight => Property<bool>(optional: true);
-
-        /// <summary>Triggers when multiple cells or events are selected on the Scheduler.</summary>
-        public Event<SelectEventArgs> Select => Event<SelectEventArgs>();
 
         /// <summary>To mark the active (current) date on the Schedule, selectedDate property can be defined.</summary>
         public Property<DateTime> SelectedDate => Property<DateTime>(optional: true);
@@ -4269,20 +4188,11 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>To render the custom toolbar items, the toolbarItems property can be used.</summary>
         public LiveObjects<ToolbarItemModel> ToolbarItems => LiveObjects<ToolbarItemModel>(optional: true);
 
-        /// <summary>Triggers before the tooltip is rendered.</summary>
-        public Event<TooltipOpenEventArgs> TooltipOpen => Event<TooltipOpenEventArgs>();
-
         /// <summary>This property holds the views collection and its configurations.</summary>
         public Property<IReadOnlyList<FusionScheduleView>> Views => Property<IReadOnlyList<FusionScheduleView>>(optional: true);
 
         /// <summary>This property holds the views collection and its configurations.</summary>
         public LiveObjects<ViewsModel> ViewsObjects => LiveObjects<ViewsModel>(name: "views", optional: true);
-
-        /// <summary>Triggers when the scroll action is started.</summary>
-        public Event<ScrollEventArgs> VirtualScrollStart => Event<ScrollEventArgs>();
-
-        /// <summary>Triggers when the scroll action is stopped.</summary>
-        public Event<ScrollEventArgs> VirtualScrollStop => Event<ScrollEventArgs>();
 
         /// <summary>It allows the Scheduler to display week numbers based on following available week options.</summary>
         public Property<FusionScheduleWeekRule> WeekRule => Property<FusionScheduleWeekRule>(optional: true);
@@ -4862,9 +4772,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Sets the specific calendar type to be applied on recurrence editor.</summary>
         public Property<FusionScheduleCalendarType> CalendarMode => Property<FusionScheduleCalendarType>();
 
-        /// <summary>Triggers for value changes on every sub-controls rendered within the recurrence editor.</summary>
-        public Event<RecurrenceEditorChangeEventArgs> Change => Event<RecurrenceEditorChangeEventArgs>();
-
         /// <summary>Allows styling with custom class names.</summary>
         public Property<string?> CssClass => Property<string?>();
 
@@ -4876,9 +4783,6 @@ public sealed class FusionSchedule : FusionComponent
 
         /// <summary>Destroys the widget.</summary>
         public void Destroy() => Method();
-
-        /// <summary>Triggers when the component is destroyed.</summary>
-        public Event<DestroyedEventArgs> Destroyed => Event<DestroyedEventArgs>();
 
         /// <summary>Mirrors EJ2's ej2StatePersistenceVersion.</summary>
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
@@ -6014,9 +5918,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Specifies the location for aligning Toolbar items on the Toolbar.</summary>
         public Property<FusionScheduleItemAlign> Align => Property<FusionScheduleItemAlign>(optional: true);
 
-        /// <summary>Event triggers when click the toolbar item.</summary>
-        public Event<ClickEventArgs> Click => Event<ClickEventArgs>();
-
         /// <summary>Defines single/multiple classes (separated by space) to be used for customization of commands.</summary>
         public Property<string> CssClass => Property<string>(optional: true);
 
@@ -6202,13 +6103,13 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month date cells.</summary>
         public WriteOnly<string> CellHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month date cells.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the month date cells. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<CellHeaderTemplateArgs, string> CellHeaderTemplateCallback => Callback<CellHeaderTemplateArgs, string>(name: "cellHeaderTemplate", optional: true);
 
         /// <summary>The template option which is used to render the customized work cells on the Schedule.</summary>
         public WriteOnly<string> CellTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>The template option which is used to render the customized work cells on the Schedule.</summary>
+        /// <summary>The template option which is used to render the customized work cells on the Schedule. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<CellTemplateArgs, string> CellTemplateCallback => Callback<CellTemplateArgs, string>(name: "cellTemplate", optional: true);
 
         /// <summary>By default, Schedule follows the date-format as per the default culture assigned to it.</summary>
@@ -6217,19 +6118,19 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the date header cells.</summary>
         public WriteOnly<string> DateHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the date header cells.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the date header cells. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<DateHeaderTemplateArgs, string> DateHeaderTemplateCallback => Callback<DateHeaderTemplateArgs, string>(name: "dateHeaderTemplate", optional: true);
 
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the header date range.</summary>
         public WriteOnly<string> DateRangeTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the header date range.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the header date range. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<DateRangeTemplateArgs, string> DateRangeTemplateCallback => Callback<DateRangeTemplateArgs, string>(name: "dateRangeTemplate", optional: true);
 
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the Year view day cell header.</summary>
         public WriteOnly<string> DayHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the Year view day cell header.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the Year view day cell header. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<DayHeaderTemplateArgs, string> DayHeaderTemplateCallback => Callback<DayHeaderTemplateArgs, string>(name: "dayHeaderTemplate", optional: true);
 
         /// <summary>Specifies the starting week date at an initial rendering of month view.</summary>
@@ -6259,7 +6160,7 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>The template option which is used to render the customized header indent cell on the schedule.</summary>
         public WriteOnly<string> HeaderIndentTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>The template option which is used to render the customized header indent cell on the schedule.</summary>
+        /// <summary>The template option which is used to render the customized header indent cell on the schedule. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<HeaderIndentTemplateArgs, string> HeaderIndentTemplateCallback => Callback<HeaderIndentTemplateArgs, string>(name: "headerIndentTemplate", optional: true);
 
         /// <summary>Allows defining the collection of custom header rows to display the year, month, week, date and hour label as an individual row on the timeline view of the scheduler.</summary>
@@ -6277,7 +6178,7 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the Year view day cell header.</summary>
         public WriteOnly<string> MonthHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the Year view day cell header.</summary>
+        /// <summary>It accepts either the string or HTMLElement as template design content and parse it appropriately before displaying it onto the Year view day cell header. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<MonthHeaderTemplateArgs, string> MonthHeaderTemplateCallback => Callback<MonthHeaderTemplateArgs, string>(name: "monthHeaderTemplate", optional: true);
 
         /// <summary>This option allows the user to set the number of months count to be displayed on the Schedule.</summary>
@@ -6301,7 +6202,7 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>The template option which is used to render the customized header cells on the schedule.</summary>
         public WriteOnly<string> ResourceHeaderTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>The template option which is used to render the customized header cells on the schedule.</summary>
+        /// <summary>The template option which is used to render the customized header cells on the schedule. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<ResourceHeaderTemplateArgs, string> ResourceHeaderTemplateCallback => Callback<ResourceHeaderTemplateArgs, string>(name: "resourceHeaderTemplate", optional: true);
 
         /// <summary>When set to true, displays the week number of the current view date range.</summary>
@@ -7446,9 +7347,6 @@ public sealed class FusionSchedule : FusionComponent
     {
         /// <summary>Specifies the location for aligning Toolbar items on the Toolbar.</summary>
         public Property<FusionScheduleItemAlign> Align => Property<FusionScheduleItemAlign>(optional: true);
-
-        /// <summary>Event triggers when click the toolbar item.</summary>
-        public Event<ClickEventArgs> Click => Event<ClickEventArgs>();
 
         /// <summary>Defines single/multiple classes (separated by space) to be used for customization of commands.</summary>
         public Property<string> CssClass => Property<string>(optional: true);
@@ -9082,15 +8980,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
 
-        /// <summary>Event triggers before the dialog is closed.</summary>
-        public Event<BeforeCloseEventArgs> BeforeClose => Event<BeforeCloseEventArgs>();
-
-        /// <summary>Event triggers when the dialog is being opened.</summary>
-        public Event<BeforeOpenEventArgs> BeforeOpen => Event<BeforeOpenEventArgs>();
-
-        /// <summary>Event triggers before sanitize the value.</summary>
-        public Event<BeforeSanitizeHtmlArgs> BeforeSanitizeHtml => Event<BeforeSanitizeHtmlArgs>();
-
         /// <summary>Configures the action buttons that contains button properties with primary attributes and click events.</summary>
         public LiveObjects<ButtonPropsModel> Buttons => LiveObjects<ButtonPropsModel>();
 
@@ -9108,9 +8997,6 @@ public sealed class FusionSchedule : FusionComponent
 
         /// <summary>To destroy the widget.</summary>
         public void Destroy() => Method();
-
-        /// <summary>Event triggers when the dialog is destroyed.</summary>
-        public Event<EventObject> Destroyed => Event<EventObject>();
 
         /// <summary>Mirrors EJ2's ej2StatePersistenceVersion.</summary>
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
@@ -10085,14 +9971,6 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> Text => Property<string>(name: "Text");
     }
 
-    /// <summary>Interface that holds the option on changing the rule in the recurrence editor.</summary>
-    [Mirrors("@syncfusion/ej2-schedule", "RecurrenceEditorChangeEventArgs")]
-    public sealed class RecurrenceEditorChangeEventArgs : JsObject
-    {
-        /// <summary>Returns the current recurrence rule.</summary>
-        public Property<string> Value => Property<string>();
-    }
-
     /// <summary>The HTMLTableSectionElement interface provides special properties and methods (beyond the HTMLElement interface it also has available to it by inheritance) for manipulating the layout and presentation of sections, that is headers, footers and bodies ( , , and , respectively) in an HTML table.</summary>
     [Mirrors("lib.dom", "HTMLTableSectionElement")]
     public sealed class HTMLTableSectionElement : JsObject
@@ -10167,26 +10045,6 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> Title => Property<string>();
     }
 
-    /// <summary>An interface that holds options to control the toolbar clicked action.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "ClickEventArgs")]
-    public sealed class ClickEventArgs : JsObject
-    {
-        /// <summary>Defines the prevent action.</summary>
-        public Property<bool> Cancel => Property<bool>(optional: true);
-
-        /// <summary>Defines the current Toolbar Item Object.</summary>
-        public ItemModel Item => LiveObject<ItemModel>();
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Defines the current Event arguments.</summary>
-        public EventObject OriginalEvent => LiveObject<EventObject>();
-
-        /// <summary>Defines the current Event arguments.</summary>
-        public ReadOnly<EventObject> OriginalEventSource => ReadOnly<EventObject>(name: "originalEvent");
-    }
-
     /// <summary>The EventTarget interface is implemented by objects that can receive events and may have listeners for them.</summary>
     [Mirrors("lib.dom", "EventTarget")]
     public sealed class EventTarget : JsObject
@@ -10219,93 +10077,6 @@ public sealed class FusionSchedule : FusionComponent
 
         /// <summary>Specifies the animation name that should be applied on open and close the dialog.</summary>
         public Property<FusionScheduleDialogEffect> Effect => Property<FusionScheduleDialogEffect>(optional: true);
-    }
-
-    /// <summary>Provides information about a BeforeClose event.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "BeforeCloseEventArgs")]
-    public sealed class BeforeCloseEventArgs : JsObject
-    {
-        /// <summary>Defines whether the current action can be prevented.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Returns whether the dialog, is closed by "close icon", "overlayClick", "escape" and "user action".</summary>
-        public Property<string> ClosedBy => Property<string>(optional: true);
-
-        /// <summary>Returns the root container element of the dialog.</summary>
-        public HTMLElement Container => LiveObject<HTMLElement>();
-
-        /// <summary>Returns the element of the dialog.</summary>
-        public ElementObject Element => LiveObject<ElementObject>();
-
-        /// <summary>Returns the original event arguments.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
-
-        /// <summary>Determines whether the event is triggered by interaction.</summary>
-        public Property<bool> IsInteracted => Property<bool>();
-
-        /// <summary>Gets or sets a value indicating Whether to prevent focus from returning to the previously active element after dialog closure.</summary>
-        public Property<bool> PreventFocus => Property<bool>(optional: true);
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public Property<string> Target => Property<string>(optional: true);
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
-
-        /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
-
-        /// <summary>Returns the element of the dialog.</summary>
-        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
-
-        /// <summary>Returns the original event arguments.</summary>
-        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
-    }
-
-    /// <summary>Provides information about a BeforeOpen event.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "BeforeOpenEventArgs")]
-    public sealed class BeforeOpenEventArgs : JsObject
-    {
-        /// <summary>Defines whether the current action can be prevented.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Returns the root container element of the dialog.</summary>
-        public HTMLElement Container => LiveObject<HTMLElement>();
-
-        /// <summary>Returns the element of the dialog.</summary>
-        public ElementObject Element => LiveObject<ElementObject>();
-
-        /// <summary>Specify the value to override max-height value of dialog.</summary>
-        public Property<string> MaxHeight => Property<string>();
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public Property<string> Target => Property<string>(optional: true);
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
-
-        /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
-
-        /// <summary>Returns the element of the dialog.</summary>
-        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
-    }
-
-    /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "BeforeSanitizeHtmlArgs")]
-    public sealed class BeforeSanitizeHtmlArgs : JsObject
-    {
-        /// <summary>Illustrates whether the current action needs to be prevented or not.</summary>
-        public Property<bool> Cancel => Property<bool>(optional: true);
-
-        /// <summary>Returns the selectors object which carrying both tags and attributes selectors to block list of cross-site scripting attack.</summary>
-        public SanitizeSelectors Selectors => LiveObject<SanitizeSelectors>(optional: true);
     }
 
     /// <summary>Interface for a class ButtonProps.</summary>
@@ -10395,40 +10166,17 @@ public sealed class FusionSchedule : FusionComponent
     [Mirrors("@syncfusion/ej2-base", "AnimationModel")]
     public sealed class AnimationModel : JsObject
     {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
         /// <summary>Specify the delay to start animation.</summary>
         public Property<double> Delay => Property<double>(optional: true);
 
         /// <summary>Specify the duration to animate.</summary>
         public Property<double> Duration => Property<double>(optional: true);
 
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
         /// <summary>Specify the type of animation.</summary>
         public Property<FusionScheduleEffect> Name => Property<FusionScheduleEffect>(optional: true);
 
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
-
         /// <summary>Specify the animation timing function.</summary>
         public Property<string> TimingFunction => Property<string>(optional: true);
-    }
-
-    /// <summary>Provides information about a SanitizeSelectors.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "SanitizeSelectors")]
-    public sealed class SanitizeSelectors : JsObject
-    {
-        /// <summary>Returns the attributes.</summary>
-        public LiveObjects<SanitizeRemoveAttrs> Attributes => LiveObjects<SanitizeRemoveAttrs>(optional: true);
-
-        /// <summary>Returns the tags.</summary>
-        public Property<IReadOnlyList<string>> Tags => Property<IReadOnlyList<string>>(optional: true);
     }
 
     /// <summary>Interface for a class Button.</summary>
@@ -10437,9 +10185,6 @@ public sealed class FusionSchedule : FusionComponent
     {
         /// <summary>Defines the text content of the Button element.</summary>
         public Property<string> Content => Property<string>(optional: true);
-
-        /// <summary>Triggers once the component rendering is completed.</summary>
-        public Event<EventObject> Created => Event<EventObject>();
 
         /// <summary>Defines class/multiple classes separated by a space in the Button element.</summary>
         public Property<string> CssClass => Property<string>(optional: true);
@@ -10467,9 +10212,6 @@ public sealed class FusionSchedule : FusionComponent
 
         /// <summary>Makes the Button toggle, when set to true.</summary>
         public Property<bool> IsToggle => Property<bool>(optional: true);
-
-        /// <summary>Overrides the global culture and localization value for this component.</summary>
-        public Property<string> Locale => Property<string>(optional: true);
     }
 
     /// <summary>AutoFilters class.</summary>
@@ -10597,57 +10339,6 @@ public sealed class FusionSchedule : FusionComponent
     [Mirrors("@syncfusion/ej2-excel-export", "Rows")]
     public sealed class Rows : JsObject
     {
-        /// <summary>Mirrors EJ2's add.</summary>
-        public Event<Row> Add => Event<Row>();
-    }
-
-    /// <summary>Animation event argument for progress event handler.</summary>
-    [Mirrors("@syncfusion/ej2-base", "AnimationOptions")]
-    public sealed class AnimationOptions : JsObject
-    {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
-        /// <summary>Specify the delay to start animation.</summary>
-        public Property<double> Delay => Property<double>(optional: true);
-
-        /// <summary>Specify the duration to animate.</summary>
-        public Property<double> Duration => Property<double>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
-        /// <summary>Specify the type of animation.</summary>
-        public Property<FusionScheduleEffect> Name => Property<FusionScheduleEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
-
-        /// <summary>Get current time-stamp in progress EventHandler.</summary>
-        public Property<double> TimeStamp => Property<double>(optional: true);
-
-        /// <summary>Specify the animation timing function.</summary>
-        public Property<string> TimingFunction => Property<string>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
-    }
-
-    /// <summary>Provides information about a SanitizeRemoveAttributes.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "SanitizeRemoveAttrs")]
-    public sealed class SanitizeRemoveAttrs : JsObject
-    {
-        /// <summary>Defines the attribute name to sanitize.</summary>
-        public Property<string> Attribute => Property<string>(optional: true);
-
-        /// <summary>Defines the selector that sanitize the specified attributes within the selector.</summary>
-        public Property<string> Selector => Property<string>(optional: true);
     }
 
     /// <summary>MergeCell.</summary>
@@ -10668,188 +10359,6 @@ public sealed class FusionSchedule : FusionComponent
 
         /// <summary>Mirrors EJ2's y.</summary>
         public Property<double> Y => Property<double>();
-    }
-
-    /// <summary>Row class.</summary>
-    [Mirrors("@syncfusion/ej2-excel-export", "Row")]
-    public sealed class Row : JsObject
-    {
-        /// <summary>Mirrors EJ2's cells.</summary>
-        public Cells Cells => LiveObject<Cells>();
-
-        /// <summary>Mirrors EJ2's grouping.</summary>
-        public Grouping Grouping => LiveObject<Grouping>();
-
-        /// <summary>Mirrors EJ2's height.</summary>
-        public Property<double> Height => Property<double>();
-
-        /// <summary>Mirrors EJ2's index.</summary>
-        public Property<int> Index => Property<int>();
-
-        /// <summary>Mirrors EJ2's spans.</summary>
-        public Property<string> Spans => Property<string>();
-    }
-
-    /// <summary>Cells class.</summary>
-    [Mirrors("@syncfusion/ej2-excel-export", "Cells")]
-    public sealed class Cells : JsObject
-    {
-        /// <summary>Mirrors EJ2's add.</summary>
-        public Event<Cell> Add => Event<Cell>();
-    }
-
-    /// <summary>Grouping class.</summary>
-    [Mirrors("@syncfusion/ej2-excel-export", "Grouping")]
-    public sealed class Grouping : JsObject
-    {
-        /// <summary>Mirrors EJ2's isCollapsed.</summary>
-        public Property<bool> IsCollapsed => Property<bool>();
-
-        /// <summary>Mirrors EJ2's isHidden.</summary>
-        public Property<bool> IsHidden => Property<bool>();
-
-        /// <summary>Mirrors EJ2's outlineLevel.</summary>
-        public Property<double> OutlineLevel => Property<double>();
-    }
-
-    /// <summary>Worksheet class.</summary>
-    [Mirrors("@syncfusion/ej2-excel-export", "Cell")]
-    public sealed class Cell : JsObject
-    {
-        /// <summary>Mirrors EJ2's cellStyle.</summary>
-        public CellStyle CellStyle => LiveObject<CellStyle>();
-
-        /// <summary>Mirrors EJ2's colSpan.</summary>
-        public Property<double> ColSpan => Property<double>();
-
-        /// <summary>Mirrors EJ2's formula.</summary>
-        public Property<string> Formula => Property<string>();
-
-        /// <summary>Mirrors EJ2's index.</summary>
-        public Property<int> Index => Property<int>();
-
-        /// <summary>Mirrors EJ2's refName.</summary>
-        public Property<string> RefName => Property<string>();
-
-        /// <summary>Mirrors EJ2's rowSpan.</summary>
-        public Property<double> RowSpan => Property<double>();
-
-        /// <summary>Mirrors EJ2's saveType.</summary>
-        public Property<string> SaveType => Property<string>();
-
-        /// <summary>Mirrors EJ2's sharedStringIndex.</summary>
-        public Property<int> SharedStringIndex => Property<int>();
-
-        /// <summary>Mirrors EJ2's styleIndex.</summary>
-        public Property<int> StyleIndex => Property<int>();
-
-        /// <summary>Mirrors EJ2's type.</summary>
-        public Property<string> Type => Property<string>();
-
-        /// <summary>Mirrors EJ2's value.</summary>
-        public WriteOnly<bool> ValueBoolean => WriteOnly<bool>(name: "value");
-
-        /// <summary>Mirrors EJ2's value.</summary>
-        public WriteOnly<double> ValueNumber => WriteOnly<double>(name: "value");
-
-        /// <summary>Mirrors EJ2's value.</summary>
-        public WriteOnly<string> Value => WriteOnly<string>();
-    }
-
-    /// <summary>CellStyle class.</summary>
-    [Mirrors("@syncfusion/ej2-excel-export", "CellStyle")]
-    public sealed class CellStyle : JsObject
-    {
-        /// <summary>Mirrors EJ2's backColor.</summary>
-        public Property<string> BackColor => Property<string>();
-
-        /// <summary>Mirrors EJ2's bold.</summary>
-        public Property<bool> Bold => Property<bool>();
-
-        /// <summary>Mirrors EJ2's borders.</summary>
-        public Borders Borders => LiveObject<Borders>();
-
-        /// <summary>Mirrors EJ2's fontColor.</summary>
-        public Property<string> FontColor => Property<string>();
-
-        /// <summary>Mirrors EJ2's fontName.</summary>
-        public Property<string> FontName => Property<string>();
-
-        /// <summary>Mirrors EJ2's fontSize.</summary>
-        public Property<double> FontSize => Property<double>();
-
-        /// <summary>Mirrors EJ2's hAlign.</summary>
-        public Property<FusionScheduleHAlignType> HAlign => Property<FusionScheduleHAlignType>();
-
-        /// <summary>Mirrors EJ2's indent.</summary>
-        public Property<double> Indent => Property<double>();
-
-        /// <summary>Mirrors EJ2's index.</summary>
-        public Property<int> Index => Property<int>();
-
-        /// <summary>Mirrors EJ2's isGlobalStyle.</summary>
-        public Property<bool> IsGlobalStyle => Property<bool>();
-
-        /// <summary>Mirrors EJ2's italic.</summary>
-        public Property<bool> Italic => Property<bool>();
-
-        /// <summary>Mirrors EJ2's name.</summary>
-        public Property<string> Name => Property<string>();
-
-        /// <summary>Mirrors EJ2's numFmtId.</summary>
-        public Property<double> NumFmtId => Property<double>();
-
-        /// <summary>Mirrors EJ2's numberFormat.</summary>
-        public Property<string> NumberFormat => Property<string>();
-
-        /// <summary>Mirrors EJ2's rotation.</summary>
-        public Property<double> Rotation => Property<double>();
-
-        /// <summary>Mirrors EJ2's strikeThrough.</summary>
-        public Property<bool> StrikeThrough => Property<bool>();
-
-        /// <summary>Mirrors EJ2's type.</summary>
-        public Property<string> Type => Property<string>();
-
-        /// <summary>Mirrors EJ2's underline.</summary>
-        public Property<bool> Underline => Property<bool>();
-
-        /// <summary>Mirrors EJ2's vAlign.</summary>
-        public Property<FusionScheduleVAlignType> VAlign => Property<FusionScheduleVAlignType>();
-
-        /// <summary>Mirrors EJ2's wrapText.</summary>
-        public Property<bool> WrapText => Property<bool>();
-    }
-
-    /// <summary>Borders class.</summary>
-    [Mirrors("@syncfusion/ej2-excel-export", "Borders")]
-    public sealed class Borders : JsObject
-    {
-        /// <summary>Mirrors EJ2's all.</summary>
-        public Border All => LiveObject<Border>();
-
-        /// <summary>Mirrors EJ2's bottom.</summary>
-        public Border Bottom => LiveObject<Border>();
-
-        /// <summary>Mirrors EJ2's left.</summary>
-        public Border Left => LiveObject<Border>();
-
-        /// <summary>Mirrors EJ2's right.</summary>
-        public Border Right => LiveObject<Border>();
-
-        /// <summary>Mirrors EJ2's top.</summary>
-        public Border Top => LiveObject<Border>();
-    }
-
-    /// <summary>Border class.</summary>
-    [Mirrors("@syncfusion/ej2-excel-export", "Border")]
-    public sealed class Border : JsObject
-    {
-        /// <summary>Mirrors EJ2's color.</summary>
-        public Property<string> Color => Property<string>();
-
-        /// <summary>Mirrors EJ2's lineStyle.</summary>
-        public Property<FusionScheduleLineStyle> LineStyle => Property<FusionScheduleLineStyle>();
     }
 }
 
@@ -11725,31 +11234,6 @@ public enum FusionScheduleGetCalendarView
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>
-[JsonConverter(typeof(JsonStringEnumConverter<FusionScheduleHAlignType>))]
-public enum FusionScheduleHAlignType
-{
-    /// <summary>EJ2's center .</summary>
-    [JsonStringEnumMemberName("center ")]
-    Center,
-
-    /// <summary>EJ2's general.</summary>
-    [JsonStringEnumMemberName("general")]
-    General,
-
-    /// <summary>EJ2's justify.</summary>
-    [JsonStringEnumMemberName("justify")]
-    Justify,
-
-    /// <summary>EJ2's left.</summary>
-    [JsonStringEnumMemberName("left")]
-    Left,
-
-    /// <summary>EJ2's right.</summary>
-    [JsonStringEnumMemberName("right")]
-    Right,
-}
-
-/// <summary>The values EJ2 takes here, written by name.</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<FusionScheduleHeaderRowType>))]
 public enum FusionScheduleHeaderRowType
 {
@@ -11852,27 +11336,6 @@ public enum FusionScheduleItemType
     /// <summary>EJ2's Separator.</summary>
     [JsonStringEnumMemberName("Separator")]
     Separator,
-}
-
-/// <summary>The values EJ2 takes here, written by name.</summary>
-[JsonConverter(typeof(JsonStringEnumConverter<FusionScheduleLineStyle>))]
-public enum FusionScheduleLineStyle
-{
-    /// <summary>EJ2's medium.</summary>
-    [JsonStringEnumMemberName("medium")]
-    Medium,
-
-    /// <summary>EJ2's none.</summary>
-    [JsonStringEnumMemberName("none")]
-    None,
-
-    /// <summary>EJ2's thick.</summary>
-    [JsonStringEnumMemberName("thick")]
-    Thick,
-
-    /// <summary>EJ2's thin.</summary>
-    [JsonStringEnumMemberName("thin")]
-    Thin,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>
@@ -12082,23 +11545,6 @@ public enum FusionScheduleToolbarName
     /// <summary>EJ2's Views.</summary>
     [JsonStringEnumMemberName("Views")]
     Views,
-}
-
-/// <summary>The values EJ2 takes here, written by name.</summary>
-[JsonConverter(typeof(JsonStringEnumConverter<FusionScheduleVAlignType>))]
-public enum FusionScheduleVAlignType
-{
-    /// <summary>EJ2's bottom.</summary>
-    [JsonStringEnumMemberName("bottom")]
-    Bottom,
-
-    /// <summary>EJ2's center.</summary>
-    [JsonStringEnumMemberName("center")]
-    Center,
-
-    /// <summary>EJ2's top.</summary>
-    [JsonStringEnumMemberName("top")]
-    Top,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>

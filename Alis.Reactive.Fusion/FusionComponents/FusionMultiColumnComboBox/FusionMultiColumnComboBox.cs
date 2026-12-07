@@ -109,7 +109,7 @@ public sealed class FusionMultiColumnComboBox<TValue> : FusionComponent, IInputC
     /// <summary>Accepts the template design and assigns it to the footer container of the popup.</summary>
     public WriteOnly<string> FooterTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to the footer container of the popup.</summary>
+    /// <summary>Accepts the template design and assigns it to the footer container of the popup. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionMultiColumnComboBox.FooterTemplateArgs, string> FooterTemplateCallback => Callback<FusionMultiColumnComboBox.FooterTemplateArgs, string>(name: "footerTemplate");
 
     /// <summary>Gets the data Object that matches the given value.</summary>
@@ -127,7 +127,7 @@ public sealed class FusionMultiColumnComboBox<TValue> : FusionComponent, IInputC
     /// <summary>Accepts the template design and assigns it to the group headers present in the popup list.</summary>
     public WriteOnly<string> GroupTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to the group headers present in the popup list.</summary>
+    /// <summary>Accepts the template design and assigns it to the group headers present in the popup list. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionMultiColumnComboBox.GroupTemplateArgs, string> GroupTemplateCallback => Callback<FusionMultiColumnComboBox.GroupTemplateArgs, string>(name: "groupTemplate");
 
     /// <summary>Hides the popup if it is in open state.</summary>
@@ -151,7 +151,7 @@ public sealed class FusionMultiColumnComboBox<TValue> : FusionComponent, IInputC
     /// <summary>Accepts the template design and assigns it to each items present in the popup.</summary>
     public WriteOnly<string> ItemTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to each items present in the popup.</summary>
+    /// <summary>Accepts the template design and assigns it to each items present in the popup. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionMultiColumnComboBox.ItemTemplateArgs, string> ItemTemplateCallback => Callback<FusionMultiColumnComboBox.ItemTemplateArgs, string>(name: "itemTemplate");
 
     /// <summary>Overrides the global culture and localization value for this component.</summary>
@@ -160,7 +160,7 @@ public sealed class FusionMultiColumnComboBox<TValue> : FusionComponent, IInputC
     /// <summary>Accepts the template design and assigns it to popup list of component when no data is available on the component.</summary>
     public WriteOnly<string> NoRecordsTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to popup list of component when no data is available on the component.</summary>
+    /// <summary>Accepts the template design and assigns it to popup list of component when no data is available on the component. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionMultiColumnComboBox.NoRecordsTemplateArgs, string> NoRecordsTemplateCallback => Callback<FusionMultiColumnComboBox.NoRecordsTemplateArgs, string>(name: "noRecordsTemplate");
 
     /// <summary>Triggers when the popup opens.</summary>
@@ -709,15 +709,6 @@ public static class FusionMultiColumnComboBox
         /// <summary>Defines the mode of grid lines.</summary>
         public Property<FusionMultiColumnComboBoxGridLine> GridLines => Property<FusionMultiColumnComboBoxGridLine>(optional: true);
 
-        /// <summary>Triggers when the column resizing begins.</summary>
-        public Event<ResizeArgs> ResizeStart => Event<ResizeArgs>();
-
-        /// <summary>Triggers when the column resizing ends.</summary>
-        public Event<ResizeArgs> ResizeStop => Event<ResizeArgs>();
-
-        /// <summary>Triggers during the column resizing.</summary>
-        public Event<ResizeArgs> Resizing => Event<ResizeArgs>();
-
         /// <summary>Defines the height of rows in the popup content.</summary>
         public Property<double?> RowHeight => Property<double?>(optional: true);
 
@@ -1054,26 +1045,14 @@ public static class FusionMultiColumnComboBox
     [Mirrors("@syncfusion/ej2-base", "AnimationModel")]
     public sealed class AnimationModel : JsObject
     {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
         /// <summary>Specify the delay to start animation.</summary>
         public Property<double> Delay => Property<double>(optional: true);
 
         /// <summary>Specify the duration to animate.</summary>
         public Property<double> Duration => Property<double>(optional: true);
 
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
         /// <summary>Specify the type of animation.</summary>
         public Property<FusionMultiColumnComboBoxEffect> Name => Property<FusionMultiColumnComboBoxEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
 
         /// <summary>Specify the animation timing function.</summary>
         public Property<string> TimingFunction => Property<string>(optional: true);
@@ -1273,17 +1252,6 @@ public static class FusionMultiColumnComboBox
     [Mirrors("lib.dom", "EventTarget")]
     public sealed class EventTarget : JsObject
     {
-    }
-
-    /// <summary>What EJ2 passes or holds as ResizeArgs.</summary>
-    [Mirrors("@syncfusion/ej2-multicolumn-combobox", "ResizeArgs")]
-    public sealed class ResizeArgs : JsObject
-    {
-        /// <summary>Specifies whether to cancel the resizing operation of the columns.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Defines the details about the column that is currently being resized.</summary>
-        public ColumnModel Column => LiveObject<ColumnModel>();
     }
 
     /// <summary>What EJ2 passes or holds as MultiColumnComboBox.groupTemplate.aggregates.</summary>
@@ -1643,44 +1611,6 @@ public static class FusionMultiColumnComboBox
 
         /// <summary>Validate the record based on the predicates.</summary>
         public MethodResult<bool> Validate<TRow>(Arg<TRow> record) => Method<bool>([record]);
-    }
-
-    /// <summary>Animation event argument for progress event handler.</summary>
-    [Mirrors("@syncfusion/ej2-base", "AnimationOptions")]
-    public sealed class AnimationOptions : JsObject
-    {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
-        /// <summary>Specify the delay to start animation.</summary>
-        public Property<double> Delay => Property<double>(optional: true);
-
-        /// <summary>Specify the duration to animate.</summary>
-        public Property<double> Duration => Property<double>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
-        /// <summary>Specify the type of animation.</summary>
-        public Property<FusionMultiColumnComboBoxEffect> Name => Property<FusionMultiColumnComboBoxEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
-
-        /// <summary>Get current time-stamp in progress EventHandler.</summary>
-        public Property<double> TimeStamp => Property<double>(optional: true);
-
-        /// <summary>Specify the animation timing function.</summary>
-        public Property<string> TimingFunction => Property<string>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
     }
 
     /// <summary>Provides information about a CollisionAxis.</summary>

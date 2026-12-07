@@ -340,9 +340,6 @@ public sealed class FusionToolbar : FusionComponent
         /// <summary>Specifies the location for aligning Toolbar items on the Toolbar.</summary>
         public Property<FusionToolbarItemAlign> Align => Property<FusionToolbarItemAlign>(optional: true);
 
-        /// <summary>Event triggers when click the toolbar item.</summary>
-        public Event<ClickEventArgs> Click => Event<ClickEventArgs>();
-
         /// <summary>Defines single/multiple classes (separated by space) to be used for customization of commands.</summary>
         public Property<string> CssClass => Property<string>(optional: true);
 

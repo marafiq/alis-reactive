@@ -62,6 +62,20 @@ FusionTimePicker	value	door	Property<TValue?>
 FusionTimePicker	width	door	WriteOnly<double>
 FusionTimePicker	width	door	WriteOnly<string>
 FusionTimePicker	zIndex	door	Property<int>
+FusionTimePicker	attachUnloadEvent	skip	@private
+FusionTimePicker	createElement	skip	@private
+FusionTimePicker	detachUnloadEvent	skip	@private
+FusionTimePicker	getInjectedModules	skip	@private
+FusionTimePicker	getLocalData	skip	@private
+FusionTimePicker	handleUnload	skip	@private
+FusionTimePicker	isStringTemplate	skip	@private
+FusionTimePicker	notify	skip	@private
+FusionTimePicker	off	skip	@private
+FusionTimePicker	on	skip	@private
+FusionTimePicker	onPropertyChanged	skip	@private
+FusionTimePicker	setProperties	skip	@private
+FusionTimePicker	trigger	skip	@private
+FusionTimePicker	triggerStateChange	skip	@private
 BlurEventArgs	model	door	LiveObject<BlurEventArgsModel>
 BlurEventArgs	name	door	Property<string>
 ChangeEventArgs	element	door	LiveObject<HTMLElement>
@@ -166,7 +180,7 @@ Popup	actionOnScroll	door	Property<FusionTimePickerActionOnScrollType>
 Popup	addEventListener	skip	parameter handler has no usable type
 Popup	allowServerDataBinding	door	Property<bool>
 Popup	appendTo	door	3 overloads
-Popup	close	skip	its payload has no type and the probe saw none
+Popup	close	skip	an event of a nested object: only the component's own events are listened to
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
 Popup	content	door	LiveObject<HTMLElement>
@@ -192,7 +206,7 @@ Popup	isVue	door	Property<bool>
 Popup	locale	door	Property<string>
 Popup	offsetX	door	Property<double>
 Popup	offsetY	door	Property<double>
-Popup	open	skip	its payload has no type and the probe saw none
+Popup	open	skip	an event of a nested object: only the component's own events are listened to
 Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
@@ -205,7 +219,7 @@ Popup	root	skip	untyped (any or Object), not observed by the probe
 Popup	serverDataBind	door	1 overload
 Popup	show	door	3 overloads
 Popup	showAnimation	door	LiveObject<AnimationModel>
-Popup	targetExitViewport	skip	its payload has no type and the probe saw none
+Popup	targetExitViewport	skip	an event of a nested object: only the component's own events are listened to
 Popup	targetType	door	Property<FusionTimePickerTargetType>
 Popup	unwireScrollEvents	door	1 overload
 Popup	viewPortElement	door	LiveObject<HTMLElement>
@@ -213,6 +227,22 @@ Popup	width	door	WriteOnly<double>
 Popup	width	door	WriteOnly<string>
 Popup	wireScrollEvents	door	1 overload
 Popup	zIndex	door	Property<int>
+Popup	attachUnloadEvent	skip	@private
+Popup	createElement	skip	@private
+Popup	detachUnloadEvent	skip	@private
+Popup	getInjectedModules	skip	@private
+Popup	getLocalData	skip	@private
+Popup	getModuleName	skip	@private
+Popup	handleUnload	skip	@private
+Popup	isStringTemplate	skip	@private
+Popup	notify	skip	@private
+Popup	off	skip	@private
+Popup	on	skip	@private
+Popup	onPropertyChanged	skip	@private
+Popup	render	skip	@private
+Popup	setProperties	skip	@private
+Popup	trigger	skip	@private
+Popup	triggerStateChange	skip	@private
 FocusEventArgsModel	allowEdit	door	Property<bool>
 FocusEventArgsModel	cssClass	skip	the probe saw null
 FocusEventArgsModel	enableMask	door	Property<bool>
@@ -239,28 +269,18 @@ FocusEventArgsModel	width	skip	the probe saw null
 FocusEventArgsModel	zIndex	door	Property<int>
 CollisionAxis	X	door	Property<FusionTimePickerCollisionType>
 CollisionAxis	Y	door	Property<FusionTimePickerCollisionType>
-AnimationModel	begin	door	Event<AnimationOptions>
+AnimationModel	begin	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	delay	door	Property<double>
 AnimationModel	duration	door	Property<double>
-AnimationModel	end	door	Event<AnimationOptions>
-AnimationModel	fail	door	Event<AnimationOptions>
+AnimationModel	end	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	fail	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	name	door	Property<FusionTimePickerEffect>
-AnimationModel	progress	door	Event<AnimationOptions>
+AnimationModel	progress	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	timingFunction	door	Property<string>
 PositionDataModel	X	door	WriteOnly<double>
 PositionDataModel	X	door	WriteOnly<string>
 PositionDataModel	Y	door	WriteOnly<double>
 PositionDataModel	Y	door	WriteOnly<string>
-AnimationOptions	begin	door	Event<AnimationOptions>
-AnimationOptions	delay	door	Property<double>
-AnimationOptions	duration	door	Property<double>
-AnimationOptions	element	door	LiveObject<HTMLElement>
-AnimationOptions	end	door	Event<AnimationOptions>
-AnimationOptions	fail	door	Event<AnimationOptions>
-AnimationOptions	name	door	Property<FusionTimePickerEffect>
-AnimationOptions	progress	door	Event<AnimationOptions>
-AnimationOptions	timeStamp	door	Property<double>
-AnimationOptions	timingFunction	door	Property<string>
 FusionTimePicker	element	door	ReadOnly<HTMLElement>
 ChangeEventArgs	element	door	ReadOnly<HTMLElement>
 ClearedEventArgs	event	door	ReadOnly<EventObject?>
@@ -273,4 +293,3 @@ Popup	hideAnimation	door	ReadOnly<AnimationModel>
 Popup	relateTo	door	ReadOnly<HTMLElement>
 Popup	showAnimation	door	ReadOnly<AnimationModel>
 Popup	viewPortElement	door	ReadOnly<HTMLElement?>
-AnimationOptions	element	door	ReadOnly<HTMLElement?>

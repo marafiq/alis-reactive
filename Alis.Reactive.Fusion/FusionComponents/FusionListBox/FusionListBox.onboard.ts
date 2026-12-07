@@ -36,7 +36,5 @@ export default slice(import.meta, {
   },
   unraisable: {
     actionFailure: "DropDownBase.onActionFailure raises it from setListData when a DataManager's query fails, and a DataManager has no door on a component",
-    actionFailureTemplate: "DropDownBase.l10nUpdate shows it from onActionFailure when a DataManager's query fails, and a DataManager has no door on a component",
-    select: "ListBox declares it and no function of list-box.js or of DropDownBase raises it: a person's selection raises change through ListBox.triggerChange",
   },
 });

@@ -107,7 +107,7 @@ public sealed class FusionContextMenu : FusionComponent
     /// <summary>This property allows you to define custom templates for items in the ContextMenu.</summary>
     public WriteOnly<string> ItemTemplate => WriteOnly<string>();
 
-    /// <summary>This property allows you to define custom templates for items in the ContextMenu.</summary>
+    /// <summary>This property allows you to define custom templates for items in the ContextMenu. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ItemTemplateArgs, string> ItemTemplateCallback => Callback<ItemTemplateArgs, string>(name: "itemTemplate");
 
     /// <summary>Specifies menu items with its properties which will be rendered as ContextMenu.</summary>

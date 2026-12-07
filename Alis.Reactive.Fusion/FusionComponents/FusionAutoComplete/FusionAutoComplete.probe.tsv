@@ -57,11 +57,6 @@ argument	noRecordsTemplate	0	object	false
 argument	noRecordsTemplate	1	object	false
 argument	noRecordsTemplate	2	string	false
 argument	noRecordsTemplate	3	element	false
-observed	valueTemplate
-argument	valueTemplate	0	row	false
-argument	valueTemplate	1	object	false
-argument	valueTemplate	2	string	false
-argument	valueTemplate	3	element	false
 type	@syncfusion/ej2-dropdowns	AutoComplete.actionBegin
 plain	@syncfusion/ej2-dropdowns	AutoComplete.actionBegin
 member	@syncfusion/ej2-dropdowns	AutoComplete.actionBegin	cancel	property	false	false	false	boolean
@@ -165,7 +160,6 @@ plain	@syncfusion/ej2-dropdowns	AutoComplete.headerTemplate
 type	@syncfusion/ej2-dropdowns	AutoComplete.itemTemplate
 type	@syncfusion/ej2-dropdowns	AutoComplete.noRecordsTemplate
 plain	@syncfusion/ej2-dropdowns	AutoComplete.noRecordsTemplate
-type	@syncfusion/ej2-dropdowns	AutoComplete.valueTemplate
 fluent	@syncfusion/ej2-data	Query	addParams	true
 fluent	@syncfusion/ej2-data	Query	aggregate	true
 fluent	@syncfusion/ej2-data	Query	clone	false

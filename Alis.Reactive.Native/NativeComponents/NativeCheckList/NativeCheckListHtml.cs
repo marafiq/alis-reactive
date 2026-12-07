@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
@@ -43,7 +44,7 @@ public static partial class NativeCheckListHtml
     {
         var eachBoxSends = field.BindsAList;
         var sendsJoinedText = !eachBoxSends;
-        var boxes = builder.BoxesUnder(field.Id, HeldIn(field.ValueJson), eachBoxSends, field.Name);
+        var boxes = builder.BoxesUnder(field.Id, HeldIn(field), eachBoxSends, field.Name);
         var joinedId = $"{field.Id}-joined";
         var joined = new Dictionary<string, string>
         {
@@ -57,7 +58,18 @@ public static partial class NativeCheckListHtml
         return new CheckListMarkup(holder, builder.OptionAttributes, boxes, sendsJoinedText, joined);
     }
 
-    private static HashSet<string> HeldIn(string valueJson)
+    private static HashSet<string> HeldIn<TModel, TValue>(InputField<TModel, TValue> field)
+    {
+        var held = WrittenIn(field.ValueJson);
+        if (HeldValue(field) is IEnumerable items) held.UnionWith(items.OfType<Enum>().SelectMany(NamesOf));
+        return held;
+    }
+
+    private static IEnumerable<string> NamesOf(Enum value) => [value.ToString(), value.ToString("D")];
+
+    private static partial object? HeldValue<TModel, TValue>(InputField<TModel, TValue> field);
+
+    private static HashSet<string> WrittenIn(string valueJson)
     {
         using var held = JsonDocument.Parse(valueJson);
         var value = held.RootElement;

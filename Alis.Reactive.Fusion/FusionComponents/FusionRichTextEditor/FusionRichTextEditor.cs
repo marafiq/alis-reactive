@@ -556,7 +556,7 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
     /// <summary>Accepts a template design and assigns it as the content of the Rich Text Editor.</summary>
     public WriteOnly<string> ValueTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts a template design and assigns it as the content of the Rich Text Editor.</summary>
+    /// <summary>Accepts a template design and assigns it as the content of the Rich Text Editor. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ValueTemplateArgs, string> ValueTemplateCallback => Callback<ValueTemplateArgs, string>(name: "valueTemplate");
 
     /// <summary>Specifies the width of the Rich Text Editor.</summary>
@@ -592,15 +592,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         /// <summary>Specifies whether the selection type is a dropdown.</summary>
         public Property<string> SelectType => Property<string>(optional: true);
 
-        /// <summary>Gets exportValue, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> ExportValue => Property<string>(optional: true);
-
-        /// <summary>Gets item, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsItem Item => LiveObject<ActionBeginEventArgsItem>(optional: true);
-
-        /// <summary>Gets itemCollection, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsItemCollection ItemCollection => LiveObject<ActionBeginEventArgsItemCollection>(optional: true, nullable: true);
-
         /// <summary>Specifies the event that initiated the action, such as mouse, keyboard, or drag events.</summary>
         public ReadOnly<EventObject?> OriginalEventSource => ReadOnly<EventObject?>(name: "originalEvent", optional: true);
     }
@@ -626,9 +617,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
         /// <summary>Gets pasteTableSource, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> PasteTableSource => Property<string>(optional: true);
-
-        /// <summary>Gets range, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionCompleteEventArgsRange Range => LiveObject<ActionCompleteEventArgsRange>(optional: true);
 
         /// <summary>Specifies the event associated with the action, such as a mouse or keyboard event.</summary>
         public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
@@ -1202,15 +1190,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
-
-        /// <summary>Gets popup, which EJ2 passes here at run time (seen by the probe).</summary>
-        public BeforeQuickToolbarOpenArgsPopup Popup => LiveObject<BeforeQuickToolbarOpenArgsPopup>();
-
-        /// <summary>Gets positionX, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> PositionX => Property<double>();
-
-        /// <summary>Gets positionY, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> PositionY => Property<double>();
     }
 
     /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
@@ -1559,9 +1538,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
         /// <summary>Enables or disables drag-and-drop functionality for files.</summary>
         public Property<bool> AllowDragAndDrop => Property<bool>(optional: true);
-
-        /// <summary>Event triggered before sending an AJAX request to the server.</summary>
-        public Event<BeforeSendEventArgs> BeforeSend => Event<BeforeSendEventArgs>();
 
         /// <summary>Specifies the context menu settings for the file manager.</summary>
         public ContextMenuSettingsModel ContextMenuSettings => LiveObject<ContextMenuSettingsModel>(optional: true);
@@ -2652,79 +2628,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public ReadOnly<string> Type => ReadOnly<string>();
     }
 
-    /// <summary>What EJ2 passes or holds as RichTextEditor.ActionBeginEventArgs.item.</summary>
-    [Mirrors("@syncfusion/ej2-richtexteditor", "RichTextEditor.ActionBeginEventArgs.item")]
-    public sealed class ActionBeginEventArgsItem : JsObject
-    {
-        /// <summary>Gets align, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Align => Property<string>();
-
-        /// <summary>Gets cssClass, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> CssClass => Property<string>();
-
-        /// <summary>Gets disabled, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> Disabled => Property<bool>();
-
-        /// <summary>Gets id, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Id => Property<string>();
-
-        /// <summary>Gets overflow, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Overflow => Property<string>();
-
-        /// <summary>Gets prefixIcon, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> PrefixIcon => Property<string>();
-
-        /// <summary>Gets showAlwaysInPopup, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> ShowAlwaysInPopup => Property<bool>();
-
-        /// <summary>Gets showTextOn, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> ShowTextOn => Property<string>();
-
-        /// <summary>Gets suffixIcon, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> SuffixIcon => Property<string>();
-
-        /// <summary>Gets tabIndex, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<int> TabIndex => Property<int>();
-
-        /// <summary>Gets template, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Template => Property<string>();
-
-        /// <summary>Gets text, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Text => Property<string>();
-
-        /// <summary>Gets tooltipText, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> TooltipText => Property<string>();
-
-        /// <summary>Gets type, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Type => Property<string>();
-
-        /// <summary>Gets visible, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> Visible => Property<bool>();
-
-        /// <summary>Gets width, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Width => Property<string>();
-    }
-
-    /// <summary>What EJ2 passes or holds as RichTextEditor.ActionBeginEventArgs.itemCollection.</summary>
-    [Mirrors("@syncfusion/ej2-richtexteditor", "RichTextEditor.ActionBeginEventArgs.itemCollection")]
-    public sealed class ActionBeginEventArgsItemCollection : JsObject
-    {
-        /// <summary>Gets captionClass, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> CaptionClass => Property<string>();
-
-        /// <summary>Gets selectNode, which EJ2 passes here at run time (seen by the probe).</summary>
-        public LiveObjects<HTMLElement> SelectNode => LiveObjects<HTMLElement>();
-
-        /// <summary>Gets subCommand, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> SubCommand => Property<string>();
-    }
-
-    /// <summary>What EJ2 passes or holds as RichTextEditor.ActionCompleteEventArgs.range.</summary>
-    [Mirrors("@syncfusion/ej2-richtexteditor", "RichTextEditor.ActionCompleteEventArgs.range")]
-    public sealed class ActionCompleteEventArgsRange : JsObject
-    {
-    }
-
     /// <summary>The DOM Node interface is an abstract base class upon which many other DOM API objects are based, thus letting those object types be used similarly and often interchangeably.</summary>
     [Mirrors("lib.dom", "Node")]
     public sealed class Node : JsObject
@@ -2769,9 +2672,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
         /// <summary>Specifies the template for the banner in the AIAssistView component.</summary>
         public WriteOnly<string> BannerTemplate => WriteOnly<string>();
-
-        /// <summary>Event triggered before an attachment upload is initiated.</summary>
-        public Event<BeforeUploadEventArgs> BeforeAttachmentUpload => Event<BeforeUploadEventArgs>();
 
         /// <summary>Specifies custom CSS classes for the AIAssistView component.</summary>
         public Property<string> CssClass => Property<string>();
@@ -2845,9 +2745,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         /// <summary>Specifies the text input prompt for the AIAssistView component.</summary>
         public Property<string> Prompt => Property<string>();
 
-        /// <summary>Event triggered when the prompt text changed in the AIAssistView component.</summary>
-        public Event<PromptChangedEventArgs> PromptChanged => Event<PromptChangedEventArgs>();
-
         /// <summary>Specifies the CSS class for the prompter avatar in the AIAssistView component.</summary>
         public Property<string?> PromptIconCss => Property<string?>();
 
@@ -2856,9 +2753,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
         /// <summary>Specifies the placeholder text for the prompt input text area in the AIAssistView component.</summary>
         public Property<string> PromptPlaceholder => Property<string>();
-
-        /// <summary>Event triggered when a prompt request is made in the AIAssistView component.</summary>
-        public Event<PromptRequestEventArgs> PromptRequest => Event<PromptRequestEventArgs>();
 
         /// <summary>Specifies the template for rendering prompt suggestion items in the AIAssistView component.</summary>
         public WriteOnly<string> PromptSuggestionItemTemplate => WriteOnly<string>();
@@ -2901,9 +2795,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
         /// <summary>Configuration object for rendering Speech-to-Text in the AssistView footer.</summary>
         public SpeechToTextSettingsModel SpeechToTextSettings => LiveObject<SpeechToTextSettingsModel>();
-
-        /// <summary>Triggers when the 'Stop Responding' button is clicked while a prompt request is in progress.</summary>
-        public Event<StopRespondingEventArgs> StopRespondingClick => Event<StopRespondingEventArgs>();
 
         /// <summary>Specifies the toolbar settings for the AIAssistView component.</summary>
         public InteractiveChatToolbarSettingsModel ToolbarSettings => LiveObject<InteractiveChatToolbarSettingsModel>();
@@ -3298,56 +3189,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public ReadOnly<HTMLElement?> ListSource => ReadOnly<HTMLElement?>(name: "list", optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as RichTextEditor.BeforeQuickToolbarOpenArgs.popup.</summary>
-    [Mirrors("@syncfusion/ej2-richtexteditor", "RichTextEditor.BeforeQuickToolbarOpenArgs.popup")]
-    public sealed class BeforeQuickToolbarOpenArgsPopup : JsObject
-    {
-        /// <summary>Gets actionOnScroll, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> ActionOnScroll => Property<string>();
-
-        /// <summary>Gets collision, which EJ2 passes here at run time (seen by the probe).</summary>
-        public BeforeQuickToolbarOpenArgsPopupCollision Collision => LiveObject<BeforeQuickToolbarOpenArgsPopupCollision>();
-
-        /// <summary>Gets enablePersistence, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> EnablePersistence => Property<bool>();
-
-        /// <summary>Gets enableRtl, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> EnableRtl => Property<bool>();
-
-        /// <summary>Gets height, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Height => Property<string>();
-
-        /// <summary>Gets locale, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Locale => Property<string>();
-
-        /// <summary>Gets offsetX, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> OffsetX => Property<double>();
-
-        /// <summary>Gets offsetY, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> OffsetY => Property<double>();
-
-        /// <summary>Gets position, which EJ2 passes here at run time (seen by the probe).</summary>
-        public BeforeQuickToolbarOpenArgsPopupPosition Position => LiveObject<BeforeQuickToolbarOpenArgsPopupPosition>();
-
-        /// <summary>Gets relateTo, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement RelateTo => LiveObject<HTMLElement>();
-
-        /// <summary>Gets viewPortElement, which EJ2 passes here at run time (seen by the probe).</summary>
-        public HTMLElement ViewPortElement => LiveObject<HTMLElement>();
-
-        /// <summary>Gets width, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Width => Property<string>();
-
-        /// <summary>Gets zIndex, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<int> ZIndex => Property<int>();
-
-        /// <summary>Gets relateTo, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ReadOnly<HTMLElement> RelateToSource => ReadOnly<HTMLElement>(name: "relateTo");
-
-        /// <summary>Gets viewPortElement, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ReadOnly<HTMLElement> ViewPortElementSource => ReadOnly<HTMLElement>(name: "viewPortElement");
-    }
-
     /// <summary>Provides information about SanitizeSelectors.</summary>
     [Mirrors("@syncfusion/ej2-richtexteditor", "SanitizeSelectors")]
     public sealed class SanitizeSelectors : JsObject
@@ -3485,17 +3326,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
         /// <summary>Specifies URL to read the files from server.</summary>
         public Property<string?> Url => Property<string?>(optional: true);
-    }
-
-    /// <summary>Interface for BeforeSend event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-filemanager", "BeforeSendEventArgs")]
-    public sealed class BeforeSendEventArgs : JsObject
-    {
-        /// <summary>Return the name of the AJAX action will be performed.</summary>
-        public Property<string> Action => Property<string>(optional: true);
-
-        /// <summary>If you want to cancel this event then, set cancel to true.</summary>
-        public Property<bool> Cancel => Property<bool>(optional: true);
     }
 
     /// <summary>Interface for a class ContextMenuSettings.</summary>
@@ -3959,9 +3789,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
     [Mirrors("@syncfusion/ej2-richtexteditor", "IToolbarItems")]
     public sealed class IToolbarItems : JsObject
     {
-        /// <summary>Mirrors EJ2's click.</summary>
-        public Event<ClickEventArgs> Click => Event<ClickEventArgs>();
-
         /// <summary>Mirrors EJ2's command.</summary>
         public Property<string> Command => Property<string>(optional: true);
 
@@ -4191,9 +4018,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         /// <summary>Specifies the allowed file types for attachments.</summary>
         public Property<string> AllowedFileTypes => Property<string>(optional: true);
 
-        /// <summary>Event raised when a attachment item is clicked in the assistview component either before sending or after the attachment is sent.</summary>
-        public Event<AttachmentClickEventArgs> AttachmentClick => Event<AttachmentClickEventArgs>();
-
         /// <summary>Specifies the maximum file size allowed for attachments in bytes.</summary>
         public Property<double> MaxFileSize => Property<double>(optional: true);
 
@@ -4211,9 +4035,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
     [Mirrors("@syncfusion/ej2-interactive-chat", "FooterToolbarSettingsModel")]
     public sealed class FooterToolbarSettingsModel : JsObject
     {
-        /// <summary>Event raised when a toolbar item is clicked in the footer toolbar of the AIAssistView component.</summary>
-        public Event<ToolbarItemClickedEventArgs> ItemClick => Event<ToolbarItemClickedEventArgs>();
-
         /// <summary>Specifies the collection of toolbar items in the footer toolbar of the AIAssistView component.</summary>
         public LiveObjects<ToolbarItemModel> Items => LiveObjects<ToolbarItemModel>(optional: true, nullable: true);
 
@@ -4221,62 +4042,10 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public Property<FusionRichTextEditorInteractiveChatToolbarPosition> ToolbarPosition => Property<FusionRichTextEditorInteractiveChatToolbarPosition>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as PromptChangedEventArgs.</summary>
-    [Mirrors("@syncfusion/ej2-interactive-chat", "PromptChangedEventArgs")]
-    public sealed class PromptChangedEventArgs : JsObject
-    {
-        /// <summary>Specifies the HTML element of the text area container.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Specifies the event object associated with the prompt change.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Specifies the previous value of the prompt before the change.</summary>
-        public Property<string?> PreviousValue => Property<string?>(optional: true);
-
-        /// <summary>Specifies the current value of the prompt.</summary>
-        public Property<string?> Value => Property<string?>(optional: true);
-
-        /// <summary>Specifies the HTML element of the text area container.</summary>
-        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
-
-        /// <summary>Specifies the event object associated with the prompt change.</summary>
-        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
-    }
-
-    /// <summary>What EJ2 passes or holds as PromptRequestEventArgs.</summary>
-    [Mirrors("@syncfusion/ej2-interactive-chat", "PromptRequestEventArgs")]
-    public sealed class PromptRequestEventArgs : JsObject
-    {
-        /// <summary>Specifies the files attached with the prompt request.</summary>
-        public LiveObjects<FileInfo> AttachedFiles => LiveObjects<FileInfo>(optional: true);
-
-        /// <summary>Specifies whether the prompt request should be cancelled.</summary>
-        public Property<bool> Cancel => Property<bool>(optional: true);
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Specifies the text of the prompt request.</summary>
-        public Property<string?> Prompt => Property<string?>(optional: true);
-
-        /// <summary>Specifies the list of prompt suggestions.</summary>
-        public Property<IReadOnlyList<string>?> PromptSuggestions => Property<IReadOnlyList<string>?>(optional: true);
-
-        /// <summary>Specifies the toolbar items for the output view in the AIAssistView component.</summary>
-        public LiveObjects<ToolbarItemModel> ResponseToolbarItems => LiveObjects<ToolbarItemModel>(optional: true, nullable: true);
-    }
-
     /// <summary>Interface for a class PromptToolbarSettings.</summary>
     [Mirrors("@syncfusion/ej2-interactive-chat", "PromptToolbarSettingsModel")]
     public sealed class PromptToolbarSettingsModel : JsObject
     {
-        /// <summary>Event raised when a toolbar item is clicked in the prompt toolbar of the AIAssistView component.</summary>
-        public Event<ToolbarItemClickedEventArgs> ItemClicked => Event<ToolbarItemClickedEventArgs>();
-
         /// <summary>Specifies the collection of toolbar items in the prompt toolbar of the AIAssistView component.</summary>
         public LiveObjects<ToolbarItemModel> Items => LiveObjects<ToolbarItemModel>(optional: true, nullable: true);
 
@@ -4291,9 +4060,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
     [Mirrors("@syncfusion/ej2-interactive-chat", "ResponseToolbarSettingsModel")]
     public sealed class ResponseToolbarSettingsModel : JsObject
     {
-        /// <summary>Event raised when a toolbar item is clicked in the response toolbar of the AIAssistView component.</summary>
-        public Event<ToolbarItemClickedEventArgs> ItemClicked => Event<ToolbarItemClickedEventArgs>();
-
         /// <summary>Specifies the collection of toolbar items in the response toolbar of the AIAssistView component.</summary>
         public LiveObjects<ToolbarItemModel> Items => LiveObjects<ToolbarItemModel>(optional: true, nullable: true);
 
@@ -4329,15 +4095,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         /// <summary>Indicates whether the component is currently listening.</summary>
         public Property<FusionRichTextEditorSpeechToTextState> ListeningState => Property<FusionRichTextEditorSpeechToTextState>(optional: true);
 
-        /// <summary>Event raised when an error occurs during speech recognition.</summary>
-        public Event<ErrorEventArgs> OnError => Event<ErrorEventArgs>();
-
-        /// <summary>Event raised when speech recognition starts.</summary>
-        public Event<StartListeningEventArgs> OnStart => Event<StartListeningEventArgs>();
-
-        /// <summary>Event raised when speech recognition stops.</summary>
-        public Event<StopListeningEventArgs> OnStop => Event<StopListeningEventArgs>();
-
         /// <summary>Specifies whether to show tooltip for the mic button.</summary>
         public Property<bool> ShowTooltip => Property<bool>(optional: true);
 
@@ -4346,38 +4103,12 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
         /// <summary>Stores the recognized speech transcript.</summary>
         public Property<string> Transcript => Property<string>(optional: true);
-
-        /// <summary>Event raised when the transcript changes during speech recognition.</summary>
-        public Event<TranscriptChangedEventArgs> TranscriptChanged => Event<TranscriptChangedEventArgs>();
-    }
-
-    /// <summary>What EJ2 passes or holds as StopRespondingEventArgs.</summary>
-    [Mirrors("@syncfusion/ej2-interactive-chat", "StopRespondingEventArgs")]
-    public sealed class StopRespondingEventArgs : JsObject
-    {
-        /// <summary>Specifies the index of the prompt in the prompt list.</summary>
-        public Property<int> DataIndex => Property<int>(optional: true);
-
-        /// <summary>Specifies the event object associated with the stop responding action.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Specifies the prompt text associated with the request.</summary>
-        public Property<string> Prompt => Property<string>(optional: true);
-
-        /// <summary>Specifies the event object associated with the stop responding action.</summary>
-        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
     }
 
     /// <summary>Interface for a class ToolbarSettings.</summary>
     [Mirrors("@syncfusion/ej2-interactive-chat", "ToolbarSettingsModel")]
     public sealed class InteractiveChatToolbarSettingsModel : JsObject
     {
-        /// <summary>Event raised when a toolbar item is clicked in the component.</summary>
-        public Event<ToolbarItemClickedEventArgs> ItemClicked => Event<ToolbarItemClickedEventArgs>();
-
         /// <summary>Specifies the collection of toolbar items in the component.</summary>
         public LiveObjects<ToolbarItemModel> Items => LiveObjects<ToolbarItemModel>(optional: true);
     }
@@ -4414,26 +4145,14 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
     [Mirrors("@syncfusion/ej2-base", "AnimationModel")]
     public sealed class AnimationModel : JsObject
     {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
         /// <summary>Specify the delay to start animation.</summary>
         public Property<double> Delay => Property<double>(optional: true);
 
         /// <summary>Specify the duration to animate.</summary>
         public Property<double> Duration => Property<double>(optional: true);
 
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
         /// <summary>Specify the type of animation.</summary>
         public Property<FusionRichTextEditorEffect> Name => Property<FusionRichTextEditorEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
 
         /// <summary>Specify the animation timing function.</summary>
         public Property<string> TimingFunction => Property<string>(optional: true);
@@ -4539,18 +4258,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
         /// <summary>Returns the minimum file size validation message, if selected file size is less than specified minFileSize property.</summary>
         public Property<string> MinSize => Property<string>(optional: true);
-    }
-
-    /// <summary>What EJ2 passes or holds as RichTextEditor.BeforeQuickToolbarOpenArgs.popup.collision.</summary>
-    [Mirrors("@syncfusion/ej2-richtexteditor", "RichTextEditor.BeforeQuickToolbarOpenArgs.popup.collision")]
-    public sealed class BeforeQuickToolbarOpenArgsPopupCollision : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as RichTextEditor.BeforeQuickToolbarOpenArgs.popup.position.</summary>
-    [Mirrors("@syncfusion/ej2-richtexteditor", "RichTextEditor.BeforeQuickToolbarOpenArgs.popup.position")]
-    public sealed class BeforeQuickToolbarOpenArgsPopupPosition : JsObject
-    {
     }
 
     /// <summary>Provides information about a SanitizeRemoveAttributes.</summary>
@@ -4672,66 +4379,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public Property<string> MinSize => Property<string>(optional: true);
     }
 
-    /// <summary>An interface that holds options to control the toolbar clicked action.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "ClickEventArgs")]
-    public sealed class ClickEventArgs : JsObject
-    {
-        /// <summary>Defines the prevent action.</summary>
-        public Property<bool> Cancel => Property<bool>(optional: true);
-
-        /// <summary>Defines the current Toolbar Item Object.</summary>
-        public ItemModel Item => LiveObject<ItemModel>();
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Defines the current Event arguments.</summary>
-        public EventObject OriginalEvent => LiveObject<EventObject>();
-
-        /// <summary>Defines the current Event arguments.</summary>
-        public ReadOnly<EventObject> OriginalEventSource => ReadOnly<EventObject>(name: "originalEvent");
-    }
-
-    /// <summary>What EJ2 passes or holds as AttachmentClickEventArgs.</summary>
-    [Mirrors("@syncfusion/ej2-interactive-chat", "AttachmentClickEventArgs")]
-    public sealed class AttachmentClickEventArgs : JsObject
-    {
-        /// <summary>Specifies the event object associated with the click event args.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
-
-        /// <summary>Represents the file that is intended to be previewed.</summary>
-        public FileInfo File => LiveObject<FileInfo>(optional: true, nullable: true);
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Specifies the event object associated with the click event args.</summary>
-        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
-    }
-
-    /// <summary>Represents the event arguments for a toolbar item click event in the component.</summary>
-    [Mirrors("@syncfusion/ej2-interactive-chat", "ToolbarItemClickedEventArgs")]
-    public sealed class ToolbarItemClickedEventArgs : JsObject
-    {
-        /// <summary>Specifies whether the click event should be cancelled.</summary>
-        public Property<bool> Cancel => Property<bool>(optional: true);
-
-        /// <summary>Specifies the index of the message data associated with the toolbar item click event.</summary>
-        public Property<int> DataIndex => Property<int>(optional: true);
-
-        /// <summary>Specifies the event object associated with the toolbar item click.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
-
-        /// <summary>Specifies the toolbar item that was clicked.</summary>
-        public ToolbarItemModel Item => LiveObject<ToolbarItemModel>(optional: true, nullable: true);
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Specifies the event object associated with the toolbar item click.</summary>
-        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
-    }
-
     /// <summary>Interface for a class ButtonSettings.</summary>
     [Mirrors("@syncfusion/ej2-inputs", "ButtonSettingsModel")]
     public sealed class ButtonSettingsModel : JsObject
@@ -4755,69 +4402,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public Property<string> StopIconCss => Property<string>(optional: true);
     }
 
-    /// <summary>Represents the event arguments triggered when listening is disabled or exceptions are raised in the SpeechToText component.</summary>
-    [Mirrors("@syncfusion/ej2-inputs", "ErrorEventArgs")]
-    public sealed class ErrorEventArgs : JsObject
-    {
-        /// <summary>Represents a string describing the error type that occurred during speech-to-text actions.</summary>
-        public Property<string> Error => Property<string>();
-
-        /// <summary>A message providing further details about the error.</summary>
-        public Property<string> ErrorMessage => Property<string>();
-
-        /// <summary>Specifies the data provided when an error event is triggered during speech-to-text actions.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Specifies the data provided when an error event is triggered during speech-to-text actions.</summary>
-        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event", optional: true);
-    }
-
-    /// <summary>Represents the event arguments when a listening is started in the Speech to text component.</summary>
-    [Mirrors("@syncfusion/ej2-inputs", "StartListeningEventArgs")]
-    public sealed class StartListeningEventArgs : JsObject
-    {
-        /// <summary>Indicates whether the listening or speech action should be canceled.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Specifies the event type associated with the start listening action.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
-
-        /// <summary>Indicates whether the listening event was triggered by user interaction (true) or programmatically (false).</summary>
-        public Property<bool> IsInteracted => Property<bool>();
-
-        /// <summary>Represents the current state of the component when listening starts.</summary>
-        public Property<FusionRichTextEditorSpeechToTextState> ListeningState => Property<FusionRichTextEditorSpeechToTextState>();
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Specifies the event type associated with the start listening action.</summary>
-        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
-    }
-
-    /// <summary>Represents the event arguments triggered when listening stops in the SpeechToText component.</summary>
-    [Mirrors("@syncfusion/ej2-inputs", "StopListeningEventArgs")]
-    public sealed class StopListeningEventArgs : JsObject
-    {
-        /// <summary>Specifies the event type associated with the stop listening action.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
-
-        /// <summary>Indicates whether the listening event was triggered by user interaction (true) or programmatically (false).</summary>
-        public Property<bool> IsInteracted => Property<bool>();
-
-        /// <summary>Represents the current state of the component when listening stops.</summary>
-        public Property<FusionRichTextEditorSpeechToTextState> ListeningState => Property<FusionRichTextEditorSpeechToTextState>();
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Specifies the event type associated with the stop listening action.</summary>
-        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
-    }
-
     /// <summary>Interface for a class TooltipSettings.</summary>
     [Mirrors("@syncfusion/ej2-inputs", "TooltipSettingsModel")]
     public sealed class TooltipSettingsModel : JsObject
@@ -4830,126 +4414,6 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
 
         /// <summary>The text displayed when the user hovers over the button while listening is in progress, and the button shows the stop icon.</summary>
         public Property<string> StopContent => Property<string>(optional: true);
-    }
-
-    /// <summary>Represents the event arguments triggered when a transcript is updated in the SpeechToText component.</summary>
-    [Mirrors("@syncfusion/ej2-inputs", "TranscriptChangedEventArgs")]
-    public sealed class TranscriptChangedEventArgs : JsObject
-    {
-        /// <summary>Specifies the event type associated with the transcript been update in the SpeechToText component.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
-
-        /// <summary>Specifies whether the recognized speech result is interim or final.</summary>
-        public Property<bool> IsInterimResult => Property<bool>();
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Specifies the transcribed text captured from the speech to text.</summary>
-        public Property<string> Transcript => Property<string>();
-
-        /// <summary>Specifies the event type associated with the transcript been update in the SpeechToText component.</summary>
-        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
-    }
-
-    /// <summary>Animation event argument for progress event handler.</summary>
-    [Mirrors("@syncfusion/ej2-base", "AnimationOptions")]
-    public sealed class AnimationOptions : JsObject
-    {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
-        /// <summary>Specify the delay to start animation.</summary>
-        public Property<double> Delay => Property<double>(optional: true);
-
-        /// <summary>Specify the duration to animate.</summary>
-        public Property<double> Duration => Property<double>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
-        /// <summary>Specify the type of animation.</summary>
-        public Property<FusionRichTextEditorEffect> Name => Property<FusionRichTextEditorEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
-
-        /// <summary>Get current time-stamp in progress EventHandler.</summary>
-        public Property<double> TimeStamp => Property<double>(optional: true);
-
-        /// <summary>Specify the animation timing function.</summary>
-        public Property<string> TimingFunction => Property<string>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
-    }
-
-    /// <summary>Interface for a class Item.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "ItemModel")]
-    public sealed class ItemModel : JsObject
-    {
-        /// <summary>Specifies the location for aligning Toolbar items on the Toolbar.</summary>
-        public Property<FusionRichTextEditorItemAlign> Align => Property<FusionRichTextEditorItemAlign>(optional: true);
-
-        /// <summary>Event triggers when click the toolbar item.</summary>
-        public Event<ClickEventArgs> Click => Event<ClickEventArgs>();
-
-        /// <summary>Defines single/multiple classes (separated by space) to be used for customization of commands.</summary>
-        public Property<string> CssClass => Property<string>(optional: true);
-
-        /// <summary>Specifies whether an item should be disabled or not.</summary>
-        public Property<bool> Disabled => Property<bool>(optional: true);
-
-        /// <summary>Defines htmlAttributes used to add custom attributes to Toolbar command.</summary>
-        public Property<IReadOnlyDictionary<string, string>?> HtmlAttributes => Property<IReadOnlyDictionary<string, string>?>(optional: true);
-
-        /// <summary>Specifies the unique ID to be used with button or input element of Toolbar items.</summary>
-        public Property<string> Id => Property<string>(optional: true);
-
-        /// <summary>Specifies the Toolbar command display area when an element's content is too large to fit available space.</summary>
-        public Property<FusionRichTextEditorOverflowOption> Overflow => Property<FusionRichTextEditorOverflowOption>(optional: true);
-
-        /// <summary>Defines single/multiple classes separated by space used to specify an icon for the button.</summary>
-        public Property<string> PrefixIcon => Property<string>(optional: true);
-
-        /// <summary>Defines the priority of items to display it in popup always.</summary>
-        public Property<bool> ShowAlwaysInPopup => Property<bool>(optional: true);
-
-        /// <summary>Specifies where the button text will be displayed on popup mode of the Toolbar.</summary>
-        public Property<FusionRichTextEditorDisplayMode> ShowTextOn => Property<FusionRichTextEditorDisplayMode>(optional: true);
-
-        /// <summary>Defines single/multiple classes separated by space used to specify an icon for the button.</summary>
-        public Property<string> SuffixIcon => Property<string>(optional: true);
-
-        /// <summary>Specifies the tab order of the Toolbar items.</summary>
-        public Property<int> TabIndex => Property<int>(optional: true);
-
-        /// <summary>Specifies the HTML element/element ID as a string that can be added as a Toolbar command.</summary>
-        public WriteOnly<string> Template => WriteOnly<string>(optional: true);
-
-        /// <summary>Specifies the text to be displayed on the Toolbar button.</summary>
-        public Property<string> Text => Property<string>(optional: true);
-
-        /// <summary>Specifies the text to be displayed on hovering the Toolbar button.</summary>
-        public Property<string> TooltipText => Property<string>(optional: true);
-
-        /// <summary>Specifies the types of command to be rendered in the Toolbar.</summary>
-        public Property<FusionRichTextEditorItemType> Type => Property<FusionRichTextEditorItemType>(optional: true);
-
-        /// <summary>Specifies whether an item should be hidden or not.</summary>
-        public Property<bool> Visible => Property<bool>(optional: true);
-
-        /// <summary>Specifies the width of the Toolbar button commands.</summary>
-        public WriteOnly<double> WidthNumber => WriteOnly<double>(name: "width", optional: true);
-
-        /// <summary>Specifies the width of the Toolbar button commands.</summary>
-        public WriteOnly<string> Width => WriteOnly<string>(optional: true);
     }
 }
 
@@ -5483,23 +4947,6 @@ public enum FusionRichTextEditorDisplayLayoutOptions
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>
-[JsonConverter(typeof(JsonStringEnumConverter<FusionRichTextEditorDisplayMode>))]
-public enum FusionRichTextEditorDisplayMode
-{
-    /// <summary>EJ2's Both.</summary>
-    [JsonStringEnumMemberName("Both")]
-    Both,
-
-    /// <summary>EJ2's Overflow.</summary>
-    [JsonStringEnumMemberName("Overflow")]
-    Overflow,
-
-    /// <summary>EJ2's Toolbar.</summary>
-    [JsonStringEnumMemberName("Toolbar")]
-    Toolbar,
-}
-
-/// <summary>The values EJ2 takes here, written by name.</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<FusionRichTextEditorEditorMode>))]
 public enum FusionRichTextEditorEditorMode
 {
@@ -5882,23 +5329,6 @@ public enum FusionRichTextEditorItems
     /// <summary>EJ2's Video.</summary>
     [JsonStringEnumMemberName("Video")]
     Video,
-}
-
-/// <summary>The values EJ2 takes here, written by name.</summary>
-[JsonConverter(typeof(JsonStringEnumConverter<FusionRichTextEditorOverflowOption>))]
-public enum FusionRichTextEditorOverflowOption
-{
-    /// <summary>EJ2's Hide.</summary>
-    [JsonStringEnumMemberName("Hide")]
-    Hide,
-
-    /// <summary>EJ2's None.</summary>
-    [JsonStringEnumMemberName("None")]
-    None,
-
-    /// <summary>EJ2's Show.</summary>
-    [JsonStringEnumMemberName("Show")]
-    Show,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>

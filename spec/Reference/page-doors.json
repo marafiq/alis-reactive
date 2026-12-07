@@ -3132,6 +3132,14 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F31 M21.X43003 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/FusionComponents/CareBands.cshtml",
+      "/Refusals/FusionComponents/CareBandsByWeeklyFee.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F31 M21.X512 0": {
     "modules": [],
     "views": [
@@ -4022,6 +4030,13 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F48 M21.X43002 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/ProfileFigures.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F49 M21.X1030 0": {
     "modules": [],
     "views": [
@@ -4222,6 +4237,13 @@
     "modules": [],
     "views": [
       "/Care/RecordContacts/FamilyContactCard.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F49 M21.X43001 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/ProfileFigures.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },
@@ -4496,6 +4518,20 @@
     "modules": [],
     "views": [
       "/Care/Admission/VisitRoutine.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M24.F4 M24.X19 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/VisitRota.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M24.F4 M24.X20 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/VisitRota.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },

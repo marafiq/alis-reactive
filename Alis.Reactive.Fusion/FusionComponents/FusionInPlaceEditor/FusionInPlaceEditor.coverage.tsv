@@ -78,6 +78,20 @@ FusionInPlaceEditor	validate	door	1 overload
 FusionInPlaceEditor	validating	door	Event<ValidateEventArgs>
 FusionInPlaceEditor	validationRules	skip	untyped (any or Object), not observed by the probe
 FusionInPlaceEditor	value	door	Property<TValue?>
+FusionInPlaceEditor	attachUnloadEvent	skip	@private
+FusionInPlaceEditor	createElement	skip	@private
+FusionInPlaceEditor	detachUnloadEvent	skip	@private
+FusionInPlaceEditor	getInjectedModules	skip	@private
+FusionInPlaceEditor	getLocalData	skip	@private
+FusionInPlaceEditor	handleUnload	skip	@private
+FusionInPlaceEditor	isStringTemplate	skip	@private
+FusionInPlaceEditor	notify	skip	@private
+FusionInPlaceEditor	off	skip	@private
+FusionInPlaceEditor	on	skip	@private
+FusionInPlaceEditor	onPropertyChanged	skip	@private
+FusionInPlaceEditor	setProperties	skip	@private
+FusionInPlaceEditor	trigger	skip	@private
+FusionInPlaceEditor	triggerStateChange	skip	@private
 ActionBeginEventArgs	cancel	door	Property<bool>
 ActionBeginEventArgs	data	door	LiveObject<ActionBeginEventArgsData>
 ActionBeginEventArgs	name	door	Property<string>
@@ -94,7 +108,7 @@ BeginEditEventArgs	cancelFocus	door	Property<bool>
 BeginEditEventArgs	mode	door	Property<FusionInPlaceEditorRenderMode>
 BeginEditEventArgs	name	door	Property<string>
 ButtonModel	content	door	Property<string>
-ButtonModel	created	door	Event<EventObject>
+ButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
 ButtonModel	cssClass	door	Property<string>
 ButtonModel	disabled	door	Property<bool>
 ButtonModel	enableHtmlSanitizer	door	Property<bool>
@@ -104,7 +118,7 @@ ButtonModel	iconCss	door	Property<string>
 ButtonModel	iconPosition	door	Property<FusionInPlaceEditorIconPosition>
 ButtonModel	isPrimary	door	Property<bool>
 ButtonModel	isToggle	door	Property<bool>
-ButtonModel	locale	door	Property<string>
+ButtonModel	locale	skip	@private
 MouseEvent	altKey	door	ReadOnly<bool>
 MouseEvent	button	door	ReadOnly<double>
 MouseEvent	clientX	door	ReadOnly<double>
@@ -185,21 +199,21 @@ ActionEventArgsData	error	door	LiveObject<ActionEventArgsDataError>
 ActionEventArgsData	query	door	LiveObject<ActionEventArgsDataQuery>
 SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
 SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
-TooltipModel	afterClose	door	Event<TooltipEventArgs>
-TooltipModel	afterOpen	door	Event<TooltipEventArgs>
+TooltipModel	afterClose	skip	an event of a nested object: only the component's own events are listened to
+TooltipModel	afterOpen	skip	an event of a nested object: only the component's own events are listened to
 TooltipModel	animation	door	LiveObject<AnimationModel>
-TooltipModel	beforeClose	door	Event<TooltipEventArgs>
-TooltipModel	beforeCollision	door	Event<TooltipEventArgs>
-TooltipModel	beforeOpen	door	Event<TooltipEventArgs>
-TooltipModel	beforeRender	door	Event<TooltipEventArgs>
+TooltipModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
+TooltipModel	beforeCollision	skip	an event of a nested object: only the component's own events are listened to
+TooltipModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+TooltipModel	beforeRender	skip	an event of a nested object: only the component's own events are listened to
 TooltipModel	closeDelay	door	Property<double>
 TooltipModel	container	door	Property<string>
 TooltipModel	container	door	LiveObject<HTMLElement>
 TooltipModel	content	door	WriteOnly<string>
 TooltipModel	content as a function	skip	a template the probe never saw called
-TooltipModel	created	skip	its payload has no type and the probe saw none
+TooltipModel	created	skip	an event of a nested object: only the component's own events are listened to
 TooltipModel	cssClass	door	Property<string?>
-TooltipModel	destroyed	door	Event<DestroyedEventArgs>
+TooltipModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
 TooltipModel	enableHtmlParse	door	Property<bool>
 TooltipModel	enableHtmlSanitizer	door	Property<bool>
 TooltipModel	enablePersistence	door	Property<bool>
@@ -226,18 +240,8 @@ ValidateEventArgsData	primaryKey	door	Property<string>
 ValidateEventArgsData	value	door	Property<TValue>
 SanitizeRemoveAttrs	attribute	door	Property<string>
 SanitizeRemoveAttrs	selector	door	Property<string>
-TooltipEventArgs	cancel	door	Property<bool>
-TooltipEventArgs	collidedPosition	door	Property<string>
-TooltipEventArgs	element	door	LiveObject<HTMLElement>
-TooltipEventArgs	event	door	LiveObject<EventObject>
-TooltipEventArgs	isInteracted	door	Property<bool>
-TooltipEventArgs	name	door	Property<string>
-TooltipEventArgs	target	door	LiveObject<HTMLElement>
-TooltipEventArgs	type	door	Property<string>
 AnimationModel	close	door	LiveObject<TooltipAnimationSettings>
 AnimationModel	open	door	LiveObject<TooltipAnimationSettings>
-DestroyedEventArgs	cancel	door	Property<bool>
-DestroyedEventArgs	name	door	Property<string>
 TooltipAnimationSettings	delay	door	Property<double>
 TooltipAnimationSettings	duration	door	Property<double>
 TooltipAnimationSettings	effect	door	Property<FusionInPlaceEditorEffect>

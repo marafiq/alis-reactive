@@ -75,6 +75,22 @@ FusionDialog	visible	door	Property<bool>
 FusionDialog	width	door	WriteOnly<double>
 FusionDialog	width	door	WriteOnly<string>
 FusionDialog	zIndex	door	Property<int>
+FusionDialog	attachUnloadEvent	skip	@private
+FusionDialog	createElement	skip	@private
+FusionDialog	detachUnloadEvent	skip	@private
+FusionDialog	getInjectedModules	skip	@private
+FusionDialog	getLocalData	skip	@private
+FusionDialog	getPersistData	skip	@private
+FusionDialog	handleUnload	skip	@private
+FusionDialog	isStringTemplate	skip	@private
+FusionDialog	notify	skip	@private
+FusionDialog	off	skip	@private
+FusionDialog	on	skip	@private
+FusionDialog	onPropertyChanged	skip	@private
+FusionDialog	render	skip	@private
+FusionDialog	setProperties	skip	@private
+FusionDialog	trigger	skip	@private
+FusionDialog	triggerStateChange	skip	@private
 AnimationSettingsModel	delay	door	Property<double>
 AnimationSettingsModel	duration	door	Property<double>
 AnimationSettingsModel	effect	door	Property<FusionDialogDialogEffect>
@@ -100,7 +116,7 @@ BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
 BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
 BeforeSanitizeHtmlArgs	name	door	Property<string>
 ButtonPropsModel	buttonModel	door	LiveObject<ButtonModel>
-ButtonPropsModel	click	skip	its payload has no type and the probe saw none
+ButtonPropsModel	click	skip	an event of a nested object: only the component's own events are listened to
 ButtonPropsModel	isFlat	door	Property<bool>
 ButtonPropsModel	type	door	Property<string>
 CloseEventArgs	cancel	door	Property<bool>
@@ -224,7 +240,7 @@ ElementObject	textContent	door	Property<string>
 SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
 SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
 ButtonModel	content	door	Property<string>
-ButtonModel	created	door	Event<EventObject>
+ButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
 ButtonModel	cssClass	door	Property<string>
 ButtonModel	disabled	door	Property<bool>
 ButtonModel	enableHtmlSanitizer	door	Property<bool>
@@ -234,7 +250,7 @@ ButtonModel	iconCss	door	Property<string>
 ButtonModel	iconPosition	door	Property<FusionDialogIconPosition>
 ButtonModel	isPrimary	door	Property<bool>
 ButtonModel	isToggle	door	Property<bool>
-ButtonModel	locale	door	Property<string>
+ButtonModel	locale	skip	@private
 SanitizeRemoveAttrs	attribute	door	Property<string>
 SanitizeRemoveAttrs	selector	door	Property<string>
 BeforeCloseEventArgs	event	door	ReadOnly<EventObject>

@@ -6,10 +6,11 @@ import { writeDeclaration } from "./declaration-file.ts";
 import { coverage, declaration } from "./emit.ts";
 import { sliceOf, type Slice, type SliceFacts } from "./facts.ts";
 import { generate } from "./generate.ts";
+import { loadedEj2 } from "./page.ts";
 import { readRecord } from "./record.ts";
 import { probeSlice } from "./probe.ts";
 import { publishPublicApi } from "./publicapi.ts";
-import { exitCode, lines, placeBuildErrors, type Census, type Outcome, type Placed } from "./report.ts";
+import { exitCode, lines, placeBuildErrors, type Census, type Outcome, type Placed, type Refused } from "./report.ts";
 import { repository } from "./repository.ts";
 import type { ContractTable } from "./table.ts";
 import { takeOffUnenforced } from "./unenforced.ts";
@@ -32,6 +33,12 @@ export function pinnedEj2(): string {
   const pinned = manifest.devDependencies["@syncfusion/ej2"];
   if (pinned === undefined) throw new Error("package.json pins no @syncfusion/ej2");
   return pinned;
+}
+
+export function unpinnedOutcomes(loaded: readonly (Slice | Refused)[], installed: string, pinned: string): readonly Outcome[] | null {
+  if (installed === pinned) return null;
+  const reason = "EJ2 " + installed + " is installed and EJ2 is pinned at " + pinned + "; run npm ci to install the pinned one";
+  return loaded.map((entry): Outcome => (entry.kind === "slice" ? { kind: "refused", slice: entry.name, reason } : entry));
 }
 
 async function onboardSlice(slice: Slice, mode: Mode, model: ContractTable, pinned: string): Promise<Outcome> {
@@ -59,9 +66,11 @@ async function outcomesOf(scripts: readonly Script[], mode: Mode): Promise<Place
   const loaded = scripts.map(({ script, facts }) => sliceOf(script, facts));
   const slices = loaded.filter((entry) => entry.kind === "slice");
   if (slices.length === 0) return { outcomes: loaded.filter((entry) => entry.kind === "refused"), unplaced: [] };
+  const pinned = pinnedEj2();
+  const unpinned = unpinnedOutcomes(loaded, loadedEj2, pinned);
+  if (unpinned !== null) return { outcomes: unpinned, unplaced: [] };
   restoreFusion();
   const model = contractTable();
-  const pinned = pinnedEj2();
   const outcomes: Outcome[] = [];
   for (const entry of loaded) outcomes.push(entry.kind === "slice" ? await onboardSlice(entry, mode, model, pinned) : entry);
   const onboarded = slices.filter((slice) => outcomes.some((outcome) => outcome.kind === "onboarded" && outcome.slice === slice.name));

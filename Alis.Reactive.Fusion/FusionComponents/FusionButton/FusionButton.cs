@@ -61,9 +61,6 @@ public sealed class FusionButton : FusionComponent
     /// <summary>Makes the Button toggle, when set to true.</summary>
     public Property<bool> IsToggle => Property<bool>();
 
-    /// <summary>Overrides the global culture and localization value for this component.</summary>
-    public Property<string> Locale => Property<string>();
-
     /// <summary>Applies all the pending property changes and render the component again.</summary>
     public void Refresh() => Method();
 

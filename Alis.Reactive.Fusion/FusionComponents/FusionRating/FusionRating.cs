@@ -35,7 +35,7 @@ public sealed class FusionRating : FusionComponent, IInputComponent
     /// <summary>Defines the template that defines the appearance of each un-rated item in a rating component.</summary>
     public WriteOnly<string> EmptyTemplate => WriteOnly<string>();
 
-    /// <summary>Defines the template that defines the appearance of each un-rated item in a rating component.</summary>
+    /// <summary>Defines the template that defines the appearance of each un-rated item in a rating component. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<EmptyTemplateArgs, string> EmptyTemplateCallback => Callback<EmptyTemplateArgs, string>(name: "emptyTemplate");
 
     /// <summary>Defines whether to add animation (to provide visual feedback to the user) when an item in a rating component is hovered.</summary>
@@ -53,7 +53,7 @@ public sealed class FusionRating : FusionComponent, IInputComponent
     /// <summary>Defines the template that defines the appearance of each rated item in a rating component.</summary>
     public WriteOnly<string> FullTemplate => WriteOnly<string>();
 
-    /// <summary>Defines the template that defines the appearance of each rated item in a rating component.</summary>
+    /// <summary>Defines the template that defines the appearance of each rated item in a rating component. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FullTemplateArgs, string> FullTemplateCallback => Callback<FullTemplateArgs, string>(name: "fullTemplate");
 
     /// <summary>Returns the route element of the component.</summary>
@@ -71,7 +71,7 @@ public sealed class FusionRating : FusionComponent, IInputComponent
     /// <summary>Defines the template that used as label over default label of the rating.</summary>
     public WriteOnly<string> LabelTemplate => WriteOnly<string>();
 
-    /// <summary>Defines the template that used as label over default label of the rating.</summary>
+    /// <summary>Defines the template that used as label over default label of the rating. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<LabelTemplateArgs, string> LabelTemplateCallback => Callback<LabelTemplateArgs, string>(name: "labelTemplate");
 
     /// <summary>Overrides the global culture and localization value for this component.</summary>
@@ -107,7 +107,7 @@ public sealed class FusionRating : FusionComponent, IInputComponent
     /// <summary>Defines the template that used as tooltip content over default tooltip content of the rating.</summary>
     public WriteOnly<string> TooltipTemplate => WriteOnly<string>();
 
-    /// <summary>Defines the template that used as tooltip content over default tooltip content of the rating.</summary>
+    /// <summary>Defines the template that used as tooltip content over default tooltip content of the rating. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<TooltipTemplateArgs, string> TooltipTemplateCallback => Callback<TooltipTemplateArgs, string>(name: "tooltipTemplate");
 
     /// <summary>Defines the current rating value which used to display and update the rating selected by the user.</summary>
@@ -293,7 +293,7 @@ public sealed class FusionRating : FusionComponent, IInputComponent
     public sealed class RatingChangedEventArgs : JsObject
     {
         /// <summary>Provides the original event.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", nullable: true);
 
         /// <summary>Provides whether the change is triggered by user interaction.</summary>
         public Property<bool> IsInteracted => Property<bool>();

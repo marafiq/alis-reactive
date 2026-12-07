@@ -133,7 +133,7 @@ member	@syncfusion/ej2-richtexteditor	ActionBeginEventArgs	requestType	property	
 member	@syncfusion/ej2-richtexteditor	ActionBeginEventArgs	selectType	property	true	false	false	string
 plain	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs
 member	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs	editorMode	property	true	false	false	string
-member	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs	elements	property	true	false	false	array
+member	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs	elements	property	true	false	false	mixed:array|elements
 member	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs	event	property	true	false	false	mixed:event:ClipboardEvent|event:KeyboardEvent|event:PointerEvent|object
 member	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs	imageElements	property	true	false	false	array
 member	@syncfusion/ej2-richtexteditor	ActionCompleteEventArgs	isKeyboardEvent	property	true	false	false	boolean
@@ -267,7 +267,6 @@ member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeQuickToolbarOpenArgs.
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeQuickToolbarOpenArgs.popup	position	property	false	false	false	object
 type	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeQuickToolbarOpenArgs.popup.position
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeQuickToolbarOpenArgs.popup	relateTo	property	false	false	false	element
-member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeQuickToolbarOpenArgs.popup	showAnimation	property	true	true	false	null
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeQuickToolbarOpenArgs.popup	viewPortElement	property	false	false	false	element
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeQuickToolbarOpenArgs.popup	width	property	false	false	false	string
 member	@syncfusion/ej2-richtexteditor	RichTextEditor.BeforeQuickToolbarOpenArgs.popup	zIndex	property	false	false	false	number

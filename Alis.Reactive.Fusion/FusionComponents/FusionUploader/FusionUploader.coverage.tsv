@@ -77,6 +77,23 @@ FusionUploader	template	door	Callback<TemplateArgs, string>
 FusionUploader	traverseFileTree	door	2 overloads
 FusionUploader	upload	door	3 overloads
 FusionUploader	uploading	door	Event<UploadingEventArgs>
+FusionUploader	attachUnloadEvent	skip	@private
+FusionUploader	createElement	skip	@private
+FusionUploader	detachUnloadEvent	skip	@private
+FusionUploader	fileList	skip	@private
+FusionUploader	filesData	skip	@private
+FusionUploader	getInjectedModules	skip	@private
+FusionUploader	getLocalData	skip	@private
+FusionUploader	handleUnload	skip	@private
+FusionUploader	isStringTemplate	skip	@private
+FusionUploader	notify	skip	@private
+FusionUploader	off	skip	@private
+FusionUploader	on	skip	@private
+FusionUploader	onPropertyChanged	skip	@private
+FusionUploader	render	skip	@private
+FusionUploader	setProperties	skip	@private
+FusionUploader	trigger	skip	@private
+FusionUploader	triggerStateChange	skip	@private
 ActionCompleteEventArgs	fileData	door	LiveObjects<FileInfo>
 ActionCompleteEventArgs	name	door	Property<string>
 AsyncSettingsModel	chunkSize	door	Property<double>

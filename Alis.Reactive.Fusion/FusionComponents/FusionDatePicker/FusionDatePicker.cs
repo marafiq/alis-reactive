@@ -13,12 +13,6 @@ namespace Alis.Reactive.Fusion.FusionComponents;
 [Mirrors("@syncfusion/ej2-calendars", "DatePicker")]
 public sealed class FusionDatePicker<TValue> : FusionComponent, IInputComponent
 {
-    /// <summary>This method is used to add the single or multiple dates to the values property of the Calendar.</summary>
-    public void AddDate(Arg<DateTime> dates) => Method([dates]);
-
-    /// <summary>This method is used to add the single or multiple dates to the values property of the Calendar.</summary>
-    public void AddDate(Arg<IReadOnlyList<DateTime>> dates) => Method([dates]);
-
     /// <summary>&gt; Support for allowEdit has been provided from [v16.2.46](https://ej2.syncfusion.com/angular/documentation/release-notes/16.2.46/#datepicker).</summary>
     public Property<bool> AllowEdit => Property<bool>();
 
@@ -127,9 +121,6 @@ public sealed class FusionDatePicker<TValue> : FusionComponent, IInputComponent
     /// <summary>Mirrors EJ2's isDestroyed.</summary>
     public Property<bool> IsDestroyed => Property<bool>();
 
-    /// <summary>Specifies the option to enable the multiple dates selection of the calendar.</summary>
-    public Property<bool> IsMultiSelection => Property<bool>();
-
     /// <summary>Mirrors EJ2's islamicModule.</summary>
     public FusionDatePicker.Islamic IslamicModule => LiveObject<FusionDatePicker.Islamic>();
 
@@ -210,9 +201,6 @@ public sealed class FusionDatePicker<TValue> : FusionComponent, IInputComponent
 
     /// <summary>Gets or sets the selected date of the Calendar.</summary>
     public Property<TValue?> Value => Property<TValue?>();
-
-    /// <summary>Gets or sets multiple selected dates of the calendar.</summary>
-    public Property<IReadOnlyList<DateTime>?> Values => Property<IReadOnlyList<DateTime>?>();
 
     /// <summary>Determines whether the week number of the year is to be displayed in the calendar or not.</summary>
     public Property<bool> WeekNumber => Property<bool>();
@@ -802,9 +790,6 @@ public static class FusionDatePicker
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
 
-        /// <summary>Trigger the event once closed the popup.</summary>
-        public Event<CloseEventArgs> Close => Event<CloseEventArgs>();
-
         /// <summary>Specifies the collision handler settings of the component.</summary>
         public CollisionAxis Collision => LiveObject<CollisionAxis>();
 
@@ -879,9 +864,6 @@ public static class FusionDatePicker
 
         /// <summary>specifies the popup element offset-y value, respective to the relative element.</summary>
         public Property<double> OffsetY => Property<double>();
-
-        /// <summary>Triggers the event once opened the popup.</summary>
-        public Event<OpenEventArgs> Open => Event<OpenEventArgs>();
 
         /// <summary>Specifies the popup element position, respective to the relative element.</summary>
         public PositionDataModel Position => LiveObject<PositionDataModel>();
@@ -1066,26 +1048,14 @@ public static class FusionDatePicker
     [Mirrors("@syncfusion/ej2-base", "AnimationModel")]
     public sealed class AnimationModel : JsObject
     {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
         /// <summary>Specify the delay to start animation.</summary>
         public Property<double> Delay => Property<double>(optional: true);
 
         /// <summary>Specify the duration to animate.</summary>
         public Property<double> Duration => Property<double>(optional: true);
 
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
         /// <summary>Specify the type of animation.</summary>
         public Property<FusionDatePickerEffect> Name => Property<FusionDatePickerEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
 
         /// <summary>Specify the animation timing function.</summary>
         public Property<string> TimingFunction => Property<string>(optional: true);
@@ -1112,44 +1082,6 @@ public static class FusionDatePicker
     [Mirrors("@syncfusion/ej2-calendars", "DatePicker.FocusEventArgs.model.htmlAttributes")]
     public sealed class FocusEventArgsModelHtmlAttributes : JsObject
     {
-    }
-
-    /// <summary>Animation event argument for progress event handler.</summary>
-    [Mirrors("@syncfusion/ej2-base", "AnimationOptions")]
-    public sealed class AnimationOptions : JsObject
-    {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
-        /// <summary>Specify the delay to start animation.</summary>
-        public Property<double> Delay => Property<double>(optional: true);
-
-        /// <summary>Specify the duration to animate.</summary>
-        public Property<double> Duration => Property<double>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
-        /// <summary>Specify the type of animation.</summary>
-        public Property<FusionDatePickerEffect> Name => Property<FusionDatePickerEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
-
-        /// <summary>Get current time-stamp in progress EventHandler.</summary>
-        public Property<double> TimeStamp => Property<double>(optional: true);
-
-        /// <summary>Specify the animation timing function.</summary>
-        public Property<string> TimingFunction => Property<string>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
     }
 }
 

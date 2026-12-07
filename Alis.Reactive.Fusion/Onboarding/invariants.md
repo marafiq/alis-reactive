@@ -5,7 +5,7 @@ when a line here and a test there differ. The lines under the last heading are h
 
 ## Which members get a door?
 
-- A member EJ2 marks @hidden or @deprecated, or a member of `PLUMBING`, gets no door and a coverage line that names why.
+- A member EJ2 marks @hidden, @private or @deprecated, or a member of `PLUMBING`, gets no door and a coverage line that names why, a mark on a class hiding its base's member of that name.
 - A member the probe saw keeps its door where EJ2 declares it public on its declared owner, on a class of its object's recorded chain or on an object type the last property of a chain's recorded path declares, each property of the path public and not @hidden on a type the step before it names, or where its object was recorded plain and is typed as no EJ2 class; it gets none where that declaration is @hidden or none stands.
 - A name that clashes with a declaration door takes the suffix `Value` and writes its JavaScript name.
 - A JavaScript name is written when camel case of the C# name differs from it.
@@ -19,7 +19,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - Two unions that would share an enum name are told apart by their owner, never by a number.
 - A TypeScript enum is an enum named by the slice and the enum.
 - A member that reads null takes a nullable type, and one that refuses a null write is read only.
-- A union of scalars with a string is written once per branch.
+- A union of scalars with a string is written once per branch, a date's named Date, and a branch with no form of its own gets a coverage line that names it.
 - A payload member EJ2 types as a union keeps a door per branch when the probe saw more than one kind.
 - Untyped data is the caller's rows under a `ROWS` name as a property and an argument, and as any return.
 - A member EJ2 types as one row or a list of them gets a door for each, the list's named with Rows.
@@ -87,9 +87,10 @@ when a line here and a test there differ. The lines under the last heading are h
 
 - An event's payload is its named type, else what the probe saw, else no door.
 - An event door never takes optional.
+- An event gets a door on the component alone, and an event of a nested object a coverage line that names why.
 - A callback that answers with a promise gets no door.
 - A function that answers a value is a callback when its argument and answer have one type each.
-- A template is text, and a callback once the probe saw it called.
+- A template is text, and a callback once the probe saw it called, whose summary says EJ2 renders its answer as HTML.
 - A Function is a template only beside a string or under a Template name.
 - An event whose argument is a DOM event takes the DOM event's mirror.
 
@@ -106,6 +107,8 @@ when a line here and a test there differ. The lines under the last heading are h
 - The probe records a value that is the browser's File as a file, and a member it saw hold one reads as the core's BrowserFile.
 - A member the slice names under `files` needs the probe to see it hold a File, and a name it saw hold none is refused.
 - A record opens with the EJ2 version the probe page loaded, and one whose version is not the pinned one is refused, naming both.
+- A run refuses each of its slices while the EJ2 installed is not the pinned one, naming both.
+- A gesture that throws ends the page that probes one event or template alone, and fails the probe anywhere else, naming the slice and the gesture.
 - A call the page raises from a timer after a gesture is recorded: a gesture ends once the calls the probe saw have not grown for 1000 ms, read every 50 ms, and a page whose calls still grow 10000 ms after it is refused by their names.
 
 ## What does a probe run hold?

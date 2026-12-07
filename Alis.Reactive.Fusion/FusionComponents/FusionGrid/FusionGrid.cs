@@ -423,7 +423,7 @@ public sealed class FusionGrid : FusionComponent
     /// <summary>The detail template allows you to show or hide additional information about a particular row.</summary>
     public WriteOnly<string> DetailTemplate => WriteOnly<string>();
 
-    /// <summary>The detail template allows you to show or hide additional information about a particular row.</summary>
+    /// <summary>The detail template allows you to show or hide additional information about a particular row. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<DetailTemplateArgs, string> DetailTemplateCallback => Callback<DetailTemplateArgs, string>(name: "detailTemplate");
 
     /// <summary>Changes a particular cell into edited state based on the row index and field name provided in the batch mode.</summary>
@@ -441,7 +441,7 @@ public sealed class FusionGrid : FusionComponent
     /// <summary>The empty record template that renders customized element or text or image instead of displaying the empty record message in the grid.</summary>
     public WriteOnly<string> EmptyRecordTemplate => WriteOnly<string>();
 
-    /// <summary>The empty record template that renders customized element or text or image instead of displaying the empty record message in the grid.</summary>
+    /// <summary>The empty record template that renders customized element or text or image instead of displaying the empty record message in the grid. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<EmptyRecordTemplateArgs, string> EmptyRecordTemplateCallback => Callback<EmptyRecordTemplateArgs, string>(name: "emptyRecordTemplate");
 
     /// <summary>If enableAdaptiveUI set to true the grid filter, sort, and edit dialogs render adaptively.</summary>
@@ -1131,7 +1131,7 @@ public sealed class FusionGrid : FusionComponent
     /// <summary>It used to render pager template.</summary>
     public WriteOnly<string> PagerTemplate => WriteOnly<string>();
 
-    /// <summary>It used to render pager template.</summary>
+    /// <summary>It used to render pager template. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<PagerTemplateArgs, string> PagerTemplateCallback => Callback<PagerTemplateArgs, string>(name: "pagerTemplate");
 
     /// <summary>Gets the parent Grid details.</summary>
@@ -1272,7 +1272,7 @@ public sealed class FusionGrid : FusionComponent
     /// <summary>The row template that renders customized rows from the given template.</summary>
     public WriteOnly<string> RowTemplate => WriteOnly<string>();
 
-    /// <summary>The row template that renders customized rows from the given template.</summary>
+    /// <summary>The row template that renders customized rows from the given template. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<RowTemplateArgs, string> RowTemplateCallback => Callback<RowTemplateArgs, string>(name: "rowTemplate");
 
     /// <summary>Saves the cell that is currently edited.</summary>
@@ -1506,7 +1506,7 @@ public sealed class FusionGrid : FusionComponent
     /// <summary>It used to render toolbar template.</summary>
     public WriteOnly<string> ToolbarTemplate => WriteOnly<string>();
 
-    /// <summary>It used to render toolbar template.</summary>
+    /// <summary>It used to render toolbar template. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ToolbarTemplateArgs, string> ToolbarTemplateCallback => Callback<ToolbarTemplateArgs, string>(name: "toolbarTemplate");
 
     /// <summary>Ungroups a column by column name.</summary>
@@ -2112,6 +2112,9 @@ public sealed class FusionGrid : FusionComponent
         public Column Column => LiveObject<Column>(optional: true);
 
         /// <summary>Mirrors EJ2's data.</summary>
+        public WriteOnly<DateTime> DataDate => WriteOnly<DateTime>(name: "data", optional: true);
+
+        /// <summary>Mirrors EJ2's data.</summary>
         public WriteOnly<bool> DataBoolean => WriteOnly<bool>(name: "data", optional: true);
 
         /// <summary>Mirrors EJ2's data.</summary>
@@ -2458,15 +2461,6 @@ public sealed class FusionGrid : FusionComponent
     [Mirrors("@syncfusion/ej2-grids", "GridModel")]
     public sealed class GridModel : JsObject
     {
-        /// <summary>Triggers when Grid actions such as sorting, filtering, paging, grouping etc., starts.</summary>
-        public Event<ActionBeginEventArgs> ActionBegin => Event<ActionBeginEventArgs>();
-
-        /// <summary>Triggers when Grid actions such as sorting, filtering, paging, grouping etc.</summary>
-        public Event<ActionCompleteEventArgs> ActionComplete => Event<ActionCompleteEventArgs>();
-
-        /// <summary>Triggers when any Grid action failed to achieve the desired results.</summary>
-        public Event<FailureEventArgs> ActionFailure => Event<FailureEventArgs>();
-
         /// <summary>One of the adaptiveUIMode enumeration that specifies the Adaptive Mode.</summary>
         public Property<FusionGridAdaptiveMode> AdaptiveUIMode => Property<FusionGridAdaptiveMode>(optional: true);
 
@@ -2515,84 +2509,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>If autoFit set to true, then it will auto fit the columns based on given width.</summary>
         public Property<bool> AutoFit => Property<bool>(optional: true);
 
-        /// <summary>Triggers when records are added in batch mode.</summary>
-        public Event<BatchAddArgs> BatchAdd => Event<BatchAddArgs>();
-
-        /// <summary>Triggers when cancel the batch edit changes batch mode.</summary>
-        public Event<BatchCancelArgs> BatchCancel => Event<BatchCancelArgs>();
-
-        /// <summary>Triggers when records are deleted in batch mode.</summary>
-        public Event<BatchDeleteArgs> BatchDelete => Event<BatchDeleteArgs>();
-
-        /// <summary>Triggers before Grid autoFill action.</summary>
-        public Event<BeforeAutoFillEventArgs> BeforeAutoFill => Event<BeforeAutoFillEventArgs>();
-
-        /// <summary>Triggers before records are added in batch mode.</summary>
-        public Event<BeforeBatchAddArgs> BeforeBatchAdd => Event<BeforeBatchAddArgs>();
-
-        /// <summary>Triggers before records are deleted in batch mode.</summary>
-        public Event<BeforeBatchDeleteArgs> BeforeBatchDelete => Event<BeforeBatchDeleteArgs>();
-
-        /// <summary>Triggers before records are saved in batch mode.</summary>
-        public Event<BeforeBatchSaveArgs> BeforeBatchSave => Event<BeforeBatchSaveArgs>();
-
-        /// <summary>Triggers before Grid copy action.</summary>
-        public Event<BeforeCopyEventArgs> BeforeCopy => Event<BeforeCopyEventArgs>();
-
-        /// <summary>Event triggered before the custom filter dialog is opened.</summary>
-        public Event<BeforeCustomFilterOpenEventArgs> BeforeCustomFilterOpen => Event<BeforeCustomFilterOpenEventArgs>();
-
-        /// <summary>Triggers before data is bound to Grid.</summary>
-        public Event<BeforeDataBoundArgs> BeforeDataBound => Event<BeforeDataBoundArgs>();
-
-        /// <summary>Event triggered before a detail template row is removed from the DOM.</summary>
-        public Event<BeforeDetailTemplateDetachEventArgs> BeforeDetailTemplateDetach => Event<BeforeDetailTemplateDetachEventArgs>();
-
-        /// <summary>Triggers before Grid data is exported to Excel file.</summary>
-        public Event<BeforeExcelExportEventArgs> BeforeExcelExport => Event<BeforeExcelExportEventArgs>();
-
-        /// <summary>Triggers before adaptive filter and sort dialogs open.</summary>
-        public Event<AdaptiveDialogEventArgs> BeforeOpenAdaptiveDialog => Event<AdaptiveDialogEventArgs>();
-
-        /// <summary>Triggers before the columnChooser open.</summary>
-        public Event<ColumnChooserEventArgs> BeforeOpenColumnChooser => Event<ColumnChooserEventArgs>();
-
-        /// <summary>Triggers before Grid paste action.</summary>
-        public Event<BeforePasteEventArgs> BeforePaste => Event<BeforePasteEventArgs>();
-
-        /// <summary>Triggers before Grid data is exported to PDF document.</summary>
-        public Event<BeforePdfExportEventArgs> BeforePdfExport => Event<BeforePdfExportEventArgs>();
-
-        /// <summary>Triggers before the print action starts.</summary>
-        public Event<PrintEventArgs> BeforePrint => Event<PrintEventArgs>();
-
-        /// <summary>Triggers before the record is to be edit.</summary>
-        public Event<BeginEditArgs> BeginEdit => Event<BeginEditArgs>();
-
-        /// <summary>Triggers when a particular selected cell is deselected.</summary>
-        public Event<CellDeselectEventArgs> CellDeselected => Event<CellDeselectEventArgs>();
-
-        /// <summary>Triggers before the selected cell is deselecting.</summary>
-        public Event<CellDeselectEventArgs> CellDeselecting => Event<CellDeselectEventArgs>();
-
-        /// <summary>Triggers when the cell is being edited.</summary>
-        public Event<CellEditArgs> CellEdit => Event<CellEditArgs>();
-
-        /// <summary>Triggers when the cell is being saved.</summary>
-        public Event<CellSaveArgs> CellSave => Event<CellSaveArgs>();
-
-        /// <summary>Triggers after the cell is saved.</summary>
-        public Event<CellSaveArgs> CellSaved => Event<CellSaveArgs>();
-
-        /// <summary>Triggers after a cell is selected.</summary>
-        public Event<CellSelectEventArgs> CellSelected => Event<CellSelectEventArgs>();
-
-        /// <summary>Triggers before any cell selection occurs.</summary>
-        public Event<CellSelectingEventArgs> CellSelecting => Event<CellSelectingEventArgs>();
-
-        /// <summary>Triggers when the check box state change in checkbox column.</summary>
-        public Event<CheckBoxChangeEventArgs> CheckBoxChange => Event<CheckBoxChangeEventArgs>();
-
         /// <summary>Defines Grid options to render child Grid.</summary>
         public GridModel ChildGrid => LiveObject<GridModel>(optional: true);
 
@@ -2602,56 +2518,14 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Configures the column chooser in the Grid.</summary>
         public ColumnChooserSettingsModel ColumnChooserSettings => LiveObject<ColumnChooserSettingsModel>(optional: true);
 
-        /// <summary>Triggers when the grid actions such as Sorting, Paging, Grouping etc., are done to get column dataSource.</summary>
-        public Event<ColumnDataStateChangeEventArgs> ColumnDataStateChange => Event<ColumnDataStateChangeEventArgs>();
-
-        /// <summary>Triggers when a selected column is deselected.</summary>
-        public Event<ColumnDeselectEventArgs> ColumnDeselected => Event<ColumnDeselectEventArgs>();
-
-        /// <summary>Triggers before deselecting the selected column.</summary>
-        public Event<ColumnDeselectEventArgs> ColumnDeselecting => Event<ColumnDeselectEventArgs>();
-
-        /// <summary>Triggers when column header element is dragged (moved) continuously.</summary>
-        public Event<ColumnDragEventArgs> ColumnDrag => Event<ColumnDragEventArgs>();
-
-        /// <summary>Triggers when column header element drag (move) starts.</summary>
-        public Event<ColumnDragEventArgs> ColumnDragStart => Event<ColumnDragEventArgs>();
-
-        /// <summary>Triggers when a column header element is dropped on the target column.</summary>
-        public Event<ColumnDragEventArgs> ColumnDrop => Event<ColumnDragEventArgs>();
-
-        /// <summary>Triggers when click on column menu.</summary>
-        public Event<MenuEventArgs> ColumnMenuClick => Event<MenuEventArgs>();
-
-        /// <summary>Triggers before the column menu closes.</summary>
-        public Event<ColumnMenuOpenEventArgs> ColumnMenuClose => Event<ColumnMenuOpenEventArgs>();
-
         /// <summary>columnMenuItems defines both built-in and custom column menu items.</summary>
         public Property<IReadOnlyList<FusionGridColumnMenuItems>?> ColumnMenuItems => Property<IReadOnlyList<FusionGridColumnMenuItems>?>(optional: true);
 
         /// <summary>columnMenuItems defines both built-in and custom column menu items.</summary>
         public WriteOnly<IReadOnlyList<FusionGridColumnMenuItemModel>?> ColumnMenuItemsObjects => WriteOnly<IReadOnlyList<FusionGridColumnMenuItemModel>?>(name: "columnMenuItems", optional: true);
 
-        /// <summary>Triggers before column menu opens.</summary>
-        public Event<ColumnMenuOpenEventArgs> ColumnMenuOpen => Event<ColumnMenuOpenEventArgs>();
-
         /// <summary>columnQueryModeprovides options to retrive data from the datasource.Their types are All: It Retrives whole datasource.</summary>
         public Property<FusionGridColumnQueryModeType> ColumnQueryMode => Property<FusionGridColumnQueryModeType>(optional: true);
-
-        /// <summary>Triggers after a column is selected.</summary>
-        public Event<ColumnSelectEventArgs> ColumnSelected => Event<ColumnSelectEventArgs>();
-
-        /// <summary>Triggers before column selection occurs.</summary>
-        public Event<ColumnSelectingEventArgs> ColumnSelecting => Event<ColumnSelectingEventArgs>();
-
-        /// <summary>Triggers when command button is clicked.</summary>
-        public Event<CommandClickEventArgs> CommandClick => Event<CommandClickEventArgs>();
-
-        /// <summary>Triggers when click on context menu.</summary>
-        public Event<ContextMenuClickEventArgs> ContextMenuClick => Event<ContextMenuClickEventArgs>();
-
-        /// <summary>Triggers before the context menu closes.</summary>
-        public Event<ContextMenuOpenEventArgs> ContextMenuClose => Event<ContextMenuOpenEventArgs>();
 
         /// <summary>contextMenuItems defines both built-in and custom context menu items.</summary>
         public Property<IReadOnlyList<FusionGridContextMenuItems>?> ContextMenuItems => Property<IReadOnlyList<FusionGridContextMenuItems>?>(optional: true);
@@ -2659,17 +2533,11 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>contextMenuItems defines both built-in and custom context menu items.</summary>
         public WriteOnly<IReadOnlyList<FusionGridContextMenuItemModel>?> ContextMenuItemsObjects => WriteOnly<IReadOnlyList<FusionGridContextMenuItemModel>?>(name: "contextMenuItems", optional: true);
 
-        /// <summary>Triggers before context menu opens.</summary>
-        public Event<ContextMenuOpenEventArgs> ContextMenuOpen => Event<ContextMenuOpenEventArgs>();
-
         /// <summary>Defines the own class for the grid element.</summary>
         public Property<string> CssClass => Property<string>(optional: true);
 
         /// <summary>Gets or sets the current action details.</summary>
         public ActionArgs CurrentAction => LiveObject<ActionArgs>(optional: true);
-
-        /// <summary>Triggers when data source is populated in the Grid.</summary>
-        public Event<DataBoundEventArgs> DataBound => Event<DataBoundEventArgs>();
 
         /// <summary>It is used to render grid table rows.</summary>
         public Property<IReadOnlyList<TRow>> DataSource<TRow>() => Property<IReadOnlyList<TRow>>(optional: true);
@@ -2677,28 +2545,10 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>It is used to render grid table rows.</summary>
         public WriteOnly<FusionGridDataResult<TRow>> DataSourceDataResult<TRow>() => WriteOnly<FusionGridDataResult<TRow>>(name: "dataSource", optional: true);
 
-        /// <summary>Triggers when the grid data is added, deleted and updated.</summary>
-        public Event<DataSourceChangedEventArgs> DataSourceChanged => Event<DataSourceChangedEventArgs>();
-
-        /// <summary>Triggers when the grid actions such as Sorting, Paging, Grouping etc., are done.</summary>
-        public Event<DataStateChangeEventArgs> DataStateChange => Event<DataStateChangeEventArgs>();
-
-        /// <summary>Triggers when the component is destroyed.</summary>
-        public Event<DestroyedEventArgs> Destroyed => Event<DestroyedEventArgs>();
-
-        /// <summary>Triggers before collapsing the detail row.</summary>
-        public Event<DetailExpandCollapseArgs> DetailCollapse => Event<DetailExpandCollapseArgs>();
-
-        /// <summary>Triggers after detail row expands.</summary>
-        public Event<DetailDataBoundEventArgs> DetailDataBound => Event<DetailDataBoundEventArgs>();
-
-        /// <summary>Triggers before expanding the detail row.</summary>
-        public Event<DetailExpandCollapseArgs> DetailExpand => Event<DetailExpandCollapseArgs>();
-
         /// <summary>The detail template allows you to show or hide additional information about a particular row.</summary>
         public WriteOnly<string> DetailTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>The detail template allows you to show or hide additional information about a particular row.</summary>
+        /// <summary>The detail template allows you to show or hide additional information about a particular row. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<DetailTemplateArgs, string> DetailTemplateCallback => Callback<DetailTemplateArgs, string>(name: "detailTemplate", optional: true);
 
         /// <summary>Configures the edit settings.</summary>
@@ -2710,7 +2560,7 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>The empty record template that renders customized element or text or image instead of displaying the empty record message in the grid.</summary>
         public WriteOnly<string> EmptyRecordTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>The empty record template that renders customized element or text or image instead of displaying the empty record message in the grid.</summary>
+        /// <summary>The empty record template that renders customized element or text or image instead of displaying the empty record message in the grid. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<EmptyRecordTemplateArgs, string> EmptyRecordTemplateCallback => Callback<EmptyRecordTemplateArgs, string>(name: "emptyRecordTemplate", optional: true);
 
         /// <summary>If enableAdaptiveUI set to true the grid filter, sort, and edit dialogs render adaptively.</summary>
@@ -2761,29 +2611,8 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>If enableVirtualization set to true, then the Grid will render only the rows visible within the view-port and load subsequent rows on vertical scrolling.</summary>
         public Property<bool> EnableVirtualization => Property<bool>(optional: true);
 
-        /// <summary>Triggers before exporting aggregate cell to Excel document.</summary>
-        public Event<AggregateQueryCellInfoEventArgs> ExcelAggregateQueryCellInfo => Event<AggregateQueryCellInfoEventArgs>();
-
-        /// <summary>Triggers after Grid data is exported to Excel file.</summary>
-        public Event<ExcelExportCompleteArgs> ExcelExportComplete => Event<ExcelExportCompleteArgs>();
-
-        /// <summary>Triggers before exporting each header cell to Excel file.</summary>
-        public Event<ExcelHeaderQueryCellInfoEventArgs> ExcelHeaderQueryCellInfo => Event<ExcelHeaderQueryCellInfoEventArgs>();
-
-        /// <summary>Triggers before exporting each cell to Excel file.</summary>
-        public Event<ExcelQueryCellInfoEventArgs> ExcelQueryCellInfo => Event<ExcelQueryCellInfoEventArgs>();
-
-        /// <summary>Triggers before exporting each detail Grid to PDF document.</summary>
-        public Event<ExportDetailDataBoundEventArgs> ExportDetailDataBound => Event<ExportDetailDataBoundEventArgs>();
-
-        /// <summary>Triggers before exporting each detail template.</summary>
-        public Event<ExportDetailTemplateEventArgs> ExportDetailTemplate => Event<ExportDetailTemplateEventArgs>();
-
         /// <summary>Defines the id of the grids that needs to be exported.</summary>
         public Property<IReadOnlyList<string>?> ExportGrids => Property<IReadOnlyList<string>?>(optional: true);
-
-        /// <summary>Triggers before exporting each caption row to PDF/Excel/CSV document.</summary>
-        public Event<ExportGroupCaptionEventArgs> ExportGroupCaption => Event<ExportGroupCaptionEventArgs>();
 
         /// <summary>Configures the filter settings of the Grid.</summary>
         public FilterSettingsModel FilterSettings => LiveObject<FilterSettingsModel>(optional: true);
@@ -2799,9 +2628,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Configures the group settings.</summary>
         public GroupSettingsModel GroupSettings => LiveObject<GroupSettingsModel>(optional: true);
-
-        /// <summary>Triggered for stacked header.</summary>
-        public Event<HeaderCellInfoEventArgs> HeaderCellInfo => Event<HeaderCellInfoEventArgs>();
 
         /// <summary>Defines the scrollable height of the grid content.</summary>
         public WriteOnly<double> HeightNumber => WriteOnly<double>(name: "height", optional: true);
@@ -2821,18 +2647,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Determines whether a row can be selected.</summary>
         public Callback<IsRowSelectableEventArgs, bool> IsRowSelectable => Callback<IsRowSelectableEventArgs, bool>(optional: true);
 
-        /// <summary>Triggers when any keyboard keys are pressed inside the grid.</summary>
-        public Event<KeyboardEvent> KeyPressed => Event<KeyboardEvent>();
-
-        /// <summary>Triggers when collapse the caption row in lazy load grouping.</summary>
-        public Event<LazyLoadArgs> LazyLoadGroupCollapse => Event<LazyLoadArgs>();
-
-        /// <summary>Triggers when expand the caption row in lazy load grouping.</summary>
-        public Event<LazyLoadArgs> LazyLoadGroupExpand => Event<LazyLoadArgs>();
-
-        /// <summary>This event allows customization of Grid properties before rendering.</summary>
-        public Event<LoadEventArgs> Load => Event<LoadEventArgs>();
-
         /// <summary>Configures the Loading Indicator of the Grid.</summary>
         public LoadingIndicatorModel LoadingIndicator => LiveObject<LoadingIndicatorModel>(optional: true);
 
@@ -2845,26 +2659,11 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>It used to render pager template.</summary>
         public WriteOnly<string> PagerTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It used to render pager template.</summary>
+        /// <summary>It used to render pager template. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<PagerTemplateArgs, string> PagerTemplateCallback => Callback<PagerTemplateArgs, string>(name: "pagerTemplate", optional: true);
 
         /// <summary>Gets the parent Grid details.</summary>
         public ParentDetailsObject ParentDetails => LiveObject<ParentDetailsObject>(optional: true);
-
-        /// <summary>Triggers before exporting aggregate cell to PDF document.</summary>
-        public Event<AggregateQueryCellInfoEventArgs> PdfAggregateQueryCellInfo => Event<AggregateQueryCellInfoEventArgs>();
-
-        /// <summary>Triggers after Grid data is exported to PDF document.</summary>
-        public Event<PdfExportCompleteArgs> PdfExportComplete => Event<PdfExportCompleteArgs>();
-
-        /// <summary>Triggers before exporting each header cell to PDF document.</summary>
-        public Event<PdfHeaderQueryCellInfoEventArgs> PdfHeaderQueryCellInfo => Event<PdfHeaderQueryCellInfoEventArgs>();
-
-        /// <summary>Triggers before exporting each cell to PDF document.</summary>
-        public Event<PdfQueryCellInfoEventArgs> PdfQueryCellInfo => Event<PdfQueryCellInfoEventArgs>();
-
-        /// <summary>Triggers after print action is completed.</summary>
-        public Event<PrintEventArgs> PrintComplete => Event<PrintEventArgs>();
 
         /// <summary>Defines the print modes.</summary>
         public Property<FusionGridExportType> PrintMode => Property<FusionGridExportType>(optional: true);
@@ -2872,50 +2671,11 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Defines the external [Query](https://ej2.syncfusion.com/documentation/api/data/query) that will be executed along with data processing.</summary>
         public QueryObject Query => LiveObject<QueryObject>(optional: true, nullable: true);
 
-        /// <summary>Triggered every time a request is made to access cell information, element, or data.</summary>
-        public Event<QueryCellInfoEventArgs> QueryCellInfo => Event<QueryCellInfoEventArgs>();
-
         /// <summary>Defines the relationship between parent and child datasource.</summary>
         public Property<string> QueryString => Property<string>(optional: true);
 
-        /// <summary>Triggers when record is clicked.</summary>
-        public Event<RecordClickEventArgs> RecordClick => Event<RecordClickEventArgs>();
-
-        /// <summary>Triggers when record is double clicked.</summary>
-        public Event<RecordDoubleClickEventArgs> RecordDoubleClick => Event<RecordDoubleClickEventArgs>();
-
         /// <summary>Defines the resizing behavior of the Grid.</summary>
         public ResizeSettingsModel ResizeSettings => LiveObject<ResizeSettingsModel>(optional: true);
-
-        /// <summary>Triggers when column resize starts.</summary>
-        public Event<ResizeArgs> ResizeStart => Event<ResizeArgs>();
-
-        /// <summary>Triggers when column resize ends.</summary>
-        public Event<ResizeArgs> ResizeStop => Event<ResizeArgs>();
-
-        /// <summary>Triggers on column resizing.</summary>
-        public Event<ResizeArgs> Resizing => Event<ResizeArgs>();
-
-        /// <summary>Triggered every time a request is made to access row information, element, or data.</summary>
-        public Event<RowDataBoundEventArgs> RowDataBound => Event<RowDataBoundEventArgs>();
-
-        /// <summary>Triggers when a selected row is deselected.</summary>
-        public Event<RowDeselectEventArgs> RowDeselected => Event<RowDeselectEventArgs>();
-
-        /// <summary>Triggers before deselecting the selected row.</summary>
-        public Event<RowDeselectingEventArgs> RowDeselecting => Event<RowDeselectingEventArgs>();
-
-        /// <summary>Triggers when row elements are dragged (moved) continuously.</summary>
-        public Event<RowDragEventArgs> RowDrag => Event<RowDragEventArgs>();
-
-        /// <summary>Triggers when row element's drag(move) starts.</summary>
-        public Event<RowDragEventArgs> RowDragStart => Event<RowDragEventArgs>();
-
-        /// <summary>Triggers when row element's before drag(move).</summary>
-        public Event<RowDragEventArgs> RowDragStartHelper => Event<RowDragEventArgs>();
-
-        /// <summary>Triggers when row elements are dropped on the target row.</summary>
-        public Event<RowDragEventArgs> RowDrop => Event<RowDragEventArgs>();
 
         /// <summary>Configures the row drop settings.</summary>
         public RowDropSettingsModel RowDropSettings => LiveObject<RowDropSettingsModel>(optional: true);
@@ -2926,16 +2686,10 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Defines the grid row elements rendering direction.</summary>
         public Property<FusionGridRowRenderingDirection> RowRenderingMode => Property<FusionGridRowRenderingDirection>(optional: true);
 
-        /// <summary>Triggers after a row is selected.</summary>
-        public Event<RowSelectEventArgs> RowSelected => Event<RowSelectEventArgs>();
-
-        /// <summary>Triggers before row selection occurs.</summary>
-        public Event<RowSelectingEventArgs> RowSelecting => Event<RowSelectingEventArgs>();
-
         /// <summary>The row template that renders customized rows from the given template.</summary>
         public WriteOnly<string> RowTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>The row template that renders customized rows from the given template.</summary>
+        /// <summary>The row template that renders customized rows from the given template. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<RowTemplateArgs, string> RowTemplateCallback => Callback<RowTemplateArgs, string>(name: "rowTemplate", optional: true);
 
         /// <summary>Configures the search behavior in the Grid.</summary>
@@ -2962,13 +2716,10 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Configures the text wrap in the Grid.</summary>
         public TextWrapSettingsModel TextWrapSettings => LiveObject<TextWrapSettingsModel>(optional: true);
 
-        /// <summary>Triggers when toolbar item is clicked.</summary>
-        public Event<ClickEventArgs> ToolbarClick => Event<ClickEventArgs>();
-
         /// <summary>It used to render toolbar template.</summary>
         public WriteOnly<string> ToolbarTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>It used to render toolbar template.</summary>
+        /// <summary>It used to render toolbar template. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<ToolbarTemplateArgs, string> ToolbarTemplateCallback => Callback<ToolbarTemplateArgs, string>(name: "toolbarTemplate", optional: true);
 
         /// <summary>Defines the Grid width.</summary>
@@ -3977,6 +3728,9 @@ public sealed class FusionGrid : FusionComponent
         public ExcelStyle Style => LiveObject<ExcelStyle>(optional: true, nullable: true);
 
         /// <summary>Defines the value of the current cell.</summary>
+        public WriteOnly<DateTime> ValueDate => WriteOnly<DateTime>(name: "value", optional: true);
+
+        /// <summary>Defines the value of the current cell.</summary>
         public WriteOnly<bool> ValueBoolean => WriteOnly<bool>(name: "value", optional: true);
 
         /// <summary>Defines the value of the current cell.</summary>
@@ -4297,6 +4051,9 @@ public sealed class FusionGrid : FusionComponent
         public WriteOnly<FusionGridDataResult<TRow>> DataSourceDataResult<TRow>() => WriteOnly<FusionGridDataResult<TRow>>(name: "dataSource");
 
         /// <summary>Defines default values for the component when adding a new record to the Grid.</summary>
+        public WriteOnly<DateTime> DefaultValueDate => WriteOnly<DateTime>(name: "defaultValue");
+
+        /// <summary>Defines default values for the component when adding a new record to the Grid.</summary>
         public WriteOnly<bool> DefaultValueBoolean => WriteOnly<bool>(name: "defaultValue");
 
         /// <summary>Defines default values for the component when adding a new record to the Grid.</summary>
@@ -4604,9 +4361,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Mirrors EJ2's isServerRendered.</summary>
         public Property<bool> IsServerRendered => Property<bool>();
-
-        /// <summary>Specifies the listener when keyboard actions is performed.</summary>
-        public Event<KeyboardEventArgs> KeyAction => Event<KeyboardEventArgs>();
 
         /// <summary>Specifies key combination and it respective action name.</summary>
         public Property<IReadOnlyDictionary<string, string>?> KeyConfigs => Property<IReadOnlyDictionary<string, string>?>();
@@ -6143,15 +5897,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
 
-        /// <summary>Event triggers before the dialog is closed.</summary>
-        public Event<BeforeCloseEventArgs> BeforeClose => Event<BeforeCloseEventArgs>();
-
-        /// <summary>Event triggers when the dialog is being opened.</summary>
-        public Event<BeforeOpenEventArgs> BeforeOpen => Event<BeforeOpenEventArgs>();
-
-        /// <summary>Event triggers before sanitize the value.</summary>
-        public Event<BeforeSanitizeHtmlArgs> BeforeSanitizeHtml => Event<BeforeSanitizeHtmlArgs>();
-
         /// <summary>Configures the action buttons that contains button properties with primary attributes and click events.</summary>
         public LiveObjects<ButtonPropsModel> Buttons => LiveObjects<ButtonPropsModel>();
 
@@ -6169,9 +5914,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>To destroy the widget.</summary>
         public void Destroy() => Method();
-
-        /// <summary>Event triggers when the dialog is destroyed.</summary>
-        public Event<EventObject> Destroyed => Event<EventObject>();
 
         /// <summary>Mirrors EJ2's ej2StatePersistenceVersion.</summary>
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
@@ -6856,20 +6598,8 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
 
-        /// <summary>Triggers before closing the menu.</summary>
-        public Event<BeforeOpenCloseMenuEventArgs> BeforeClose => Event<BeforeOpenCloseMenuEventArgs>();
-
-        /// <summary>Triggers while rendering each menu item.</summary>
-        public Event<MenuEventArgs> BeforeItemRender => Event<MenuEventArgs>();
-
-        /// <summary>Triggers before opening the menu item.</summary>
-        public Event<BeforeOpenCloseMenuEventArgs> BeforeOpen => Event<BeforeOpenCloseMenuEventArgs>();
-
         /// <summary>Closes the ContextMenu if it is opened.</summary>
         public void Close() => Method();
-
-        /// <summary>Triggers once the component rendering is completed.</summary>
-        public Event<EventObject> Created => Event<EventObject>();
 
         /// <summary>Defines class/multiple classes separated by a space in the Menu wrapper.</summary>
         public Property<string> CssClass => Property<string>();
@@ -6976,12 +6706,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Overrides the global culture and localization value for this component.</summary>
         public Property<string> Locale => Property<string>();
 
-        /// <summary>Triggers while closing the menu.</summary>
-        public Event<OpenCloseMenuEventArgs> OnClose => Event<OpenCloseMenuEventArgs>();
-
-        /// <summary>Triggers while opening the menu item.</summary>
-        public Event<OpenCloseMenuEventArgs> OnOpen => Event<OpenCloseMenuEventArgs>();
-
         /// <summary>This method is used to open the ContextMenu in specified position.</summary>
         public void Open(Arg<double> top, Arg<double> left, TypedSource<HTMLElement?> target) => Method([top, left, (Arg<HTMLElement?>)target]);
 
@@ -6996,9 +6720,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>It is used to remove the menu items from the Menu based on the items text.</summary>
         public void RemoveItems(Arg<IReadOnlyList<string>> items) => Method([items]);
-
-        /// <summary>Triggers while selecting menu item.</summary>
-        public Event<MenuEventArgs> Select => Event<MenuEventArgs>();
 
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();
@@ -8002,98 +7723,6 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> EnableAriaLabel => Property<bool>(optional: true);
     }
 
-    /// <summary>KeyboardEvents.</summary>
-    [Mirrors("@syncfusion/ej2-base", "KeyboardEventArgs")]
-    public sealed class KeyboardEventArgs : JsObject
-    {
-        /// <summary>Mirrors EJ2's NONE.</summary>
-        public ReadOnly<double> NONE => ReadOnly<double>(name: "NONE");
-
-        /// <summary>action of the KeyboardEvent.</summary>
-        public Property<string> Action => Property<string>();
-
-        /// <summary>The KeyboardEvent.altKey read-only property is a boolean value that indicates if the alt key (Option or ⌥ on macOS) was pressed (true) or not (false) when the event occurred.</summary>
-        public ReadOnly<bool> AltKey => ReadOnly<bool>();
-
-        /// <summary>The bubbles read-only property of the Event interface indicates whether the event bubbles up through the DOM tree or not.</summary>
-        public ReadOnly<bool> Bubbles => ReadOnly<bool>();
-
-        /// <summary>The cancelable read-only property of the Event interface indicates whether the event can be canceled, and therefore prevented as if the event never happened.</summary>
-        public ReadOnly<bool> Cancelable => ReadOnly<bool>();
-
-        /// <summary>The KeyboardEvent.code property represents a physical key on the keyboard (as opposed to the character generated by pressing the key).</summary>
-        public ReadOnly<string> Code => ReadOnly<string>();
-
-        /// <summary>The read-only composed property of the Event interface returns a boolean value which indicates whether or not the event will propagate across the shadow DOM boundary into the standard DOM.</summary>
-        public ReadOnly<bool> Composed => ReadOnly<bool>();
-
-        /// <summary>The composedPath() method of the Event interface returns the event's path which is an array of the objects on which listeners will be invoked.</summary>
-        public LiveObjects<EventTarget> ComposedPath() => ReturnedObjects<EventTarget>();
-
-        /// <summary>The KeyboardEvent.ctrlKey read-only property returns a boolean value that indicates if the control key was pressed (true) or not (false) when the event occurred.</summary>
-        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
-
-        /// <summary>The currentTarget read-only property of the Event interface identifies the element to which the event handler has been attached.</summary>
-        public EventTarget CurrentTarget => LiveObject<EventTarget>(nullable: true);
-
-        /// <summary>The defaultPrevented read-only property of the Event interface returns a boolean value indicating whether or not the call to Event.preventDefault() canceled the event.</summary>
-        public ReadOnly<bool> DefaultPrevented => ReadOnly<bool>();
-
-        /// <summary>The UIEvent.detail read-only property, when non-zero, provides the current (or next, depending on the event) click count.</summary>
-        public ReadOnly<double> Detail => ReadOnly<double>();
-
-        /// <summary>The eventPhase read-only property of the Event interface indicates which phase of the event flow is currently being evaluated.</summary>
-        public ReadOnly<double> EventPhase => ReadOnly<double>();
-
-        /// <summary>The KeyboardEvent.getModifierState() method returns the current state of the specified modifier key: true if the modifier is active (that is the modifier key is pressed or locked), otherwise, false.</summary>
-        public MethodResult<bool> GetModifierState(Arg<string> keyArg) => Method<bool>([keyArg]);
-
-        /// <summary>The KeyboardEvent.isComposing read-only property returns a boolean value indicating if the event is fired within a composition session, i.e., after compositionstart and before compositionend.</summary>
-        public ReadOnly<bool> IsComposing => ReadOnly<bool>();
-
-        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
-        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
-
-        /// <summary>The KeyboardEvent interface's key read-only property returns the value of the key pressed by the user, taking into consideration the state of modifier keys such as Shift as well as the keyboard locale and layout.</summary>
-        public ReadOnly<string> Key => ReadOnly<string>();
-
-        /// <summary>The KeyboardEvent.location read-only property returns an unsigned long representing the location of the key on the keyboard or other input device.</summary>
-        public ReadOnly<double> Location => ReadOnly<double>();
-
-        /// <summary>The KeyboardEvent.metaKey read-only property returning a boolean value that indicates if the Meta key was pressed (true) or not (false) when the event occurred.</summary>
-        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
-
-        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
-        public void PreventDefault() => Method();
-
-        /// <summary>The repeat read-only property of the KeyboardEvent interface returns a boolean value that is true if the given key is being held down such that it is automatically repeating.</summary>
-        public ReadOnly<bool> Repeat => ReadOnly<bool>();
-
-        /// <summary>The KeyboardEvent.shiftKey read-only property is a boolean value that indicates if the shift key was pressed (true) or not (false) when the event occurred.</summary>
-        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
-
-        /// <summary>The stopImmediatePropagation() method of the Event interface prevents other listeners of the same event from being called.</summary>
-        public void StopImmediatePropagation() => Method();
-
-        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
-        public void StopPropagation() => Method();
-
-        /// <summary>The read-only target property of the Event interface is a reference to the object onto which the event was dispatched.</summary>
-        public EventTarget Target => LiveObject<EventTarget>(nullable: true);
-
-        /// <summary>The timeStamp read-only property of the Event interface returns the time (in milliseconds) at which the event was created.</summary>
-        public ReadOnly<double> TimeStamp => ReadOnly<double>();
-
-        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
-        public ReadOnly<string> Type => ReadOnly<string>();
-
-        /// <summary>The currentTarget read-only property of the Event interface identifies the element to which the event handler has been attached.</summary>
-        public ReadOnly<EventTarget?> CurrentTargetSource => ReadOnly<EventTarget?>(name: "currentTarget");
-
-        /// <summary>The read-only target property of the Event interface is a reference to the object onto which the event was dispatched.</summary>
-        public ReadOnly<EventTarget?> TargetSource => ReadOnly<EventTarget?>(name: "target");
-    }
-
     /// <summary>What EJ2 passes or holds as Grid.PdfExportCompleteArgs.gridInstance.</summary>
     [Mirrors("@syncfusion/ej2-grids", "Grid.PdfExportCompleteArgs.gridInstance")]
     public sealed class PdfExportCompleteArgsGridInstance : JsObject
@@ -8369,9 +7998,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Specifies the location for aligning Toolbar items on the Toolbar.</summary>
         public Property<FusionGridItemAlign> Align => Property<FusionGridItemAlign>(optional: true);
 
-        /// <summary>Event triggers when click the toolbar item.</summary>
-        public Event<ClickEventArgs> Click => Event<ClickEventArgs>();
-
         /// <summary>Defines single/multiple classes (separated by space) to be used for customization of commands.</summary>
         public Property<string> CssClass => Property<string>(optional: true);
 
@@ -8443,15 +8069,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
 
-        /// <summary>The event will be fired before the control is rendered on a page.</summary>
-        public Event<BeforeCreateArgs> BeforeCreate => Event<BeforeCreateArgs>();
-
-        /// <summary>The event will be fired on clicking the Toolbar elements.</summary>
-        public Event<ClickEventArgs> Clicked => Event<ClickEventArgs>();
-
-        /// <summary>The event will be fired when the control is rendered.</summary>
-        public Event<EventObject> Created => Event<EventObject>();
-
         /// <summary>Sets the CSS classes to root element of the Tab that helps to customize component styles.</summary>
         public Property<string> CssClass => Property<string>();
 
@@ -8460,9 +8077,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Removes the control from the DOM and also removes all its related events.</summary>
         public void Destroy() => Method();
-
-        /// <summary>The event will be fired when the control gets destroyed.</summary>
-        public Event<EventObject> Destroyed => Event<EventObject>();
 
         /// <summary>Specifies the value to disable/enable the Toolbar component.</summary>
         public void Disable(Arg<bool> value) => Method([value]);
@@ -8544,9 +8158,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>An array of items that is used to configure Toolbar commands.</summary>
         public LiveObjects<ItemModel> Items => LiveObjects<ItemModel>();
-
-        /// <summary>The event will be fired when the keyboard interaction occurs on the Toolbar.</summary>
-        public Event<KeyDownEventArgs> KeyDown => Event<KeyDownEventArgs>();
 
         /// <summary>Overrides the global culture and localization value for this component.</summary>
         public Property<string> Locale => Property<string>();
@@ -8720,93 +8331,6 @@ public sealed class FusionGrid : FusionComponent
         public Property<FusionGridDialogEffect> Effect => Property<FusionGridDialogEffect>(optional: true);
     }
 
-    /// <summary>Provides information about a BeforeClose event.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "BeforeCloseEventArgs")]
-    public sealed class BeforeCloseEventArgs : JsObject
-    {
-        /// <summary>Defines whether the current action can be prevented.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Returns whether the dialog, is closed by "close icon", "overlayClick", "escape" and "user action".</summary>
-        public Property<string> ClosedBy => Property<string>(optional: true);
-
-        /// <summary>Returns the root container element of the dialog.</summary>
-        public HTMLElement Container => LiveObject<HTMLElement>();
-
-        /// <summary>Returns the element of the dialog.</summary>
-        public ElementObject Element => LiveObject<ElementObject>();
-
-        /// <summary>Returns the original event arguments.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
-
-        /// <summary>Determines whether the event is triggered by interaction.</summary>
-        public Property<bool> IsInteracted => Property<bool>();
-
-        /// <summary>Gets or sets a value indicating Whether to prevent focus from returning to the previously active element after dialog closure.</summary>
-        public Property<bool> PreventFocus => Property<bool>(optional: true);
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public Property<string> Target => Property<string>(optional: true);
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
-
-        /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
-
-        /// <summary>Returns the element of the dialog.</summary>
-        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
-
-        /// <summary>Returns the original event arguments.</summary>
-        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
-    }
-
-    /// <summary>Provides information about a BeforeOpen event.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "BeforeOpenEventArgs")]
-    public sealed class BeforeOpenEventArgs : JsObject
-    {
-        /// <summary>Defines whether the current action can be prevented.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Returns the root container element of the dialog.</summary>
-        public HTMLElement Container => LiveObject<HTMLElement>();
-
-        /// <summary>Returns the element of the dialog.</summary>
-        public ElementObject Element => LiveObject<ElementObject>();
-
-        /// <summary>Specify the value to override max-height value of dialog.</summary>
-        public Property<string> MaxHeight => Property<string>();
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public Property<string> Target => Property<string>(optional: true);
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
-
-        /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
-
-        /// <summary>Returns the element of the dialog.</summary>
-        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
-    }
-
-    /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "BeforeSanitizeHtmlArgs")]
-    public sealed class BeforeSanitizeHtmlArgs : JsObject
-    {
-        /// <summary>Illustrates whether the current action needs to be prevented or not.</summary>
-        public Property<bool> Cancel => Property<bool>(optional: true);
-
-        /// <summary>Returns the selectors object which carrying both tags and attributes selectors to block list of cross-site scripting attack.</summary>
-        public SanitizeSelectors Selectors => LiveObject<SanitizeSelectors>(optional: true);
-    }
-
     /// <summary>Interface for a class ButtonProps.</summary>
     [Mirrors("@syncfusion/ej2-popups", "ButtonPropsModel")]
     public sealed class ButtonPropsModel : JsObject
@@ -8938,14 +8462,8 @@ public sealed class FusionGrid : FusionComponent
     [Mirrors("@syncfusion/ej2-grids", "CommandButtonOptions")]
     public sealed class CommandButtonOptions : JsObject
     {
-        /// <summary>Defines handler for the click event.</summary>
-        public Event<EventObject> Click => Event<EventObject>();
-
         /// <summary>Defines the text content of the Button element.</summary>
         public Property<string> Content => Property<string>(optional: true);
-
-        /// <summary>Triggers once the component rendering is completed.</summary>
-        public Event<EventObject> Created => Event<EventObject>();
 
         /// <summary>Defines class/multiple classes separated by a space in the Button element.</summary>
         public Property<string> CssClass => Property<string>(optional: true);
@@ -8973,9 +8491,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Makes the Button toggle, when set to true.</summary>
         public Property<bool> IsToggle => Property<bool>(optional: true);
-
-        /// <summary>Overrides the global culture and localization value for this component.</summary>
-        public Property<string> Locale => Property<string>(optional: true);
     }
 
     /// <summary>Interface for a class MenuAnimationSettings.</summary>
@@ -8990,47 +8505,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Specifies the effect that shown in the sub menu transform.</summary>
         public Property<FusionGridMenuEffect> Effect => Property<FusionGridMenuEffect>(optional: true);
-    }
-
-    /// <summary>Interface for before open/close event.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "BeforeOpenCloseMenuEventArgs")]
-    public sealed class BeforeOpenCloseMenuEventArgs : JsObject
-    {
-        /// <summary>Mirrors EJ2's cancel.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Mirrors EJ2's element.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>();
-
-        /// <summary>Mirrors EJ2's event.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
-
-        /// <summary>Mirrors EJ2's isFocused.</summary>
-        public Property<bool> IsFocused => Property<bool>(optional: true);
-
-        /// <summary>Mirrors EJ2's items.</summary>
-        public LiveObjects<MenuItemModel> Items => LiveObjects<MenuItemModel>();
-
-        /// <summary>Mirrors EJ2's left.</summary>
-        public Property<double> Left => Property<double>(optional: true);
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's parentItem.</summary>
-        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
-
-        /// <summary>Mirrors EJ2's showSubMenuOn.</summary>
-        public Property<FusionGridMenuOpenType> ShowSubMenuOn => Property<FusionGridMenuOpenType>(optional: true);
-
-        /// <summary>Mirrors EJ2's top.</summary>
-        public Property<double> Top => Property<double>(optional: true);
-
-        /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
-
-        /// <summary>Mirrors EJ2's event.</summary>
-        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
     }
 
     /// <summary>The HTMLUListElement interface provides special properties (beyond those defined on the regular HTMLElement interface it also has available to it by inheritance) for manipulating unordered list ( ) elements.</summary>
@@ -9130,26 +8604,6 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Url => Property<string>();
     }
 
-    /// <summary>Interface for open/close event.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "OpenCloseMenuEventArgs")]
-    public sealed class OpenCloseMenuEventArgs : JsObject
-    {
-        /// <summary>Mirrors EJ2's element.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>();
-
-        /// <summary>Mirrors EJ2's items.</summary>
-        public Property<IReadOnlyList<TRow>> Items<TRow>() => Property<IReadOnlyList<TRow>>();
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Mirrors EJ2's parentItem.</summary>
-        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
-
-        /// <summary>Mirrors EJ2's element.</summary>
-        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
-    }
-
     /// <summary>What EJ2 passes or holds as Grid.DataStateChangeEventArgs.action.filterModel.</summary>
     [Mirrors("@syncfusion/ej2-grids", "Grid.DataStateChangeEventArgs.action.filterModel")]
     public sealed class DataStateChangeEventArgsActionFilterModel : JsObject
@@ -9172,15 +8626,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Specifies the animation settings of the dialog component.</summary>
         public AnimationSettingsModel AnimationSettings => LiveObject<AnimationSettingsModel>(optional: true);
 
-        /// <summary>Event triggers before the dialog is closed.</summary>
-        public Event<BeforeCloseEventArgs> BeforeClose => Event<BeforeCloseEventArgs>();
-
-        /// <summary>Event triggers when the dialog is being opened.</summary>
-        public Event<BeforeOpenEventArgs> BeforeOpen => Event<BeforeOpenEventArgs>();
-
-        /// <summary>Event triggers before sanitize the value.</summary>
-        public Event<BeforeSanitizeHtmlArgs> BeforeSanitizeHtml => Event<BeforeSanitizeHtmlArgs>();
-
         /// <summary>Configures the action buttons that contains button properties with primary attributes and click events.</summary>
         public LiveObjects<ButtonPropsModel> Buttons => LiveObjects<ButtonPropsModel>(optional: true);
 
@@ -9192,9 +8637,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Specifies the CSS class name that can be appended with root element of the dialog.</summary>
         public Property<string> CssClass => Property<string>(optional: true);
-
-        /// <summary>Event triggers when the dialog is destroyed.</summary>
-        public Event<EventObject> Destroyed => Event<EventObject>();
 
         /// <summary>Defines whether to allow the cross-scripting site or not.</summary>
         public Property<bool> EnableHtmlSanitizer => Property<bool>(optional: true);
@@ -9556,66 +8998,12 @@ public sealed class FusionGrid : FusionComponent
         public ReadOnly<string> Type => ReadOnly<string>();
     }
 
-    /// <summary>An interface that holds options to control before the toolbar create.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "BeforeCreateArgs")]
-    public sealed class BeforeCreateArgs : JsObject
-    {
-        /// <summary>Enable or disable the popup collision.</summary>
-        public Property<bool> EnableCollision => Property<bool>();
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Specifies the scrolling distance in scroller.</summary>
-        public Property<double> ScrollStep => Property<double>();
-    }
-
-    /// <summary>An interface that holds options to control keyDown event in the toolbar.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "KeyDownEventArgs")]
-    public sealed class KeyDownEventArgs : JsObject
-    {
-        /// <summary>Defines the prevent action.</summary>
-        public Property<bool> Cancel => Property<bool>(optional: true);
-
-        /// <summary>Defines the current Toolbar item.</summary>
-        public HTMLElement CurrentItem => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Defines the next Toolbar item.</summary>
-        public HTMLElement NextItem => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Defines the keyboard event arguments.</summary>
-        public KeyboardEventArgs OriginalEvent => LiveObject<KeyboardEventArgs>();
-
-        /// <summary>Defines the current Toolbar item.</summary>
-        public ReadOnly<HTMLElement?> CurrentItemSource => ReadOnly<HTMLElement?>(name: "currentItem", optional: true);
-
-        /// <summary>Defines the next Toolbar item.</summary>
-        public ReadOnly<HTMLElement?> NextItemSource => ReadOnly<HTMLElement?>(name: "nextItem", optional: true);
-    }
-
-    /// <summary>Provides information about a SanitizeSelectors.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "SanitizeSelectors")]
-    public sealed class SanitizeSelectors : JsObject
-    {
-        /// <summary>Returns the attributes.</summary>
-        public LiveObjects<SanitizeRemoveAttrs> Attributes => LiveObjects<SanitizeRemoveAttrs>(optional: true);
-
-        /// <summary>Returns the tags.</summary>
-        public Property<IReadOnlyList<string>> Tags => Property<IReadOnlyList<string>>(optional: true);
-    }
-
     /// <summary>Interface for a class Button.</summary>
     [Mirrors("@syncfusion/ej2-buttons", "ButtonModel")]
     public sealed class ButtonModel : JsObject
     {
         /// <summary>Defines the text content of the Button element.</summary>
         public Property<string> Content => Property<string>(optional: true);
-
-        /// <summary>Triggers once the component rendering is completed.</summary>
-        public Event<EventObject> Created => Event<EventObject>();
 
         /// <summary>Defines class/multiple classes separated by a space in the Button element.</summary>
         public Property<string> CssClass => Property<string>(optional: true);
@@ -9643,9 +9031,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Makes the Button toggle, when set to true.</summary>
         public Property<bool> IsToggle => Property<bool>(optional: true);
-
-        /// <summary>Overrides the global culture and localization value for this component.</summary>
-        public Property<string> Locale => Property<string>(optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as DetailTemplateCell.</summary>
@@ -9666,17 +9051,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Defines the style of the cell.</summary>
         public DetailTemplateCellStyle Style => LiveObject<DetailTemplateCellStyle>(optional: true);
-    }
-
-    /// <summary>Provides information about a SanitizeRemoveAttributes.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "SanitizeRemoveAttrs")]
-    public sealed class SanitizeRemoveAttrs : JsObject
-    {
-        /// <summary>Defines the attribute name to sanitize.</summary>
-        public Property<string> Attribute => Property<string>(optional: true);
-
-        /// <summary>Defines the selector that sanitize the specified attributes within the selector.</summary>
-        public Property<string> Selector => Property<string>(optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as DetailTemplateCellStyle.</summary>

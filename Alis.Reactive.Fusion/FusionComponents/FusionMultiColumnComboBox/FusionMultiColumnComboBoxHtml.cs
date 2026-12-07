@@ -19,6 +19,16 @@ public static partial class FusionMultiColumnComboBoxHtml
 
     private static readonly ConditionalWeakTable<string, Func<ItemNames, string>> DeferredColumns = new();
 
+    private static readonly Dictionary<Type, string> Fractions = new()
+    {
+        [typeof(float)] = "float",
+        [typeof(float?)] = "float",
+        [typeof(double)] = "double",
+        [typeof(double?)] = "double",
+        [typeof(decimal)] = "decimal",
+        [typeof(decimal?)] = "decimal",
+    };
+
     /// <summary>Renders a multi-column combo box for the field's member, holding the member's value.</summary>
     /// <remarks>Name every type argument: the model, the member's type and the type of the rows' value member.</remarks>
     /// <param name="field">The input field the box is rendered for.</param>
@@ -66,7 +76,14 @@ public static partial class FusionMultiColumnComboBoxHtml
         => Named(build, names => new MultiColumnComboBoxFieldSettings { Text = names.Of(text), Value = names.Of(value), GroupBy = names.Of(groupBy) });
 
     private static MultiColumnComboBoxBuilder Box<TModel, TMember>(InputField<TModel, TMember> field)
-        => BoxOf(field).Value(TextOf(field.ValueJson)).HtmlAttributes(new Dictionary<string, object> { ["name"] = field.Name });
+    {
+        if (Fractions.TryGetValue(typeof(TMember), out var fraction))
+        {
+            throw new InvalidOperationException($"FusionMultiColumnComboBoxHtml.FusionMultiColumnComboBox binds '{field.Name}', a member of {fraction}, and the box matches a row by JavaScript's text of its value while the plan reads that text under the view's culture; key the rows by a whole number or a text.");
+        }
+
+        return BoxOf(field).Value(TextOf(field.ValueJson)).HtmlAttributes(new Dictionary<string, object> { ["name"] = field.Name });
+    }
 
     private static Rendered<FusionMultiColumnComboBox<TValue>, TModel> Rendered<TModel, TMember, TValue>(InputField<TModel, TMember> field, MultiColumnComboBoxBuilder box, Action<MultiColumnComboBoxBuilder> build)
     {

@@ -36,6 +36,21 @@ FusionSwitch	root	skip	EJ2 base plumbing
 FusionSwitch	serverDataBind	skip	EJ2 base plumbing
 FusionSwitch	toggle	door	1 overload
 FusionSwitch	value	door	Property<string>
+FusionSwitch	attachUnloadEvent	skip	@private
+FusionSwitch	createElement	skip	@private
+FusionSwitch	detachUnloadEvent	skip	@private
+FusionSwitch	getInjectedModules	skip	@private
+FusionSwitch	getLocalData	skip	@private
+FusionSwitch	getPersistData	skip	@private
+FusionSwitch	handleUnload	skip	@private
+FusionSwitch	isStringTemplate	skip	@private
+FusionSwitch	notify	skip	@private
+FusionSwitch	off	skip	@private
+FusionSwitch	on	skip	@private
+FusionSwitch	onPropertyChanged	skip	@private
+FusionSwitch	setProperties	skip	@private
+FusionSwitch	trigger	skip	@private
+FusionSwitch	triggerStateChange	skip	@private
 BeforeChangeEventArgs	cancel	door	Property<bool>
 BeforeChangeEventArgs	checked	door	Property<bool>
 BeforeChangeEventArgs	event	door	LiveObject<EventObject>

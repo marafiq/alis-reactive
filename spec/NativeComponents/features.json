@@ -751,6 +751,14 @@
         },
         {
           "line": "proposed",
+          "text": "Over a list of an enum, a box starts checked where its option is a form the list's input reads a value the member holds in: the value's C# name, its number or the text the plan's live form writes for it (D9.13, D17.13), so a list left as it started sends the values the model holds whichever of the three its options name (M24.X19, M24.X20).",
+          "doors": [
+            "M24.N4",
+            "M7.N2"
+          ]
+        },
+        {
+          "line": "proposed",
           "text": "CheckListItem is the check list's own option, a value, a text and a description that is null when none is given; it is the check list's alone, and the radio group declares its own (M24.N7).",
           "doors": [
             "M24.N4"
@@ -870,6 +878,16 @@
           "id": "M24.X14",
           "rung": "behavior",
           "defect": "A check list over a member of text renders one carrier, the hidden input under the binding name that holds the checked values joined by commas, with the boxes nameless (M24.D2). A helper that names the boxes too sends each checked value before the joined text, and MVC binds a string from the first value the form sends, a box's."
+        },
+        {
+          "id": "M24.X19",
+          "rung": "behavior",
+          "defect": "The render helper checks a box only where its option equals the text the plan's live form writes for a value the member holds (Alis.Reactive.Native/NativeComponents/NativeCheckList/NativeCheckListHtml.cs:66 and :134 at 9e30a7bb4), so over a List<VisitDay> holding Mon, an enum no converter names, whose live form writes 0, a list whose options are the days' C# names, Mon, Tue and Wed, starts with no box checked, though its input reads the option Mon as VisitDay.Mon, and a save of the list as it started stores no day (D9.13, D17.13). A box is checked where its option is the C# name of a value the member holds."
+        },
+        {
+          "id": "M24.X20",
+          "rung": "behavior",
+          "defect": "The render helper checks a box only where its option equals the text the plan's live form writes for a value the member holds (Alis.Reactive.Native/NativeComponents/NativeCheckList/NativeCheckListHtml.cs:66 and :134 at 9e30a7bb4), so over a List<VisitingDay> holding Tue, an enum whose own converter writes Tue as tuesday, a list whose options are the days' numbers, 0, 1 and 2, starts with no box checked, though its input reads the option 1 as VisitingDay.Tue, and a save of the list as it started stores no day (D9.13, D17.13). A box is checked where its option is the number of a value the member holds."
         }
       ],
       "promises": [
@@ -904,6 +922,22 @@
           "outcome": "The page reads Visit days: Mon,Wed.",
           "opposite": "Check nothing and click Save: the joined text is empty, which MVC binds as null, and the page reads No visit days.",
           "defect": "The boxes carry the binding name too, so the form sends Mon and Wed before Mon,Wed under VisitDays, and the page reads Visit days: Mon."
+        },
+        {
+          "for": "M24.X19",
+          "page": "A visiting rota whose family visits NativeCheckList, over the model's FamilyVisits, a List<VisitDay> holding Mon, an enum no converter names, has the options Mon, Tue and Wed, the days' C# names, beside chaplain visits, whose options are the days' numbers.",
+          "gesture": "Open the page.",
+          "outcome": "In family visits the Mon box is checked.",
+          "opposite": "In family visits the Tue box is not checked.",
+          "defect": "No box of family visits is checked, since its option Mon is not 0, the text the plan's live form writes for Mon."
+        },
+        {
+          "for": "M24.X20",
+          "page": "A visiting rota whose chaplain visits NativeCheckList, over the model's ChaplainVisits, a List<VisitingDay> holding Tue, an enum whose own converter writes Tue as tuesday, has the options 0, 1 and 2, the days' numbers, shown as Mon, Tue and Wed, beside family visits, whose options are the days' C# names.",
+          "gesture": "Open the page.",
+          "outcome": "In chaplain visits the Tue box is checked.",
+          "opposite": "In chaplain visits the Mon box is not checked.",
+          "defect": "No box of chaplain visits is checked, since its option 1 is not tuesday, the text the day's converter writes."
         }
       ],
       "verdicts": [

@@ -51,6 +51,20 @@ FusionAccordion	select	door	1 overload
 FusionAccordion	serverDataBind	skip	EJ2 base plumbing
 FusionAccordion	width	door	WriteOnly<double>
 FusionAccordion	width	door	WriteOnly<string>
+FusionAccordion	attachUnloadEvent	skip	@private
+FusionAccordion	createElement	skip	@private
+FusionAccordion	detachUnloadEvent	skip	@private
+FusionAccordion	getInjectedModules	skip	@private
+FusionAccordion	getLocalData	skip	@private
+FusionAccordion	handleUnload	skip	@private
+FusionAccordion	isStringTemplate	skip	@private
+FusionAccordion	notify	skip	@private
+FusionAccordion	off	skip	@private
+FusionAccordion	on	skip	@private
+FusionAccordion	onPropertyChanged	skip	@private
+FusionAccordion	setProperties	skip	@private
+FusionAccordion	trigger	skip	@private
+FusionAccordion	triggerStateChange	skip	@private
 AccordionAnimationSettingsModel	collapse	door	LiveObject<AccordionActionSettingsModel>
 AccordionAnimationSettingsModel	expand	door	LiveObject<AccordionActionSettingsModel>
 AccordionClickArgs	cancel	door	Property<bool>

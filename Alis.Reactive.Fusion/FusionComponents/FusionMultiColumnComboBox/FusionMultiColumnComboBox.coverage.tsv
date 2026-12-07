@@ -83,6 +83,21 @@ FusionMultiColumnComboBox	text	door	Property<string?>
 FusionMultiColumnComboBox	value	door	Property<TValue?>
 FusionMultiColumnComboBox	width	door	WriteOnly<double>
 FusionMultiColumnComboBox	width	door	WriteOnly<string>
+FusionMultiColumnComboBox	attachUnloadEvent	skip	@private
+FusionMultiColumnComboBox	createElement	skip	@private
+FusionMultiColumnComboBox	detachUnloadEvent	skip	@private
+FusionMultiColumnComboBox	getInjectedModules	skip	@private
+FusionMultiColumnComboBox	getLocalData	skip	@private
+FusionMultiColumnComboBox	getModuleName	skip	@private
+FusionMultiColumnComboBox	handleUnload	skip	@private
+FusionMultiColumnComboBox	isStringTemplate	skip	@private
+FusionMultiColumnComboBox	notify	skip	@private
+FusionMultiColumnComboBox	off	skip	@private
+FusionMultiColumnComboBox	on	skip	@private
+FusionMultiColumnComboBox	onPropertyChanged	skip	@private
+FusionMultiColumnComboBox	setProperties	skip	@private
+FusionMultiColumnComboBox	trigger	skip	@private
+FusionMultiColumnComboBox	triggerStateChange	skip	@private
 ActionBeginEventArgs	cancel	door	Property<bool>
 ActionBeginEventArgs	name	door	Property<string>
 ActionBeginEventArgs	query	skip	the probe saw null
@@ -227,9 +242,9 @@ GridSettingsModel	allowResizing	door	Property<bool>
 GridSettingsModel	allowTextWrap	door	Property<bool>
 GridSettingsModel	enableAltRow	door	Property<bool>
 GridSettingsModel	gridLines	door	Property<FusionMultiColumnComboBoxGridLine>
-GridSettingsModel	resizeStart	door	Event<ResizeArgs>
-GridSettingsModel	resizeStop	door	Event<ResizeArgs>
-GridSettingsModel	resizing	door	Event<ResizeArgs>
+GridSettingsModel	resizeStart	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	resizeStop	skip	an event of a nested object: only the component's own events are listened to
+GridSettingsModel	resizing	skip	an event of a nested object: only the component's own events are listened to
 GridSettingsModel	rowHeight	door	Property<double?>
 GridSettingsModel	textWrapMode	door	Property<FusionMultiColumnComboBoxWrapMode>
 GroupTemplateArgs	aggregates	door	LiveObject<GroupTemplateArgsAggregates>
@@ -292,19 +307,19 @@ SelectEventArgs	item	door	Property<TRow>
 SelectEventArgs	itemData	door	Property<TRow>
 SelectEventArgs	itemElement	door	LiveObject<HTMLElement>
 SelectEventArgs	name	door	Property<string>
-AnimationModel	begin	door	Event<AnimationOptions>
+AnimationModel	begin	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	delay	door	Property<double>
 AnimationModel	duration	door	Property<double>
-AnimationModel	end	door	Event<AnimationOptions>
-AnimationModel	fail	door	Event<AnimationOptions>
+AnimationModel	end	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	fail	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	name	door	Property<FusionMultiColumnComboBoxEffect>
-AnimationModel	progress	door	Event<AnimationOptions>
+AnimationModel	progress	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	timingFunction	door	Property<string>
 Popup	actionOnScroll	door	Property<FusionMultiColumnComboBoxActionOnScrollType>
 Popup	addEventListener	skip	parameter handler has no usable type
 Popup	allowServerDataBinding	door	Property<bool>
 Popup	appendTo	door	3 overloads
-Popup	close	skip	its payload has no type and the probe saw none
+Popup	close	skip	an event of a nested object: only the component's own events are listened to
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
 Popup	content	door	LiveObject<HTMLElement>
@@ -330,7 +345,7 @@ Popup	isVue	door	Property<bool>
 Popup	locale	door	Property<string>
 Popup	offsetX	door	Property<double>
 Popup	offsetY	door	Property<double>
-Popup	open	skip	its payload has no type and the probe saw none
+Popup	open	skip	an event of a nested object: only the component's own events are listened to
 Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
@@ -343,7 +358,7 @@ Popup	root	skip	untyped (any or Object), not observed by the probe
 Popup	serverDataBind	door	1 overload
 Popup	show	door	3 overloads
 Popup	showAnimation	door	LiveObject<AnimationModel>
-Popup	targetExitViewport	skip	its payload has no type and the probe saw none
+Popup	targetExitViewport	skip	an event of a nested object: only the component's own events are listened to
 Popup	targetType	door	Property<FusionMultiColumnComboBoxTargetType>
 Popup	unwireScrollEvents	door	1 overload
 Popup	viewPortElement	door	LiveObject<HTMLElement>
@@ -351,12 +366,26 @@ Popup	width	door	WriteOnly<double>
 Popup	width	door	WriteOnly<string>
 Popup	wireScrollEvents	door	1 overload
 Popup	zIndex	door	Property<int>
+Popup	attachUnloadEvent	skip	@private
+Popup	createElement	skip	@private
+Popup	detachUnloadEvent	skip	@private
+Popup	getInjectedModules	skip	@private
+Popup	getLocalData	skip	@private
+Popup	getModuleName	skip	@private
+Popup	handleUnload	skip	@private
+Popup	isStringTemplate	skip	@private
+Popup	notify	skip	@private
+Popup	off	skip	@private
+Popup	on	skip	@private
+Popup	onPropertyChanged	skip	@private
+Popup	render	skip	@private
+Popup	setProperties	skip	@private
+Popup	trigger	skip	@private
+Popup	triggerStateChange	skip	@private
 InputEvent	isTrusted	door	ReadOnly<bool>
 InputEvent	preventDefault	door	1 overload
 InputEvent	stopPropagation	door	1 overload
 InputEvent	type	door	ReadOnly<string>
-ResizeArgs	cancel	door	Property<bool>
-ResizeArgs	column	door	LiveObject<ColumnModel>
 Predicate	[index]	skip	not a C# identifier
 Predicate	and	door	28 overloads
 Predicate	andnot	door	28 overloads
@@ -374,16 +403,6 @@ Predicate	predicates	skip	@hidden
 Predicate	toJson	door	1 overload
 Predicate	validate	door	1 overload
 Predicate	value	skip	@hidden
-AnimationOptions	begin	door	Event<AnimationOptions>
-AnimationOptions	delay	door	Property<double>
-AnimationOptions	duration	door	Property<double>
-AnimationOptions	element	door	LiveObject<HTMLElement>
-AnimationOptions	end	door	Event<AnimationOptions>
-AnimationOptions	fail	door	Event<AnimationOptions>
-AnimationOptions	name	door	Property<FusionMultiColumnComboBoxEffect>
-AnimationOptions	progress	door	Event<AnimationOptions>
-AnimationOptions	timeStamp	door	Property<double>
-AnimationOptions	timingFunction	door	Property<string>
 CollisionAxis	X	door	Property<FusionMultiColumnComboBoxCollisionType>
 CollisionAxis	Y	door	Property<FusionMultiColumnComboBoxCollisionType>
 PositionDataModel	X	door	WriteOnly<double>
@@ -405,4 +424,3 @@ Popup	hideAnimation	door	ReadOnly<AnimationModel>
 Popup	relateTo	door	ReadOnly<HTMLElement>
 Popup	showAnimation	door	ReadOnly<AnimationModel>
 Popup	viewPortElement	door	ReadOnly<HTMLElement?>
-AnimationOptions	element	door	ReadOnly<HTMLElement?>

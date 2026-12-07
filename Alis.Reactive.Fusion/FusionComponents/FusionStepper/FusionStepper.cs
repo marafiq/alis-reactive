@@ -94,13 +94,13 @@ public sealed class FusionStepper : FusionComponent
     /// <summary>Defines the template content for each step.</summary>
     public WriteOnly<string> Template => WriteOnly<string>();
 
-    /// <summary>Defines the template content for each step.</summary>
+    /// <summary>Defines the template content for each step. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<TemplateArgs, string> TemplateCallback => Callback<TemplateArgs, string>(name: "template");
 
     /// <summary>Defines the template content for the tooltip.</summary>
     public WriteOnly<string> TooltipTemplate => WriteOnly<string>();
 
-    /// <summary>Defines the template content for the tooltip.</summary>
+    /// <summary>Defines the template content for the tooltip. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<TooltipTemplateArgs, string> TooltipTemplateCallback => Callback<TooltipTemplateArgs, string>(name: "tooltipTemplate");
 
     /// <summary>Interface for a class StepperAnimationSettings.</summary>

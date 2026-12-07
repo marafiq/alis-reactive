@@ -24,7 +24,7 @@ public sealed class FusionTextArea : FusionComponent, IInputComponent
     /// <summary>Specifies the HTML template to append inside the TextArea wrapper.</summary>
     public WriteOnly<string> AppendTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the HTML template to append inside the TextArea wrapper.</summary>
+    /// <summary>Specifies the HTML template to append inside the TextArea wrapper. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<AppendTemplateArgs, string> AppendTemplateCallback => Callback<AppendTemplateArgs, string>(name: "appendTemplate");
 
     /// <summary>Triggers when the TextArea has focus-out.</summary>
@@ -102,7 +102,7 @@ public sealed class FusionTextArea : FusionComponent, IInputComponent
     /// <summary>Specifies the HTML template to prepend inside the TextArea wrapper.</summary>
     public WriteOnly<string> PrependTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the HTML template to prepend inside the TextArea wrapper.</summary>
+    /// <summary>Specifies the HTML template to prepend inside the TextArea wrapper. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<PrependTemplateArgs, string> PrependTemplateCallback => Callback<PrependTemplateArgs, string>(name: "prependTemplate");
 
     /// <summary>Specifies the boolean value whether the TextArea allows user to change the text.</summary>

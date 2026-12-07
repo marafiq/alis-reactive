@@ -2,6 +2,7 @@ import { HIDDEN_LIVE, TWIN } from "./ej2.ts";
 
 export const skipTexts = {
   hidden: "@hidden",
+  private: "@private",
   notPublic: "no public declaration on its EJ2 class",
   deprecated: "@deprecated",
   plumbing: "EJ2 base plumbing",
@@ -18,6 +19,7 @@ export const skipTexts = {
   noSignature: "a function with no signature",
   payloadTwin: "its payload is " + TWIN,
   unraised: "the probe's gestures did not raise it",
+  nestedEvent: "an event of a nested object: only the component's own events are listened to",
   untypedPayload: "its payload has no type and the probe saw none",
   promiseCallback: "a callback that answers with a promise",
   untypedCallback: "a callback whose answer or argument has no single type",
@@ -40,6 +42,7 @@ export const composedSkipTexts = {
   parameterUnusable: (parameter: string): string => "parameter " + parameter + " has no usable type",
   argumentHolds: (position: number, observed: string): string => "argument " + String(position) + " holds " + observed,
   probeSaw: (observed: string): string => "the probe saw " + observed,
+  unwrittenBranch: (branch: string): string => "its branch " + branch + " has no door",
 };
 
 interface RefusalValues {

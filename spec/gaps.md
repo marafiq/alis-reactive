@@ -38,6 +38,13 @@ leaves this file with the unit that closes it, or with the owner's decision that
     when the function runs and is never compiled, so a cell's text does not reach it. It closes with each literal
     written so the engine never reads it, as `$` written `&#36;`, which the browser shows as `$`, then a browser
     test whose option text holds `${`.
+26. **A template callback's answer is set as HTML, and no door encodes it.** EJ2's template engine sets a template
+    function's string answer as the inner HTML of what it renders (`@syncfusion/ej2-base/src/template-engine.js`,
+    33.1.47), and the summary of each template's Callback door the onboarding tool writes says EJ2 renders the
+    answer as HTML. A page whose callback answers with stored text a person typed, a resident's name from the
+    server, renders that text as markup; read at the source and not run. Encoding the answer is the owner's
+    decision beside gap 11's: a door that encodes the text it answers, or the answer left HTML as its summary says.
+    It closes with that decision built and a browser test whose answer holds markup.
 21. **A JSON body's `Set` under an input that sends it under a part's condition.** In query and form data the `Set`
     stays, sent where the condition fails (X10.37); in a JSON body the input still drops it, so
     `Json(b => b.Set(x => x.Name, "Ada").When(flag).Then(p => p.Input(x => x.Name, name)))` with `flag` false sends no
@@ -96,12 +103,34 @@ leaves this file with the unit that closes it, or with the owner's decision that
    decision of 2026-12-02 in `spec/FusionComponents/decisions.md` puts them in an analyzer unit after the tool; the
    analyzers check each door's member, kind, promise, null and event.
 5. **No Syncfusion upgrade has run through the tool.** EJ2 stays at 33.1.47. The decision of 2026-12-02 regenerates
-   every slice on a new version through `scripts/pin-syncfusion.mjs` and
-   `Alis.Reactive.Fusion/Onboarding/onboard-all.ts`; neither has run on a second version.
+   every slice on a new version through `scripts/pin-syncfusion.mjs`, then "npm ci", which the pin script prints as
+   its next step, then `Alis.Reactive.Fusion/Onboarding/onboard-all.ts`, which refuses each slice while the EJ2
+   installed is not the pinned one. The pin script moves `Directory.Packages.props` and not the NuGet lock files, and
+   a run restores `Alis.Reactive.Fusion` in locked mode, so the lock files take the new pin by
+   `dotnet restore Alis.Reactive.slnx --force-evaluate` before the run. None of these has run on a second version.
 6. **A complex component takes more than five minutes.** The owner's direction of 2026-12-01 asks for one component
    onboarded within five minutes. On 2026-12-04 FusionGrid's script alone took 465 s, and three runs of
    FusionPivotView's script alone took 1918 s, each run with its restore, probe, public API lines and build; every
    slice in one run took 1223 to 1269 s.
+24. **An event of a nested EJ2 object has no door.** The tool writes an Event door on the component alone, and an
+    event of a nested object gets a coverage line that names why (`Alis.Reactive.Fusion/Onboarding/invariants.md`).
+    At 9e30a7bb4 the slices held 738 Event doors on nested classes, each class written as a JsObject, which `Listen`
+    refuses at compile time since it takes an EventedObject. The review at 9e30a7bb4 read
+    `pivot.Reactive(p => p.GridSettings.CellSelected, ...)` compiling and stopping at boot, since the runtime asks the
+    object for addEventListener (`Alis.Reactive.Assets/runtime/Vendors/listening.ts`), which a nested class extending
+    EJ2's ChildProperty does not hold; not run. A nested object that is an EJ2 component, as FusionGrid's `DialogObj`
+    is a Dialog, holds addEventListener, and its events as doors are the owner's design: such a component written as
+    an EventedObject with its listening, or the coverage lines standing. It closes with that choice built and a
+    browser test that listens to one.
+25. **A payload's browser event is declared non-null where a public method raises the event with none.** EJ2 passes
+    null for a payload's event when a public method raises it, as Rating's reset raises valueChanged
+    (`@syncfusion/ej2-inputs/src/rating/rating.js`, 33.1.47), and the probe sees that null only where the slice's
+    gesture calls the method (`.claude/skills/onboard-component/SKILL.md`). FusionRating's gesture does now, and its
+    `EventValue` reads null; `LiveObject<EventObject>(name: "event")` lines with no nullable flag were 43 at
+    9e30a7bb4 and are 26 in 19 slices once a nested object's events have no door, and no slice script was read for a
+    public method that raises those events. It closes with each such event raised by its public method in its slice's
+    gesture and those slices probed again, or the owner's choice that a payload's browser event is always declared
+    nullable.
 
 
 ## The browser tests

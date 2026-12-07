@@ -161,7 +161,7 @@ public sealed class FusionMenu : FusionComponent
     /// <summary>Specifies the template for Menu item.</summary>
     public WriteOnly<string> Template => WriteOnly<string>();
 
-    /// <summary>Specifies the template for Menu item.</summary>
+    /// <summary>Specifies the template for Menu item. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<TemplateArgs, string> TemplateCallback => Callback<TemplateArgs, string>(name: "template");
 
     /// <summary>Specifies the title text for hamburger mode in Menu.</summary>

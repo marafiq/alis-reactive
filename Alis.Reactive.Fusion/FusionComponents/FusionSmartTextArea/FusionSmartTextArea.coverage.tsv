@@ -19,7 +19,6 @@ FusionSmartTextArea	created	skip	EJ2 base plumbing
 FusionSmartTextArea	cssClass	door	Property<string>
 FusionSmartTextArea	currentContext	skip	EJ2 base plumbing
 FusionSmartTextArea	dataBind	door	1 overload
-FusionSmartTextArea	destroy	door	1 overload
 FusionSmartTextArea	destroyed	door	Event<DestroyedEventArgs>
 FusionSmartTextArea	ej2StatePersistenceVersion	skip	EJ2 base plumbing
 FusionSmartTextArea	element	door	LiveObject<HTMLTextAreaElement>
@@ -30,7 +29,6 @@ FusionSmartTextArea	floatLabelType	door	Property<FusionSmartTextAreaFloatLabelTy
 FusionSmartTextArea	focus	door	Event<FocusInEventArgs>
 FusionSmartTextArea	focusIn	door	1 overload
 FusionSmartTextArea	focusOut	door	1 overload
-FusionSmartTextArea	getModuleName	door	1 overload
 FusionSmartTextArea	getPersistData	door	1 overload
 FusionSmartTextArea	getRootElement	door	1 overload
 FusionSmartTextArea	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
@@ -62,6 +60,23 @@ FusionSmartTextArea	userRole	door	Property<string>
 FusionSmartTextArea	value	door	Property<string?>
 FusionSmartTextArea	width	door	WriteOnly<double>
 FusionSmartTextArea	width	door	WriteOnly<string>
+FusionSmartTextArea	attachUnloadEvent	skip	@private
+FusionSmartTextArea	createElement	skip	@private
+FusionSmartTextArea	destroy	skip	@private
+FusionSmartTextArea	detachUnloadEvent	skip	@private
+FusionSmartTextArea	getInjectedModules	skip	@private
+FusionSmartTextArea	getLocalData	skip	@private
+FusionSmartTextArea	getModuleName	skip	@private
+FusionSmartTextArea	handleUnload	skip	@private
+FusionSmartTextArea	isStringTemplate	skip	@private
+FusionSmartTextArea	notify	skip	@private
+FusionSmartTextArea	off	skip	@private
+FusionSmartTextArea	on	skip	@private
+FusionSmartTextArea	onPropertyChanged	skip	@private
+FusionSmartTextArea	render	skip	@private
+FusionSmartTextArea	setProperties	skip	@private
+FusionSmartTextArea	trigger	skip	@private
+FusionSmartTextArea	triggerStateChange	skip	@private
 AfterSuggestionInsertArgs	text	door	Property<string>
 BeforeSuggestionInsertArgs	cancel	door	Property<bool>
 BeforeSuggestionInsertArgs	text	door	Property<string>

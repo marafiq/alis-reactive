@@ -59,6 +59,22 @@ FusionNumericTextBox	validateDecimalOnType	door	Property<bool>
 FusionNumericTextBox	value	door	Property<TValue?>
 FusionNumericTextBox	width	door	WriteOnly<double?>
 FusionNumericTextBox	width	door	WriteOnly<string?>
+FusionNumericTextBox	attachUnloadEvent	skip	@private
+FusionNumericTextBox	createElement	skip	@private
+FusionNumericTextBox	detachUnloadEvent	skip	@private
+FusionNumericTextBox	getInjectedModules	skip	@private
+FusionNumericTextBox	getLocalData	skip	@private
+FusionNumericTextBox	getModuleName	skip	@private
+FusionNumericTextBox	handleUnload	skip	@private
+FusionNumericTextBox	isStringTemplate	skip	@private
+FusionNumericTextBox	notify	skip	@private
+FusionNumericTextBox	off	skip	@private
+FusionNumericTextBox	on	skip	@private
+FusionNumericTextBox	onPropertyChanged	skip	@private
+FusionNumericTextBox	render	skip	@private
+FusionNumericTextBox	setProperties	skip	@private
+FusionNumericTextBox	trigger	skip	@private
+FusionNumericTextBox	triggerStateChange	skip	@private
 NumericBlurEventArgs	container	door	LiveObject<HTMLElement>
 NumericBlurEventArgs	event	door	LiveObject<EventObject>
 NumericBlurEventArgs	name	door	Property<string>
@@ -68,7 +84,7 @@ ChangeEventArgs	isInteracted	door	Property<bool>
 ChangeEventArgs	name	door	Property<string>
 ChangeEventArgs	previousValue	door	Property<TValue>
 ChangeEventArgs	value	door	Property<TValue>
-ChangeEventArgs	isInteraction	door	Property<bool>
+ChangeEventArgs	isInteraction	skip	@private
 DestroyedEventArgs	cancel	door	Property<bool>
 DestroyedEventArgs	name	door	Property<string>
 HTMLInputElement	blur	door	1 overload

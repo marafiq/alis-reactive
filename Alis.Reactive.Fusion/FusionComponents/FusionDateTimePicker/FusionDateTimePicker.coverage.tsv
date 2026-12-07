@@ -1,5 +1,4 @@
 coverage	1
-FusionDateTimePicker	addDate	door	2 overloads
 FusionDateTimePicker	addEventListener	skip	EJ2 base plumbing
 FusionDateTimePicker	allowEdit	door	Property<bool>
 FusionDateTimePicker	allowServerDataBinding	skip	EJ2 base plumbing
@@ -42,7 +41,6 @@ FusionDateTimePicker	inputFormats	door	Property<IReadOnlyList<string>?>
 FusionDateTimePicker	inputFormats	door	WriteOnly<IReadOnlyList<FusionDateTimePickerFormatObject>?>
 FusionDateTimePicker	isAngular	skip	EJ2 base plumbing
 FusionDateTimePicker	isDestroyed	door	Property<bool>
-FusionDateTimePicker	isMultiSelection	door	Property<bool>
 FusionDateTimePicker	isReact	skip	EJ2 base plumbing
 FusionDateTimePicker	isServerRendered	skip	EJ2 base plumbing
 FusionDateTimePicker	isVue	skip	EJ2 base plumbing
@@ -80,12 +78,29 @@ FusionDateTimePicker	strictMode	door	Property<bool>
 FusionDateTimePicker	timeFormat	door	Property<string?>
 FusionDateTimePicker	toggle	door	2 overloads
 FusionDateTimePicker	value	door	Property<TValue?>
-FusionDateTimePicker	values	door	Property<IReadOnlyList<DateTime>?>
 FusionDateTimePicker	weekNumber	door	Property<bool>
 FusionDateTimePicker	weekRule	door	Property<FusionDateTimePickerWeekRule>
 FusionDateTimePicker	width	door	WriteOnly<double>
 FusionDateTimePicker	width	door	WriteOnly<string>
 FusionDateTimePicker	zIndex	door	Property<int>
+FusionDateTimePicker	addDate	skip	@private
+FusionDateTimePicker	attachUnloadEvent	skip	@private
+FusionDateTimePicker	createElement	skip	@private
+FusionDateTimePicker	detachUnloadEvent	skip	@private
+FusionDateTimePicker	getInjectedModules	skip	@private
+FusionDateTimePicker	getLocalData	skip	@private
+FusionDateTimePicker	handleUnload	skip	@private
+FusionDateTimePicker	isMultiSelection	skip	@private
+FusionDateTimePicker	isStringTemplate	skip	@private
+FusionDateTimePicker	notify	skip	@private
+FusionDateTimePicker	off	skip	@private
+FusionDateTimePicker	on	skip	@private
+FusionDateTimePicker	render	skip	@private
+FusionDateTimePicker	setProperties	skip	@private
+FusionDateTimePicker	setTodayDate	skip	@private
+FusionDateTimePicker	trigger	skip	@private
+FusionDateTimePicker	triggerStateChange	skip	@private
+FusionDateTimePicker	values	skip	@private
 BlurEventArgs	model	door	LiveObject<BlurEventArgsModel>
 BlurEventArgs	name	door	Property<string>
 ChangedEventArgs	element	door	LiveObject<HTMLElement>
@@ -161,30 +176,29 @@ NavigatedEventArgs	event	door	LiveObject<EventObject>
 NavigatedEventArgs	name	door	Property<string>
 NavigatedEventArgs	view	door	Property<string>
 DateTimePickerModel	allowEdit	door	Property<bool>
-DateTimePickerModel	blur	door	Event<BlurEventArgs>
+DateTimePickerModel	blur	skip	an event of a nested object: only the component's own events are listened to
 DateTimePickerModel	calendarMode	door	Property<FusionDateTimePickerCalendarType>
-DateTimePickerModel	change	door	Event<ChangedEventArgs>
-DateTimePickerModel	cleared	door	Event<ClearedEventArgs>
-DateTimePickerModel	close	door	Event<CloseEventArgs>
-DateTimePickerModel	created	skip	its payload has no type and the probe saw none
+DateTimePickerModel	change	skip	an event of a nested object: only the component's own events are listened to
+DateTimePickerModel	cleared	skip	an event of a nested object: only the component's own events are listened to
+DateTimePickerModel	close	skip	an event of a nested object: only the component's own events are listened to
+DateTimePickerModel	created	skip	an event of a nested object: only the component's own events are listened to
 DateTimePickerModel	cssClass	door	Property<string?>
 DateTimePickerModel	dayHeaderFormat	door	Property<FusionDateTimePickerDayHeaderFormats>
 DateTimePickerModel	depth	door	Property<FusionDateTimePickerCalendarView>
-DateTimePickerModel	destroyed	door	Event<DestroyedEventArgs>
+DateTimePickerModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
 DateTimePickerModel	enableMask	door	Property<bool>
 DateTimePickerModel	enablePersistence	door	Property<bool>
 DateTimePickerModel	enableRtl	door	Property<bool>
 DateTimePickerModel	enabled	door	Property<bool>
 DateTimePickerModel	firstDayOfWeek	door	Property<double>
 DateTimePickerModel	floatLabelType	door	Property<FusionDateTimePickerFloatLabelType>
-DateTimePickerModel	focus	door	Event<FocusEventArgs>
+DateTimePickerModel	focus	skip	an event of a nested object: only the component's own events are listened to
 DateTimePickerModel	format	door	Property<string?>
 DateTimePickerModel	format	door	WriteOnly<FusionDateTimePickerFormatObject?>
 DateTimePickerModel	fullScreenMode	door	Property<bool>
 DateTimePickerModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
 DateTimePickerModel	inputFormats	door	Property<IReadOnlyList<string>?>
 DateTimePickerModel	inputFormats	door	WriteOnly<IReadOnlyList<FusionDateTimePickerFormatObject>?>
-DateTimePickerModel	isMultiSelection	door	Property<bool>
 DateTimePickerModel	keyConfigs	door	Property<IReadOnlyDictionary<string, string>?>
 DateTimePickerModel	locale	door	Property<string>
 DateTimePickerModel	maskPlaceholder	door	LiveObject<MaskPlaceholderModel>
@@ -192,12 +206,12 @@ DateTimePickerModel	max	door	Property<DateTime>
 DateTimePickerModel	maxTime	door	Property<DateTime?>
 DateTimePickerModel	min	door	Property<DateTime>
 DateTimePickerModel	minTime	door	Property<DateTime?>
-DateTimePickerModel	navigated	door	Event<NavigatedEventArgs>
-DateTimePickerModel	open	door	Event<OpenEventArgs>
+DateTimePickerModel	navigated	skip	an event of a nested object: only the component's own events are listened to
+DateTimePickerModel	open	skip	an event of a nested object: only the component's own events are listened to
 DateTimePickerModel	openOnFocus	door	Property<bool>
 DateTimePickerModel	placeholder	door	Property<string?>
 DateTimePickerModel	readonly	door	Property<bool>
-DateTimePickerModel	renderDayCell	door	Event<RenderDayCellEventArgs>
+DateTimePickerModel	renderDayCell	skip	an event of a nested object: only the component's own events are listened to
 DateTimePickerModel	scrollTo	door	Property<DateTime?>
 DateTimePickerModel	serverTimezoneOffset	door	Property<double?>
 DateTimePickerModel	showClearButton	door	Property<bool>
@@ -207,12 +221,13 @@ DateTimePickerModel	step	door	Property<double>
 DateTimePickerModel	strictMode	door	Property<bool>
 DateTimePickerModel	timeFormat	door	Property<string?>
 DateTimePickerModel	value	door	Property<DateTime?>
-DateTimePickerModel	values	door	Property<IReadOnlyList<DateTime>?>
 DateTimePickerModel	weekNumber	door	Property<bool>
 DateTimePickerModel	weekRule	door	Property<FusionDateTimePickerWeekRule>
 DateTimePickerModel	width	door	WriteOnly<double>
 DateTimePickerModel	width	door	WriteOnly<string>
 DateTimePickerModel	zIndex	door	Property<int>
+DateTimePickerModel	isMultiSelection	skip	@private
+DateTimePickerModel	values	skip	@private
 OpenEventArgs	appendTo	door	LiveObject<HTMLElement>
 OpenEventArgs	cancel	door	Property<bool>
 OpenEventArgs	event	skip	the probe saw null

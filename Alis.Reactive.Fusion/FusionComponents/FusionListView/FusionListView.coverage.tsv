@@ -82,6 +82,20 @@ FusionListView	unselectItem	door	4 overloads
 FusionListView	virtualizationModule	door	LiveObject<Virtualization>
 FusionListView	width	door	WriteOnly<double>
 FusionListView	width	door	WriteOnly<string>
+FusionListView	attachUnloadEvent	skip	@private
+FusionListView	createElement	skip	@private
+FusionListView	detachUnloadEvent	skip	@private
+FusionListView	getInjectedModules	skip	@private
+FusionListView	getLocalData	skip	@private
+FusionListView	handleUnload	skip	@private
+FusionListView	isStringTemplate	skip	@private
+FusionListView	notify	skip	@private
+FusionListView	off	skip	@private
+FusionListView	on	skip	@private
+FusionListView	onPropertyChanged	skip	@private
+FusionListView	setProperties	skip	@private
+FusionListView	trigger	skip	@private
+FusionListView	triggerStateChange	skip	@private
 MouseEvent	AT_TARGET	skip	not a C# identifier
 MouseEvent	BUBBLING_PHASE	skip	not a C# identifier
 MouseEvent	CAPTURING_PHASE	skip	not a C# identifier
@@ -271,6 +285,8 @@ Virtualization	setSelectLI	door	4 overloads
 Virtualization	showItem	door	3 overloads
 Virtualization	uiFirstIndex	door	Property<int>
 Virtualization	updateDOMItemCount	door	1 overload
+Virtualization	isNgTemplate	skip	@private
+Virtualization	uiVirtualization	skip	@private
 Predicate	[index]	skip	not a C# identifier
 Predicate	and	door	28 overloads
 Predicate	andnot	door	28 overloads

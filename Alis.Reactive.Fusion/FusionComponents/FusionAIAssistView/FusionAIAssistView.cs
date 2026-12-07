@@ -36,7 +36,7 @@ public sealed class FusionAIAssistView : FusionComponent
     /// <summary>Specifies the template for the banner in the AIAssistView component.</summary>
     public WriteOnly<string> BannerTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template for the banner in the AIAssistView component.</summary>
+    /// <summary>Specifies the template for the banner in the AIAssistView component. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<BannerTemplateArgs, string> BannerTemplateCallback => Callback<BannerTemplateArgs, string>(name: "bannerTemplate");
 
     /// <summary>Event triggered before an attachment upload is initiated.</summary>
@@ -75,7 +75,7 @@ public sealed class FusionAIAssistView : FusionComponent
     /// <summary>Specifies the template for the footer in the AIAssistView component.</summary>
     public WriteOnly<string> FooterTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template for the footer in the AIAssistView component.</summary>
+    /// <summary>Specifies the template for the footer in the AIAssistView component. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FooterTemplateArgs, string> FooterTemplateCallback => Callback<FooterTemplateArgs, string>(name: "footerTemplate");
 
     /// <summary>Configuration object for rendering a Syncfusion Toolbar in the footer.</summary>
@@ -108,7 +108,7 @@ public sealed class FusionAIAssistView : FusionComponent
     /// <summary>Specifies the template for rendering prompt items in the AIAssistView component.</summary>
     public WriteOnly<string> PromptItemTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template for rendering prompt items in the AIAssistView component.</summary>
+    /// <summary>Specifies the template for rendering prompt items in the AIAssistView component. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<PromptItemTemplateArgs, string> PromptItemTemplateCallback => Callback<PromptItemTemplateArgs, string>(name: "promptItemTemplate");
 
     /// <summary>Specifies the placeholder text for the prompt input text area in the AIAssistView component.</summary>
@@ -120,7 +120,7 @@ public sealed class FusionAIAssistView : FusionComponent
     /// <summary>Specifies the template for rendering prompt suggestion items in the AIAssistView component.</summary>
     public WriteOnly<string> PromptSuggestionItemTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template for rendering prompt suggestion items in the AIAssistView component.</summary>
+    /// <summary>Specifies the template for rendering prompt suggestion items in the AIAssistView component. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<PromptSuggestionItemTemplateArgs, string> PromptSuggestionItemTemplateCallback => Callback<PromptSuggestionItemTemplateArgs, string>(name: "promptSuggestionItemTemplate");
 
     /// <summary>Specifies the list of prompt suggestions in the AIAssistView component.</summary>
@@ -144,7 +144,7 @@ public sealed class FusionAIAssistView : FusionComponent
     /// <summary>Specifies the template for rendering response items in the AIAssistView component.</summary>
     public WriteOnly<string> ResponseItemTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template for rendering response items in the AIAssistView component.</summary>
+    /// <summary>Specifies the template for rendering response items in the AIAssistView component. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ResponseItemTemplateArgs, string> ResponseItemTemplateCallback => Callback<ResponseItemTemplateArgs, string>(name: "responseItemTemplate");
 
     /// <summary>Specifies the settings for the response toolbar in the AIAssistView component.</summary>
@@ -203,9 +203,6 @@ public sealed class FusionAIAssistView : FusionComponent
     {
         /// <summary>Specifies the allowed file types for attachments.</summary>
         public Property<string> AllowedFileTypes => Property<string>(optional: true);
-
-        /// <summary>Event raised when a attachment item is clicked in the assistview component either before sending or after the attachment is sent.</summary>
-        public Event<AttachmentClickEventArgs> AttachmentClick => Event<AttachmentClickEventArgs>();
 
         /// <summary>Specifies the maximum file size allowed for attachments in bytes.</summary>
         public Property<double> MaxFileSize => Property<double>(optional: true);
@@ -377,9 +374,6 @@ public sealed class FusionAIAssistView : FusionComponent
     [Mirrors("@syncfusion/ej2-interactive-chat", "FooterToolbarSettingsModel")]
     public sealed class FooterToolbarSettingsModel : JsObject
     {
-        /// <summary>Event raised when a toolbar item is clicked in the footer toolbar of the AIAssistView component.</summary>
-        public Event<ToolbarItemClickedEventArgs> ItemClick => Event<ToolbarItemClickedEventArgs>();
-
         /// <summary>Specifies the collection of toolbar items in the footer toolbar of the AIAssistView component.</summary>
         public LiveObjects<ToolbarItemModel> Items => LiveObjects<ToolbarItemModel>(optional: true, nullable: true);
 
@@ -462,9 +456,6 @@ public sealed class FusionAIAssistView : FusionComponent
     [Mirrors("@syncfusion/ej2-interactive-chat", "PromptToolbarSettingsModel")]
     public sealed class PromptToolbarSettingsModel : JsObject
     {
-        /// <summary>Event raised when a toolbar item is clicked in the prompt toolbar of the AIAssistView component.</summary>
-        public Event<ToolbarItemClickedEventArgs> ItemClicked => Event<ToolbarItemClickedEventArgs>();
-
         /// <summary>Specifies the collection of toolbar items in the prompt toolbar of the AIAssistView component.</summary>
         public LiveObjects<ToolbarItemModel> Items => LiveObjects<ToolbarItemModel>(optional: true, nullable: true);
 
@@ -513,9 +504,6 @@ public sealed class FusionAIAssistView : FusionComponent
     [Mirrors("@syncfusion/ej2-interactive-chat", "ResponseToolbarSettingsModel")]
     public sealed class ResponseToolbarSettingsModel : JsObject
     {
-        /// <summary>Event raised when a toolbar item is clicked in the response toolbar of the AIAssistView component.</summary>
-        public Event<ToolbarItemClickedEventArgs> ItemClicked => Event<ToolbarItemClickedEventArgs>();
-
         /// <summary>Specifies the collection of toolbar items in the response toolbar of the AIAssistView component.</summary>
         public LiveObjects<ToolbarItemModel> Items => LiveObjects<ToolbarItemModel>(optional: true, nullable: true);
 
@@ -551,15 +539,6 @@ public sealed class FusionAIAssistView : FusionComponent
         /// <summary>Indicates whether the component is currently listening.</summary>
         public Property<FusionAIAssistViewSpeechToTextState> ListeningState => Property<FusionAIAssistViewSpeechToTextState>(optional: true);
 
-        /// <summary>Event raised when an error occurs during speech recognition.</summary>
-        public Event<ErrorEventArgs> OnError => Event<ErrorEventArgs>();
-
-        /// <summary>Event raised when speech recognition starts.</summary>
-        public Event<StartListeningEventArgs> OnStart => Event<StartListeningEventArgs>();
-
-        /// <summary>Event raised when speech recognition stops.</summary>
-        public Event<StopListeningEventArgs> OnStop => Event<StopListeningEventArgs>();
-
         /// <summary>Specifies whether to show tooltip for the mic button.</summary>
         public Property<bool> ShowTooltip => Property<bool>(optional: true);
 
@@ -568,9 +547,6 @@ public sealed class FusionAIAssistView : FusionComponent
 
         /// <summary>Stores the recognized speech transcript.</summary>
         public Property<string> Transcript => Property<string>(optional: true);
-
-        /// <summary>Event raised when the transcript changes during speech recognition.</summary>
-        public Event<TranscriptChangedEventArgs> TranscriptChanged => Event<TranscriptChangedEventArgs>();
     }
 
     /// <summary>What EJ2 passes or holds as StopRespondingEventArgs.</summary>
@@ -594,9 +570,6 @@ public sealed class FusionAIAssistView : FusionComponent
     [Mirrors("@syncfusion/ej2-interactive-chat", "ToolbarSettingsModel")]
     public sealed class ToolbarSettingsModel : JsObject
     {
-        /// <summary>Event raised when a toolbar item is clicked in the component.</summary>
-        public Event<ToolbarItemClickedEventArgs> ItemClicked => Event<ToolbarItemClickedEventArgs>();
-
         /// <summary>Specifies the collection of toolbar items in the component.</summary>
         public LiveObjects<ToolbarItemModel> Items => LiveObjects<ToolbarItemModel>(optional: true);
     }
@@ -682,20 +655,6 @@ public sealed class FusionAIAssistView : FusionComponent
 
         /// <summary>Gets withCredentials, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> WithCredentials => Property<bool>();
-    }
-
-    /// <summary>What EJ2 passes or holds as AttachmentClickEventArgs.</summary>
-    [Mirrors("@syncfusion/ej2-interactive-chat", "AttachmentClickEventArgs")]
-    public sealed class AttachmentClickEventArgs : JsObject
-    {
-        /// <summary>Specifies the event object associated with the click event args.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
-
-        /// <summary>Represents the file that is intended to be previewed.</summary>
-        public FileInfo File => LiveObject<FileInfo>(optional: true, nullable: true);
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as AIAssistView.attachmentUploadFailure.file.</summary>
@@ -825,26 +784,6 @@ public sealed class FusionAIAssistView : FusionComponent
         public BeforeUploadEventArgsFileDataValidationMessages ValidationMessages => LiveObject<BeforeUploadEventArgsFileDataValidationMessages>();
     }
 
-    /// <summary>Represents the event arguments for a toolbar item click event in the component.</summary>
-    [Mirrors("@syncfusion/ej2-interactive-chat", "ToolbarItemClickedEventArgs")]
-    public sealed class ToolbarItemClickedEventArgs : JsObject
-    {
-        /// <summary>Specifies whether the click event should be cancelled.</summary>
-        public Property<bool> Cancel => Property<bool>(optional: true);
-
-        /// <summary>Specifies the index of the message data associated with the toolbar item click event.</summary>
-        public Property<int> DataIndex => Property<int>(optional: true);
-
-        /// <summary>Specifies the event object associated with the toolbar item click.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
-
-        /// <summary>Specifies the toolbar item that was clicked.</summary>
-        public ToolbarItemModel Item => LiveObject<ToolbarItemModel>(optional: true, nullable: true);
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-    }
-
     /// <summary>Interface for a class ToolbarItem.</summary>
     [Mirrors("@syncfusion/ej2-interactive-chat", "ToolbarItemModel")]
     public sealed class ToolbarItemModel : JsObject
@@ -955,60 +894,6 @@ public sealed class FusionAIAssistView : FusionComponent
         public Property<string> StopIconCss => Property<string>(optional: true);
     }
 
-    /// <summary>Represents the event arguments triggered when listening is disabled or exceptions are raised in the SpeechToText component.</summary>
-    [Mirrors("@syncfusion/ej2-inputs", "ErrorEventArgs")]
-    public sealed class ErrorEventArgs : JsObject
-    {
-        /// <summary>Represents a string describing the error type that occurred during speech-to-text actions.</summary>
-        public Property<string> Error => Property<string>();
-
-        /// <summary>A message providing further details about the error.</summary>
-        public Property<string> ErrorMessage => Property<string>();
-
-        /// <summary>Specifies the data provided when an error event is triggered during speech-to-text actions.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-    }
-
-    /// <summary>Represents the event arguments when a listening is started in the Speech to text component.</summary>
-    [Mirrors("@syncfusion/ej2-inputs", "StartListeningEventArgs")]
-    public sealed class StartListeningEventArgs : JsObject
-    {
-        /// <summary>Indicates whether the listening or speech action should be canceled.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Specifies the event type associated with the start listening action.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
-
-        /// <summary>Indicates whether the listening event was triggered by user interaction (true) or programmatically (false).</summary>
-        public Property<bool> IsInteracted => Property<bool>();
-
-        /// <summary>Represents the current state of the component when listening starts.</summary>
-        public Property<FusionAIAssistViewSpeechToTextState> ListeningState => Property<FusionAIAssistViewSpeechToTextState>();
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-    }
-
-    /// <summary>Represents the event arguments triggered when listening stops in the SpeechToText component.</summary>
-    [Mirrors("@syncfusion/ej2-inputs", "StopListeningEventArgs")]
-    public sealed class StopListeningEventArgs : JsObject
-    {
-        /// <summary>Specifies the event type associated with the stop listening action.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
-
-        /// <summary>Indicates whether the listening event was triggered by user interaction (true) or programmatically (false).</summary>
-        public Property<bool> IsInteracted => Property<bool>();
-
-        /// <summary>Represents the current state of the component when listening stops.</summary>
-        public Property<FusionAIAssistViewSpeechToTextState> ListeningState => Property<FusionAIAssistViewSpeechToTextState>();
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-    }
-
     /// <summary>Interface for a class TooltipSettings.</summary>
     [Mirrors("@syncfusion/ej2-inputs", "TooltipSettingsModel")]
     public sealed class TooltipSettingsModel : JsObject
@@ -1021,23 +906,6 @@ public sealed class FusionAIAssistView : FusionComponent
 
         /// <summary>The text displayed when the user hovers over the button while listening is in progress, and the button shows the stop icon.</summary>
         public Property<string> StopContent => Property<string>(optional: true);
-    }
-
-    /// <summary>Represents the event arguments triggered when a transcript is updated in the SpeechToText component.</summary>
-    [Mirrors("@syncfusion/ej2-inputs", "TranscriptChangedEventArgs")]
-    public sealed class TranscriptChangedEventArgs : JsObject
-    {
-        /// <summary>Specifies the event type associated with the transcript been update in the SpeechToText component.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
-
-        /// <summary>Specifies whether the recognized speech result is interim or final.</summary>
-        public Property<bool> IsInterimResult => Property<bool>();
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Specifies the transcribed text captured from the speech to text.</summary>
-        public Property<string> Transcript => Property<string>();
     }
 
     /// <summary>What EJ2 passes or holds as AIAssistView.attachmentRemoved.file.validationMessages.</summary>

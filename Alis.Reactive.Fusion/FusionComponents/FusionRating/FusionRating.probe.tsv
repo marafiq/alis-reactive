@@ -31,7 +31,7 @@ member	@syncfusion/ej2-inputs	RatingHoverEventArgs	event	property	false	false	fa
 member	@syncfusion/ej2-inputs	RatingHoverEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	RatingHoverEventArgs	value	property	false	false	false	number
 plain	@syncfusion/ej2-inputs	RatingChangedEventArgs
-member	@syncfusion/ej2-inputs	RatingChangedEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-inputs	RatingChangedEventArgs	event	property	false	true	false	event:PointerEvent
 member	@syncfusion/ej2-inputs	RatingChangedEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	RatingChangedEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	RatingChangedEventArgs	previousValue	property	false	false	false	number

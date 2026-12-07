@@ -56,6 +56,8 @@ export const CONSTRUCT: Readonly<Record<string, Construct>> = { "@syncfusion/ej2
 
 export const TEMPLATE_ARGUMENTS: readonly string[] = ["data", "component", "propName"];
 
+export const TEMPLATE_ANSWER = "EJ2 renders the callback's answer as HTML, not as text.";
+
 export const ELEMENT_MEMBERS: readonly string[] = [
   "blur",
   "className",

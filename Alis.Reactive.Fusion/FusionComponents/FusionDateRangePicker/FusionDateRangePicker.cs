@@ -19,9 +19,6 @@ public sealed class FusionDateRangePicker : FusionComponent, IInputComponent
     /// <summary>Triggers when the control loses the focus.</summary>
     public Event<BlurEventArgs> Blur => Event<BlurEventArgs>();
 
-    /// <summary>Gets or sets the Calendar's Type like gregorian or islamic.</summary>
-    public Property<FusionDateRangePickerCalendarType> CalendarMode => Property<FusionDateRangePickerCalendarType>();
-
     /// <summary>Triggers when the Calendar value is changed.</summary>
     public Event<RangeEventArgs> Change => Event<RangeEventArgs>();
 
@@ -33,9 +30,6 @@ public sealed class FusionDateRangePicker : FusionComponent, IInputComponent
 
     /// <summary>Sets the root CSS class to the DateRangePicker which allows you to customize the appearance.</summary>
     public Property<string> CssClass => Property<string>();
-
-    /// <summary>Gets the current view of the Calendar.</summary>
-    public MethodResult<string> CurrentView() => Method<string>();
 
     /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
     public void DataBind() => Method();
@@ -861,7 +855,7 @@ public sealed class FusionDateRangePicker : FusionComponent, IInputComponent
         public Property<bool> Readonly => Property<bool>();
 
         /// <summary>Gets separator, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Separator => Property<string>();
+        public Property<string> Separator => Property<string>(optional: true);
 
         /// <summary>Gets showClearButton, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> ShowClearButton => Property<bool>();
@@ -1059,7 +1053,7 @@ public sealed class FusionDateRangePicker : FusionComponent, IInputComponent
         public Property<bool> Readonly => Property<bool>();
 
         /// <summary>Gets separator, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Separator => Property<string>();
+        public Property<string> Separator => Property<string>(optional: true);
 
         /// <summary>Gets showClearButton, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> ShowClearButton => Property<bool>();
@@ -1243,19 +1237,6 @@ public sealed class FusionDateRangePickerRangeFormatObject
     [JsonPropertyName("skeleton")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Skeleton { get; init; }
-}
-
-/// <summary>The values EJ2 takes here, written by name.</summary>
-[JsonConverter(typeof(JsonStringEnumConverter<FusionDateRangePickerCalendarType>))]
-public enum FusionDateRangePickerCalendarType
-{
-    /// <summary>EJ2's Gregorian.</summary>
-    [JsonStringEnumMemberName("Gregorian")]
-    Gregorian,
-
-    /// <summary>EJ2's Islamic.</summary>
-    [JsonStringEnumMemberName("Islamic")]
-    Islamic,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>

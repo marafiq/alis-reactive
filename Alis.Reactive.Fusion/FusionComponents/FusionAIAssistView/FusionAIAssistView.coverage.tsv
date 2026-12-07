@@ -73,13 +73,28 @@ FusionAIAssistView	toolbarSettings	door	LiveObject<ToolbarSettingsModel>
 FusionAIAssistView	views	door	LiveObjects<AssistViewModel>
 FusionAIAssistView	width	door	WriteOnly<double>
 FusionAIAssistView	width	door	WriteOnly<string>
+FusionAIAssistView	attachUnloadEvent	skip	@private
+FusionAIAssistView	createElement	skip	@private
+FusionAIAssistView	detachUnloadEvent	skip	@private
+FusionAIAssistView	getInjectedModules	skip	@private
+FusionAIAssistView	getLocalData	skip	@private
+FusionAIAssistView	getModuleName	skip	@private
+FusionAIAssistView	handleUnload	skip	@private
+FusionAIAssistView	isStringTemplate	skip	@private
+FusionAIAssistView	notify	skip	@private
+FusionAIAssistView	off	skip	@private
+FusionAIAssistView	on	skip	@private
+FusionAIAssistView	onPropertyChanged	skip	@private
+FusionAIAssistView	setProperties	skip	@private
+FusionAIAssistView	trigger	skip	@private
+FusionAIAssistView	triggerStateChange	skip	@private
 AttachmentRemovedEventArgs	e	door	LiveObject<ProgressEvent>
 AttachmentRemovedEventArgs	file	door	LiveObject<AttachmentRemovedEventArgsFile>
 AttachmentRemovedEventArgs	name	door	Property<string>
 AttachmentRemovedEventArgs	operation	door	Property<string>
 AttachmentRemovedEventArgs	response	door	LiveObject<AttachmentRemovedEventArgsResponse>
 AttachmentSettingsModel	allowedFileTypes	door	Property<string>
-AttachmentSettingsModel	attachmentClick	door	Event<AttachmentClickEventArgs>
+AttachmentSettingsModel	attachmentClick	skip	an event of a nested object: only the component's own events are listened to
 AttachmentSettingsModel	maxFileSize	door	Property<double>
 AttachmentSettingsModel	maximumCount	door	Property<int>
 AttachmentSettingsModel	removeUrl	door	Property<string>
@@ -124,7 +139,7 @@ HTMLElement	scrollWidth	door	ReadOnly<double>
 HTMLElement	tagName	door	ReadOnly<string>
 HTMLElement	textContent	door	Property<string>
 HTMLElement	title	door	Property<string>
-FooterToolbarSettingsModel	itemClick	door	Event<ToolbarItemClickedEventArgs>
+FooterToolbarSettingsModel	itemClick	skip	an event of a nested object: only the component's own events are listened to
 FooterToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 FooterToolbarSettingsModel	toolbarPosition	door	Property<FusionAIAssistViewToolbarPosition>
 PromptChangedEventArgs	element	door	LiveObject<HTMLElement>
@@ -144,7 +159,7 @@ PromptRequestEventArgs	promptSuggestions	door	Property<IReadOnlyList<string>?>
 PromptRequestEventArgs	responseToolbarItems	door	LiveObjects<ToolbarItemModel>
 PromptSuggestionItemTemplateArgs	index	door	Property<int>
 PromptSuggestionItemTemplateArgs	promptSuggestion	door	Property<string>
-PromptToolbarSettingsModel	itemClicked	door	Event<ToolbarItemClickedEventArgs>
+PromptToolbarSettingsModel	itemClicked	skip	an event of a nested object: only the component's own events are listened to
 PromptToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 PromptToolbarSettingsModel	width	door	WriteOnly<double>
 PromptToolbarSettingsModel	width	door	WriteOnly<string>
@@ -156,7 +171,7 @@ ResponseItemTemplateArgs	index	door	Property<int>
 ResponseItemTemplateArgs	prompt	door	Property<string>
 ResponseItemTemplateArgs	response	door	Property<string>
 ResponseItemTemplateArgs	toolbarItems	skip	the probe saw array
-ResponseToolbarSettingsModel	itemClicked	door	Event<ToolbarItemClickedEventArgs>
+ResponseToolbarSettingsModel	itemClicked	skip	an event of a nested object: only the component's own events are listened to
 ResponseToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 ResponseToolbarSettingsModel	width	door	WriteOnly<double>
 ResponseToolbarSettingsModel	width	door	WriteOnly<string>
@@ -167,18 +182,18 @@ SpeechToTextSettingsModel	disabled	door	Property<bool>
 SpeechToTextSettingsModel	enable	door	Property<bool>
 SpeechToTextSettingsModel	lang	door	Property<string>
 SpeechToTextSettingsModel	listeningState	door	Property<FusionAIAssistViewSpeechToTextState>
-SpeechToTextSettingsModel	onError	door	Event<ErrorEventArgs>
-SpeechToTextSettingsModel	onStart	door	Event<StartListeningEventArgs>
-SpeechToTextSettingsModel	onStop	door	Event<StopListeningEventArgs>
+SpeechToTextSettingsModel	onError	skip	an event of a nested object: only the component's own events are listened to
+SpeechToTextSettingsModel	onStart	skip	an event of a nested object: only the component's own events are listened to
+SpeechToTextSettingsModel	onStop	skip	an event of a nested object: only the component's own events are listened to
 SpeechToTextSettingsModel	showTooltip	door	Property<bool>
 SpeechToTextSettingsModel	tooltipSettings	door	LiveObject<TooltipSettingsModel>
 SpeechToTextSettingsModel	transcript	door	Property<string>
-SpeechToTextSettingsModel	transcriptChanged	door	Event<TranscriptChangedEventArgs>
+SpeechToTextSettingsModel	transcriptChanged	skip	an event of a nested object: only the component's own events are listened to
 StopRespondingEventArgs	dataIndex	door	Property<int>
 StopRespondingEventArgs	event	door	LiveObject<EventObject>
 StopRespondingEventArgs	name	door	Property<string>
 StopRespondingEventArgs	prompt	door	Property<string>
-ToolbarSettingsModel	itemClicked	door	Event<ToolbarItemClickedEventArgs>
+ToolbarSettingsModel	itemClicked	skip	an event of a nested object: only the component's own events are listened to
 ToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 AssistViewModel	iconCss	door	Property<string?>
 AssistViewModel	name	door	Property<string>
@@ -202,9 +217,6 @@ AttachmentRemovedEventArgsResponse	readyState	door	Property<double>
 AttachmentRemovedEventArgsResponse	statusCode	door	Property<double>
 AttachmentRemovedEventArgsResponse	statusText	door	Property<string>
 AttachmentRemovedEventArgsResponse	withCredentials	door	Property<bool>
-AttachmentClickEventArgs	event	door	LiveObject<EventObject>
-AttachmentClickEventArgs	file	door	LiveObject<FileInfo>
-AttachmentClickEventArgs	name	door	Property<string>
 AttachmentUploadFailureEventArgsFile	id	door	Property<string>
 AttachmentUploadFailureEventArgsFile	name	door	Property<string>
 AttachmentUploadFailureEventArgsFile	rawFile	door	LiveObject<BrowserFile>
@@ -239,11 +251,6 @@ BeforeUploadEventArgsFileData	status	door	Property<string>
 BeforeUploadEventArgsFileData	statusCode	door	Property<string>
 BeforeUploadEventArgsFileData	type	door	Property<string>
 BeforeUploadEventArgsFileData	validationMessages	door	LiveObject<BeforeUploadEventArgsFileDataValidationMessages>
-ToolbarItemClickedEventArgs	cancel	door	Property<bool>
-ToolbarItemClickedEventArgs	dataIndex	door	Property<int>
-ToolbarItemClickedEventArgs	event	door	LiveObject<EventObject>
-ToolbarItemClickedEventArgs	item	door	LiveObject<ToolbarItemModel>
-ToolbarItemClickedEventArgs	name	door	Property<string>
 ToolbarItemModel	align	door	Property<FusionAIAssistViewItemAlign>
 ToolbarItemModel	cssClass	door	Property<string>
 ToolbarItemModel	disabled	door	Property<bool>
@@ -276,26 +283,9 @@ ButtonSettingsModel	iconPosition	door	Property<FusionAIAssistViewIconPosition>
 ButtonSettingsModel	isPrimary	door	Property<bool>
 ButtonSettingsModel	stopContent	door	Property<string>
 ButtonSettingsModel	stopIconCss	door	Property<string>
-ErrorEventArgs	error	door	Property<string>
-ErrorEventArgs	errorMessage	door	Property<string>
-ErrorEventArgs	event	door	LiveObject<EventObject>
-ErrorEventArgs	name	door	Property<string>
-StartListeningEventArgs	cancel	door	Property<bool>
-StartListeningEventArgs	event	door	LiveObject<EventObject>
-StartListeningEventArgs	isInteracted	door	Property<bool>
-StartListeningEventArgs	listeningState	door	Property<FusionAIAssistViewSpeechToTextState>
-StartListeningEventArgs	name	door	Property<string>
-StopListeningEventArgs	event	door	LiveObject<EventObject>
-StopListeningEventArgs	isInteracted	door	Property<bool>
-StopListeningEventArgs	listeningState	door	Property<FusionAIAssistViewSpeechToTextState>
-StopListeningEventArgs	name	door	Property<string>
 TooltipSettingsModel	content	door	Property<string>
 TooltipSettingsModel	position	door	Property<FusionAIAssistViewTooltipPosition>
 TooltipSettingsModel	stopContent	door	Property<string>
-TranscriptChangedEventArgs	event	door	LiveObject<EventObject>
-TranscriptChangedEventArgs	isInterimResult	door	Property<bool>
-TranscriptChangedEventArgs	name	door	Property<string>
-TranscriptChangedEventArgs	transcript	door	Property<string>
 HTMLInputElement	blur	door	1 overload
 HTMLInputElement	className	door	Property<string>
 HTMLInputElement	click	door	1 overload

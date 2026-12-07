@@ -85,10 +85,10 @@ const acceptsNull = (types) => types.some((type) => (type.flags & (ts.TypeFlags.
 const readsNull = (types) => types.some((type) => (type.flags & (ts.TypeFlags.Null | ts.TypeFlags.Undefined | untyped)) !== 0);
 const acceptsUndefined = (types) => types.some((type) => (type.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Void | untyped)) !== 0);
 const calls = (types) => [...new Set(types.flatMap((type) => checker.getSignaturesOfType(type, ts.SignatureKind.Call)))];
-const hidden = (node) =>
+const concealed = (node) =>
   (ts.getCombinedModifierFlags(node) & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected)) !== 0 ||
-  (node.name !== undefined && ts.isPrivateIdentifier(node.name)) ||
-  ts.getJSDocTags(node).some((tag) => tag.tagName.text === "private");
+  (node.name !== undefined && ts.isPrivateIdentifier(node.name));
+const markedPrivate = (node) => ts.getJSDocTags(node).some((tag) => tag.tagName.text === "private");
 const exportsName = (statement, name) =>
   (ts.isExportDeclaration(statement) && statement.moduleSpecifier === undefined && statement.exportClause !== undefined && ts.isNamedExports(statement.exportClause) && statement.exportClause.elements.some((element) => (element.propertyName ?? element.name).text === name)) ||
   (ts.isExportAssignment(statement) && ts.isIdentifier(statement.expression) && statement.expression.text === name);
@@ -314,7 +314,7 @@ const memberTypes = (symbol, node, resolved) => {
 };
 const emitMember = (symbol, context, resolved) => {
   const nodes = symbol.declarations ?? [];
-  if (nodes.length === 0 || nodes.some(hidden)) return;
+  if (nodes.length === 0 || nodes.some(concealed)) return;
   const node = nodes[0];
   const getter = nodes.find(ts.isGetAccessorDeclaration);
   const setter = nodes.find(ts.isSetAccessorDeclaration);
@@ -322,6 +322,10 @@ const emitMember = (symbol, context, resolved) => {
   if (!method && getter === undefined && setter === undefined && !ts.isPropertyDeclaration(node) && !ts.isPropertySignature(node) && !ts.isParameter(node)) return;
   const name = memberName(symbol);
   const id = context.id + "." + encodeURIComponent(name);
+  if (nodes.some(markedPrivate)) {
+    if (onboarding) write("private", id, context.id, name);
+    return;
+  }
   const readonly = (ts.getCombinedModifierFlags(node) & ts.ModifierFlags.Readonly) !== 0;
   const kind = method ? "method" : getter !== undefined || setter !== undefined ? getter === undefined ? "writeonly" : setter === undefined ? "readonly" : "property" : readonly ? "readonly" : "property";
   const read = kind === "writeonly" ? [] : method ? parts(checker.getTypeOfSymbolAtLocation(symbol, node)) : memberTypes(symbol, getter ?? node, resolved);

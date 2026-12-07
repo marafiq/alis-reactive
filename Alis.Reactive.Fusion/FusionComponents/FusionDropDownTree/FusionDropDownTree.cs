@@ -46,7 +46,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
     /// <summary>This property is used to customize the display text of the selected items in the Dropdown Tree.</summary>
     public WriteOnly<string> CustomTemplate => WriteOnly<string>();
 
-    /// <summary>This property is used to customize the display text of the selected items in the Dropdown Tree.</summary>
+    /// <summary>This property is used to customize the display text of the selected items in the Dropdown Tree. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<CustomTemplateArgs, string> CustomTemplateCallback => Callback<CustomTemplateArgs, string>(name: "customTemplate");
 
     /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
@@ -112,7 +112,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
     /// <summary>Specifies the template that renders a customized footer container at the bottom of the pop-up list.</summary>
     public WriteOnly<string> FooterTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template that renders a customized footer container at the bottom of the pop-up list.</summary>
+    /// <summary>Specifies the template that renders a customized footer container at the bottom of the pop-up list. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FooterTemplateArgs, string> FooterTemplateCallback => Callback<FooterTemplateArgs, string>(name: "footerTemplate");
 
     /// <summary>To get the updated data source of the Dropdown Tree.</summary>
@@ -133,7 +133,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
     /// <summary>Specifies the template that renders a customized header container at the top of the pop-up list.</summary>
     public WriteOnly<string> HeaderTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template that renders a customized header container at the top of the pop-up list.</summary>
+    /// <summary>Specifies the template that renders a customized header container at the top of the pop-up list. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<HeaderTemplateArgs, string> HeaderTemplateCallback => Callback<HeaderTemplateArgs, string>(name: "headerTemplate");
 
     /// <summary>Close the Dropdown tree pop-up.</summary>
@@ -154,7 +154,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
     /// <summary>Specifies a template to render customized content for all the items.</summary>
     public WriteOnly<string> ItemTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies a template to render customized content for all the items.</summary>
+    /// <summary>Specifies a template to render customized content for all the items. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ItemTemplateArgs, string> ItemTemplateCallback => Callback<ItemTemplateArgs, string>(name: "itemTemplate");
 
     /// <summary>Triggers when key press is successful.</summary>
@@ -169,7 +169,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
     /// <summary>Specifies the template that renders a customized pop-up list content when there is no data available to be displayed within the pop-up.</summary>
     public WriteOnly<string> NoRecordsTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template that renders a customized pop-up list content when there is no data available to be displayed within the pop-up.</summary>
+    /// <summary>Specifies the template that renders a customized pop-up list content when there is no data available to be displayed within the pop-up. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<NoRecordsTemplateArgs, string> NoRecordsTemplateCallback => Callback<NoRecordsTemplateArgs, string>(name: "noRecordsTemplate");
 
     /// <summary>Fires when popup opens after animation completion.</summary>
@@ -238,7 +238,7 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
     /// <summary>Specifies the way to customize the selected values in the Dropdown Tree component based on application needs.</summary>
     public WriteOnly<string> ValueTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the way to customize the selected values in the Dropdown Tree component based on application needs.</summary>
+    /// <summary>Specifies the way to customize the selected values in the Dropdown Tree component based on application needs. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ValueTemplateArgs, string> ValueTemplateCallback => Callback<ValueTemplateArgs, string>(name: "valueTemplate");
 
     /// <summary>Specifies the width of the component.</summary>
@@ -1298,26 +1298,14 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
     [Mirrors("@syncfusion/ej2-base", "AnimationModel")]
     public sealed class AnimationModel : JsObject
     {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
         /// <summary>Specify the delay to start animation.</summary>
         public Property<double> Delay => Property<double>(optional: true);
 
         /// <summary>Specify the duration to animate.</summary>
         public Property<double> Duration => Property<double>(optional: true);
 
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
         /// <summary>Specify the type of animation.</summary>
         public Property<FusionDropDownTreeEffect> Name => Property<FusionDropDownTreeEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
 
         /// <summary>Specify the animation timing function.</summary>
         public Property<string> TimingFunction => Property<string>(optional: true);
@@ -1691,44 +1679,6 @@ public sealed class FusionDropDownTree : FusionComponent, IInputComponent
     [Mirrors("lib.dom", "EventTarget")]
     public sealed class EventTarget : JsObject
     {
-    }
-
-    /// <summary>Animation event argument for progress event handler.</summary>
-    [Mirrors("@syncfusion/ej2-base", "AnimationOptions")]
-    public sealed class AnimationOptions : JsObject
-    {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
-        /// <summary>Specify the delay to start animation.</summary>
-        public Property<double> Delay => Property<double>(optional: true);
-
-        /// <summary>Specify the duration to animate.</summary>
-        public Property<double> Duration => Property<double>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
-        /// <summary>Specify the type of animation.</summary>
-        public Property<FusionDropDownTreeEffect> Name => Property<FusionDropDownTreeEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
-
-        /// <summary>Get current time-stamp in progress EventHandler.</summary>
-        public Property<double> TimeStamp => Property<double>(optional: true);
-
-        /// <summary>Specify the animation timing function.</summary>
-        public Property<string> TimingFunction => Property<string>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
     }
 }
 

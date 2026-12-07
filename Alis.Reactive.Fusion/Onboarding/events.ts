@@ -1,5 +1,5 @@
 import { door, nested, skip, synthetic, type ClassEntry, type Context } from "./context.ts";
-import { TEMPLATE_ARGUMENTS } from "./ej2.ts";
+import { TEMPLATE_ANSWER, TEMPLATE_ARGUMENTS } from "./ej2.ts";
 import type { Naming } from "./enums.ts";
 import { named, type Door } from "./ir.ts";
 import { pascal } from "./names.ts";
@@ -78,6 +78,7 @@ export function callable(context: Context, member: TableMember, owner: ClassEntr
   const [first] = parametersOf(table, signature.id);
   const holds = first === undefined ? [] : holdsOf(table, first.id, "value");
   const answer = branches(context, shape(table, holdsOf(table, signature.id, "returns"), rootId).parts, "", unnamed);
+  if (answer.length === 0 && owner !== context.root) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "nestedEvent" });
   const mirror = context.config.root.name + "." + member.name;
   if (first !== undefined && branches(context, shape(table, holds, rootId).parts, "", unnamed).some((branch) => branch.kind === "object" && declaredTwice(table, branch.ref))) {
     return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "payloadTwin" });
@@ -102,5 +103,5 @@ export function template(context: Context, member: TableMember, owner: ClassEntr
   const args =
     positional(context, member, cs + "Args", true) ?? (context.probe.types.has(root.module + "|" + mirror) ? synthetic(context, mirror, [cs + "Args", cs + "ArgsObject"], root.module, []) : null);
   if (args === null) return [...text, ...skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "neverCalled" })];
-  return [...text, ...door(context, { kind: "Callback", owner: owner.name, js: member.name, cs: cs + "Callback", doc, payload: args, answer: named("string"), optional: member.optional })];
+  return [...text, ...door(context, { kind: "Callback", owner: owner.name, js: member.name, cs: cs + "Callback", doc: doc + " " + TEMPLATE_ANSWER, payload: args, answer: named("string"), optional: member.optional })];
 }

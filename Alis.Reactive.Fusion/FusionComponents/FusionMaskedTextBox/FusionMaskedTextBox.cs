@@ -15,7 +15,7 @@ public sealed class FusionMaskedTextBox : FusionComponent, IInputComponent
     /// <summary>Specifies the HTML template string for custom elements to append to the MaskedTextBox input.</summary>
     public WriteOnly<string> AppendTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the HTML template string for custom elements to append to the MaskedTextBox input.</summary>
+    /// <summary>Specifies the HTML template string for custom elements to append to the MaskedTextBox input. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<AppendTemplateArgs, string> AppendTemplateCallback => Callback<AppendTemplateArgs, string>(name: "appendTemplate");
 
     /// <summary>Triggers when the MaskedTextBox got focus out.</summary>
@@ -84,7 +84,7 @@ public sealed class FusionMaskedTextBox : FusionComponent, IInputComponent
     /// <summary>Specifies the HTML template string for custom elements to prepend to the MaskedTextBox input.</summary>
     public WriteOnly<string> PrependTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the HTML template string for custom elements to prepend to the MaskedTextBox input.</summary>
+    /// <summary>Specifies the HTML template string for custom elements to prepend to the MaskedTextBox input. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<PrependTemplateArgs, string> PrependTemplateCallback => Callback<PrependTemplateArgs, string>(name: "prependTemplate");
 
     /// <summary>Gets or sets a value that will be shown as a prompting symbol for the masked value.</summary>
@@ -156,9 +156,6 @@ public sealed class FusionMaskedTextBox : FusionComponent, IInputComponent
 
         /// <summary>Returns the raw value of MaskedTextBox by removing the prompt characters and literals(non-mask elements) which have been set in the mask of MaskedTextBox.</summary>
         public Property<string> Value => Property<string>(optional: true);
-
-        /// <summary>Gets isInteraction, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsInteraction => Property<bool>();
     }
 
     /// <summary>What EJ2 passes or holds as MaskedTextBox.destroyed.</summary>

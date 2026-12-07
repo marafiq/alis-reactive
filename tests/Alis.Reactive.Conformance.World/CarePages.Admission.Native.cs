@@ -12,4 +12,5 @@ public static partial class CarePages
     public const string WingChangeWithNoWing = WingChange + "/no-wing";
     public const string VisitDaysChange = Admission + "visit-days-change";
     public const string VisitRoutine = Admission + "visit-routine";
+    public const string VisitRota = Admission + "visit-rota";
 }

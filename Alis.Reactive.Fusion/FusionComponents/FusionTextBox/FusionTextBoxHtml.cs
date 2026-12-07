@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using System.Text.Json;
 using Alis.Reactive.RenderingAndDelivery;
 using Syncfusion.EJ2.Inputs;
@@ -11,6 +13,8 @@ namespace Alis.Reactive.Fusion.FusionComponents;
 /// </summary>
 public static partial class FusionTextBoxHtml
 {
+    private static readonly Type[] Fractions = [typeof(float), typeof(double), typeof(decimal), typeof(float?), typeof(double?), typeof(decimal?)];
+
     /// <summary>Renders a text box for the field's member, holding the member's text.</summary>
     /// <param name="field">The input field the box is rendered for.</param>
     /// <returns>The rendered box, which writes its markup where the view puts it.</returns>
@@ -23,22 +27,25 @@ public static partial class FusionTextBoxHtml
     /// <returns>The rendered box, which writes its markup where the view puts it.</returns>
     public static Rendered<FusionTextBox, TModel> FusionTextBox<TModel, TValue>(this InputField<TModel, TValue> field, Action<TextBoxBuilder> build)
     {
-        var box = TextBoxOf(field).Value(TextOf(field.ValueJson)).HtmlAttributes(new Dictionary<string, object> { ["name"] = field.Name });
+        var box = TextBoxOf(field).Value(TextOf<TValue>(field.ValueJson)).HtmlAttributes(new Dictionary<string, object> { ["name"] = field.Name });
         (build ?? throw new ArgumentNullException(nameof(build)))(box);
         return RenderedBox(field, box);
     }
 
-    private static string? TextOf(string valueJson)
+    private static string? TextOf<TValue>(string valueJson)
     {
         using var held = JsonDocument.Parse(valueJson);
         var value = held.RootElement;
         return value.ValueKind switch
         {
-            JsonValueKind.String => value.GetString(),
+            JsonValueKind.String => InTheViewsCulture<TValue>(value.GetString()!),
             JsonValueKind.Null => null,
-            _ => value.GetRawText(),
+            _ => InTheViewsCulture<TValue>(value.GetRawText()),
         };
     }
+
+    private static string InTheViewsCulture<TValue>(string written)
+        => Fractions.Contains(typeof(TValue)) ? written.Replace(".", CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator) : written;
 
     private static partial TextBoxBuilder TextBoxOf<TModel, TValue>(InputField<TModel, TValue> field);
 

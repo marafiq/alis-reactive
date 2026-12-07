@@ -236,23 +236,41 @@ FusionRichTextEditor	width	door	WriteOnly<double>
 FusionRichTextEditor	width	door	WriteOnly<string>
 FusionRichTextEditor	wireScrollElementsEvents	skip	@hidden
 FusionRichTextEditor	wordImporting	door	Event<UploadingEventArgs>
+FusionRichTextEditor	attachUnloadEvent	skip	@private
+FusionRichTextEditor	createElement	skip	@private
+FusionRichTextEditor	detachUnloadEvent	skip	@private
+FusionRichTextEditor	getInjectedModules	skip	@private
+FusionRichTextEditor	getLocalData	skip	@private
+FusionRichTextEditor	handleUnload	skip	@private
+FusionRichTextEditor	isEntireRTEContentSelected	skip	@private
+FusionRichTextEditor	isSelectionInRTE	skip	@private
+FusionRichTextEditor	isStringTemplate	skip	@private
+FusionRichTextEditor	keyDown	skip	@private
+FusionRichTextEditor	notify	skip	@private
+FusionRichTextEditor	off	skip	@private
+FusionRichTextEditor	on	skip	@private
+FusionRichTextEditor	setProperties	skip	@private
+FusionRichTextEditor	trigger	skip	@private
+FusionRichTextEditor	triggerStateChange	skip	@private
+FusionRichTextEditor	userAgentData	skip	@private
 ActionBeginEventArgs	cancel	door	Property<bool>
 ActionBeginEventArgs	name	door	Property<string>
 ActionBeginEventArgs	originalEvent	door	LiveObject<EventObject>
 ActionBeginEventArgs	requestType	door	Property<string>
 ActionBeginEventArgs	selectType	door	Property<string>
-ActionBeginEventArgs	exportValue	door	Property<string>
-ActionBeginEventArgs	item	door	LiveObject<ActionBeginEventArgsItem>
-ActionBeginEventArgs	itemCollection	door	LiveObject<ActionBeginEventArgsItemCollection>
+ActionBeginEventArgs	emojiPickerArgs	skip	@private
+ActionBeginEventArgs	exportValue	skip	@private
+ActionBeginEventArgs	item	skip	@private
+ActionBeginEventArgs	itemCollection	skip	@private
 ActionCompleteEventArgs	editorMode	door	Property<string>
 ActionCompleteEventArgs	event	door	LiveObject<EventObject>
 ActionCompleteEventArgs	name	door	Property<string>
 ActionCompleteEventArgs	requestType	door	Property<string>
-ActionCompleteEventArgs	elements	skip	the probe saw array
+ActionCompleteEventArgs	elements	skip	@private
+ActionCompleteEventArgs	range	skip	@private
 ActionCompleteEventArgs	imageElements	skip	the probe saw array
 ActionCompleteEventArgs	isKeyboardEvent	door	Property<bool>
 ActionCompleteEventArgs	pasteTableSource	door	Property<string>
-ActionCompleteEventArgs	range	door	LiveObject<ActionCompleteEventArgsRange>
 AfterImageDeleteEventArgs	element	door	LiveObject<Node>
 AfterImageDeleteEventArgs	src	door	Property<string>
 AfterImageDeleteEventArgs	name	door	Property<string>
@@ -417,10 +435,10 @@ BeforePopupOpenCloseEventArgs	name	door	Property<string>
 BeforeQuickToolbarOpenArgs	cancel	door	Property<bool>
 BeforeQuickToolbarOpenArgs	targetElement	door	LiveObject<ElementObject>
 BeforeQuickToolbarOpenArgs	type	skip	@hidden
+BeforeQuickToolbarOpenArgs	popup	skip	@private
+BeforeQuickToolbarOpenArgs	positionX	skip	@private
+BeforeQuickToolbarOpenArgs	positionY	skip	@private
 BeforeQuickToolbarOpenArgs	name	door	Property<string>
-BeforeQuickToolbarOpenArgs	popup	door	LiveObject<BeforeQuickToolbarOpenArgsPopup>
-BeforeQuickToolbarOpenArgs	positionX	door	Property<double>
-BeforeQuickToolbarOpenArgs	positionY	door	Property<double>
 BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
 BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
 BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
@@ -510,7 +528,7 @@ ExportWordModel	serviceUrl	door	Property<string?>
 ExportWordModel	stylesheet	door	Property<string?>
 FileManagerSettingsModel	ajaxSettings	door	LiveObject<AjaxSettingsModel>
 FileManagerSettingsModel	allowDragAndDrop	door	Property<bool>
-FileManagerSettingsModel	beforeSend	door	Event<BeforeSendEventArgs>
+FileManagerSettingsModel	beforeSend	skip	an event of a nested object: only the component's own events are listened to
 FileManagerSettingsModel	contextMenuSettings	door	LiveObject<ContextMenuSettingsModel>
 FileManagerSettingsModel	cssClass	door	Property<string>
 FileManagerSettingsModel	detailsViewSettings	door	LiveObject<DetailsViewSettingsModel>
@@ -823,27 +841,6 @@ EventObject	isTrusted	door	ReadOnly<bool>
 EventObject	preventDefault	door	1 overload
 EventObject	stopPropagation	door	1 overload
 EventObject	type	door	ReadOnly<string>
-ActionBeginEventArgsItem	align	door	Property<string>
-ActionBeginEventArgsItem	click	skip	the probe saw null
-ActionBeginEventArgsItem	cssClass	door	Property<string>
-ActionBeginEventArgsItem	disabled	door	Property<bool>
-ActionBeginEventArgsItem	htmlAttributes	skip	the probe saw null
-ActionBeginEventArgsItem	id	door	Property<string>
-ActionBeginEventArgsItem	overflow	door	Property<string>
-ActionBeginEventArgsItem	prefixIcon	door	Property<string>
-ActionBeginEventArgsItem	showAlwaysInPopup	door	Property<bool>
-ActionBeginEventArgsItem	showTextOn	door	Property<string>
-ActionBeginEventArgsItem	suffixIcon	door	Property<string>
-ActionBeginEventArgsItem	tabIndex	door	Property<int>
-ActionBeginEventArgsItem	template	door	Property<string>
-ActionBeginEventArgsItem	text	door	Property<string>
-ActionBeginEventArgsItem	tooltipText	door	Property<string>
-ActionBeginEventArgsItem	type	door	Property<string>
-ActionBeginEventArgsItem	visible	door	Property<bool>
-ActionBeginEventArgsItem	width	door	Property<string>
-ActionBeginEventArgsItemCollection	captionClass	door	Property<string>
-ActionBeginEventArgsItemCollection	selectNode	door	LiveObjects<HTMLElement>
-ActionBeginEventArgsItemCollection	subCommand	door	Property<string>
 Node	nodeName	door	ReadOnly<string>
 Node	nodeType	door	ReadOnly<double>
 Node	textContent	door	Property<string?>
@@ -852,14 +849,14 @@ AIAssistView	addEventListener	skip	parameter handler has no usable type
 AIAssistView	addPromptResponse	door	2 overloads
 AIAssistView	allowServerDataBinding	door	Property<bool>
 AIAssistView	appendTo	door	3 overloads
-AIAssistView	attachmentRemoved	skip	its payload has no type and the probe saw none
+AIAssistView	attachmentRemoved	skip	an event of a nested object: only the component's own events are listened to
 AIAssistView	attachmentSettings	door	LiveObject<AttachmentSettingsModel>
-AIAssistView	attachmentUploadFailure	skip	its payload has no type and the probe saw none
-AIAssistView	attachmentUploadSuccess	skip	its payload has no type and the probe saw none
+AIAssistView	attachmentUploadFailure	skip	an event of a nested object: only the component's own events are listened to
+AIAssistView	attachmentUploadSuccess	skip	an event of a nested object: only the component's own events are listened to
 AIAssistView	bannerTemplate	door	WriteOnly<string>
 AIAssistView	bannerTemplate as a function	skip	a template the probe never saw called
-AIAssistView	beforeAttachmentUpload	door	Event<BeforeUploadEventArgs>
-AIAssistView	created	skip	its payload has no type and the probe saw none
+AIAssistView	beforeAttachmentUpload	skip	an event of a nested object: only the component's own events are listened to
+AIAssistView	created	skip	an event of a nested object: only the component's own events are listened to
 AIAssistView	cssClass	door	Property<string>
 AIAssistView	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 AIAssistView	dataBind	door	1 overload
@@ -887,12 +884,12 @@ AIAssistView	isVue	door	Property<bool>
 AIAssistView	locale	door	Property<string>
 AIAssistView	portals	skip	untyped (any or Object), not observed by the probe
 AIAssistView	prompt	door	Property<string>
-AIAssistView	promptChanged	door	Event<PromptChangedEventArgs>
+AIAssistView	promptChanged	skip	an event of a nested object: only the component's own events are listened to
 AIAssistView	promptIconCss	door	Property<string?>
 AIAssistView	promptItemTemplate	door	WriteOnly<string>
 AIAssistView	promptItemTemplate as a function	skip	a template the probe never saw called
 AIAssistView	promptPlaceholder	door	Property<string>
-AIAssistView	promptRequest	door	Event<PromptRequestEventArgs>
+AIAssistView	promptRequest	skip	an event of a nested object: only the component's own events are listened to
 AIAssistView	promptSuggestionItemTemplate	door	WriteOnly<string>
 AIAssistView	promptSuggestionItemTemplate as a function	skip	a template the probe never saw called
 AIAssistView	promptSuggestions	door	Property<IReadOnlyList<string>?>
@@ -911,16 +908,31 @@ AIAssistView	serverDataBind	door	1 overload
 AIAssistView	showClearButton	door	Property<bool>
 AIAssistView	showHeader	door	Property<bool>
 AIAssistView	speechToTextSettings	door	LiveObject<SpeechToTextSettingsModel>
-AIAssistView	stopRespondingClick	door	Event<StopRespondingEventArgs>
+AIAssistView	stopRespondingClick	skip	an event of a nested object: only the component's own events are listened to
 AIAssistView	toolbarSettings	door	LiveObject<InteractiveChatToolbarSettingsModel>
 AIAssistView	views	door	LiveObjects<AssistViewModel>
 AIAssistView	width	door	WriteOnly<double>
 AIAssistView	width	door	WriteOnly<string>
+AIAssistView	attachUnloadEvent	skip	@private
+AIAssistView	createElement	skip	@private
+AIAssistView	detachUnloadEvent	skip	@private
+AIAssistView	getInjectedModules	skip	@private
+AIAssistView	getLocalData	skip	@private
+AIAssistView	getModuleName	skip	@private
+AIAssistView	handleUnload	skip	@private
+AIAssistView	isStringTemplate	skip	@private
+AIAssistView	notify	skip	@private
+AIAssistView	off	skip	@private
+AIAssistView	on	skip	@private
+AIAssistView	onPropertyChanged	skip	@private
+AIAssistView	setProperties	skip	@private
+AIAssistView	trigger	skip	@private
+AIAssistView	triggerStateChange	skip	@private
 Popup	actionOnScroll	door	Property<FusionRichTextEditorActionOnScrollType>
 Popup	addEventListener	skip	parameter handler has no usable type
 Popup	allowServerDataBinding	door	Property<bool>
 Popup	appendTo	door	3 overloads
-Popup	close	skip	its payload has no type and the probe saw none
+Popup	close	skip	an event of a nested object: only the component's own events are listened to
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
 Popup	content	door	LiveObject<HTMLElement>
@@ -946,7 +958,7 @@ Popup	isVue	door	Property<bool>
 Popup	locale	door	Property<string>
 Popup	offsetX	door	Property<double>
 Popup	offsetY	door	Property<double>
-Popup	open	skip	its payload has no type and the probe saw none
+Popup	open	skip	an event of a nested object: only the component's own events are listened to
 Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
@@ -959,7 +971,7 @@ Popup	root	skip	untyped (any or Object), not observed by the probe
 Popup	serverDataBind	door	1 overload
 Popup	show	door	3 overloads
 Popup	showAnimation	door	LiveObject<AnimationModel>
-Popup	targetExitViewport	skip	its payload has no type and the probe saw none
+Popup	targetExitViewport	skip	an event of a nested object: only the component's own events are listened to
 Popup	targetType	door	Property<FusionRichTextEditorTargetType>
 Popup	unwireScrollEvents	door	1 overload
 Popup	viewPortElement	door	LiveObject<HTMLElement>
@@ -967,6 +979,22 @@ Popup	width	door	WriteOnly<double>
 Popup	width	door	WriteOnly<string>
 Popup	wireScrollEvents	door	1 overload
 Popup	zIndex	door	Property<int>
+Popup	attachUnloadEvent	skip	@private
+Popup	createElement	skip	@private
+Popup	detachUnloadEvent	skip	@private
+Popup	getInjectedModules	skip	@private
+Popup	getLocalData	skip	@private
+Popup	getModuleName	skip	@private
+Popup	handleUnload	skip	@private
+Popup	isStringTemplate	skip	@private
+Popup	notify	skip	@private
+Popup	off	skip	@private
+Popup	on	skip	@private
+Popup	onPropertyChanged	skip	@private
+Popup	render	skip	@private
+Popup	setProperties	skip	@private
+Popup	trigger	skip	@private
+Popup	triggerStateChange	skip	@private
 ToolbarItemModel	align	door	Property<FusionRichTextEditorItemAlign>
 ToolbarItemModel	cssClass	door	Property<string>
 ToolbarItemModel	disabled	door	Property<bool>
@@ -1023,21 +1051,6 @@ FileInfo	status	door	Property<string>
 FileInfo	statusCode	door	Property<string>
 FileInfo	type	door	Property<string>
 FileInfo	validationMessages	door	LiveObject<ValidationMessages>
-BeforeQuickToolbarOpenArgsPopup	actionOnScroll	door	Property<string>
-BeforeQuickToolbarOpenArgsPopup	collision	door	LiveObject<BeforeQuickToolbarOpenArgsPopupCollision>
-BeforeQuickToolbarOpenArgsPopup	content	skip	the probe saw null
-BeforeQuickToolbarOpenArgsPopup	enablePersistence	door	Property<bool>
-BeforeQuickToolbarOpenArgsPopup	enableRtl	door	Property<bool>
-BeforeQuickToolbarOpenArgsPopup	height	door	Property<string>
-BeforeQuickToolbarOpenArgsPopup	locale	door	Property<string>
-BeforeQuickToolbarOpenArgsPopup	offsetX	door	Property<double>
-BeforeQuickToolbarOpenArgsPopup	offsetY	door	Property<double>
-BeforeQuickToolbarOpenArgsPopup	position	door	LiveObject<BeforeQuickToolbarOpenArgsPopupPosition>
-BeforeQuickToolbarOpenArgsPopup	relateTo	door	LiveObject<HTMLElement>
-BeforeQuickToolbarOpenArgsPopup	showAnimation	skip	the probe saw null
-BeforeQuickToolbarOpenArgsPopup	viewPortElement	door	LiveObject<HTMLElement>
-BeforeQuickToolbarOpenArgsPopup	width	door	Property<string>
-BeforeQuickToolbarOpenArgsPopup	zIndex	door	Property<int>
 SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
 SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
 FocusEvent	isTrusted	door	ReadOnly<bool>
@@ -1071,9 +1084,6 @@ AjaxSettingsModel	downloadUrl	door	Property<string?>
 AjaxSettingsModel	getImageUrl	door	Property<string?>
 AjaxSettingsModel	uploadUrl	door	Property<string?>
 AjaxSettingsModel	url	door	Property<string?>
-BeforeSendEventArgs	action	door	Property<string>
-BeforeSendEventArgs	ajaxSettings	skip	untyped (any or Object), not observed by the probe
-BeforeSendEventArgs	cancel	door	Property<bool>
 ContextMenuSettingsModel	file	door	Property<IReadOnlyList<string>>
 ContextMenuSettingsModel	folder	door	Property<IReadOnlyList<string>>
 ContextMenuSettingsModel	layout	door	Property<IReadOnlyList<string>>
@@ -1195,7 +1205,7 @@ QuickToolbarOpenEventArgsCollision	X	door	Property<string>
 QuickToolbarOpenEventArgsCollision	Y	door	Property<string>
 QuickToolbarOpenEventArgsPosition	X	door	Property<string>
 QuickToolbarOpenEventArgsPosition	Y	door	Property<string>
-IToolbarItems	click	door	Event<ClickEventArgs>
+IToolbarItems	click	skip	an event of a nested object: only the component's own events are listened to
 IToolbarItems	command	door	Property<string>
 IToolbarItems	subCommand	door	Property<string>
 IToolbarItems	template	door	Property<string>
@@ -1271,30 +1281,19 @@ ToolbarStatusEventArgsHtml	superscript	door	Property<bool>
 ToolbarStatusEventArgsHtml	underline	door	Property<bool>
 ToolbarStatusEventArgsHtml	unorderedlist	door	Property<bool>
 AttachmentSettingsModel	allowedFileTypes	door	Property<string>
-AttachmentSettingsModel	attachmentClick	door	Event<AttachmentClickEventArgs>
+AttachmentSettingsModel	attachmentClick	skip	an event of a nested object: only the component's own events are listened to
 AttachmentSettingsModel	maxFileSize	door	Property<double>
 AttachmentSettingsModel	maximumCount	door	Property<int>
 AttachmentSettingsModel	removeUrl	door	Property<string>
 AttachmentSettingsModel	saveUrl	door	Property<string>
-FooterToolbarSettingsModel	itemClick	door	Event<ToolbarItemClickedEventArgs>
+FooterToolbarSettingsModel	itemClick	skip	an event of a nested object: only the component's own events are listened to
 FooterToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 FooterToolbarSettingsModel	toolbarPosition	door	Property<FusionRichTextEditorInteractiveChatToolbarPosition>
-PromptChangedEventArgs	element	door	LiveObject<HTMLElement>
-PromptChangedEventArgs	event	door	LiveObject<EventObject>
-PromptChangedEventArgs	name	door	Property<string>
-PromptChangedEventArgs	previousValue	door	Property<string?>
-PromptChangedEventArgs	value	door	Property<string?>
-PromptRequestEventArgs	attachedFiles	door	LiveObjects<FileInfo>
-PromptRequestEventArgs	cancel	door	Property<bool>
-PromptRequestEventArgs	name	door	Property<string>
-PromptRequestEventArgs	prompt	door	Property<string?>
-PromptRequestEventArgs	promptSuggestions	door	Property<IReadOnlyList<string>?>
-PromptRequestEventArgs	responseToolbarItems	door	LiveObjects<ToolbarItemModel>
-PromptToolbarSettingsModel	itemClicked	door	Event<ToolbarItemClickedEventArgs>
+PromptToolbarSettingsModel	itemClicked	skip	an event of a nested object: only the component's own events are listened to
 PromptToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 PromptToolbarSettingsModel	width	door	WriteOnly<double>
 PromptToolbarSettingsModel	width	door	WriteOnly<string>
-ResponseToolbarSettingsModel	itemClicked	door	Event<ToolbarItemClickedEventArgs>
+ResponseToolbarSettingsModel	itemClicked	skip	an event of a nested object: only the component's own events are listened to
 ResponseToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 ResponseToolbarSettingsModel	width	door	WriteOnly<double>
 ResponseToolbarSettingsModel	width	door	WriteOnly<string>
@@ -1305,18 +1304,14 @@ SpeechToTextSettingsModel	disabled	door	Property<bool>
 SpeechToTextSettingsModel	enable	door	Property<bool>
 SpeechToTextSettingsModel	lang	door	Property<string>
 SpeechToTextSettingsModel	listeningState	door	Property<FusionRichTextEditorSpeechToTextState>
-SpeechToTextSettingsModel	onError	door	Event<ErrorEventArgs>
-SpeechToTextSettingsModel	onStart	door	Event<StartListeningEventArgs>
-SpeechToTextSettingsModel	onStop	door	Event<StopListeningEventArgs>
+SpeechToTextSettingsModel	onError	skip	an event of a nested object: only the component's own events are listened to
+SpeechToTextSettingsModel	onStart	skip	an event of a nested object: only the component's own events are listened to
+SpeechToTextSettingsModel	onStop	skip	an event of a nested object: only the component's own events are listened to
 SpeechToTextSettingsModel	showTooltip	door	Property<bool>
 SpeechToTextSettingsModel	tooltipSettings	door	LiveObject<TooltipSettingsModel>
 SpeechToTextSettingsModel	transcript	door	Property<string>
-SpeechToTextSettingsModel	transcriptChanged	door	Event<TranscriptChangedEventArgs>
-StopRespondingEventArgs	dataIndex	door	Property<int>
-StopRespondingEventArgs	event	door	LiveObject<EventObject>
-StopRespondingEventArgs	name	door	Property<string>
-StopRespondingEventArgs	prompt	door	Property<string>
-InteractiveChatToolbarSettingsModel	itemClicked	door	Event<ToolbarItemClickedEventArgs>
+SpeechToTextSettingsModel	transcriptChanged	skip	an event of a nested object: only the component's own events are listened to
+InteractiveChatToolbarSettingsModel	itemClicked	skip	an event of a nested object: only the component's own events are listened to
 InteractiveChatToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
 AssistViewModel	iconCss	door	Property<string?>
 AssistViewModel	name	door	Property<string>
@@ -1325,13 +1320,13 @@ AssistViewModel	viewTemplate	door	WriteOnly<string>
 AssistViewModel	viewTemplate as a function	skip	a template the probe never saw called
 CollisionAxis	X	door	Property<FusionRichTextEditorCollisionType>
 CollisionAxis	Y	door	Property<FusionRichTextEditorCollisionType>
-AnimationModel	begin	door	Event<AnimationOptions>
+AnimationModel	begin	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	delay	door	Property<double>
 AnimationModel	duration	door	Property<double>
-AnimationModel	end	door	Event<AnimationOptions>
-AnimationModel	fail	door	Event<AnimationOptions>
+AnimationModel	end	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	fail	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	name	door	Property<FusionRichTextEditorEffect>
-AnimationModel	progress	door	Event<AnimationOptions>
+AnimationModel	progress	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	timingFunction	door	Property<string>
 PositionDataModel	X	door	WriteOnly<double>
 PositionDataModel	X	door	WriteOnly<string>
@@ -1391,74 +1386,15 @@ ColumnModel	width	door	WriteOnly<double>
 ColumnModel	width	door	WriteOnly<string>
 ValidationMessagesObject	maxSize	door	Property<string>
 ValidationMessagesObject	minSize	door	Property<string>
-ClickEventArgs	cancel	door	Property<bool>
-ClickEventArgs	item	door	LiveObject<ItemModel>
-ClickEventArgs	name	door	Property<string>
-ClickEventArgs	originalEvent	door	LiveObject<EventObject>
-AttachmentClickEventArgs	event	door	LiveObject<EventObject>
-AttachmentClickEventArgs	file	door	LiveObject<FileInfo>
-AttachmentClickEventArgs	name	door	Property<string>
-ToolbarItemClickedEventArgs	cancel	door	Property<bool>
-ToolbarItemClickedEventArgs	dataIndex	door	Property<int>
-ToolbarItemClickedEventArgs	event	door	LiveObject<EventObject>
-ToolbarItemClickedEventArgs	item	door	LiveObject<ToolbarItemModel>
-ToolbarItemClickedEventArgs	name	door	Property<string>
 ButtonSettingsModel	content	door	Property<string>
 ButtonSettingsModel	iconCss	door	Property<string>
 ButtonSettingsModel	iconPosition	door	Property<FusionRichTextEditorIconPosition>
 ButtonSettingsModel	isPrimary	door	Property<bool>
 ButtonSettingsModel	stopContent	door	Property<string>
 ButtonSettingsModel	stopIconCss	door	Property<string>
-ErrorEventArgs	error	door	Property<string>
-ErrorEventArgs	errorMessage	door	Property<string>
-ErrorEventArgs	event	door	LiveObject<EventObject>
-ErrorEventArgs	name	door	Property<string>
-StartListeningEventArgs	cancel	door	Property<bool>
-StartListeningEventArgs	event	door	LiveObject<EventObject>
-StartListeningEventArgs	isInteracted	door	Property<bool>
-StartListeningEventArgs	listeningState	door	Property<FusionRichTextEditorSpeechToTextState>
-StartListeningEventArgs	name	door	Property<string>
-StopListeningEventArgs	event	door	LiveObject<EventObject>
-StopListeningEventArgs	isInteracted	door	Property<bool>
-StopListeningEventArgs	listeningState	door	Property<FusionRichTextEditorSpeechToTextState>
-StopListeningEventArgs	name	door	Property<string>
 TooltipSettingsModel	content	door	Property<string>
 TooltipSettingsModel	position	door	Property<FusionRichTextEditorTooltipPosition>
 TooltipSettingsModel	stopContent	door	Property<string>
-TranscriptChangedEventArgs	event	door	LiveObject<EventObject>
-TranscriptChangedEventArgs	isInterimResult	door	Property<bool>
-TranscriptChangedEventArgs	name	door	Property<string>
-TranscriptChangedEventArgs	transcript	door	Property<string>
-AnimationOptions	begin	door	Event<AnimationOptions>
-AnimationOptions	delay	door	Property<double>
-AnimationOptions	duration	door	Property<double>
-AnimationOptions	element	door	LiveObject<HTMLElement>
-AnimationOptions	end	door	Event<AnimationOptions>
-AnimationOptions	fail	door	Event<AnimationOptions>
-AnimationOptions	name	door	Property<FusionRichTextEditorEffect>
-AnimationOptions	progress	door	Event<AnimationOptions>
-AnimationOptions	timeStamp	door	Property<double>
-AnimationOptions	timingFunction	door	Property<string>
-ItemModel	align	door	Property<FusionRichTextEditorItemAlign>
-ItemModel	click	door	Event<ClickEventArgs>
-ItemModel	cssClass	door	Property<string>
-ItemModel	disabled	door	Property<bool>
-ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
-ItemModel	id	door	Property<string>
-ItemModel	overflow	door	Property<FusionRichTextEditorOverflowOption>
-ItemModel	prefixIcon	door	Property<string>
-ItemModel	showAlwaysInPopup	door	Property<bool>
-ItemModel	showTextOn	door	Property<FusionRichTextEditorDisplayMode>
-ItemModel	suffixIcon	door	Property<string>
-ItemModel	tabIndex	door	Property<int>
-ItemModel	template	door	WriteOnly<string>
-ItemModel	template as a function	skip	a template the probe never saw called
-ItemModel	text	door	Property<string>
-ItemModel	tooltipText	door	Property<string>
-ItemModel	type	door	Property<FusionRichTextEditorItemType>
-ItemModel	visible	door	Property<bool>
-ItemModel	width	door	WriteOnly<double>
-ItemModel	width	door	WriteOnly<string>
 FusionRichTextEditor	element	door	ReadOnly<HTMLElement>
 ActionBeginEventArgs	originalEvent	door	ReadOnly<EventObject?>
 ActionCompleteEventArgs	event	door	ReadOnly<EventObject?>
@@ -1492,17 +1428,4 @@ Popup	relateTo	door	ReadOnly<HTMLElement>
 Popup	showAnimation	door	ReadOnly<AnimationModel>
 Popup	viewPortElement	door	ReadOnly<HTMLElement?>
 FileInfo	list	door	ReadOnly<HTMLElement?>
-BeforeQuickToolbarOpenArgsPopup	relateTo	door	ReadOnly<HTMLElement>
-BeforeQuickToolbarOpenArgsPopup	viewPortElement	door	ReadOnly<HTMLElement>
 RemovingEventArgsSelection	body	door	ReadOnly<HTMLElement>
-PromptChangedEventArgs	element	door	ReadOnly<HTMLElement?>
-PromptChangedEventArgs	event	door	ReadOnly<EventObject?>
-StopRespondingEventArgs	event	door	ReadOnly<EventObject?>
-ClickEventArgs	originalEvent	door	ReadOnly<EventObject>
-AttachmentClickEventArgs	event	door	ReadOnly<EventObject?>
-ToolbarItemClickedEventArgs	event	door	ReadOnly<EventObject?>
-ErrorEventArgs	event	door	ReadOnly<EventObject?>
-StartListeningEventArgs	event	door	ReadOnly<EventObject>
-StopListeningEventArgs	event	door	ReadOnly<EventObject>
-TranscriptChangedEventArgs	event	door	ReadOnly<EventObject>
-AnimationOptions	element	door	ReadOnly<HTMLElement?>

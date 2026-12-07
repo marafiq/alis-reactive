@@ -29,7 +29,6 @@ FusionSidebar	isOpen	door	Property<bool>
 FusionSidebar	isReact	skip	EJ2 base plumbing
 FusionSidebar	isServerRendered	skip	EJ2 base plumbing
 FusionSidebar	isVue	skip	EJ2 base plumbing
-FusionSidebar	locale	door	Property<string>
 FusionSidebar	mediaQuery	skip	a union of other MediaQueryList, value string
 FusionSidebar	open	door	Event<EventArgs>
 FusionSidebar	portals	skip	EJ2 base plumbing
@@ -48,6 +47,22 @@ FusionSidebar	width	door	WriteOnly<double>
 FusionSidebar	width	door	WriteOnly<string>
 FusionSidebar	zIndex	door	WriteOnly<int>
 FusionSidebar	zIndex	door	WriteOnly<string>
+FusionSidebar	attachUnloadEvent	skip	@private
+FusionSidebar	createElement	skip	@private
+FusionSidebar	detachUnloadEvent	skip	@private
+FusionSidebar	getInjectedModules	skip	@private
+FusionSidebar	getLocalData	skip	@private
+FusionSidebar	handleUnload	skip	@private
+FusionSidebar	height	skip	@private
+FusionSidebar	isStringTemplate	skip	@private
+FusionSidebar	locale	skip	@private
+FusionSidebar	notify	skip	@private
+FusionSidebar	off	skip	@private
+FusionSidebar	on	skip	@private
+FusionSidebar	onPropertyChanged	skip	@private
+FusionSidebar	setProperties	skip	@private
+FusionSidebar	trigger	skip	@private
+FusionSidebar	triggerStateChange	skip	@private
 ChangeEventArgs	element	door	LiveObject<HTMLElement>
 ChangeEventArgs	name	door	Property<string>
 EventArgs	cancel	door	Property<bool>
@@ -86,11 +101,11 @@ EventObject	preventDefault	door	1 overload
 EventObject	stopPropagation	door	1 overload
 EventObject	type	door	ReadOnly<string>
 SidebarModel	animate	door	Property<bool>
-SidebarModel	change	door	Event<ChangeEventArgs>
-SidebarModel	close	door	Event<EventArgs>
+SidebarModel	change	skip	an event of a nested object: only the component's own events are listened to
+SidebarModel	close	skip	an event of a nested object: only the component's own events are listened to
 SidebarModel	closeOnDocumentClick	door	Property<bool>
-SidebarModel	created	skip	its payload has no type and the probe saw none
-SidebarModel	destroyed	door	Event<DestroyedEventArgs>
+SidebarModel	created	skip	an event of a nested object: only the component's own events are listened to
+SidebarModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
 SidebarModel	dockSize	door	WriteOnly<double>
 SidebarModel	dockSize	door	WriteOnly<string>
 SidebarModel	enableDock	door	Property<bool>
@@ -98,9 +113,8 @@ SidebarModel	enableGestures	door	Property<bool>
 SidebarModel	enablePersistence	door	Property<bool>
 SidebarModel	enableRtl	door	Property<bool>
 SidebarModel	isOpen	door	Property<bool>
-SidebarModel	locale	door	Property<string>
 SidebarModel	mediaQuery	skip	a union of other MediaQueryList, value string
-SidebarModel	open	door	Event<EventArgs>
+SidebarModel	open	skip	an event of a nested object: only the component's own events are listened to
 SidebarModel	position	door	Property<FusionSidebarSidebarPosition>
 SidebarModel	showBackdrop	door	Property<bool>
 SidebarModel	target	door	Property<string?>
@@ -110,4 +124,6 @@ SidebarModel	width	door	WriteOnly<double>
 SidebarModel	width	door	WriteOnly<string>
 SidebarModel	zIndex	door	WriteOnly<int>
 SidebarModel	zIndex	door	WriteOnly<string>
+SidebarModel	height	skip	@private
+SidebarModel	locale	skip	@private
 EventArgs	event	door	ReadOnly<EventObject?>

@@ -219,7 +219,7 @@ public sealed partial class FusionUploader : FusionComponent
     /// <summary>Specifies the HTML string that used to customize the content of each file in the list.</summary>
     public WriteOnly<string> Template => WriteOnly<string>();
 
-    /// <summary>Specifies the HTML string that used to customize the content of each file in the list.</summary>
+    /// <summary>Specifies the HTML string that used to customize the content of each file in the list. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<TemplateArgs, string> TemplateCallback => Callback<TemplateArgs, string>(name: "template");
 
     /// <summary>Mirrors EJ2's traverseFileTree.</summary>

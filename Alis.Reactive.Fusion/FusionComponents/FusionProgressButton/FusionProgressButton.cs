@@ -79,9 +79,6 @@ public sealed class FusionProgressButton : FusionComponent
     /// <summary>Makes the progress button toggle, when set to true.</summary>
     public Property<bool> IsToggle => Property<bool>();
 
-    /// <summary>Overrides the global culture and localization value for this component.</summary>
-    public Property<string> Locale => Property<string>();
-
     /// <summary>Triggers in specified intervals.</summary>
     public Event<ProgressEventArgs> Progress => Event<ProgressEventArgs>();
 

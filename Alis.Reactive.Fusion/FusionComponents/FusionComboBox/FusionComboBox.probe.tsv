@@ -57,11 +57,6 @@ argument	noRecordsTemplate	0	object	false
 argument	noRecordsTemplate	1	object	false
 argument	noRecordsTemplate	2	string	false
 argument	noRecordsTemplate	3	element	false
-observed	valueTemplate
-argument	valueTemplate	0	row	false
-argument	valueTemplate	1	object	false
-argument	valueTemplate	2	string	false
-argument	valueTemplate	3	element	false
 type	@syncfusion/ej2-dropdowns	ComboBox.actionBegin
 plain	@syncfusion/ej2-dropdowns	ComboBox.actionBegin
 member	@syncfusion/ej2-dropdowns	ComboBox.actionBegin	cancel	property	false	false	false	boolean
@@ -166,7 +161,6 @@ plain	@syncfusion/ej2-dropdowns	ComboBox.headerTemplate
 type	@syncfusion/ej2-dropdowns	ComboBox.itemTemplate
 type	@syncfusion/ej2-dropdowns	ComboBox.noRecordsTemplate
 plain	@syncfusion/ej2-dropdowns	ComboBox.noRecordsTemplate
-type	@syncfusion/ej2-dropdowns	ComboBox.valueTemplate
 fluent	@syncfusion/ej2-data	Query	addParams	true
 fluent	@syncfusion/ej2-data	Query	aggregate	true
 fluent	@syncfusion/ej2-data	Query	clone	false

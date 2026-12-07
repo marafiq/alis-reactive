@@ -238,7 +238,7 @@ public sealed class FusionMultiSelect<TValue> : FusionComponent, IInputComponent
     /// <summary>Accepts the template design and assigns it to the footer container of the popup list.</summary>
     public WriteOnly<string> FooterTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to the footer container of the popup list.</summary>
+    /// <summary>Accepts the template design and assigns it to the footer container of the popup list. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionMultiSelect.FooterTemplateArgs, string> FooterTemplateCallback => Callback<FusionMultiSelect.FooterTemplateArgs, string>(name: "footerTemplate");
 
     /// <summary>Gets the data Object that matches the given value.</summary>
@@ -259,13 +259,13 @@ public sealed class FusionMultiSelect<TValue> : FusionComponent, IInputComponent
     /// <summary>Accepts the template design and assigns it to the group headers present in the MultiSelect popup list.</summary>
     public WriteOnly<string> GroupTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to the group headers present in the MultiSelect popup list.</summary>
+    /// <summary>Accepts the template design and assigns it to the group headers present in the MultiSelect popup list. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionMultiSelect.GroupTemplateArgs, string> GroupTemplateCallback => Callback<FusionMultiSelect.GroupTemplateArgs, string>(name: "groupTemplate");
 
     /// <summary>Accepts the template design and assigns it to the header container of the popup list.</summary>
     public WriteOnly<string> HeaderTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to the header container of the popup list.</summary>
+    /// <summary>Accepts the template design and assigns it to the header container of the popup list. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionMultiSelect.HeaderTemplateArgs, string> HeaderTemplateCallback => Callback<FusionMultiSelect.HeaderTemplateArgs, string>(name: "headerTemplate");
 
     /// <summary>Hides the popup, if the popup in a open state.</summary>
@@ -301,7 +301,7 @@ public sealed class FusionMultiSelect<TValue> : FusionComponent, IInputComponent
     /// <summary>Accepts the template design and assigns it to each list item present in the popup.</summary>
     public WriteOnly<string> ItemTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to each list item present in the popup.</summary>
+    /// <summary>Accepts the template design and assigns it to each list item present in the popup. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionMultiSelect.ItemTemplateArgs, string> ItemTemplateCallback => Callback<FusionMultiSelect.ItemTemplateArgs, string>(name: "itemTemplate");
 
     /// <summary>Overrides the global culture and localization value for this component.</summary>
@@ -316,7 +316,7 @@ public sealed class FusionMultiSelect<TValue> : FusionComponent, IInputComponent
     /// <summary>Accepts the template design and assigns it to popup list of MultiSelect component when no data is available on the component.</summary>
     public WriteOnly<string> NoRecordsTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to popup list of MultiSelect component when no data is available on the component.</summary>
+    /// <summary>Accepts the template design and assigns it to popup list of MultiSelect component when no data is available on the component. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionMultiSelect.NoRecordsTemplateArgs, string> NoRecordsTemplateCallback => Callback<FusionMultiSelect.NoRecordsTemplateArgs, string>(name: "noRecordsTemplate");
 
     /// <summary>Fires when popup opens after animation completion.</summary>
@@ -421,7 +421,7 @@ public sealed class FusionMultiSelect<TValue> : FusionComponent, IInputComponent
     /// <summary>Accepts the template design and assigns it to the selected list item in the input element of the component.</summary>
     public WriteOnly<string> ValueTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to the selected list item in the input element of the component.</summary>
+    /// <summary>Accepts the template design and assigns it to the selected list item in the input element of the component. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionMultiSelect.ValueTemplateArgs, string> ValueTemplateCallback => Callback<FusionMultiSelect.ValueTemplateArgs, string>(name: "valueTemplate");
 
     /// <summary>Gets or sets the width of the component.</summary>
@@ -1449,26 +1449,14 @@ public static class FusionMultiSelect
     [Mirrors("@syncfusion/ej2-base", "AnimationModel")]
     public sealed class AnimationModel : JsObject
     {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
         /// <summary>Specify the delay to start animation.</summary>
         public Property<double> Delay => Property<double>(optional: true);
 
         /// <summary>Specify the duration to animate.</summary>
         public Property<double> Duration => Property<double>(optional: true);
 
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
         /// <summary>Specify the type of animation.</summary>
         public Property<FusionMultiSelectEffect> Name => Property<FusionMultiSelectEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
 
         /// <summary>Specify the animation timing function.</summary>
         public Property<string> TimingFunction => Property<string>(optional: true);
@@ -2061,44 +2049,6 @@ public static class FusionMultiSelect
     [Mirrors("lib.dom", "EventTarget")]
     public sealed class EventTarget : JsObject
     {
-    }
-
-    /// <summary>Animation event argument for progress event handler.</summary>
-    [Mirrors("@syncfusion/ej2-base", "AnimationOptions")]
-    public sealed class AnimationOptions : JsObject
-    {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
-        /// <summary>Specify the delay to start animation.</summary>
-        public Property<double> Delay => Property<double>(optional: true);
-
-        /// <summary>Specify the duration to animate.</summary>
-        public Property<double> Duration => Property<double>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
-        /// <summary>Specify the type of animation.</summary>
-        public Property<FusionMultiSelectEffect> Name => Property<FusionMultiSelectEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
-
-        /// <summary>Get current time-stamp in progress EventHandler.</summary>
-        public Property<double> TimeStamp => Property<double>(optional: true);
-
-        /// <summary>Specify the animation timing function.</summary>
-        public Property<string> TimingFunction => Property<string>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
     }
 
     /// <summary>Provides information about a CollisionAxis.</summary>

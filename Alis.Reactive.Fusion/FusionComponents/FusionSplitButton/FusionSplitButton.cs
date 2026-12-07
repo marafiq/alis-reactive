@@ -385,21 +385,6 @@ public sealed class FusionSplitButton : FusionComponent
         /// <summary>Specifies the animation settings for opening the sub menu in the DropDownMenu.</summary>
         public DropDownMenuAnimationSettingsModel AnimationSettings => LiveObject<DropDownMenuAnimationSettingsModel>(optional: true);
 
-        /// <summary>Triggers before closing the SplitButton popup.</summary>
-        public Event<BeforeOpenCloseMenuEventArgs> BeforeClose => Event<BeforeOpenCloseMenuEventArgs>();
-
-        /// <summary>Triggers while rendering each Popup item of SplitButton.</summary>
-        public Event<MenuEventArgs> BeforeItemRender => Event<MenuEventArgs>();
-
-        /// <summary>Triggers before opening the SplitButton popup.</summary>
-        public Event<BeforeOpenCloseMenuEventArgs> BeforeOpen => Event<BeforeOpenCloseMenuEventArgs>();
-
-        /// <summary>Triggers when the primary button of SplitButton has been clicked.</summary>
-        public Event<ClickEventArgs> Click => Event<ClickEventArgs>();
-
-        /// <summary>Triggers while closing the SplitButton popup.</summary>
-        public Event<OpenCloseMenuEventArgs> Close => Event<OpenCloseMenuEventArgs>();
-
         /// <summary>Specifies the event to close the DropDownButton popup.</summary>
         public Property<string> CloseActionEvents => Property<string>(optional: true);
 
@@ -408,9 +393,6 @@ public sealed class FusionSplitButton : FusionComponent
 
         /// <summary>Specifies the popup element creation on open.</summary>
         public Property<bool> CreatePopupOnClick => Property<bool>(optional: true);
-
-        /// <summary>Triggers once the component rendering is completed.</summary>
-        public Event<EventObject> Created => Event<EventObject>();
 
         /// <summary>Defines class/multiple classes separated by a space in the SplitButton element.</summary>
         public Property<string> CssClass => Property<string>(optional: true);
@@ -442,17 +424,11 @@ public sealed class FusionSplitButton : FusionComponent
         /// <summary>Overrides the global culture and localization value for this component.</summary>
         public Property<string> Locale => Property<string>(optional: true);
 
-        /// <summary>Triggers while opening the SplitButton popup.</summary>
-        public Event<OpenCloseMenuEventArgs> Open => Event<OpenCloseMenuEventArgs>();
-
         /// <summary>This property defines the width of the dropdown popup for the DropDownButton component.</summary>
         public WriteOnly<double> PopupWidthNumber => WriteOnly<double>(name: "popupWidth", optional: true);
 
         /// <summary>This property defines the width of the dropdown popup for the DropDownButton component.</summary>
         public WriteOnly<string> PopupWidth => WriteOnly<string>(optional: true);
-
-        /// <summary>Triggers while selecting action item of SplitButton popup.</summary>
-        public Event<MenuEventArgs> Select => Event<MenuEventArgs>();
 
         /// <summary>Allows to specify the SplitButton popup item element.</summary>
         public Property<string> Target => Property<string>(optional: true);

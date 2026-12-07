@@ -9,7 +9,12 @@ export default slice(import.meta, {
   options: { value: [new Date(2026, 0, 5), new Date(2026, 0, 9)], format: "yyyy-MM-dd", showClearButton: true },
   gestures: {
     focus: (page) => page.locator("#subject").click(),
-    cleared: (page) => page.locator(".e-clear-icon").click(),
+    cleared: {
+      act: async (page) => {
+        await page.locator("#subject").click();
+        await page.locator(".e-clear-icon").click();
+      },
+    },
     open: async (page, probe) => {
       await probe.call("hide");
       await page.locator(".e-range-icon").click();

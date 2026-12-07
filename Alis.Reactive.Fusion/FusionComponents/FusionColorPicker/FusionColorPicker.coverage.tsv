@@ -48,6 +48,22 @@ FusionColorPicker	showButtons	door	Property<bool>
 FusionColorPicker	showRecentColors	door	Property<bool>
 FusionColorPicker	toggle	door	1 overload
 FusionColorPicker	value	door	Property<string>
+FusionColorPicker	attachUnloadEvent	skip	@private
+FusionColorPicker	createElement	skip	@private
+FusionColorPicker	detachUnloadEvent	skip	@private
+FusionColorPicker	getInjectedModules	skip	@private
+FusionColorPicker	getLocalData	skip	@private
+FusionColorPicker	getModuleName	skip	@private
+FusionColorPicker	handleUnload	skip	@private
+FusionColorPicker	isStringTemplate	skip	@private
+FusionColorPicker	notify	skip	@private
+FusionColorPicker	off	skip	@private
+FusionColorPicker	on	skip	@private
+FusionColorPicker	onPropertyChanged	skip	@private
+FusionColorPicker	render	skip	@private
+FusionColorPicker	setProperties	skip	@private
+FusionColorPicker	trigger	skip	@private
+FusionColorPicker	triggerStateChange	skip	@private
 BeforeOpenCloseEventArgs	cancel	door	Property<bool>
 BeforeOpenCloseEventArgs	element	door	LiveObject<HTMLElement>
 BeforeOpenCloseEventArgs	event	door	LiveObject<EventObject>

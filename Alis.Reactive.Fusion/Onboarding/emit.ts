@@ -108,6 +108,7 @@ function branchText(model: SliceModel, branch: Branch): string {
 function skipText(model: SliceModel, skipped: Skip): string {
   if (skipped.reason === "union") return composedSkipTexts.union(skipped.branches.map((branch) => branchText(model, branch)).join(", "));
   if (skipped.reason === "holds") return composedSkipTexts.holds(branchText(model, skipped.branch));
+  if (skipped.reason === "unwrittenBranch") return composedSkipTexts.unwrittenBranch(branchText(model, skipped.branch));
   if (skipped.reason === "parameterHidden") return composedSkipTexts.parameterHidden(skipped.parameter);
   if (skipped.reason === "parameterUnusable") return composedSkipTexts.parameterUnusable(skipped.parameter);
   if (skipped.reason === "argumentHolds") return composedSkipTexts.argumentHolds(skipped.position, skipped.observed);

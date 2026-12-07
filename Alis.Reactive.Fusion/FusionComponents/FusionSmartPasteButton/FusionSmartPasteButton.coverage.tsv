@@ -28,12 +28,29 @@ FusionSmartPasteButton	isReact	skip	EJ2 base plumbing
 FusionSmartPasteButton	isServerRendered	skip	EJ2 base plumbing
 FusionSmartPasteButton	isToggle	door	Property<bool>
 FusionSmartPasteButton	isVue	skip	EJ2 base plumbing
-FusionSmartPasteButton	locale	door	Property<string>
 FusionSmartPasteButton	portals	skip	EJ2 base plumbing
 FusionSmartPasteButton	refresh	door	1 overload
 FusionSmartPasteButton	removeEventListener	skip	EJ2 base plumbing
 FusionSmartPasteButton	root	skip	EJ2 base plumbing
 FusionSmartPasteButton	serverDataBind	skip	EJ2 base plumbing
+FusionSmartPasteButton	attachUnloadEvent	skip	@private
+FusionSmartPasteButton	createElement	skip	@private
+FusionSmartPasteButton	detachUnloadEvent	skip	@private
+FusionSmartPasteButton	getInjectedModules	skip	@private
+FusionSmartPasteButton	getLocalData	skip	@private
+FusionSmartPasteButton	getModuleName	skip	@private
+FusionSmartPasteButton	getPersistData	skip	@private
+FusionSmartPasteButton	handleUnload	skip	@private
+FusionSmartPasteButton	isStringTemplate	skip	@private
+FusionSmartPasteButton	locale	skip	@private
+FusionSmartPasteButton	notify	skip	@private
+FusionSmartPasteButton	off	skip	@private
+FusionSmartPasteButton	on	skip	@private
+FusionSmartPasteButton	onPropertyChanged	skip	@private
+FusionSmartPasteButton	render	skip	@private
+FusionSmartPasteButton	setProperties	skip	@private
+FusionSmartPasteButton	trigger	skip	@private
+FusionSmartPasteButton	triggerStateChange	skip	@private
 HTMLButtonElement	blur	door	1 overload
 HTMLButtonElement	className	door	Property<string>
 HTMLButtonElement	click	door	1 overload

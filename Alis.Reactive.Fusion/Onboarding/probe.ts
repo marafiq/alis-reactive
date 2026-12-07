@@ -48,20 +48,24 @@ function setupOf(config: SliceConfig, scene: Pick<Scene, "options" | "inject">, 
   return { html: config.html, global: config.root.global, generic: config.generic, options: scene.options, inject: scene.inject, watching: watching.map((entry) => ({ name: entry.name, template: entry.template })) };
 }
 
+export async function performed(slice: string, gesture: string, act: () => Promise<unknown>, alone: boolean): Promise<boolean> {
+  try {
+    await act();
+  } catch (error) {
+    if (alone) return false;
+    throw new Error("the gesture " + gesture + " of " + slice + " threw: " + (error instanceof Error ? error.message : String(error)), { cause: error });
+  }
+  return true;
+}
+
 async function run(browser: Browser, config: SliceConfig, errors: string[], watching: readonly WatchEntry[], scene: Scene, stopWhenSeen: boolean, returning: readonly string[], scalars: readonly string[]): Promise<Run> {
   const { page, settle } = await openPage(browser, setupOf(config, scene, watching), errors);
   const answers = stopWhenSeen ? [] : await answeredKeys(page, returning);
   const answersNull = stopWhenSeen ? [] : [...(await answeredNulls(page, scalars))];
   const probe = probeOf(page);
-  for (const gesture of scene.acts) {
+  for (const { name, act } of scene.acts) {
     if (stopWhenSeen && (await page.evaluate(() => window.probeSeen.length)) > 0) break;
-    if (stopWhenSeen || scene.empty) {
-      try {
-        await gesture(page, probe);
-      } catch {
-        break;
-      }
-    } else await gesture(page, probe);
+    if (!(await performed(config.slice, name, () => act(page, probe), stopWhenSeen))) break;
     await settle();
     if (!stopWhenSeen) answersNull.push(...(await answeredNulls(page, scalars)));
   }

@@ -17,10 +17,13 @@ scripts/onboard-fresh.sh
 ```
 
 The first onboards one slice, the second every slice, and the third generates every slice from the records committed,
-without the probe. A new Syncfusion version is pinned by `scripts/pin-syncfusion.mjs` and taken by `onboard-all.ts`:
-every slice regenerates and the app moves to its doors, with no previous version kept (the owner, 2026-12-02). A
-record opens with the EJ2 version its probe loaded, and a run refuses a record of any version but the pinned one,
-naming both, so the third refuses every record a pin move leaves until the second probes again.
+without the probe. A new Syncfusion version is pinned by `scripts/pin-syncfusion.mjs`, installed by "npm ci", the
+step the pin script prints next, and taken by `onboard-all.ts`: every slice regenerates and the app moves to its
+doors, with no previous version kept (the owner, 2026-12-02). The NuGet lock files take the new pin by the forced
+restore gap 5 of `spec/gaps.md` names, a step no pin move has run yet. A run refuses each slice while the EJ2 installed
+is not the pinned one, naming both. A record opens with the EJ2 version its probe loaded, and a run refuses a record
+of any version but the pinned one, naming both, so the third refuses every record a pin move leaves until the second
+probes again.
 
 The fourth command is the tool's proof: in a fresh checkout it runs `onboard-all.ts` twice and ends on its last line
 only when both print 51 of 51 and neither changes a file.
@@ -41,8 +44,12 @@ only when both print 51 of 51 and neither changes a file.
 `takesNull` and `unraisable`; `FusionGrid.onboard.ts` adds modules, `returns`, `literals`, `fixed` and gestures on
 pages of their own.
 An event a public method also raises is raised by that method in its gesture as well as by a person: EJ2 passes no
-browser event then, and a payload member the probe only saw filled is declared non-null. `FusionDatePicker.onboard.ts`
-opens, closes and navigates by mouse, by keyboard and by `probe.call` with show, hide and navigateTo.
+browser event then, and a payload member the probe only saw filled is declared non-null. `FusionRating.onboard.ts`
+raises valueChanged by a click and then by reset. The shared gestures run again on a page without the input's value,
+unless that value is generic, and a gesture that throws refuses the slice on every page but one that probes a template
+or a callback alone. A gesture that acts on what only the value shows, as DateRangePicker's clear icon or
+RichTextEditor's image, takes a page of its own, which keeps the value. `FusionDatePicker.onboard.ts` opens, closes and navigates by mouse, by keyboard and by
+`probe.call` with show, hide and navigateTo.
 `FusionUploader.onboard.ts` adds `files` and `handPart`: its hand part, `FusionUploader.Input.cs`, holds the owner's
 exception of 2026-11-17 alone, and `Alis.Reactive.Fusion/.editorconfig` exempts that file from ALIS020 alone.
 

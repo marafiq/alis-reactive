@@ -24,7 +24,7 @@ public sealed class FusionTextBox : FusionComponent, IInputComponent
     /// <summary>Specifies the HTML template string for custom elements to append to the TextBox input.</summary>
     public WriteOnly<string?> AppendTemplate => WriteOnly<string?>();
 
-    /// <summary>Specifies the HTML template string for custom elements to append to the TextBox input.</summary>
+    /// <summary>Specifies the HTML template string for custom elements to append to the TextBox input. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<AppendTemplateArgs, string> AppendTemplateCallback => Callback<AppendTemplateArgs, string>(name: "appendTemplate");
 
     /// <summary>Specifies whether the browser is allow to automatically enter or select a value for the textbox.</summary>
@@ -99,7 +99,7 @@ public sealed class FusionTextBox : FusionComponent, IInputComponent
     /// <summary>Specifies the HTML template string for custom elements to prepend to the TextBox input.</summary>
     public WriteOnly<string?> PrependTemplate => WriteOnly<string?>();
 
-    /// <summary>Specifies the HTML template string for custom elements to prepend to the TextBox input.</summary>
+    /// <summary>Specifies the HTML template string for custom elements to prepend to the TextBox input. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<PrependTemplateArgs, string> PrependTemplateCallback => Callback<PrependTemplateArgs, string>(name: "prependTemplate");
 
     /// <summary>Specifies the boolean value whether the TextBox allows user to change the text.</summary>

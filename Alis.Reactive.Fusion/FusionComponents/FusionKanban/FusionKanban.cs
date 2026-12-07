@@ -297,7 +297,7 @@ public sealed class FusionKanban : FusionComponent
     /// <summary>Defines the template content to card’s tooltip.</summary>
     public WriteOnly<string> TooltipTemplate => WriteOnly<string>();
 
-    /// <summary>Defines the template content to card’s tooltip.</summary>
+    /// <summary>Defines the template content to card’s tooltip. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<TooltipTemplateArgs, string> TooltipTemplateCallback => Callback<TooltipTemplateArgs, string>(name: "tooltipTemplate");
 
     /// <summary>Mirrors EJ2's touchModule.</summary>
@@ -2185,15 +2185,6 @@ public sealed class FusionKanban : FusionComponent
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
 
-        /// <summary>Event triggers before the dialog is closed.</summary>
-        public Event<BeforeCloseEventArgs> BeforeClose => Event<BeforeCloseEventArgs>();
-
-        /// <summary>Event triggers when the dialog is being opened.</summary>
-        public Event<BeforeOpenEventArgs> BeforeOpen => Event<BeforeOpenEventArgs>();
-
-        /// <summary>Event triggers before sanitize the value.</summary>
-        public Event<BeforeSanitizeHtmlArgs> BeforeSanitizeHtml => Event<BeforeSanitizeHtmlArgs>();
-
         /// <summary>Configures the action buttons that contains button properties with primary attributes and click events.</summary>
         public LiveObjects<ButtonPropsModel> Buttons => LiveObjects<ButtonPropsModel>();
 
@@ -2211,9 +2202,6 @@ public sealed class FusionKanban : FusionComponent
 
         /// <summary>To destroy the widget.</summary>
         public void Destroy() => Method();
-
-        /// <summary>Event triggers when the dialog is destroyed.</summary>
-        public Event<EventObject> Destroyed => Event<EventObject>();
 
         /// <summary>Mirrors EJ2's ej2StatePersistenceVersion.</summary>
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
@@ -2346,12 +2334,6 @@ public sealed class FusionKanban : FusionComponent
         /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
-        /// <summary>Trigger when a select/drop-down field is changed.</summary>
-        public Event<EventObject> Change => Event<EventObject>();
-
-        /// <summary>Triggers when a check box field is clicked.</summary>
-        public Event<EventObject> Click => Event<EventObject>();
-
         /// <summary>Bind property changes immediately to components.</summary>
         public void DataBind() => Method();
 
@@ -2376,9 +2358,6 @@ public sealed class FusionKanban : FusionComponent
         /// <summary>Option to display the error.</summary>
         public Property<FusionKanbanErrorOption> ErrorOption => Property<FusionKanbanErrorOption>();
 
-        /// <summary>Triggers when a field's focused out.</summary>
-        public Event<EventObject> Focusout => Event<EventObject>();
-
         /// <summary>Get input element by name.</summary>
         public HTMLInputElement GetInputElement(Arg<string> name) => ReturnedObject<HTMLInputElement>([name]);
 
@@ -2393,9 +2372,6 @@ public sealed class FusionKanban : FusionComponent
 
         /// <summary>Mirrors EJ2's isServerRendered.</summary>
         public Property<bool> IsServerRendered => Property<bool>();
-
-        /// <summary>Trigger when keyup is triggered in any fields.</summary>
-        public Event<KeyboardEvent> Keyup => Event<KeyboardEvent>();
 
         /// <summary>default locale variable.</summary>
         public Property<string> Locale => Property<string>();
@@ -2417,9 +2393,6 @@ public sealed class FusionKanban : FusionComponent
 
         /// <summary>Mirrors EJ2's serverDataBind.</summary>
         public void ServerDataBind() => Method();
-
-        /// <summary>Triggers before form is being submitted.</summary>
-        public Event<EventObject> Submit => Event<EventObject>();
 
         /// <summary>Sets the defined css class to valid fields.</summary>
         public Property<string> ValidClass => Property<string>();
@@ -2757,9 +2730,6 @@ public sealed class FusionKanban : FusionComponent
     [Mirrors("@syncfusion/ej2-navigations", "TreeView")]
     public sealed class TreeView : JsObject
     {
-        /// <summary>Event callback that is raised while any TreeView action failed to fetch the desired results.</summary>
-        public Event<FailureEventArgs> ActionFailure => Event<FailureEventArgs>();
-
         /// <summary>Indicates whether the TreeView allows drag and drop of nodes.</summary>
         public Property<bool> AllowDragAndDrop => Property<bool>();
 
@@ -2829,12 +2799,6 @@ public sealed class FusionKanban : FusionComponent
         /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
         public void DataBind() => Method();
 
-        /// <summary>Event callback that is raised when data source is populated in the TreeView.</summary>
-        public Event<DataBoundEventArgs> DataBound => Event<DataBoundEventArgs>();
-
-        /// <summary>Event callback that is raised when data source is changed in the TreeView.</summary>
-        public Event<DataSourceChangedEventArgsObject> DataSourceChanged => Event<DataSourceChangedEventArgsObject>();
-
         /// <summary>Removes the component from the DOM and detaches all its related event handlers.</summary>
         public void Destroy() => Method();
 
@@ -2852,9 +2816,6 @@ public sealed class FusionKanban : FusionComponent
 
         /// <summary>Specifies the target in which the draggable element can be moved and dropped.</summary>
         public HTMLElement DragAreaElement => LiveObject<HTMLElement>(name: "dragArea", nullable: true);
-
-        /// <summary>Event callback that is raised before the TreeView node is appended to the TreeView element.</summary>
-        public Event<DrawNodeEventArgs> DrawNode => Event<DrawNodeEventArgs>();
 
         /// <summary>Mirrors EJ2's ej2StatePersistenceVersion.</summary>
         public Property<string> Ej2StatePersistenceVersion => Property<string>();
@@ -2955,14 +2916,8 @@ public sealed class FusionKanban : FusionComponent
         /// <summary>Mirrors EJ2's isVue.</summary>
         public Property<bool> IsVue => Property<bool>();
 
-        /// <summary>Event callback that is raised when key press is successful.</summary>
-        public Event<NodeKeyPressEventArgs> KeyPress => Event<NodeKeyPressEventArgs>();
-
         /// <summary>By default, the load on demand (Lazy load) is set to true.</summary>
         public Property<bool> LoadOnDemand => Property<bool>();
-
-        /// <summary>Overrides the global culture and localization value for this component.</summary>
-        public Property<string> Locale => Property<string>();
 
         /// <summary>Moves the collection of nodes within the same TreeView based on target or its index position.</summary>
         public void MoveNodes(Arg<IReadOnlyList<string>> sourceNodes, TypedSource<ElementObject> target, Arg<int> index, Arg<bool> preventTargetExpand) => Method([sourceNodes, (Arg<ElementObject>)target, index, preventTargetExpand]);
@@ -2975,51 +2930,6 @@ public sealed class FusionKanban : FusionComponent
 
         /// <summary>Moves the collection of nodes within the same TreeView based on target or its index position.</summary>
         public void MoveNodes(Arg<IReadOnlyList<string>> sourceNodes, Arg<string> target, Arg<int> index) => Method([sourceNodes, target, index]);
-
-        /// <summary>Event callback that is raised when the TreeView node is checked/unchecked successfully.</summary>
-        public Event<NodeCheckEventArgs> NodeChecked => Event<NodeCheckEventArgs>();
-
-        /// <summary>Event callback that is raised before the TreeView node is to be checked/unchecked.</summary>
-        public Event<NodeCheckEventArgs> NodeChecking => Event<NodeCheckEventArgs>();
-
-        /// <summary>Event callback that is raised when the TreeView node is clicked successfully.</summary>
-        public Event<NodeClickEventArgs> NodeClicked => Event<NodeClickEventArgs>();
-
-        /// <summary>Event callback that is raised when the TreeView node collapses successfully.</summary>
-        public Event<NodeExpandEventArgs> NodeCollapsed => Event<NodeExpandEventArgs>();
-
-        /// <summary>Event callback that is raised before the TreeView node collapses.</summary>
-        public Event<NodeExpandEventArgs> NodeCollapsing => Event<NodeExpandEventArgs>();
-
-        /// <summary>Event callback that is raised when the TreeView node drag (move) starts.</summary>
-        public Event<DragAndDropEventArgs> NodeDragStart => Event<DragAndDropEventArgs>();
-
-        /// <summary>Event callback that is raised when the TreeView node drag (move) is stopped.</summary>
-        public Event<DragAndDropEventArgs> NodeDragStop => Event<DragAndDropEventArgs>();
-
-        /// <summary>Event callback that is raised when the TreeView node is dragged (moved) continuously.</summary>
-        public Event<DragAndDropEventArgs> NodeDragging => Event<DragAndDropEventArgs>();
-
-        /// <summary>Event callback that is raised when the TreeView node is dropped on target element successfully.</summary>
-        public Event<DragAndDropEventArgs> NodeDropped => Event<DragAndDropEventArgs>();
-
-        /// <summary>Event callback that is raised when the TreeView node is renamed successfully.</summary>
-        public Event<NodeEditEventArgs> NodeEdited => Event<NodeEditEventArgs>();
-
-        /// <summary>Event callback that is raised before the TreeView node is renamed.</summary>
-        public Event<NodeEditEventArgs> NodeEditing => Event<NodeEditEventArgs>();
-
-        /// <summary>Event callback that is raised when the TreeView node expands successfully.</summary>
-        public Event<NodeExpandEventArgs> NodeExpanded => Event<NodeExpandEventArgs>();
-
-        /// <summary>Event callback that is raised before the TreeView node is to be expanded.</summary>
-        public Event<NodeExpandEventArgs> NodeExpanding => Event<NodeExpandEventArgs>();
-
-        /// <summary>Event callback that is raised when the TreeView node is selected/unselected successfully.</summary>
-        public Event<NodeSelectEventArgs> NodeSelected => Event<NodeSelectEventArgs>();
-
-        /// <summary>Event callback that is raised before the TreeView node is selected/unselected.</summary>
-        public Event<NodeSelectEventArgs> NodeSelecting => Event<NodeSelectEventArgs>();
 
         /// <summary>Specifies a template to render customized content for all the nodes.</summary>
         public WriteOnly<string> NodeTemplate => WriteOnly<string>();
@@ -3076,12 +2986,6 @@ public sealed class FusionKanban : FusionComponent
     [Mirrors("@syncfusion/ej2-popups", "Tooltip")]
     public sealed class Tooltip : JsObject
     {
-        /// <summary>We can trigger afterClose event when the Tooltip Component gets closed.</summary>
-        public Event<TooltipEventArgs> AfterClose => Event<TooltipEventArgs>();
-
-        /// <summary>We can trigger afterOpen event after the Tooltip Component gets opened.</summary>
-        public Event<TooltipEventArgs> AfterOpen => Event<TooltipEventArgs>();
-
         /// <summary>Mirrors EJ2's allowServerDataBinding.</summary>
         public Property<bool> AllowServerDataBinding => Property<bool>();
 
@@ -3096,18 +3000,6 @@ public sealed class FusionKanban : FusionComponent
 
         /// <summary>Appends the control within the given HTML element.</summary>
         public void AppendTo() => Method();
-
-        /// <summary>We can trigger beforeClose event before the Tooltip hides from the screen.</summary>
-        public Event<TooltipEventArgs> BeforeClose => Event<TooltipEventArgs>();
-
-        /// <summary>We can trigger beforeCollision event for every collision fit calculation.</summary>
-        public Event<TooltipEventArgs> BeforeCollision => Event<TooltipEventArgs>();
-
-        /// <summary>We can trigger beforeOpen event before the Tooltip is displayed over the target element.</summary>
-        public Event<TooltipEventArgs> BeforeOpen => Event<TooltipEventArgs>();
-
-        /// <summary>We can trigger beforeRender event before the Tooltip and its contents are added to the DOM.</summary>
-        public Event<TooltipEventArgs> BeforeRender => Event<TooltipEventArgs>();
 
         /// <summary>It is used to hide the Tooltip with specific animation effect.</summary>
         public void Close(Arg<FusionKanbanTooltipAnimationSettings> animation) => Method([animation]);
@@ -3328,93 +3220,6 @@ public sealed class FusionKanban : FusionComponent
 
         /// <summary>Specifies the animation name that should be applied on open and close the dialog.</summary>
         public Property<FusionKanbanDialogEffect> Effect => Property<FusionKanbanDialogEffect>(optional: true);
-    }
-
-    /// <summary>Provides information about a BeforeClose event.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "BeforeCloseEventArgs")]
-    public sealed class BeforeCloseEventArgs : JsObject
-    {
-        /// <summary>Defines whether the current action can be prevented.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Returns whether the dialog, is closed by "close icon", "overlayClick", "escape" and "user action".</summary>
-        public Property<string> ClosedBy => Property<string>(optional: true);
-
-        /// <summary>Returns the root container element of the dialog.</summary>
-        public HTMLElement Container => LiveObject<HTMLElement>();
-
-        /// <summary>Returns the element of the dialog.</summary>
-        public ElementObject Element => LiveObject<ElementObject>();
-
-        /// <summary>Returns the original event arguments.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
-
-        /// <summary>Determines whether the event is triggered by interaction.</summary>
-        public Property<bool> IsInteracted => Property<bool>();
-
-        /// <summary>Gets or sets a value indicating Whether to prevent focus from returning to the previously active element after dialog closure.</summary>
-        public Property<bool> PreventFocus => Property<bool>(optional: true);
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public Property<string> Target => Property<string>(optional: true);
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
-
-        /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
-
-        /// <summary>Returns the element of the dialog.</summary>
-        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
-
-        /// <summary>Returns the original event arguments.</summary>
-        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
-    }
-
-    /// <summary>Provides information about a BeforeOpen event.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "BeforeOpenEventArgs")]
-    public sealed class BeforeOpenEventArgs : JsObject
-    {
-        /// <summary>Defines whether the current action can be prevented.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Returns the root container element of the dialog.</summary>
-        public HTMLElement Container => LiveObject<HTMLElement>();
-
-        /// <summary>Returns the element of the dialog.</summary>
-        public ElementObject Element => LiveObject<ElementObject>();
-
-        /// <summary>Specify the value to override max-height value of dialog.</summary>
-        public Property<string> MaxHeight => Property<string>();
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public Property<string> Target => Property<string>(optional: true);
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
-
-        /// <summary>Returns the root container element of the dialog.</summary>
-        public ReadOnly<HTMLElement> ContainerSource => ReadOnly<HTMLElement>(name: "container");
-
-        /// <summary>Returns the element of the dialog.</summary>
-        public ReadOnly<ElementObject> ElementSource => ReadOnly<ElementObject>(name: "element");
-
-        /// <summary>Returns the target element of the dialog.</summary>
-        public ReadOnly<HTMLElement?> TargetElementSource => ReadOnly<HTMLElement?>(name: "target", optional: true);
-    }
-
-    /// <summary>Provides information about a BeforeSanitizeHtml event.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "BeforeSanitizeHtmlArgs")]
-    public sealed class BeforeSanitizeHtmlArgs : JsObject
-    {
-        /// <summary>Illustrates whether the current action needs to be prevented or not.</summary>
-        public Property<bool> Cancel => Property<bool>(optional: true);
-
-        /// <summary>Returns the selectors object which carrying both tags and attributes selectors to block list of cross-site scripting attack.</summary>
-        public SanitizeSelectors Selectors => LiveObject<SanitizeSelectors>(optional: true);
     }
 
     /// <summary>Interface for a class ButtonProps.</summary>
@@ -3685,35 +3490,17 @@ public sealed class FusionKanban : FusionComponent
     [Mirrors("@syncfusion/ej2-base", "AnimationModel")]
     public sealed class AnimationModel : JsObject
     {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
         /// <summary>Specify the delay to start animation.</summary>
         public Property<double> Delay => Property<double>(optional: true);
 
         /// <summary>Specify the duration to animate.</summary>
         public Property<double> Duration => Property<double>(optional: true);
 
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
         /// <summary>Specify the type of animation.</summary>
         public Property<FusionKanbanActionSettingsEffect> Name => Property<FusionKanbanActionSettingsEffect>(optional: true);
 
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
-
         /// <summary>Specify the animation timing function.</summary>
         public Property<string> TimingFunction => Property<string>(optional: true);
-    }
-
-    /// <summary>Interface for Failure event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "FailureEventArgs")]
-    public sealed class FailureEventArgs : JsObject
-    {
     }
 
     /// <summary>Interface for a class NodeAnimationSettings.</summary>
@@ -3725,36 +3512,6 @@ public sealed class FusionKanban : FusionComponent
 
         /// <summary>Specifies the animation that applies on expanding the nodes.</summary>
         public ActionSettingsModel Expand => LiveObject<ActionSettingsModel>(optional: true);
-    }
-
-    /// <summary>Interface for DataBound event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "DataBoundEventArgs")]
-    public sealed class DataBoundEventArgs : JsObject
-    {
-        /// <summary>Return the TreeView data.</summary>
-        public Property<IReadOnlyList<TRow>> Data<TRow>() => Property<IReadOnlyList<TRow>>();
-    }
-
-    /// <summary>Interface for DataSourceChanged event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "DataSourceChangedEventArgs")]
-    public sealed class DataSourceChangedEventArgsObject : JsObject
-    {
-        /// <summary>Return the action which triggers the event.</summary>
-        public Property<string> Action => Property<string>();
-
-        /// <summary>Return the updated TreeView data.</summary>
-        public Property<IReadOnlyList<TRow>> Data<TRow>() => Property<IReadOnlyList<TRow>>();
-    }
-
-    /// <summary>Interface for DrawNode event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "DrawNodeEventArgs")]
-    public sealed class DrawNodeEventArgs : JsObject
-    {
-        /// <summary>Return the current rendering node.</summary>
-        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
-
-        /// <summary>Return the current rendering node text.</summary>
-        public Property<string> Text => Property<string>();
     }
 
     /// <summary>Interface for a class FieldsSettings.</summary>
@@ -3816,196 +3573,6 @@ public sealed class FusionKanban : FusionComponent
         public Property<string> Tooltip => Property<string>(optional: true);
     }
 
-    /// <summary>Interface for NodeKeyPress event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "NodeKeyPressEventArgs")]
-    public sealed class NodeKeyPressEventArgs : JsObject
-    {
-        /// <summary>If you want to cancel this event then, set cancel as true.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Return the actual event.</summary>
-        public KeyboardEventArgs EventValue => LiveObject<KeyboardEventArgs>(name: "event");
-
-        /// <summary>Return the current active TreeView node.</summary>
-        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
-    }
-
-    /// <summary>Interface for NodeCheck event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "NodeCheckEventArgs")]
-    public sealed class NodeCheckEventArgs : JsObject
-    {
-        /// <summary>Return the name of action like check or un-check.</summary>
-        public Property<string> Action => Property<string>();
-
-        /// <summary>If you want to cancel this event then, set cancel as true.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Return the currently checked node as JSON object from data source.</summary>
-        public Property<IReadOnlyList<TRow>> Data<TRow>() => Property<IReadOnlyList<TRow>>();
-
-        /// <summary>If the event is triggered by interaction, it returns true.</summary>
-        public Property<bool> IsInteracted => Property<bool>();
-
-        /// <summary>Return the currently checked TreeView node.</summary>
-        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
-    }
-
-    /// <summary>Interface for NodeClick event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "NodeClickEventArgs")]
-    public sealed class NodeClickEventArgs : JsObject
-    {
-        /// <summary>Return the actual event.</summary>
-        public MouseEvent EventValue => LiveObject<MouseEvent>(name: "event");
-
-        /// <summary>Return the current clicked TreeView node.</summary>
-        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
-
-        /// <summary>Return the actual event.</summary>
-        public ReadOnly<MouseEvent> EventValueSource => ReadOnly<MouseEvent>(name: "event");
-    }
-
-    /// <summary>Interface for NodeExpand event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "NodeExpandEventArgs")]
-    public sealed class NodeExpandEventArgs : JsObject
-    {
-        /// <summary>If you want to cancel this event then, set cancel as true.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>If the event is triggered by interaction, it returns true.</summary>
-        public Property<bool> IsInteracted => Property<bool>();
-
-        /// <summary>Return the expanded/collapsed TreeView node.</summary>
-        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
-    }
-
-    /// <summary>Interface for DragAndDrop event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "DragAndDropEventArgs")]
-    public sealed class DragAndDropEventArgs : JsObject
-    {
-        /// <summary>If you want to cancel this event then, set cancel as true.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Return the cloned element.</summary>
-        public HTMLElement ClonedNode => LiveObject<HTMLElement>();
-
-        /// <summary>Return the currently dragged TreeView node.</summary>
-        public HTMLLIElement DraggedNode => LiveObject<HTMLLIElement>();
-
-        /// <summary>Return the dragged element's source parent.</summary>
-        public ElementObject DraggedParentNode => LiveObject<ElementObject>();
-
-        /// <summary>Returns the dragged/dropped element's target index position.</summary>
-        public Property<int> DropIndex => Property<int>();
-
-        /// <summary>Return the cloned element's drop status icon while dragging.</summary>
-        public Property<string> DropIndicator => Property<string>();
-
-        /// <summary>Returns the dragged/dropped element's target level.</summary>
-        public Property<double> DropLevel => Property<double>();
-
-        /// <summary>Return the dragged element's destination parent.</summary>
-        public ElementObject DropTarget => LiveObject<ElementObject>();
-
-        /// <summary>Return the dropped TreeView node.</summary>
-        public HTMLLIElement DroppedNode => LiveObject<HTMLLIElement>();
-
-        /// <summary>Denotes the cloned element's drop position relative to the dropped node while dragging.</summary>
-        public Property<string> Position => Property<string>();
-
-        /// <summary>Return boolean value for preventing auto-expanding of parent node.</summary>
-        public Property<bool> PreventTargetExpand => Property<bool>(optional: true);
-
-        /// <summary>Return the target element from which drag starts/end.</summary>
-        public HTMLElement Target => LiveObject<HTMLElement>();
-
-        /// <summary>Return the cloned element.</summary>
-        public ReadOnly<HTMLElement> ClonedNodeSource => ReadOnly<HTMLElement>(name: "clonedNode");
-
-        /// <summary>Return the dragged element's source parent.</summary>
-        public ReadOnly<ElementObject> DraggedParentNodeSource => ReadOnly<ElementObject>(name: "draggedParentNode");
-
-        /// <summary>Return the dragged element's destination parent.</summary>
-        public ReadOnly<ElementObject> DropTargetSource => ReadOnly<ElementObject>(name: "dropTarget");
-
-        /// <summary>Return the target element from which drag starts/end.</summary>
-        public ReadOnly<HTMLElement> TargetSource => ReadOnly<HTMLElement>(name: "target");
-    }
-
-    /// <summary>Interface for NodeEdit event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "NodeEditEventArgs")]
-    public sealed class NodeEditEventArgs : JsObject
-    {
-        /// <summary>If you want to cancel this event then, set cancel as true.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>Gets or sets the inner HTML of TreeView node while editing.</summary>
-        public Property<string> InnerHtml => Property<string>();
-
-        /// <summary>Return the current TreeView node new text.</summary>
-        public Property<string> NewText => Property<string>();
-
-        /// <summary>Return the current TreeView node.</summary>
-        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
-
-        /// <summary>Return the current TreeView node old text.</summary>
-        public Property<string> OldText => Property<string>();
-    }
-
-    /// <summary>Interface for NodeSelect event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "NodeSelectEventArgs")]
-    public sealed class NodeSelectEventArgs : JsObject
-    {
-        /// <summary>Return the name of action like select or un-select.</summary>
-        public Property<string> Action => Property<string>();
-
-        /// <summary>If you want to cancel this event then, set cancel as true.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>If the event is triggered by interaction, it returns true.</summary>
-        public Property<bool> IsInteracted => Property<bool>();
-
-        /// <summary>Return the currently selected TreeView node.</summary>
-        public HTMLLIElement Node => LiveObject<HTMLLIElement>();
-    }
-
-    /// <summary>Interface for Tooltip event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "TooltipEventArgs")]
-    public sealed class TooltipEventArgs : JsObject
-    {
-        /// <summary>It illustrates whether the current action needs to be prevented or not.</summary>
-        public Property<bool> Cancel => Property<bool>();
-
-        /// <summary>It is used to denote the Collided Tooltip position.</summary>
-        public Property<string> CollidedPosition => Property<string>(optional: true);
-
-        /// <summary>It is used to denote the Tooltip element.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>();
-
-        /// <summary>It is used to specify the current event object.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
-
-        /// <summary>If the event is triggered by interaction, it returns true.</summary>
-        public Property<bool> IsInteracted => Property<bool>(optional: true);
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>It is used to denote the current target element where the Tooltip is to be displayed.</summary>
-        public HTMLElement Target => LiveObject<HTMLElement>();
-
-        /// <summary>It is used to denote the type of the triggered event.</summary>
-        public Property<string> Type => Property<string>();
-
-        /// <summary>It is used to denote the Tooltip element.</summary>
-        public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
-
-        /// <summary>It is used to specify the current event object.</summary>
-        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
-
-        /// <summary>It is used to denote the current target element where the Tooltip is to be displayed.</summary>
-        public ReadOnly<HTMLElement> TargetSource => ReadOnly<HTMLElement>(name: "target");
-    }
-
     /// <summary>Interface for a class Animation.</summary>
     [Mirrors("@syncfusion/ej2-popups", "AnimationModel")]
     public sealed class AnimationModelObject : JsObject
@@ -4017,26 +3584,12 @@ public sealed class FusionKanban : FusionComponent
         public TooltipAnimationSettings Open => LiveObject<TooltipAnimationSettings>(optional: true);
     }
 
-    /// <summary>Provides information about a SanitizeSelectors.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "SanitizeSelectors")]
-    public sealed class SanitizeSelectors : JsObject
-    {
-        /// <summary>Returns the attributes.</summary>
-        public LiveObjects<SanitizeRemoveAttrs> Attributes => LiveObjects<SanitizeRemoveAttrs>(optional: true);
-
-        /// <summary>Returns the tags.</summary>
-        public Property<IReadOnlyList<string>> Tags => Property<IReadOnlyList<string>>(optional: true);
-    }
-
     /// <summary>Interface for a class Button.</summary>
     [Mirrors("@syncfusion/ej2-buttons", "ButtonModel")]
     public sealed class ButtonModel : JsObject
     {
         /// <summary>Defines the text content of the Button element.</summary>
         public Property<string> Content => Property<string>(optional: true);
-
-        /// <summary>Triggers once the component rendering is completed.</summary>
-        public Event<EventObject> Created => Event<EventObject>();
 
         /// <summary>Defines class/multiple classes separated by a space in the Button element.</summary>
         public Property<string> CssClass => Property<string>(optional: true);
@@ -4064,9 +3617,6 @@ public sealed class FusionKanban : FusionComponent
 
         /// <summary>Makes the Button toggle, when set to true.</summary>
         public Property<bool> IsToggle => Property<bool>(optional: true);
-
-        /// <summary>Overrides the global culture and localization value for this component.</summary>
-        public Property<string> Locale => Property<string>(optional: true);
     }
 
     /// <summary>Interface for a class Position.</summary>
@@ -4121,44 +3671,6 @@ public sealed class FusionKanban : FusionComponent
         public ReadOnly<HTMLElement?> DragAreaElementSource => ReadOnly<HTMLElement?>(name: "dragArea", optional: true);
     }
 
-    /// <summary>Animation event argument for progress event handler.</summary>
-    [Mirrors("@syncfusion/ej2-base", "AnimationOptions")]
-    public sealed class AnimationOptions : JsObject
-    {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
-        /// <summary>Specify the delay to start animation.</summary>
-        public Property<double> Delay => Property<double>(optional: true);
-
-        /// <summary>Specify the duration to animate.</summary>
-        public Property<double> Duration => Property<double>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
-        /// <summary>Specify the type of animation.</summary>
-        public Property<FusionKanbanActionSettingsEffect> Name => Property<FusionKanbanActionSettingsEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
-
-        /// <summary>Get current time-stamp in progress EventHandler.</summary>
-        public Property<double> TimeStamp => Property<double>(optional: true);
-
-        /// <summary>Specify the animation timing function.</summary>
-        public Property<string> TimingFunction => Property<string>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
-    }
-
     /// <summary>Interface for a class ActionSettings.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "ActionSettingsModel")]
     public sealed class ActionSettingsModel : JsObject
@@ -4173,166 +3685,6 @@ public sealed class FusionKanban : FusionComponent
         public Property<FusionKanbanActionSettingsEffect> Effect => Property<FusionKanbanActionSettingsEffect>(optional: true);
     }
 
-    /// <summary>The HTMLLIElement interface exposes specific properties and methods (beyond those defined by regular HTMLElement interface it also has available to it by inheritance) for manipulating list elements.</summary>
-    [Mirrors("lib.dom", "HTMLLIElement")]
-    public sealed class HTMLLIElement : JsObject
-    {
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/blur).</summary>
-        public void Blur() => Method();
-
-        /// <summary>The className property of the Element interface gets and sets the value of the class attribute of the specified element.</summary>
-        public Property<string> ClassName => Property<string>();
-
-        /// <summary>The HTMLElement.click() method simulates a mouse click on an element.</summary>
-        public void Click() => Method();
-
-        /// <summary>The clientHeight read-only property of the Element interface is zero for elements with no CSS or inline layout boxes; otherwise, it's the inner height of an element in pixels.</summary>
-        public ReadOnly<double> ClientHeight => ReadOnly<double>();
-
-        /// <summary>The clientWidth read-only property of the Element interface is zero for inline elements and elements with no CSS; otherwise, it's the inner width of an element in pixels.</summary>
-        public ReadOnly<double> ClientWidth => ReadOnly<double>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus).</summary>
-        public void Focus() => Method();
-
-        /// <summary>The getAttribute() method of the Element interface returns the value of a specified attribute on the element.</summary>
-        public MethodResult<string?> GetAttribute(Arg<string> qualifiedName) => Method<string?>([qualifiedName]);
-
-        /// <summary>The Element.hasAttribute() method returns a Boolean value indicating whether the specified element has the specified attribute or not.</summary>
-        public MethodResult<bool> HasAttribute(Arg<string> qualifiedName) => Method<bool>([qualifiedName]);
-
-        /// <summary>The id property of the Element interface represents the element's identifier, reflecting the id global attribute.</summary>
-        public Property<string> Id => Property<string>();
-
-        /// <summary>The innerText property of the HTMLElement interface represents the rendered text content of a node and its descendants.</summary>
-        public Property<string> InnerText => Property<string>();
-
-        /// <summary>The read-only nodeName property of Node returns the name of the current node as a string.</summary>
-        public ReadOnly<string> NodeName => ReadOnly<string>();
-
-        /// <summary>The read-only nodeType property of a Node interface is an integer that identifies what the node is.</summary>
-        public ReadOnly<double> NodeType => ReadOnly<double>();
-
-        /// <summary>The offsetHeight read-only property of the HTMLElement interface returns the height of an element, including vertical padding and borders, as an integer.</summary>
-        public ReadOnly<double> OffsetHeight => ReadOnly<double>();
-
-        /// <summary>The offsetLeft read-only property of the HTMLElement interface returns the number of pixels that the upper left corner of the current element is offset to the left within the HTMLElement.offsetParent node.</summary>
-        public ReadOnly<double> OffsetLeft => ReadOnly<double>();
-
-        /// <summary>The offsetTop read-only property of the HTMLElement interface returns the distance from the outer border of the current element (including its margin) to the top padding edge of the offsetParent, the closest positioned ancestor element.</summary>
-        public ReadOnly<double> OffsetTop => ReadOnly<double>();
-
-        /// <summary>The offsetWidth read-only property of the HTMLElement interface returns the layout width of an element as an integer.</summary>
-        public ReadOnly<double> OffsetWidth => ReadOnly<double>();
-
-        /// <summary>The scrollHeight read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollHeight => ReadOnly<double>();
-
-        /// <summary>The scrollLeft property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its left edge.</summary>
-        public Property<double> ScrollLeft => Property<double>();
-
-        /// <summary>The scrollTop property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its top edge.</summary>
-        public Property<double> ScrollTop => Property<double>();
-
-        /// <summary>The scrollWidth read-only property of the Element interface is a measurement of the width of an element's content, including content not visible on the screen due to overflow.</summary>
-        public ReadOnly<double> ScrollWidth => ReadOnly<double>();
-
-        /// <summary>The tagName read-only property of the Element interface returns the tag name of the element on which it's called.</summary>
-        public ReadOnly<string> TagName => ReadOnly<string>();
-
-        /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
-        public Property<string> TextContent => Property<string>();
-
-        /// <summary>The HTMLElement.title property represents the title of the element: the text usually displayed in a 'tooltip' popup when the mouse is over the node.</summary>
-        public Property<string> Title => Property<string>();
-    }
-
-    /// <summary>KeyboardEvents.</summary>
-    [Mirrors("@syncfusion/ej2-base", "KeyboardEventArgs")]
-    public sealed class KeyboardEventArgs : JsObject
-    {
-        /// <summary>Mirrors EJ2's NONE.</summary>
-        public ReadOnly<double> NONE => ReadOnly<double>(name: "NONE");
-
-        /// <summary>action of the KeyboardEvent.</summary>
-        public Property<string> Action => Property<string>();
-
-        /// <summary>The KeyboardEvent.altKey read-only property is a boolean value that indicates if the alt key (Option or ⌥ on macOS) was pressed (true) or not (false) when the event occurred.</summary>
-        public ReadOnly<bool> AltKey => ReadOnly<bool>();
-
-        /// <summary>The bubbles read-only property of the Event interface indicates whether the event bubbles up through the DOM tree or not.</summary>
-        public ReadOnly<bool> Bubbles => ReadOnly<bool>();
-
-        /// <summary>The cancelable read-only property of the Event interface indicates whether the event can be canceled, and therefore prevented as if the event never happened.</summary>
-        public ReadOnly<bool> Cancelable => ReadOnly<bool>();
-
-        /// <summary>The KeyboardEvent.code property represents a physical key on the keyboard (as opposed to the character generated by pressing the key).</summary>
-        public ReadOnly<string> Code => ReadOnly<string>();
-
-        /// <summary>The read-only composed property of the Event interface returns a boolean value which indicates whether or not the event will propagate across the shadow DOM boundary into the standard DOM.</summary>
-        public ReadOnly<bool> Composed => ReadOnly<bool>();
-
-        /// <summary>The composedPath() method of the Event interface returns the event's path which is an array of the objects on which listeners will be invoked.</summary>
-        public LiveObjects<EventTarget> ComposedPath() => ReturnedObjects<EventTarget>();
-
-        /// <summary>The KeyboardEvent.ctrlKey read-only property returns a boolean value that indicates if the control key was pressed (true) or not (false) when the event occurred.</summary>
-        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
-
-        /// <summary>The currentTarget read-only property of the Event interface identifies the element to which the event handler has been attached.</summary>
-        public EventTarget CurrentTarget => LiveObject<EventTarget>(nullable: true);
-
-        /// <summary>The defaultPrevented read-only property of the Event interface returns a boolean value indicating whether or not the call to Event.preventDefault() canceled the event.</summary>
-        public ReadOnly<bool> DefaultPrevented => ReadOnly<bool>();
-
-        /// <summary>The UIEvent.detail read-only property, when non-zero, provides the current (or next, depending on the event) click count.</summary>
-        public ReadOnly<double> Detail => ReadOnly<double>();
-
-        /// <summary>The eventPhase read-only property of the Event interface indicates which phase of the event flow is currently being evaluated.</summary>
-        public ReadOnly<double> EventPhase => ReadOnly<double>();
-
-        /// <summary>The KeyboardEvent.getModifierState() method returns the current state of the specified modifier key: true if the modifier is active (that is the modifier key is pressed or locked), otherwise, false.</summary>
-        public MethodResult<bool> GetModifierState(Arg<string> keyArg) => Method<bool>([keyArg]);
-
-        /// <summary>The KeyboardEvent.isComposing read-only property returns a boolean value indicating if the event is fired within a composition session, i.e., after compositionstart and before compositionend.</summary>
-        public ReadOnly<bool> IsComposing => ReadOnly<bool>();
-
-        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
-        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
-
-        /// <summary>The KeyboardEvent interface's key read-only property returns the value of the key pressed by the user, taking into consideration the state of modifier keys such as Shift as well as the keyboard locale and layout.</summary>
-        public ReadOnly<string> Key => ReadOnly<string>();
-
-        /// <summary>The KeyboardEvent.location read-only property returns an unsigned long representing the location of the key on the keyboard or other input device.</summary>
-        public ReadOnly<double> Location => ReadOnly<double>();
-
-        /// <summary>The KeyboardEvent.metaKey read-only property returning a boolean value that indicates if the Meta key was pressed (true) or not (false) when the event occurred.</summary>
-        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
-
-        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
-        public void PreventDefault() => Method();
-
-        /// <summary>The repeat read-only property of the KeyboardEvent interface returns a boolean value that is true if the given key is being held down such that it is automatically repeating.</summary>
-        public ReadOnly<bool> Repeat => ReadOnly<bool>();
-
-        /// <summary>The KeyboardEvent.shiftKey read-only property is a boolean value that indicates if the shift key was pressed (true) or not (false) when the event occurred.</summary>
-        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
-
-        /// <summary>The stopImmediatePropagation() method of the Event interface prevents other listeners of the same event from being called.</summary>
-        public void StopImmediatePropagation() => Method();
-
-        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
-        public void StopPropagation() => Method();
-
-        /// <summary>The read-only target property of the Event interface is a reference to the object onto which the event was dispatched.</summary>
-        public EventTarget Target => LiveObject<EventTarget>(nullable: true);
-
-        /// <summary>The timeStamp read-only property of the Event interface returns the time (in milliseconds) at which the event was created.</summary>
-        public ReadOnly<double> TimeStamp => ReadOnly<double>();
-
-        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
-        public ReadOnly<string> Type => ReadOnly<string>();
-    }
-
     /// <summary>Animation options that are common for both open and close actions of the Tooltip.</summary>
     [Mirrors("@syncfusion/ej2-popups", "TooltipAnimationSettings")]
     public sealed class TooltipAnimationSettings : JsObject
@@ -4345,23 +3697,6 @@ public sealed class FusionKanban : FusionComponent
 
         /// <summary>It is used to apply the Animation effect on the Tooltip, during open and close actions.</summary>
         public Property<FusionKanbanTooltipAnimationSettingsEffect> Effect => Property<FusionKanbanTooltipAnimationSettingsEffect>(optional: true);
-    }
-
-    /// <summary>Provides information about a SanitizeRemoveAttributes.</summary>
-    [Mirrors("@syncfusion/ej2-popups", "SanitizeRemoveAttrs")]
-    public sealed class SanitizeRemoveAttrs : JsObject
-    {
-        /// <summary>Defines the attribute name to sanitize.</summary>
-        public Property<string> Attribute => Property<string>(optional: true);
-
-        /// <summary>Defines the selector that sanitize the specified attributes within the selector.</summary>
-        public Property<string> Selector => Property<string>(optional: true);
-    }
-
-    /// <summary>The EventTarget interface is implemented by objects that can receive events and may have listeners for them.</summary>
-    [Mirrors("lib.dom", "EventTarget")]
-    public sealed class EventTarget : JsObject
-    {
     }
 }
 

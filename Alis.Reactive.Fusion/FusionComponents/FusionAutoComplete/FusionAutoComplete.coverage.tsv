@@ -7,7 +7,6 @@ FusionAutoComplete	actionFailureTemplate as a function	skip	a template the probe
 FusionAutoComplete	addEventListener	skip	EJ2 base plumbing
 FusionAutoComplete	addItem	door	16 overloads
 FusionAutoComplete	allowCustom	door	Property<bool>
-FusionAutoComplete	allowFiltering	door	Property<bool>
 FusionAutoComplete	allowObjectBinding	door	Property<bool>
 FusionAutoComplete	allowResize	door	Property<bool>
 FusionAutoComplete	allowServerDataBinding	skip	EJ2 base plumbing
@@ -37,7 +36,6 @@ FusionAutoComplete	enableVirtualization	door	Property<bool>
 FusionAutoComplete	enabled	door	Property<bool>
 FusionAutoComplete	fields	door	LiveObject<FieldSettingsModel>
 FusionAutoComplete	filter	door	12 overloads
-FusionAutoComplete	filterBarPlaceholder	door	Property<string?>
 FusionAutoComplete	filterType	door	Property<FusionAutoCompleteFilterType>
 FusionAutoComplete	filtering	door	Event<FilteringEventArgs>
 FusionAutoComplete	floatLabelType	door	Property<FusionAutoCompleteFloatLabelType>
@@ -66,7 +64,6 @@ FusionAutoComplete	htmlAttributes	door	Property<IReadOnlyDictionary<string, stri
 FusionAutoComplete	ignoreAccent	door	Property<bool>
 FusionAutoComplete	ignoreCase	door	Property<bool>
 FusionAutoComplete	ignoreCollectionWatch	skip	EJ2 base plumbing
-FusionAutoComplete	index	door	Property<int?>
 FusionAutoComplete	isAngular	skip	EJ2 base plumbing
 FusionAutoComplete	isDestroyed	door	Property<bool>
 FusionAutoComplete	isDeviceFullScreen	door	Property<bool>
@@ -107,15 +104,31 @@ FusionAutoComplete	showPopupButton	door	Property<bool>
 FusionAutoComplete	showSpinner	door	1 overload
 FusionAutoComplete	sortOrder	door	Property<FusionAutoCompleteSortOrder?>
 FusionAutoComplete	suggestionCount	door	Property<int>
-FusionAutoComplete	text	door	Property<string?>
 FusionAutoComplete	value	door	Property<TValue?>
-FusionAutoComplete	valueTemplate	door	WriteOnly<string>
-ValueTemplateArgs	data	door	Argument
-ValueTemplateArgs	propName	door	Argument
-FusionAutoComplete	valueTemplate	door	Callback<ValueTemplateArgs, string>
 FusionAutoComplete	width	door	WriteOnly<double>
 FusionAutoComplete	width	door	WriteOnly<string>
 FusionAutoComplete	zIndex	door	Property<int>
+FusionAutoComplete	allowFiltering	skip	@private
+FusionAutoComplete	attachUnloadEvent	skip	@private
+FusionAutoComplete	createElement	skip	@private
+FusionAutoComplete	detachUnloadEvent	skip	@private
+FusionAutoComplete	filterBarPlaceholder	skip	@private
+FusionAutoComplete	getInjectedModules	skip	@private
+FusionAutoComplete	getLocalData	skip	@private
+FusionAutoComplete	getModuleName	skip	@private
+FusionAutoComplete	handleUnload	skip	@private
+FusionAutoComplete	index	skip	@private
+FusionAutoComplete	isStringTemplate	skip	@private
+FusionAutoComplete	notify	skip	@private
+FusionAutoComplete	off	skip	@private
+FusionAutoComplete	on	skip	@private
+FusionAutoComplete	onPropertyChanged	skip	@private
+FusionAutoComplete	render	skip	@private
+FusionAutoComplete	setProperties	skip	@private
+FusionAutoComplete	text	skip	@private
+FusionAutoComplete	trigger	skip	@private
+FusionAutoComplete	triggerStateChange	skip	@private
+FusionAutoComplete	valueTemplate	skip	@private
 ActionBeginEventArgs	cancel	door	Property<bool>
 ActionBeginEventArgs	data	door	Property<IReadOnlyList<TRow>>
 ActionBeginEventArgs	name	door	Property<string>
@@ -337,19 +350,19 @@ SelectEventArgs	isInteracted	door	Property<bool>
 SelectEventArgs	item	door	LiveObject<HTMLLIElement>
 SelectEventArgs	itemData	door	Property<TRow>
 SelectEventArgs	name	door	Property<string>
-AnimationModel	begin	door	Event<AnimationOptions>
+AnimationModel	begin	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	delay	door	Property<double>
 AnimationModel	duration	door	Property<double>
-AnimationModel	end	door	Event<AnimationOptions>
-AnimationModel	fail	door	Event<AnimationOptions>
+AnimationModel	end	skip	an event of a nested object: only the component's own events are listened to
+AnimationModel	fail	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	name	door	Property<FusionAutoCompleteEffect>
-AnimationModel	progress	door	Event<AnimationOptions>
+AnimationModel	progress	skip	an event of a nested object: only the component's own events are listened to
 AnimationModel	timingFunction	door	Property<string>
 Popup	actionOnScroll	door	Property<FusionAutoCompleteActionOnScrollType>
 Popup	addEventListener	skip	parameter handler has no usable type
 Popup	allowServerDataBinding	door	Property<bool>
 Popup	appendTo	door	3 overloads
-Popup	close	skip	its payload has no type and the probe saw none
+Popup	close	skip	an event of a nested object: only the component's own events are listened to
 Popup	collision	door	LiveObject<CollisionAxis>
 Popup	content	door	Property<string?>
 Popup	content	door	LiveObject<HTMLElement>
@@ -375,7 +388,7 @@ Popup	isVue	door	Property<bool>
 Popup	locale	door	Property<string>
 Popup	offsetX	door	Property<double>
 Popup	offsetY	door	Property<double>
-Popup	open	skip	its payload has no type and the probe saw none
+Popup	open	skip	an event of a nested object: only the component's own events are listened to
 Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
@@ -388,7 +401,7 @@ Popup	root	skip	untyped (any or Object), not observed by the probe
 Popup	serverDataBind	door	1 overload
 Popup	show	door	3 overloads
 Popup	showAnimation	door	LiveObject<AnimationModel>
-Popup	targetExitViewport	skip	its payload has no type and the probe saw none
+Popup	targetExitViewport	skip	an event of a nested object: only the component's own events are listened to
 Popup	targetType	door	Property<FusionAutoCompleteTargetType>
 Popup	unwireScrollEvents	door	1 overload
 Popup	viewPortElement	door	LiveObject<HTMLElement>
@@ -396,6 +409,22 @@ Popup	width	door	WriteOnly<double>
 Popup	width	door	WriteOnly<string>
 Popup	wireScrollEvents	door	1 overload
 Popup	zIndex	door	Property<int>
+Popup	attachUnloadEvent	skip	@private
+Popup	createElement	skip	@private
+Popup	detachUnloadEvent	skip	@private
+Popup	getInjectedModules	skip	@private
+Popup	getLocalData	skip	@private
+Popup	getModuleName	skip	@private
+Popup	handleUnload	skip	@private
+Popup	isStringTemplate	skip	@private
+Popup	notify	skip	@private
+Popup	off	skip	@private
+Popup	on	skip	@private
+Popup	onPropertyChanged	skip	@private
+Popup	render	skip	@private
+Popup	setProperties	skip	@private
+Popup	trigger	skip	@private
+Popup	triggerStateChange	skip	@private
 Predicate	[index]	skip	not a C# identifier
 Predicate	and	door	28 overloads
 Predicate	andnot	door	28 overloads
@@ -417,16 +446,6 @@ FocusEvent	isTrusted	door	ReadOnly<bool>
 FocusEvent	preventDefault	door	1 overload
 FocusEvent	stopPropagation	door	1 overload
 FocusEvent	type	door	ReadOnly<string>
-AnimationOptions	begin	door	Event<AnimationOptions>
-AnimationOptions	delay	door	Property<double>
-AnimationOptions	duration	door	Property<double>
-AnimationOptions	element	door	LiveObject<HTMLElement>
-AnimationOptions	end	door	Event<AnimationOptions>
-AnimationOptions	fail	door	Event<AnimationOptions>
-AnimationOptions	name	door	Property<FusionAutoCompleteEffect>
-AnimationOptions	progress	door	Event<AnimationOptions>
-AnimationOptions	timeStamp	door	Property<double>
-AnimationOptions	timingFunction	door	Property<string>
 CollisionAxis	X	door	Property<FusionAutoCompleteCollisionType>
 CollisionAxis	Y	door	Property<FusionAutoCompleteCollisionType>
 PositionDataModel	X	door	WriteOnly<double>
@@ -450,4 +469,3 @@ Popup	hideAnimation	door	ReadOnly<AnimationModel>
 Popup	relateTo	door	ReadOnly<HTMLElement>
 Popup	showAnimation	door	ReadOnly<AnimationModel>
 Popup	viewPortElement	door	ReadOnly<HTMLElement?>
-AnimationOptions	element	door	ReadOnly<HTMLElement?>

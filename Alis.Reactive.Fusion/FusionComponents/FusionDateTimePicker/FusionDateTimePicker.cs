@@ -13,12 +13,6 @@ namespace Alis.Reactive.Fusion.FusionComponents;
 [Mirrors("@syncfusion/ej2-calendars", "DateTimePicker")]
 public sealed class FusionDateTimePicker<TValue> : FusionComponent, IInputComponent
 {
-    /// <summary>This method is used to add the single or multiple dates to the values property of the Calendar.</summary>
-    public void AddDate(Arg<DateTime> dates) => Method([dates]);
-
-    /// <summary>This method is used to add the single or multiple dates to the values property of the Calendar.</summary>
-    public void AddDate(Arg<IReadOnlyList<DateTime>> dates) => Method([dates]);
-
     /// <summary>&gt; Support for allowEdit has been provided from [v16.2.46](https://ej2.syncfusion.com/angular/documentation/release-notes/16.2.46/#datetimepicker).</summary>
     public Property<bool> AllowEdit => Property<bool>();
 
@@ -124,9 +118,6 @@ public sealed class FusionDateTimePicker<TValue> : FusionComponent, IInputCompon
     /// <summary>Mirrors EJ2's isDestroyed.</summary>
     public Property<bool> IsDestroyed => Property<bool>();
 
-    /// <summary>Specifies the option to enable the multiple dates selection of the calendar.</summary>
-    public Property<bool> IsMultiSelection => Property<bool>();
-
     /// <summary>Mirrors EJ2's islamicModule.</summary>
     public FusionDateTimePicker.Islamic IslamicModule => LiveObject<FusionDateTimePicker.Islamic>();
 
@@ -231,9 +222,6 @@ public sealed class FusionDateTimePicker<TValue> : FusionComponent, IInputCompon
 
     /// <summary>Gets or sets the selected date of the Calendar.</summary>
     public Property<TValue?> Value => Property<TValue?>();
-
-    /// <summary>Gets or sets multiple selected dates of the calendar.</summary>
-    public Property<IReadOnlyList<DateTime>?> Values => Property<IReadOnlyList<DateTime>?>();
 
     /// <summary>Determines whether the week number of the year is to be displayed in the calendar or not.</summary>
     public Property<bool> WeekNumber => Property<bool>();
@@ -573,20 +561,8 @@ public static class FusionDateTimePicker
         /// <summary>&gt; Support for allowEdit has been provided from [v16.2.46](https://ej2.syncfusion.com/angular/documentation/release-notes/16.2.46/#datetimepicker).</summary>
         public Property<bool> AllowEdit => Property<bool>(optional: true);
 
-        /// <summary>Triggers when input loses the focus.</summary>
-        public Event<BlurEventArgs> Blur => Event<BlurEventArgs>();
-
         /// <summary>Gets or sets the Calendar's Type like gregorian or islamic.</summary>
         public Property<FusionDateTimePickerCalendarType> CalendarMode => Property<FusionDateTimePickerCalendarType>(optional: true);
-
-        /// <summary>Triggers when the Calendar value is changed.</summary>
-        public Event<ChangedEventArgs> Change => Event<ChangedEventArgs>();
-
-        /// <summary>Triggers when datetimepicker value is cleared using clear button.</summary>
-        public Event<ClearedEventArgs> Cleared => Event<ClearedEventArgs>();
-
-        /// <summary>Triggers when popup is closed.</summary>
-        public Event<CloseEventArgs> Close => Event<CloseEventArgs>();
 
         /// <summary>Specifies the root CSS class of the DatePicker that allows to customize the appearance by overriding the styles.</summary>
         public Property<string?> CssClass => Property<string?>(optional: true);
@@ -596,9 +572,6 @@ public static class FusionDateTimePicker
 
         /// <summary>Sets the maximum level of view such as month, year, and decade in the Calendar.</summary>
         public Property<FusionDateTimePickerCalendarView> Depth => Property<FusionDateTimePickerCalendarView>(optional: true);
-
-        /// <summary>Triggers when DateTimePicker is destroyed.</summary>
-        public Event<DestroyedEventArgs> Destroyed => Event<DestroyedEventArgs>();
 
         /// <summary>Specifies whether it is a masked datetimepicker or not.</summary>
         public Property<bool> EnableMask => Property<bool>(optional: true);
@@ -618,9 +591,6 @@ public static class FusionDateTimePicker
         /// <summary>Specifies the placeholder text to be floated.</summary>
         public Property<FusionDateTimePickerFloatLabelType> FloatLabelType => Property<FusionDateTimePickerFloatLabelType>(optional: true);
 
-        /// <summary>Triggers when input gets focus.</summary>
-        public Event<FocusEventArgs> Focus => Event<FocusEventArgs>();
-
         /// <summary>Specifies the format of the value that to be displayed in component.</summary>
         public Property<string?> Format => Property<string?>(optional: true);
 
@@ -638,9 +608,6 @@ public static class FusionDateTimePicker
 
         /// <summary>Specifies an array of acceptable date input formats for parsing user input.</summary>
         public WriteOnly<IReadOnlyList<FusionDateTimePickerFormatObject>?> InputFormatsObjects => WriteOnly<IReadOnlyList<FusionDateTimePickerFormatObject>?>(name: "inputFormats", optional: true);
-
-        /// <summary>Specifies the option to enable the multiple dates selection of the calendar.</summary>
-        public Property<bool> IsMultiSelection => Property<bool>(optional: true);
 
         /// <summary>Customizes the key actions in DateTimePicker.</summary>
         public Property<IReadOnlyDictionary<string, string>?> KeyConfigs => Property<IReadOnlyDictionary<string, string>?>(optional: true);
@@ -663,12 +630,6 @@ public static class FusionDateTimePicker
         /// <summary>Gets or sets the minimum time that can be selected in the time popup of the DateTimePicker.</summary>
         public Property<DateTime?> MinTime => Property<DateTime?>(optional: true);
 
-        /// <summary>Triggers when the Calendar is navigated to another level or within the same level of view.</summary>
-        public Event<NavigatedEventArgs> Navigated => Event<NavigatedEventArgs>();
-
-        /// <summary>Triggers when popup is opened.</summary>
-        public Event<OpenEventArgs> Open => Event<OpenEventArgs>();
-
         /// <summary>By default, the popup opens while clicking on the datetimepicker icon.</summary>
         public Property<bool> OpenOnFocus => Property<bool>(optional: true);
 
@@ -677,9 +638,6 @@ public static class FusionDateTimePicker
 
         /// <summary>Specifies the component in readonly state.</summary>
         public Property<bool> Readonly => Property<bool>(optional: true);
-
-        /// <summary>Triggers when each day cell of the Calendar is rendered.</summary>
-        public Event<RenderDayCellEventArgs> RenderDayCell => Event<RenderDayCellEventArgs>();
 
         /// <summary>Specifies the scroll bar position if there is no value is selected in the timepicker popup list or the given value is not present in the timepicker popup list.</summary>
         public Property<DateTime?> ScrollTo => Property<DateTime?>(optional: true);
@@ -707,9 +665,6 @@ public static class FusionDateTimePicker
 
         /// <summary>Gets or sets the selected date of the Calendar.</summary>
         public Property<DateTime?> Value => Property<DateTime?>(optional: true);
-
-        /// <summary>Gets or sets multiple selected dates of the calendar.</summary>
-        public Property<IReadOnlyList<DateTime>?> Values => Property<IReadOnlyList<DateTime>?>(optional: true);
 
         /// <summary>Determines whether the week number of the year is to be displayed in the calendar or not.</summary>
         public Property<bool> WeekNumber => Property<bool>(optional: true);

@@ -55,14 +55,11 @@ public sealed class FusionBreadcrumb : FusionComponent
     /// <summary>Specifies the template for Breadcrumb item.</summary>
     public WriteOnly<string> ItemTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template for Breadcrumb item.</summary>
+    /// <summary>Specifies the template for Breadcrumb item. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ItemTemplateArgs, string> ItemTemplateCallback => Callback<ItemTemplateArgs, string>(name: "itemTemplate");
 
     /// <summary>Defines the list of Breadcrumb items.</summary>
     public LiveObjects<BreadcrumbItemModel> Items => LiveObjects<BreadcrumbItemModel>();
-
-    /// <summary>Overrides the global culture and localization value for this component.</summary>
-    public Property<string> Locale => Property<string>();
 
     /// <summary>Specifies an integer to enable overflow behavior when the Breadcrumb items count exceeds and it is based on the overflowMode property.</summary>
     public Property<double> MaxItems => Property<double>();
@@ -76,7 +73,7 @@ public sealed class FusionBreadcrumb : FusionComponent
     /// <summary>Specifies the separator template for Breadcrumb.</summary>
     public WriteOnly<string> SeparatorTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the separator template for Breadcrumb.</summary>
+    /// <summary>Specifies the separator template for Breadcrumb. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<SeparatorTemplateArgs, string> SeparatorTemplateCallback => Callback<SeparatorTemplateArgs, string>(name: "separatorTemplate");
 
     /// <summary>Defines the Url based on which the Breadcrumb items are generated.</summary>

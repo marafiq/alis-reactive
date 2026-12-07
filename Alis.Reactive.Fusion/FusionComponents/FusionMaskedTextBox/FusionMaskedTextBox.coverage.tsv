@@ -51,6 +51,20 @@ FusionMaskedTextBox	showClearButton	door	Property<bool>
 FusionMaskedTextBox	value	door	Property<string?>
 FusionMaskedTextBox	width	door	WriteOnly<double>
 FusionMaskedTextBox	width	door	WriteOnly<string>
+FusionMaskedTextBox	attachUnloadEvent	skip	@private
+FusionMaskedTextBox	createElement	skip	@private
+FusionMaskedTextBox	detachUnloadEvent	skip	@private
+FusionMaskedTextBox	getInjectedModules	skip	@private
+FusionMaskedTextBox	getLocalData	skip	@private
+FusionMaskedTextBox	handleUnload	skip	@private
+FusionMaskedTextBox	isStringTemplate	skip	@private
+FusionMaskedTextBox	notify	skip	@private
+FusionMaskedTextBox	off	skip	@private
+FusionMaskedTextBox	on	skip	@private
+FusionMaskedTextBox	render	skip	@private
+FusionMaskedTextBox	setProperties	skip	@private
+FusionMaskedTextBox	trigger	skip	@private
+FusionMaskedTextBox	triggerStateChange	skip	@private
 MaskBlurEventArgs	container	door	LiveObject<HTMLElement>
 MaskBlurEventArgs	event	door	LiveObject<EventObject>
 MaskBlurEventArgs	maskedValue	door	Property<string>
@@ -61,7 +75,7 @@ MaskChangeEventArgs	isInteracted	door	Property<bool>
 MaskChangeEventArgs	maskedValue	door	Property<string>
 MaskChangeEventArgs	name	door	Property<string>
 MaskChangeEventArgs	value	door	Property<string>
-MaskChangeEventArgs	isInteraction	door	Property<bool>
+MaskChangeEventArgs	isInteraction	skip	@private
 DestroyedEventArgs	cancel	door	Property<bool>
 DestroyedEventArgs	name	door	Property<string>
 HTMLInputElement	blur	door	1 overload

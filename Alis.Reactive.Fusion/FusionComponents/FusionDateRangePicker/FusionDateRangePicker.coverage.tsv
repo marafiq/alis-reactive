@@ -4,14 +4,12 @@ FusionDateRangePicker	allowEdit	door	Property<bool>
 FusionDateRangePicker	allowServerDataBinding	skip	EJ2 base plumbing
 FusionDateRangePicker	appendTo	skip	EJ2 base plumbing
 FusionDateRangePicker	blur	door	Event<BlurEventArgs>
-FusionDateRangePicker	calendarMode	door	Property<FusionDateRangePickerCalendarType>
 FusionDateRangePicker	change	door	Event<RangeEventArgs>
 FusionDateRangePicker	cleared	door	Event<ClearedEventArgs>
 FusionDateRangePicker	close	door	Event<CloseEventArgs>
 FusionDateRangePicker	created	skip	EJ2 base plumbing
 FusionDateRangePicker	cssClass	door	Property<string>
 FusionDateRangePicker	currentContext	skip	EJ2 base plumbing
-FusionDateRangePicker	currentView	door	1 overload
 FusionDateRangePicker	dataBind	door	1 overload
 FusionDateRangePicker	dayHeaderFormat	door	Property<FusionDateRangePickerDayHeaderFormats>
 FusionDateRangePicker	depth	door	Property<FusionDateRangePickerCalendarView>
@@ -81,6 +79,22 @@ FusionDateRangePicker	weekRule	door	Property<FusionDateRangePickerWeekRule>
 FusionDateRangePicker	width	door	WriteOnly<double>
 FusionDateRangePicker	width	door	WriteOnly<string>
 FusionDateRangePicker	zIndex	door	Property<int>
+FusionDateRangePicker	attachUnloadEvent	skip	@private
+FusionDateRangePicker	calendarMode	skip	@private
+FusionDateRangePicker	createElement	skip	@private
+FusionDateRangePicker	currentView	skip	@private
+FusionDateRangePicker	detachUnloadEvent	skip	@private
+FusionDateRangePicker	getInjectedModules	skip	@private
+FusionDateRangePicker	getLocalData	skip	@private
+FusionDateRangePicker	handleUnload	skip	@private
+FusionDateRangePicker	isStringTemplate	skip	@private
+FusionDateRangePicker	notify	skip	@private
+FusionDateRangePicker	off	skip	@private
+FusionDateRangePicker	on	skip	@private
+FusionDateRangePicker	onPropertyChanged	skip	@private
+FusionDateRangePicker	setProperties	skip	@private
+FusionDateRangePicker	trigger	skip	@private
+FusionDateRangePicker	triggerStateChange	skip	@private
 BlurEventArgs	model	door	LiveObject<BlurEventArgsModel>
 BlurEventArgs	name	door	Property<string>
 RangeEventArgs	daySpan	door	Property<double>
@@ -225,7 +239,7 @@ SelectEventArgs	isInteracted	door	Property<bool>
 SelectEventArgs	name	door	Property<string>
 SelectEventArgs	startDate	skip	the probe saw date
 SelectEventArgs	text	door	Property<string>
-SelectEventArgs	value	skip	the probe saw null
+SelectEventArgs	value	skip	the probe saw array
 BlurEventArgsModel	allowEdit	door	Property<bool>
 BlurEventArgsModel	calendarMode	door	Property<string>
 BlurEventArgsModel	cssClass	door	Property<string>
@@ -350,7 +364,7 @@ OpenEventArgsModel	depth	door	Property<string>
 OpenEventArgsModel	enablePersistence	door	Property<bool>
 OpenEventArgsModel	enableRtl	door	Property<bool>
 OpenEventArgsModel	enabled	door	Property<bool>
-OpenEventArgsModel	endDate	skip	the probe saw null
+OpenEventArgsModel	endDate	skip	the probe saw date
 OpenEventArgsModel	firstDayOfWeek	door	Property<double>
 OpenEventArgsModel	floatLabelType	door	Property<string>
 OpenEventArgsModel	format	door	Property<string>
@@ -371,9 +385,9 @@ OpenEventArgsModel	separator	door	Property<string>
 OpenEventArgsModel	showClearButton	door	Property<bool>
 OpenEventArgsModel	showTodayButton	door	Property<bool>
 OpenEventArgsModel	start	door	Property<string>
-OpenEventArgsModel	startDate	skip	the probe saw null
+OpenEventArgsModel	startDate	skip	the probe saw date
 OpenEventArgsModel	strictMode	door	Property<bool>
-OpenEventArgsModel	value	skip	the probe saw null
+OpenEventArgsModel	value	skip	the probe saw array
 OpenEventArgsModel	weekNumber	door	Property<bool>
 OpenEventArgsModel	width	door	Property<string>
 OpenEventArgsModel	zIndex	door	Property<int>

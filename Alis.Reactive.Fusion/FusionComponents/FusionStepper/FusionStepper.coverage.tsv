@@ -49,6 +49,21 @@ FusionStepper	tooltipTemplate	door	WriteOnly<string>
 TooltipTemplateArgs	propName	door	Argument
 TooltipTemplateArgs	data	door	Argument
 FusionStepper	tooltipTemplate	door	Callback<TooltipTemplateArgs, string>
+FusionStepper	attachUnloadEvent	skip	@private
+FusionStepper	createElement	skip	@private
+FusionStepper	detachUnloadEvent	skip	@private
+FusionStepper	getInjectedModules	skip	@private
+FusionStepper	getLocalData	skip	@private
+FusionStepper	getModuleName	skip	@private
+FusionStepper	handleUnload	skip	@private
+FusionStepper	isStringTemplate	skip	@private
+FusionStepper	notify	skip	@private
+FusionStepper	off	skip	@private
+FusionStepper	on	skip	@private
+FusionStepper	onPropertyChanged	skip	@private
+FusionStepper	setProperties	skip	@private
+FusionStepper	trigger	skip	@private
+FusionStepper	triggerStateChange	skip	@private
 StepperAnimationSettingsModel	delay	door	Property<double>
 StepperAnimationSettingsModel	duration	door	Property<double>
 StepperAnimationSettingsModel	enable	door	Property<bool>

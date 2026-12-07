@@ -38,7 +38,7 @@ public sealed class FusionDialog : FusionComponent
     /// <summary>Specifies the value that can be displayed in dialog's content area.</summary>
     public WriteOnly<string> Content => WriteOnly<string>();
 
-    /// <summary>Specifies the value that can be displayed in dialog's content area.</summary>
+    /// <summary>Specifies the value that can be displayed in dialog's content area. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ContentArgs, string> ContentCallback => Callback<ContentArgs, string>(name: "content");
 
     /// <summary>Specifies the CSS class name that can be appended with root element of the dialog.</summary>
@@ -80,7 +80,7 @@ public sealed class FusionDialog : FusionComponent
     /// <summary>Specifies the template value that can be displayed with dialog's footer area.</summary>
     public WriteOnly<string> FooterTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template value that can be displayed with dialog's footer area.</summary>
+    /// <summary>Specifies the template value that can be displayed with dialog's footer area. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FooterTemplateArgs, string> FooterTemplateCallback => Callback<FooterTemplateArgs, string>(name: "footerTemplate");
 
     /// <summary>Returns the current width and height of the Dialog.</summary>
@@ -92,7 +92,7 @@ public sealed class FusionDialog : FusionComponent
     /// <summary>Specifies the value that can be displayed in the dialog's title area that can be configured with plain text or HTML elements.</summary>
     public WriteOnly<string> Header => WriteOnly<string>();
 
-    /// <summary>Specifies the value that can be displayed in the dialog's title area that can be configured with plain text or HTML elements.</summary>
+    /// <summary>Specifies the value that can be displayed in the dialog's title area that can be configured with plain text or HTML elements. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<HeaderArgs, string> HeaderCallback => Callback<HeaderArgs, string>(name: "header");
 
     /// <summary>Specifies the height of the dialog component.</summary>
@@ -721,9 +721,6 @@ public sealed class FusionDialog : FusionComponent
         /// <summary>Defines the text content of the Button element.</summary>
         public Property<string> Content => Property<string>(optional: true);
 
-        /// <summary>Triggers once the component rendering is completed.</summary>
-        public Event<EventObject> Created => Event<EventObject>();
-
         /// <summary>Defines class/multiple classes separated by a space in the Button element.</summary>
         public Property<string> CssClass => Property<string>(optional: true);
 
@@ -750,9 +747,6 @@ public sealed class FusionDialog : FusionComponent
 
         /// <summary>Makes the Button toggle, when set to true.</summary>
         public Property<bool> IsToggle => Property<bool>(optional: true);
-
-        /// <summary>Overrides the global culture and localization value for this component.</summary>
-        public Property<string> Locale => Property<string>(optional: true);
     }
 
     /// <summary>The EventTarget interface is implemented by objects that can receive events and may have listeners for them.</summary>

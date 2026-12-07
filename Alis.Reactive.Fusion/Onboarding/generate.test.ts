@@ -8,13 +8,15 @@ import { describe, exportedNames, licenseNotice } from "./describe.ts";
 import { summary } from "./docs.ts";
 import { TWIN } from "./ej2.ts";
 import { coverage, declaration } from "./emit.ts";
-import type { GenerateConfig } from "./facts.ts";
+import { scriptEnding, sliceOf, type GenerateConfig } from "./facts.ts";
 import { generate } from "./generate.ts";
 import type { SliceModel } from "./ir.ts";
 import { camel, enumMember } from "./names.ts";
+import { unpinnedOutcomes } from "./onboard.ts";
+import { performed } from "./probe.ts";
 import { skipTexts } from "./reasons.ts";
 import { filesProblems, readRecord, recordRows, unraisedProblems, type Call, type RecordInput } from "./record.ts";
-import { repository, work } from "./repository.ts";
+import { components, repository, work } from "./repository.ts";
 import { SETTLE, settled } from "./settle.ts";
 import { integer } from "./shapes.ts";
 import { parseTable } from "./table.ts";
@@ -124,13 +126,33 @@ const unfound = (text: string, parts: readonly string[]): readonly string[] => {
   });
 };
 
-invariant("A member EJ2 marks @hidden or @deprecated, or a member of PLUMBING, gets no door and a coverage line that names why.", () => {
+invariant("A member EJ2 marks @hidden, @private or @deprecated, or a member of PLUMBING, gets no door and a coverage line that names why, a mark on a class hiding its base's member of that name.", () => {
   const result = gauge((t) => {
     t.holds(t.member("api:Gauge", "appendTo", "method"), "read", "other", "", "void");
     t.holds(t.member("api:Gauge", "secret", "property", { hidden: true }), "read", "other", "", "string");
     t.holds(t.member("api:Gauge", "old", "property", { deprecated: true }), "read", "other", "", "string");
   });
   assert.deepEqual([skipped(result, "appendTo"), skipped(result, "secret"), skipped(result, "old")], ["EJ2 base plumbing", "@hidden", "@deprecated"]);
+  const table = extracted(
+    [
+      "export declare class Base {",
+      "  refresh(): void;",
+      "  render(): void;",
+      "}",
+      "",
+      "export declare class Gauge extends Base {",
+      "  /** @private */",
+      "  render(): void;",
+      "  /** @private */",
+      "  pending: string;",
+      "  label: string;",
+      "}",
+    ],
+    {},
+  );
+  const marked = generate(parseTable(table), { slice: "FusionGauge", root: { module: "api", name: "Gauge" }, summary: "A gauge.", generic: null });
+  assert.deepEqual(lines(marked), ["public Property<string> Label => Property<string>();", "public void Refresh() => Method();"]);
+  assert.deepEqual([skipped(marked, "pending"), skipped(marked, "render")], ["@private", "@private"]);
 });
 
 invariant("A member the probe saw keeps its door where EJ2 declares it public on its declared owner, on a class of its object's recorded chain or on an object type the last property of a chain's recorded path declares, each property of the path public and not @hidden on a type the step before it names, or where its object was recorded plain and is typed as no EJ2 class; it gets none where that declaration is @hidden or none stands.", () => {
@@ -589,13 +611,27 @@ invariant("An argument's DOM event branches are one mirror of Event, as a member
   ]);
 });
 
-invariant("A union of scalars with a string is written once per branch.", () => {
+invariant("A union of scalars with a string is written once per branch, a date's named Date, and a branch with no form of its own gets a coverage line that names it.", () => {
   const result = gauge((t) => {
+    t.row("type", "lib:Date", "lib.es5", "Date", "interface", "Date");
     const id = t.member("api:Gauge", "width");
     t.holds(id, "read", "other", "", "string", 0);
     t.holds(id, "read", "other", "", "number", 1);
+    t.holds(id, "read", "object", "lib:Date", "", 2);
+    t.type("api:Size", "Size", "enum");
+    t.row("enum-member", "api:Size", "Small", "\"S\"");
+    t.row("enum-member", "api:Size", "Large", "\"L\"");
+    const size = t.member("api:Gauge", "size");
+    t.holds(size, "read", "other", "", "string", 0);
+    t.holds(size, "read", "object", "api:Size", "", 1);
   });
-  assert.deepEqual(lines(result), ["public WriteOnly<string> Width => WriteOnly<string>();", "public WriteOnly<double> WidthNumber => WriteOnly<double>(name: \"width\");"]);
+  assert.deepEqual(lines(result), [
+    "public WriteOnly<string> Size => WriteOnly<string>();",
+    "public WriteOnly<string> Width => WriteOnly<string>();",
+    "public WriteOnly<double> WidthNumber => WriteOnly<double>(name: \"width\");",
+    "public WriteOnly<DateTime> WidthDate => WriteOnly<DateTime>(name: \"width\");",
+  ]);
+  assert.equal(skipped(result, "size"), "its branch value FusionGaugeSize has no door");
 });
 
 invariant("Untyped data is the caller's rows under a ROWS name as a property and an argument, and as any return.", () => {
@@ -787,7 +823,7 @@ invariant("An event's payload is its named type, else what the probe saw, else n
   assert.equal(skipped(result, "idle"), "its payload has no type and the probe saw none");
 });
 
-invariant("A template is text, and a callback once the probe saw it called.", () => {
+invariant("A template is text, and a callback once the probe saw it called, whose summary says EJ2 renders its answer as HTML.", () => {
   const build = (t: Table): void => {
     t.row("type", "lib:Function", "lib.es5", "Function", "interface", "Function");
     const id = t.member("api:Gauge", "itemTemplate");
@@ -795,12 +831,17 @@ invariant("A template is text, and a callback once the probe saw it called.", ()
     t.holds(id, "read", "object", "lib:Function", "", 1);
   };
   assert.deepEqual(lines(gauge(build)), ["public WriteOnly<string> ItemTemplate => WriteOnly<string>();"]);
-  assert.deepEqual(lines(gauge(build, "probe\t1\t33.1.47\nargument\titemTemplate\t0\trow\tfalse\nargument\titemTemplate\t2\tstring\tfalse")), [
+  const called = gauge(build, "probe\t1\t33.1.47\nargument\titemTemplate\t0\trow\tfalse\nargument\titemTemplate\t2\tstring\tfalse");
+  assert.deepEqual(lines(called), [
     "public WriteOnly<string> ItemTemplate => WriteOnly<string>();",
     "public Callback<ItemTemplateArgs, string> ItemTemplateCallback => Callback<ItemTemplateArgs, string>(name: \"itemTemplate\");",
     "public ReadOnly<TRow> Data<TRow>() => Argument<TRow>(0);",
     "public ReadOnly<string> PropName => Argument<string>(2);",
   ]);
+  assert.deepEqual(
+    called.root.doors.map((door) => door.doc),
+    ["Mirrors EJ2's itemTemplate.", "Mirrors EJ2's itemTemplate. EJ2 renders the callback's answer as HTML, not as text."],
+  );
 });
 
 invariant("A null write the types refuse needs the slice to name it and the probe to see it kept.", () => {
@@ -1622,6 +1663,29 @@ invariant("An event door never takes optional.", () => {
   assert.equal(lines(result)[0], "public Event<ChangeArgs> Change => Event<ChangeArgs>();");
 });
 
+invariant("An event gets a door on the component alone, and an event of a nested object a coverage line that names why.", () => {
+  const result = gauge((t) => {
+    t.type("api:ChangeArgs", "ChangeArgs");
+    t.holds(t.member("api:ChangeArgs", "value"), "read", "other", "", "number");
+    t.type("api:Settings", "Settings");
+    t.holds(t.member("api:Gauge", "settings"), "read", "object", "api:Settings");
+    for (const owner of ["api:Gauge", "api:Settings"]) {
+      const id = t.member(owner, "change", "property", { callable: true });
+      t.holds(id, "read", "function", "api:Fn");
+      const signature = t.signature(id);
+      t.holds(signature, "returns", "other", "", "void");
+      t.holds(t.parameter(signature, "args", 0), "value", "object", "api:ChangeArgs");
+    }
+  });
+  assert.deepEqual(lines(result), ["public Event<ChangeArgs> Change => Event<ChangeArgs>();", "public SettingsObject Settings => LiveObject<SettingsObject>();", "public Property<double> Value => Property<double>();"]);
+  assert.deepEqual(
+    coverage(result)
+      .split("\n")
+      .filter((row) => row.split("\t")[1] === "change"),
+    ["FusionGauge\tchange\tdoor\tEvent<ChangeArgs>", "SettingsObject\tchange\tskip\tan event of a nested object: only the component's own events are listened to"],
+  );
+});
+
 invariant("A Function is a template only beside a string or under a Template name.", () => {
   const result = gauge((t) => {
     t.row("type", "lib:Function", "lib.es5", "Function", "interface", "Function");
@@ -1753,6 +1817,26 @@ invariant("A record opens with the EJ2 version the probe page loaded, and one wh
   assert.deepEqual([...readRecord(rows.join("\n"), "33.1.47").answersNull], ["api|Gauge|getText"]);
   assert.throws(() => readRecord("probe\t1\t33.1.46\nanswers-null\tapi\tGauge\tgetText", "33.1.47"), { message: "its record was probed under EJ2 33.1.46 and EJ2 is pinned at 33.1.47; run its slice script to probe it" });
   assert.throws(() => readRecord("probe\t1\nanswers-null\tapi\tGauge\tgetText", "33.1.47"), { message: "a probe file opens with the line probe\\t1\\t followed by the EJ2 version it was probed under" });
+});
+
+invariant("A run refuses each of its slices while the EJ2 installed is not the pinned one, naming both.", () => {
+  const rating = { root: { module: "@syncfusion/ej2-inputs", name: "Rating", global: "ej.inputs.Rating" }, summary: "A rating.", generic: null, html: "", options: {}, gestures: {} };
+  const loaded = [
+    sliceOf(path.join(components, "FusionRating", "FusionRating" + scriptEnding), rating),
+    sliceOf(path.join(import.meta.dirname, "fixtures", "FusionMisnamed", "FusionMisnamed" + scriptEnding), rating),
+  ];
+  assert.deepEqual(unpinnedOutcomes(loaded, "33.1.46", "33.1.47"), [
+    { kind: "refused", slice: "FusionRating", reason: "EJ2 33.1.46 is installed and EJ2 is pinned at 33.1.47; run npm ci to install the pinned one" },
+    { kind: "refused", slice: "FusionMisnamed", reason: "its script states the root Rating, so its name is FusionRating" },
+  ]);
+  assert.equal(unpinnedOutcomes(loaded, "33.1.47", "33.1.47"), null);
+});
+
+invariant("A gesture that throws ends the page that probes one event or template alone, and fails the probe anywhere else, naming the slice and the gesture.", async () => {
+  const thrown = (): Promise<unknown> => Promise.reject(new Error("locator.click: Timeout 5000ms exceeded."));
+  assert.equal(await performed("FusionGauge", "cleared", thrown, true), false);
+  await assert.rejects(performed("FusionGauge", "cleared", thrown, false), { message: "the gesture cleared of FusionGauge threw: locator.click: Timeout 5000ms exceeded." });
+  assert.equal(await performed("FusionGauge", "cleared", () => Promise.resolve(), false), true);
 });
 
 invariant("A call the page raises from a timer after a gesture is recorded: a gesture ends once the calls the probe saw have not grown for 1000 ms, read every 50 ms, and a page whose calls still grow 10000 ms after it is refused by their names.", async () => {

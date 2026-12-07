@@ -8,7 +8,10 @@ export default slice(import.meta, {
   html: "<input id=\"subject\" />",
   options: { value: 2, showLabel: true, showTooltip: true },
   gestures: {
-    valueChanged: (page) => page.locator(".e-rating-item-container").nth(3).click(),
+    valueChanged: async (page, probe) => {
+      await page.locator(".e-rating-item-container").nth(3).click();
+      await probe.call("reset");
+    },
     onItemHover: (page) => page.locator(".e-rating-item-container").nth(1).hover(),
   },
 });

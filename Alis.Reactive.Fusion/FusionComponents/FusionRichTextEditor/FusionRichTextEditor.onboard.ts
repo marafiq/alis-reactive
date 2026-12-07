@@ -26,9 +26,11 @@ const link: Gesture = async (page, probe) => {
   await page.getByRole("button", { name: "Cancel" }).click();
 };
 
-const quick: Gesture = async (page, probe) => {
-  await page.getByAltText("Chart").click();
-  await leave(page, probe);
+const quick: OwnPage = {
+  act: async (page, probe) => {
+    await page.getByAltText("Chart").click();
+    await leave(page, probe);
+  },
 };
 
 const uploadImage = (saveUrl: string): OwnPage => ({
@@ -122,10 +124,12 @@ export default slice(import.meta, {
     beforeQuickToolbarOpen: quick,
     quickToolbarOpen: quick,
     quickToolbarClose: quick,
-    beforeImageDrop: (page) => page.getByAltText("Chart").dragTo(word(page)),
-    afterImageDelete: async (page) => {
-      await page.getByAltText("Chart").click();
-      await page.locator(".e-rte-quick-popup.e-popup-open").getByTitle("Remove", { exact: true }).click();
+    beforeImageDrop: { act: (page) => page.getByAltText("Chart").dragTo(word(page)) },
+    afterImageDelete: {
+      act: async (page) => {
+        await page.getByAltText("Chart").click();
+        await page.locator(".e-rte-quick-popup.e-popup-open").getByTitle("Remove", { exact: true }).click();
+      },
     },
     destroyed: (_page, probe) => probe.call("destroy"),
     imageSelected: uploadImage("http://probe.test/"),

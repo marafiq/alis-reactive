@@ -59,7 +59,7 @@ public sealed class FusionCarousel : FusionComponent
     /// <summary>Accepts the template for indicator buttons.</summary>
     public WriteOnly<string> IndicatorsTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template for indicator buttons.</summary>
+    /// <summary>Accepts the template for indicator buttons. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<IndicatorsTemplateArgs, string> IndicatorsTemplateCallback => Callback<IndicatorsTemplateArgs, string>(name: "indicatorsTemplate");
 
     /// <summary>Specifies the type of indicators.</summary>
@@ -74,7 +74,7 @@ public sealed class FusionCarousel : FusionComponent
     /// <summary>Specifies the template option for carousel items.</summary>
     public WriteOnly<string> ItemTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template option for carousel items.</summary>
+    /// <summary>Specifies the template option for carousel items. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ItemTemplateArgs, string> ItemTemplateCallback => Callback<ItemTemplateArgs, string>(name: "itemTemplate");
 
     /// <summary>Allows defining the collection of carousel item to be displayed on the Carousel.</summary>
@@ -92,7 +92,7 @@ public sealed class FusionCarousel : FusionComponent
     /// <summary>Accepts the template for next navigation button.</summary>
     public WriteOnly<string> NextButtonTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template for next navigation button.</summary>
+    /// <summary>Accepts the template for next navigation button. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<NextButtonTemplateArgs, string> NextButtonTemplateCallback => Callback<NextButtonTemplateArgs, string>(name: "nextButtonTemplate");
 
     /// <summary>Mirrors EJ2's onPropertyChanged.</summary>
@@ -113,7 +113,7 @@ public sealed class FusionCarousel : FusionComponent
     /// <summary>Accepts the template for play/pause button.</summary>
     public WriteOnly<string> PlayButtonTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template for play/pause button.</summary>
+    /// <summary>Accepts the template for play/pause button. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<PlayButtonTemplateArgs, string> PlayButtonTemplateCallback => Callback<PlayButtonTemplateArgs, string>(name: "playButtonTemplate");
 
     /// <summary>Method to transit from the current slide to the previous slide.</summary>
@@ -122,7 +122,7 @@ public sealed class FusionCarousel : FusionComponent
     /// <summary>Accepts the template for previous navigation button.</summary>
     public WriteOnly<string> PreviousButtonTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template for previous navigation button.</summary>
+    /// <summary>Accepts the template for previous navigation button. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<PreviousButtonTemplateArgs, string> PreviousButtonTemplateCallback => Callback<PreviousButtonTemplateArgs, string>(name: "previousButtonTemplate");
 
     /// <summary>Applies all the pending property changes and render the component again.</summary>
@@ -322,7 +322,7 @@ public sealed class FusionCarousel : FusionComponent
         /// <summary>Accepts the template for indicator buttons.</summary>
         public WriteOnly<string> IndicatorsTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>Accepts the template for indicator buttons.</summary>
+        /// <summary>Accepts the template for indicator buttons. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<IndicatorsTemplateArgs, string> IndicatorsTemplateCallback => Callback<IndicatorsTemplateArgs, string>(name: "indicatorsTemplate", optional: true);
 
         /// <summary>Specifies the type of indicators.</summary>
@@ -334,7 +334,7 @@ public sealed class FusionCarousel : FusionComponent
         /// <summary>Specifies the template option for carousel items.</summary>
         public WriteOnly<string> ItemTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>Specifies the template option for carousel items.</summary>
+        /// <summary>Specifies the template option for carousel items. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<ItemTemplateArgs, string> ItemTemplateCallback => Callback<ItemTemplateArgs, string>(name: "itemTemplate", optional: true);
 
         /// <summary>Allows defining the collection of carousel item to be displayed on the Carousel.</summary>
@@ -349,7 +349,7 @@ public sealed class FusionCarousel : FusionComponent
         /// <summary>Accepts the template for next navigation button.</summary>
         public WriteOnly<string> NextButtonTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>Accepts the template for next navigation button.</summary>
+        /// <summary>Accepts the template for next navigation button. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<NextButtonTemplateArgs, string> NextButtonTemplateCallback => Callback<NextButtonTemplateArgs, string>(name: "nextButtonTemplate", optional: true);
 
         /// <summary>Enables active slide with partial previous/next slides.</summary>
@@ -361,13 +361,13 @@ public sealed class FusionCarousel : FusionComponent
         /// <summary>Accepts the template for play/pause button.</summary>
         public WriteOnly<string> PlayButtonTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>Accepts the template for play/pause button.</summary>
+        /// <summary>Accepts the template for play/pause button. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<PlayButtonTemplateArgs, string> PlayButtonTemplateCallback => Callback<PlayButtonTemplateArgs, string>(name: "playButtonTemplate", optional: true);
 
         /// <summary>Accepts the template for previous navigation button.</summary>
         public WriteOnly<string> PreviousButtonTemplate => WriteOnly<string>(optional: true);
 
-        /// <summary>Accepts the template for previous navigation button.</summary>
+        /// <summary>Accepts the template for previous navigation button. EJ2 renders the callback's answer as HTML, not as text.</summary>
         public Callback<PreviousButtonTemplateArgs, string> PreviousButtonTemplateCallback => Callback<PreviousButtonTemplateArgs, string>(name: "previousButtonTemplate", optional: true);
 
         /// <summary>Specifies index of the current carousel item.</summary>
@@ -378,12 +378,6 @@ public sealed class FusionCarousel : FusionComponent
 
         /// <summary>Defines whether to show play button or not.</summary>
         public Property<bool> ShowPlayButton => Property<bool>(optional: true);
-
-        /// <summary>The event will be fired after the slide changed.</summary>
-        public Event<SlideChangedEventArgs> SlideChanged => Event<SlideChangedEventArgs>();
-
-        /// <summary>The event will be fired before the slide change.</summary>
-        public Event<SlideChangingEventArgs> SlideChanging => Event<SlideChangingEventArgs>();
 
         /// <summary>Specifies whether the slide transition should occur while performing swiping via touch/mouse.</summary>
         public Property<FusionCarouselCarouselSwipeMode> SwipeMode => Property<FusionCarouselCarouselSwipeMode>(optional: true);

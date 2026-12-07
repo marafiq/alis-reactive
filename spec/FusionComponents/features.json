@@ -17221,6 +17221,14 @@
     },
     {
      "line": "proposed",
+     "text": "field.FusionMultiColumnComboBox over a member of float, double or decimal is refused where the view renders with InvalidOperationException naming the member and its cure, since EJ2 matches the box's value to a row by JavaScript's text of the row's value while the plan reads the box's text under the view's culture (D17.13), and no start text of a fraction is both under a culture whose decimal separator is a comma; the rows are keyed by a whole number or a text (M21.X43003).",
+     "doors": [
+      "M21.N31",
+      "M7.N2"
+     ]
+    },
+    {
+     "line": "proposed",
      "text": "The rendered FusionMultiColumnComboBox<TValue>'s Reactive(c => c.Change, pipeline) handles its change from the plan's start, its payload's value typed by the rows' value member; pipeline.Input(m => m.Bed).Component<FusionMultiColumnComboBox<string>>() reaches it in any block (N14.4).",
      "doors": [
       "M12.N3",
@@ -17314,6 +17322,11 @@
      "id": "M21.X1052",
      "rung": "behavior",
      "defect": "Both lines name a MultiColumnComboBox's text and value fields from members of the row (Alis.Reactive.Fusion/Components/FusionMultiColumnComboBox/FusionMultiColumnComboBoxHtmlExtensions.cs:27 at 623dd4a27; Alis.Reactive.Fusion/Components/FusionMultiColumnComboBox/FusionMultiColumnComboBox.cs:80 at 65fdf118d) and leave a column's field the string a view sets on EJ2's Column, so a view repeats each member's name by hand and a name that differs from the one the rows are written under shows an empty column. The rewrite's door names the field as the plan's writer names the member (M21.D1), resolved where the view's plan renders the component; a door that names the member's C# name, as EJ2's own writer does (M21.X3), finds no field for a member that carries [JsonPropertyName]."
+    },
+    {
+     "id": "M21.X43003",
+     "rung": "refusal",
+     "defect": "EJ2 33.1.47's MultiColumnComboBox matches its value to a row by JavaScript's text of the row's value, getValue(field, row).toString() === value (@syncfusion/ej2-multicolumn-combobox/src/multicolumn-combobox/multi-column-combo-box.js:862, :879, :924), while the plan reads the box's held text as a number under the view's culture (D17.13). The render helper starts the box at the member's JSON text (Alis.Reactive.Fusion/FusionComponents/FusionMultiColumnComboBox/FusionMultiColumnComboBoxHtml.cs:69 at 9e30a7bb4), so over a decimal WeeklyFee of 1250.75 under de-DE the box holds 1250.75, which the plan reads as 125075, and a start at the culture's text, 1250,75, matches no row. The helper refuses a member of float, double or decimal where the view renders: \"FusionMultiColumnComboBoxHtml.FusionMultiColumnComboBox binds 'WeeklyFee', a member of decimal, and the box matches a row by JavaScript's text of its value while the plan reads that text under the view's culture; key the rows by a whole number or a text.\""
     }
    ],
    "promises": [
@@ -17340,6 +17353,14 @@
      "opposite": "The second row shows its own label and code, 14B Cedar, 14B.",
      "defect": "The door names the Bed column's field DisplayLabel, the member's C# name, while the rows are written with label, so the Bed column shows no label.",
      "for": "M21.X1052"
+    },
+    {
+     "for": "M21.X43003",
+     "page": "A care band page whose FusionMultiColumnComboBox over the model's WeeklyFee, a decimal? holding 1250.75, offers the bands Residential, 950.50 a week, and Nursing, 1250.75 a week, keyed by their weekly fee, rendered by field.FusionMultiColumnComboBox<CareBandChoice, decimal?, CareBand, decimal>(bands, build => build.Fields((CareBand b) => b.Name, b => b.WeeklyFee)).",
+     "gesture": "Open the page.",
+     "outcome": "The page is refused where the view renders with InvalidOperationException: FusionMultiColumnComboBoxHtml.FusionMultiColumnComboBox binds 'WeeklyFee', a member of decimal, and the box matches a row by JavaScript's text of its value while the plan reads that text under the view's culture; key the rows by a whole number or a text.",
+     "opposite": "With the box over BandNumber, an int? holding 2, and the bands keyed by their numbers, 1 and 2, the page renders, and the care band box shows Nursing.",
+     "defect": "The box renders over the weekly fee, holding 1250.75, which the plan reads under de-DE as 125075."
     }
    ],
    "verdicts": [
@@ -25766,6 +25787,14 @@
     },
     {
      "line": "proposed",
+     "text": "A member of float, double or decimal starts the TextArea at the view culture's number text, the culture's decimal separator and no grouping, since the plan reads the area's text as a number under the view's culture (D3.11, D17.13), so an area left as it started sends the value the model holds (M21.X43002).",
+     "doors": [
+      "M21.N48",
+      "M7.N2"
+     ]
+    },
+    {
+     "line": "proposed",
      "text": "The rendered FusionTextArea's Reactive(a => a.Change, pipeline), and its Input, Focus and Blur the same way, handle its events from the plan's start; pipeline.Input(m => m.DischargeSummary).Component<FusionTextArea>() reaches it in any block (N14.4).",
      "doors": [
       "M12.N3",
@@ -25858,6 +25887,11 @@
      "id": "M21.X2010",
      "rung": "behavior",
      "defect": "Leaving the care note writable when staff lock it appends the correction too early. Leaving it read-only when staff revise it drops the correction."
+    },
+    {
+     "id": "M21.X43002",
+     "rung": "behavior",
+     "defect": "The render helper starts the TextArea at the JSON text of the member's value (Alis.Reactive.Fusion/FusionComponents/FusionTextArea/FusionTextAreaHtml.cs:26 and :39 at 9e30a7bb4), so a decimal DailyFluidTarget of 1750.5 rendered under de-DE shows 1750.5, which the plan reads under the view's culture as 17505, its point a group separator, and a save of the area as it started sends 17505 (D3.11, D17.13). The helper writes a float, double or decimal as the view culture's number text, the culture's decimal separator and no grouping: 1750,5 under de-DE and 1750.5 under en-US."
     }
    ],
    "promises": [
@@ -25876,6 +25910,14 @@
      "outcome": "The locked care note still reads Prefers tea at seven.",
      "opposite": "Choose Revise care note and append the correction. The care note reads Prefers tea at seven with milk.",
      "defect": "Leaving the care note writable when staff lock it appends the correction too early. Leaving it read-only when staff revise it drops the correction."
+    },
+    {
+     "for": "M21.X43002",
+     "page": "A resident figures page opened under de-DE whose daily fluid target FusionTextArea is rendered by field.FusionTextArea() for a model whose DailyFluidTarget, a decimal, is 1750.5, with a Save button that POSTs the area's value in a JSON body to an endpoint that answers the target it bound in invariant digits.",
+     "gesture": "Click Save.",
+     "outcome": "The daily fluid target area shows 1750,5, and the saved daily fluid target reads 1750.5.",
+     "opposite": "The same page opened under en-US shows 1750.5 in the area, and the saved daily fluid target reads 1750.5.",
+     "defect": "The area shows 1750.5 under de-DE, the plan reads it as 17505, and the saved daily fluid target reads 17505."
     }
    ],
    "verdicts": [
@@ -26212,6 +26254,14 @@
     },
     {
      "line": "proposed",
+     "text": "A member of float, double or decimal starts the TextBox at the view culture's number text, the culture's decimal separator and no grouping, since the plan reads the box's text as a number under the view's culture (D3.11, D17.13), so a box left as it started sends the value the model holds (M21.X43001).",
+     "doors": [
+      "M21.N49",
+      "M7.N2"
+     ]
+    },
+    {
+     "line": "proposed",
      "text": "The rendered FusionTextBox's Reactive(t => t.Change, pipeline), and its Input, Focus and Blur the same way, handle its events from the plan's start; pipeline.Input(m => m.PreferredName).Component<FusionTextBox>() reaches it in any block (N14.4).",
      "doors": [
       "M12.N3",
@@ -26446,6 +26496,11 @@
      "id": "M21.X1527",
      "rung": "behavior",
      "defect": "Capturing the other configured field, reading the wrong template-name argument, or installing a fixed label gives the wrong routing instructions."
+    },
+    {
+     "id": "M21.X43001",
+     "rung": "behavior",
+     "defect": "The render helper starts the TextBox at the JSON text of the member's value (Alis.Reactive.Fusion/FusionComponents/FusionTextBox/FusionTextBoxHtml.cs:26 and :39 at 9e30a7bb4), so a decimal WeeklyAllowance of 1250.75 rendered under de-DE shows 1250.75, which the plan reads under the view's culture as 125075, its point a group separator, and a save of the box as it started sends 125075 (D3.11, D17.13). The helper writes a float, double or decimal as the view culture's number text, the culture's decimal separator and no grouping: 1250,75 under de-DE and 1250.75 under en-US."
     }
    ],
    "promises": [
@@ -26680,6 +26735,14 @@
      "outcome": "The email field shows Email reception and Shared inbox, while the extension beside it shows Call reception and Transfer desk.",
      "opposite": "Changing the email field to telephone and rebuilding the card asks both templates again, replacing the email directions with Call reception and Transfer desk.",
      "defect": "Capturing the other configured field, reading the wrong template-name argument, or installing a fixed label gives the wrong routing instructions."
+    },
+    {
+     "for": "M21.X43001",
+     "page": "A resident figures page opened under de-DE whose weekly allowance FusionTextBox is rendered by field.FusionTextBox() for a model whose WeeklyAllowance, a decimal, is 1250.75, with a Save button that POSTs the box's value in a JSON body to an endpoint that answers the allowance it bound in invariant digits.",
+     "gesture": "Click Save.",
+     "outcome": "The weekly allowance box shows 1250,75, and the saved weekly allowance reads 1250.75.",
+     "opposite": "The same page opened under en-US shows 1250.75 in the box, and the saved weekly allowance reads 1250.75.",
+     "defect": "The box shows 1250.75 under de-DE, the plan reads it as 125075, and the saved weekly allowance reads 125075."
     }
    ],
    "verdicts": [

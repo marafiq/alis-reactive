@@ -1386,7 +1386,7 @@
         {
           "id": "refusalFusion",
           "kind": "fusion",
-          "role": "the Fusion components the refused Fusion pages render: FusionGrid with a template, FusionSmartPasteButton, FusionBulletChart with its Fields, and FusionKanban, FusionSchedule and FusionPivotView with a field their doors name"
+          "role": "the Fusion components the refused Fusion pages render: FusionGrid with a template, FusionSmartPasteButton, FusionBulletChart with its Fields, FusionKanban, FusionSchedule and FusionPivotView with a field their doors name, and FusionMultiColumnComboBox over the member its rows are keyed by"
         }
       ]
     },
@@ -7395,6 +7395,36 @@
     {
       "feature": "M24.F4",
       "for": "M24.X14",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "nativeInputs"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M24.F4",
+      "for": "M24.X19",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "nativeInputs"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M24.F4",
+      "for": "M24.X20",
       "index": 0,
       "screen": "admission",
       "hosts": [
@@ -13426,6 +13456,21 @@
       ]
     },
     {
+      "feature": "M21.F31",
+      "for": "M21.X43003",
+      "index": 0,
+      "screen": "fusion-refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalFusion"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M21.F26",
       "for": "M21.X1055",
       "index": 0,
@@ -16689,6 +16734,22 @@
       ]
     },
     {
+      "feature": "M21.F48",
+      "for": "M21.X43002",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "profile",
+        "contactsEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M21.F49",
       "for": "M21.X1030",
       "index": 0,
@@ -17120,6 +17181,22 @@
       ],
       "parts": [
         "profile"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F49",
+      "for": "M21.X43001",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "profile",
+        "contactsEndpoint"
       ],
       "harness": [
         "seed"

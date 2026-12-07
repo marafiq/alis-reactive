@@ -33,7 +33,6 @@ FusionProgressButton	isReact	skip	EJ2 base plumbing
 FusionProgressButton	isServerRendered	skip	EJ2 base plumbing
 FusionProgressButton	isToggle	door	Property<bool>
 FusionProgressButton	isVue	skip	EJ2 base plumbing
-FusionProgressButton	locale	door	Property<string>
 FusionProgressButton	portals	skip	EJ2 base plumbing
 FusionProgressButton	progress	door	Event<ProgressEventArgs>
 FusionProgressButton	progressComplete	door	1 overload
@@ -44,6 +43,24 @@ FusionProgressButton	serverDataBind	skip	EJ2 base plumbing
 FusionProgressButton	spinSettings	door	LiveObject<SpinSettingsModel>
 FusionProgressButton	start	door	2 overloads
 FusionProgressButton	stop	door	1 overload
+FusionProgressButton	attachUnloadEvent	skip	@private
+FusionProgressButton	createElement	skip	@private
+FusionProgressButton	detachUnloadEvent	skip	@private
+FusionProgressButton	getInjectedModules	skip	@private
+FusionProgressButton	getLocalData	skip	@private
+FusionProgressButton	getModuleName	skip	@private
+FusionProgressButton	getPersistData	skip	@private
+FusionProgressButton	handleUnload	skip	@private
+FusionProgressButton	isStringTemplate	skip	@private
+FusionProgressButton	locale	skip	@private
+FusionProgressButton	notify	skip	@private
+FusionProgressButton	off	skip	@private
+FusionProgressButton	on	skip	@private
+FusionProgressButton	onPropertyChanged	skip	@private
+FusionProgressButton	render	skip	@private
+FusionProgressButton	setProperties	skip	@private
+FusionProgressButton	trigger	skip	@private
+FusionProgressButton	triggerStateChange	skip	@private
 AnimationSettingsModel	duration	door	Property<double>
 AnimationSettingsModel	easing	door	Property<string>
 AnimationSettingsModel	effect	door	Property<FusionProgressButtonAnimationEffect>

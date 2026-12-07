@@ -18,7 +18,7 @@ public sealed class FusionNumericTextBox<TValue> : FusionComponent, IInputCompon
     /// <summary>Specifies the HTML template string for custom elements to append to the NumericTextBox input.</summary>
     public WriteOnly<string?> AppendTemplate => WriteOnly<string?>();
 
-    /// <summary>Specifies the HTML template string for custom elements to append to the NumericTextBox input.</summary>
+    /// <summary>Specifies the HTML template string for custom elements to append to the NumericTextBox input. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionNumericTextBox.AppendTemplateArgs, string> AppendTemplateCallback => Callback<FusionNumericTextBox.AppendTemplateArgs, string>(name: "appendTemplate");
 
     /// <summary>Triggers when the NumericTextBox got focus out.</summary>
@@ -114,7 +114,7 @@ public sealed class FusionNumericTextBox<TValue> : FusionComponent, IInputCompon
     /// <summary>Specifies the HTML template string for custom elements to prepend to the NumericTextBox input.</summary>
     public WriteOnly<string?> PrependTemplate => WriteOnly<string?>();
 
-    /// <summary>Specifies the HTML template string for custom elements to prepend to the NumericTextBox input.</summary>
+    /// <summary>Specifies the HTML template string for custom elements to prepend to the NumericTextBox input. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionNumericTextBox.PrependTemplateArgs, string> PrependTemplateCallback => Callback<FusionNumericTextBox.PrependTemplateArgs, string>(name: "prependTemplate");
 
     /// <summary>Sets a value that enables or disables the readonly state on the NumericTextBox.</summary>
@@ -184,9 +184,6 @@ public sealed class FusionNumericTextBox<TValue> : FusionComponent, IInputCompon
 
         /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<TValue> Value => Property<TValue>(optional: true);
-
-        /// <summary>Gets isInteraction, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsInteraction => Property<bool>();
     }
 
     /// <summary>What EJ2 passes or holds as NumericFocusEventArgs.</summary>

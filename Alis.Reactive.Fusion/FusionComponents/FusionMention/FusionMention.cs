@@ -117,7 +117,7 @@ public sealed class FusionMention<TValue> : FusionComponent
     /// <summary>Specifies the template for the selected value from the suggestion list.</summary>
     public WriteOnly<string> DisplayTemplate => WriteOnly<string>();
 
-    /// <summary>Specifies the template for the selected value from the suggestion list.</summary>
+    /// <summary>Specifies the template for the selected value from the suggestion list. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionMention.DisplayTemplateArgs, string> DisplayTemplateCallback => Callback<FusionMention.DisplayTemplateArgs, string>(name: "displayTemplate");
 
     /// <summary>Mirrors EJ2's element.</summary>
@@ -156,7 +156,7 @@ public sealed class FusionMention<TValue> : FusionComponent
     /// <summary>Accepts the template design and assigns it to the group headers present in the popup list.</summary>
     public WriteOnly<string> GroupTemplate => WriteOnly<string>();
 
-    /// <summary>Accepts the template design and assigns it to the group headers present in the popup list.</summary>
+    /// <summary>Accepts the template design and assigns it to the group headers present in the popup list. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<FusionMention.GroupTemplateArgs, string> GroupTemplateCallback => Callback<FusionMention.GroupTemplateArgs, string>(name: "groupTemplate");
 
     /// <summary>Hides the popup if it is in an open state.</summary>
@@ -1065,26 +1065,14 @@ public static class FusionMention
     [Mirrors("@syncfusion/ej2-base", "AnimationModel")]
     public sealed class AnimationModel : JsObject
     {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
         /// <summary>Specify the delay to start animation.</summary>
         public Property<double> Delay => Property<double>(optional: true);
 
         /// <summary>Specify the duration to animate.</summary>
         public Property<double> Duration => Property<double>(optional: true);
 
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
         /// <summary>Specify the type of animation.</summary>
         public Property<FusionMentionEffect> Name => Property<FusionMentionEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
 
         /// <summary>Specify the animation timing function.</summary>
         public Property<string> TimingFunction => Property<string>(optional: true);
@@ -1631,44 +1619,6 @@ public static class FusionMention
 
         /// <summary>Validate the record based on the predicates.</summary>
         public MethodResult<bool> Validate<TRow>(Arg<TRow> record) => Method<bool>([record]);
-    }
-
-    /// <summary>Animation event argument for progress event handler.</summary>
-    [Mirrors("@syncfusion/ej2-base", "AnimationOptions")]
-    public sealed class AnimationOptions : JsObject
-    {
-        /// <summary>Triggers when the animation is started.</summary>
-        public Event<AnimationOptions> Begin => Event<AnimationOptions>();
-
-        /// <summary>Specify the delay to start animation.</summary>
-        public Property<double> Delay => Property<double>(optional: true);
-
-        /// <summary>Specify the duration to animate.</summary>
-        public Property<double> Duration => Property<double>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
-
-        /// <summary>Triggers when animation is completed.</summary>
-        public Event<AnimationOptions> End => Event<AnimationOptions>();
-
-        /// <summary>Triggers when animation is failed due to any scripts.</summary>
-        public Event<AnimationOptions> Fail => Event<AnimationOptions>();
-
-        /// <summary>Specify the type of animation.</summary>
-        public Property<FusionMentionEffect> Name => Property<FusionMentionEffect>(optional: true);
-
-        /// <summary>Triggers when animation is in-progress.</summary>
-        public Event<AnimationOptions> Progress => Event<AnimationOptions>();
-
-        /// <summary>Get current time-stamp in progress EventHandler.</summary>
-        public Property<double> TimeStamp => Property<double>(optional: true);
-
-        /// <summary>Specify the animation timing function.</summary>
-        public Property<string> TimingFunction => Property<string>(optional: true);
-
-        /// <summary>Get current animation element in progress EventHandler.</summary>
-        public ReadOnly<HTMLElement?> ElementSource => ReadOnly<HTMLElement?>(name: "element", optional: true);
     }
 
     /// <summary>Provides information about a CollisionAxis.</summary>

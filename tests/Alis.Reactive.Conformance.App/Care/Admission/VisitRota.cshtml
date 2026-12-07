@@ -1,0 +1,19 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@model VisitRota
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Visiting rota";
+    var plan = Html.ReactivePlan<VisitRota>();
+}
+<h1>Visiting rota</h1>
+<fieldset>
+    <legend>Family visits</legend>
+    @(Html.InputField(plan, m => m.FamilyVisits, options => options.Label("Family visit days")).NativeCheckList(list => list.Option("Mon").Option("Tue").Option("Wed")))
+</fieldset>
+<fieldset>
+    <legend>Chaplain visits</legend>
+    @(Html.InputField(plan, m => m.ChaplainVisits, options => options.Label("Chaplain visit days")).NativeCheckList(list => list.Option("0", "Mon").Option("1", "Tue").Option("2", "Wed")))
+</fieldset>
+@Html.RenderPlan(plan)

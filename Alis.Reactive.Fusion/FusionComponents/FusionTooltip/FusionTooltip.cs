@@ -50,7 +50,7 @@ public sealed class FusionTooltip : FusionComponent
     /// <summary>It is used to display the content of Tooltip which can be both string and HTML Elements.</summary>
     public WriteOnly<string> Content => WriteOnly<string>();
 
-    /// <summary>It is used to display the content of Tooltip which can be both string and HTML Elements.</summary>
+    /// <summary>It is used to display the content of Tooltip which can be both string and HTML Elements. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ContentArgs, string> ContentCallback => Callback<ContentArgs, string>(name: "content");
 
     /// <summary>It is used to customize the Tooltip which accepts custom CSS class names that defines specific user-defined styles and themes to be applied on the Tooltip element.</summary>

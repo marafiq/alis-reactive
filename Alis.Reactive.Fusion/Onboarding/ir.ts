@@ -104,7 +104,7 @@ interface UnionSkip extends Skipped {
 }
 
 interface HoldsSkip extends Skipped {
-  readonly reason: "holds";
+  readonly reason: "holds" | "unwrittenBranch";
   readonly branch: Branch;
 }
 
