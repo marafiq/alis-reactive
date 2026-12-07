@@ -1,26 +1,26 @@
 # Handoff
 
-Written at `date`: Mon Dec  7 03:38:56 EST 2026
+Written at `date`: Mon Dec  7 09:26:36 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 58, each in the notes block below
-unit: returned (7): EChecksScripts, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
+unit: returned (8): EChecksScripts, FusionEditorsDataAndRequests, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: unbriefed (24): SlicesViews, SlicesInputs, Phase4Prune, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
-unit: ready (5): NumbersWrittenAsText, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
+unit: ready (6): NumbersWrittenAsText, TemplatesReadAsWritten, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
 unit: briefed (1): EChecksScripts
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-unit: landed: 193
-lane: pushed at b52e2a50f on feature/rewrite: equal to the remote
+unit: landed: 197
+lane: pushed at 69fb418e4 on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at b52e2a50f
+ci: unread at 69fb418e4
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
-machine: review due : 11 units have landed since .claude/rules/process.md last changed
+machine: review due : 12 units have landed since .claude/rules/process.md last changed
   leaves by: a unit that changes this file, the lead's without waiting for the owner, the framework's quality bar never lowered
   read first: the units sent back, the kinds of mistake that grew, the states no unit met
   exit line: "landed"
@@ -28,13 +28,13 @@ machine: review due : 11 units have landed since .claude/rules/process.md last c
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: b52e2a50f ProgressButton's end is raised on every onboarding run, and Kanban's columns onboard
-- Full check: spec check at b52e2a50f: 40 of 40 checks pass
-- .work/last-run.txt: 20261207-032150-4165 b52e2a50f
+- HEAD: 69fb418e4 Onboarding and render helpers close the Native and Fusion reviews' findings
+- Full check: spec check at 69fb418e4: 40 of 40 checks pass
+- .work/last-run.txt: 20261207-090521-17126 69fb418e4
 
 ## Landed since the commit before the last spec: STATE commit
-b52e2a50f ProgressButton's end is raised on every onboarding run, and Kanban's columns onboard
-7110c0c0b spec: STATE and handoff at cbd7ac48a
+69fb418e4 Onboarding and render helpers close the Native and Fusion reviews' findings
+9e30a7bb4 spec: STATE and handoff at b52e2a50f
 
 ## Open
 open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented

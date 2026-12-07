@@ -14,22 +14,22 @@
       "counts": {
         "cells": 117,
         "hosts": 27,
-        "placed": 1129,
+        "placed": 1134,
         "problems": 0,
         "rewrite": 0,
         "screens": 26
       },
-      "detail": "1129 feature tests and 117 cell tests on 26 screens under 27 hosts; no core test loads Syncfusion, a placed test reaches every D17.3 vendor kind on a conformance declaration, each Native or Fusion component a test's page names is held by a part it lists, and a test that fills a field or reads what the server sends lists the part that does it",
+      "detail": "1134 feature tests and 117 cell tests on 26 screens under 27 hosts; no core test loads Syncfusion, a placed test reaches every D17.3 vendor kind on a conformance declaration, each Native or Fusion component a test's page names is held by a part it lists, and a test that fills a field or reads what the server sends lists the part that does it",
       "pass": true
     },
     "bindings": {
       "counts": {
-        "constants": 1256,
+        "constants": 1261,
         "gates": 77,
         "marks": 135,
         "problems": 0
       },
-      "detail": "Gates.g.cs holds 77 gates and Promises.g.cs 1256 constants, 135 of a held gate marked on them, each as the spec writes it",
+      "detail": "Gates.g.cs holds 77 gates and Promises.g.cs 1261 constants, 135 of a held gate marked on them, each as the spec writes it",
       "pass": true
     },
     "carriers": {
@@ -1526,7 +1526,7 @@
     "defects": {
       "counts": {
         "core_defects_unplaced": 0,
-        "defects": 1259,
+        "defects": 1264,
         "doubled": 0,
         "features": 112,
         "mapped": 8909,
@@ -1776,8 +1776,8 @@
         "unaccepted": 0,
         "unrefused": 0
       },
-      "detail": "276 refused plants caught and 89 accepted plants kept green; 39 of 39 checks proven both ways; check.py and its plants unchanged since that run",
-      "digest": "d87cef56cefead0614571aa5a47950a275c73f2e9ce3d8e9bdb2b8f5d3f1437c",
+      "detail": "276 refused plants caught and 89 accepted plants kept green; 39 of 39 checks proven both ways",
+      "digest": "944c90c74945283e95340baf112309d3ae85a709ab50831f855444662281cbda",
       "pass": true
     },
     "probes": {
@@ -1798,7 +1798,7 @@
         "mapped": 8909,
         "matrix_promised": 117,
         "matrix_runs": 117,
-        "promises": 1129,
+        "promises": 1134,
         "rows": 8909,
         "unmapped": 0
       },
@@ -1826,10 +1826,10 @@
       "counts": {
         "features": 112,
         "problems": 0,
-        "tests": 1246,
+        "tests": 1251,
         "units": 27
       },
-      "detail": "27 units hold 112 features once; the browser tests land U1 0, U2 0, U3 1, U4 1, U5 1, U6 0, U7 0, U8 2, U9 4, U10 6, U11 17, U12 0, U13 98, U14 6, U15 33, U16 0, U17 1, U18 114, U19 21, U20 17, U21 93, U22 9, U23 313, U24 57, U25 43, U26 405, U27 4",
+      "detail": "27 units hold 112 features once; the browser tests land U1 0, U2 0, U3 1, U4 1, U5 1, U6 0, U7 0, U8 2, U9 4, U10 6, U11 17, U12 0, U13 98, U14 6, U15 33, U16 0, U17 1, U18 114, U19 21, U20 17, U21 93, U22 9, U23 315, U24 57, U25 43, U26 408, U27 4",
       "pass": true
     },
     "slice_tests": {
@@ -4944,7 +4944,7 @@
         "problems": 0,
         "units": 27
       },
-      "detail": "each of 27 units proves something, as browser tests (b), the nodes its core features write, which its module tests read (m), analyzer cases (a) or harness tests (h): U1 6a, U2 3h, U3 1b 53m 3h, U4 1b 18m 3a, U5 1b 21m 2a, U6 9m, U7 10m 1a, U8 2b 16m, U9 4b 17m 2a, U10 6b 16m 10a, U11 17b 22m 24a 2h, U12 15m 2a, U13 98b 17m 23a, U14 6b 15m 2a, U15 33b 12m 1a 1h, U16 13m 4a, U17 1b 21m 21a, U18 114b 17m 9a, U19 21b 15m, U20 17b 20m 3a, U21 93b 14m 1a 1h, U22 9b 4m, U23 313b, U24 57b 1a, U25 43b 1a, U26 405b 35a, U27 4b",
+      "detail": "each of 27 units proves something, as browser tests (b), the nodes its core features write, which its module tests read (m), analyzer cases (a) or harness tests (h): U1 6a, U2 3h, U3 1b 53m 3h, U4 1b 18m 3a, U5 1b 21m 2a, U6 9m, U7 10m 1a, U8 2b 16m, U9 4b 17m 2a, U10 6b 16m 10a, U11 17b 22m 24a 2h, U12 15m 2a, U13 98b 17m 23a, U14 6b 15m 2a, U15 33b 12m 1a 1h, U16 13m 4a, U17 1b 21m 21a, U18 114b 17m 9a, U19 21b 15m, U20 17b 20m 3a, U21 93b 14m 1a 1h, U22 9b 4m, U23 315b, U24 57b 1a, U25 43b 1a, U26 408b 35a, U27 4b",
       "pass": true
     },
     "verdicts": {
@@ -4962,7 +4962,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "b52e2a50f6020c3a9d1ecc40c306733e9e8f834d",
+  "read_at_head": "69fb418e4f41a6a59cf7c051818e4ea0316b8e7c",
   "step": {
     "failing": [],
     "name": "End of session",
