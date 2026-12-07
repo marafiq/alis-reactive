@@ -1,26 +1,26 @@
 # Handoff
 
-Written at `date`: Mon Dec  7 01:43:19 EST 2026
+Written at `date`: Mon Dec  7 03:38:56 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 58, each in the notes block below
-unit: ready (6): KanbanColumns, NumbersWrittenAsText, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 unit: returned (7): EChecksScripts, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
-unit: unbriefed (25): SlicesViews, ProgressButtonEnd, SlicesInputs, Phase4Prune, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
+unit: unbriefed (24): SlicesViews, SlicesInputs, Phase4Prune, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
+unit: ready (5): NumbersWrittenAsText, FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
 unit: briefed (1): EChecksScripts
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-unit: landed: 190
-lane: pushed at cbd7ac48a on feature/rewrite: equal to the remote
+unit: landed: 193
+lane: pushed at b52e2a50f on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at cbd7ac48a
+ci: unread at b52e2a50f
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
-machine: review due : 10 units have landed since .claude/rules/process.md last changed
+machine: review due : 11 units have landed since .claude/rules/process.md last changed
   leaves by: a unit that changes this file, the lead's without waiting for the owner, the framework's quality bar never lowered
   read first: the units sent back, the kinds of mistake that grew, the states no unit met
   exit line: "landed"
@@ -28,13 +28,13 @@ machine: review due : 10 units have landed since .claude/rules/process.md last c
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: cbd7ac48a Requests send what they declare, read once, and close the rerun reviews' findings
-- Full check: spec check at cbd7ac48a: 40 of 40 checks pass
-- .work/last-run.txt: 20261207-012036-98959 cbd7ac48a
+- HEAD: b52e2a50f ProgressButton's end is raised on every onboarding run, and Kanban's columns onboard
+- Full check: spec check at b52e2a50f: 40 of 40 checks pass
+- .work/last-run.txt: 20261207-032150-4165 b52e2a50f
 
 ## Landed since the commit before the last spec: STATE commit
-cbd7ac48a Requests send what they declare, read once, and close the rerun reviews' findings
-087c54754 spec: STATE and handoff at a8c7301be
+b52e2a50f ProgressButton's end is raised on every onboarding run, and Kanban's columns onboard
+7110c0c0b spec: STATE and handoff at cbd7ac48a
 
 ## Open
 open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
