@@ -1,26 +1,26 @@
 # Handoff
 
-Written at `date`: Mon Dec  7 10:06:07 EST 2026
+Written at `date`: Mon Dec  7 10:49:35 EST 2026
 
 ## State, as `scripts/state.py` reads it from git
 note: open: 58, each in the notes block below
-unit: returned (8): EChecksScripts, FusionEditorsDataAndRequests, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
+unit: returned (7): EChecksScripts, FusionComboBoxDataManager, FusionComboBoxEquipmentAvailability, FusionComboBoxLiveCatalogue, FusionComboBoxOnboardingReplay, FusionComboBoxServerSearch, FusionNumericDecrement
 unit: unbriefed (24): SlicesViews, SlicesInputs, Phase4Prune, NativeDateInput, FreshAppDocs, FusionApiOperations, IntegrationPrep, FusionFormBuilder, FusionGridApi, GridBulkActions, GridCellReview, FusionGridColumns, FusionGridContract, GridEditorApi, FusionGridExports, GridLargeCensus, GridQueryApi, FusionGridRemote, FusionGridSelection, GridWardTransfer, FusionQueryBuilder, OnboardInputs, TanStackCharts, TanStackTable
 unit: building (2): MoveInOwners, FusionSwitchLunaExperiment
 unit: briefed (1): EChecksScripts
 unit: ready (4): FusionDatePickerWave, FusionDropDownListWave, FusionNumericDecrementApi, FusionNumericTextBoxWave
 Each unit's worktree, reason and next command: `python3 scripts/state.py`.
-unit: landed: 200
-lane: pushed at 066e3eb5c on feature/rewrite: equal to the remote
+unit: landed: 202
+lane: pushed at 3995f599b on feature/rewrite: equal to the remote
   leaves by: the landing of a unit that is ready
   read first: the queue of `HANDOFF.md`
   exit line: "landed"
   goes to: lane: landed
-ci: unread at 066e3eb5c
+ci: unread at 3995f599b
   leaves by: `python3 scripts/ci.py`
   exit line: "ci at" the commit, with each job
   goes to: ci: running, ci: failed or ci: passed
-machine: review due : 13 units have landed since .claude/rules/process.md last changed
+machine: review due : 14 units have landed since .claude/rules/process.md last changed
   leaves by: a unit that changes this file, the lead's without waiting for the owner, the framework's quality bar never lowered
   read first: the units sent back, the kinds of mistake that grew, the states no unit met
   exit line: "landed"
@@ -28,13 +28,13 @@ machine: review due : 13 units have landed since .claude/rules/process.md last c
 
 ## Where it stands
 - Branch: feature/rewrite
-- HEAD: 066e3eb5c Templates read members as written, and numbers the app writes as text compare as numbers
-- Full check: spec check at 066e3eb5c: 40 of 40 checks pass
-- .work/last-run.txt: 20261207-094444-14360 066e3eb5c
+- HEAD: 3995f599b A grid's edit select takes a string member, five data helpers refuse a source that is no list, and the smart text area sends its token
+- Full check: spec check at 3995f599b: 40 of 40 checks pass
+- .work/last-run.txt: 20261207-102823-10429 3995f599b
 
 ## Landed since the commit before the last spec: STATE commit
-066e3eb5c Templates read members as written, and numbers the app writes as text compare as numbers
-4bd49f5ce spec: STATE and handoff at 69fb418e4
+3995f599b A grid's edit select takes a string member, five data helpers refuse a source that is no list, and the smart text area sends its token
+fcbaa9610 spec: STATE and handoff at 066e3eb5c
 
 ## Open
 open: 0 promises with no browser test, 0 runtime cases not built, 0 doors not implemented
