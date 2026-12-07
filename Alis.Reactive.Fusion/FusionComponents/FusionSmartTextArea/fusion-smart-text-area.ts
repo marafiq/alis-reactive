@@ -1,8 +1,13 @@
-import { mountsEach } from "../mounted";
+import { announcedRoot, mountsEach } from "../mounted";
 
 const marker = "data-fusion-smart-text-area";
 
 type SmartTextAreaClass = new (options: object) => { appendTo(element: HTMLElement): void };
+
+interface SuggestionRequest {
+  readonly endpoint: string;
+  readonly requestToken: string;
+}
 
 function memberOf(holder: unknown, member: string): unknown {
   return typeof holder === "object" && holder !== null ? Reflect.get(holder, member) : undefined;
@@ -22,22 +27,41 @@ function startOf(area: HTMLTextAreaElement): object {
   return start;
 }
 
-async function suggestionFrom(area: HTMLTextAreaElement, endpoint: string, settings: unknown): Promise<string> {
-  const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(settings) });
-  if (!response.ok) throw new Error("The smart text area '" + area.id + "' asked " + endpoint + " for a suggestion, which answered " + String(response.status) + ".");
-  return response.text();
+async function suggestionFrom(area: HTMLTextAreaElement, request: SuggestionRequest, settings: unknown, signal: AbortSignal): Promise<string> {
+  try {
+    const response = await fetch(request.endpoint, {
+      method: "POST",
+      mode: "same-origin",
+      headers: { "Content-Type": "application/json", RequestVerificationToken: request.requestToken },
+      body: JSON.stringify(settings),
+      signal,
+    });
+    if (!response.ok) throw new Error("The smart text area '" + area.id + "' asked " + request.endpoint + " for a suggestion, which answered " + String(response.status) + ".");
+    return await response.text();
+  } catch (error) {
+    if (signal.aborted) return "";
+    throw error;
+  }
 }
 
-function optionsOf(area: HTMLTextAreaElement, start: object): object {
+function optionsOf(area: HTMLTextAreaElement, start: object, signal: AbortSignal): object {
   if (!("suggestionEndpoint" in start)) return start;
-  const { suggestionEndpoint, ...options } = start;
+  if (!("requestToken" in start)) throw new Error("The smart text area '" + area.id + "' names a suggestion endpoint and carries no request token.");
+  const { suggestionEndpoint, requestToken, ...options } = start;
   if (typeof suggestionEndpoint !== "string") throw new Error("The smart text area '" + area.id + "' names its suggestion endpoint by no text.");
-  return { ...options, aiSuggestionHandler: (settings: unknown) => suggestionFrom(area, suggestionEndpoint, settings) };
+  if (typeof requestToken !== "string") throw new Error("The smart text area '" + area.id + "' carries its request token as no text.");
+  const request: SuggestionRequest = { endpoint: suggestionEndpoint, requestToken };
+  return { ...options, aiSuggestionHandler: (settings: unknown) => suggestionFrom(area, request, settings, signal) };
 }
 
 function mountsArea(area: HTMLTextAreaElement): void {
   const SmartTextArea = smartTextAreaClass(area);
-  new SmartTextArea(optionsOf(area, startOf(area))).appendTo(area);
+  const lifetime = new AbortController();
+  new SmartTextArea(optionsOf(area, startOf(area), lifetime.signal)).appendTo(area);
+  document.addEventListener("alis:unmount", (event) => {
+    if (!announcedRoot(event).contains(area)) return;
+    lifetime.abort();
+  }, { signal: lifetime.signal });
 }
 
 export function mountsSmartTextAreas(): void {

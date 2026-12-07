@@ -22,6 +22,8 @@ public static partial class CarePages
 
     public const string ShiftNoteBlank = Handover + "shift-note/blank";
 
+    public const string SleepNote = Handover + "sleep-note";
+
     public const string DoseCardToGive = Handover + "dose-card/give";
 
     public const string DoseCardToSkip = Handover + "dose-card/skip";

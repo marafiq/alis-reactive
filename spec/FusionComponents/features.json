@@ -520,6 +520,18 @@
     },
     {
      "line": "proposed",
+     "text": "Html.FusionSchedule, Html.FusionKanban, Html.FusionListView, Html.FusionPivotView and field.FusionDropDownTree take their items through the build callback alone, and write that callback's list of items as the plan writes it (M21.D1); a data source that is no list, an object no enumerable is, a DataManager among them, or a string or a dictionary, is refused where the view renders, before it is written, naming the helper and the list it takes (M21.X43013).",
+     "doors": [
+      "M21.N2",
+      "M21.N21",
+      "M21.N26",
+      "M21.N28",
+      "M21.N34",
+      "M21.N39"
+     ]
+    },
+    {
+     "line": "proposed",
      "text": "No Fusion door writes a Newtonsoft setting: an app's own JsonConvert calls keep the app's settings, and AddReactiveFusion leaves.",
      "doors": [
       "M21.N2"
@@ -609,7 +621,7 @@
    "meanings": [
     {
      "id": "M21.D1",
-     "meaning": "A Fusion render helper gives EJ2 each C# value it writes into the component's options, its starting value and the items the view hands it, as a Newtonsoft JRaw of the text the plan's one literal writer writes (D17.13, N17.10, D7.7), under the app's System.Text.Json options and escaped as M19.D3 escapes the plan, so the data names each member as every framework read names it (D2.9); EJ2 writes a JRaw as its text (probe:fusion-ej2-builder-raw-json). The vendor builder's own DataSource(object), reached through the build callback, stays the vendor's, named by the app's own Newtonsoft settings, since EJ2 writes C# data through JsonConvert.DefaultSettings (probe:fusion-ej2-builder-newtonsoft-defaults); no Fusion door writes a Newtonsoft setting, and AddReactiveFusion, which only set that default to camel case for the whole process, leaves."
+     "meaning": "A Fusion render helper gives EJ2 each C# value it writes into the component's options, its starting value and the items the view hands it, as a Newtonsoft JRaw of the text the plan's one literal writer writes (D17.13, N17.10, D7.7), under the app's System.Text.Json options and escaped as M19.D3 escapes the plan, so the data names each member as every framework read names it (D2.9); EJ2 writes a JRaw as its text (probe:fusion-ej2-builder-raw-json). Html.FusionSchedule, Html.FusionKanban, Html.FusionListView, Html.FusionPivotView and field.FusionDropDownTree, which take their items through the build callback alone, write the list of items that callback sets as the plan writes it, and refuse a data source that is no list, a DataManager among them (M21.X43013). Any other vendor builder's own DataSource(object), reached through the build callback, stays the vendor's, named by the app's own Newtonsoft settings, since EJ2 writes C# data through JsonConvert.DefaultSettings (probe:fusion-ej2-builder-newtonsoft-defaults); no Fusion door writes a Newtonsoft setting, and AddReactiveFusion, which only set that default to camel case for the whole process, leaves."
     }
    ],
    "oracle": "Syncfusion.EJ2.AspNet.Core 33.1.47's builder and ScriptManager as ASP.NET Core 10 MVC renders them (spec/probes/AspNetCoreBinding/FusionProbes.cs: fusion-ej2-builder-newtonsoft-defaults, fusion-ej2-builder-raw-json, fusion-ej2-script-text-escaped); Newtonsoft.Json 13.0.3's JsonConvert.DefaultSettings, process-wide by its type; EJ2 33.1.47's Component base as @syncfusion/ej2-base declares it; and the browser.",
@@ -627,6 +639,11 @@
      "id": "M21.X4",
      "rung": "behavior",
      "defect": "Across Fusion only the confirm, the toast and the smart paste button destroy their EJ2 object on alis:unmount (Alis.Reactive.Fusion/FusionAppLevelObjects/FusionConfirm/fusion-confirm.ts:149, Alis.Reactive.Fusion/FusionAppLevelObjects/FusionToast/fusion-toast.ts:42, Alis.Reactive.Fusion/FusionComponents/FusionSmartPasteButton/fusion-smart-paste-button.ts:67 at 44ab9ff1f), so every other component a slot's content builds outlives the unmount D12.3 states. EJ2 moves a context menu's element into a wrapper it appends to the body (@syncfusion/ej2-navigations/src/common/menu-base.js:261-279), so a card loaded again appends its menu after the first card's, the plan's lookup of the id both give reaches the first card's menu, and the second card's handler never runs. A menu the page rendered inside a slot's container is moved by EJ2's script manager before the Fusion bundle runs, so no code of the bundle sees where it was rendered. The rewrite's render helper of each component EJ2 moves out of place, the context menu always (menu-base.js:269-270, :278) and the dialog and the sidebar to the target a view sets (@syncfusion/ej2-popups/src/dialog/dialog.js:551-554, @syncfusion/ej2-navigations/src/sidebar/sidebar.js:104), writes an inert template that names the element's id where its markup stands, and the Fusion bundle reads each template under the root at alis:mount and destroys, at each alis:unmount, every EJ2 component whose element is below the root, never the root, and every one whose template lies below it, so a component the page rendered in a slot's container leaves at the slot's first load and one whose template lies outside the root stays."
+    },
+    {
+     "id": "M21.X43013",
+     "rung": "refusal",
+     "defect": "Html.FusionSchedule, Html.FusionKanban, Html.FusionListView, Html.FusionPivotView and field.FusionDropDownTree write whatever data source the build callback sets as the plan writes it (Alis.Reactive.Fusion/FusionComponents/FusionSchedule/FusionScheduleHtml.cs:16, :32, FusionKanban/FusionKanbanHtml.cs:17, FusionListView/FusionListViewHtml.cs:12, FusionPivotView/FusionPivotViewHtml.cs:15, FusionDropDownTree/FusionDropDownTreeHtml.cs:28 at 9e30a7bb4), so a DataManager, which the owner left out of 1.0 on 2026-12-01, stops the page with System.Text.Json's InvalidOperationException on the Preamble of its System.Text.Encoding, which names neither the helper nor the list it takes, and any other object that is no list is written as a JSON object. The rewrite's helpers refuse a data source that is no list where the view renders, before it is written, the board's: \"Html.FusionKanban's DataSource is no list of cards, as a DataManager is not; hand DataSource the list of cards the board shows.\""
     }
    ],
    "promises": [
@@ -653,6 +670,14 @@
      "outcome": "The opening status reads Opened for Bed 5, North wing.",
      "opposite": "After the same click, a right-click on the wing area sets the wing status to Opened: the page's own menu, rendered outside the slot, is kept.",
      "defect": "Bed 4's menu, which EJ2 moved to the body before the Fusion bundle ran, outlives the slot's first load, so the plan finds it by the id both cards give their menus and the opening status stays empty; or every menu EJ2 moved is destroyed, the page's own among them, and the wing status stays empty."
+    },
+    {
+     "for": "M21.X43013",
+     "page": "A fed round page whose Html.FusionKanban, keyed by each dose's Status over the columns To give, Due, and Given, sets its DataSource in the build callback to a DataManager over the page's own URL with the UrlAdaptor.",
+     "gesture": "Open the page.",
+     "outcome": "The page is refused where the view renders with InvalidOperationException: Html.FusionKanban's DataSource is no list of cards, as a DataManager is not; hand DataSource the list of cards the board shows.",
+     "opposite": "The same board whose DataSource is the list of doses, Aspirin due, renders, and its Due column shows the card Aspirin.",
+     "defect": "The page stops with System.Text.Json's InvalidOperationException on the Preamble of the DataManager's System.Text.Encoding, which names neither the helper nor the list of cards."
     }
    ],
    "verdicts": [
@@ -10957,7 +10982,7 @@
     },
     {
      "line": "proposed",
-     "text": "FusionGridEditTemplates.Select, DateInput and DialogForm write a column's editor and an edit dialog, each select opening at the row's value.",
+     "text": "FusionGridEditTemplates.Select, DateInput and DialogForm write a column's editor and an edit dialog, each select opening at the row's value; a select edits a string member, whose text its options' texts are compared with, and takes it as an Expression<Func<TRow, string?>>, so one over any other member does not compile (M21.X43011).",
      "doors": [
       "M21.N23"
      ]
@@ -11375,6 +11400,11 @@
      "id": "M21.X213",
      "rung": "refusal",
      "defect": "The grid's edit select writes each option's value as it is between the single quotes of its template condition, so a value holding an apostrophe ends the engine's text inside the condition. The rewrite refuses it where the view renders (M22.D4): \"'r => r.Status' is edited by a select that offers the value \"Gone to St Mary's\", which Syncfusion's template engine cannot read back as written; give each option a value of plain text: ASCII letters, digits, single spaces, underscores, hyphens and dots.\""
+    },
+    {
+     "id": "M21.X43011",
+     "rung": "type",
+     "defect": "The grid's edit selects take a member of any type (Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGridEditTemplates.cs:27, :42, :129 at 9e30a7bb4) and mark an option selected where the row's member is strictly equal to the option's text (:168 at 9e30a7bb4), so over an int Beds, which the rows hold as a number, no option is equal and the editor opens at its first option on every row, and saving it unchanged writes that option. The rewrite's FusionGridEditTemplates.Select and the dialog form's Select in M21.N23 take the edited member as an Expression<Func<TRow, string?>>, so a select over any other member does not compile."
     }
    ],
    "promises": [
@@ -23476,6 +23506,13 @@
     },
     {
      "line": "proposed",
+     "text": "The suggestion request is an unsafe request to the page's origin, so it carries the app's antiforgery token as Smart Paste's does (D9.22, M21.X43012): where the view names a suggestion endpoint, the render helper writes the request token beside it from the host's own antiforgery, IAntiforgery.GetAndStoreTokens on net10 and AntiForgery.GetTokens on net48, and the component code sends it in the header RequestVerificationToken on a POST to the page's origin alone, and aborts the request when the area unmounts, handing EJ2 no text for it.",
+     "doors": [
+      "M21.N43"
+     ]
+    },
+    {
+     "line": "proposed",
      "text": "The rendered FusionSmartTextArea's Reactive(a => a.Change, pipeline), and its BeforeSuggestionInsert and AfterSuggestionInsert the same way, handle its events from the plan's start; pipeline.Input(m => m.ShiftNote).Component<FusionSmartTextArea>() reaches it in any block (N14.4).",
      "doors": [
       "M12.N3",
@@ -23580,6 +23617,11 @@
      "id": "M21.X605",
      "rung": "behavior",
      "defect": "Both lines start the text area at FusionSmartTextAreaOptions.Value, empty unless the view sets it, and never at the bound member's value: main writes options.Value into the textarea and the component's options (Alis.Reactive.Fusion/Components/FusionSmartTextArea/FusionSmartTextAreaHtmlExtensions.cs:41, :72 at 623dd4a27), and the redesign the same (Alis.Reactive.Fusion/Components/FusionSmartTextArea/FusionSmartTextArea.cs:115, :144 at 65fdf118d), against D17.13. The rewrite's render helper starts the text area at the member's value, written by M21.D1; the option's leaving is gate 2's."
+    },
+    {
+     "id": "M21.X43012",
+     "rung": "behavior",
+     "defect": "The component code posts the suggestion request with Content-Type alone and no signal (Alis.Reactive.Fusion/FusionComponents/FusionSmartTextArea/fusion-smart-text-area.ts:26 at 9e30a7bb4), where every unsafe request to the page's origin carries the app's token (D9.22) and Smart Paste's sends it in the header RequestVerificationToken and aborts its request when its element unmounts (Alis.Reactive.Fusion/FusionComponents/FusionSmartPasteButton/fusion-smart-paste-button.ts:55, :77-80 at 9e30a7bb4): an app that validates the token answers 400 and no suggestion shows, and a request left running past its area's unmount answers a component EJ2 has destroyed. The rewrite's render helper in M21.N43 writes the request token beside the suggestion endpoint, and its component code sends it in that header on a same-origin POST and aborts the request when the area unmounts."
     }
    ],
    "promises": [
@@ -23590,6 +23632,14 @@
      "outcome": "The note area shows Resident slept through the night.",
      "opposite": "A model whose ShiftNote is empty shows an empty note area.",
      "defect": "The text area starts at the options' empty value, so the note area shows nothing though the model holds the note."
+    },
+    {
+     "for": "M21.X43012",
+     "page": "A sleep note page whose Night's sleep FusionSmartTextArea, its suggestions shown in a popup, names the suggestion endpoint /care/handover/sleep-note/suggestion, an action under [ValidateAntiForgeryToken] that answers OK:[through the night.] to a note that ends Resident slept.",
+     "gesture": "Type Resident slept and a space into the empty note, then press Tab once the suggestion shows.",
+     "outcome": "The note holds Resident slept through the night. and a space.",
+     "opposite": "Before Tab is pressed, the popup shows the suggestion through the night.",
+     "defect": "The request carries no RequestVerificationToken, the action answers 400, no suggestion shows, and Tab leaves the note as typed."
     }
    ],
    "verdicts": [

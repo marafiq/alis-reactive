@@ -13,7 +13,7 @@ public static partial class FusionScheduleHtml
         var ofAResource = new PlanMemberNames<TModel>(plan, "the resource", "a resource");
         if (schedule.model.EventSettings is { Fields: { } fields }) NameEach(fields, ofAnEvent);
         foreach (var resource in schedule.model.Resources ?? []) NameEach(resource, ofAnEvent, ofAResource, plan);
-        if (schedule.model.EventSettings is { DataSource: { } events } settings) settings.DataSource = FusionData.AsWritten(plan.Json(events));
+        if (schedule.model.EventSettings is { DataSource: { } events } settings) settings.DataSource = FusionData.AsWrittenList(events, plan.Json, "Html.FusionSchedule's EventSettings.DataSource is no list of events, as a DataManager is not; hand it the list of events the schedule shows.");
         return schedule;
     }
 
@@ -29,7 +29,7 @@ public static partial class FusionScheduleHtml
         resource.EndHourField = FusionScheduleNames.Named(resource.EndHourField, ofAResource);
         resource.WorkDaysField = FusionScheduleNames.Named(resource.WorkDaysField, ofAResource);
         resource.CssClassField = FusionScheduleNames.Named(resource.CssClassField, ofAResource);
-        if (resource.DataSource is { } items) resource.DataSource = FusionData.AsWritten(plan.Json(items));
+        if (resource.DataSource is { } items) resource.DataSource = FusionData.AsWrittenList(items, plan.Json, "Html.FusionSchedule's resource DataSource is no list of items, as a DataManager is not; hand each resource the list of its items.");
     }
 
     private static void NameEach(ScheduleField fields, MemberNames names)

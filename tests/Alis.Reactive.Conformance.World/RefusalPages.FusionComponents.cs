@@ -11,6 +11,8 @@ public static partial class RefusalPages
     public const string WardFluidsByWard = Area + "fusion-components/ward-fluids/by-ward";
     public const string NursedRoundByNurse = Area + "fusion-components/nursed-round/by-nurse";
     public const string NursedRoundByMedicine = Area + "fusion-components/nursed-round/by-medicine";
+    public const string FedRoundByDataManager = Area + "fusion-components/fed-round/by-data-manager";
+    public const string FedRoundByList = Area + "fusion-components/fed-round/by-list";
     public const string LedShiftsByLead = Area + "fusion-components/led-shifts/by-lead";
     public const string LedShiftsByCarer = Area + "fusion-components/led-shifts/by-carer";
     public const string LedTeamsByLead = Area + "fusion-components/led-teams/by-lead";

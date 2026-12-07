@@ -25,7 +25,7 @@ public static partial class FusionDropDownTreeHtml
         var tree = TreeOf(field).Value(FusionData.AsWritten(field.ValueJson)).HtmlAttributes(new Dictionary<string, object> { ["name"] = field.Name });
         (build ?? throw new ArgumentNullException(nameof(build)))(tree);
         if (tree.model.Fields is { } named) NameEach(named, new FieldNodeNames<TModel, TValue>(field));
-        if (tree.model.Fields is { DataSource: { } nodes } fields) fields.DataSource = FusionData.AsWritten(field.Json(nodes));
+        if (tree.model.Fields is { DataSource: { } nodes } fields) fields.DataSource = FusionData.AsWrittenList(nodes, field.Json, "field.FusionDropDownTree's Fields.DataSource is no list of nodes, as a DataManager is not; hand it the list of nodes the tree shows.");
         return RenderedTree(field, tree);
     }
 

@@ -56,6 +56,14 @@ leaves this file with the unit that closes it, or with the owner's decision that
     unconverted, which a converter that reads text cannot bind, and is not refused. The two choices: a refusal where
     the view renders, as a source an app's converter writes is refused, or the converter's form carried to the
     browser. It closes with the choice built and a browser test failing first.
+27. **A grid's edit select takes a string member alone.** `FusionGridEditTemplates.Select` and the dialog form's
+    `Select` take the member as an `Expression<Func<TRow, string?>>` (M21.X43011), so a member whose JSON form is text
+    but whose type is no string does not compile under a select: an enum with a string converter, a `Guid`, a
+    `DateOnly`, a `char`. Its template compares the row's value with each option's text strictly, so such a member
+    would open at the option whose text is its JSON form; a view edits it today with a text field or a string member
+    of its own. It closes
+    with a select door for such a member, its option values written as the plan writes the member, and a browser
+    test that opens it at the row's value.
 13. **A number a component hands as a JavaScript number is held to neither its type's bounds nor wholeness.** A
     number shape's `least` and `most` and an integer's wholeness are read from a text (D3.11); a value the component
     already holds as a number passes as it is (`asNumber` in `Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts`).

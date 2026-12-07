@@ -26,21 +26,25 @@ public static partial class FusionSmartTextAreaHtml
         var set = new FusionSmartTextAreaOptions();
         (options ?? throw new ArgumentNullException(nameof(options)))(set);
         using var value = JsonDocument.Parse(field.ValueJson);
-        var start = field.Json(new SmartTextAreaStart(value.RootElement, set));
+        var requestToken = set.SuggestionEndpoint.Length == 0 ? null : RequestToken(field);
+        var start = field.Json(new SmartTextAreaStart(value.RootElement, set, requestToken));
         return Area(field, new Dictionary<string, string> { ["id"] = field.Id, ["name"] = field.Name, ["data-fusion-smart-text-area"] = start });
     }
+
+    private static partial string RequestToken<TModel, TValue>(InputField<TModel, TValue> field);
 
     private static partial Rendered<FusionSmartTextArea, TModel> Area<TModel, TValue>(InputField<TModel, TValue> field, Dictionary<string, string> attributes);
 }
 
 internal sealed class SmartTextAreaStart
 {
-    internal SmartTextAreaStart(JsonElement value, FusionSmartTextAreaOptions options)
+    internal SmartTextAreaStart(JsonElement value, FusionSmartTextAreaOptions options, string? requestToken)
     {
         Value = value;
         UserRole = options.UserRole;
         UserPhrases = options.UserPhrases;
         SuggestionEndpoint = options.SuggestionEndpoint.Length == 0 ? null : options.SuggestionEndpoint;
+        RequestToken = requestToken;
         SuggestionMode = options.SuggestionMode;
         CssClass = options.CssClass;
         Rows = options.Rows;
@@ -58,6 +62,10 @@ internal sealed class SmartTextAreaStart
     [JsonPropertyName("suggestionEndpoint")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? SuggestionEndpoint { get; }
+
+    [JsonPropertyName("requestToken")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? RequestToken { get; }
 
     [JsonPropertyName("showSuggestionOnPopup")]
     public FusionSmartSuggestionMode SuggestionMode { get; }

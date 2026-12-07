@@ -6336,6 +6336,22 @@
       ]
     },
     {
+      "feature": "M21.F43",
+      "for": "M21.X43012",
+      "index": 0,
+      "screen": "handover",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "handover",
+        "handoverEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M22.F1",
       "for": "X15.1",
       "index": 0,
@@ -21052,6 +21068,21 @@
     {
       "feature": "M21.F23",
       "for": "M21.X213",
+      "index": 0,
+      "screen": "fusion-refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalFusion"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F2",
+      "for": "M21.X43013",
       "index": 0,
       "screen": "fusion-refusals",
       "hosts": [

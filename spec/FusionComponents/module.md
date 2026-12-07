@@ -732,6 +732,15 @@ features they give.
 - No process-wide setting (M21.X3). `AddReactiveFusion` sets Newtonsoft's default settings for the whole process on
   both lines (`Alis.Reactive.Fusion/ReactiveFusionServiceCollectionExtensions.cs:63` at 65fdf118d), so every
   `JsonConvert` call an app makes changes its names; the rewrite writes no Newtonsoft setting.
+- A data source handed through the build callback is a list (M21.X43013, M21.D1). Html.FusionSchedule,
+  Html.FusionKanban, Html.FusionListView, Html.FusionPivotView and field.FusionDropDownTree take their items through
+  the build callback alone and write them as the plan writes them
+  (`Alis.Reactive.Fusion/FusionComponents/FusionKanban/FusionKanbanHtml.cs:17` at 9e30a7bb4, and the same in the other
+  four), so a DataManager, which the owner left out of 1.0 on 2026-12-01, stopped the page with System.Text.Json's
+  error on the Preamble of its `System.Text.Encoding`, naming neither the helper nor the list it takes, and any other
+  object that is no list was written as a JSON object. The rewrite's helpers refuse, where the view renders and before
+  it is written, a data source that is no enumerable, or is a string or a dictionary, naming the helper and the list
+  it takes.
 - A declaration types what the vendor holds (M21.X1). The redesign declares `Value` as `Property<string[]>`
   (`Alis.Reactive.Fusion/Components/FusionMultiSelect/FusionMultiSelect.cs:19` at 65fdf118d) where EJ2's `value` holds a
   list of one of four kinds or null by default (`@syncfusion/ej2-dropdowns/src/multi-select/multi-select.d.ts:416`), so
@@ -767,6 +776,11 @@ features they give.
   (`Alis.Reactive.Fusion/Components/FusionGrid/FusionGridEditTemplates.cs:88-95` at 623dd4a27); the redesign's do
   (`Alis.Reactive.Fusion/Components/FusionGrid/FusionGridEditTemplates.cs:121-122` at 65fdf118d), and the rewrite keeps
   them.
+- A select editor edits a string member (M21.X43011). Its template marks the option whose text is strictly equal to
+  the row's member (`Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGridEditTemplates.cs:168` at 9e30a7bb4), so
+  over a member the rows hold as no text, an int Beds among them, every row opened at the first option. The rewrite's
+  column and dialog selects take the member as an `Expression<Func<TRow, string?>>`, so a select over any other member
+  does not compile; a number is edited by the column's EditType "numericedit" or the dialog form's Number.
 - A grid's email or URL is checked as the server checks it (M21.X205). Main gives a column EJ2's own email and url
   rules (`@syncfusion/ej2-inputs/src/form-validator/form-validator.js:29-32`), which need a dotted domain; the
   container's check runs the validator's own EmailAddress and Url, as the redesign's patterns did
@@ -945,6 +959,14 @@ features they give.
   ChatOptions as JSON with the page's request token in the header `RequestVerificationToken`, hands EJ2 the whole text
   of a 200 to 299 response and empty text otherwise, never a stream, logging one console error that names the button,
   its endpoint and the status or the network failure (M21.X42003), and builds the button when it mounts.
+- A SmartTextArea asks a protected endpoint for its suggestion as a Smart Paste asks for its answer (M21.X43012). Its
+  component code posted the request with no antiforgery token and no signal
+  (`Alis.Reactive.Fusion/FusionComponents/FusionSmartTextArea/fusion-smart-text-area.ts:26` at 9e30a7bb4), where Smart
+  Paste's sends the token and aborts at unmount
+  (`Alis.Reactive.Fusion/FusionComponents/FusionSmartPasteButton/fusion-smart-paste-button.ts:55`, `:77-80` at
+  9e30a7bb4). The rewrite's render helper writes the page's request token beside the suggestion endpoint, and its
+  component code sends it in the header `RequestVerificationToken` on a same-origin POST and aborts the request when
+  the area unmounts.
 - An AI Assist view answers from the app's endpoint, whole (M21.D901, M21.X901). Main's methods take literals alone, so
   no response body reaches the view, and its `CancelRequest` writes a cancel EJ2 never reads
   (`@syncfusion/ej2-interactive-chat/src/ai-assistview/ai-assistview.js:1354`), which leaves a declined prompt waiting

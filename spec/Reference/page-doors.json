@@ -2231,6 +2231,13 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F2 M21.X43013 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/FusionComponents/FedRound.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F20 M21.X1800 0": {
     "modules": [],
     "views": [
@@ -3754,6 +3761,13 @@
     "modules": [],
     "views": [
       "/Refusals/FusionComponents/SmartPasteIntake.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F43 M21.X43012 0": {
+    "modules": [],
+    "views": [
+      "/Care/Handover/SleepNote.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },

@@ -14,7 +14,7 @@ public static partial class FusionKanbanHtml
         if (board.model.CardSettings is { } card) NameEach(card, names);
         if (board.model.SwimlaneSettings is { } lanes) NameEach(lanes, names);
         if (board.model.SortSettings is { } sort) sort.Field = FusionKanbanNames.Named(sort.Field, names);
-        if (board.model.DataSource is { } cards) board.model.DataSource = FusionData.AsWritten(plan.Json(cards));
+        if (board.model.DataSource is { } cards) board.model.DataSource = FusionData.AsWrittenList(cards, plan.Json, "Html.FusionKanban's DataSource is no list of cards, as a DataManager is not; hand DataSource the list of cards the board shows.");
         return board;
     }
 

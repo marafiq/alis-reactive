@@ -886,6 +886,7 @@ public static class Promises
         public const string M21_X3_0 = "M21.F2 M21.X3 0";
         public const string M21_X4_0 = "M21.F2 M21.X4 0";
         public const string M21_X4_1 = "M21.F2 M21.X4 1";
+        public const string M21_X43013_0 = "M21.F2 M21.X43013 0";
     }
 
     public static class M21_F3
@@ -1394,6 +1395,7 @@ public static class Promises
     public static class M21_F43
     {
         public const string M21_X605_0 = "M21.F43 M21.X605 0";
+        public const string M21_X43012_0 = "M21.F43 M21.X43012 0";
     }
 
     public static class M21_F44

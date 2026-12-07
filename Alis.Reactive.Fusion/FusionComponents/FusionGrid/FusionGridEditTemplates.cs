@@ -12,34 +12,33 @@ namespace Alis.Reactive.Fusion.FusionComponents;
 /// </summary>
 /// <remarks>
 /// Each door writes the markup EJ2's builder takes: a column's <c>EditTemplate</c>, or the edit settings'
-/// <c>Template</c> in the dialog edit mode. A select opens at the value the row holds, and each option's value is
-/// plain text, ASCII letters, digits, single spaces, underscores, hyphens and dots, which Syncfusion's template engine
-/// reads back as written; a select that offers any other value is refused where the view renders.
+/// <c>Template</c> in the dialog edit mode. A select edits a string member and opens at the value the row holds, and
+/// each option's value is plain text, ASCII letters, digits, single spaces, underscores, hyphens and dots, which
+/// Syncfusion's template engine reads back as written; a select that offers any other value is refused where the view
+/// renders.
 /// </remarks>
 public static class FusionGridEditTemplates
 {
-    /// <summary>Writes a select that edits a cell, over option texts that are also the options' values.</summary>
+    /// <summary>Writes a select that edits a string member of a cell, over option texts that are also the options' values.</summary>
     /// <typeparam name="TRow">The class of the rows.</typeparam>
-    /// <typeparam name="TField">The type of the edited member.</typeparam>
-    /// <param name="field">The edited member, as <c>(Resident r) =&gt; r.Status</c>.</param>
+    /// <param name="field">The edited string member, as <c>(Resident r) =&gt; r.Status</c>.</param>
     /// <param name="options">The option texts.</param>
     /// <returns>The editor's markup.</returns>
-    public static string Select<TRow, TField>(Expression<Func<TRow, TField>> field, IReadOnlyList<string> options)
+    public static string Select<TRow>(Expression<Func<TRow, string?>> field, IReadOnlyList<string> options)
     {
         var offered = Offered(field ?? throw new ArgumentNullException(nameof(field)), options ?? throw new ArgumentNullException(nameof(options)), option => option, option => option);
         return Edits(field, path => GridEditors.Select(path, TemplateReads.Named(field.Body), offered, ""));
     }
 
-    /// <summary>Writes a select that edits a cell, over items whose text and value the view reads.</summary>
+    /// <summary>Writes a select that edits a string member of a cell, over items whose text and value the view reads.</summary>
     /// <typeparam name="TRow">The class of the rows.</typeparam>
-    /// <typeparam name="TField">The type of the edited member.</typeparam>
     /// <typeparam name="TItem">The class of the items.</typeparam>
-    /// <param name="field">The edited member, as <c>(Resident r) =&gt; r.Status</c>.</param>
+    /// <param name="field">The edited string member, as <c>(Resident r) =&gt; r.Status</c>.</param>
     /// <param name="items">The items the select offers.</param>
     /// <param name="text">Reads the text an item's option shows.</param>
     /// <param name="value">Reads the value an item's option holds.</param>
     /// <returns>The editor's markup.</returns>
-    public static string Select<TRow, TField, TItem>(Expression<Func<TRow, TField>> field, IReadOnlyList<TItem> items, Func<TItem, string> text, Func<TItem, string> value)
+    public static string Select<TRow, TItem>(Expression<Func<TRow, string?>> field, IReadOnlyList<TItem> items, Func<TItem, string> text, Func<TItem, string> value)
     {
         var offered = Offered(
             field ?? throw new ArgumentNullException(nameof(field)),
@@ -120,13 +119,12 @@ public sealed class FusionGridDialogFormBuilder<TRow>
     public FusionGridDialogFormBuilder<TRow> Date<TField>(Expression<Func<TRow, TField>> field, string label)
         => Adds(field, label, (path, named) => GridEditors.Input("date", path, TemplateReads.Named(field.Body), named));
 
-    /// <summary>Adds a labeled select over option texts that are also the options' values.</summary>
-    /// <typeparam name="TField">The type of the edited member.</typeparam>
-    /// <param name="field">The edited member, as <c>r =&gt; r.Status</c>.</param>
+    /// <summary>Adds a labeled select that edits a string member, over option texts that are also the options' values.</summary>
+    /// <param name="field">The edited string member, as <c>r =&gt; r.Status</c>.</param>
     /// <param name="label">The text the field's label shows.</param>
     /// <param name="options">The option texts.</param>
     /// <returns>The builder.</returns>
-    public FusionGridDialogFormBuilder<TRow> Select<TField>(Expression<Func<TRow, TField>> field, string label, IReadOnlyList<string> options)
+    public FusionGridDialogFormBuilder<TRow> Select(Expression<Func<TRow, string?>> field, string label, IReadOnlyList<string> options)
     {
         var offered = FusionGridEditTemplates.Offered(
             field ?? throw new ArgumentNullException(nameof(field)),

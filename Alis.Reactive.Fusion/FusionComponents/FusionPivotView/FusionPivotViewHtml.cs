@@ -12,7 +12,7 @@ public static partial class FusionPivotViewHtml
     {
         (build ?? throw new ArgumentNullException(nameof(build)))(pivot);
         if (pivot.model.DataSourceSettings is { } named) NameEach(named, new PlanPivotRowNames<TModel>(plan));
-        if (pivot.model.DataSourceSettings is { DataSource: { } rows } settings) settings.DataSource = FusionData.AsWritten(plan.Json(rows));
+        if (pivot.model.DataSourceSettings is { DataSource: { } rows } settings) settings.DataSource = FusionData.AsWrittenList(rows, plan.Json, "Html.FusionPivotView's DataSourceSettings.DataSource is no list of rows, as a DataManager is not; hand it the list of rows the pivot reads.");
         return pivot;
     }
 
