@@ -17,13 +17,9 @@ public class WhenARuleNamesTheCode
 
     private static readonly string[] Branches = ["origin/main", "feature/", "feature/<name>", "feature/rewrite", "fix/", "chore/"];
     private static readonly string[] OutsideWhatGitTracks = [".worktrees/<name>"];
-    private static readonly string[] Placeholders = ["vX", "file:line"];
-    private static readonly string[] WhatTheRulesForbid =
-        ["page.evaluate()", "writes_a_let_statement", "set_prop_mutation_writes_value_to_ej2_instance"];
-    private static readonly string[] VendorTypes = ["EmitType"];
-    private static readonly string[] PlatformMembers = ["CallerArgumentExpression"];
-    private static readonly string[] NotInTheRepo =
-        [.. Branches, .. OutsideWhatGitTracks, .. Placeholders, .. WhatTheRulesForbid, .. VendorTypes, .. PlatformMembers];
+    private static readonly string[] Placeholders = ["vX"];
+    private static readonly string[] WhatTheRulesForbid = ["page.evaluate()"];
+    private static readonly string[] NotInTheRepo = [.. Branches, .. OutsideWhatGitTracks, .. Placeholders, .. WhatTheRulesForbid];
 
     private static readonly CSharpParseOptions ForNet10 = new CSharpParseOptions(LanguageVersion.CSharp14).WithPreprocessorSymbols(Hosts.SymbolsOfNet10);
     private static readonly CSharpParseOptions ForNet48 = new CSharpParseOptions(LanguageVersion.CSharp14).WithPreprocessorSymbols(Hosts.SymbolsOfNet48);
@@ -122,16 +118,10 @@ public class WhenARuleNamesTheCode
             "The list of what rules cite from outside the repo holds only what a rule cites and the repo lacks:");
 
     [RefusedCase]
-    public void a_view_example_in_a_rule_file_that_is_no_skill_is_refused()
+    public void a_view_example_in_a_rule_file_is_refused()
         => Assert.That(
             AuditOf(Rule("CASE.md", "Run `scripts/playwright.sh`.", "```cshtml", "@Html.RenderPlan(plan)", "```"), NotInTheRepo).Unread,
             Is.EqualTo(new[] { "CASE.md:2: a ```cshtml block; this guard reads bash, csharp, csharp illustration" }));
-
-    [AcceptedCase]
-    public void a_view_example_in_a_skill_is_left_to_the_guard_that_reads_examples()
-        => Assert.That(
-            AuditOf(Rule(".claude/skills/case/SKILL.md", "Run `scripts/playwright.sh`.", "```cshtml", "@Html.RenderPlan(plan)", "```"), NotInTheRepo).Unread,
-            Is.Empty);
 
     [RefusedCase]
     public void a_fence_the_guard_does_not_read_and_a_rule_file_with_no_code_are_refused()
@@ -291,12 +281,9 @@ public class WhenARuleNamesTheCode
 
     private static IReadOnlyList<RuleFile> ReadRules()
         => Repository.TrackedFiles
-            .Where(path => Path.GetFileName(path) is "CLAUDE.md" or "decisions.md" || Regex.IsMatch(path, @"^\.claude/((rules|agents)/[^/]+|skills/[^/]+/SKILL)\.md$"))
+            .Where(path => Path.GetFileName(path) is "CLAUDE.md")
             .Select(path => ReadRule(path, File.ReadAllLines(Path.Combine(Repository.Root, path))))
             .ToList();
-
-    private static bool IsAViewExampleOfASkill(string path, string fence)
-        => fence == "cshtml" && path.StartsWith(".claude/skills/", StringComparison.Ordinal) && path.EndsWith("/SKILL.md", StringComparison.Ordinal);
 
     private static RuleFile ReadRule(string path, string[] lines)
     {
@@ -325,7 +312,7 @@ public class WhenARuleNamesTheCode
             if (line.TrimStart().StartsWith("```", StringComparison.Ordinal))
             {
                 fence = fence == null ? line.Trim()[3..].Trim() : null;
-                if (fence != null && !ReadFences.Contains(fence) && !IsAViewExampleOfASkill(path, fence)) unread.Add($"{at}: a ```{fence} block; this guard reads {string.Join(", ", ReadFences)}");
+                if (fence != null && !ReadFences.Contains(fence)) unread.Add($"{at}: a ```{fence} block; this guard reads {string.Join(", ", ReadFences)}");
                 continue;
             }
 
@@ -350,7 +337,7 @@ public class WhenARuleNamesTheCode
         }
 
         if (citations.Count == 0 && quoted.Count == 0) unread.Add($"{path}: no code span or block was found in it");
-        var folder = path.StartsWith(".claude/", StringComparison.Ordinal) ? "" : (Path.GetDirectoryName(path) ?? "").Replace('\\', '/');
+        var folder = (Path.GetDirectoryName(path) ?? "").Replace('\\', '/');
         return new RuleFile(path, folder, globs, citations, quoted, unread, sections, softer);
     }
 
@@ -457,7 +444,6 @@ public class WhenARuleNamesTheCode
     {
         var audit = AuditOf(Rules.Value, NotInTheRepo);
         if (!Rules.Value.Any(rule => rule.Path == "CLAUDE.md")) audit.Unread.Add("the root CLAUDE.md was not found among the tracked files");
-        if (!Rules.Value.Any(rule => rule.Path.StartsWith(".claude/rules/", StringComparison.Ordinal))) audit.Unread.Add("no file under .claude/rules was found");
         return audit;
     }
 

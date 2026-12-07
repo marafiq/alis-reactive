@@ -2,7 +2,7 @@
 
 An input bound to a member of the view's model, under MVC partials: the field that renders it, the declaration that
 makes a component an input, the id the framework gives it, a pipeline's reach to it, and the refusals where the view
-renders and where the page composes its plans. Module 7 of `spec/CLAUDE.md`.
+renders and where the page composes its plans. Module 7.
 
 ## Core questions
 

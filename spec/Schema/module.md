@@ -1,8 +1,8 @@
 # Schema
 
 The plan grammar: its closed node set, how C# writes it and the TypeScript contract generated from it. The schema is
-`spec/Core/schema.md`; this module owns the set, its closure, the plan's version and the contract. Module 14 of
-`spec/CLAUDE.md`.
+`spec/Core/schema.md`; this module owns the set, its closure, the plan's version and the contract.
+Module 14.
 
 ## Core questions
 
@@ -68,4 +68,4 @@ The meaning `M14.D1` and the defect `M14.X1` are in `spec/Schema/features.json`,
   (`Alis.Reactive/Grammar/PlanNodeDiscriminator.cs:7` at 65fdf118d).
 - The contract is generated, kept from both lines. Each generates `plan.ts` from the C# grammar
   (`Alis.Reactive.Assets/package.json:9` at 623dd4a27 and at 65fdf118d), and the redesign's hook refuses a hand edit
-  of it (`.claude/hooks/protect-generated.mjs:15` at 65fdf118d), as the root `CLAUDE.md` states.
+  of it (`.claude/hooks/protect-generated.mjs:15` at 65fdf118d).

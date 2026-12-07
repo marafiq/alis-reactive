@@ -106,14 +106,14 @@ function gitGrepsWithAnOptionAfterItsPattern(command) {
     .map((invocation) => grepWordsOf(wordsOf(invocation)))
     .some((arguments_) => arguments_ !== undefined && hasAnOptionAfterItsPattern(arguments_));
   return optionAfter
-    ? "git grep reads its options before its pattern: an option after the pattern is read as a revision. Write every option before the pattern (CLAUDE.md, What is forbidden)."
+    ? "git grep reads its options before its pattern: an option after the pattern is read as a revision. Write every option before the pattern."
     : undefined;
 }
 
 function handsAPrivateIndexToTheCheck(command) {
   const shell = outsideHeredocsAndSingleQuotes(command);
   return /(^|[\s;&|(])(export\s+)?GIT_INDEX_FILE=/.test(shell) && /(scripts\/check\.sh|spec\/tools\/check\.py)/.test(shell)
-    ? "scripts/check.sh and spec/tools/check.py write the index they run on, so a private index handed to them comes back holding HEAD's entries. Run them on the worktree's own index, and the private index on git add -N and the rules test alone (.claude/agents/builder.md, Limits)."
+    ? "scripts/check.sh and spec/tools/check.py write the index they run on, so a private index handed to them comes back holding HEAD's entries. Run them on the worktree's own index, and the private index on git add -N and the rules test alone."
     : undefined;
 }
 
@@ -170,13 +170,13 @@ function restoresAFileFromTheIndex(command) {
       (/^git(\s+-C\s+\S+)?\s+restore(\s|$)/.test(invocation) && !/\s(--source|-s|--staged|-S)(\s|=|$)/.test(invocation)),
   );
   return fromTheIndex
-    ? "git checkout -- <path> and git restore <path> take the file from the index, not from HEAD, so a file staged since keeps its staged text. Name the commit: git checkout HEAD -- <path> (CLAUDE.md, What is forbidden)."
+    ? "git checkout -- <path> and git restore <path> take the file from the index, not from HEAD, so a file staged since keeps its staged text. Name the commit: git checkout HEAD -- <path>."
     : undefined;
 }
 
 function substitutesABacktickedText(command) {
   return outsideHeredocsAndSingleQuotes(command).replace(/\\`/g, "").includes("`")
-    ? "A backtick outside single quotes runs the text it holds as a command. Write $(...) for a substitution, and put Markdown with backticks in single quotes or a file (CLAUDE.md, What is forbidden)."
+    ? "A backtick outside single quotes runs the text it holds as a command. Write $(...) for a substitution, and put Markdown with backticks in single quotes or a file."
     : undefined;
 }
 
@@ -188,13 +188,13 @@ function assignsTheVariablePath(command) {
     new RegExp(start + String.raw`for\s+path\s+in(\s|$)`).test(shell) ||
     new RegExp(start + String.raw`(IFS=\S*\s+)?read(\s+-[A-Za-z]+)*(\s+[A-Za-z_][A-Za-z0-9_]*)*\s+path(\s|;|$)`).test(shell);
   return assigns
-    ? "zsh ties the variable path to PATH: an assignment to path, a loop over it or a read into it leaves the shell finding no command. Name the variable file or entry (CLAUDE.md, What is forbidden)."
+    ? "zsh ties the variable path to PATH: an assignment to path, a loop over it or a read into it leaves the shell finding no command. Name the variable file or entry."
     : undefined;
 }
 
 function readsAMachinesCredentials(command) {
   return /(~|\$\{?HOME\}?|\/Users\/[^/\s'"]+)\/(\.nuget\/NuGet\/|\.config\/NuGet\/|\.npmrc([^A-Za-z0-9_-]|$))/.test(command)
-    ? "A machine's NuGet and npm configuration hold clear-text tokens, and an agent read one into its transcript on 2026-11-11 (spec/NOTES.md). Read the repository's nuget.config instead (CLAUDE.md, What is forbidden)."
+    ? "A machine's NuGet and npm configuration hold clear-text tokens, and an agent read one into its transcript on 2026-11-11 (spec/NOTES.md). Read the repository's nuget.config instead."
     : undefined;
 }
 

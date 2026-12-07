@@ -5,7 +5,7 @@ Superseded by the [browser validation follow-up](browser-validation-proposal.md)
 Different routes or views with different validation rules get their own model and validator types. The
 framework derives the validator key from those types. The probe below reproduces a shared-key collision.
 A framework change needs a failing case that follows the typed-model rule.
-[View model rule](../../.claude/rules/views.md) · [Validation contract](../Core/DESIGN.md#q16-validation)
+[Validation contract](../Core/DESIGN.md#q16-validation)
 
 A bulk edit is one array in one request container. Every item uses the same row validator. The index tells
 the framework which field receives an error. The North and South example below concerns independently

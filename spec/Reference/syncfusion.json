@@ -2,7 +2,7 @@
   "component": "MultiSelect",
   "slice": "FusionMultiSelect<TValue>, M21.N1 of spec/FusionComponents/module.md",
   "ej2": "33.1.47",
-  "rule": "a member runs a cell only where EJ2's TypeScript declares it public with a concrete type, or a fact of spec/probes/facts.json pins what the browser hands or takes (spec/FusionComponents/decisions.md, the owner, 2026-11-09); value is M21.N1's Property<TValue>, typed by the bound member (M21.X1)",
+  "rule": "a member runs a cell only where EJ2's TypeScript declares it public with a concrete type, or a fact of spec/probes/facts.json pins what the browser hands or takes (the owner, 2026-11-09); value is M21.N1's Property<TValue>, typed by the bound member (M21.X1)",
   "chain": [
     "@syncfusion/ej2-dropdowns/src/multi-select/multi-select.d.ts:31 MultiSelect",
     "@syncfusion/ej2-dropdowns/src/drop-down-base/drop-down-base.d.ts:185 DropDownBase",
@@ -513,7 +513,7 @@
     },
     "absence.member": {
       "member": "index, which DropDownList declares and the MultiSelect chain does not",
-      "door": "Property<int?> on a test's declaration over the MultiSelect element, the drift arranged on purpose and suppressed naming its test (spec/Vendors/decisions.md, the vendor contract's SuppressMessage)",
+      "door": "Property<int?> on a test's declaration over the MultiSelect element, the drift arranged on purpose and suppressed naming its test (the vendor contract's SuppressMessage)",
       "cites": [
         "@syncfusion/ej2-dropdowns/src/drop-down-list/drop-down-list.d.ts:325"
       ],

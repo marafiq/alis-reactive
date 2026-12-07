@@ -2,7 +2,7 @@
 
 A condition and the branch it decides: the pipeline's door, `When`, `ElseIf` and `Else` over a typed condition built
 from comparisons, tests and `And`, `Or` and `Not`; and the one condition core that this door, a list's predicate and a
-validator's condition all write. Module 3 of `spec/CLAUDE.md`.
+validator's condition all write. Module 3.
 
 ## Core questions
 

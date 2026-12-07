@@ -1,8 +1,8 @@
 # Triggers and pipelines
 
 A handler and the pipeline it runs: on load, on a declared app event, under its handler's policy; and the app event
-itself, declared once, raised by a dispatch step or from markup, and heard with its typed payload. Module 1 of
-`spec/CLAUDE.md`.
+itself, declared once, raised by a dispatch step or from markup, and heard with its typed payload.
+Module 1.
 
 ## Core questions
 

@@ -2,7 +2,7 @@
 
 The Syncfusion EJ2 slices: each one declaration of a component's members and events by their JavaScript names, the
 payloads its events hand a listener, and the render helpers that render its element, built on the core's public
-surface as an app's own component is, with FusionMultiSelect the reference (D17.8). Module 21 of `spec/CLAUDE.md`.
+surface as an app's own component is, with FusionMultiSelect the reference (D17.8). Module 21.
 
 ## Core questions
 
@@ -983,7 +983,7 @@ features they give.
   `FusionCarousel.CarouselSlideDirection`, and its sidebar payload adds the `Cancel` EJ2 reads back on open and close.
 - Fusion ships no stylesheet, as no package does (`spec/REWRITE.md` section 2.9). Main's themes EJ2 on the design
   system's brand (`Alis.Reactive.Assets/fusion/syncfusion.entry.css:8-10` at 623dd4a27: the design system's
-  `brand.css`, EJ2's Tailwind 3 theme and its overrides), and nothing depends on a design system (`spec/CLAUDE.md`,
+  `brand.css`, EJ2's Tailwind 3 theme and its overrides), and nothing depends on a design system (the owner,
   2026-11-10). The redesign's styles FusionGrid's dialog form (`Alis.Reactive.Fusion/css/fusion.css:4` at 65fdf118d),
   whose container the slice writes with that class (`Alis.Reactive.Fusion/Components/FusionGrid/FusionGridEditTemplates.cs:202`
   at 65fdf118d), and colors an EJ2 input group whose input holds the invalid class (`Alis.Reactive.Fusion/css/fusion.css:23-24`

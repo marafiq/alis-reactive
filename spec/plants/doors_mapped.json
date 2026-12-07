@@ -3,12 +3,12 @@
   "name": "a module folder the module table does not name",
   "edits": [
    {
-    "file": "spec/CLAUDE.md",
-    "old": "| 5 | Elements | view author |",
-    "new": "| 5 | Element | view author |"
+    "file": "spec/tools/check.py",
+    "old": "(5, \"Elements\", \"view author\")",
+    "new": "(5, \"Element\", \"view author\")"
    }
   ],
-  "expect": "spec/Elements/features.json: Elements is no module of spec/CLAUDE.md"
+  "expect": "spec/Elements/features.json: Elements is no module of MODULES"
  },
  {
   "name": "a features.json naming another module",

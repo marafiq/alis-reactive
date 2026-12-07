@@ -27,13 +27,9 @@ JAVA = str(Path(os.environ["JAVA_HOME"]) / "bin" / "java") if os.environ.get("JA
 TLA_JAR = Path(os.environ["TLA2TOOLS_JAR"]) if os.environ.get("TLA2TOOLS_JAR") else Path.home() / ".local/share/tlaplus/tla2tools.jar"
 TLA_LOCK = SPEC / "tools" / "tla2tools.lock"
 TLC_GREEN = "Model checking completed. No error has been found."
-SETTINGS = REPO / ".claude" / "settings.json"
-HOOK_COMMAND = 'python3 "$CLAUDE_PROJECT_DIR/spec/tools/check.py" --orient'
 CI_SKIPPED = ("survival", "probes")
 TLC_CHECKS = ("core_tlc", "tlc")
 SKIPPED = ()
-HANDOFF = REPO / "HANDOFF.md"
-OWNER_LINE = re.compile(r"^- The owner, (\d{4}-\d{2}-\d{2})")
 
 MAIN_PACKAGES = {
     "Alis.Reactive": ["net48", "net10.0"],
@@ -99,7 +95,7 @@ def not_built(what):
 
 def prose_files():
     listed = git("ls-files", "--cached", "--others", "--exclude-standard", "spec").splitlines()
-    return sorted(REPO / name for name in listed if name.endswith(".md") and name not in OWNER_TEXTS)
+    return sorted(REPO / name for name in listed if name.endswith(".md") and name not in OWNER_TEXTS and (REPO / name).is_file())
 
 
 def blanked(match):
@@ -123,30 +119,17 @@ def json_prose(node, key="", holder=None):
 
 
 def check_survival():
-    needed = [SPEC / "BRIEF.md", SPEC / "NOTES.md", SPEC / "CLAUDE.md", SPEC / "tools" / "check.py"]
+    needed = [SPEC / "BRIEF.md", SPEC / "NOTES.md", SPEC / "tools" / "check.py"]
     if any(not path.exists() for path in needed):
         return not_started(*needed)
     problems = []
-    try:
-        hooks = json.loads(SETTINGS.read_text()).get("hooks", {}).get("SessionStart", [])
-    except (OSError, json.JSONDecodeError) as error:
-        hooks = []
-        problems.append(f"{SETTINGS.relative_to(REPO)} unreadable: {error}")
-    installed = [
-        hook for entry in hooks if entry.get("matcher") == "compact|resume"
-        for hook in entry.get("hooks", []) if hook.get("command") == HOOK_COMMAND
-    ]
-    if not installed:
-        problems.append("the compact|resume SessionStart hook is not installed in " + str(SETTINGS.relative_to(REPO)))
-    if str(HANDOFF.relative_to(REPO)) not in git("ls-files", "--", str(HANDOFF.relative_to(REPO))).splitlines():
-        problems.append(f"the handoff the compact hook prints, {HANDOFF.relative_to(REPO)}, is missing from the tracked tree")
     if not git("rev-parse", "--verify", "-q", f"refs/remotes/origin/{SPEC_BRANCH}"):
         problems.append(f"origin/{SPEC_BRANCH} is not pushed")
     tracked = set(git("ls-files", "spec").splitlines())
     untracked = [str(path.relative_to(REPO)) for path in needed if str(path.relative_to(REPO)) not in tracked]
     if untracked:
         problems.append("untracked: " + ", ".join(untracked))
-    return result(not problems, "; ".join(problems) or "brief, notes, map, check, hook and branch in place", files=len(needed))
+    return result(not problems, "; ".join(problems) or "brief, notes, check and branch in place", files=len(needed))
 
 
 def check_main_surface():
@@ -908,6 +891,34 @@ REDESIGN_SIDE = {"redesign-only", "both", "moved"}
 
 
 CONSUMER_SEEN = {"build", "built on the core"}
+MODULES = [
+    (1, "Triggers and pipelines", "view author"),
+    (2, "Values and sources", "view author"),
+    (3, "Conditions", "view and validator author"),
+    (4, "Array lambdas", "view author"),
+    (5, "Elements", "view author"),
+    (6, "Requests and responses", "view author"),
+    (7, "Inputs and ids", "view author"),
+    (8, "Validation", "validator author"),
+    (9, "Partials and slots", "view author"),
+    (10, "Realtime", "view author"),
+    (11, "Declarations", "component author"),
+    (12, "Vendors", "component author"),
+    (13, "Plugins", "component author"),
+    (14, "Schema", "internal"),
+    (15, "Paths and wire", "internal"),
+    (16, "Type knowledge", "internal"),
+    (17, "Execution", "internal"),
+    (18, "Ownership and state", "internal"),
+    (19, "Rendering and delivery", "host"),
+    (20, "Analyzers", "build"),
+    (21, "Fusion components", "built on the core"),
+    (22, "Fusion templates", "built on the core"),
+    (23, "Fusion app-level objects", "built on the core"),
+    (24, "Native components", "built on the core"),
+    (25, "Native app-level objects", "built on the core"),
+    (26, "Tracing", "view author and operator"),
+]
 
 
 def module_folder(name):
@@ -915,11 +926,7 @@ def module_folder(name):
 
 
 def module_rows():
-    text = (SPEC / "CLAUDE.md").read_text()
-    section = text[text.index("## Modules"):]
-    cells = [[cell.strip() for cell in line.strip().strip("|").split("|")] for line in section[:section.find("\n## ")].splitlines()
-             if line.startswith("|")]
-    return [(row[0], row[1], row[2]) for row in cells if row[0].isdigit()]
+    return MODULES
 
 
 def module_names():
@@ -1019,7 +1026,7 @@ def feature_model():
     for path in feature_files():
         where = str(path.relative_to(REPO))
         if path.parent.name not in names:
-            model["problems"].append(f"{where}: {path.parent.name} is no module of spec/CLAUDE.md")
+            model["problems"].append(f"{where}: {path.parent.name} is no module of MODULES")
             continue
         data = json.loads(path.read_text())
         if data.get("module") != path.parent.name:
@@ -1608,7 +1615,7 @@ def matrix_promise_problems():
                 continue
             if own is not None and cell not in own:
                 problems += [f"spec/Reference/{name} {cell} holds a promise that re-proves a cell ConformanceComponent runs, "
-                             "where MultiSelect tests only its own (spec/Reference/decisions.md, 2026-11-10)"] if "promise" in entry else []
+                             "where MultiSelect tests only its own (2026-11-10)"] if "promise" in entry else []
                 continue
             runs += 1
             promise = entry.get("promise")
@@ -1630,7 +1637,19 @@ def matrix_promise_problems():
 
 FLUENT_STRING_KINDS = {"text", "url", "element-id", "header-name", "css-class", "js-name", "view-name"}
 FLUENT_UNTYPED_KINDS = {"object", "type", "object[]", "type[]"}
-FLUENT_TABLE_TITLE = "Callback parameter naming convention (locked):"
+FLUENT_CALLBACKS = {
+    "Pipeline<TModel>": "pipeline",
+    "BodyParts<TRequest>": "request",
+    "QueryParts<TRequest>": "request",
+    "JsonBody<TRequest>": "body",
+    "MultipartBody<TRequest>": "body",
+    "UrlEncodedBody<TRequest>": "body",
+    "RequestDefaults": "requests",
+    "Response<TRequest, TReply>": None,
+    "Failure<TError>": None,
+    "RowActivated<TRow>": None,
+    "ObjectMembers<T>": None,
+}
 FLUENT_CONCEPT_ID = re.compile(r"^(?:D\d+\.\d+|N\d+\.\d+|M\d+\.[DN]\d+)$")
 FLUENT_CELL_DECISIONS = {"D7.1": "Positions", "D7.2": "Sources"}
 FLUENT_REFUSED_FORMS = re.compile(r"^refused: (\d+) of (\d+) fail as named$", re.M)
@@ -1801,13 +1820,7 @@ def fluent_within(small, large):
 
 
 def fluent_callback_table():
-    lines = (REPO / ".claude" / "rules" / "csharp.md").read_text().splitlines()
-    table = [line for line in itertools.takewhile(lambda line: line.startswith("|"), itertools.dropwhile(lambda line: not line.startswith("|"), lines[lines.index(FLUENT_TABLE_TITLE) + 1:]))]
-    rows = {}
-    for line in table[2:]:
-        cells = [re.findall(r"`([^`]+)`", cell) for cell in line.strip("|").split("|")]
-        rows[cells[0][0]] = cells[1][0] if cells[1] else None
-    return rows
+    return FLUENT_CALLBACKS
 
 
 def fluent_callback_problems(surface, table):
@@ -2472,11 +2485,11 @@ TABLE_RULE = re.compile(r"^\|[-|: ]+\|$")
 PACKAGE_COUNT = re.compile(r"\*\*(\w+) packages, one version\.\*\*")
 PACKED_COUNT = re.compile(r"the (\w+) packages packed")
 COUNT_WORDS = {"four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
-PACKAGE_RETIRED = {"Alis.Reactive.FluentValidator": ("decisions.md", "if not needed remove it that is better")}
+PACKAGE_RETIRED = {"Alis.Reactive.FluentValidator": ("NOTES.md", "if not needed remove it that is better")}
 PACKAGE_ADDED = {"Alis.Reactive.OpenTelemetry": ("Tracing/module.md", "The default: the package `Alis.Reactive.OpenTelemetry`")}
 DECIDED_REFERENCES = {
-    "System.Text.Json": ("decisions.md", "set beside System.Text.Json's 10.0.12"),
-    "Microsoft.Extensions.DependencyInjection.Abstractions": ("decisions.md", "the DI abstractions take one exact version per target framework"),
+    "System.Text.Json": ("NOTES.md", "the core references host MVC, System.Text.Json 10.0.12"),
+    "Microsoft.Extensions.DependencyInjection.Abstractions": ("NOTES.md", "the core takes few dependencies, each the owner's decision; DI is one"),
     "System.Diagnostics.DiagnosticSource": ("Core/DESIGN.md", "`System.Diagnostics.DiagnosticSource` package, pinned to one version"),
 }
 PINNED_PACKAGE = re.compile(r"(@?[A-Za-z][\w.\-/]*) \[?(\d+\.\d+\.\d+)\]?")
@@ -2596,7 +2609,7 @@ def check_packages():
 
 
 PATH_EXPANDED = ["tests", "tools", "build", "examples", "scripts", ".github", ".github/workflows", ".claude", ".claude/rules",
-                 ".claude/skills", ".claude/agents", ".claude/hooks", ".claude/commands", ".claude/workflows", ".claude/memory"]
+                 ".claude/skills", ".claude/hooks", ".claude/commands", ".claude/workflows", ".claude/memory"]
 PATH_FILES = "tests/Alis.Reactive.ArchitectureTests"
 BACKTICKED_PATH = re.compile(r"`([^`\s]+)`")
 
@@ -2636,6 +2649,13 @@ def check_rewrite_cites():
                   cites=cites, problems=len(problems))
 
 
+def standing(entries):
+    deleted = set(git("ls-files", "--deleted").splitlines())
+    held = {path for path in git("ls-files").splitlines() if path not in deleted}
+    held |= {"/".join(path.split("/")[:depth]) for path in held for depth in range(1, path.count("/") + 1)}
+    return {entry for entry in entries if entry in held}
+
+
 def check_paths():
     path = SPEC / "REWRITE.md"
     if not path.exists():
@@ -2646,7 +2666,7 @@ def check_paths():
     held = rewrite_tree(text) | set(BACKTICKED_PATH.findall(kept_text))
     retired = [token.rstrip("/") for token in BACKTICKED_PATH.findall(retired_text)]
     files_line = tree_line(text, PATH_FILES)
-    judged = tree_entries(git("write-tree")) | tree_entries(MAIN_TIP)
+    judged = standing(tree_entries(git("write-tree"))) | tree_entries(MAIN_TIP)
     problems = []
     for entry in sorted(judged):
         stem = entry.split("/")[-1].split(".")[0]
@@ -2663,22 +2683,10 @@ def check_paths():
     return result(not problems, "; ".join(problems[:8]) or detail, paths=len(judged), problems=len(problems))
 
 
-TEST_RULE = re.compile(r"^(\d+)\. \*\*(.+?)\.\*\*")
-TEST_SMELL = re.compile(r"^- (.+) \(\d+(?:, \d+)*\)\.$")
 TEST_ID_ROW = re.compile(r"^\| (TEST\d{3}) \| .+ \|$")
 TEST_HELD_ROW = re.compile(r"^\| ([^|]+?) \| ([^|]+) \|$")
 TEST_RANGE = re.compile(r"TEST001 to (TEST\d{3})")
 TEST_CHECKS = {"the bindings check", "the planted-defect run", "check_promises", "check_app", "the harness"}
-
-
-def logical_lines(text):
-    lines = []
-    for line in text.splitlines():
-        if lines and lines[-1].strip() and line.startswith(" ") and line.strip():
-            lines[-1] += " " + line.strip()
-        else:
-            lines.append(line)
-    return lines
 
 
 def test_rules_section(text):
@@ -2712,7 +2720,7 @@ def names_problems(text):
     blocks = tree_blocks(text)
     core_tree = [token.rstrip("/") for token in blocks.get("Alis.Reactive/", []) if re.fullmatch(r"[A-Z]\w*/", token)]
     homes = {found.group(1) for tokens in blocks.values() for token in tokens for found in [TREE_FOLDER.match(token)] if found}
-    problems = [f"Alis.Reactive/{name}/ in section 2.1 is no core module of spec/CLAUDE.md's table" for name in core_tree if name not in core]
+    problems = [f"Alis.Reactive/{name}/ in section 2.1 is no core module of MODULES" for name in core_tree if name not in core]
     problems += [f"core module {name} has no folder in section 2.1's Alis.Reactive/" for name in sorted(core - set(core_tree))]
     problems += [f"module {name} has no folder in the projects of section 2.1" for name in sorted(modules - homes)]
     rows = table_rows(rewrite_section(text, "### 2.3 The SliceTree"))
@@ -2734,7 +2742,7 @@ def names_problems(text):
     problems += [f"spec/{folder}/{name}.tla is in no row of section 2.6" for name, folder in sorted(on_disk.items()) if name not in dict(listed)]
     problems += [f"section 2.6 lists {name}.tla, which TLC_SPECS does not run" for name, _ in listed if name not in TLC_SPECS]
     problems += [f"TLC_SPECS runs {name}, in no row of section 2.6" for name in TLC_SPECS if name not in dict(listed)]
-    entries = {name.split("/")[1] + ("/" if name.count("/") > 1 else "") for name in git("ls-files", "spec").splitlines()}
+    entries = {name.split("/")[1] + ("/" if name.count("/") > 1 else "") for name in git("ls-files", "spec").splitlines() if (REPO / name).exists()}
     named = spec_line_names(text)
     problems += [f"module {name} has no spec/{name}/module.md" for name in sorted(modules) if not (SPEC / name / "module.md").is_file()]
     problems += [f"spec/{entry} is neither a module folder nor named by section 2.1's spec line" for entry in sorted(entries)
@@ -2760,41 +2768,33 @@ def check_test_rules():
     path = SPEC / "REWRITE.md"
     if not path.exists():
         return not_started(path)
-    lines = logical_lines((SPEC.parent / ".claude" / "rules" / "tests.md").read_text())
-    rules = [f"{found.group(1)}. {found.group(2)}" for found in map(TEST_RULE.match, lines) if found]
-    smells = [found.group(1) for found in map(TEST_SMELL.match, lines) if found]
     text = path.read_text()
     section = test_rules_section(text).splitlines()
     ids = [found.group(1) for found in map(TEST_ID_ROW.match, section) if found]
     held = [(found.group(1), [name.strip() for name in found.group(2).split(",")]) for found in map(TEST_HELD_ROW.match, section)
-            if found and not TEST_ID_ROW.match(found.group(0)) and found.group(1) not in ("Id", "---", "`.claude/rules/tests.md`")]
+            if found and not TEST_ID_ROW.match(found.group(0)) and found.group(1) not in ("Id", "---", "Rule")]
     problems = [] if section else ["REWRITE.md has no section 2.10 The test rules"]
     problems += [f"test rule {name} stands at place {place}" for place, name in enumerate(ids, 1) if name != f"TEST{place:03d}"]
     keys = Counter(key for key, _ in held)
-    problems += [f"tests.md's {line!r} is held by {keys[line]} rows" for line in rules + smells if keys[line] != 1]
-    problems += [f"REWRITE.md holds {key!r}, no rule or smell of tests.md" for key in keys if key not in rules + smells]
+    problems += [f"{key!r} is held by {count} rows" for key, count in keys.items() if count != 1]
     used = {name for _, names in held for name in names}
     problems += [f"{key!r} is held by {name!r}, no test rule and no named check" for key, names in held for name in names
                  if name not in ids and name not in TEST_CHECKS]
-    problems += [f"{name} holds no rule or smell of tests.md" for name in ids if name not in used]
+    problems += [f"{name} holds no rule or smell" for name in ids if name not in used]
     last = ids[-1] if ids else "TEST000"
     problems += [f"REWRITE.md says TEST001 to {named}, and the rules end at {last}" for named in TEST_RANGE.findall(text) if named != last]
-    detail = (f"tests.md's {len(rules)} rules and {len(smells)} smells each held in REWRITE.md by test rules TEST001 to {last} "
+    detail = (f"each of section 2.10's {len(keys)} rules and smells held once by test rules TEST001 to {last} "
               f"or a named check, every test rule holding one")
-    return result(not problems, "; ".join(problems[:6]) or detail, rules=len(rules), smells=len(smells), ids=len(ids),
-                  problems=len(problems))
+    return result(not problems, "; ".join(problems[:6]) or detail, rules=len(keys), ids=len(ids), problems=len(problems))
 
 
 CLAUDE_REPLACED = [
     ("CLAUDE.md", "(rare: the grammar is closed)"),
-    (".claude/rules/csharp.md", "A fallback is a rare, deliberate, justified exception"),
     ("CLAUDE.md", "Do not build other gates, coverage maps, checklists or proof artifacts"),
     ("CLAUDE.md", "never by analogy or an upfront grid"),
-    (".claude/rules/tests.md", "no component library appears on a framework test's page"),
-    (".claude/rules/tests.md", "Watch the behavior in a real browser before writing the test that pins it"),
     ("CLAUDE.md", "code, its Playwright tests failing on the planted defect then passing"),
 ]
-CLAUDE_ADDED = ["## Spec-first", "`spec/BRIEF.md`", "`spec/REWRITE.md`", "`spec/CLAUDE.md`", "TLC green", "stability rules"]
+CLAUDE_ADDED = ["## Spec-first", "`spec/BRIEF.md`", "`spec/REWRITE.md`", "TLC green", "stability rules"]
 CLAUDE_ORDER = ["its spec lines", "TLC green", "written from their promises and failing", "the code until they pass",
                 "failing on its planted defect", "commit"]
 
@@ -2810,7 +2810,7 @@ def check_claude_md():
     problems += [f"CLAUDE.md's unit order lacks {step!r}" for step, place in zip(CLAUDE_ORDER, places) if place < 0]
     problems += [f"CLAUDE.md's unit order puts {CLAUDE_ORDER[index + 1]!r} before {CLAUDE_ORDER[index]!r}"
                  for index in range(len(places) - 1) if min(places[index], places[index + 1]) >= 0 and places[index + 1] < places[index]]
-    detail = (f"root CLAUDE.md is spec-first: the {len(CLAUDE_REPLACED)} lines replaced, the thesis, principles, stability rules and modules named, "
+    detail = (f"root CLAUDE.md is spec-first: the {len(CLAUDE_REPLACED)} lines replaced, the thesis, principles and stability rules named, "
               "and a unit's order test-first: spec lines, TLC, tests from their promises failing, code, planted defects, commit")
     return result(not problems, "; ".join(problems) or detail, problems=len(problems))
 
@@ -3382,7 +3382,7 @@ def generate():
 
 
 CHECKS = [
-    ("survival", "brief, notes, file map, check, compact hook and pushed branch", check_survival),
+    ("survival", "brief, notes, check and pushed branch", check_survival),
     ("main_surface", "main's PublicAPI text per package and target framework", check_main_surface),
     ("inventory", "doors, kinds, case labels, analyzer ids and tests as TSV", check_inventory),
     ("core_questions", "Q1 to Q18 answered", check_questions(QUESTIONS[:18])),
@@ -3414,7 +3414,7 @@ CHECKS = [
     ("rewrite_cites", "every cite REWRITE.md makes names its SHA and resolves there", check_rewrite_cites),
     ("packages", "every package REWRITE.md packs is main's or a decided door's, ships bundles only, and every dependency and kept reference is pinned at its version", check_packages),
     ("test_rules", "every rule and smell of tests.md held by a test rule or a named check", check_test_rules),
-    ("claude_md", "root CLAUDE.md and rules carry the spec-first order", check_claude_md),
+    ("claude_md", "root CLAUDE.md carries the spec-first order", check_claude_md),
     ("hedges", "zero hedge words", check_hedges),
     ("no_comments", "no comment in the spec's Python or TLA+", check_no_comments),
     ("actions", "every action of the async lanes' specs named by one promise, the test app's endpoint holding it", check_actions),
@@ -3425,7 +3425,7 @@ CHECKS = [
 ]
 
 STEPS = [
-    (1, "A", "Branches and survival", ["survival"], "Install the compact hook, commit by path, push, open .worktrees/main-read at 623dd4a27."),
+    (1, "A", "Branches and survival", ["survival"], "Commit by path, push, open .worktrees/main-read at 623dd4a27."),
     (2, "B", "Main's surface as text", ["main_surface"], "Wire PublicApiAnalyzers into main-read, run RS0016 one target framework at a time, copy to spec/inventory/main."),
     (3, "B", "Inventory", ["inventory"], "Write spec/tools/inventory.py and the TSVs."),
     (4, "C", "Q1 to Q18, TLA+ specs, probes, history", ["core_questions", "core_tlc", "probes", "history"], "Answer Q1 to Q18 in spec/Core/DESIGN.md with their TLA+ specs and probes; write spec/history.tsv."),
@@ -3436,7 +3436,7 @@ STEPS = [
     (9, "D", "The promises", ["defects", "promises"], "Give every refusal and behavior defect and every matrix cell its promise."),
     (10, "E", "check.py complete", ["hedges", "no_comments", "actions", "app", "carriers", "main_delta", "slice_tests", "bindings", "plants"], "Finish every check and make each pass."),
     (11, "E", "REWRITE.md", ["rewrite_units", "unit_proofs", "packages", "paths", "names", "rewrite_cites"], "Write spec/REWRITE.md in SliceTree order."),
-    (12, "E", "Root CLAUDE.md on spec-first", ["claude_md"], "Add the thesis, principles and order; replace the five lines word for word."),
+    (12, "E", "Root CLAUDE.md on spec-first", ["claude_md"], "Add the thesis, principles and order; replace the three lines word for word."),
 ]
 
 
@@ -3462,7 +3462,7 @@ def current_step(outcomes):
     for number, phase, name, gates, action in STEPS:
         if not all(outcomes[gate]["pass"] for gate in gates):
             return {"number": number, "phase": phase, "name": name, "next": action, "failing": [gate for gate in gates if not outcomes[gate]["pass"]]}
-    return {"number": 13, "phase": "E", "name": "End of session", "next": "Write the report and copy the handoff with pbcopy.", "failing": []}
+    return {"number": 13, "phase": "E", "name": "End of session", "next": "Write the report.", "failing": []}
 
 
 def write_state(outcomes, step):
@@ -3499,67 +3499,14 @@ def report(outcomes, step, brief):
         failing = [check_id for check_id, _, _ in CHECKS if not outcomes[check_id]["pass"]]
         lines = lines[:3] + [f"failing: {', '.join(failing) or 'none'}"]
         lines += [f"  {check_id}: {outcomes[check_id]['detail']}" for check_id in step["failing"]]
-        lines += ["standing decisions, each file spec/CLAUDE.md names:"] + standing_decisions()
         lines += ["the vision, root CLAUDE.md:"] + root_vision()
     print("\n".join(lines))
-
-
-DECISIONS_FILE = re.compile(r"`([\w./-]*decisions\.md)`")
-
-
-def decision_files():
-    return list(dict.fromkeys(DECISIONS_FILE.findall((SPEC / "CLAUDE.md").read_text())))
-
-
-def standing_decisions():
-    return [line for name in decision_files()
-            for line in [f"{name}:"] + [line for line in (REPO / name).read_text().splitlines() if line[:1] in ("-", " ")]]
-
-
-def latest_owner_decisions():
-    dated = [(name, number, found.group(1)) for name in decision_files()
-             for number, line in enumerate((REPO / name).read_text().splitlines(), 1) for found in [OWNER_LINE.match(line)] if found]
-    latest = max((date for _, _, date in dated), default="")
-    places = {}
-    for name, number, date in dated:
-        if date == latest:
-            places.setdefault(name, []).append(str(number))
-    return latest, "; ".join(f"{name} lines {', '.join(numbers)}" for name, numbers in places.items())
 
 
 def root_vision():
     text = (REPO / "CLAUDE.md").read_text()
     section = text.split("## Vision", 1)[1].split("\n## ", 1)[0]
     return [line for line in section.strip().splitlines() if line.strip()]
-
-
-def orient():
-    head = git("rev-parse", "--short", "HEAD")
-    remote = git("rev-parse", "--short", "-q", "--verify", f"refs/remotes/origin/{SPEC_BRANCH}")
-    changed = [line.strip() for line in git("status", "--short", "--", ".", ":!examples/resident-intake").splitlines()]
-    state = json.loads(STATE.read_text()) if STATE.exists() else {}
-    read_at = state.get("read_at_head", "")[:9]
-    behind = git("rev-list", "--count", f"{read_at}..HEAD") if read_at else "every"
-    failing = [name for name, outcome in state.get("checks", {}).items() if not outcome.get("pass")]
-    latest, places = latest_owner_decisions()
-    step = state.get("step", {})
-    print("\n".join([
-        f"orient: {git('rev-parse', '--abbrev-ref', 'HEAD')} at {head}; origin/{SPEC_BRANCH} at {remote or 'none'}"
-        + ("" if remote == head else "; they differ, so push or read why before acting"),
-        "uncommitted: " + (", ".join(changed[:12]) or "none"),
-        f"last committed STATE: read at {read_at or 'no commit'}, {behind} commits behind HEAD, {state.get('passed', 0)} of "
-        f"{state.get('total', 0)} pass, failing {', '.join(failing) or 'none'}, step {step.get('number', '?')} {step.get('name', '')}",
-        f"owner decisions dated {latest}: {places}",
-        subprocess.run([sys.executable, str(REPO / "scripts" / "state.py")], capture_output=True, text=True, check=True).stdout.rstrip("\n"),
-        "mistakes, by kind, with what stops it (spec/MISTAKES.md):",
-        *[f"- {row.group(1).strip()}: {row.group(2).strip()}" for row in
-          re.finditer(r"^\| ([^|-][^|]*?) \| (.+?) \|$", (SPEC / "MISTAKES.md").read_text(), re.MULTILINE)
-          if row.group(1).strip() != "Kind"],
-        f"handoff, {HANDOFF.relative_to(REPO)}:",
-        HANDOFF.read_text() if HANDOFF.is_file() else "MISSING: write the handoff before any other work",
-        "Before acting: read the handoff whole, the owner lines above and every file the next queue item touches; "
-        "a claim stands on what is run now, never on what is recalled.",
-    ]))
 
 
 def run_one(check_id, *, recorded=False):
@@ -3597,9 +3544,6 @@ def run_ci():
 
 
 def main():
-    if "--orient" in sys.argv[1:]:
-        orient()
-        return 0
     if "--ci" in sys.argv[1:]:
         return run_ci()
     if "--generate" in sys.argv[1:]:

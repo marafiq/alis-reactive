@@ -48,8 +48,8 @@
   "edits": [
    {
     "file": "spec/Elements/module.md",
-    "old": "its children read as a list. Module 5 of `spec/CLAUDE.md`.",
-    "new": "its children read as a list (M5.D1). Module 5 of `spec/CLAUDE.md`."
+    "old": "its children read as a list. Module 5.",
+    "new": "its children read as a list (M5.D1). Module 5."
    }
   ],
   "expect": "spec/Elements/module.md cites M5.D1, which no features.json meaning states"

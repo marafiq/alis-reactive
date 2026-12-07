@@ -90,7 +90,7 @@ const keys: { readonly [Key in keyof SliceFacts]-?: true } = {
   handPart: true,
 };
 
-export const factKeys: readonly string[] = Object.keys(keys);
+const factKeys: readonly string[] = Object.keys(keys);
 
 export const scriptEnding = ".onboard.ts";
 

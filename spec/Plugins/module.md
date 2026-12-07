@@ -2,7 +2,7 @@
 
 The escape hatch: a JavaScript object the page's own code provides by name, with no element, for work the DSL does
 not express (URL, DOM and array APIs), declared as a `Plugin` whose members are typed and reached by its type.
-Module 13 of `spec/CLAUDE.md`.
+Module 13.
 
 ## Core questions
 

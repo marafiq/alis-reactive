@@ -2,8 +2,8 @@
 
 How a view's plan and the framework's browser files reach the page on each host: the plan rendered as one script of
 plan data, every file the packages ship linked by a URL that carries its content hash, a package that writes into an
-app's project only into a folder git ignores, and the app's registrations a view reads on net48 and on net10. Module
-19 of `spec/CLAUDE.md`.
+app's project only into a folder git ignores, and the app's registrations a view reads on net48 and on net10.
+Module 19.
 
 ## Core questions
 

@@ -110,7 +110,7 @@ The owner tested the redesign on net48 and it works flawlessly there. The compil
      - generics and their constraints (`where T : new()`);
      - the first-party System.Text.Json contract (`JsonSerializerOptions.GetTypeInfo`), which names and encodes members as the net10 endpoint does.
    - On net48 the endpoint reads a JSON body through `JavaScriptSerializer`, matching CLR names and ignoring case (aspnetwebstack `JsonValueProviderFactory.cs:59`, `:77`). Q2 settles one member naming per host.
-   - Each exception is the owner's decision, listed by file:line with its reason in `spec/CLAUDE.md`.
+   - Each exception is the owner's decision, listed by file:line with its reason.
    - The rewrite adds an analyzer that fails the build on any other use.
    - Today's sites are in evidence B11, and Q18 settles each one.
 5. **Typed.** No `object`, no `System.Type`, no string that names a member (ALIS009). Strings appear only for text, URLs, developer-chosen ids, header names, CSS classes, view names (the owner, gate 2's G6), and JavaScript names at the vendor and plugin boundary.
@@ -506,7 +506,7 @@ Native, `Alis.Reactive.Native`:
 20. **Native components:** NativeActionLink, NativeButton, NativeCheckBox, NativeCheckList, NativeDropDown, NativeHiddenField, NativeRadioGroup, NativeTextArea, NativeTextBox.
 21. **Native app-level objects:** NativeDrawer (`BeforeClose`) and NativeLoader.
 
-The session corrects this list from the inventory. `spec/CLAUDE.md` holds the corrected list and replaces this one.
+The session corrects this list from the inventory. `MODULES` in `spec/tools/check.py` holds the corrected list and replaces this one.
 
 ## 7a. Leads from three blind pilots, 2026-11-05
 Each pilot ran one part of this brief on its own. Their drafts are in `~/.claude/projects/-Users-muhammadadnanrafiq-Documents-Code-alis-reactive-framework-1-0-Alis-Reactive/handoff/2026-11-05-spec-first/`. They are leads, not evidence:
@@ -659,8 +659,6 @@ The session will compact several times. The summary loses detail, so everything 
 - **`spec/BRIEF.md`:** this brief, copied in step 1 from `~/.claude/projects/-Users-muhammadadnanrafiq-Documents-Code-alis-reactive-framework-1-0-Alis-Reactive/handoff/2026-11-05-spec-first/BRIEF.md`, which holds the same text. Until the branch exists, that copy is the brief. After a compaction, re-read the section you are working in.
 - **`spec/STATE.json`:** written only by `check.py`, never by hand. It holds the current phase and step, each check's pass or fail with counts, and the next action.
 - **`spec/NOTES.md`:** append-only, at most two lines per entry. Each entry is a decision, a fact, or an owner answer, with its evidence (a command result or a file:line). Nothing else goes in it.
-- **A SessionStart hook with matcher `compact|resume`,** in the tracked `.claude/settings.json`. Its command runs `spec/tools/check.py --orient` of the checkout the session starts in, which prints the branch against its remote, the state `scripts/state.py` reads from git, the owner's latest decisions and `HANDOFF.md`, the repo's handoff. Nothing a session reads after a compaction lives outside the repo (the owner, 2026-11-18); the hook this brief first placed in a machine's own settings printed a file of the lead's private folder.
-  - A SessionStart hook's plain stdout is added to the context.
 - **Commit and push after every step,** and after every module in steps 6 to 9. A step is never half on disk.
 - **Context hygiene:**
   - read code by file:line range, never whole large files;
@@ -696,8 +694,7 @@ The session will compact several times. The summary loses detail, so everything 
   git worktree add .worktrees/spec-first -b feature/spec-first 65fdf118d
   ```
 - Copy the brief: `cp ~/.claude/projects/-Users-muhammadadnanrafiq-Documents-Code-alis-reactive-framework-1-0-Alis-Reactive/handoff/2026-11-05-spec-first/BRIEF.md spec/BRIEF.md`.
-- Write an empty `spec/NOTES.md`, `spec/CLAUDE.md` (the module list and the file map) and a first `spec/tools/check.py`. The first `check.py` prints which checks exist and writes `STATE.json`.
-- Install the compact hook and prove it by running its command by hand.
+- Write an empty `spec/NOTES.md` and a first `spec/tools/check.py`. The first `check.py` prints which checks exist and writes `STATE.json`.
 - Commit, and push with `git push origin HEAD:refs/heads/feature/spec-first`.
 - Read main at 623dd4a27 in a detached worktree, `.worktrees/main-read`.
 
@@ -801,7 +798,7 @@ today's and proposed, stay in their features' rows, one carrier (the owner, gate
 - **One concept, one name, in every context.**
 - **Every value position takes every source** (the Q7 matrix). Each cell is a sentence, or refused with a reason the owner approves.
 - **The same meaning has the same shape** across modules.
-- **Callback parameter names** follow the locked table in `.claude/rules/csharp.md`.
+- **Callback parameter names** follow the locked table `FLUENT_CALLBACKS` in `spec/tools/check.py`.
 - **No string names a member.**
 
 **Owner gate 2:** present one decision. It holds:
@@ -842,7 +839,7 @@ Wait for the owner's yes.
 - hedge words 0.
 
 **11. `spec/REWRITE.md`.**
-- Units go in the order pages need doors, after a walking skeleton that gives every `SliceTree.txt` row its folder and its thinnest door; ALIS010 refuses a use of a later row at every commit (`Alis.Reactive.Analyzers/SliceTree/SliceTreeAnalyzer.cs:308-311`). The lead's decision of 2026-11-10 (spec/CLAUDE.md): a unit for the first row alone has no page to prove it on.
+- Units go in the order pages need doors, after a walking skeleton that gives every `SliceTree.txt` row its folder and its thinnest door; ALIS010 refuses a use of a later row at every commit (`Alis.Reactive.Analyzers/SliceTree/SliceTreeAnalyzer.cs:308-311`). The lead's decision of 2026-11-10: a unit for the first row alone has no page to prove it on.
 - Each unit lists its feature ids; each feature names its core answers, schema nodes, sentences, counterexamples and tests, and `check.py` prints the tests each unit lands.
 - `check.py` checks that every feature id is in exactly one unit.
 
@@ -851,14 +848,11 @@ Wait for the owner's yes.
   - the thesis;
   - these principles;
   - the stability rules;
-  - the order a unit runs in: spec, TLC green, code, Playwright promises, commit;
-  - the module table, pointing at `spec/CLAUDE.md`.
-- Replace five lines, each found word for word first:
+  - the order a unit runs in: spec, TLC green, code, Playwright promises, commit.
+- Replace three lines, each found word for word first:
   - "(rare: the grammar is closed)";
-  - the "rare, deliberate, justified exception" line in `.claude/rules/csharp.md`;
   - "Do not build other gates, coverage maps, checklists or proof artifacts";
-  - the upfront-grid clause in the root-cause rule;
-  - "no component library appears on a framework test's page" in `.claude/rules/tests.md`.
+  - the upfront-grid clause in the root-cause rule.
 
 ## 14. Tools: installed and proven 2026-11-05
 - **Java:** `/opt/homebrew/opt/openjdk/bin/java`, OpenJDK 27.0.1. `/usr/bin/java` is the macOS stub and fails.
@@ -889,7 +883,7 @@ Wait for the owner's yes.
   - `check.py` greps the prose the spec authors: DESIGN.md, schema.md, every module.md, and the prose fields of the JSON files.
   - It does not grep quoted code or test names.
   - Write "nullable" or "non-nullable" where the code says "may be empty".
-- **Module names** come only from this brief, and from `spec/CLAUDE.md` once it exists.
+- **Module names** come only from this brief, and from `MODULES` in `spec/tools/check.py`.
 - **Caffeinate** around every long run. After every run, check `lsof -nP -iTCP -sTCP:LISTEN | grep -i dotnet` and kill what is yours. Other sessions run their own gates in other worktrees; leave those alone.
 
 ## 16. Hard constraints

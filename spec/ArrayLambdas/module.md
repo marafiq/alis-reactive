@@ -2,7 +2,7 @@
 
 A list's operations, `Where`, `Select`, `OrderBy`, `OrderByDescending`, `Count`, `Any`, `All`, `Sum` and `Find`,
 each over a lambda on the item's dotted members: over a list of data the server wrote or a live object holds, and over
-a list of live objects a declaration declares. Module 4 of `spec/CLAUDE.md`.
+a list of live objects a declaration declares. Module 4.
 
 ## Core questions
 

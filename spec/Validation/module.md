@@ -2,8 +2,8 @@
 
 For the validator author: a rule written once on `ReactiveValidator<T>` in FluentValidation's grammar, registered
 through dependency injection, which the server runs and from which C# derives the browser's rule where the view
-renders, so the two give one verdict on the body each request sends; and where each failure shows. Module 8 of
-`spec/CLAUDE.md`.
+renders, so the two give one verdict on the body each request sends; and where each failure shows.
+Module 8.
 
 ## Core questions
 

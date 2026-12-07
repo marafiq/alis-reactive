@@ -1,7 +1,7 @@
 # Values and sources
 
 A value a step reads: the one source type every value position takes, each kind of source a declared member is, and
-the page's own URL read as a source. Module 2 of `spec/CLAUDE.md`.
+the page's own URL read as a source. Module 2.
 
 ## Core questions
 

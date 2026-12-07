@@ -2,7 +2,7 @@
 
 How a value is named and written where it crosses a boundary: the typed path step, a member's four names, and each
 shape's form per host, a number under the view's culture, a date and an instant under its time zone, a file as the
-file itself, and a date at a live member as a JavaScript `Date`. Module 15 of `spec/CLAUDE.md`.
+file itself, and a date at a live member as a JavaScript `Date`. Module 15.
 
 ## Core questions
 

@@ -6,7 +6,7 @@ n="$1"; path="$2"; W=.work/logs
 test "$path" = full || test "$path" = fusion || test "$path" = markdown || { echo "usage: gate.sh <name> <full, fusion or markdown>"; exit 1; }
 mkdir -p "$W" || exit 1
 test "$(git branch --show-current)" != main || { echo "gate not run: main is refused"; exit 1; }
-test -z "$(git diff --name-only -- . ':!HANDOFF.md')" || { echo "gate not run: unstaged changes"; git diff --name-only -- . ':!HANDOFF.md'; exit 1; }
+test -z "$(git diff --name-only)" || { echo "gate not run: unstaged changes"; git diff --name-only; exit 1; }
 log="$W/gate-$n.log"
 : > "$log"
 say() {
@@ -41,7 +41,7 @@ if [ "$path" = markdown ]; then
   done
   names="$(printf ', %s' ${failed[@]+"${failed[@]}"})"
   [ "${#failed[@]}" -eq 0 ] || { echo "gate not run: the tests that read Markdown did not pass: ${names#, }; their logs are $W/markdown-tests-$n*.log"; exit 1; }
-elif git diff --cached --name-only | grep -q -E '(^|/)(CLAUDE|decisions)\.md$|^\.claude/(rules|agents|skills)/'; then
+elif git diff --cached --name-only | grep -q -E '(^|/)CLAUDE\.md$'; then
   dotnet test tests/Alis.Reactive.ArchitectureTests --filter "FullyQualifiedName~WhenARuleNamesTheCode" > "$W/rule-names-$n.log" 2>&1
   code=$?
   say "rule names: $(grep -E '^(Passed|Failed)!' "$W/rule-names-$n.log" | tail -1)"
@@ -67,8 +67,6 @@ if git diff --cached --name-status | grep -q -E '^A'; then
   grep -q '"pass": true' "$W/paths-$n.log" || { echo "gate not run: a file the commit adds has no verdict in spec/REWRITE.md"; exit 1; }
 fi
 if [ "$path" = markdown ]; then
-  python3 scripts/state.py > "$W/state-$n.log" 2>&1 || { echo "gate not run: scripts/state.py did not read the process"; tail -5 "$W/state-$n.log"; exit 1; }
-  say "python3 scripts/state.py: exit 0"
   say "[gate] the Markdown path: every check passed."
   exit 0
 fi

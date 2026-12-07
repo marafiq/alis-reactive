@@ -137,8 +137,8 @@ Terms used throughout:
   boundary and is not translated.
 - D2.8 D2.4 to D2.6 and D2.9 replace the root CLAUDE.md meaning "A member is named as System.Text.Json names it: its
   JsonPropertyName, else camel case", which holds for a net10 JSON body only. Gate 1 approved the change
-  (2026-11-09), and that root line described main and the redesign; the rewrite's rule file for views,
-  `.claude/rules/views.md`, restates D2.4 to D2.6 and D2.9 in its place. A snake-case app's net10 body sends its members by that policy (X18.5).
+  (2026-11-09), and that root line described main and the redesign.
+  A snake-case app's net10 body sends its members by that policy (X18.5).
 
 **Schema nodes.** `get`, `call` (Q1 paths, `members`); the request argument's members (Q9).
 
@@ -387,7 +387,7 @@ Terms used throughout:
 - `N3.5` new: the view's time zone, the app's choice per request (D3.12), one door on both hosts that takes a
   `TimeZoneInfo`; C# writes its IANA id into the plan, through .NET on net10 and through the CLDR table
   generated once on net48. Its door is `RequestTimeZone.RendersUnder` on each host's request context, which keeps
-  the zone for that request's views (the lead, 2026-11-16, in spec/PathsAndWire/decisions.md).
+  the zone for that request's views (the lead, 2026-11-16).
 
 **Evidence.**
 - B4: two conversions, `Alis.Reactive/Grammar/Operator.cs:27-30` and `Alis.Reactive.Assets/runtime/grammar/evaluate.ts:112-115`;
@@ -696,7 +696,7 @@ Terms used throughout:
 - `N5.7` new, its form gate 2's: a `JsObject`'s iterator, declared with the declaration of its items, live or data
   (D5.13), under a member the declaration names, `Items`, by `LiveIterator<TItem>()` or `DataIterator<TItem>()`, both
   protected on `JsObject`; the list operations of N6.1 and D6.10 run on that member, `Children.Items.Count()`, and none
-  is declared a second time (the owner, 2026-11-26, `spec/Declarations/decisions.md`). It replaces the redesign's `HtmlElement.Children` and `ElementClassList.Items`,
+  is declared a second time (the owner, 2026-11-26). It replaces the redesign's `HtmlElement.Children` and `ElementClassList.Items`,
   each a `ReactiveArray` over a member read with no declaration
  
   (`Alis.Reactive/PlanAuthoring/Elements/HtmlElement.cs:52-53`, `Alis.Reactive/PlanAuthoring/Elements/HtmlElement.cs:120-121`).
@@ -798,7 +798,7 @@ Terms used throughout:
   at the largest scale among them, and the point is placed once, so 0.1 + 0.2 is 0.3 as in .NET. An exact sum
   rounds nothing. The owner set two app-wide knobs, places (2) and rounding (`MidpointRounding.ToEven` unless the
   app chooses `AwayFromZero`). They apply only where an operation must round: a division, an average, a value
-  fitted to its places. Sums and comparisons stay exact, so a dose of 0.125 mg stays 0.125 (spec/ArrayLambdas/decisions.md). A decimal the app sends as a JSON number keeps
+  fitted to its places. Sums and comparisons stay exact, so a dose of 0.125 mg stays 0.125 (the owner, 2026-11-06). A decimal the app sends as a JSON number keeps
   about 15 significant digits when the browser parses it; an app whose amounts need more sends decimals as text,
   and the same addition holds. Over `int` the running total, added left to right, stops the pipeline once it passes
   the range of `int`, as .NET's checked `Sum` throws `OverflowException` (the owner, 2026-11-06): .NET throws on
@@ -1353,7 +1353,7 @@ Terms used throughout:
   options set: every number a JSON number,
   every null member written, and no converter but the plan's own `DateTime` converter (D3.9)
   (`probe:core-stj-live-writer`, `probe:core-stj-live-keeps-naming`, `probe:core-stj-live-source-generated`). The
-  names stay the app's, by the owner's line on JSON naming (`spec/PathsAndWire/decisions.md`, 2026-11-06), so an app's own rows set into
+  names stay the app's, by the owner's line on JSON naming (2026-11-06), so an app's own rows set into
   a grid and read back from its event keep their names. A null member is written because a `T?` write the type check
   takes (ALIS019) must reach the vendor, where an app's `WhenWritingNull` drops it. What a type states for itself
   holds in both forms: `[JsonPropertyName]`, `[JsonIgnore]`, a member's or class's `[JsonNumberHandling]`, a member's
@@ -1746,7 +1746,7 @@ Terms used throughout:
 - D9.2 The builder is staged: each part is written at most once, a GET has no body format, and every door that
   sends inputs names what it sends (D9.15): no door sends the inputs of a container the request is taken to check.
 - D9.3 The method is GET, HEAD, OPTIONS, POST, PUT or DELETE. GET, HEAD and OPTIONS send no body; POST, PUT and
-  DELETE send one. PATCH is not a method of 1.0 (spec/RequestsAndResponses/decisions.md, the owner, 2026-11-07). An action answers HEAD only
+  DELETE send one. PATCH is not a method of 1.0 (the owner, 2026-11-07). An action answers HEAD only
   under `[HttpHead]` and OPTIONS only under `[HttpOptions]`, on both hosts: net10 answers HEAD to an `[HttpGet]`
   action 405 (`probe:core-head-on-get-action`) and MVC 5 selects an action by its verbs alone
   (`probe:mvc5-accept-verbs-exact`, `probe:mvc5-http-head-attribute`, `probe:mvc5-http-options-attribute`). The app's
@@ -2643,8 +2643,8 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
 - `N10.4` new: a condition on a part a request sends, on a chained request and on a parallel branch (D10.16), through
   the one condition core; its door's form went to gate 2. A chained request and a parallel branch are pipelines and
   take the pipeline's `When` (D10.16, D10.23's `chained` row). No line and no compiled sentence wrote a part's form,
-  so it is the owner's to decide (G13), and the owner's answer of 2026-11-16 settles the lead's proposal
-  (`spec/Validation/decisions.md`): `PartsGuard<TParts>` with `Then(branch)`, and `When(condition)` on each stage and body of a
+  so it is the owner's to decide (G13), and the owner's answer of 2026-11-16 settles the lead's proposal:
+  `PartsGuard<TParts>` with `Then(branch)`, and `When(condition)` on each stage and body of a
   request's parts, whose branch is handed the stage that takes no body and no container, so a member, a named input,
   a header and a file take a condition and a container's inputs take none. C# binds the condition once, before the
   request's values, as `cond(condition, true, false)`, a nested one as the `and` of the enclosing binding and its
@@ -3162,7 +3162,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
   overload of each door that starts a handler (`trigger.CustomEvent`, `Reactive` on a rendered component, on a plugin
   and on an app-level object, `pipeline.Listen`, and a consumer's own, Native's button and row actions); a door that
   names none runs under `overlap`. On load takes none, since it runs once per start of its owner (M1.D1) (the lead,
-  2026-11-13, `spec/TriggersAndPipelines/decisions.md`).
+  2026-11-13).
 - `N11.2` new: the refusal at render of a write to a property of the trigger's payload itself after an awaited
   step (D11.4).
 
@@ -3196,7 +3196,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
   asks, and closes on yes.
 - `X11.3` behavior: a method declared with `Method` whose vendor returns a promise stops its pipeline, and the
   step after it does not run. The console holds the stop's one error (D11.3), which a test does not read
-  (`.claude/rules/tests.md`, rule 4).
+  (`spec/REWRITE.md` section 2.10, rule 4).
 - `X11.4` behavior (D11.2): a `MethodAsync` that rejects stops its pipeline, its request's `Finally` runs, and its busy
   targets hide.
 - `X11.5` behavior (D11.6): a slot unloaded while its request is in flight runs no route of that request, and its busy
@@ -3401,7 +3401,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     nothing. A handler meets the same when it starts: its unsubscribe is looked up with its subscribe, and a handler
     whose object lacks either, whose returned subscribe gives back no remover, or whose callback property is absent or
     refuses the framework's function, does not start and the listener that subscribe added runs nothing, since no
-    release could remove what it added (the POC 14 decision in `spec/Vendors/decisions.md`). The build refuses each of these where
+    release could remove what it added (the POC 14 decision). The build refuses each of these where
     it reads the listening (D17.5); an object frozen at run time, or a setter that throws, is met in the browser alone.
   The object's declaration carries its listening, a vendor's listening kind (D17.3), as a plugin's does: an
   `EventedObject` declares its `EventListening`, and a component, an `EventedObject` too, has its vendor's.
@@ -3654,7 +3654,7 @@ and a request's state, which no node holds: it is its `request` statement's, in 
   the views to be written on: `container.Read(m => m.Member)`, a member of the container's handle
   `RequestContainer<TModel>`, which a view reaches as its block's `Container`, or by
   `pipeline.Container<TModel>(containerId)` from another view, as `PageUrl<TPage>.Read` reads a page URL member (the
-  lead, 2026-11-13, `spec/InputsAndIds/decisions.md`).
+  lead, 2026-11-13).
 
 **Evidence.**
 - P2, each row with the meaning that answers it:
@@ -3866,7 +3866,7 @@ and a request's state, which no node holds: it is its `request` statement's, in 
   which renders the container's element and its summary and whose `Container` is its typed handle (D14.8), and
   `pipeline.Container<TModel>(containerId)` for another view. One concept, the request container (the owner, 2026-11-25):
   the `Html.BeginRequestForm` the lead declared beside it, its block and `RequestForm<TModel>` leave, each carried by the
-  container's door (the lead's mistake, 2026-11-12, `spec/RequestsAndResponses/decisions.md`).
+  container's door (the lead's mistake, 2026-11-12).
 - `N14.4` new: `pipeline.Input(m => m.Member)`, the input a member binds, typed by the member's value as
   `BoundInput<TValue>`, which a request sends (`Input`, D9.15) and whose `.Component<T>()` reaches the component by the
   id D14.3 gives it. It replaces both lines' `Component<TComponent>(Expression<Func<TModel, object?>>)`, whose
@@ -4053,7 +4053,7 @@ and a request's state, which no node holds: it is its `request` statement's, in 
     default rule set, whatever it sends, a container or none, with its failures placed by D16.13. Naming a rule set,
     or no check (`NoValidation()`), overrides it; the form of the sentence went to gate 2, and U3 declares the lead's
     proposal as a signature (G13): `Validate<TValidator>(ruleSet)` beside each request's `Validate<TValidator>()`, and
-    the endpoint's check of N16.1 taking the same name (the lead, 2026-11-13, `spec/Validation/decisions.md`)
+    the endpoint's check of N16.1 taking the same name (the lead, 2026-11-13)
     (`Validation.tla:OnlyTheNamedValidator`).
   - A rule set a check names, by a request, by `Validate(container, ruleSet)` or at the endpoint's door, under which
     the validator runs no rule, a child validator's rules among them, is refused where the view renders and where the
@@ -4376,7 +4376,7 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
   extensions of the action's controller on each host, which check the model MVC's binder bound by the validator the
   app registered, under the default rule set, with the binder's refusals added; the action answers a failed check
   through N10.1's `ToErrorResponse()`, so the door answers no body itself, and a rule set joins it with D16.2's
-  sentence (the lead, 2026-11-13, `spec/Validation/decisions.md`).
+  sentence (the lead, 2026-11-13).
 - `N16.2` new: the form plugin's typed data, a registration keyed by validator and rule set and by no element, with
   the starts of D16.6, and the containers table of `model`'s data, each with its summary and live check.
 - `N16.3` new: `pipeline.Validate(container)`, the check with no request: the container model's registered validator
@@ -5345,7 +5345,7 @@ plans (Q19).
     factory on the declaration, which net48's runtime does not support;
   - `Expression.Compile` in validation, where the server runs a condition, a member read and a fixed operand, the tree
     the browser reads (Q16, C13).
-  The owner granted two more on 2026-11-16, in `spec/Validation/decisions.md` and `spec/TypeKnowledge/decisions.md`, which the rewrite's list holds:
+  The owner granted two more on 2026-11-16, which the rewrite's list holds:
   - the C# member behind a member of the app's contract, `JsonPropertyInfo.AttributeProvider` read as a `MemberInfo`
     for its `Name`, in `TypeKnowledge/WrittenMember.cs`, since System.Text.Json's member names no C# member: markup's
     raise names the payload member it refuses as C# declares it (M1.X8, M1.X9), (5) of the owner's answers;
@@ -5353,7 +5353,7 @@ plans (Q19).
     C# writes it: its innermost element as C# writes it, then each rank's brackets, the outermost first, each read from
     its own array's `Type.Name` (`string[]`, `int?[]`, `List<string>[]`, `int[][,]`); an id's scope keeps the array's
     `Type.Name` (D14.3).
-  The owner granted one more on 2026-11-26, in `spec/Validation/decisions.md`, which the rewrite's list holds:
+  The owner granted one more on 2026-11-26, which the rewrite's list holds:
   - whether an enum is flags, its own `FlagsAttribute` by `MemberInfo.IsDefined`, the attribute FluentValidation's
     `IsInEnum` and System.Text.Json read, in `TypeKnowledge/EnumNames.cs` alone, so the startup names no flags enum
     (N16.4).
@@ -5544,7 +5544,7 @@ shapes, starts and the payload's path of each event.
   plan's model: the member a lambda names, the type a source carries and the shape a request sends are read from
   that type, and `dynamic` leaves the compiler nothing to check. The cure is the view's `@model`, a class the app
   wrote (the owner, 2026-11-18: "The whole point of the framework is tight, and you end up using dynamic"). On MVC 5
-  the build does not read a view (the owner, 2026-11-12), and the rule there is the line of `.claude/rules/views.md`.
+  the build does not read a view (the owner, 2026-11-12).
 - `N18.12` new: ALIS034, the declaration analyzer: a constant vendor or plugin name outside its characters or with a
   dot (D17.3, D17.14), an argument at a position on a declaration that is neither an event's payload nor a
   callback's arguments (D17.4), two constant definitions of one vendor name whose data differ in one compilation

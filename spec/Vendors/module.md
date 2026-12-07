@@ -3,7 +3,7 @@
 How a component's object is found, heard and handed to its own browser code: a vendor, the data a component's
 declaration carries in closed sets the one driver follows; a component's declaration base, its render and the typed
 reach to it; and `alis:mount` and `alis:unmount`, the two events through which a component's own code builds and
-destroys it. Module 12 of `spec/CLAUDE.md`.
+destroys it. Module 12.
 
 ## Core questions
 

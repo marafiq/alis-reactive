@@ -53,7 +53,7 @@ test -n "$paused" && kill -STOP $paused
 echo "[quiet] paused TLC: ${paused:-none}"
 bash "$T/gate.sh" "$n" "$path" || exit 1
 grep -q -x "$passed" "$W/gate-$n.log" || { echo "[land] the gate did not pass"; exit 1; }
-test -z "$(git diff --name-only -- . ':!HANDOFF.md')" || { echo "[land] the gate left unstaged changes:"; git diff --name-only -- . ':!HANDOFF.md'; exit 1; }
+test -z "$(git diff --name-only)" || { echo "[land] the gate left unstaged changes:"; git diff --name-only; exit 1; }
 if [ "$path" != full ]; then
   python3 -I "$T/stamp.py" "$msg" "$W/stamped-$n.txt" "$path" "$W/gate-$n.log" || { echo "[land] the message could not be stamped"; exit 1; }
 else
@@ -71,7 +71,7 @@ else
   python3 -I "$T/regressions.py" "$R/$last_run" "$run" "$last_sha" "$retired" > "$W/regress-$n.txt"
   cat "$W/regress-$n.txt"
   grep -q -x "no test that passed at $last_sha fails or is gone" "$W/regress-$n.txt" || { echo "[land] the compare with the run before refused the run; not committed"; exit 1; }
-  test -z "$(git diff --name-only -- . ':!HANDOFF.md')" || { echo "[land] the browser run left unstaged changes:"; git diff --name-only -- . ':!HANDOFF.md'; exit 1; }
+  test -z "$(git diff --name-only)" || { echo "[land] the browser run left unstaged changes:"; git diff --name-only; exit 1; }
   python3 -I "$T/stamp.py" "$msg" "$W/stamped-$n.txt" full "$W/pw-all-$n.log" "$W/regress-$n.txt" || { echo "[land] the message could not be stamped"; exit 1; }
 fi
 ALIS_LANDING=1 git commit -q -F "$W/stamped-$n.txt" || { echo "[land] the commit failed"; exit 1; }

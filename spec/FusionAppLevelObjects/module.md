@@ -2,7 +2,7 @@
 
 The page's Syncfusion toast and the confirm that asks through a Syncfusion Dialog: `FusionToast` and `FusionConfirm`,
 each one declaration class and a render helper the layout calls once, reached by its fixed id and built on the core's
-public surface, as an app's component is (D17.10). Module 23 of `spec/CLAUDE.md`.
+public surface, as an app's component is (D17.10). Module 23.
 
 ## Core questions
 

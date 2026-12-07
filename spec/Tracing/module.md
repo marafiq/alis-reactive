@@ -3,7 +3,7 @@
 How the framework records a request from start to end, in the browser and on the server, by OpenTelemetry: the
 plan's trace context, which the server decides; the browser's diagnostics port, with its closed spans and events and
 its two sinks; the trace context each send attempt carries to the page's own origin; and the server's one activity
-source. Tracing is optional and never always on. Module 26 of `spec/CLAUDE.md`.
+source. Tracing is optional and never always on. Module 26.
 
 ## Core questions
 

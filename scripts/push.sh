@@ -15,25 +15,25 @@ W=.work/logs
 mkdir -p "$W" || exit 1
 checked="$(git rev-parse --short=9 HEAD)"
 log="$W/spec-check-$checked.log"
-test -z "$(git status --porcelain --untracked-files=no -- . ':!spec/STATE.json' ':!HANDOFF.md')" || { echo "tracked changes beside STATE and HANDOFF.md; no push"; exit 1; }
+test -z "$(git status --porcelain --untracked-files=no -- . ':!spec/STATE.json')" || { echo "tracked changes beside STATE; no push"; exit 1; }
 remote_ref=$(git ls-remote origin "refs/heads/$branch") || exit 1
 remote=$(printf '%s\n' "$remote_ref" | cut -f1)
 if python3 -I -B scripts/state.py --scoped-ready "$remote"; then
   git diff --quiet HEAD -- spec/STATE.json || { echo "scoped push requires the last checked STATE"; exit 1; }
   pr=$(gh pr view "$branch" --json state,baseRefName,headRefOid --jq '[.state,.baseRefName,.headRefOid] | join(" ")') || exit 1
   [ "$pr" = "OPEN main $remote" ] || { echo "scoped push requires the open rewrite PR at the remote parent"; exit 1; }
-  title="spec: STATE retained and handoff"
-else
-  git diff --quiet -- spec/STATE.json && { echo "no local full check wrote STATE at $checked; no push"; exit 1; }
-  grep -qx "spec check at $checked: 40 of 40 checks pass" "$log" || { echo "full spec check did not pass at $checked; no push"; exit 1; }
   git push origin "HEAD:refs/heads/$branch" || exit 1
-  test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)" || { echo "remote differs after the content push"; exit 1; }
-  title="spec: STATE and handoff"
+  test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)" || { echo "remote differs after the scoped push"; exit 1; }
+  echo "pushed $checked; remote equals HEAD"
+  exit 0
 fi
-python3 scripts/handoff.py || { echo "handoff refused; no STATE commit"; exit 1; }
-git add spec/STATE.json HANDOFF.md || exit 1
+git diff --quiet -- spec/STATE.json && { echo "no local full check wrote STATE at $checked; no push"; exit 1; }
+grep -qx "spec check at $checked: 40 of 40 checks pass" "$log" || { echo "full spec check did not pass at $checked; no push"; exit 1; }
+git push origin "HEAD:refs/heads/$branch" || exit 1
+test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)" || { echo "remote differs after the content push"; exit 1; }
+git add spec/STATE.json || exit 1
 {
-  printf '%s at %s\n\n' "$title" "$checked"
+  printf 'spec: STATE at %s\n\n' "$checked"
   cat .work/attribution.txt
   printf '\n'
 } > "$W/message-state-$checked.txt"

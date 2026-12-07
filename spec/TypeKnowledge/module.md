@@ -1,7 +1,7 @@
 # Type knowledge
 
 What the framework knows of a model, a request, a literal and a payload, with no run-time reflection of its own:
-members, JSON names, shapes, item types and starts. Module 16 of `spec/CLAUDE.md`. The module is internal; its public
+members, JSON names, shapes, item types and starts. Module 16. The module is internal; its public
 rows are the three doors D18.5 types.
 
 ## Core questions

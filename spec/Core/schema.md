@@ -530,7 +530,7 @@ each choice a sealed class (`Alis.Reactive/RequestsAndResponses/HttpSend.cs`, `H
 - `FormCheck`: `registration`, `body` (its `format`, a `BodyFormat`, and its `value`), `inputs` and `place`; `FormPlace`
   is its `destination`, `summary` with its `containerId` or `notice` with its `separator`.
 
-The generator reaches each from the node that holds it (`tools/PlanContractGenerator/CLAUDE.md`), and a contract's
+The generator reaches each from the node that holds it, and a contract's
 kinds are its own, never the grammar's. A part a condition guards (N10.4's `PartsGuard`) carries its `when`, and a
 container's inputs take no condition (D10.16).
 

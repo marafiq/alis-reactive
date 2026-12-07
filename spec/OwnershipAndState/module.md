@@ -1,7 +1,7 @@
 # Ownership and state
 
 Who owns what the browser holds, and where each piece of browser state lives: the page and a slot, what each holds,
-what a plan asks for and what HTML carries, and the one place of each concept. Module 18 of `spec/CLAUDE.md`. The
+what a plan asks for and what HTML carries, and the one place of each concept. Module 18. The
 module is internal and owns no door: no door names an owner, since a developer chooses where a plan renders and
 ownership follows (Q12's doors).
 

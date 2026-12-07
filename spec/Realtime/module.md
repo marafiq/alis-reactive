@@ -3,7 +3,7 @@
 Server push on net10: a server-sent event stream and a SignalR hub, each declared once and shared by the server that
 writes it and the view that listens to it; the triggers a message and a connection's lifecycle start; a connection
 held by every owner whose plans name it; the reconnect offer while one has given up; and the hub's client as an asset
-of its own. Module 10 of `spec/CLAUDE.md`.
+of its own. Module 10.
 
 ## Core questions
 

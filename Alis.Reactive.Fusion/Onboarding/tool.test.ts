@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import ts from "typescript";
-import { factKeys, scriptEnding, sliceOf, type SliceFacts } from "./facts.ts";
+import { scriptEnding, sliceOf, type SliceFacts } from "./facts.ts";
 import { merged, ownerOf, type Owner } from "./publicapi.ts";
 import { recordRows, type Call, type RecordInput } from "./record.ts";
 import { exitCode, lines, placeBuildErrors, type Outcome } from "./report.ts";
@@ -229,16 +229,6 @@ test("each regular expression of the onboarding tool, its fixtures and every sli
   assert.deepEqual([...new Set(regularExpressionExceptions.map(([module]) => module))], ["Alis.Reactive.Fusion/Onboarding/docs.ts"]);
 });
 
-test("each module of the folder is a row of CLAUDE.md's module table, and each row a module", () => {
-  const [, section = ""] = readFileSync(path.join(folder, "CLAUDE.md"), "utf8").split("\n## The modules\n");
-  const [table = ""] = section.split("\n## ");
-  const rows = table
-    .split("\n")
-    .filter((line) => line.startsWith("| `"))
-    .map((line) => line.split("`")[1] ?? "");
-  assert.deepEqual(rows.toSorted(), modules);
-});
-
 test("every export of a module is imported by a module, a test, a fixture or a slice script", () => {
   const imported = new Set([...toolFiles, ...sliceScripts].flatMap((file) => parsed(file).imports.flatMap((each) => each.names.map((name) => each.target + "|" + name))));
   const unimported = modules.flatMap((module) => {
@@ -259,15 +249,6 @@ test("no module generate.ts reaches imports emit.ts, so no decision reads emitte
   const emit = path.join(folder, "emit.ts");
   const importers = [...reached(path.join(folder, "generate.ts"), false)].filter((file) => parsed(file).imports.some((each) => each.target === emit)).map((file) => path.relative(folder, file));
   assert.deepEqual(importers, []);
-});
-
-test("every key of SliceFacts is a row of SKILL.md's keys table, and every row a key", () => {
-  const rows = readFileSync(path.join(repository, ".claude", "skills", "onboard-component", "SKILL.md"), "utf8")
-    .split("\n")
-    .filter((line) => line.startsWith("| `"))
-    .map((line) => line.split("`")[1] ?? "")
-    .filter((cell) => !cell.includes("."));
-  assert.deepEqual(rows.toSorted(), factKeys.toSorted());
 });
 
 test("a record does not depend on the order EJ2 raised its events in, nor on the order of a payload's keys", () => {

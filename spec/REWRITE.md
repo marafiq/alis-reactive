@@ -1,6 +1,6 @@
 # The rewrite
 
-What the rewrite builds and the order it builds it in. The decisions behind each line are in the files `spec/CLAUDE.md` names; the
+What the rewrite builds and the order it builds it in. The decisions behind each line are in `spec/NOTES.md`; the
 meanings are in `spec/Core/DESIGN.md` and each module's folder. Two designs fed this file, one for finding a feature
 in the fewest hops and one for the fastest honest feedback loop; where they disagreed, the choice and its reason are
 in the line.
@@ -42,7 +42,7 @@ name in every tree (2.2). Section 2.1 is this tree in full.
   AlisReactive.Fusion and AlisReactive.OpenTelemetry, the trace sink a page registers (N20.2), ship code;
   AlisReactive.DesignSystem and AlisReactive.NativeTagHelpers ship empty, so their ids stay, and nothing in the tree is
   kept for them. Main's AlisReactive.FluentValidator is not packed: the core's validation carries its doors (M8.F1;
-  spec/decisions.md, 2026-11-10).
+  the owner, 2026-11-10).
 - **One app proves the framework.** The care home conformance app (`spec/Reference/app.json`): care screens a care
   home's staff use, the component bench with the conformance library's declarations, and the refusal routes, run
   under the hosts app.json declares. Every browser test runs on one of its screens. No core test loads Syncfusion.
@@ -57,14 +57,14 @@ one.
 
 | Kind | What it is | It proves | It prevents | Its standard | Its command | When |
 |---|---|---|---|---|---|---|
-| TLA+ | the specs of `spec/<Module>/*.tla` under TLC, each with the mutant configurations that must fail (2.6) | the design: every ordering of the async lanes keeps its invariants | an ordering decided in code, and a browser test that provokes a race by timing | `spec/tools/decisions.md`: an invariant that restates its action proves nothing, and each one is a named browser test | `python3 spec/tools/check.py --check tlc` | before a lane's tests are written, and on every changed spec |
-| The compiler | the types of the public surface and the ALIS analyzers (`Alis.Reactive.Analyzers`) | that a view, a validator or a declaration cannot write the mistake | a defect that reaches a browser though the source states it | `.claude/rules/analyzers.md`, a refused and an accepted case a rule | `dotnet test tests/Alis.Reactive.AnalyzerTests`; `python3 spec/tools/check.py --check fluent` compiles `spec/api`, the surface and its refused sentences | every build; a rule lands with the module whose line it enforces |
-| The runtime's compiler and lint | TypeScript at every strictness option and the lint of 2.7 | that the runtime invents no behavior the plan does not carry | a default for plan data, a floating promise, a switch that misses a kind | `Alis.Reactive.Assets/CLAUDE.md`, a refused and an accepted file a rule | `npx tsc -b Alis.Reactive.Assets`; `npx eslint Alis.Reactive.Assets --max-warnings 0` | every commit |
-| Module tests | a core module's pure tests of its public surface, each half alone against the schema: in C#, a sentence written through public doors, the nodes it renders compared with literal nodes written from `spec/Core/schema.md` and read against `plan.schema.json`, and a validator's server verdict; in TypeScript, what a runtime module's index exports, run in node with no DOM | that a module's half writes, or executes, the schema's nodes as the spec states them | a half that drifts from the schema before a page shows it; it proves no behavior in a browser | the project's own rule file: the public surface alone, no internal exposed, no recorded snapshot | `dotnet test tests/Alis.Reactive.ModuleTests`; `npx vitest run` | in the module's own unit, with its code |
-| Playwright tests | a gesture and its visible outcome in Chromium, on a screen of the conformance app, in a world of its own; a refusal the compiler cannot see is read on a refusal route | behavior, and that the code refines each TLA+ action a test holds | a framework that compiles and lies | `.claude/rules/tests.md`, held by the test rules TEST001 to TEST013 (section 2.10) and the bindings (2.5) | `scripts/playwright.sh` | written from its promise before its code; it passes in the unit check.py lands it in |
-| The planted defect | the defect a test names, put in the code it proves | that the test fails for that defect | an assertion the broken code also satisfies | `.claude/rules/tests.md`, rule 5 | `scripts/plant-defect.sh` | before a test is kept |
-| Architecture tests | rules over what the repository holds: no comment, every name a rule file cites, the hooks' refusals, the lint's own rules, the shipped packages and their slice tables | that the tree keeps its own rules | drift between the tree and the pages that govern it | the project's own rule file; a refused and an accepted case a rule, which WhenAnArchitectureTestIsWritten holds | `dotnet test tests/Alis.Reactive.ArchitectureTests` | every commit |
-| The spec's checks | `spec/tools/check.py`: the spec against itself and against the tree | that every feature has its unit, every test its screen, every door its verdict, every pin its version | a plan that drifts from the design it builds | `spec/CLAUDE.md`; a refused and an accepted plant a check (`spec/plants`) | `python3 spec/tools/check.py` | at every committed head, before its push |
+| TLA+ | the specs of `spec/<Module>/*.tla` under TLC, each with the mutant configurations that must fail (2.6) | the design: every ordering of the async lanes keeps its invariants | an ordering decided in code, and a browser test that provokes a race by timing | an invariant that restates its action proves nothing, and each one is a named browser test | `python3 spec/tools/check.py --check tlc` | before a lane's tests are written, and on every changed spec |
+| The compiler | the types of the public surface and the ALIS analyzers (`Alis.Reactive.Analyzers`) | that a view, a validator or a declaration cannot write the mistake | a defect that reaches a browser though the source states it | a refused and an accepted case a rule | `dotnet test tests/Alis.Reactive.AnalyzerTests`; `python3 spec/tools/check.py --check fluent` compiles `spec/api`, the surface and its refused sentences | every build; a rule lands with the module whose line it enforces |
+| The runtime's compiler and lint | TypeScript at every strictness option and the lint of 2.7 | that the runtime invents no behavior the plan does not carry | a default for plan data, a floating promise, a switch that misses a kind | a refused and an accepted file a rule | `npx tsc -b Alis.Reactive.Assets`; `npx eslint Alis.Reactive.Assets --max-warnings 0` | every commit |
+| Module tests | a core module's pure tests of its public surface, each half alone against the schema: in C#, a sentence written through public doors, the nodes it renders compared with literal nodes written from `spec/Core/schema.md` and read against `plan.schema.json`, and a validator's server verdict; in TypeScript, what a runtime module's index exports, run in node with no DOM | that a module's half writes, or executes, the schema's nodes as the spec states them | a half that drifts from the schema before a page shows it; it proves no behavior in a browser | the public surface alone, no internal exposed, no recorded snapshot | `dotnet test tests/Alis.Reactive.ModuleTests`; `npx vitest run` | in the module's own unit, with its code |
+| Playwright tests | a gesture and its visible outcome in Chromium, on a screen of the conformance app, in a world of its own; a refusal the compiler cannot see is read on a refusal route | behavior, and that the code refines each TLA+ action a test holds | a framework that compiles and lies | the test rules TEST001 to TEST013 (section 2.10) and the bindings (2.5) | `scripts/playwright.sh` | written from its promise before its code; it passes in the unit check.py lands it in |
+| The planted defect | the defect a test names, put in the code it proves | that the test fails for that defect | an assertion the broken code also satisfies | section 2.10, rule 5 | `scripts/plant-defect.sh` | before a test is kept |
+| Architecture tests | rules over what the repository holds: no comment, every name a rule file cites, the hooks' refusals, the lint's own rules, the shipped packages and their slice tables | that the tree keeps its own rules | drift between the tree and the pages that govern it | a refused and an accepted case a rule, which WhenAnArchitectureTestIsWritten holds | `dotnet test tests/Alis.Reactive.ArchitectureTests` | every commit |
+| The spec's checks | `spec/tools/check.py`: the spec against itself and against the tree | that every feature has its unit, every test its screen, every door its verdict, every pin its version | a plan that drifts from the design it builds | a refused and an accepted plant a check (`spec/plants`) | `python3 spec/tools/check.py` | at every committed head, before its push |
 | Probes | a console or a browser script under `spec/probes/` | a fact of a browser, a host or a vendor the design rests on | a design built on a remembered fact | each probe pins the version of the fact it reads | `python3 spec/tools/check.py --check probes` | on a changed probe or pin |
 | verify-net48 | CI's Windows job (2.8) | each test whose placement lists the twin, on MVC 5, and the packed packages on a fresh MVC 5 app | a net48 host that compiles and does not run | section 2.8 | the workflow | when the rewrite is done; it gates no unit (the owner, 2026-11-11) |
 
@@ -79,14 +79,10 @@ how a unit collects those lines.
 | What is built, and where each piece lives | 1.1 and section 2 |
 | The order it is built in, and when a unit is done | section 4 |
 | What proves a piece of work, by what command | 1.2 |
-| What is open now | `scripts/open.py`, `spec/gaps.md`, `spec/HIGHEST-PRIORITY.md` and `HANDOFF.md` |
+| What is open now | `scripts/open.py`, `spec/gaps.md` and `spec/HIGHEST-PRIORITY.md` |
 | How a unit lands and is pushed | `scripts/land-unit.sh`, `scripts/full-check.sh`, `scripts/push.sh` |
-| What governs what; each forbidden practice and the tool that refuses it; how a unit is worked; how confidence is determined; when a handoff is written and a session starts, how to begin and how to reorient; where a correction goes | root CLAUDE.md |
-| How work is handed to an agent or Codex, and how it is read and landed | `.claude/skills/delegate/SKILL.md` |
-| The standard of one kind of file | its file under `.claude/rules` |
-| The standard, the command and the refusals of one project | that project's own CLAUDE.md |
-| The owner's decisions, in the owner's words | the decisions file of each module and topic, which `spec/CLAUDE.md` names; verbatim in `spec/NOTES.md` |
-| Each kind of mistake and what stops it | `spec/MISTAKES.md` |
+| What governs what; how a unit is worked; how confidence is determined; when a session starts, how to begin and how to reorient; how a mistake is fixed | root CLAUDE.md |
+| The owner's decisions, in the owner's words | `spec/NOTES.md` |
 | A module's doors, features, defects and tests | `spec/<Module>/module.md` and `features.json` |
 
 ## 2. The repository
@@ -112,22 +108,20 @@ build.mjs                             esbuild: one bundle a package, written int
 tools/PlanContractGenerator/          writes Alis.Reactive.Assets/runtime/Schema/plan.ts and plan.schema.json
 .editorconfig .gitignore AGENTS.md CLAUDE.md
 README.md                             every package's readme (Directory.Build.props packs it): the docs, beside the XML docs
-HANDOFF.md                            the generated state, landed work, open work, owner decisions and the lead's queue
-.claude/                              the session's settings, hook, rules, skills and agent (below the tree)
+.claude/                              the session's settings and hooks (below the tree)
 .github/                              the toolchain action, Dependabot, the release notes and section 2.8's workflows
 scripts/                              section 2.7's scripts
 scripts/toolchain-env.sh              the sourced toolchain environment from ALIS_TOOLCHAIN or the home folder
-scripts/gate.sh                       the staged unit's checks, refusing main; for a unit of Markdown alone, the tests and checks that read Markdown and the state script; for a change to the onboarding tool or a slice script, scripts/onboard-fresh.sh over the staged tree
+scripts/gate.sh                       the staged unit's checks, refusing main; for a unit of Markdown alone, the tests and checks that read Markdown; for a change to the onboarding tool or a slice script, scripts/onboard-fresh.sh over the staged tree
 scripts/land.sh                       pause TLC, gate, run every browser test, compare regressions, stamp and commit, resume TLC; a unit of Markdown alone takes the gate's Markdown path and no browser run
 scripts/land-unit.sh                  merge a worktree's landing folders, apply their spec edits, refuse a kind of mistake grown while its holder stood, and land one commit
 scripts/full-check.sh                 the full spec check at HEAD, its log under .work/logs/
-scripts/push.sh                       publish the scoped Fusion landing with its handoff, or the full-checked branch then its STATE and handoff
+scripts/push.sh                       publish the scoped Fusion landing, or the full-checked branch then its STATE
 scripts/regressions.py                compare a browser run with the last landed run
 scripts/stamp.py                      stamp a commit message with what the land ran: the browser run and regression result, or the Markdown path's checks
 scripts/tlc.sh                        pause or resume TLC processes
 scripts/open.py                       list unwritten promises, runtime cases not built and doors not implemented
-scripts/handoff.py                    generate HANDOFF.md from facts, preserving the lead's next queue
-scripts/state.py                      print the process's state machine: each note, unit, the lane, CI and each file
+scripts/state.py                      answer push.sh whether the scoped Fusion landing is ready to publish
 scripts/ci.py                         read the remote jobs; --require-proof gates the rewrite merge on CI proof at that exact head
 scripts/onboard-fresh.sh              onboard every Fusion slice twice in a fresh checkout of a commit, refusing a refused slice or a changed file
 
@@ -182,8 +176,7 @@ tests/
                                               WhenADocShowsAnExample (section 2.9), and over the runner's selection
                                               and result WhenAPlaywrightRunStarts and WhenAPlaywrightRunEnds (section
                                               2.5), over the land's reading of a retired test WhenALandingRetiresATest, over
-                                              the land's guard of the notes WhenAUnitLands, over the state script's
-                                              guards WhenTheStateIsRead, over
+                                              the land's guard of the notes WhenAUnitLands, over
                                               the reader of the doors a test's pages call
                                               WhenAPagesDoorsAreRead (section 4), over the net48 time zone table
                                               WhenTheWindowsZoneTableIsWritten (section 2.7), over the lint's rules
@@ -198,21 +191,17 @@ tests/
                                               WhenThePlanContractIsGenerated; over every view WhenAViewIsWritten, which refuses script
                                               in one; their
                                               helpers Repository, Hosts, Scripts and read-scripts
-                                              and its packages.lock.json and CLAUDE.md; LintCases holds the lint's refused and
+                                              and its packages.lock.json; LintCases holds the lint's refused and
                                               accepted files; RefusedCaseAttribute and AcceptedCaseAttribute are
                                               its two case marks, and WrittenFolder holds the files a case writes
-spec/                                         the design source: BRIEF.md, REWRITE.md (this file), CLAUDE.md, decisions.md,
-                                              NOTES.md, MISTAKES.md, gaps.md, HIGHEST-PRIORITY.md, STATE.json, history.tsv, Core/, Fluent/, api/, inventory/,
+spec/                                         the design source: BRIEF.md, REWRITE.md (this file),
+                                              NOTES.md, gaps.md, HIGHEST-PRIORITY.md, STATE.json, history.tsv, Core/, Fluent/, api/, inventory/,
                                               plants/, probes/, Reference/, tools/, one folder per module
 ```
 
-Beside the tree the repository keeps `.claude/settings.json`, `.claude/decisions.md`, `.claude/hooks/protect-generated.mjs`, `.claude/hooks/refuse-known-traps.mjs`,
-`.claude/rules/analyzers.md`, `.claude/rules/csharp.md`, `.claude/rules/docs.md`, `.claude/rules/tests.md`,
-`.claude/rules/views.md`, `.claude/rules/process.md`,
-`.claude/skills/onboard-component`, `.claude/skills/prove-behavior`, `.claude/skills/build-a-screen`, `.claude/skills/delegate`, `.claude/agents/builder.md`,
-`.claude/agents/designer.md`, `.claude/agents/page-writer.md` and `.claude/agents/pragmatic-architect.md`, which
-the cut rewrites for the new tree, and `.github/actions`, `.github/dependabot.yml` and `.github/release.yml`. Each project
-holds a CLAUDE.md of its own: its standard, its command and what it refuses.
+Beside the tree the repository keeps `.claude/settings.json`, `.claude/hooks/protect-generated.mjs` and
+`.claude/hooks/refuse-known-traps.mjs`, which the cut rewrites for the new tree, and `.github/actions`,
+`.github/dependabot.yml` and `.github/release.yml`.
 
 The Playwright project keeps the `PlaywrightTests` suffix, so the deny rule on a raw `dotnet test` of a Playwright
 project holds. It names the app with `ReferenceOutputAssembly="false"`, so the app builds first and none of its types
@@ -244,7 +233,7 @@ the file it moved to:
 - P4. A type whose module sits below a type it needs moves to the lowest module that can hold it: `PageUrl` and
   `BrowserFile` to `RequestsAndResponses`, `IAppLevelComponent` to `Vendors`.
 
-The folder and namespace names are the module table's (spec/CLAUDE.md). DESIGN.md's `Grammar`, `Pipelines`,
+The folder and namespace names are the module table's (`MODULES` in spec/tools/check.py). DESIGN.md's `Grammar`, `Pipelines`,
 `Requests` and `Hosting` read `Schema`, `TriggersAndPipelines`, `RequestsAndResponses` and `RenderingAndDelivery`: the
 grammar's classes, every node and closed choice, are `Schema`'s, and a module's folder holds the nodes its builders
 write as instances. A typed contract is its module's, generated beside the grammar when that module's unit writes
@@ -253,8 +242,8 @@ land with the unit that builds the form's check (D16.5, D16.13). The block write
 `Writing/PlanBuild.cs`, goes to `Execution/` and reads no module above it: the view's name prefix is text it holds.
 A file of a shipped project compiles for both hosts or for one: a one-host file is named `.Net48.cs` or `.Net10.cs` and
 wrapped whole in `#if NET48` or `#if NET10_0_OR_GREATER`, and no other conditional directive is written; a member that
-differs by host is a partial member, implemented in each host's file (the core's own rule file states it, and
-WhenCodeCompilesForBothHosts holds it). Realtime's files are net10's, each so named and wrapped, so the net48 build
+differs by host is a partial member, implemented in each host's file (WhenCodeCompilesForBothHosts
+holds it). Realtime's files are net10's, each so named and wrapped, so the net48 build
 keeps the folder its row names.
 Module 20 has no folder in the core: its one type there, `TypedDslExemptionAttribute`, lives in `Declarations`, the row
 below the two slices whose doors carry it (M20.N1).
@@ -363,7 +352,7 @@ exemption (M20.N1); U3 writes the core's 16 rows with their folders.
   every test is written, of a project that leaves a test of the spec unwritten (2.10). The harness releases a gate
   only through the held gate its wait returns, and its teardown fails a gate still parked. The check reads no
   view. A clause that held a view's module namespaces to its test's feature and parts stood here and is left out
-  (the lead, 2026-11-12, `spec/tools/decisions.md`): every view that opens a plan names the two namespaces that hold every
+  (the lead, 2026-11-12): every view that opens a plan names the two namespaces that hold every
   module's doors (2.2's P2 and P3), and app.json names no view for a test. A test landed before a door its page
   calls fails its unit's run, and its placement then lists the part that needs it.
 - **Hosts.** A fixture takes its hosts from its placement (`TestFixtureSource`), each host an NUnit category. Each net10
@@ -484,7 +473,7 @@ actions its tests will observe. A change to an async lane is a spec change first
 | OpenTelemetry | @opentelemetry/api 1.10.0, @opentelemetry/sdk-trace 3.1.1, @opentelemetry/resources 3.1.1, @opentelemetry/exporter-trace-otlp-http 0.301.2, with @types/node 26.6.6, which the exporter's declarations name | the adapter's bundle (N20.2); `tsc -b` reads the exporter's declarations, which reference Node's types, so the lock holds them, on the line of the pinned Node; sdk-trace replaces sdk-trace-web, which its registry entry retires in its favor; the three move together, each peering on the API's 1.10 |
 | Server tracing | OpenTelemetry.Exporter.InMemory 1.20.1, OpenTelemetry.Extensions.Hosting 1.20.1, OpenTelemetry.Instrumentation.AspNetCore 1.20.2 | the conformance app's `tracing` host; held on the 10.0 line, since 1.21.0's net10.0 build takes System.Diagnostics.DiagnosticSource 11.0.0 (the latest is 1.21.0) |
 | Roslyn | Microsoft.CodeAnalysis.CSharp 4.14.0 for the analyzer projects; 5.9.0 for the projects that host the compiler | 4.14.0 is the floor, the lowest compiler the packed analyzers load in: a compiler below an analyzer's Roslyn refuses to load it (CS9057), and 4.14.0 is Visual Studio 2022's last, so an MVC 5 app built there runs every rule; the analyzer cases, the test-rule cases and the architecture tests host 5.9.0, the latest, which parses C# 14 (`LanguageVersion.CSharp14`) |
-| Analyzer authoring | Microsoft.CodeAnalysis.Analyzers 5.9.0, private | the compiler's own rules for an analyzer project, release tracking among them (`.claude/rules/analyzers.md`) |
+| Analyzer authoring | Microsoft.CodeAnalysis.Analyzers 5.9.0, private | the compiler's own rules for an analyzer project, release tracking among them |
 | Analyzer cases | Microsoft.CodeAnalysis.CSharp.Analyzer.Testing 1.1.4, with Microsoft.CodeAnalysis.CSharp.Workspaces 5.9.0 and System.Security.Cryptography.Pkcs 10.0.15 | every analyzer's, suppressor's and test rule's cases; the library takes the workspaces package at any version, and without its pin the restore brings 1.0.1 and fails (NU1701); the Pkcs pin replaces the 9.0.6 that the library's NuGet.Packaging 7.0.3 brings, which NuGet's audit refuses (NU1903) |
 | PublicApi and BannedApi analyzers | Microsoft.CodeAnalysis.PublicApiAnalyzers 5.6.0, Microsoft.CodeAnalysis.BannedApiAnalyzers 5.6.0 | the surface text; no run-time reflection |
 | NUnit, adapter, test SDK | NUnit 5.0.0, NUnit3TestAdapter 6.3.1, Microsoft.NET.Test.Sdk 18.11.1 | tests |
@@ -691,9 +680,8 @@ and `--measure-parallelism` the count of tests a run takes at once (2.8).
 
 A test written after its code, by an author who read that code, drifts toward what the code does. On the redesign at
 65fdf118d, 51 Playwright test files find their inputs with the framework's own `IdGenerator.For` (14 on main at
-7b9e987cc), so the id the generator writes is the id the test looks for and a wrong one passes; rule 7 of
-`.claude/rules/tests.md` forbade it in prose. In the rewrite every rule and smell of that file is held by a compiler
-rule or a named check:
+7b9e987cc), so the id the generator writes is the id the test looks for and a wrong one passes; rule 7 forbade it in prose. In
+the rewrite every rule and smell of the second table below is held by a compiler rule or a named check:
 - **The reference cut.** A Playwright project compiles against the target framework, Playwright, NUnit and its test
   platform, and `Alis.Reactive.Conformance.World`, and nothing else (TEST001). A test finds an element by its role,
   label or text, or by an id written as a literal; the InputsAndIds tests assert each derived id as a literal, so a
@@ -705,7 +693,7 @@ rule or a named check:
   project, apart from the framework's analyzers, which ship inside AlisReactive;
   `tests/Alis.Reactive.TestRules.AnalyzerTests` holds each rule's refused case and accepted case. Unit U2 lands both
   before the first feature test, and check.py's `test_rules` binds each line of the second table to
-  `.claude/rules/tests.md`.
+  a test rule or a named check.
 - **A rule's own test.** An analyzer, a test rule, an architecture test and a check.py check are each a rule over the
   inputs it is given, and each is proven the same way: a refused case, a planted input the rule must report by name,
   and an accepted case, a legitimate input beside it (for WhenCodeIsWritten a shebang, `#nullable` and a pinned
@@ -722,11 +710,10 @@ rule or a named check:
   of every architecture test it keeps, and WhenAnArchitectureTestIsWritten refuses a rule with no refused or no
   accepted case. check.py's checks keep theirs in `spec/plants/`, which its `plants` check runs in throwaway
   worktrees.
-- **How an analyzer is written.** `.claude/rules/analyzers.md` holds it for every analyzer, suppressor and test rule,
-  and loads when a file of an analyzer project or of its cases is opened: one id for one line of the spec, tracked in
+- **How an analyzer is written.** For every analyzer, suppressor and test rule: one id for one line of the spec, tracked in
   the project's release files, which the build compares with every descriptor; semantic reads only; cases on
   Microsoft.CodeAnalysis.Testing (2.7), a refused case for each message and an accepted case one fact away for each
-  condition. The unit that lands a rule writes it to that file. The analyzers of main, of the redesign and of the POC
+  condition. The analyzers of main, of the redesign and of the POC
   are evidence of the rules and of the cases they met, never code the rewrite moves: all three switch release tracking
   off (`Alis.Reactive.Analyzers/Alis.Reactive.Analyzers.csproj:11` at 7b9e987cc and at 65fdf118d,
   `poc/Alis.Reactive.Poc.Analyzers/Alis.Reactive.Poc.Analyzers.csproj:8` at feb301c88), main's analyzers have no cases, and the
@@ -748,7 +735,7 @@ rule or a named check:
 | TEST012 | a test method without exactly one `[FailsFor]` taking a generated promise constant; a fixture not named `When` and its situation; a promise constant two tests take; a gate its promise holds that the test never arms; and, once every test is written, a promise constant no test takes |
 | TEST013 | a test method that performs no gesture itself: a gesture member of the list below the tables, or a harness release or push |
 
-| `.claude/rules/tests.md` | Held by |
+| Rule | Held by |
 |---|---|
 | 1. One promise, named as the promise | TEST012, the bindings check |
 | 2. The public surface only | TEST001 |
@@ -874,8 +861,7 @@ of the rule does: with no world contract TEST013 still counts Playwright's gestu
   `ILocator`, `IKeyboard` or `IMouse`; a call of a helper that performs one counts as none. The harness's release and
   push carry `[Gesture]`, a mark of the world contract, and TEST013 counts a call of a member that carries it.
 
-A test rule's title and message are its author's, written to the rule file's second rule: this section gives what
-each rule refuses, never its words.
+A test rule's title and message are its author's: this section gives what each rule refuses, never its words.
 
 The lists are read from the tests the spec holds and from the pinned packages. Of the gestures the promises
 describe, none drags, taps or scrolls; one hovers (M25.F5's X17.9); a right click (M21.F14's M21.X405), a click with
@@ -910,7 +896,7 @@ is never the reason.
   `build/AlisReactiveAssets.targets`, which each package's own build target and static web assets replace (section 2.9,
   U22); `Alis.Reactive.Assets/components/`, whose code moves into its package; Tailwind, and jsdom as a test's
   browser, which the node probes alone still load.
-- Main's packages.config layout, by the owner's word on main (spec/decisions.md, 2026-11-10). Main's build target reads a
+- Main's packages.config layout, by the owner's word on main (2026-11-10). Main's build target reads a
   version from a packages.config folder too (`build/AlisReactiveAssets.targets:41-50` at 7b9e987cc), a path main never
   ran: its own MVC 5 app restores by PackageReference "so NuGet resolves transitive deps"
   (`examples/net48-mvc-smoke/Net48MvcSmoke.csproj:29-31` at 7b9e987cc), and `RC1_RELEASE_READINESS.md:170-171` at
@@ -921,7 +907,7 @@ is never the reason.
 - Main's `Alis.Reactive.FluentValidator`, its line in the pack script and its id in the publish workflow's expected
   list, which the merge of main brings in; M8.F1 holds its doors' verdicts.
 - The sandbox's worked example in the docs rule file: the cut removes it, and U18 writes the conformance app's.
-- The docs site, by the owner's answer (spec/decisions.md, 2026-11-10): `docs-site/`, the workflow that deploys it,
+- The docs site, by the owner's answer (2026-11-10): `docs-site/`, the workflow that deploys it,
   `.github/workflows/deploy-docs.yml`, and the generator of its API page, `tools/ApiDocGenerator`. The docs are README.md,
   packed as every package's readme, and the XML docs on the shipped surface.
 - Main's working notes and another editor's rules, readable at 7b9e987cc: `docs/` (process notes, decision records and
@@ -932,7 +918,7 @@ is never the reason.
   and no check reads Sonar's result.
 - Main's artifact-gated Fusion onboarding, removed on purpose (root CLAUDE.md's vision): `tools/FusionOnboarding`,
   `tools/FusionCoverage`, `.claude/workflows/*` and `.claude/skills/onboard-fusion-component`.
-- Main's `.claude/` beyond what section 2.1 keeps, which the redesign's rules and two skills replaced: `.claude/commands/*`,
+- Main's `.claude/` beyond what section 2.1 keeps: `.claude/commands/*`,
   `.claude/memory/*`, `.claude/hookify.*.local.md`, `.claude/hooks/require-playwright-wrapper.mjs`, whose job the deny
   rule in the session's settings does, the rules `.claude/rules/agent-dispatch.md`, `.claude/rules/definition-of-done.md`,
   `.claude/rules/plan-contract-boundary.md`, `.claude/rules/process-pipeline.md` and `.claude/rules/process-task-types.md`,
@@ -957,8 +943,7 @@ the cut removes both lines' code and main_delta holds main's changes to them as 
 stays deleted (section 3); `nuget-publish.yml` takes main's trusted publishing, its OIDC login and `id-token: write`,
 into this line's file, which U2 rewrites to section 2.8's. U1's first commit is the cut: it removes both lines' code that
 section 2.1 does not hold under the same path, the shipped projects' sources and every item of section 3 but the `poc/`
-bullet's, and in the same commit rewrites root CLAUDE.md, within 200 lines and with its loop kept, `.claude/rules/`, the two skills and the agent section 2.1
-keeps, and the folder CLAUDE.md files for the new tree, the meanings list
+bullet's, and in the same commit rewrites root CLAUDE.md, within 200 lines and with its loop kept, the meanings list
 stated from D2.4 to D2.6, D2.9 and D4.2 (D2.8), since `WhenARuleNamesTheCode` fails on a rule that names what the cut
 removed. Each removed line stays readable at 65fdf118d or at main's SHA, which every cite pins, and `features_lost` at
 0 is each removed door's verdict. Until the `poc/` bullet's items leave, they keep their own package versions: those of
@@ -995,7 +980,7 @@ before the code it needs and failing then, and failing again on its planted defe
 written from the schema's lines; the specs its module owns are green under TLC with each mutant failing; and its
 analyzer cases pass. The commit names each run and its result line.
 
-The order is the owner's of 2026-11-11 (spec/decisions.md): outside in, then one module a unit in the slice table's
+The order is the owner's of 2026-11-11: outside in, then one module a unit in the slice table's
 order. U3 lands the seam and the surface whole: the schema's nodes and the generated contract, every door of the
 public surface as a signature, the runtime's dispatch with a case for every kind, every screen's view, and every
 browser test, written from its promise and failing. In the same unit it makes one thin path real, a plan that
@@ -1189,7 +1174,7 @@ twenty the record-contacts and handover screens hold (M21.N3, M21.N4, M21.N7, M2
 M21.N29, M21.N37, M21.N41, M21.N44, M21.N46 to M21.N49 and M21.N52), and so are the seventeen the handover, bed-board
 and fusion-layout screens hold (M21.N6, M21.N9, M21.N11, M21.N12, M21.N14, M21.N21, M21.N30, M21.N32 to M21.N35, M21.N38
 to M21.N40, M21.N43, M21.N50 and M21.N51), and so is FusionGrid (M21.N23), save a column's rules from a validator and a
-filter predicate's value, each a gap `spec/FusionComponents/decisions.md` names. Module 22's three template types are declared in
+filter predicate's value, each a gap. Module 22's three template types are declared in
 `FusionTemplates` (M22.N1 to M22.N4). Module 25's slices are declared in `NativeAppLevelObjects` (M25.N1 to M25.N5,
 M25.N7): NativeDrawer, NativeConfirm, the row actions and the render helpers of the loader, the toast and the reconnect
 offer, the reconnect offer's net10's alone; the busy, notice and reconnect contracts those three fulfil give a view no
@@ -1216,8 +1201,8 @@ request's attempt recorded through the trace port by the runtime's requests modu
 6feddb6e3. It stays open until README.md shows its startup example setting `console` from the host's development
 setting (N20.3) and D20.8's net48 fact, joining an inbound `traceparent`, is probed on verify-net48, as its section
 states (the lead's mistake, 2026-11-26: Section4Close closed it on its tests alone).
-The owner holds it, 2026-11-26 ("lets hold on tracing"); what is left is section 2.1 and 2.2 of FreshAppDocs' design,
-named in the queue of HANDOFF.md. Those open pieces stay out of 1.0 (the owner, 2026-12-03: "stay out"), and U7
+The owner holds it, 2026-11-26 ("lets hold on tracing"); what is left is section 2.1 and 2.2 of FreshAppDocs' design.
+Those open pieces stay out of 1.0 (the owner, 2026-12-03: "stay out"), and U7
 stands at its landed pieces and their 8 browser tests.
 U4, U5 and U10 are closed: their modules build every door they declare, the browser tests the spec places in them
 pass in one run (1, 1 and 5), their analyzers wait until after 1.0 (the owner, 2026-11-15), and each promise of
@@ -1310,7 +1295,7 @@ and its dispatch, a case for every kind; every screen's view; every browser test
 one that waits on a later unit, which that unit writes first, each harness verb beyond seed and gate landing with
 the first unit whose test uses it (the owner, 2026-11-14). The module tests land here with their first tests, the
 schema's: the project
-`tests/Alis.Reactive.ModuleTests` with its rule file and its slice table, and vitest with the runtime's first
+`tests/Alis.Reactive.ModuleTests` with its slice table, and vitest with the runtime's first
 `*.test.ts`. The thin path: one plan, opened and rendered by its view's two doors (N14.2), which ALIS041 holds and lands here
 (N18.15), with a load trigger (M1.N1) whose pipeline, one
 run of one block, sets an element's text (M5.N5, M5.N1), compiled for both hosts. ALIS043 lands here too (N18.17), by
@@ -1361,7 +1346,7 @@ Features: M12.F1, M12.F2
 The conformance library's declarations land here with the doors that reach them; the bench's cells run from here on.
 ALIS009's reach to a component declaration and a render helper in a compilation with no slice table (M20.D1, M20.D7)
 lands here with its cases, since it reads the types this unit and U12 land.
-README.md and the onboarding skill teach a component's slice as the app's standard (spec/decisions.md, 2026-11-06).
+README.md teaches a component's slice as the app's standard (the owner, 2026-11-06).
 
 ### U14. Plugins
 Features: M13.F1, M13.F2
@@ -1408,7 +1393,7 @@ Features: M19.F1
 The last core row whole, with the six packages packed, the delivery tests green on both fresh apps and the twin
 built. README.md, every package's readme, holds what a fresh app of section 2.9 does on each host, a net48 app's move
 to PackageReference among it; its first code example lands with the architecture test that holds each example to a
-view a browser test runs (`.claude/rules/docs.md`).
+view a browser test runs.
 
 ### U23. Native components
 Features: M24.F1, M24.F2, M24.F3, M24.F4, M24.F5, M24.F6, M24.F7, M24.F8, M24.F9

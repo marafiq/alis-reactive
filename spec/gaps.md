@@ -2,8 +2,7 @@
 
 What the rewrite names and has not built or proved, each with what stands, how it was found and what closes it. A gap
 leaves this file with the unit that closes it, or with the owner's decision that takes it out of 1.0 (the owner,
-2026-12-04: "lets note as gaps.md"). An unwritten promise is `scripts/open.py`'s, and the process's own queue is
-`HANDOFF.md`'s.
+2026-12-04: "lets note as gaps.md"). An unwritten promise is `scripts/open.py`'s.
 
 ## The framework
 
@@ -108,7 +107,7 @@ leaves this file with the unit that closes it, or with the owner's decision that
 ## The onboarding tool (module 21)
 
 4. **The analyzers for value types, Argument doors and members only the probe saw are not built.** The owner's
-   decision of 2026-12-02 in `spec/FusionComponents/decisions.md` puts them in an analyzer unit after the tool; the
+   decision of 2026-12-02 puts them in an analyzer unit after the tool; the
    analyzers check each door's member, kind, promise, null and event.
 5. **No Syncfusion upgrade has run through the tool.** EJ2 stays at 33.1.47. The decision of 2026-12-02 regenerates
    every slice on a new version through `scripts/pin-syncfusion.mjs`, then "npm ci", which the pin script prints as
@@ -133,7 +132,7 @@ leaves this file with the unit that closes it, or with the owner's decision that
 25. **A payload's browser event is declared non-null where a public method raises the event with none.** EJ2 passes
     null for a payload's event when a public method raises it, as Rating's reset raises valueChanged
     (`@syncfusion/ej2-inputs/src/rating/rating.js`, 33.1.47), and the probe sees that null only where the slice's
-    gesture calls the method (`.claude/skills/onboard-component/SKILL.md`). FusionRating's gesture does now, and its
+    gesture calls the method. FusionRating's gesture does now, and its
     `EventValue` reads null; `LiveObject<EventObject>(name: "event")` lines with no nullable flag were 43 at
     9e30a7bb4 and are 26 in 19 slices once a nested object's events have no door, and no slice script was read for a
     public method that raises those events. It closes with each such event raised by its public method in its slice's

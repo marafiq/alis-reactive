@@ -2,7 +2,7 @@
 
 A view's plan, started in a page, a partial, an editor template or a slot's content, and how the plans of a page
 compose in the browser without merging; a slot, the element a plan loads into or empties, and what its load and its
-unload release. Module 9 of `spec/CLAUDE.md`.
+unload release. Module 9.
 
 ## Core questions
 

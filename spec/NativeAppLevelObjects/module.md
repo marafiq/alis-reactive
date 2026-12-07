@@ -5,7 +5,7 @@ The framework's own objects of the page, in Alis.Reactive.Native: `NativeDrawer`
 row actions, whose `NativeActionButton` and `NativeActionLink` serve any grid-like list. Each is built only on the
 core's public surface, as an app's object is, so the core names none of them and they prove that surface (D17.10). The
 DOM is their vendor: each member is named as lib.dom names it, and each object renders semantic markup with stable
-`alis-` class names and no style, which is the app's. Module 25 of `spec/CLAUDE.md`.
+`alis-` class names and no style, which is the app's. Module 25.
 
 ## Core questions
 

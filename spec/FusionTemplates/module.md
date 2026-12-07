@@ -2,7 +2,7 @@
 
 The typed HTML a Fusion slice hands Syncfusion's string template engine: `FusionTemplate.Create<T>()` with its element
 doors, its conditions and its event button, rendered to the text the engine compiles once per component and runs on
-each row, card or list item. Module 22 of `spec/CLAUDE.md`.
+each row, card or list item. Module 22.
 
 ## Core questions
 

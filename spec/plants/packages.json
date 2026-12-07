@@ -102,12 +102,12 @@
   "name": "the retirement's words gone",
   "edits": [
    {
-    "file": "spec/decisions.md",
-    "old": "if not needed remove it that is better\". The rewrite",
-    "new": "keep it\". The rewrite"
+    "file": "spec/NOTES.md",
+    "old": "\"if not needed remove it that is better\". It is not needed",
+    "new": "\"keep it\". It is not needed"
    }
   ],
-  "expect": "the decision decisions.md states for Alis.Reactive.FluentValidator is no longer there"
+  "expect": "the decision NOTES.md states for Alis.Reactive.FluentValidator is no longer there"
  },
  {
   "name": "the retired id packed",

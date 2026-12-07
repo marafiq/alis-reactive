@@ -1,7 +1,7 @@
 # Elements
 
 An element of the page, found by the id the view gave it: its text, its HTML, its classes, whether it shows, and
-its children read as a list. Module 5 of `spec/CLAUDE.md`.
+its children read as a list. Module 5.
 
 ## Core questions
 

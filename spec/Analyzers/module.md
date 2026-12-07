@@ -1,7 +1,7 @@
 # Analyzers
 
 The build's rules: the compiler's rung of D18.6, below the type stage and above the render, the analyzer package that
-ships inside the core, and the verdict of every analyzer of both lines. Module 20 of `spec/CLAUDE.md`.
+ships inside the core, and the verdict of every analyzer of both lines. Module 20.
 
 ## Core questions
 

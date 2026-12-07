@@ -28,7 +28,7 @@
         "ConformanceComponent.raised.count",
         "ConformanceComponent.ping()"
       ],
-      "why": "a build that returns a promise from a method declared with Method or Method<T>, ping() resolving once the component shows Pinged and rejecting while Enabled is false, and hands a promise in a payload member declared as a value (D4.3, D4.4, X4.5, X11.3), its drift from the declaration suppressed naming the test that arranges it (spec/Vendors/decisions.md, the vendor contract of 2026-11-07)"
+      "why": "a build that returns a promise from a method declared with Method or Method<T>, ping() resolving once the component shows Pinged and rejecting while Enabled is false, and hands a promise in a payload member declared as a value (D4.3, D4.4, X4.5, X11.3), its drift from the declaration suppressed naming the test that arranges it (the vendor contract of 2026-11-07)"
     }
   ],
   "types": [

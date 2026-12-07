@@ -13,7 +13,6 @@ public class WhenADocShowsAnExample
     private const string FreshView = "tests/Alis.Reactive.Consumer.Net10/Views/Home/Index.cshtml";
     private const string OpenedView = "tests/Alis.Reactive.Conformance.App/Care/Residents/Census.cshtml";
     private const string UnopenedView = "tests/Alis.Reactive.Conformance.App/Care/Residents/Discharge.cshtml";
-    private const string ASkill = ".claude/skills/census/SKILL.md";
 
     private const string TheFreshHomeView = """
         @using Alis.Reactive.RenderingAndDelivery
@@ -55,7 +54,6 @@ public class WhenADocShowsAnExample
 
     private static readonly string[] FreshApps = ["tests/Alis.Reactive.Consumer.Net10/", "tests/Alis.Reactive.Consumer.Net48/"];
     private static readonly string[] NoExample = ["bash", "text"];
-    private static readonly string[] NoExampleOfASkill = ["bash", "text", "csharp"];
 
     [Test]
     public void every_example_the_readme_shows_is_copied_whole_from_a_page_a_browser_test_runs()
@@ -65,17 +63,6 @@ public class WhenADocShowsAnExample
         Assert.That(ExamplesOf(readme, NoExample), Is.Not.Empty, "README.md shows no example");
         Assert.That(
             Problems(Readme, readme, NoExample, Repository.TrackedFiles, File.ReadAllText(Path.Combine(Repository.Root, PageDoors)), file => File.ReadAllText(Path.Combine(Repository.Root, file))),
-            Is.Empty);
-    }
-
-    [Test]
-    public void every_view_example_a_skill_shows_is_copied_whole_from_a_page_a_browser_test_runs()
-    {
-        var pageDoors = File.ReadAllText(Path.Combine(Repository.Root, PageDoors));
-        var skills = Repository.TrackedFiles.Where(file => file.StartsWith(".claude/skills/", StringComparison.Ordinal) && file.EndsWith("/SKILL.md", StringComparison.Ordinal)).ToList();
-
-        Assert.That(
-            skills.SelectMany(skill => Problems(skill, File.ReadAllText(Path.Combine(Repository.Root, skill)), NoExampleOfASkill, Repository.TrackedFiles, pageDoors, file => File.ReadAllText(Path.Combine(Repository.Root, file)))),
             Is.Empty);
     }
 
@@ -113,30 +100,6 @@ public class WhenADocShowsAnExample
                 [FreshView, OpenedView],
                 APageDoorsTable,
                 Files((FreshView, TheFreshHomeView), (OpenedView, ACensusView))),
-            Is.Empty);
-
-    [RefusedCase]
-    public void a_skills_view_example_one_character_off_its_view_is_refused()
-        => Assert.That(
-            Problems(
-                ASkill,
-                "# Census\n\n```cshtml\n" + ACensusView.Replace("ward-count", "ward-counts", StringComparison.Ordinal) + "```\n",
-                NoExampleOfASkill,
-                [OpenedView],
-                APageDoorsTable,
-                Files((OpenedView, ACensusView))),
-            Is.EqualTo(new[] { ".claude/skills/census/SKILL.md:3: its cshtml example is found whole in no view a browser test opens and no file of a fresh app; " + Cure }));
-
-    [AcceptedCase]
-    public void a_skills_view_example_copied_whole_beside_a_declaration_it_quotes_is_accepted()
-        => Assert.That(
-            Problems(
-                ASkill,
-                "# Census\n\n```csharp\npublic int Count => 0;\n```\n\n```cshtml\n" + ACensusView + "```\n",
-                NoExampleOfASkill,
-                [OpenedView],
-                APageDoorsTable,
-                Files((OpenedView, ACensusView))),
             Is.Empty);
 
     private sealed record Example(int Line, string Language, IReadOnlyList<string> Lines);

@@ -2,7 +2,7 @@
 
 The vocabulary a component author declares a JavaScript object with: a live object's declaration, member for member as
 the vendor's typed API has it, with each member's presence and value marks; an event and the payload its listener
-receives; and data, which the plan reads and never writes or calls. Module 11 of `spec/CLAUDE.md`.
+receives; and data, which the plan reads and never writes or calls. Module 11.
 
 ## Core questions
 

@@ -52,18 +52,18 @@
     "new": "  ArrayLambdas/ Declarations/ Vendors/ Plugin/"
    }
   ],
-  "expect": "Alis.Reactive/Plugin/ in section 2.1 is no core module of spec/CLAUDE.md's table"
+  "expect": "Alis.Reactive/Plugin/ in section 2.1 is no core module of MODULES"
  },
  {
   "name": "a module renamed in the module table only",
   "edits": [
    {
-    "file": "spec/CLAUDE.md",
-    "old": "| 13 | Plugins | component author |",
-    "new": "| 13 | Plugin hooks | component author |"
+    "file": "spec/tools/check.py",
+    "old": "(13, \"Plugins\", \"component author\")",
+    "new": "(13, \"Plugin hooks\", \"component author\")"
    }
   ],
-  "expect": "Alis.Reactive/Plugins/ in section 2.1 is no core module of spec/CLAUDE.md's table"
+  "expect": "Alis.Reactive/Plugins/ in section 2.1 is no core module of MODULES"
  },
  {
   "name": "a consumer module with no folder in the tree",
@@ -233,12 +233,12 @@
   "expect": "section 2.1's spec line names spec/.gitignore, which is absent"
  },
  {
-  "name": "a module row's cell padded",
+  "name": "a module row's tuple spaced",
   "edits": [
    {
-    "file": "spec/CLAUDE.md",
-    "old": "| 20 | Analyzers | build |",
-    "new": "| 20 | Analyzers | build  |"
+    "file": "spec/tools/check.py",
+    "old": "(20, \"Analyzers\", \"build\")",
+    "new": "(20,  \"Analyzers\", \"build\")"
    }
   ],
   "expect": null

@@ -15,7 +15,7 @@ Runs every check that needs no browser, in order, and stops at the first that fa
   3. npm ci when node_modules is missing or differs from package-lock.json, then npm audit by scripts/npm-audit.mjs, past the advisories it excuses
   4. the Syncfusion pin's agreement in NuGet, npm and the lock
   5. tsc -b over the runtime, the OpenTelemetry adapter, the Native components, the Fusion components and templates and conformance app, eslint with --max-warnings 0,
-     vitest over the runtime's pure tests, the onboarding skill's rules and every onboarded Fusion slice, then the browser bundle
+     vitest over the runtime's pure tests, the onboarding tool's rules and every onboarded Fusion slice, then the browser bundle
   6. dotnet restore in locked mode, then dotnet build -c Release, then the doors each browser test's pages call,
      written by scripts/page-doors.cs and compared with the tracked spec/Reference/page-doors.json
   7. dotnet format --verify-no-changes over the solution, loaded in the Release configuration step 6 built, so its

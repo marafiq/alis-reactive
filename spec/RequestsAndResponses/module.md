@@ -3,7 +3,7 @@
 A request and what comes back: the typed request, its method, URL, query, headers and body, and what it sends; its
 flow, from the check through `WhileLoading`, the send and its retries, one route, `Finally`, `Chained` and
 `Parallel`; and the reply, its status, its headers and its body as the route's kind decodes it, with the error body
-each host sends. Module 6 of `spec/CLAUDE.md`.
+each host sends. Module 6.
 
 ## Core questions
 

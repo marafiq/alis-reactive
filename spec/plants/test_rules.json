@@ -1,16 +1,5 @@
 [
  {
-  "name": "a new smell of tests.md with no row",
-  "edits": [
-   {
-    "file": ".claude/rules/tests.md",
-    "old": "- A component library on a framework test's page (3).\n",
-    "new": "- A component library on a framework test's page (3).\n- A test that reads the wall clock (8).\n"
-   }
-  ],
-  "expect": "tests.md's 'A test that reads the wall clock' is held by 0 rows"
- },
- {
   "name": "a rule held by two rows",
   "edits": [
    {
@@ -19,18 +8,7 @@
     "new": "| 6. Both sides of every promise | check_promises |\n| 6. Both sides of every promise | the harness |\n"
    }
   ],
-  "expect": "tests.md's '6. Both sides of every promise' is held by 2 rows"
- },
- {
-  "name": "a rule reworded in tests.md and not in REWRITE.md",
-  "edits": [
-   {
-    "file": ".claude/rules/tests.md",
-    "old": "2. **The public surface only.**",
-    "new": "2. **The public surface alone.**"
-   }
-  ],
-  "expect": "REWRITE.md holds '2. The public surface only', no rule or smell of tests.md"
+  "expect": "'6. Both sides of every promise' is held by 2 rows"
  },
  {
   "name": "a row held by a test rule that does not exist",
@@ -52,7 +30,7 @@
     "new": "| 4. An outcome someone observes | TEST002 |\n"
    }
   ],
-  "expect": "TEST006 holds no rule or smell of tests.md"
+  "expect": "TEST006 holds no rule or smell"
  },
  {
   "name": "two test rule rows out of order",
@@ -77,17 +55,6 @@
   "expect": "REWRITE.md says TEST001 to TEST012, and the rules end at TEST013"
  },
  {
-  "name": "a new smell wrapped across two lines with no row",
-  "edits": [
-   {
-    "file": ".claude/rules/tests.md",
-    "old": "- A component library on a framework test's page (3).\n",
-    "new": "- A component library on a framework test's page (3).\n- A test that reads the wall clock or\n  the time zone of the machine (8).\n"
-   }
-  ],
-  "expect": "tests.md's 'A test that reads the wall clock or the time zone of the machine' is held by 0 rows"
- },
- {
   "name": "a held row's names in another order",
   "edits": [
    {
@@ -102,36 +69,9 @@
   "name": "a new smell with its row",
   "edits": [
    {
-    "file": ".claude/rules/tests.md",
-    "old": "- A component library on a framework test's page (3).\n",
-    "new": "- A component library on a framework test's page (3).\n- A wait on a fixed time (8).\n"
-   },
-   {
     "file": "spec/REWRITE.md",
     "old": "| A component library on a framework test's page | check_app, the harness |\n",
     "new": "| A component library on a framework test's page | check_app, the harness |\n| A wait on a fixed time | TEST003 |\n"
-   }
-  ],
-  "expect": null
- },
- {
-  "name": "a smell rewrapped across two lines",
-  "edits": [
-   {
-    "file": ".claude/rules/tests.md",
-    "old": "- A component library on a framework test's page (3).\n",
-    "new": "- A component library on a\n  framework test's page (3).\n"
-   }
-  ],
-  "expect": null
- },
- {
-  "name": "a rule's title wrapped across two lines",
-  "edits": [
-   {
-    "file": ".claude/rules/tests.md",
-    "old": "6. **Both sides of every promise.** The case where the behavior happens and the case where it must not: the\n",
-    "new": "6. **Both sides of\n   every promise.** The case where the behavior happens and the case where it must not: the\n"
    }
   ],
   "expect": null

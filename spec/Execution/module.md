@@ -2,7 +2,7 @@
 
 How a plan runs in the browser: boot starts each owner's handlers, a handler runs one run, steps run in the trigger's
 turn until one awaits, a stop, an error a step throws or an abort unwinds the run, and a data read meets an absent
-member. Module 17 of `spec/CLAUDE.md`. The module is internal and owns no door.
+member. Module 17. The module is internal and owns no door.
 
 ## Core questions
 

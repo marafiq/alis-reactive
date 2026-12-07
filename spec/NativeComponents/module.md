@@ -5,7 +5,7 @@ The plain HTML inputs and the button of Alis.Reactive.Native: `NativeTextBox`, `
 class and a render helper built on the core's public surface, as an app's component is, and `NativeComponent`, the
 base they share. The vendor is the DOM: each declaration mirrors the lib.dom interface of the element it renders and
 names each member as that interface does, and each input renders through MVC's own helper under the framework's id.
-Module 24 of `spec/CLAUDE.md`.
+Module 24.
 
 ## Core questions
 
