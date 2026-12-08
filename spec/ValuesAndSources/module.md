@@ -16,7 +16,9 @@ the page's own URL read as a source. Module 2.
 - Q10: the page's URL is a typed object, `pipeline.PageUrl<TPage>()` or `PageUrl<TPage>(template)`, whose `Read(q =>
   q.A.B)` reads a placeholder member from the path and any other from the query by its C# path, as the action that
   rendered the page bound it, the member's start when the key is absent or its text does not convert, keys compared
-  ignoring case (N10.7).
+  ignoring case (N10.7). A member of an enum, a `char`, a `Guid`, a `DateOnly` or a `TimeSpan`, or the nullable form
+  of one, is refused where the view renders: the browser does not read its text as the action binds it (M2.X51004,
+  gap 16).
 
 ## Doors
 

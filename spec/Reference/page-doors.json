@@ -1517,6 +1517,13 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M2.F2 M2.X51004 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/ValuesAndSources/VisitAddress.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M2.F2 M2.X9 0": {
     "modules": [],
     "views": [
@@ -2285,6 +2292,13 @@
     "modules": [],
     "views": [
       "/Care/AdmissionClinical/ArrivalClosingChoice.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F15 M21.X51002 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/FusionComponents/VisitPickers.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },
@@ -4829,6 +4843,13 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M24.F9 M24.X51003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/VisitSlot.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M25.F1 M25.X1 0": {
     "modules": [],
     "views": [
@@ -6688,6 +6709,13 @@
       "/Care/Admission/KinDesk.cshtml",
       "/Care/Admission/KinDeskCheckedOnTheServer.cshtml",
       "/Care/Admission/KinDeskContact.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M7.F3 M7.X51001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/WarmthCheck.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },

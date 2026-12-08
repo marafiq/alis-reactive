@@ -14,5 +14,7 @@ public static partial class NativeTextAreaHtml
         var area = dateStart is null ? field.Html.TextAreaFor(field.Member, attributes) : field.Html.TextArea(ExpressionHelper.GetExpressionText(field.Member), dateStart, attributes);
         return field.Render<NativeTextArea>(area);
     }
+
+    private static partial bool IsADayOrATime<TValue>() => false;
 }
 #endif

@@ -17,7 +17,7 @@ internal static partial class InputShapes
         typeof(byte?), typeof(sbyte?), typeof(short?), typeof(ushort?), typeof(int?), typeof(uint?), typeof(long?), typeof(ulong?),
     ];
 
-    private static readonly Type[] Fractions = [typeof(float), typeof(double), typeof(decimal), typeof(float?), typeof(double?), typeof(decimal?)];
+    private static readonly Type[] Fractions = [typeof(float), typeof(double), typeof(decimal), typeof(float?), typeof(double?), typeof(decimal?), .. HostsFractions()];
 
     private static readonly JsonElement NoStart = default;
 
@@ -50,6 +50,8 @@ internal static partial class InputShapes
     internal static bool HoldsAnEnum(Shape shape) => shape is EnumShape or ArrayShape { Item: EnumShape or NullableShape { Inner: EnumShape } };
 
     private static partial bool IsAHostsFile(JsonTypeInfo member);
+
+    private static partial Type[] HostsFractions();
 
     private static EnumShape LiveRows(JsonTypeInfo member, string input, AppJson json)
     {

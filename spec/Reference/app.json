@@ -1058,7 +1058,7 @@
         {
           "id": "doseInputs",
           "kind": "nativeSlice",
-          "role": "the round's NativeTextBox, NativeCheckBox and NativeDropDown inputs: the dose form's Strength, Count, Code, Amount, Least, Starts and Length fields, the Doses box, the test box and the bedside checks' Status",
+          "role": "the round's NativeTextBox, NativeTextArea, NativeHiddenField, NativeCheckBox and NativeDropDown inputs: the dose form's Strength, Count, Code, Amount, Least, Starts and Length fields, the Doses box, the test box, the bedside checks' Status, the warmth check's Skin temperature and the booked visit's day, times, booking day and follow-up",
           "module": "NativeComponents"
         },
         {
@@ -1386,7 +1386,7 @@
         {
           "id": "refusalFusion",
           "kind": "fusion",
-          "role": "the Fusion components the refused Fusion pages render: FusionGrid with a template, FusionSmartPasteButton, FusionBulletChart with its Fields, FusionKanban, FusionSchedule and FusionPivotView with a field their doors name, and FusionMultiColumnComboBox over the member its rows are keyed by"
+          "role": "the Fusion components the refused Fusion pages render: FusionGrid with a template, FusionSmartPasteButton, FusionBulletChart with its Fields, FusionKanban, FusionSchedule and FusionPivotView with a field their doors name, FusionMultiColumnComboBox over the member its rows are keyed by, and FusionDatePicker, FusionTimePicker and FusionDateTimePicker over the member they bind"
         }
       ]
     },
@@ -22709,6 +22709,67 @@
         "intakeEndpoint",
         "intakeValidator",
         "notice"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F2",
+      "for": "M2.X51004",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M7.F3",
+      "for": "M7.X51001",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "doseInputs",
+        "roundEndpoint",
+        "roundValidator"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F15",
+      "for": "M21.X51002",
+      "index": 0,
+      "screen": "fusion-refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalFusion"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M24.F9",
+      "for": "M24.X51003",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "doseInputs",
+        "roundEndpoint"
       ],
       "harness": [
         "seed"

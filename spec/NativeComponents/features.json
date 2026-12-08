@@ -2508,6 +2508,11 @@
           "id": "M24.X16",
           "rung": "behavior",
           "defect": "A NativeTextBox bound to a DateTimeOffset or its nullable form is handed the plan's text only where the member is a DateTime, so MVC writes the instant in its current culture. The plan's declared instant input reads ISO text alone (D3.9), so an untouched saved instant binds as the member's start after a Reactive save. D17.13 gives the helper the plan's live literal, RFC 3339 text with its offset, and keeps MVC's attempted text on redisplay."
+        },
+        {
+          "id": "M24.X51003",
+          "rung": "behavior",
+          "defect": "On net10 a NativeTextBox, a NativeTextArea or a NativeHiddenField bound to a DateOnly, a TimeOnly or the nullable form of either is handed the plan's text only where the member is a DateTime or a DateTimeOffset, so MVC writes the day or the time in its current culture, 11/10/2026 and 1:30 PM under en-US, where a DateOnly reaches an element's text, a live member and the wire as yyyy-MM-dd and a TimeOnly as HH:mm:ss: an unedited save in a JSON body sends MVC's text and System.Text.Json refuses it. D17.13 gives each helper the plan's live literal, 2026-11-10 and 13:30:00, an empty one for a nullable that holds nothing, and keeps MVC's attempted text on redisplay (D3.9, D17.13)."
         }
       ],
       "promises": [
@@ -2534,6 +2539,14 @@
           "outcome": "The receipt shows Arrived 2026-11-18 08:15:08.123 UTC; departed not set.",
           "opposite": "The unfilled departure instant binds as null.",
           "defect": "The box starts in MVC's culture text, which the plan's instant read refuses, so the saved arrival binds as the member's start; or it starts in the arrival's wall time without its offset, which the browser reads on its own clock."
+        },
+        {
+          "for": "M24.X51003",
+          "page": "A booked visit on the medication round under en-US, its model's Day a DateOnly of 2026-11-10, Arrives a TimeOnly? of 13:30 and FollowUp a DateOnly? with no value, each in a NativeTextBox, Leaves a TimeOnly of 14:45 in a NativeTextArea, and BookedOn a DateOnly of 2026-11-02 in a NativeHiddenField; Save posts the container as a JSON body, and the endpoint answers the day and the times it bound.",
+          "gesture": "Click Save without editing the visit.",
+          "outcome": "Visit day shows 2026-11-10, Arrives 13:30:00 and Leaves 14:45:00, and the receipt reads Visit 2026-11-10 from 13:30 to 14:45, booked 2026-11-02, follow-up not set.",
+          "opposite": "The empty follow-up day binds as null.",
+          "defect": "A box, the area or the hidden field starts in MVC's culture text, 11/10/2026 or 1:30 PM, which System.Text.Json refuses, so the save is refused and the receipt stays empty."
         }
       ],
       "verdicts": [

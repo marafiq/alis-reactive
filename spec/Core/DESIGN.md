@@ -267,6 +267,7 @@ Terms used throughout:
     surrounding white space (`probe:core-form-decimal-group`). On net48, it takes `NumberStyles.Float`, which
     refuses a group separator (`probe:mvc5-decimal-float-style`, `probe:mvc5-number-format-from-culture`).
     An integer refuses both separators on both hosts (`probe:core-form-int-culture`, `probe:mvc5-int-integer-style`).
+    net10's `Half` takes a fraction's shape, as a `float` does, its start the number 0 or null (M7.X51001).
     So under de-DE, `1.5` reads 15 on net10 and nothing on net48, as each server binds it. The sign before the
     number and before its exponent is the culture's, and a hyphen-minus too where the plan's `hyphen` holds, so under
     sv-SE, whose negative sign is U+2212, `−7` and `-7` both read -7 (M2.X44002). C# writes a number shape's

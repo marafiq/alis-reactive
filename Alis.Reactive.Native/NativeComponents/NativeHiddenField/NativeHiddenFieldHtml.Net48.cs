@@ -27,5 +27,7 @@ public static partial class NativeHiddenFieldHtml
 
     private static partial string MvcExpression<TModel, TValue>(InputField<TModel, TValue> field)
         => ExpressionHelper.GetExpressionText(field.Member);
+
+    private static partial bool IsADayOrATime<TValue>() => false;
 }
 #endif

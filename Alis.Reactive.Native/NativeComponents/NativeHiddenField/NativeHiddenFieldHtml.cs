@@ -11,9 +11,11 @@ public static partial class NativeHiddenFieldHtml
 {
     private static string? DateStart<TModel, TValue>(InputField<TModel, TValue> field)
     {
-        var isADate = typeof(TValue) == typeof(DateTime) || typeof(TValue) == typeof(DateTime?) || typeof(TValue) == typeof(DateTimeOffset) || typeof(TValue) == typeof(DateTimeOffset?);
-        return isADate ? JsonSerializer.Deserialize<string>(field.ValueJson) : null;
+        var startsAsWritten = typeof(TValue) == typeof(DateTime) || typeof(TValue) == typeof(DateTime?) || typeof(TValue) == typeof(DateTimeOffset) || typeof(TValue) == typeof(DateTimeOffset?) || IsADayOrATime<TValue>();
+        return startsAsWritten ? JsonSerializer.Deserialize<string>(field.ValueJson) : null;
     }
 
     private static partial string MvcExpression<TModel, TValue>(InputField<TModel, TValue> field);
+
+    private static partial bool IsADayOrATime<TValue>();
 }

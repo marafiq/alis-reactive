@@ -70,12 +70,13 @@ leaves this file with the unit that closes it, or with the owner's decision that
     the request goes, where a typed text past the bounds is refused in the browser. Found in IntegerRangeAndDigits,
     read at the source and not run. It closes with the number held to the shape's bounds and, for an integer, to
     wholeness, as a text is, then a browser test with a component that hands a number past an `int`.
-14. **A `decimal`'s and a `float`'s own bounds are not carried.** A fraction's shape carries the double's `least` and
-    `most`, so a `decimal` typed 1e29, past ±79228162514264337593543950335, reads a value the endpoint's binder
-    refuses, and a net10 `float` typed 1e39 reads 1e39 where the host binds infinity. Found in IntegerRangeAndDigits,
+14. **A `decimal`'s, a `float`'s and a `Half`'s own bounds are not carried.** A fraction's shape carries the double's
+    `least` and `most`, so a `decimal` typed 1e29, past ±79228162514264337593543950335, reads a value the endpoint's
+    binder refuses, and a net10 `float` typed 1e39 reads 1e39 where the host binds infinity; a net10 `Half`, a fraction
+    since M7.X51001, typed 70000, past its largest value 65504, reads 70000. Found in IntegerRangeAndDigits,
     read at the source and not run. The rounding at a bound differs from an integer's exact digits: a `float`'s text
     just past its largest value rounds back to it, so its bound is the rounding edge, not the largest value. It closes
-    with each host's parse of a `decimal` and a `float` at their bounds probed, the bounds those probes read written
+    with each host's parse of a `decimal`, a `float` and a `Half` at their bounds probed, the bounds those probes read written
     into the shape, and a browser test for each.
 
 15. **A payload member of Int128, UInt128 or Half that markup raises on net10.** A handler reads a payload member
@@ -198,15 +199,21 @@ leaves this file with the unit that closes it, or with the owner's decision that
 
 ## Validation
 
-16. **A text a Guid, TimeOnly or TimeSpan cannot hold passes the browser's check.** `InputShapes` gives these types the
-    text shape their JSON writes, and a text shape's conversion refuses no text, so the input's binder message never
-    shows: "bad" typed in a `Guid` input, or "noon!" in ShiftPlan's `TimeOnly?` Starts, is sent and the endpoint's
-    binder answers with its message in a 400, where D16.16 fails such a text first with the binder's message, before
-    the request. Found by the review at 514e36923, read at the source and not run in a browser. A scalar the browser parses as .NET
-    parses that type is a new production, the owner's call. The two choices: a conversion that names its type's
-    parser (`Guid`, `TimeOnly`, `TimeSpan`), the recommendation, since D16.7 holds the request back; or these types
-    left to the endpoint's message after the request, with D16.16 saying so. It closes with the choice built and
-    proved on ShiftPlan's Starts.
+16. **A text a Guid, TimeOnly, TimeSpan, DateOnly or char cannot hold passes the browser's check, and a page URL read
+    of a `TimeOnly` shows it.** `InputShapes` gives these types the text shape their JSON writes, and a text shape's
+    conversion refuses no text, so the input's binder message never shows: "bad" typed in a `Guid` or a `DateOnly`
+    input, "AB" in a `char` one, or "noon!" in ShiftPlan's `TimeOnly?` Starts, is sent and the endpoint's binder
+    answers with its message in a 400, where D16.16 fails such a text first with the binder's message, before the
+    request. Found by the review at 514e36923, read at the source and not run in a browser; the `char` and `DateOnly`
+    inputs by the final review at 13d541953. What 1.0 does: these inputs are left to the endpoint's message after the
+    request, and a page URL read of a `char`, `Guid`, `DateOnly` or `TimeSpan`, or the nullable form of one, is
+    refused where the view renders, as an enum's is (M2.X51004). A page URL read of a `TimeOnly` is not refused:
+    X8.27.2 and X8.27.3 compare one read from the URL in a browser, so a text that does not convert reads as itself,
+    where N10.7's read takes the member's start; its refusal or its cure is the owner's call. The cure is a new
+    production, the owner's call: a text shape that names its type's parser (`char`, one UTF-16 code unit after .NET's
+    trim; `Guid`, `DateOnly`, `TimeOnly` and `TimeSpan` as their invariant parse reads them), taken by the input's
+    conversion and the page URL read, so D16.7 holds the request back and the URL read keeps the start. It closes with
+    that shape built and proved on ShiftPlan's Starts and a page URL read of a `char`.
 
 18. **A `DateOnly` sent in form data sends the day alone.** `SentForms.Scalar` gives `DateOnly` the written wire form,
     so a form body sends 2026-10-27 where D3.9 and `DateWire.tla`'s DateInFormCarriesItsTime send

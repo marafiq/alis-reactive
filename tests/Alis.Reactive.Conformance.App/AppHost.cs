@@ -267,6 +267,7 @@ internal static class AppHost
             .Add<Care.DoseOrderingRules>()
             .Add<Care.RepeatDoseOrderRules>()
             .Add<Care.ShiftPlanRules>()
+            .Add<Care.WarmthCheckRules>()
             .Add<Care.LeastDoseRoundRules>()
             .Add<Care.PrescribedDoseRules>()
             .Add<Care.ServiceChargeApprovalRules>()

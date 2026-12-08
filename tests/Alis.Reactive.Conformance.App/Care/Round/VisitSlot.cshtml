@@ -1,0 +1,26 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model VisitSlot
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Visit slot";
+    var plan = Html.ReactivePlan<VisitSlot>();
+}
+<h1>Visit slot</h1>
+@using (var visit = Html.BeginRequestContainer(plan, "visit"))
+{
+    @(Html.InputField(plan, m => m.Day, options => options.Label("Visit day")).NativeTextBox())
+    @(Html.InputField(plan, m => m.Arrives, options => options.Label("Arrives")).NativeTextBox())
+    @(Html.InputField(plan, m => m.FollowUp, options => options.Label("Follow-up")).NativeTextBox())
+    @(Html.InputField(plan, m => m.Leaves, options => options.Label("Leaves")).NativeTextArea())
+    @Html.NativeHiddenField(plan, m => m.BookedOn)
+    @(Html.NativeButton("save-visit", "Save").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<VisitSlot>(CareEndpoints.VisitSlots, request => request.Json(visit.Container, body => { }))
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("visit-receipt").Text.Set(saved.Body))))
+}
+<output id="visit-receipt" aria-label="Visit receipt"></output>
+@Html.RenderPlan(plan)

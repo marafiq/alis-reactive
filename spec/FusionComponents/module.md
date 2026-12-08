@@ -215,7 +215,8 @@ Each name is gate 2's; each door is the capability it carries.
   `Change` (M7.N3); the payload `FusionDatePicker<TValue>.ChangedEventArgs` (`Value`, a `TValue`, and `IsInteracted`);
   and the render helpers `field.FusionDatePicker()` and `field.FusionDatePicker(build => ..)`, which render it with the
   bound member's type. The demonstrated bindings are `DateTime?` and `DateTimeOffset?`. The design assigns
-  the closed type argument check to ALIS037 (M21.X702), scheduled after 1.0 in U13. It replaces main's six files
+  the closed type argument check to ALIS037 (M21.X702), scheduled after 1.0 in U13; until it stands, the render
+  helper refuses a member that holds no `DateTime` or `DateTimeOffset` where the view renders (M21.X51002). It replaces main's six files
   (`Alis.Reactive.Fusion/Components/FusionDatePicker/` at 623dd4a27), whose doors carry their verdicts in
   `spec/FusionComponents/features.json`. DatePicker is pinned to ej2-calendars 33.1.44
   (`@syncfusion/ej2-calendars/src/datepicker/datepicker.d.ts:87`, `:488`, `:494`,
@@ -240,7 +241,8 @@ Each name is gate 2's; each door is the capability it carries.
   `IInputComponent.Input` committed by `Change` (M7.N3), its value written and read as a date for a `DateTime?` member
   and as an instant for a `DateTimeOffset?` one (M21.X706); the payload `FusionDateTimePicker<TValue>.ChangedEventArgs`
   (`Value`, a `TValue`, and `IsInteracted`); and the render helpers `field.FusionDateTimePicker()` and
-  `field.FusionDateTimePicker(build => ..)`, which render it with the bound member's type, a date ALIS037 holds. It
+  `field.FusionDateTimePicker(build => ..)`, which render it with the bound member's type, a date ALIS037 holds and the
+  render helper holds where the view renders (M21.X51002). It
   replaces main's six files (`Alis.Reactive.Fusion/Components/FusionDateTimePicker/` at 623dd4a27), whose doors carry
   their verdicts in `spec/FusionComponents/features.json`. Each JavaScript name is EJ2 33.1.47's public member
   (`@syncfusion/ej2-calendars/src/datetimepicker/datetimepicker.d.ts:93`, `:511`, `:517`,
@@ -700,7 +702,8 @@ Each name is gate 2's; each door is the capability it carries.
   type argument admits null (M21.X712), `FocusIn`, `FocusOut` and `Change`, with `IInputComponent.Input` committed by
   `Change` (M7.N3); the payload `FusionTimePicker<TValue>.ChangeEventArgs` (`Value`, a `TValue`, and `IsInteracted`);
   and the render helpers `field.FusionTimePicker()` and `field.FusionTimePicker(build => ..)`, which render it with the
-  bound member's type, a date ALIS037 holds (M21.X713). It replaces main's six files
+  bound member's type, a date ALIS037 holds (M21.X713) and the render helper holds where the view renders
+  (M21.X51002). It replaces main's six files
   (`Alis.Reactive.Fusion/Components/FusionTimePicker/` at 623dd4a27), whose doors carry their verdicts in
   `spec/FusionComponents/features.json`. Each JavaScript name is EJ2 33.1.47's public member
   (`@syncfusion/ej2-calendars/src/timepicker/timepicker.d.ts:376`, `:640`, `:632`, `:439`, `:17`, `:12`).
@@ -931,7 +934,7 @@ features they give.
   four pickers and the uploader over a member of any type
   (`Alis.Reactive.Fusion/Components/FusionDatePicker/FusionDatePicker.cs:70` at 65fdf118d); the rewrite's DatePicker,
   DateTimePicker and TimePicker take the bound member's type as their type argument, which the vendor contract analyzer
-  holds to a date (ALIS037), the DateRangePicker's and the uploader's helpers take the list of dates or the file member
+  holds to a date (ALIS037) and each render helper refuses another type where the view renders (M21.X51002), the DateRangePicker's and the uploader's helpers take the list of dates or the file member
   each value is, and a DateTimePicker bound to a `DateTimeOffset?` sends the picked moment as an instant with the
   browser's offset, where both lines send a wall time with none (D3.9).
 - A payload declares what the browser hands (M21.X708, M21.X711, M21.D702). Both lines declare `IsInteracted` on the

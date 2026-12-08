@@ -650,6 +650,11 @@
           "id": "M2.X44006",
           "rung": "behavior",
           "defect": "A page URL member of DateTimeOffset is keyed over its as instant, a JavaScript Date of milliseconds, where a DateTime member is keyed over its text (Alis.Reactive/RequestsAndResponses/PageUrlReads.cs:29 at 3a6c8f52e), so ?arrives=2026-12-07T12:00:00.0000001Z Eq noon holds, where .NET's DateTimeOffset a tick past noon is not noon. The rewrite keys a DateTimeOffset as it keys a DateTime, its text with the member's start as the key's second argument (spec/Core/conversions.md, Keys)."
+        },
+        {
+          "id": "M2.X51004",
+          "rung": "refusal",
+          "defect": "A page URL read of a char, a Guid, a DateOnly or a TimeSpan, or the nullable form of one, takes the text shape its JSON writes, so a text the type does not parse is shown where the action binds the member's start: ?Initial=AB reads AB where MVC keeps 'Z' (Alis.Reactive/RequestsAndResponses/PageUrlReads.cs:26 at 13d541953). The browser parses none of them as .NET does (gap 16), so the read is refused where the view renders, as an enum's is: \"'{member}' reads {name}, a {type} the page's URL holds as text, which the browser does not parse as .NET parses a {type}: read a member that holds text, or read it on the server.\" (N10.7)."
         }
       ],
       "promises": [
@@ -716,6 +721,14 @@
           "outcome": "arrival-check reads at another moment.",
           "opposite": "At ?arrives=2026-12-07T12:00:00Z, arrival-check reads at the expected moment.",
           "defect": "The instant is keyed at its milliseconds, so the tick is dropped and arrival-check reads at the expected moment."
+        },
+        {
+          "for": "M2.X51004",
+          "page": "The visit address page on the refusals screen, one view at five addresses, whose on-load sets the read text from the page's URL's member its address names: a char Initial, a Guid? Visit, a DateOnly Day, a TimeSpan Stays or a string Ward.",
+          "gesture": "Open the page at each address that reads a char, a Guid?, a DateOnly or a TimeSpan, then at the one that reads the Ward under ?ward=East.",
+          "outcome": "Each of the four is refused where the view renders with M2.X51004's message, naming the member and its type.",
+          "opposite": "The address that reads the string Ward renders, and the read text reads East.",
+          "defect": "The page renders and the read shows the text of the URL, so the heading never names the member."
         }
       ],
       "verdicts": [

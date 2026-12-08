@@ -809,6 +809,11 @@
         {
           "id": "X13.11",
           "rung": "behavior"
+        },
+        {
+          "id": "M7.X51001",
+          "rung": "behavior",
+          "defect": "On net10 an input bound to a Half is read and checked as a whole number or as text, where the endpoint's binder takes a fraction: InputShapes names Half on neither of its number lists, so a non-nullable Half, whose start is the number 0, takes the integer shape its start's JSON kind picks, the browser's check refuses 36.5 with the binder's message and nothing is sent, and a nullable Half, whose start is null, takes the text shape and sends any text unchecked. Half is among the fractions on net10, read under the view's culture as a float is (D3.11, D16.7)."
         }
       ],
       "promises": [
@@ -885,6 +890,14 @@
           "outcome": "The cover line reads Two carers on shift.",
           "opposite": "Choosing One carer, the cover line reads One carer on shift.",
           "defect": "The read holds the text agency, or nothing, so the comparison fails and the cover line reads One carer on shift."
+        },
+        {
+          "for": "M7.X51001",
+          "page": "A warmth check on the medication round, its model's Resident Ada Brooks and its Temperature a non-nullable Half starting at 0, each in a NativeTextBox, Temperature's labelled Skin temperature; Save posts the container as a JSON body checked by the page's validator, and the endpoint answers the resident and the temperature it bound.",
+          "gesture": "Type 36.5x in Skin temperature and click Save, then type 36.5 and click Save.",
+          "outcome": "36.5 is sent, and the page shows Saved: Ada Brooks 36.5.",
+          "opposite": "36.5x shows The value '36.5x' is not valid for Temperature. under Skin temperature, and no request is sent.",
+          "defect": "The Half is read as a whole number, so 36.5 shows The value '36.5' is not valid for Temperature. and nothing is saved; or it is read as text, so 36.5x is sent and the endpoint refuses it."
         }
       ],
       "verdicts": [

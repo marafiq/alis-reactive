@@ -1,0 +1,31 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model WarmthCheck
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Warmth check";
+    var plan = Html.ReactivePlan<WarmthCheck>();
+}
+<h1>Warmth check</h1>
+@using (var warmth = Html.BeginRequestContainer(plan, "warmth"))
+{
+    <fieldset>
+        <legend>Resident</legend>
+        @(Html.InputField(plan, m => m.Resident, options => options.Label("Resident")).NativeTextBox())
+    </fieldset>
+    <fieldset>
+        <legend>Skin temperature</legend>
+        @(Html.InputField(plan, m => m.Temperature, options => options.Label("Skin temperature")).NativeTextBox())
+    </fieldset>
+    @(Html.NativeButton("save-warmth", "Save").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<WarmthCheck>(CareEndpoints.WarmthChecks, request => request.Json(warmth.Container, body => { }))
+        .Validate<WarmthCheckRules>()
+        .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))
+        .OnError<ValidationProblem>(400, (refused, pipeline) => pipeline.ShowValidationErrors(refused.Body))))
+}
+<p>Saved: <span id="saved"></span></p>
+@Html.RenderPlan(plan)

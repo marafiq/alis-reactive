@@ -68,6 +68,8 @@ Each name is gate 2's; each door is the capability it carries.
   component. A DateTime, a DateTimeOffset or the nullable form of either starts in the plan's literal: ISO 8601 text
   without an offset for a date, RFC 3339 text with its offset for an instant, and empty for one that holds nothing;
   one that holds a value renders through MVC's `Hidden` under the name `HiddenFor` writes (D17.13, D3.9, M24.X17).
+  On net10 a `DateOnly`, a `TimeOnly` or the nullable form of either starts in the plan's literal too, `yyyy-MM-dd`
+  and `HH:mm:ss`, as System.Text.Json writes them (D3.9, M24.X51003).
   Main's `HiddenFieldFor` is renamed to it, and main's public `NativeHiddenFieldBuilder` is refused as an
   implementation detail, as the redesign makes it internal.
 - `M24.N7` kept: `NativeRadioGroup`, mirroring `HTMLInputElement`, the group's input under the field's id: `Value` as
@@ -82,11 +84,14 @@ Each name is gate 2's; each door is the capability it carries.
   `Change` as `Event<Changed>`, `Changed` nested in it and mirroring lib.dom's `Event`, an input. The render helpers render MVC's `TextAreaFor` with `Rows`, `Placeholder` and `CssClass`.
   A DateTime, a DateTimeOffset or the nullable form of either starts in the plan's literal, as a hidden field's does;
   one that holds a value renders through MVC's `TextArea` under the name `TextAreaFor` writes (D17.13, D3.9, M24.X18).
+  On net10 a `DateOnly`, a `TimeOnly` or the nullable form of either starts in the plan's literal too (M24.X51003).
 - `M24.N9` kept: `NativeTextBox`, mirroring `HTMLInputElement`: `Value` as `Property<string>`, `Focus()` and
   `Change` as `Event<Changed>`, `Changed` nested in it and mirroring lib.dom's `Event`, an input. The render helpers render MVC's `TextBoxFor` with `Placeholder` and `CssClass`, its `Type`
   module 16's. For a DateTime or its nullable form, the initial text is the plan's ISO wall date and time, including
   midnight and any fractional seconds it writes (D17.13, D3.9, M24.X15); for a DateTimeOffset or its nullable form,
   the plan's RFC 3339 text with its offset (M24.X16). MVC still renders attempted text.
+  On net10 a `DateOnly`, a `TimeOnly` or the nullable form of either starts in the plan's literal, `yyyy-MM-dd` and
+  `HH:mm:ss`, where MVC writes the culture's text (D3.9, M24.X51003).
 
 On each input slice, main's `ValueMember` is refused (M7.N3); main's events class, its getters and `Instance` are
 renamed to the slice's door; main's extensions over `ComponentRef` are renamed to the slice's door and M12.N2; main's

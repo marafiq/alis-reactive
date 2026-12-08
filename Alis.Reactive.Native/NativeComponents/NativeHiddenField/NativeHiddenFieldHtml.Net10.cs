@@ -12,7 +12,7 @@ namespace Alis.Reactive.Native.NativeComponents;
 public static partial class NativeHiddenFieldHtml
 {
     /// <summary>Renders a hidden field for a member of the view's model, holding the member's value.</summary>
-    /// <remarks>The field renders alone: no label, no required marker and no message element. A <see cref="DateTime"/> starts as ISO 8601 text without an offset, and a <see cref="DateTimeOffset"/> as RFC 3339 text with its offset.</remarks>
+    /// <remarks>The field renders alone: no label, no required marker and no message element. A <see cref="DateTime"/> starts as ISO 8601 text without an offset, a <see cref="DateTimeOffset"/> as RFC 3339 text with its offset, and on .NET 10 a <c>DateOnly</c> as <c>yyyy-MM-dd</c> and a <c>TimeOnly</c> as <c>HH:mm:ss</c>, as System.Text.Json writes them.</remarks>
     /// <param name="html">The view's HTML helper.</param>
     /// <param name="plan">The view's plan.</param>
     /// <param name="member">The member the field binds, as a member path.</param>
@@ -28,5 +28,7 @@ public static partial class NativeHiddenFieldHtml
 
     private static partial string MvcExpression<TModel, TValue>(InputField<TModel, TValue> field)
         => field.Html.ViewContext.HttpContext.RequestServices.GetRequiredService<ModelExpressionProvider>().GetExpressionText(field.Member);
+
+    private static partial bool IsADayOrATime<TValue>() => typeof(TValue) == typeof(DateOnly) || typeof(TValue) == typeof(DateOnly?) || typeof(TValue) == typeof(TimeOnly) || typeof(TValue) == typeof(TimeOnly?);
 }
 #endif

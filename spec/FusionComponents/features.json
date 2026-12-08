@@ -6739,6 +6739,11 @@
      "id": "M21.X1769",
      "rung": "behavior",
      "defect": "Close the family review without its original choice or pass the choice to the office review."
+    },
+    {
+     "id": "M21.X51002",
+     "rung": "refusal",
+     "defect": "The rewrite's FusionDatePicker, FusionDateTimePicker and FusionTimePicker take the bound member's type as their type argument, held to a DateTime or a DateTimeOffset by ALIS037 (M21.X702, M21.X706, M21.X713), and the analyzers no unit has built wait until after 1.0 (the owner, 2026-11-15), so a picker over a member of another type, net10's DateOnly and TimeOnly among them, renders: its value is a JavaScript date, which the plan reads into that member's text shape as nothing, so the pick is lost and the request sends the member's blank, 0001-01-01 for a DateOnly. Each render helper refuses it where the view renders, before it is written (D17.5): \"FusionDatePickerHtml.FusionDatePicker binds 'Day', a member that holds no DateTime or DateTimeOffset, and the picker's value is a JavaScript date, which the plan sends as one of those alone; bind a DateTime, a DateTimeOffset or the nullable form of either.\""
     }
    ],
    "promises": [
@@ -7309,6 +7314,14 @@
      "outcome": "The calendar closes and the handover records that the family chose the arrival date.",
      "opposite": "The office review closes on the same chosen date and records that the scheduling desk finalized it.",
      "defect": "Close the family review without its original choice or pass the choice to the office review."
+    },
+    {
+     "page": "A visit page whose model holds a DateOnly Day of 2026-11-10, a TimeOnly Leaves of 14:45 and a DateTime VisitOn of 2026-11-10, rendering in its Visit group one of field.FusionDatePicker() over Day, field.FusionTimePicker() over Leaves, field.FusionDateTimePicker() over Day, or field.FusionDatePicker() over VisitOn formatted yyyy-MM-dd.",
+     "gesture": "Open the page with each picker.",
+     "outcome": "The FusionDatePicker over Day is refused where the view renders with InvalidOperationException: FusionDatePickerHtml.FusionDatePicker binds 'Day', a member that holds no DateTime or DateTimeOffset, and the picker's value is a JavaScript date, which the plan sends as one of those alone; bind a DateTime, a DateTimeOffset or the nullable form of either. The FusionTimePicker over Leaves and the FusionDateTimePicker over Day are refused with that message, naming FusionTimePickerHtml.FusionTimePicker and Leaves, and FusionDateTimePickerHtml.FusionDateTimePicker and Day.",
+     "opposite": "Over VisitOn, the page renders and the Visit picker shows 2026-11-10.",
+     "defect": "A picker renders over the DateOnly or the TimeOnly, whose pick reads as nothing, so a save sends the blank of the member.",
+     "for": "M21.X51002"
     }
    ],
    "verdicts": [

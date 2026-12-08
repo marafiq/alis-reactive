@@ -12,8 +12,10 @@ using PlanExpression = Alis.Reactive.Schema.Expression;
 
 namespace Alis.Reactive.RequestsAndResponses;
 
-internal static class PageUrlReads
+internal static partial class PageUrlReads
 {
+    private static readonly (Type Type, string Name)[] TypesTheBrowserDoesNotParse = [(typeof(char), "char"), (typeof(Guid), "Guid"), (typeof(TimeSpan), "TimeSpan"), .. HostsTypesTheBrowserDoesNotParse()];
+
     internal static TypedSource<TValue> Read<TPage, TValue>(Expression<Func<TPage, TValue>> member, PlanContent plan, Func<string, PlanExpression> textOf)
     {
         var live = plan.Json.LiveForm;
@@ -22,6 +24,7 @@ internal static class PageUrlReads
         var leaf = live.GetTypeInfo(typeof(TValue));
         if (leaf.Kind != JsonTypeInfoKind.None) throw HoldsMoreThanOneValue(member, name, leaf);
         if (EnumRows.IsEnum(typeof(TValue))) throw IsAnEnum(member, name);
+        if (TheBrowserDoesNotParse(typeof(TValue)) is { } type) throw IsNotParsedAsDotNetParsesIt(member, name, type);
         var startWritten = StartOf(member, written);
         var shape = InputShapes.Of(leaf, startWritten, NumberCulture.Invariant, name, plan.Json);
         var start = new LitExpression(AsTheShapeHoldsIt(startWritten, shape));
@@ -68,6 +71,22 @@ internal static class PageUrlReads
 
     private static InvalidOperationException IsAnEnum(LambdaExpression member, string name)
         => new($"'{member}' reads {name}, an enum the page's URL holds by its name or its number, which the browser does not read as the enum's value: read a member that holds text, or read it on the server.");
+
+    private static partial (Type Type, string Name)[] HostsTypesTheBrowserDoesNotParse();
+
+    private static string? TheBrowserDoesNotParse(Type value)
+    {
+        var type = Nullable.GetUnderlyingType(value) ?? value;
+        foreach (var parsed in TypesTheBrowserDoesNotParse)
+        {
+            if (parsed.Type == type) return parsed.Name;
+        }
+
+        return null;
+    }
+
+    private static InvalidOperationException IsNotParsedAsDotNetParsesIt(LambdaExpression member, string name, string type)
+        => new($"'{member}' reads {name}, a {type} the page's URL holds as text, which the browser does not parse as .NET parses a {type}: read a member that holds text, or read it on the server.");
 
     private static string WrittenAs(JsonTypeInfo leaf) => leaf.Kind switch
     {
