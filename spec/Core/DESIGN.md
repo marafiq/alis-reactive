@@ -1838,7 +1838,9 @@ Terms used throughout:
 - D9.9 DELETE sends its body as POST and PUT do. A member that fills a placeholder is also sent in the body of a
   POST, PUT or DELETE: a path value binds into a member of a model bound from the form, but never into a
   `[FromBody]` model (`probe:core-route-value-binds-member`), and on both hosts a value the body sends wins over the
-  route's (`probe:mvc5-value-provider-order`), so the body carries the same value the path does.
+  route's (`probe:mvc5-value-provider-order`), so the body carries the same value the path does. An input a body
+  sends under a member that fills a placeholder fills the placeholder with its value too, and replaces a `Path` the
+  request wrote for that member in the URL and in the body together (D9.15, M6.X58001).
 - D9.10 A member that reads nothing is sent by this closed table, which C# writes into the plan:
 
   | The member's type | JSON body | Query or form data |
@@ -1978,7 +1980,10 @@ Terms used throughout:
     with a name and not disabled, MVC's `HiddenFor` and its antiforgery field among them, is sent under its own name
     with its value in a URL-encoded or a multipart body, read when the container is captured; a framework input that
     renders one is sent once, as that framework input. A member the request sends under that name, by `Set`, by an input
-    or as its antiforgery field, replaces it, its name compared ignoring case as both hosts bind a form's names, and
+    or as its antiforgery field, replaces it, the token's field whatever the case of the hidden input's name
+    (M6.X58002), its name compared ignoring case as both hosts bind a form's names: .NET's ordinal ignore-case
+    compare, one code point at a time, so `ς` meets `Σ` where JavaScript's lowercase tells them apart, and a framework
+    input sends once beside a hidden input of its name by the same compare (M6.X58003); and
     so does one it leaves out where it reads nothing or holds its blank; a
     part whose condition failed was never gathered (D10.16) and replaces nothing. A JSON body and a GET's query carry
     none: a JSON member is named by the endpoint's contract and a hidden text has no declared type, and an antiforgery
@@ -2499,7 +2504,8 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
   - A response's data belongs to its run. The plan has no door that writes into it, and the generated contract types
     it read-only, so the runtime's own code cannot write into it either. A step that hands it, or any data value, to a
     vendor or to a plugin an app registers (a `set` or a call argument) hands a structured copy, a `Date` handed
-    alone among them, so a plugin that moves the date it is given moves its own copy
+    alone among them, a `Date` of another window's realm, such as an iframe's, included (M6.X58006), so a plugin that
+    moves the date it is given moves its own copy
     (`probe:js-structured-clone-separate`). The runtime's own plugins, `alis.document`, `alis.model`, `alis.form` and
     `alis.slot`, read what the run holds, so the run's record of each input it sent, with the name and the path it sent
     it by, reaches the check with the table's own entries.
@@ -2542,7 +2548,9 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
   (`probe:core-file-disposition`); a response with neither is named by the last segment of the request's path, as a
   browser names a link's download. A parameter's value is read whole, up to the `;` that ends it, so
   `filename*=UTF-8''June notes.txt` holds a raw space, outside RFC 8187's form, a header .NET's
-  `ContentDispositionHeaderValue` refuses too (M6.X45006). A `filename*` outside RFC 8187's UTF-8 form, and a
+  `ContentDispositionHeaderValue` refuses too (M6.X45006). RFC 8187's form is read whole: its charset `UTF-8`, its
+  language empty or a Language-Tag of RFC 5646, so `filename*=UTF-8'not a language'June.txt` is outside it
+  (M6.X58007), and its value characters. A `filename*` outside RFC 8187's UTF-8 form, and a
   `filename*` or a path segment
   that does not decode, stop the request naming its address, as a response with no name does: a name changed in
   decoding is not the name the server wrote.
@@ -5934,7 +5942,10 @@ Each Schema.tla invariant is the browser's need, and each mutant drops the one r
     app. A net48 page has no server push in 1.0.
 - D21.3 A server event is declared once, its name and its message type, and the endpoint that writes it and the view
   that listens to it share that declaration, as an app event's dispatcher and listener do (G9). A hub's methods are
-  declared once the same way, for the calls a view makes and the pushes it receives.
+  declared once the same way, for the calls a view makes and the pushes it receives. A push's message is a class the
+  hub's JSON writes as one object: `Push<TMessage>` refuses, where it is declared, a message type whose JSON contract
+  writes a scalar or a list, with an InvalidOperationException naming the cure, so the hub's own send and the view
+  that handles the push both meet the refusal and every push the framework sends holds one object (M10.X58008).
 - D21.4 A message is data (D5.7): a member it lacks reads its start, the value System.Text.Json binds for it under
   the app's options, as D4.2 reads data, so a pushed `{}` reads each member as a new message of its class holds it
   (M10.X45001).
@@ -5953,7 +5964,10 @@ Each Schema.tla invariant is the browser's need, and each mutant drops the one r
     page that must not miss a hub push reloads its state on `reconnected`.
 - D21.6 A stream is held as a hub is, by every owner whose plans name it (D12.6), so a stream's plugin data is
   `stream` as a hub's is `hub`. Today a stream is held only through its subscriptions, so a plan that only reads its
-  state reads it closed.
+  state reads it closed. An address the browser's `EventSource` refuses to open, such as `http://[` that the C#
+  guard of a nonblank address passes, opens no connection: the first hold logs one error naming the address, the
+  stream reads closed with no retry to offer, and the page's start goes on, so its later plans start and its on load
+  runs (M1.D1, M1.X58005).
 - D21.7 Authentication is the page's own: a stream and a hub send the page's cookies, and the server authorizes each
   connection and each hub method. A bearer token is not sent: `EventSource` sends no header, and SignalR puts a
   token in the URL for WebSockets and server-sent events. 1.0 has no token door (gate 1, C26).

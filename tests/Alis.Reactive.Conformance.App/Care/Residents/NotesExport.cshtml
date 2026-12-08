@@ -11,6 +11,7 @@
 <h1>Notes of @Model.Month</h1>
 <button type="button" @Html.Raises(plan, NotesExportButtons.ExportTheSlashedName)>Export under a slashed name</button>
 <button type="button" @Html.Raises(plan, NotesExportButtons.ExportTheSpacedName)>Export under a spaced name</button>
+<button type="button" @Html.Raises(plan, NotesExportButtons.ExportTheUntaggedLanguage)>Export under an untagged language</button>
 <button type="button" @Html.Raises(plan, NotesExportButtons.ExportTheNotes)>Export the notes</button>
 <dl>
     <dt>Export</dt>
@@ -24,6 +25,9 @@
             .Finally(pipeline => pipeline.Element("export-ended").Text.Set("Export ended"))
             .Chained((exported, pipeline) => pipeline.Element("exported").Text.Set("Exported")))
         .CustomEvent(NotesExportButtons.ExportTheSpacedName, pipeline => pipeline.Get(CareEndpoints.NotesUnderASpacedName).Download()
+            .Finally(pipeline => pipeline.Element("export-ended").Text.Set("Export ended"))
+            .Chained((exported, pipeline) => pipeline.Element("exported").Text.Set("Exported")))
+        .CustomEvent(NotesExportButtons.ExportTheUntaggedLanguage, pipeline => pipeline.Get(CareEndpoints.NotesUnderAnUntaggedLanguage).Download()
             .Finally(pipeline => pipeline.Element("export-ended").Text.Set("Export ended"))
             .Chained((exported, pipeline) => pipeline.Element("exported").Text.Set("Exported")))
         .CustomEvent(NotesExportButtons.ExportTheNotes, pipeline => pipeline.Get(CareEndpoints.NotesInTheirForm).Download()

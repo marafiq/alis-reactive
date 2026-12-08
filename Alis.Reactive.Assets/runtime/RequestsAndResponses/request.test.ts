@@ -415,11 +415,20 @@ describe("when a request sends a container or an input", () => {
     const hidden: Hidden = [{ name: "Ward", value: "South" }, { name: "Note", value: "hidden" }, { name: "__RequestVerificationToken", value: "view" }, { name: "Due", value: "hidden" }];
     const token: Send["antiforgery"] = { kind: "token", value: "plan", place: { kind: "field", name: "__RequestVerificationToken" } };
     const sent = prepare({ ...post({ kind: "urlEncoded", fields: [field("Note", "late", { kind: "text" })], inputs: container({ ward: "North" }, [ward, due], hidden) }), antiforgery: token }, clock, enUs);
-    expect(await new Response(sent.body).text()).toBe("__RequestVerificationToken=plan&Note=late&Ward=North");
+    expect(await new Response(sent.body).text()).toBe("Note=late&Ward=North&__RequestVerificationToken=plan");
     const leftOut = prepare(sentParts({ ...post({ kind: "urlEncoded", fields: [{ ...field("Note", "late", { kind: "text" }), when: false }], inputs: container({}, [ward], hidden) }), antiforgery: token }), clock, enUs);
-    expect(await new Response(leftOut.body).text()).toBe("Note=hidden&__RequestVerificationToken=plan&Due=hidden");
+    expect(await new Response(leftOut.body).text()).toBe("Note=hidden&Due=hidden&__RequestVerificationToken=plan");
     const part = prepare(post({ kind: "multipart", parts: [{ kind: "field", field: field("Note", "late", { kind: "text" }) }], inputs: container({}, [], hidden) }), clock, enUs);
     expect([...(part.body as FormData).entries()]).toStrictEqual([["Ward", "South"], ["__RequestVerificationToken", "view"], ["Due", "hidden"], ["Note", "late"]]);
+  });
+
+  test("AHiddenInputGivesWayAsTheBinderComparesNames: a hidden input whose name .NET's ordinal ignore-case compare equates with the antiforgery field or a field the request sends gives way to it in a URL-encoded and a multipart body", async () => {
+    const hidden: Hidden = [{ name: "__requestverificationtoken", value: "view" }, { name: "ς", value: "old" }, { name: "Shift", value: "Night" }];
+    const token: Send["antiforgery"] = { kind: "token", value: "plan", place: { kind: "field", name: "__RequestVerificationToken" } };
+    const form = prepare({ ...post({ kind: "urlEncoded", fields: [field("Σ", "new", { kind: "text" })], inputs: container({}, [], hidden) }), antiforgery: token }, clock, enUs);
+    expect(await new Response(form.body).text()).toBe("Shift=Night&%CE%A3=new&__RequestVerificationToken=plan");
+    const multipart = prepare({ ...post({ kind: "multipart", parts: [{ kind: "field", field: field("Σ", "new", { kind: "text" }) }], inputs: container({}, [], hidden) }), antiforgery: token }, clock, enUs);
+    expect([...(multipart.body as FormData).entries()]).toStrictEqual([["Shift", "Night"], ["Σ", "new"], ["__RequestVerificationToken", "plan"]]);
   });
 
   test("InputSentByItsForm: an enum input is sent by its row's C# name in form data and by its JSON row in a JSON body, and a date in a JSON body as its wire text", async () => {

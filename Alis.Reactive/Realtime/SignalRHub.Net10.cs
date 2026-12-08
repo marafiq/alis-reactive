@@ -3,9 +3,11 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
 using Alis.Reactive.Declarations;
+using Alis.Reactive.TypeKnowledge;
 using Alis.Reactive.ValuesAndSources;
 using Microsoft.AspNetCore.SignalR;
 
@@ -51,16 +53,27 @@ public abstract class SignalRHub : JsObject
     public Event Closed => Event();
 
     /// <summary>Declares a push the hub sends, with the class of its message.</summary>
+    /// <remarks>A page's handler reads the one object a push holds, so the message is a class or a dictionary the hub's JSON writes as an object.</remarks>
     /// <typeparam name="TMessage">The class of the message, as the hub's JSON writes it.</typeparam>
     /// <param name="name">The push's name on the wire, when it is not the declaring member's name in camel case.</param>
     /// <param name="declaredBy">The name of the C# member that declares it, which the compiler supplies.</param>
     /// <returns>The push.</returns>
+    /// <exception cref="InvalidOperationException">The hub's JSON writes the message as a scalar or a list, which no page's handler reads.</exception>
     [TypedDslExemption("The name is the push's own on the wire, which the hub sends and the browser hears.")]
     protected HubPush<TMessage> Push<TMessage>(string? name = null, [CallerMemberName] string declaredBy = "")
     {
         if (name is not null && string.IsNullOrWhiteSpace(name)) throw new ArgumentException("A push needs a name.", nameof(name));
         if (name is null && string.IsNullOrWhiteSpace(declaredBy)) throw new ArgumentException("Declare a push as a member of the hub, for example public HubPush<StatusChange> StatusChanged => Push<StatusChange>();", nameof(declaredBy));
-        return new HubPush<TMessage>(name ?? JsonNamingPolicy.CamelCase.ConvertName(declaredBy));
+        var pushName = name ?? JsonNamingPolicy.CamelCase.ConvertName(declaredBy);
+        var written = JsonSerializerOptions.Web.GetTypeInfo(typeof(TMessage)).Kind;
+        if (written is not (JsonTypeInfoKind.Object or JsonTypeInfoKind.Dictionary))
+        {
+            throw new InvalidOperationException(
+                $"The push '{pushName}' declares its message as {ClassNames.AsCSharpWritesIt(typeof(TMessage))}, which the hub's JSON writes as {(written == JsonTypeInfoKind.Enumerable ? "a list" : "a scalar")}, " +
+                "and a page's handler reads the one object a push holds; declare the message as a class whose members the hub writes, as Push<StatusChange>() does.");
+        }
+
+        return new HubPush<TMessage>(pushName);
     }
 
     /// <summary>Declares a hub method that takes no argument and answers, and invokes it where the pipeline reaches the line; the pipeline waits for the answer.</summary>

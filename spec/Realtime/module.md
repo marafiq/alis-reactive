@@ -8,7 +8,8 @@ of its own. Module 10.
 ## Core questions
 
 - Q5: a pushed message is data, typed `Data<TMessage>` and read with `Read` (N5.1, D5.7), so a member it lacks reads
-  nothing and it cannot be written to (X5.1).
+  its start, the value System.Text.Json binds for it under the app's options (D21.4), and it cannot be written to
+  (X5.1).
 - Q7: a stream and a hub are JS objects whose every member is a source: their state, a message's data and an invoke's
   result feed every value position (D21.12, N21.8).
 - Q11: a message starts a run as a trigger does, under its handler's policy, in the order the messages arrive (D11.6,

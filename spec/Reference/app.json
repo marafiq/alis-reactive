@@ -11153,6 +11153,21 @@
       ]
     },
     {
+      "feature": "M1.F1",
+      "for": "M1.X58005",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "board"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M1.F2",
       "for": "M1.X2",
       "index": 0,
@@ -22232,6 +22247,19 @@
       ]
     },
     {
+      "feature": "M10.F1",
+      "for": "M10.X58008",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M6.F2",
       "for": "M6.X45006",
       "index": 0,
@@ -22411,6 +22439,37 @@
         "intakeForm",
         "inputs",
         "intakeEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F2",
+      "for": "M6.X58006",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "list",
+        "residentsEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F2",
+      "for": "M6.X58007",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "residentsEndpoint"
       ],
       "harness": [
         "seed"
@@ -22755,6 +22814,56 @@
       ],
       "parts": [
         "refusalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F1",
+      "for": "M6.X58001",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabForm",
+        "noteInputs",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F1",
+      "for": "M6.X58002",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "antiforgeryField"
+      ],
+      "parts": [
+        "intakeForm",
+        "intakeEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F1",
+      "for": "M6.X58003",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabForm",
+        "noteInputs",
+        "recordEndpoint"
       ],
       "harness": [
         "seed"

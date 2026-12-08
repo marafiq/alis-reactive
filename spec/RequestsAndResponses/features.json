@@ -555,6 +555,21 @@
           "id": "M6.X49004",
           "rung": "refusal",
           "defect": "A request sends a one-value member no binder writes, one with no setter and no constructor parameter: Set(cap => cap.Max, 0) over a Max with a getter alone renders and sends 0, the endpoint keeps the start, 5, and the browser's check reads the 0 it sent. The view refuses such a member in a query, form data or JSON body where it renders, with \"'cap => cap.Max' sends a member no binder writes: it has no setter and no constructor parameter, so the endpoint keeps its start whatever the request sends; give it a setter, or leave it out of the request.\" (D9.20)."
+        },
+        {
+          "id": "M6.X58001",
+          "rung": "behavior",
+          "defect": "An input a JSON body sends under a member that fills a placeholder takes the Path the request wrote for that member out of the URL and fills no placeholder, so a view whose Post to /orders/{Code} writes request.Path(r => r.Code, \"RX-1\").Json(b => b.Input(r => r.Code, input)) throws that the URL's placeholder Code has no member: the input fills the placeholder and the body together, as it replaces the Path's value (D9.9, D9.15)."
+        },
+        {
+          "id": "M6.X58002",
+          "rung": "behavior",
+          "defect": "Under AntiforgeryIn.FormField, a container's hidden input named __requestverificationtoken is sent beside the token the plan writes as __RequestVerificationToken, since the token's field replaces only a field of its own case, so the endpoint reads two tokens and refuses the request: the token's field replaces a hidden input of its name in any case, in a URL-encoded and a multipart body (D9.15)."
+        },
+        {
+          "id": "M6.X58003",
+          "rung": "behavior",
+          "defect": "A hidden input whose name .NET's ordinal ignore-case compare equates with a member the request sends, and JavaScript's lowercase does not, is sent beside it: a hidden ς beside Set(r => r.Σ, \"new\") sends ς=old&Σ=new, and the endpoint binds the first value, old; a hidden input and a framework input are compared the same way: each name is compared as both hosts bind a form's names (D9.15)."
         }
       ],
       "promises": [
@@ -1030,6 +1045,30 @@
           "outcome": "The page is refused where it renders with \"'cap => cap.Max' sends a member no binder writes: it has no setter and no constructor parameter, so the endpoint keeps its start whatever the request sends; give it a setter, or leave it out of the request.\"",
           "opposite": "With Max given an init setter, the page renders, and Cap the dose shows Max 0.",
           "defect": "The page renders and sends 0, and the endpoint answers Max 5."
+        },
+        {
+          "for": "M6.X58001",
+          "page": "An order amend page whose Order code text box, bound to m => m.Code, starts at RX-1, and whose Amend the order button POSTs to /orders/{Code} with request.Path(sent => sent.Code, Model.Code).Json(body => body.Input(sent => sent.Code, pipeline.Input(m => m.Code))); the endpoint answers Order, the code its route bound, amended as, and the code its JSON body bound.",
+          "gesture": "Type RX-7 in Order code and click Amend the order.",
+          "outcome": "The POST goes to /orders/RX-7 with the body {\"code\":\"RX-7\"}, and Amended reads Order RX-7 amended as RX-7.",
+          "opposite": "The Path's RX-1 is sent nowhere: the input's value replaces it in the URL and in the body together.",
+          "defect": "The input removes the Path and fills no placeholder, so the view throws that the URL's placeholder Code has no member and the page never renders."
+        },
+        {
+          "for": "M6.X58002",
+          "page": "Under the form-field antiforgery host, a transfer slip page whose container holds a hand-written hidden input named __requestverificationtoken, copied from an older slip, and a hidden Resident holding Ada Hart, and whose Transfer to East button POSTs the container URL-encoded with Set(r => r.Ward, \"East\") to an endpoint that validates its antiforgery token and answers the resident and the ward it bound.",
+          "gesture": "Click Transfer to East.",
+          "outcome": "The POST's body holds one field named __RequestVerificationToken in any case, the plan's, and Transferred reads Ada Hart transferred to East.",
+          "opposite": "The hidden Resident, whose name no part of the request sends, is sent beside the token.",
+          "defect": "The hand-written field sent beside the plan's token, so the endpoint reads two tokens, refuses the request with 400 and Transferred keeps its dash."
+        },
+        {
+          "for": "M6.X58003",
+          "page": "A ward tally page with two containers: the first holds a hidden input named ς holding old, and its Send the new total button POSTs it URL-encoded with Set(r => r.Σ, \"new\"); the second holds the Total text box bound to m => m.Σ, starting at 12, beside a hidden input named ς holding old, and its Send the typed total button POSTs it URL-encoded; the endpoint answers Σ and the value it bound.",
+          "gesture": "Click Send the new total; in a second world type 14 in Total and click Send the typed total.",
+          "outcome": "The first POST's body is %CE%A3=new and Total sent reads Σ new; the second's is %CE%A3=14 and Total sent reads Σ 14.",
+          "opposite": "A hidden input whose name no member the request sends equals, under .NET's compare, is sent beside the members (M6.X48004).",
+          "defect": "The names compared by JavaScript's lowercase, which tells ς from σ, so the bodies are %CF%82=old&%CE%A3=new and %CF%82=old&%CE%A3=14 and the endpoint binds old for both."
         }
       ],
       "verdicts": [
@@ -1826,6 +1865,16 @@
           "id": "M6.X46006",
           "rung": "behavior",
           "defect": "A request whose success route writes an element whose id starts with `$` leaves that element out of its busy targets, since the C# reads every object id that starts with `$` as a plugin's, and a route that writes no other element holds the page instead (D10.21)."
+        },
+        {
+          "id": "M6.X58006",
+          "rung": "behavior",
+          "defect": "A Date of another window's realm, an iframe's, that a step hands to a plugin is handed by reference, since the runtime tells a Date by instanceof, which no other realm's Date passes, so a plugin that moves the date it is given moves the source's own: a Date of any realm is handed as a structured copy (D10.18)."
+        },
+        {
+          "id": "M6.X58007",
+          "rung": "behavior",
+          "defect": "A filename* whose language field is no Language-Tag, filename*=UTF-8'not a language'June.txt, saves the download as June.txt, since the language between the quotes is never read: RFC 8187's form is read whole, its language empty or a Language-Tag of RFC 5646, so the request stops naming its address (D10.20)."
         }
       ],
       "promises": [
@@ -2153,6 +2202,22 @@
           "outcome": "While the answer is held the busy indicator reads Busy: $tally and the tally is busy; once released the tally reads 3 and the indicator Busy: none.",
           "opposite": "Load third, whose route writes only inside a condition, holds the page: the indicator reads Busy: the page.",
           "defect": "The C# drops the $tally element from the busy targets, so the request holds the page and the indicator reads Busy: the page."
+        },
+        {
+          "for": "M6.X58006",
+          "page": "A day sheet page whose framed-calendar plugin holds its day as a Date of a hidden iframe's window, 7 December 2026 at 09:00, and whose Carry the day to the sheet button hands the calendar's Day to the day-sheet plugin's TakeDay, which sets the date it is given to the epoch, then writes the calendar's Day into Calendar day.",
+          "gesture": "Click Carry the day to the sheet.",
+          "outcome": "Calendar day reads 2026-12-07T09:00:00, the calendar's own day.",
+          "opposite": "The day sheet moves its own copy, and a Date of the page's own window is copied as before (M6.X48003).",
+          "defect": "The framed Date handed by reference, so the sheet moves the calendar's own day and Calendar day reads the epoch in the page's zone."
+        },
+        {
+          "for": "M6.X58007",
+          "page": "The notes export page, whose Export under an untagged language downloads a file the endpoint names filename*=UTF-8'not a language'June.txt, and whose Export the notes downloads one named filename*=UTF-8''June-notes.txt; each request's Finally writes Export ended and its Chained writes Exported.",
+          "gesture": "Click Export under an untagged language; in a second world click Export the notes.",
+          "outcome": "The page reads Export ended, Exported keeps its dash, the console holds one error and the endpoint was sent one request.",
+          "opposite": "Export the notes, whose language field is empty, saves the download June-notes.txt and the page reads Exported.",
+          "defect": "The language field left unread, so the browser saves the file June.txt and Exported shows."
         }
       ],
       "verdicts": [

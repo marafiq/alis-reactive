@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model DaySheetPage
+@{
+    Layout = "/Care/Residents/_ScriptedLayout.cshtml";
+    ViewData["Title"] = "Day sheet";
+    var plan = Html.ReactivePlan<DaySheetPage>();
+}
+<h1>Day sheet for @Model.Resident</h1>
+<button type="button" @Html.Raises(plan, DaySheets.Carry)>Carry the day to the sheet</button>
+<p>Calendar day: <span id="calendar-day">-</span></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(DaySheets.Carry, pipeline =>
+    {
+        pipeline.Plugin<DaySheet>().TakeDay(pipeline.Plugin<FramedCalendar>().Day);
+        pipeline.Element("calendar-day").Text.Set(pipeline.Plugin<FramedCalendar>().Day);
+    }));
+}
+@Html.RenderPlan(plan)

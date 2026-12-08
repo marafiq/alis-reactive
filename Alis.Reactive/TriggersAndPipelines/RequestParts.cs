@@ -527,22 +527,22 @@ public sealed class JsonBody<TRequest>
         => new(_parts, _parts.BodySource(_stage, member, value));
 
     /// <summary>Sends one input of the request's own view in the body, under a member's name.</summary>
-    /// <remarks>When an input and a set member send one name, the input's value is sent.</remarks>
+    /// <remarks>When an input and a set member send one name, the input's value is sent. An input under a member that fills a placeholder of the URL fills the placeholder too, with the value the body carries, and replaces a path value written for that member.</remarks>
     /// <param name="member">The member of the request, as a member path.</param>
     /// <param name="input">The input of the request's own view whose value is sent.</param>
     /// <returns>The body's members.</returns>
     public JsonBody<TRequest> Input<TMember, TValue>(Expression<Func<TRequest, TMember>> member, BoundInput<TValue> input)
         where TValue : TMember
-        => new(_parts, _parts.Input(_stage, member, input.Id, stage => _parts.BodySource(stage, member, input.Value)));
+        => new(_parts, _parts.Input(_stage, member, input.Id, stage => _parts.PlacedSource(stage, member, input.Value)));
 
     /// <summary>Sends one input of the request's own view in the body, under a member's name.</summary>
-    /// <remarks>When an input and a set member send one name, the input's value is sent.</remarks>
+    /// <remarks>When an input and a set member send one name, the input's value is sent. An input under a member that fills a placeholder of the URL fills the placeholder too, with the value the body carries, and replaces a path value written for that member.</remarks>
     /// <param name="member">The member of the request, as a member path.</param>
     /// <param name="input">The input of the request's own view whose value is sent.</param>
     /// <returns>The body's members.</returns>
     public JsonBody<TRequest> Input<TValue>(Expression<Func<TRequest, TValue?>> member, BoundInput<TValue> input)
         where TValue : struct
-        => new(_parts, _parts.Input(_stage, member, input.Id, stage => _parts.BodySource(stage, member, input.Value)));
+        => new(_parts, _parts.Input(_stage, member, input.Id, stage => _parts.PlacedSource(stage, member, input.Value)));
 
     /// <summary>Starts a condition on the parts its branch sends, read once when the request is sent.</summary>
     /// <remarks>When the condition is not true, each member the branch writes is left out, as if it were never gathered, and the endpoint binds the member's start.</remarks>
@@ -586,22 +586,22 @@ public sealed class UrlEncodedBody<TRequest>
         => new(_parts, _parts.BodySource(_stage, member, value));
 
     /// <summary>Sends one input of the request's own view in the body, under a member's name.</summary>
-    /// <remarks>When an input and a set member send one name, the input's value is sent.</remarks>
+    /// <remarks>When an input and a set member send one name, the input's value is sent. An input under a member that fills a placeholder of the URL fills the placeholder too, with the value the body carries, and replaces a path value written for that member.</remarks>
     /// <param name="member">The member of the request, as a member path.</param>
     /// <param name="input">The input of the request's own view whose value is sent.</param>
     /// <returns>The body's members.</returns>
     public UrlEncodedBody<TRequest> Input<TMember, TValue>(Expression<Func<TRequest, TMember>> member, BoundInput<TValue> input)
         where TValue : TMember
-        => new(_parts, _parts.Input(_stage, member, input.Id, stage => _parts.BodySource(stage, member, input.Value)));
+        => new(_parts, _parts.Input(_stage, member, input.Id, stage => _parts.PlacedSource(stage, member, input.Value)));
 
     /// <summary>Sends one input of the request's own view in the body, under a member's name.</summary>
-    /// <remarks>When an input and a set member send one name, the input's value is sent.</remarks>
+    /// <remarks>When an input and a set member send one name, the input's value is sent. An input under a member that fills a placeholder of the URL fills the placeholder too, with the value the body carries, and replaces a path value written for that member.</remarks>
     /// <param name="member">The member of the request, as a member path.</param>
     /// <param name="input">The input of the request's own view whose value is sent.</param>
     /// <returns>The body's members.</returns>
     public UrlEncodedBody<TRequest> Input<TValue>(Expression<Func<TRequest, TValue?>> member, BoundInput<TValue> input)
         where TValue : struct
-        => new(_parts, _parts.Input(_stage, member, input.Id, stage => _parts.BodySource(stage, member, input.Value)));
+        => new(_parts, _parts.Input(_stage, member, input.Id, stage => _parts.PlacedSource(stage, member, input.Value)));
 
     /// <summary>Starts a condition on the parts its branch sends, read once when the request is sent.</summary>
     /// <remarks>When the condition is not true, each member the branch writes is left out, as if it were never gathered, and the endpoint binds the member's start.</remarks>
@@ -645,22 +645,22 @@ public sealed partial class MultipartBody<TRequest>
         => new(_parts, _parts.BodySource(_stage, member, value));
 
     /// <summary>Sends one input of the request's own view in the body, under a member's name.</summary>
-    /// <remarks>When an input and a set member send one name, the input's value is sent.</remarks>
+    /// <remarks>When an input and a set member send one name, the input's value is sent. An input under a member that fills a placeholder of the URL fills the placeholder too, with the value the body carries, and replaces a path value written for that member.</remarks>
     /// <param name="member">The member of the request, as a member path.</param>
     /// <param name="input">The input of the request's own view whose value is sent.</param>
     /// <returns>The body's members.</returns>
     public MultipartBody<TRequest> Input<TMember, TValue>(Expression<Func<TRequest, TMember>> member, BoundInput<TValue> input)
         where TValue : TMember
-        => new(_parts, _parts.Input(_stage, member, input.Id, stage => _parts.BodySource(stage, member, input.Value)));
+        => new(_parts, _parts.Input(_stage, member, input.Id, stage => _parts.PlacedSource(stage, member, input.Value)));
 
     /// <summary>Sends one input of the request's own view in the body, under a member's name.</summary>
-    /// <remarks>When an input and a set member send one name, the input's value is sent.</remarks>
+    /// <remarks>When an input and a set member send one name, the input's value is sent. An input under a member that fills a placeholder of the URL fills the placeholder too, with the value the body carries, and replaces a path value written for that member.</remarks>
     /// <param name="member">The member of the request, as a member path.</param>
     /// <param name="input">The input of the request's own view whose value is sent.</param>
     /// <returns>The body's members.</returns>
     public MultipartBody<TRequest> Input<TValue>(Expression<Func<TRequest, TValue?>> member, BoundInput<TValue> input)
         where TValue : struct
-        => new(_parts, _parts.Input(_stage, member, input.Id, stage => _parts.BodySource(stage, member, input.Value)));
+        => new(_parts, _parts.Input(_stage, member, input.Id, stage => _parts.PlacedSource(stage, member, input.Value)));
 
     /// <summary>Starts a condition on the parts its branch sends, read once when the request is sent.</summary>
     /// <remarks>When the condition is not true, each member the branch writes is left out, as if it were never gathered, and the endpoint binds the member's start.</remarks>

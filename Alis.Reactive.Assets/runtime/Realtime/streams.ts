@@ -128,7 +128,16 @@ export class LiveStream {
   }
 
   #connects(): void {
-    const source = this.#page.ports.opens(this.#url);
+    let source: MessageSource;
+    try {
+      source = this.#page.ports.opens(this.#url);
+    } catch (refused) {
+      this.#connection = { kind: "none" };
+      this.#state = "closed";
+      this.#page.counts(this);
+      this.#page.ports.logs("The stream '" + this.#url + "' did not open: " + (refused instanceof Error ? refused.message : String(refused)));
+      return;
+    }
     const connection: Live = { kind: "live", source, heard: new Map<string, Wire>() };
     this.#connection = connection;
     source.onopen = () => {

@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model OrderAmend
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Amend an order";
+    var plan = Html.ReactivePlan<OrderAmend>();
+}
+<h1>Amend order @Model.Code</h1>
+@(Html.InputField(plan, m => m.Code, options => options.Label("Order code")).NativeTextBox())
+<button type="button" @Html.Raises(plan, OrderAmends.Amend)>Amend the order</button>
+<p>Amended: <span id="amended">-</span></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(OrderAmends.Amend, pipeline => pipeline
+        .Post<OrderAmend>(OrderAmendEndpoints.Orders, request => request
+            .Path(sent => sent.Code, Model.Code)
+            .Json(body => body.Input(sent => sent.Code, pipeline.Input(m => m.Code))))
+        .OnSuccess(Content.Text, (amended, pipeline) => pipeline.Element("amended").Text.Set(amended.Body))));
+}
+@Html.RenderPlan(plan)

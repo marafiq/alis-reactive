@@ -4,7 +4,7 @@ import {
 } from "../Schema/index";
 import type { ContainerBody } from "../InputsAndIds/index";
 import { plugin } from "../Plugins/index";
-import { Stop } from "../ValuesAndSources/index";
+import { ordinalUpper, Stop } from "../ValuesAndSources/index";
 import type { CapturedBusy } from "./busy";
 import { enumJson, fieldTexts, formDataPlace, held, invariantPlace, scalarText, type TextPlace } from "./wire";
 
@@ -171,7 +171,7 @@ function bodyOf(body: SentBody, headers: Headers, writing: FormWriting): BodyIni
     }
     case "urlEncoded": {
       const form = new URLSearchParams();
-      appendHidden(form, body.inputs, body.fields.map(field => field.name), writing.request);
+      appendHidden(form, body.inputs, withTheToken(body.fields.map(field => field.name), writing.token), writing.request);
       appendFields(form, body.fields, writing.zone, writing.place, writing.request);
       appendInputs(form, body.inputs, writing.zone, writing.place, writing.request);
       if (writing.token !== undefined) form.set(writing.token.name, writing.token.value);
@@ -179,7 +179,7 @@ function bodyOf(body: SentBody, headers: Headers, writing: FormWriting): BodyIni
     }
     case "multipart": {
       const form = new FormData();
-      appendHidden(form, body.inputs, body.parts.map(partName), writing.request);
+      appendHidden(form, body.inputs, withTheToken(body.parts.map(partName), writing.token), writing.request);
       for (const part of body.parts) appendPart(form, part, writing);
       appendInputs(form, body.inputs, writing.zone, writing.place, writing.request);
       if (writing.token !== undefined) form.set(writing.token.name, writing.token.value);
@@ -217,16 +217,16 @@ function appendInputs(form: URLSearchParams | FormData, inputs: SentInputs, zone
 function appendHidden(form: URLSearchParams | FormData, inputs: SentInputs, sentNames: readonly string[], request: object): void {
   const container = inputs.container;
   if (container.kind !== "captured") return;
-  const sent = new Set([...sentNames, ...sentInputs(inputs).map(input => input.name)].map(boundName));
+  const sent = new Set([...sentNames, ...sentInputs(inputs).map(input => input.name)].map(ordinalUpper));
   for (const hidden of containerBody(container).hidden) {
-    if (sent.has(boundName(hidden.name))) continue;
+    if (sent.has(ordinalUpper(hidden.name))) continue;
     form.append(hidden.name, hidden.value);
     write(request, namedSteps(hidden.name), hidden.value);
   }
 }
 
-function boundName(name: string): string {
-  return name.toLowerCase();
+function withTheToken(names: readonly string[], token: FormWriting["token"]): readonly string[] {
+  return token === undefined ? names : [...names, token.name];
 }
 
 function partName(part: MultipartPart): string {

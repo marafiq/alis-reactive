@@ -19,6 +19,7 @@ namespace Alis.Reactive.Realtime;
 public abstract class ServerPushStream : JsObject
 {
     /// <summary>Names the stream at the address its endpoint answers.</summary>
+    /// <remarks>An address the browser refuses to open, such as one it cannot parse, opens no connection: the page logs one error naming the address, the stream reads closed with no retry to offer, and the page's start goes on.</remarks>
     /// <typeparam name="TStream">The stream's declaration.</typeparam>
     /// <param name="url">The address of the stream's endpoint.</param>
     /// <returns>The stream, for a trigger or a step of a view.</returns>

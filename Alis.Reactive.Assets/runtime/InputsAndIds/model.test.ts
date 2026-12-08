@@ -387,6 +387,12 @@ describe("when a request captures what it sends", () => {
     expect(inputs.sent("intake", "Admission")).toStrictEqual({ nights: 5 });
   });
 
+  test("AHiddenInputGivesWayAsTheBinderComparesNames: a hidden input whose name .NET's ordinal ignore-case compare equates with a framework input's name is left out of the capture", () => {
+    const inputs = page(undefined, [{ name: "ς", value: "old" }, { name: "Shift", value: "Night" }]);
+    inputs.join(plan({ own: field("Σ", ["σ"], convertedFrom(literal("12"))) }), new Visit(), "on the page", literalValue);
+    expect(inputs.sends("intake", "Admission")).toMatchObject({ kind: "captured", body: { members: { σ: "12" }, hidden: [{ name: "Shift", value: "Night" }] } });
+  });
+
   test("RecordsAMissingInput: an input the page lacks is recorded missing and its value reads nothing", () => {
     const inputs = page();
     inputs.join(plan(), new Visit(), "on the page", literalValue);

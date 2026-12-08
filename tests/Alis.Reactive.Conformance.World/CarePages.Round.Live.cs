@@ -27,4 +27,5 @@ public static partial class CarePages
     public const string LiveWardNotesUnderAJammedOffer = LiveRound + "ward-notes/jammed-offer";
     public const string LiveWardNotesUnderARejectingOffer = LiveRound + "ward-notes/rejecting-offer";
     public const string LiveCardBulletins = LiveRound + "card-bulletins";
+    public const string LoungeBoard = LiveRound + "lounge-board";
 }

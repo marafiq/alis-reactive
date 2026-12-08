@@ -21,6 +21,10 @@ const extendedWithNoName = "its filename* holds no name RFC 8187 encodes in UTF-
 
 const valueCharacters = /^(?:%[0-9A-Fa-f]{2}|[A-Za-z0-9!#$&+\-.^_`|~])*$/u;
 
+const languageCharacters = /^[A-Za-z0-9-]+$/u;
+
+const languageTag = /^(?:(?:[a-z]{2,3}(?:-[a-z]{3}){0,3}|[a-z]{4}|[a-z]{5,8})(?:-[a-z]{4})?(?:-(?:[a-z]{2}|[0-9]{3}))?(?:-(?:[a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*(?:-[0-9a-wyz](?:-[a-z0-9]{2,8})+)*(?:-x(?:-[a-z0-9]{1,8})+)?|x(?:-[a-z0-9]{1,8})+|en-gb-oed|i-(?:ami|bnn|default|enochian|hak|klingon|lux|mingo|navajo|pwn|tao|tay|tsu)|sgn-(?:be-fr|be-nl|ch-de)|art-lojban|cel-gaulish|no-(?:bok|nyn)|zh-(?:guoyu|hakka|min|min-nan|xiang))$/u;
+
 export function routeFor(reply: HttpResponse, routes: Routes): Route {
   switch (reply.outcome) {
     case "ok":
@@ -248,7 +252,7 @@ function nameIn(disposition: string, url: URL): string {
 
 function extendedValue(value: string, url: URL): string {
   const [encoding, language, encoded, ...past] = value.split("'");
-  if (encoding?.toLowerCase() !== "utf-8" || language === undefined || encoded === undefined || past.length > 0 || !valueCharacters.test(encoded)) {
+  if (encoding?.toLowerCase() !== "utf-8" || language === undefined || !isALanguage(language) || encoded === undefined || past.length > 0 || !valueCharacters.test(encoded)) {
     throw new Error(noName(url, extendedWithNoName));
   }
   try {
@@ -256,6 +260,10 @@ function extendedValue(value: string, url: URL): string {
   } catch (error) {
     throw new Error(noName(url, extendedWithNoName), { cause: error });
   }
+}
+
+function isALanguage(language: string): boolean {
+  return language === "" || (languageCharacters.test(language) && languageTag.test(language.toLowerCase()));
 }
 
 function decodedSegment(segment: string, url: URL): string {

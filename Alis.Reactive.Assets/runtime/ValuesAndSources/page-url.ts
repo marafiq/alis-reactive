@@ -44,15 +44,11 @@ function decoded(part: string, pathname: string): string {
 const asciiEnd = 0x80;
 
 function equalIgnoringCase(one: string, other: string): boolean {
-  const ones = Array.from(one);
-  const others = Array.from(other);
-  if (ones.length !== others.length) return false;
-  for (let at = 0; at < ones.length; at++) {
-    const point = ones[at];
-    const otherPoint = others[at];
-    if (point === undefined || otherPoint === undefined || upper(point) !== upper(otherPoint)) return false;
-  }
-  return true;
+  return ordinalUpper(one) === ordinalUpper(other);
+}
+
+export function ordinalUpper(text: string): string {
+  return Array.from(text, upper).join("");
 }
 
 function upper(point: string): string {

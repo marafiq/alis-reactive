@@ -1,0 +1,21 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model LoungeBoard
+@{
+    Layout = "/Care/Round/_LiveLayout.cshtml";
+    ViewData["Title"] = "Lounge board";
+    var plan = Html.ReactivePlan<LoungeBoard>();
+}
+<h1>Lounge board of the @Model.Lounge</h1>
+<button type="button" @Html.Raises(plan, LoungeBoards.Show)>Show the board</button>
+<p>Board: <span id="lounge-board">-</span></p>
+<p>Shown: <span id="lounge-shown">-</span></p>
+<p>Note: <span id="lounge-note">-</span></p>
+@{
+    Html.On(plan, trigger => trigger
+        .DomReady(pipeline => pipeline.Element("lounge-board").Text.Set("Board ready"))
+        .CustomEvent(LoungeBoards.Show, pipeline => pipeline.Element("lounge-shown").Text.Set("Shown"))
+        .ServerPush(LoungeNews.Mistyped, news => news.Notes, (note, pipeline) => pipeline.Element("lounge-note").Text.Set(note.Read(n => n.Text))));
+}
+@Html.RenderPlan(plan)

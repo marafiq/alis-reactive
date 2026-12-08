@@ -14,6 +14,14 @@ public static partial class CarePages
 
     public const string RoomCodes = Admission + "room-codes";
 
+    public const string OrderAmend = Record + "order-amend";
+
+    public const string TransferSlip = Admission + "transfer-slip";
+
+    public const string WardTally = Record + "ward-tally";
+
+    public const string DaySheet = Residents + "day-sheet";
+
     public const string FamilyOfTheSecondMember = Admission + "family-member-edit/second-member";
 
     public const string FamilyOfBothMembers = Admission + "family-member-edit/both-members";

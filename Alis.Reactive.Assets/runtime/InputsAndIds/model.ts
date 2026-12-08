@@ -3,7 +3,7 @@ import {
   assertNever, type BinderMessage, type CheckedBody as CheckedForm, type Container, type ContainerCapture, type Expression, type FieldPrefix, type InputBinding, type InputCapture, type InputEntry, type InputSent,
   type ItemWhenNothing, type ModelPluginData, type PathStep, type PlanDocument, type SentInput, type SentInputs, type ValueRead, type WhenBlank,
 } from "../Schema/index";
-import { converted, heldOrNull, isBlank, Stop, value } from "../ValuesAndSources/index";
+import { converted, heldOrNull, isBlank, ordinalUpper, Stop, value } from "../ValuesAndSources/index";
 
 type ReadValue = (expression: Expression) => unknown;
 type Inside = (containerId: string) => ((inputId: string) => boolean) | null;
@@ -171,8 +171,8 @@ export class PageInputs {
     const hidden = this.#hiddenOf(containerId);
     if (hidden === null) return { kind: "missing", id: containerId };
     const captured = this.captured(containerId, modelKey);
-    const framework = new Set(captured.inputs.map(input => input.entry.binding.name.toLowerCase()));
-    const body: ContainerBody = { members: captured.body, hidden: hidden.filter(input => !framework.has(input.name.toLowerCase())) };
+    const framework = new Set(captured.inputs.map(input => ordinalUpper(input.entry.binding.name)));
+    const body: ContainerBody = { members: captured.body, hidden: hidden.filter(input => !framework.has(ordinalUpper(input.name))) };
     return { ...captured, body };
   }
 

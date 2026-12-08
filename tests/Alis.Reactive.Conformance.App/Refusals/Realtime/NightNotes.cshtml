@@ -1,0 +1,15 @@
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model NightNotes
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Night notes";
+    var plan = Html.ReactivePlan<NightNotes>();
+}
+<h1>Night notes of @Model.Ward</h1>
+<p>Note: <span id="night-note"></span></p>
+@{
+    Html.On(plan, trigger => trigger.SignalR(NightNoteLine.Live, line => line.Note, (note, pipeline) => pipeline.Element("night-note").Text.Set(note)));
+}
+@Html.RenderPlan(plan)

@@ -163,6 +163,11 @@
           "id": "M1.X1",
           "rung": "behavior",
           "defect": "An on-load handler runs before a handler its start subscribes, so its dispatch is lost: a page's on load that dispatches an event a later plan of the page handles, and a slot's on load that dispatches an event its own plan and the page handle (M1.D1)."
+        },
+        {
+          "id": "M1.X58005",
+          "rung": "behavior",
+          "defect": "A stream whose address the browser's EventSource refuses, http://[ that the C# guard of a nonblank address passes, throws out of its plan's start at the first hold, so its handlers, the plans after it and the page's on load never start: the hold logs one error naming the address, the stream reads closed and the page's start goes on (M1.D1, D21.6)."
         }
       ],
       "promises": [
@@ -236,6 +241,14 @@
           "outcome": "The page shows Round started; after the load, both the slot's text and the page's text read Slot opened.",
           "opposite": "A dispatch of an event no plan handles changes no text.",
           "defect": "On load runs before the second plan or the slot's plan subscribes, so Round started or the slot's Slot opened never shows."
+        },
+        {
+          "for": "M1.X58005",
+          "page": "A lounge board on the live layout whose plan handles the stream LoungeNews at the mistyped address http://[, writes Board ready on load, and whose Show the board button writes Shown.",
+          "gesture": "Open the page and click Show the board.",
+          "outcome": "Board reads Board ready, Shown reads Shown, and the console holds one error, starting The stream 'http://[' did not open: .",
+          "opposite": "A stream at an address the browser opens connects as before (X21.2).",
+          "defect": "The EventSource constructor's throw leaves the page's start, so Board keeps its dash, the button writes nothing and the console holds the uncaught SyntaxError."
         }
       ],
       "verdicts": []

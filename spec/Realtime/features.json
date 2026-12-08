@@ -306,6 +306,11 @@
           "id": "M10.X45008",
           "rung": "behavior",
           "defect": "The browser's own open or error event of a stream's connection is read as a declared message named open or error: a stream that declares Message<WardNote>(\"open\") logs at every healthy connection that its server sent the event open, whose data is not JSON, where a message is a MessageEvent the endpoint wrote and the browser's own events run no message handler (D21.4)."
+        },
+        {
+          "id": "M10.X58008",
+          "rung": "refusal",
+          "defect": "A hub push declared with a message the hub's JSON writes as a scalar or a list, HubPush<string> Note => Push<string>(), is declared, sent by its own SendAsync and handled by a view, and every push it sends is logged as one the framework did not produce and runs no handler. The rewrite refuses it where it is declared (D21.3): \"The push 'note' declares its message as string, which the hub's JSON writes as a scalar, and a page's handler reads the one object a push holds; declare the message as a class whose members the hub writes, as Push<StatusChange>() does.\""
         }
       ],
       "promises": [
@@ -480,6 +485,14 @@
           "outcome": "ward-opens reads Visiting opens at two., charting-error reads The night chart was signed twice., and the console holds no error.",
           "opposite": "Before the pushes the connection opened and board-call reads 1.",
           "defect": "The browser's own open event reaches the open handler with no data, so the console holds The stream '/care/round/live/endpoints/ward-board' sent the event 'open', whose data is not JSON."
+        },
+        {
+          "for": "M10.X58008",
+          "page": "A night notes page whose hub NightNoteLine declares HubPush<string> Note => Push<string>(), and whose plan handles trigger.SignalR(NightNoteLine.Live, line => line.Note, ..) by writing the note into Note.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with \"The push 'note' declares its message as string, which the hub's JSON writes as a scalar, and a page's handler reads the one object a push holds; declare the message as a class whose members the hub writes, as Push<StatusChange>() does.\"",
+          "opposite": "A push declared with a class, as the round's lines declare Welcome, runs its handler (M10.X45001).",
+          "defect": "The scalar push is not refused, so the page renders, and each note the hub sends is logged as a push the framework did not produce and runs nothing."
         }
       ],
       "verdicts": [
