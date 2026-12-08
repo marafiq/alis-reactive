@@ -1438,6 +1438,31 @@
           "id": "M8.X2",
           "rung": "behavior",
           "defect": "A check reads an input's typed text as blank by JavaScript's trim, where .NET's string.IsNullOrWhiteSpace reads it: U+FEFF alone in an int input reads blank, so no message shows and the request sends the start, where the endpoint's binder cannot hold the text; and U+0085 alone shows the binder's message, where .NET reads it blank and the input sends its start; the check reads blank by the one predicate the conversion reads (D3.5, D16.7)."
+        },
+        {
+          "id": "M8.X49001",
+          "rung": "behavior",
+          "defect": "An input bound to a member of an object its type builds through its constructor, a positional record, shows no binder message, since the registration's walk, which named each bound scalar, enters only a type it creates with no argument: \"12a\" typed in such a Count reads nothing and a JSON body sends the start, 0, which the endpoint saves with no message. Each input's binding carries the binder's message for its member, whatever the walk reaches (D16.7)."
+        },
+        {
+          "id": "M8.X49002",
+          "rung": "behavior",
+          "defect": "A member whose type builds through its constructor, a positional record, gets no bound object, so a JSON body that sends one of its members is checked over the page's object, where net10 binds a new object from the body: the page's Lead named Ruth passes NotNull in the browser, and the endpoint, whose new Lead's Name is null, refuses the request the browser sent. The object is bound and replaced, starting as its constructor leaves it from {} (D16.6)."
+        },
+        {
+          "id": "M8.X49003",
+          "rung": "behavior",
+          "defect": "A member under a populate preference is checked as populated where System.Text.Json replaces it: an int[] the request type starts as [0] under [JsonObjectCreationHandling(Populate)] is checked as [0, 4] when the body sends [4], so the browser refuses a dose the endpoint binds as [4] and saves. A member is populated only where System.Text.Json populates it: an object or a list it creates itself, under a holder with no derived types and no constructor it builds through, with a setter where read-only properties are ignored (D16.6)."
+        },
+        {
+          "id": "M8.X49006",
+          "rung": "behavior",
+          "defect": "An input bound to a dictionary's value shows no binder message, since the registration's walk names no member under a dictionary: \"12a\" typed in an int input bound to m => m.Doses[\"am\"] reads nothing and the form sends the start, 0, which the endpoint saves with no message. The input's binding carries its host's binder message for a dictionary's value, \"The value '12a' is not valid for Value.\" on net10 (D16.7)."
+        },
+        {
+          "id": "M8.X49007",
+          "rung": "behavior",
+          "defect": "An input bound to an item of a list of one-value items shows no binder message, since the registration's walk names none for an item: \"12a\" typed in Amounts[0], an item of a List<int>, reads nothing and the form sends the start, 0, which the endpoint saves with no message. The input's binding carries its host's binder message for a list's item, \"The value '12a' is not valid.\" on net10 (D16.7)."
         }
       ],
       "promises": [
@@ -1528,6 +1553,46 @@
           "outcome": "\"The value '﻿' is not valid for Least.\" shows beside Least, saved stays empty, and no request reaches the round's endpoint.",
           "opposite": "Typing U+0085, the next line character, alone in Least and clicking Save shows 0, 0 in saved with no message, since .NET reads that text blank and the input sends its start.",
           "defect": "The check reads blank by JavaScript's trim, which removes U+FEFF and keeps U+0085, so U+FEFF sends the start with no message and U+0085 shows \"The value '' is not valid for Least.\" and sends nothing."
+        },
+        {
+          "for": "M8.X49001",
+          "page": "The supply tally page whose JSON container holds an Item input and a Count input bound to m => m.Tally.Count, where Tally is a TallyCount, the positional record TallyCount(int Count = 0), under a validator whose one rule is RuleFor(t => t.Item).NotEmpty(); Save POSTs the container in JSON, the endpoint checks it with the validator and answers the item and the count it saved, and the page writes the answer into saved.",
+          "gesture": "Type Gloves in Item and 12a in Count and click Save.",
+          "outcome": "\"The value '12a' is not valid for Count.\" shows beside Count, saved stays empty, and no request reaches the endpoint (D16.7).",
+          "opposite": "Typing Gloves in Item and 12 in Count and clicking Save shows Gloves: 12 in saved with no message.",
+          "defect": "Count carries no binder message, so 12a reads nothing, the body sends the start, 0, and saved shows Gloves: 0 with no message."
+        },
+        {
+          "for": "M8.X49002",
+          "page": "The home visit page whose model's Lead starts as new VisitLead(\"Ruth\"), the positional record VisitLead(string? Name = null, int Visits = 0), under a validator whose one rule is RuleFor(v => v.Lead.Name).NotNull().WithMessage(\"Name the lead.\"); Count a visit POSTs a JSON body that sets Lead.Visits to 1, Count Ruth's visit sets Lead.Name to Ruth beside it, and the endpoint checks the bound visit with the validator and answers the lead's name and visits, which the page writes into counted.",
+          "gesture": "Click Count a visit.",
+          "outcome": "Notices shows \"Notices: error: Name the lead.\", counted stays empty, and no request reaches the endpoint, since net10 binds a new VisitLead from the body's Lead, whose Name is null (D16.6).",
+          "opposite": "Clicking Count Ruth's visit shows Ruth: 1 in counted.",
+          "defect": "The browser checks the page's Lead, whose Name is Ruth, so the check passes and the request reaches the endpoint, which refuses it with Name the lead."
+        },
+        {
+          "for": "M8.X49003",
+          "page": "The dose schedule page whose request type DoseSchedule, under [JsonObjectCreationHandling(JsonObjectCreationHandling.Populate)], holds int[] Doses starting as [0], under a validator whose one rule is RuleForEach(s => s.Doses).GreaterThan(0).WithMessage(\"Give a dose above 0.\"); Schedule 4 units POSTs a JSON body whose Doses is [4], Schedule no dose POSTs [0], and the endpoint checks the bound schedule with the validator and answers its doses, which the page writes into scheduled.",
+          "gesture": "Click Schedule 4 units.",
+          "outcome": "scheduled shows 4 and no message shows: System.Text.Json replaces an array whatever the preference, so the endpoint binds [4] (D16.6).",
+          "opposite": "Clicking Schedule no dose shows \"Notices: error: Give a dose above 0.\" in Notices, and no request reaches the endpoint.",
+          "defect": "The browser adds the sent doses to the start and checks [0, 4], so Notices shows Give a dose above 0., scheduled stays empty, and nothing is sent."
+        },
+        {
+          "for": "M8.X49006",
+          "page": "The dose times page whose form container holds a Nurse input and an Amount input in Morning dose and in Evening dose, bound to m => m.Doses[\"am\"] and m => m.Doses[\"pm\"] of a Dictionary<string, int> that starts as am 0 and pm 0, under a validator whose one rule is RuleFor(t => t.Nurse).NotEmpty(); Save POSTs the container as form data, the endpoint checks it with the validator and answers the nurse and the doses it saved, and the page writes the answer into saved.",
+          "gesture": "Type Ada in Nurse and 12a in Morning dose's Amount and click Save.",
+          "outcome": "\"The value '12a' is not valid for Value.\" shows in Morning dose, net10's binder's message for Doses[am]=12a in form data, saved stays empty, and no request reaches the endpoint (D16.7).",
+          "opposite": "Typing Ada in Nurse and 5 in Morning dose's Amount and clicking Save shows Ada: am 5, pm 0 in saved with no message.",
+          "defect": "Morning dose's Amount carries no binder message, so 12a reads nothing, the form sends the start, 0, and saved shows Ada: am 0, pm 0 with no message."
+        },
+        {
+          "for": "M8.X49007",
+          "page": "The medication round page whose form container holds a Least input and an Amount input in First dose and in Second dose, bound to m => m.Amounts[0] and m => m.Amounts[1] of a List<int> that starts as 0, 0, under a validator whose one rule is RuleForEach(r => r.Amounts).GreaterThanOrEqualTo(r => r.Least); Save POSTs the container as form data, the endpoint checks it with the validator and answers the amounts it saved, and the page writes the answer into saved.",
+          "gesture": "Type 12a in First dose's Amount and click Save.",
+          "outcome": "\"The value '12a' is not valid.\" shows in First dose, net10's binder's message for Amounts[0]=12a in form data, saved stays empty, and no request reaches the endpoint (D16.7).",
+          "opposite": "Typing 5 in First dose's Amount and 6 in Second dose's and clicking Save shows 5, 6 in saved with no message.",
+          "defect": "First dose's Amount carries no binder message, so 12a reads nothing, the form sends the start, 0, and saved shows 0, 0 with no message."
         }
       ],
       "verdicts": [
@@ -2331,6 +2396,16 @@
           "id": "M8.X3",
           "rung": "behavior",
           "defect": "Two plans carry a registration under one validator's key and rule set, a page's and that of a card a slot loads by its own request, and a scoped validator holds another limit for each request: each check runs the first registration the page joined under the key, so the card's check passes a dose over the card's own limit and sends it. Each plan's check, a request's, a container's with no request and a container's live check, runs the registration its own plan carries (D16.2, D16.15)."
+        },
+        {
+          "id": "M8.X49005",
+          "rung": "behavior",
+          "defect": "The endpoint's check adds every entry of the action's ModelState, so a refusal of another argument, page=0 under [FromQuery, Range(1, 9)] beside the JSON body the check reads, fails the body's check and the endpoint answers 400 for a body its validator passes. The check adds no entry of another argument of the action (D16.4)."
+        },
+        {
+          "id": "M8.X49008",
+          "rung": "behavior",
+          "defect": "A text of white space alone that a query or form data sends is checked as the text it holds, where net10's binder binds null for it: on a GET, Query(x => x.Name, \"   \") passes NotNull in the browser and the endpoint refuses the request the browser sent. The registration carries what such a text binds on its host, as the empty text on net10 and as itself on MVC 5, and the check reads each sent field and input by it (D16.5)."
         }
       ],
       "promises": [
@@ -2618,6 +2693,22 @@
           "outcome": "\"Give at most the prescribed dose.\" shows beside Ben's Amount once Tab leaves it, then in Ben's card's summary after Give Ben's dose, Ben's given line stays empty, and no request reaches Ben's doses.",
           "opposite": "With Ben's card open, typing 8 in Ruth's Amount and clicking Give Ruth's dose shows Ruth: 8 units in Ruth's given line.",
           "defect": "Ben's card's checks run the page's registration, the first joined under the key, so Ben's 8 passes Ruth's maximum: no message shows when Tab leaves it, and Give Ben's dose sends it, the message coming back in Ben's doses' 400; or the page's check runs the card's, so Ruth's 8 is refused."
+        },
+        {
+          "for": "M8.X49005",
+          "page": "The paged notes page whose Save the note on page 0 button POSTs a JSON PagedNote whose Text is Bed by the window to the notes endpoint with ?page=0 in its URL, and Save the note on page 2 with ?page=2; the endpoint binds the note from the body and page, an int under [FromQuery, Range(1, 9)], beside it, checks the note with its validator, whose one rule is RuleFor(n => n.Text).NotEmpty(), answers 400 with its errors when the check fails, and otherwise answers the note's text and the page it shows, page 1 where its ModelState refuses page; the page writes the answer into noted.",
+          "gesture": "Click Save the note on page 0.",
+          "outcome": "noted shows Bed by the window, page 1: the check passes the note, and the action reads its own refusal of page (D16.4).",
+          "opposite": "Clicking Save the note on page 2 shows Bed by the window, page 2 in noted.",
+          "defect": "The check adds page's Range refusal to the note's failures, so the endpoint answers 400 and noted stays empty."
+        },
+        {
+          "for": "M8.X49008",
+          "page": "The visitor lookup page whose Find a blank name button GETs the visitors endpoint with Query(l => l.Name, \"   \") and Find Ruth with Query(l => l.Name, \"Ruth\"), each checked by a validator whose one rule is RuleFor(l => l.Name).NotNull().WithMessage(\"Name the visitor.\"); the endpoint binds the lookup from the query, answers Name a visitor to find. when the query holds no Name, checks it with the validator, answers 400 with its errors when the check fails and otherwise Found and the name, which the page writes into found.",
+          "gesture": "Click Find a blank name.",
+          "outcome": "Notices shows \"Notices: error: Name the visitor.\", found stays empty, and no request reaches the endpoint, since net10 binds null for a text of white space alone (D16.5).",
+          "opposite": "Clicking Find Ruth shows Found Ruth in found.",
+          "defect": "The browser checks the name as the three spaces it holds, so NotNull passes and the request reaches the endpoint, which binds null and refuses it."
         }
       ],
       "verdicts": []

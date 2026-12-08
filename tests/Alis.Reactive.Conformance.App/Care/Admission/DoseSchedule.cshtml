@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model DoseSchedule
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Dose schedule";
+    var plan = Html.ReactivePlan<DoseSchedule>();
+}
+<h1>Dose schedule</h1>
+@(Html.NativeButton("schedule-four", "Schedule 4 units").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+    .Post<DoseSchedule>(CareEndpoints.DoseSchedules, request => request.Json(body => body.Set(schedule => schedule.Doses, new[] { 4 })))
+    .Validate<DoseScheduleRules>()
+    .OnSuccess(Content.Text, (scheduled, pipeline) => pipeline.Element("scheduled").Text.Set(scheduled.Body))))
+@(Html.NativeButton("schedule-none", "Schedule no dose").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+    .Post<DoseSchedule>(CareEndpoints.DoseSchedules, request => request.Json(body => body.Set(schedule => schedule.Doses, new[] { 0 })))
+    .Validate<DoseScheduleRules>()
+    .OnSuccess(Content.Text, (scheduled, pipeline) => pipeline.Element("scheduled").Text.Set(scheduled.Body))))
+<p>Scheduled: <span id="scheduled"></span></p>
+@Html.RenderPlan(plan)

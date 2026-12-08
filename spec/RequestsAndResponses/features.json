@@ -550,6 +550,11 @@
           "id": "M6.X48007",
           "rung": "behavior",
           "defect": "A container whose inputs write a list position past one no input inside it writes is sent with the hole, and both hosts end the list at the hole, so the member past it is lost: the capture stops the request, as an item left out ends the list there (D9.10, D13.3)."
+        },
+        {
+          "id": "M6.X49004",
+          "rung": "refusal",
+          "defect": "A request sends a one-value member no binder writes, one with no setter and no constructor parameter: Set(cap => cap.Max, 0) over a Max with a getter alone renders and sends 0, the endpoint keeps the start, 5, and the browser's check reads the 0 it sent. The view refuses such a member in a query, form data or JSON body where it renders, with \"'cap => cap.Max' sends a member no binder writes: it has no setter and no constructor parameter, so the endpoint keeps its start whatever the request sends; give it a setter, or leave it out of the request.\" (D9.20)."
         }
       ],
       "promises": [
@@ -1017,6 +1022,14 @@
           "outcome": "The request stops before it is sent: Sending reads Sending, Saved keeps its dash, and the console holds one error, \"Input 'Members[1].Name' writes position 1 of a list inside container 'family-members', and no input inside it writes position 0, so the endpoint's list would end before it on both hosts.\"",
           "opposite": "On the family of both members, the body is Members%5B0%5D.Name=Ada&Members%5B1%5D.Name=Ben and Saved reads Saved Ada and Ben.",
           "defect": "The hole sent, so the body is Members%5B1%5D.Name=Ben and the endpoint binds no member."
+        },
+        {
+          "for": "M6.X49004",
+          "page": "A view whose Cap the dose button POSTs a DoseCap in JSON with Set(cap => cap.Max, 0), where DoseCap's Max has a getter alone and starts at 5.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where it renders with \"'cap => cap.Max' sends a member no binder writes: it has no setter and no constructor parameter, so the endpoint keeps its start whatever the request sends; give it a setter, or leave it out of the request.\"",
+          "opposite": "With Max given an init setter, the page renders, and Cap the dose shows Max 0.",
+          "defect": "The page renders and sends 0, and the endpoint answers Max 5."
         }
       ],
       "verdicts": [

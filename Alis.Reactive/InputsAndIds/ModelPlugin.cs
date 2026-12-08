@@ -28,11 +28,11 @@ internal static class ModelPlugin
 
     internal static Expression Sends(PlanContent plan, string containerId, string model) => Called(plan, "sends", containerId, model);
 
-    internal static Expression Input(PlanContent plan, string inputId, string name, Expression path)
+    internal static Expression Input(PlanContent plan, string inputId, string name, Expression path, BinderMessage binderMessage)
     {
         DeclaredIn(plan);
         return new CallExpression([new MemberStep("input")], PathMembers.Required, new ObjExpression(ObjectId),
-            [ValuesAndSources.Literals.Text(inputId), ValuesAndSources.Literals.Text(name), path]);
+            [ValuesAndSources.Literals.Text(inputId), ValuesAndSources.Literals.Text(name), path, ValuesAndSources.ContractRecord<BinderMessage>.Literal(binderMessage)]);
     }
 
     internal static Expression ValueOf(PlanContent plan, string inputId)

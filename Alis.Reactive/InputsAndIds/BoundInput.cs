@@ -22,8 +22,10 @@ internal sealed partial class BoundInput
     private readonly LitExpression _blank;
     private readonly Type _member;
     private readonly PlanContent _content;
+    private readonly BinderMessage _binderMessage;
 
-    private BoundInput(string id, string name, IReadOnlyList<PathStep> path, Shape shape, LitExpression blank, Type member, PlanContent content, bool joinsTheBody)
+    private BoundInput(string id, string name, IReadOnlyList<PathStep> path, Shape shape, LitExpression blank, Type member, PlanContent content, bool joinsTheBody,
+        BinderMessage binderMessage)
     {
         Id = id;
         Name = name;
@@ -33,6 +35,7 @@ internal sealed partial class BoundInput
         _member = member;
         _content = content;
         JoinsTheBody = joinsTheBody;
+        _binderMessage = binderMessage;
     }
 
     internal string Id { get; }
@@ -73,21 +76,32 @@ internal sealed partial class BoundInput
         var bindsAListItemThatIsAList = path[path.Count - 1] is IndexStep && app.GetTypeInfo(lambda.Lambda.Body.Type).IsList(out _);
         if (bindsAListItemThatIsAList) throw AListItemThatIsAList(names.Name);
         var blank = lambda.EndsAtAPosition ? positionStart() : StartOf(lambda, sinceTheItem);
-        var shape = InputShapes.Of(live.GetTypeInfo(lambda.Lambda.Body.Type), blank, names.Name, json);
+        var contract = live.GetTypeInfo(lambda.Lambda.Body.Type);
+        var shape = InputShapes.Of(contract, blank, names.Name, json);
         if (shape is NumberShape && blank.ValueKind == JsonValueKind.String)
         {
             using var number = JsonDocument.Parse(blank.GetString()!);
             blank = number.RootElement.Clone();
         }
 
-        return new BoundInput(lambda.Scope + "__" + names.IdOfTheName, names.Name, path, shape, new LitExpression(blank), lambda.Lambda.Body.Type, content, true);
+        return new BoundInput(lambda.Scope + "__" + names.IdOfTheName, names.Name, path, shape, new LitExpression(blank), lambda.Lambda.Body.Type, content, true,
+            BinderMessageOf(lambda, names.Name, app, contract));
     }
 
     private static BoundInput InNoBody(MemberLambda lambda, MvcNames names, PlanContent content, JsonElement blank)
     {
         var member = lambda.Lambda.Body.Type;
-        var shape = InputShapes.Of(content.Json.LiveForm.GetTypeInfo(member), blank, names.Name, content.Json);
-        return new(lambda.Scope + "__" + names.IdOfTheName, names.Name, [], shape, new LitExpression(blank), member, content, false);
+        var contract = content.Json.LiveForm.GetTypeInfo(member);
+        var shape = InputShapes.Of(contract, blank, names.Name, content.Json);
+        return new(lambda.Scope + "__" + names.IdOfTheName, names.Name, [], shape, new LitExpression(blank), member, content, false,
+            BinderMessageOf(lambda, names.Name, content.Json.App, contract));
+    }
+
+    private static BinderMessage BinderMessageOf(MemberLambda lambda, string name, JsonSerializerOptions app, JsonTypeInfo contract)
+    {
+        var last = lambda.Steps[lambda.Steps.Count - 1];
+        if (!last.IsPosition) return BinderMessages.OfAMember(last.Text, contract);
+        return BinderMessages.OfAnItem(name, app.GetTypeInfo(HolderOf(last.Node).Type).Kind == JsonTypeInfoKind.Dictionary, contract);
     }
 
     internal InputBinding Binding(ComponentInput input, string invalidClass, bool hidden)
@@ -99,7 +113,8 @@ internal sealed partial class BoundInput
             Sent(),
             input.Committed,
             invalidClass,
-            hidden ? "" : MessageId);
+            hidden ? "" : MessageId,
+            _binderMessage);
 
     private Shape ConvertedShape(ComponentInput input)
         => InputShapes.HoldsAnEnum(_shape) ? EnumInputRows.Of(_shape, _member, _content.Json.LiveForm, input, Name) : InputShapes.From(_shape, input.Text);

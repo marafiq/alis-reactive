@@ -17,4 +17,8 @@ public static class RequestsAndResponsesEndpoints
     public const string VisitorPassesAsAForm = Root + "visitor-pass/passes-as-a-form";
 
     public const string VisitorPhotos = Root + "visitor-pass/photos";
+
+    public const string DoseCaps = Root + "dose-cap/caps";
+
+    public const string InitDoseCaps = Root + "dose-cap/init-caps";
 }

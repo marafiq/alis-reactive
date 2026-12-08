@@ -156,7 +156,8 @@ ASCII one (M2.X44005), stops the pipeline. Each reads the page's address when it
 - `sent`: a `record` C# writes whose value is `InputSent`, the form a request sends the input's value in (N9.10);
 - `committed`: the event that commits its value;
 - `invalidClass`: the class an invalid input takes;
-- `message`: the id of its message element (D16.13).
+- `message`: the id of its message element (D16.13);
+- `binderMessage`: the `BinderMessage` the endpoint's binder gives for a text its member's type cannot hold (D16.7).
 
 Its shape and list flag of 65fdf118d leave into `converted`.
 
@@ -176,16 +177,17 @@ the container sends them (D16.5).
 - `ruleSet`: the rule set's name;
 - `start`: the JSON of the model's start (D16.6), its members, each holder's and each read of the check named as the
   body names them (D2.4): the contract's name on .NET 10, the C# name on MVC 5;
-- `scalars`: a list of `BoundScalar`;
 - `objects`: a list of `BoundObject`;
 - `lists`: a list of `BoundList`;
+- `whiteSpace`: `empty` or `kept`, what a text of white space alone binds in form data and a query on the host the view
+  renders on: as the empty text on net10, whose binder binds null for it, and as the text it is on MVC 5, whose binder
+  nulls the empty text alone (D16.5);
 - `rules`: a `RuleGroup`.
 
-`BoundScalar` carries:
-- `path`;
-- `shape`: the member's shape;
+`BinderMessage` carries:
 - `before` and `after`: the text around the typed text in the binder's message, "The value '" and "' is not valid
-  for Age." (D16.7).
+  for Age." for a member, and for an item on net10 "' is not valid." in a list and "' is not valid for Value." in a
+  dictionary (D16.7).
 - `past`: the text after the typed text when it reads as a whole number past its shape's `least` and `most`: the
   binder's `after` for a type the browser holds whole, and "' for Account is past ±9007199254740991, the whole numbers a
   browser holds exactly." for a `long` or a `ulong` (D3.11).
@@ -509,8 +511,10 @@ each choice a sealed class (`Alis.Reactive/RequestsAndResponses/HttpSend.cs`, `H
   `leftOut`, a named input whose condition failed, which C# writes as the `cond` of its binding over the lookup, so
   it is never looked up and is in neither the check's inputs nor the reply's. A `SentInput` is the `name` and the `path`
   it is sent under, past its container's `prefix` for an input of a container and the request member's for an `Input`
-  (D14.8), its `entry`, the inputs table's `InputEntry`, its `id` and `binding`, and its `sent`, the `InputSent` its
-  binding's `sent` evaluates to where its plan joined the page.
+  (D14.8), its `entry`, the inputs table's `InputEntry`, its `id` and `binding`, its `sent`, the `InputSent` its
+  binding's `sent` evaluates to where its plan joined the page, and its `binderMessage`, the binder's message for the
+  member it is sent as: its binding's for an input of a container, and the request member's, which C# writes, for an
+  `Input` (D16.7).
 - `InputSent`, the form a request sends an input's value in (D9.10, D9.13): `field` with its `form`, a wire form with no
   `enum` or `flags` in it, `whenNothing` (`leave` or `empty`) and `whenBlank` (`send`, `leave` or `leaveUnlessAlone`); `enum` with its
   `form`, `enum`, `flags` or a `list` of one, `json`, its `JsonForm`, `whenNothing` and `whenBlank`; or `files`. The
@@ -630,7 +634,10 @@ The diff beyond the kinds, each with the decision that makes it:
   D14.8, D16.14);
 - `PlanDocument` gains `culture` (N3.4), `timeZone` (N3.5) and `trace` (Q20), and `version` becomes 7;
 - `number` gains `of`, `text`, `overflow`, `least` and `most` (D3.11);
-- `BoundScalar` gains `past`, the message's end for a whole number past its shape's bounds (D3.11);
+- `BoundScalar` gains `past`, the message's end for a whole number past its shape's bounds (D3.11), and leaves the
+  `Registration` as `BinderMessage`, which `InputBinding` and `SentInput` carry, so every bound path holds its message
+  (D16.7);
+- `Registration` gains `whiteSpace` (D16.5);
 - `string` gains `date` and `negativeZero`, `instant` gains `from`, and each `object` field gains `nothing` beside its `shape` (D3.4, D3.11, D3.12, D3.13);
 - the shapes gain `enum`, whose rows map an enum from the form its source holds it in to the form a live object holds (D7.7, the owner,
   2026-11-17);

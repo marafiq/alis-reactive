@@ -76,7 +76,8 @@ internal sealed class FormPluginData : PluginData
 
 internal sealed class InputBinding
 {
-    internal InputBinding(string name, IReadOnlyList<PathStep> path, AsExpression converted, LitExpression blank, Expression sent, string committed, string invalidClass, string message)
+    internal InputBinding(string name, IReadOnlyList<PathStep> path, AsExpression converted, LitExpression blank, Expression sent, string committed, string invalidClass, string message,
+        BinderMessage binderMessage)
     {
         Name = name;
         Path = path;
@@ -86,6 +87,7 @@ internal sealed class InputBinding
         Committed = committed;
         InvalidClass = invalidClass;
         Message = message;
+        BinderMessage = binderMessage;
     }
 
     public string Name { get; }
@@ -103,6 +105,24 @@ internal sealed class InputBinding
     public string InvalidClass { get; }
 
     public string Message { get; }
+
+    public BinderMessage BinderMessage { get; }
+}
+
+internal sealed class BinderMessage
+{
+    internal BinderMessage(string before, string after, string past)
+    {
+        Before = before;
+        After = after;
+        Past = past;
+    }
+
+    public string Before { get; }
+
+    public string After { get; }
+
+    public string Past { get; }
 }
 
 internal sealed class Container

@@ -21,12 +21,13 @@ internal sealed class SentInputs
 
 internal sealed class SentInput
 {
-    internal SentInput(string name, IReadOnlyList<PathStep> path, InputEntry entry, InputSent sent)
+    internal SentInput(string name, IReadOnlyList<PathStep> path, InputEntry entry, InputSent sent, BinderMessage binderMessage)
     {
         Name = name;
         Path = path;
         Entry = entry;
         Sent = sent;
+        BinderMessage = binderMessage;
     }
 
     public string Name { get; }
@@ -36,6 +37,8 @@ internal sealed class SentInput
     public InputEntry Entry { get; }
 
     public InputSent Sent { get; }
+
+    public BinderMessage BinderMessage { get; }
 }
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = nameof(Kind))]

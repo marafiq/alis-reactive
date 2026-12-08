@@ -5864,6 +5864,14 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M6.F1 M6.X49004 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/RequestsAndResponses/DoseCapWithAGetterAlone.cshtml",
+      "/Refusals/RequestsAndResponses/DoseCapWithAnInitSetter.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M6.F1 M6.X5 0": {
     "modules": [],
     "views": [
@@ -6805,6 +6813,41 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M8.F3 M8.X49001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/SupplyTally.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M8.F3 M8.X49002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/HomeVisit.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M8.F3 M8.X49003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/DoseSchedule.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M8.F3 M8.X49006 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/DoseTimes.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M8.F3 M8.X49007 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/LeastDoseRound.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M8.F3 X16.2 0": {
     "modules": [],
     "views": [
@@ -6874,6 +6917,20 @@
     "views": [
       "/Care/Round/PrescribedDoseCard.cshtml",
       "/Care/Round/PrescribedDoses.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M8.F4 M8.X49005 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/PagedNotes.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M8.F4 M8.X49008 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/VisitorLookup.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },

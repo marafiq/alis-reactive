@@ -7,6 +7,10 @@ public static partial class CareEndpoints
     public const string Badge = CarePages.Area + "admission/badge-desk/badge";
     public const string AdmissionWards = CarePages.AdmissionWard + "/wards";
     public const string QuickAdmissionAdmissions = CarePages.QuickAdmission + "/admissions";
+    public const string HomeVisits = CarePages.HomeVisit + "/visits";
+    public const string DoseSchedules = CarePages.DoseSchedule + "/schedules";
+    public const string PagedNotesSaved = CarePages.PagedNotes + "/notes";
+    public const string VisitorsFound = CarePages.VisitorLookup + "/visitors";
     public const string FreeBedNorthWardsFreeBeds = CarePages.Area + "admission/free-bed/north/beds/free";
     public const string FreeBedBeds = CarePages.Area + "admission/free-bed/beds/";
     public const string BedNotesOfNorth = CarePages.BedNotes + "/wards/North/notes";

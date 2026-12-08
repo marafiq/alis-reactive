@@ -359,17 +359,19 @@ type Captured = Extract<Send["query"]["inputs"]["container"], { kind: "captured"
 type Binding = Captured["inputs"][number]["entry"]["binding"];
 type InputSent = Captured["inputs"][number]["sent"];
 const asField = (form: Extract<InputSent, { kind: "field" }>["form"]): InputSent => ({ kind: "field", form, whenNothing: "empty", whenBlank: "send" });
+const notValidFor = (member: string): Binding["binderMessage"] => ({ before: "The value '", after: "' is not valid for " + member + ".", past: "' is not valid for " + member + "." });
 const bound = (name: string, path: Binding["path"], shape: Extract<Binding["converted"]["shape"], { kind: "nullable" }>["inner"], sent: InputSent): Captured["inputs"][number] => ({
   name,
   path,
   entry: {
     id: "Intake__" + name,
     binding: {
-      name, path, committed: "change", invalidClass: "invalid", message: "",
+      name, path, committed: "change", invalidClass: "invalid", message: "", binderMessage: notValidFor(name),
       converted: { kind: "as", expr: { kind: "lit", value: null }, shape: { kind: "nullable", inner: shape } }, blank: { kind: "lit", value: null }, sent: { kind: "lit", value: null },
     },
   },
   sent,
+  binderMessage: notValidFor(name),
 });
 const ward = bound("Ward", ["ward"], { kind: "string", date: "none", negativeZero: "0" }, asField({ kind: "text" }));
 const beds = bound("Beds", ["beds"], { kind: "number", of: "integer", text: "invariant", overflow: "nothing", least: "-2147483648", most: "2147483647" }, asField({ kind: "number" }));

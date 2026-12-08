@@ -87,36 +87,31 @@ const notNull = fn(value => value !== null);
 
 const wardCard: Registration = {
   validator: "WardCard", ruleSet: "default", start: { ward: null },
-  scalars: [], objects: [], lists: [],
+  whiteSpace: "empty", objects: [], lists: [],
   rules: group([field(["ward"], "'Ward' must not be empty.", notNull)]),
 };
 
 const supplies: Registration = {
   validator: "Supplies", ruleSet: "default", start: { count: 0 },
-  scalars: [{ path: ["count"], shape: { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-2147483648", most: "2147483647" }, before: "The value '", after: "' is not valid for Count.", past: "' is not valid for Count." }],
-  objects: [], lists: [],
+  whiteSpace: "empty", objects: [], lists: [],
   rules: group([field(["count"], "'Count' must be greater than '0'.", counted)]),
 };
 
 const invoices: Registration = {
   validator: "Invoices", ruleSet: "default", start: { invoice: 0 },
-  scalars: [{
-    path: ["invoice"], shape: { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-9007199254740991", most: "9007199254740991" }, before: "The value '",
-    after: "' is not valid for Invoice.", past: "' for Invoice is past ±9007199254740991, the whole numbers a browser holds exactly.",
-  }],
-  objects: [], lists: [],
+  whiteSpace: "empty", objects: [], lists: [],
   rules: group([]),
 };
 
 const deputyCard = (deputyStart: string): Registration => ({
   validator: "DeputyCard", ruleSet: "default", start: { deputy: null },
-  scalars: [], objects: [{ path: ["deputy"], start: { name: deputyStart, phone: null }, json: "replace" }], lists: [],
+  whiteSpace: "empty", objects: [{ path: ["deputy"], start: { name: deputyStart, phone: null }, json: "replace" }], lists: [],
   rules: group([], [group([field(["name"], "Name the deputy.")], [], ["deputy"], holdsAValue)]),
 });
 
 const intakeCard = (lists: "append" | "replace"): Registration => ({
   validator: "IntakeCard", ruleSet: "default", start: { name: "Unnamed", status: null, urgent: false, carers: [{ name: "Ruth" }] },
-  scalars: [], objects: [], lists: [{ path: ["carers"], item: { name: null }, json: lists, emptyField: "null" }],
+  whiteSpace: "empty", objects: [], lists: [{ path: ["carers"], item: { name: null }, json: lists, emptyField: "null" }],
   rules: group([], [
     group([field(["status"], "'Status' must not be empty.", notBlank, fn(instance => Reflect.get(instance as object, "urgent") === true))]),
     group([field(["name"], "Name the resident.")]),
@@ -126,7 +121,7 @@ const intakeCard = (lists: "append" | "replace"): Registration => ({
 
 const handoverNotes = (emptyField: Registration["lists"][number]["emptyField"]): Registration => ({
   validator: "HandoverNotes", ruleSet: "default", start: { notes: [], handedOverBy: null },
-  scalars: [], objects: [], lists: [{ path: ["notes"], item: null, json: "replace", emptyField }],
+  whiteSpace: "empty", objects: [], lists: [{ path: ["notes"], item: null, json: "replace", emptyField }],
   rules: group([field(["notes", { kind: "each" }], "Write each note.", notNull), field(["handedOverBy"], "Name who hands over.", notNull)]),
 });
 
@@ -134,7 +129,7 @@ const noteInputs = (): Sent[] => [sent("Notes[0]", ["notes", 0]), sent("Notes[1]
 
 const bedNote: Registration = {
   validator: "BedNote", ruleSet: "default", start: { ward: null, shift: "Night" },
-  scalars: [], objects: [], lists: [],
+  whiteSpace: "empty", objects: [], lists: [],
   rules: group([
     field(["ward"], "A ward's name holds 5 letters at most.", fn(value => value === null || (typeof value === "string" && value.length <= 5))),
     field(["shift"], "Name the shift.", notNull),
@@ -143,7 +138,7 @@ const bedNote: Registration = {
 
 const home = (objects: "fill" | "replace"): Registration => ({
   validator: "Home", ruleSet: "default", start: { lead: { name: "Ruth", phone: null } },
-  scalars: [], objects: [{ path: ["lead"], start: { name: "", phone: null }, json: objects }], lists: [],
+  whiteSpace: "empty", objects: [{ path: ["lead"], start: { name: "", phone: null }, json: objects }], lists: [],
   rules: group([field(["lead", "name"], "Lead name is required.")]),
 });
 
@@ -160,12 +155,25 @@ function plan(registrations: Registration[]): Plan {
   };
 }
 
-function sent(name: string, path: Entry["binding"]["path"], message = ""): Sent {
-  const converted: Entry["binding"]["converted"] = { kind: "as", expr: { kind: "lit", value: null }, shape: { kind: "nullable", inner: { kind: "any" } } };
+type Shape = Entry["binding"]["converted"]["shape"];
+type BinderMessage = Sent["binderMessage"];
+
+const anyValue: Shape = { kind: "nullable", inner: { kind: "any" } };
+const notValidFor = (member: string): BinderMessage => ({ before: "The value '", after: "' is not valid for " + member + ".", past: "' is not valid for " + member + "." });
+
+function sent(name: string, path: Entry["binding"]["path"], message = "", binderMessage = notValidFor(name), shape = anyValue): Sent {
+  const converted: Entry["binding"]["converted"] = { kind: "as", expr: { kind: "lit", value: null }, shape };
   const blank: Entry["binding"]["blank"] = { kind: "lit", value: null };
   const textField = { kind: "field", form: { kind: "text" }, whenNothing: "empty", whenBlank: "send" } as const;
-  return { name, path, entry: { id: "input_" + name, binding: { name, path, converted, blank, sent: { kind: "lit", value: textField }, committed: "change", invalidClass: "invalid", message } }, sent: textField };
+  return {
+    name, path, entry: { id: "input_" + name, binding: { name, path, converted, blank, sent: { kind: "lit", value: textField }, committed: "change", invalidClass: "invalid", message, binderMessage } },
+    sent: textField, binderMessage,
+  };
 }
+
+const invoice = (): Sent => sent("Invoice", ["invoice"], "", {
+  before: "The value '", after: "' is not valid for Invoice.", past: "' for Invoice is past ±9007199254740991, the whole numbers a browser holds exactly.",
+}, { kind: "nullable", inner: { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-9007199254740991", most: "9007199254740991" } });
 
 function shown(name: string, path: Entry["binding"]["path"]): Sent {
   return sent(name, path, "input_" + name + "_message");
@@ -197,15 +205,32 @@ describe("when alis.form checks the body a container sends", () => {
     expect(page.validate(check("Supplies", { count: 0 }, [sent("Count", ["count"])]))).toStrictEqual([{ name: "Count", message: "The value '12a' is not valid for Count." }]);
   });
 
-  test("a whole number past its member's bounds fails it with the scalar's past message, and any other text with the binder's (D3.11)", () => {
-    expect(forms([invoices], { Invoice: "9007199254740993" }).validate(check("Invoices", { invoice: 0 }, [sent("Invoice", ["invoice"])])))
+  test("a whole number past its member's bounds fails it with the sent input's past message, and any other text with the binder's (D3.11)", () => {
+    expect(forms([invoices], { Invoice: "9007199254740993" }).validate(check("Invoices", { invoice: 0 }, [invoice()])))
       .toStrictEqual([{ name: "Invoice", message: "The value '9007199254740993' for Invoice is past ±9007199254740991, the whole numbers a browser holds exactly." }]);
-    expect(forms([invoices], { Invoice: "-9007199254740992" }).validate(check("Invoices", { invoice: 0 }, [sent("Invoice", ["invoice"])])))
+    expect(forms([invoices], { Invoice: "-9007199254740992" }).validate(check("Invoices", { invoice: 0 }, [invoice()])))
       .toStrictEqual([{ name: "Invoice", message: "The value '-9007199254740992' for Invoice is past ±9007199254740991, the whole numbers a browser holds exactly." }]);
-    expect(forms([invoices], { Invoice: "12a" }).validate(check("Invoices", { invoice: 0 }, [sent("Invoice", ["invoice"])])))
+    expect(forms([invoices], { Invoice: "12a" }).validate(check("Invoices", { invoice: 0 }, [invoice()])))
       .toStrictEqual([{ name: "Invoice", message: "The value '12a' is not valid for Invoice." }]);
-    expect(forms([invoices], { Invoice: "9007199254740991.5" }).validate(check("Invoices", { invoice: 0 }, [sent("Invoice", ["invoice"])])))
+    expect(forms([invoices], { Invoice: "9007199254740991.5" }).validate(check("Invoices", { invoice: 0 }, [invoice()])))
       .toStrictEqual([{ name: "Invoice", message: "The value '9007199254740991.5' is not valid for Invoice." }]);
+  });
+
+  test("NoTypedValueLost: a text an item cannot hold fails it with the binder's message the sent input carries, which names no member for an item on net10", () => {
+    const amounts: Registration = {
+      validator: "Amounts", ruleSet: "default", start: { amounts: [0] },
+      whiteSpace: "empty", objects: [], lists: [{ path: ["amounts"], item: null, json: "replace", emptyField: "null" }],
+      rules: group([]),
+    };
+    const item = sent("Amounts[0]", ["amounts", 0], "", { before: "The value '", after: "' is not valid.", past: "' is not valid." });
+    expect(forms([amounts], { "Amounts[0]": "12a" }).validate(check("Amounts", { amounts: [0] }, [item]))).toStrictEqual([{ name: "Amounts[0]", message: "The value '12a' is not valid." }]);
+  });
+
+  test("Agreement: a text of white space alone in form data binds null where the registration's whiteSpace is empty, and stays text where it is kept", () => {
+    const kept: Registration = { ...wardCard, validator: "KeptWardCard", whiteSpace: "kept" };
+    expect(forms([wardCard]).validate(check("WardCard", { ward: " \t " }, [], "none"))).toStrictEqual([{ name: "", message: "'Ward' must not be empty." }]);
+    expect(forms([kept]).validate(check("KeptWardCard", { ward: " \t " }, [], "none"))).toStrictEqual([]);
+    expect(forms([wardCard]).validate(check("WardCard", { ward: " \t " }, [], "json"))).toStrictEqual([]);
   });
 
   test("NoTypedValueLost: a text that converts is checked by the member's rules", () => {
@@ -322,7 +347,7 @@ describe("when alis.form checks the body a container sends", () => {
   test("Agreement: a date and a file the body sends are checked as the values they hold, never as holders of members", () => {
     const visit: Registration = {
       validator: "Visit", ruleSet: "default", start: { at: "0001-01-01T00:00:00", letter: null },
-      scalars: [], objects: [], lists: [],
+      whiteSpace: "empty", objects: [], lists: [],
       rules: group([
         field(["at"], "Book a visit after November 1.", fn(value => value instanceof Date && value.getTime() > new Date(2026, 10, 1).getTime())),
         field(["letter"], "Attach the letter.", fn(value => value instanceof File)),
@@ -457,12 +482,12 @@ describe("when alis.form shows a check's failures where the plan places them", (
 describe("when an input is checked live", () => {
   const admission: Registration = {
     validator: "Admission", ruleSet: "default", start: { name: null, room: null },
-    scalars: [], objects: [], lists: [],
+    whiteSpace: "empty", objects: [], lists: [],
     rules: group([field(["name"], "Name is required."), field(["room"], "Pick a room.")]),
   };
   const ward: Registration = {
     validator: "Ward", ruleSet: "default", start: { name: null },
-    scalars: [], objects: [], lists: [],
+    whiteSpace: "empty", objects: [], lists: [],
     rules: group([field(["name"], "Name the resident on the ward.")]),
   };
   const nameInput = shown("Name", ["name"]);

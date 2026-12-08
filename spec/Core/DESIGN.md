@@ -2026,6 +2026,11 @@ Terms used throughout:
   host's binder fills its declared type (`probe:core-query-read-only-lists`, `probe:mvc5-list-interfaces-created`,
   `probe:mvc5-repeated-keys-new-collection`, `probe:mvc5-list-cleared-and-refilled`): the request type is the
   developer's to write as its endpoint binds it, as a query's names are (the owner, 2026-11-07).
+  - A one-value member the request sends in its query, form data or JSON body that no binder writes, one with no
+    setter and no constructor parameter, is refused where the view renders (M6.X49004): the endpoint keeps its start
+    whatever the request sends, so the browser would check a value the endpoint never binds. A path member fills its
+    URL and is not refused, and neither is a member the app's JSON options leave out: their contract holds no setter
+    for it, and MVC's binder writes it by its C# setter in a query or form.
   - The keys carry no parameter prefix. A parameter with no binding name binds them when no key is named like it
     (`probe:core-query-parameter-prefix`, `probe:mvc5-prefix-exact-key`); a parameter that names a prefix
     (`[Bind(Prefix)]`, net10's `[FromQuery(Name)]`) binds only prefixed keys (`probe:core-query-bind-prefix`,
@@ -4140,6 +4145,14 @@ and a request's state, which no node holds: it is its `request` statement's, in 
   model, runs the request's validator under the check's rule set on the bound model, and answers D10.8's body.
   - It adds the binder's refusal of a text a member's type cannot hold, under the member's binding name with the
     message of D16.7, and runs no rule of that member.
+  - It adds no refusal of another of the action's arguments (M8.X49005): on net10 an entry whose first name is the
+    binding name of another argument, or of a member of another object argument that the request type does not hold,
+    is that argument's, by its binder or by MVC's validation of its attributes, and the action reads it from its
+    `ModelState`. MVC 5 hands the controller no argument of its action, so on net48 the door adds only an entry whose
+    first name is a member MVC 5's own metadata binds on the request's type (gap 29): the framework sends each of
+    the request's members under a name rooted at a member of the request, and MVC 5 binds such a member from a field
+    another argument shares, so an entry under a shared name is the request's too. The registration's names are not
+    used, since a member the app's JSON options leave out is still bound from form data.
   - MVC's own validation adds nothing to it: neither data annotations nor the required error net10 adds for a
     non-nullable text posted empty (`probe:core-form-implicit-required`). Under `[ApiController]` that error answers
     400 before the action runs (`probe:core-api-controller-implicit-required`), so on net10 the framework's
@@ -4152,7 +4165,12 @@ and a request's state, which no node holds: it is its `request` statement's, in 
   endpoint binds from that body.
   - The checked body is the endpoint's binding of the sent body. A sent member reads as the endpoint binds it:
     in form data an empty text binds null on both hosts (`probe:core-form-implicit-required`,
-    `probe:mvc5-empty-text-null`). A list's item the request sends as an empty field, in form data or a query, binds as
+    `probe:mvc5-empty-text-null`). A text of white space alone binds as the empty text on net10 and as the text it is
+    on MVC 5, as the registration's `whiteSpace` states for the host the view renders on (M8.X49008): net10's binder
+    binds null for it in a query and in form data, read by a scratch app on 2026-12-07 ("GET query Name="   " => Name
+    null; errors: "), and MVC 5's turns only the empty text into null
+    (`spec/probes/aspnetwebstack/ValueProviderResult.cs.txt`). A sent field and an input are read by it alike, in a
+    member and in an item of a list of texts. A list's item the request sends as an empty field, in form data or a query, binds as
     the plan's `BoundList.emptyField` states for the host the view renders on: a null item on .NET 10
     (`probe:core-form-text-items`, `probe:core-query-text-items`), and on MVC 5 an empty text for an item of a list of
     texts, since MVC 5 turns a member's empty text into null and no item's (`probe:mvc5-empty-text-item`), and a null
@@ -4205,6 +4223,13 @@ and a request's state, which no node holds: it is its `request` statement's, in 
   - On net10 each JSON member is replaced or populated as the app's contract says for it, by its own attribute or
     the options' `PreferredObjectCreationHandling` (`probe:core-stj-populate-start`); replaced is the default
     (`probe:core-json-nested-start`). A populated list keeps the items it starts with and adds the sent ones.
+    A member is populated only where System.Text.Json populates it (M8.X49003): an object, or a list System.Text.Json
+    creates itself, so an array, an immutable list and a read-only list interface are replaced whatever the
+    preference; under a holder that takes no derived types and is not built through its constructor, where the
+    options' preference does not count; and with a setter where the options ignore read-only properties.
+  - An object its type builds through its constructor, a positional record, is held as any object (M8.X49002):
+    replaced, it starts as the constructor leaves it from `{}`, so a member the body lacks reads that start, not the
+    one the page's model holds.
 
   - Facts: `probe:core-form-nested-start`, `probe:core-json-nested-start`, `probe:core-form-unsent-keeps-start`,
     `probe:mvc5-nested-fills-start`, `probe:mvc5-list-item-new`, `probe:mvc5-list-replaced`, and MVC 5 binds JSON
@@ -4225,6 +4250,17 @@ and a request's state, which no node holds: it is its `request` statement's, in 
   `probe:mvc5-value-invalid-message`), and the request is not sent.
   - {name} is the member's name as the validator names it, and the door writes the same text.
   - The member's other readers read its start, as the endpoint binds it.
+  - Each input's binding carries the message for its member, and an `Input` sent under a request member carries
+    that member's, which C# writes, so every bound path holds it whatever the validator's walk reaches: a member at any
+    depth, a member of an object built through its constructor (M8.X49001), a member of a repeated type, a dictionary's
+    value (M8.X49006) and an item of a list (M8.X49007).
+  - An item's message is its host's. net10's binder gives "The value '{text}' is not valid." for a list's item and
+    "The value '{text}' is not valid for Value." for a dictionary's value, read by a scratch app on 2026-12-07 for
+    `Amounts[0]=12a` and `Doses[am]=12a` in form data ("Amounts[0]: The value '12a' is not valid.", "Doses[am]: The
+    value '12a' is not valid for Value."). MVC 5's leaves an item's error with no message
+    (`spec/probes/aspnetwebstack/DefaultModelBinder.cs.txt`, `ConvertProviderResult`, `UpdateDictionary`), and the
+    door writes it as "The value '{text}' is not valid for {item}.", {item} the field's name past its last dot, as
+    `Amounts[0]`; read at the source, not run on this machine.
   - This is the one binder behavior the browser repeats. It closes the silent save: today such a text reads
     nothing (D3.3), is left out of the body (D9.10), and the endpoint saves the start.
 - D16.8 Conditions are Q8's. A validator's `When`, `Unless` and `Otherwise` and a rule's `When` and `Unless`
@@ -5685,7 +5721,7 @@ shapes, starts and the payload's path of each event.
 - D19.6 A handler carries its payload's path (D17.4), and the vendor does not: the vendors map is shared by name across
   plans, so two plans that listen to different events of one component, read differently, agree on the vendor.
 - D19.7 The form plugin's data is one registration, one validator under one rule set and keyed by both, holding the
-  model's start, the bound scalars, objects and lists of D16.6 and D16.7, and a rule tree whose groups follow the
+  model's start, the bound objects and lists of D16.6, the white space of D16.5, and a rule tree whose groups follow the
   validator's child validators (D16.3). A container is an entry of `model`'s data, keyed by its element id, with its
   model, its summary's id and its live check. The brief's item raised after the
   fact is decided: `FormField`'s `items` and `value` functions leave for paths with `each`, and `live` stays, as
@@ -5718,7 +5754,7 @@ Each Schema.tla invariant is the browser's need, and each mutant drops the one r
 **Doors.**
 - `N19.1` new: the sealed choice classes of D19.4 in `Alis.Reactive/Grammar`, replacing `Operator` and
   `PathMembers`; `VendorEventPayload` leaves for N17.1's path (D17.4).
-- `N19.2` new: `Registration`, `BoundScalar`, `BoundObject`, `BoundList`, `RuleGroup`, `RuleField`, `RuleTest` and
+- `N19.2` new: `Registration`, `BinderMessage`, `BoundObject`, `BoundList`, `RuleGroup`, `RuleField`, `RuleTest` and
   `Container` in `Alis.Reactive/Grammar/PlanDocument.cs`, replacing `FormField` and `FormTest`; they carry N16.2.
 - `N19.3` new: `Culture`, `NumberText`, the time zone kinds and the trace kinds, as `PlanDocument`'s fields.
 

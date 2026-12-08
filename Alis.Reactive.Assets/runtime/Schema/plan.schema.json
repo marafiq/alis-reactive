@@ -1274,6 +1274,9 @@
         },
         "message": {
           "type": "string"
+        },
+        "binderMessage": {
+          "$ref": "#/$defs/BinderMessage"
         }
       },
       "required": [
@@ -1284,7 +1287,28 @@
         "sent",
         "committed",
         "invalidClass",
-        "message"
+        "message",
+        "binderMessage"
+      ],
+      "additionalProperties": false
+    },
+    "BinderMessage": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        },
+        "past": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "before",
+        "after",
+        "past"
       ],
       "additionalProperties": false
     },
@@ -1381,12 +1405,6 @@
           "type": "string"
         },
         "start": {},
-        "scalars": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/BoundScalar"
-          }
-        },
         "objects": {
           "type": "array",
           "items": {
@@ -1399,6 +1417,9 @@
             "$ref": "#/$defs/BoundList"
           }
         },
+        "whiteSpace": {
+          "$ref": "#/$defs/BoundWhiteSpace"
+        },
         "rules": {
           "$ref": "#/$defs/RuleGroup"
         }
@@ -1407,14 +1428,14 @@
         "validator",
         "ruleSet",
         "start",
-        "scalars",
         "objects",
         "lists",
+        "whiteSpace",
         "rules"
       ],
       "additionalProperties": false
     },
-    "BoundScalar": {
+    "BoundObject": {
       "type": "object",
       "properties": {
         "path": {
@@ -1423,25 +1444,15 @@
             "$ref": "#/$defs/RegistrationStep"
           }
         },
-        "shape": {
-          "$ref": "#/$defs/Shape"
-        },
-        "before": {
-          "type": "string"
-        },
-        "after": {
-          "type": "string"
-        },
-        "past": {
-          "type": "string"
+        "start": {},
+        "json": {
+          "$ref": "#/$defs/BoundObjectJson"
         }
       },
       "required": [
         "path",
-        "shape",
-        "before",
-        "after",
-        "past"
+        "start",
+        "json"
       ],
       "additionalProperties": false
     },
@@ -1464,27 +1475,6 @@
       },
       "required": [
         "kind"
-      ],
-      "additionalProperties": false
-    },
-    "BoundObject": {
-      "type": "object",
-      "properties": {
-        "path": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/RegistrationStep"
-          }
-        },
-        "start": {},
-        "json": {
-          "$ref": "#/$defs/BoundObjectJson"
-        }
-      },
-      "required": [
-        "path",
-        "start",
-        "json"
       ],
       "additionalProperties": false
     },
@@ -1529,6 +1519,12 @@
       "enum": [
         "null",
         "emptyText"
+      ]
+    },
+    "BoundWhiteSpace": {
+      "enum": [
+        "empty",
+        "kept"
       ]
     },
     "RuleGroup": {
@@ -2210,13 +2206,17 @@
         },
         "sent": {
           "$ref": "#/$defs/InputSent"
+        },
+        "binderMessage": {
+          "$ref": "#/$defs/BinderMessage"
         }
       },
       "required": [
         "name",
         "path",
         "entry",
-        "sent"
+        "sent",
+        "binderMessage"
       ],
       "additionalProperties": false
     },

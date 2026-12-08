@@ -10,17 +10,17 @@ internal sealed class Registration
         string validator,
         string ruleSet,
         JsonElement start,
-        IReadOnlyList<BoundScalar> scalars,
         IReadOnlyList<BoundObject> objects,
         IReadOnlyList<BoundList> lists,
+        BoundWhiteSpace whiteSpace,
         RuleGroup rules)
     {
         Validator = validator;
         RuleSet = ruleSet;
         Start = start;
-        Scalars = scalars;
         Objects = objects;
         Lists = lists;
+        WhiteSpace = whiteSpace;
         Rules = rules;
     }
 
@@ -30,35 +30,13 @@ internal sealed class Registration
 
     public JsonElement Start { get; }
 
-    public IReadOnlyList<BoundScalar> Scalars { get; }
-
     public IReadOnlyList<BoundObject> Objects { get; }
 
     public IReadOnlyList<BoundList> Lists { get; }
 
+    public BoundWhiteSpace WhiteSpace { get; }
+
     public RuleGroup Rules { get; }
-}
-
-internal sealed class BoundScalar
-{
-    internal BoundScalar(IReadOnlyList<RegistrationStep> path, Shape shape, string before, string after, string past)
-    {
-        Path = path;
-        Shape = shape;
-        Before = before;
-        After = after;
-        Past = past;
-    }
-
-    public IReadOnlyList<RegistrationStep> Path { get; }
-
-    public Shape Shape { get; }
-
-    public string Before { get; }
-
-    public string After { get; }
-
-    public string Past { get; }
 }
 
 internal sealed class BoundObject
@@ -131,6 +109,20 @@ internal sealed class BoundListEmptyField : IChoice
     internal static readonly BoundListEmptyField EmptyText = new("emptyText");
 
     private BoundListEmptyField(string text)
+    {
+        Text = text;
+    }
+
+    public string Text { get; }
+}
+
+[JsonConverter(typeof(ChoiceConverter<BoundWhiteSpace>))]
+internal sealed class BoundWhiteSpace : IChoice
+{
+    internal static readonly BoundWhiteSpace Empty = new("empty");
+    internal static readonly BoundWhiteSpace Kept = new("kept");
+
+    private BoundWhiteSpace(string text)
     {
         Text = text;
     }

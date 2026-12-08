@@ -117,6 +117,14 @@ leaves this file with the unit that closes it, or with the owner's decision that
     placeholder by reference: it rests on Newtonsoft keeping each string instance in its tokens and on writing an
     anonymous object's member names as EJ2's own writer does, neither of which the framework states or a probe holds. It
     closes with the doors built and a browser test of a grid sorted and a board's dialog field keyed by them.
+29. **MVC 5's filter of the ModelState entries has no browser test.** On net48 `EndpointChecks` adds only an entry
+    whose first name is a member MVC 5's own metadata binds on the request's type (D16.4), so a value MVC 5's binder
+    refuses for another argument of the action, `page=abc` for an `int page` beside a JSON note, no longer fails the
+    note's check. It is built from MVC 5's `ModelMetadataProviders`, with no reflection, and read at the source; the
+    conformance app's net48 host runs on Windows alone, and no net48 page sends such an argument. net10's half is
+    M8.X49005. It closes with the paged notes page on net48, a button that sends `?page=abc`, and its test failing
+    with the filter taken out.
+
 31. **No TLA+ spec holds the order of a subscribe.** D17.3 states that a raise a vendor makes while its subscribe runs
     reaches the listener as the subscribe returns, in the order raised, that a subscribe that throws or returns no
     unsubscriber delivers none, and that a method pair's unsubscribe takes the listener back once a subscribe's promise
@@ -175,34 +183,15 @@ leaves this file with the unit that closes it, or with the owner's decision that
 
 ## Validation
 
-9. **A text a list's one-value item cannot hold shows no message.** A browser check names a bound scalar for each
-   one-value member whose shape is not text, a rule or none (D16.7, fix 4 of `spec/HIGHEST-PRIORITY.md`), and none
-   for an item of a list of one-value items. On LeastDoseRound, "12a" typed in Amounts[0], an item of a `List<int>`,
-   is dropped with no message: the registration's walk names no scalar there, and no browser test reads it. A
-   `BoundScalar`'s message is fixed text before and after the typed text, and the validator names the item
-   "Amounts[0]", so a message per index is a new production, the owner's call. The two choices: a scalar whose
-   message carries the item's index, or one message that names the list. It closes with each host's binder message
-   for Amounts[0]=12a probed first (the recommendation), then the owner's choice built and proved.
-
 16. **A text a Guid, TimeOnly or TimeSpan cannot hold passes the browser's check.** `InputShapes` gives these types the
-    text shape their JSON writes, and the registration's walk names no bound scalar for a text shape, so "bad" typed
-    in a `Guid` input, or "noon!" in ShiftPlan's `TimeOnly?` Starts, is sent and the endpoint's binder answers with
-    its message in a 400, where D16.16 fails such a text first with the binder's message, before the request. Found
-    by the review at 514e36923, read at the source and not run in a browser. A scalar the browser parses as .NET
-    parses that type is a new production, the owner's call. The two choices: a bound scalar that names its type's
+    text shape their JSON writes, and a text shape's conversion refuses no text, so the input's binder message never
+    shows: "bad" typed in a `Guid` input, or "noon!" in ShiftPlan's `TimeOnly?` Starts, is sent and the endpoint's
+    binder answers with its message in a 400, where D16.16 fails such a text first with the binder's message, before
+    the request. Found by the review at 514e36923, read at the source and not run in a browser. A scalar the browser parses as .NET
+    parses that type is a new production, the owner's call. The two choices: a conversion that names its type's
     parser (`Guid`, `TimeOnly`, `TimeSpan`), the recommendation, since D16.7 holds the request back; or these types
     left to the endpoint's message after the request, with D16.16 saying so. It closes with the choice built and
     proved on ShiftPlan's Starts.
-
-17. **A text in a member of a repeated type shows no message.** `BrowserRegistrations.Creates` stops its walk at a
-    type it is already inside, so in a model whose member holds its own type an input bound on the finite path
-    `m => m.Child.Count` gets no bound scalar: "12a" typed there is sent as the start, 0, where D16.7 holds the request
-    back. No page of the conformance app binds such a path; found by the review at 514e36923, read at the source and
-    not run. The registration is the validator's and holds no input's path, so a scalar for that path is a new
-    carrier, the owner's call with gap 9's. The two choices: the input's binding carries its binder message, which
-    checks every bound path whatever the walk reaches and closes gap 9's items too, the recommendation; or the walk
-    descends a repeated type as deep as the deepest bound input. It closes with the choice built and proved on a page
-    whose model holds its own type.
 
 18. **A `DateOnly` sent in form data sends the day alone.** `SentForms.Scalar` gives `DateOnly` the written wire form,
     so a form body sends 2026-10-27 where D3.9 and `DateWire.tla`'s DateInFormCarriesItsTime send

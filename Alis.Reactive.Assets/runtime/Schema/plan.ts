@@ -317,6 +317,13 @@ export interface InputBinding {
   readonly committed: string;
   readonly invalidClass: string;
   readonly message: string;
+  readonly binderMessage: BinderMessage;
+}
+
+export interface BinderMessage {
+  readonly before: string;
+  readonly after: string;
+  readonly past: string;
 }
 
 export interface Container {
@@ -346,30 +353,22 @@ export interface Registration {
   readonly validator: string;
   readonly ruleSet: string;
   readonly start: JsonValue;
-  readonly scalars: readonly BoundScalar[];
   readonly objects: readonly BoundObject[];
   readonly lists: readonly BoundList[];
+  readonly whiteSpace: BoundWhiteSpace;
   readonly rules: RuleGroup;
-}
-
-export interface BoundScalar {
-  readonly path: readonly RegistrationStep[];
-  readonly shape: Shape;
-  readonly before: string;
-  readonly after: string;
-  readonly past: string;
-}
-
-export type RegistrationStep = PathStep | EachRegistrationStep;
-
-export interface EachRegistrationStep {
-  readonly kind: "each";
 }
 
 export interface BoundObject {
   readonly path: readonly RegistrationStep[];
   readonly start: JsonValue;
   readonly json: BoundObjectJson;
+}
+
+export type RegistrationStep = PathStep | EachRegistrationStep;
+
+export interface EachRegistrationStep {
+  readonly kind: "each";
 }
 
 export type BoundObjectJson = "fill" | "replace";
@@ -384,6 +383,8 @@ export interface BoundList {
 export type BoundListJson = "append" | "replace";
 
 export type BoundListEmptyField = "null" | "emptyText";
+
+export type BoundWhiteSpace = "empty" | "kept";
 
 export interface RuleGroup {
   readonly path: readonly RegistrationStep[];
@@ -553,6 +554,7 @@ export interface SentInput {
   readonly path: readonly PathStep[];
   readonly entry: InputEntry;
   readonly sent: InputSent;
+  readonly binderMessage: BinderMessage;
 }
 
 export interface InputEntry {

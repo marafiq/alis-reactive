@@ -53,6 +53,16 @@ internal sealed class RequestMember
         }
     }
 
+    internal BinderMessage BinderMessageOf(AppJson json)
+    {
+        var last = _steps[^1];
+        var contract = json.LiveForm.GetTypeInfo(Lambda.ReturnType);
+        return last.IsPosition ? BinderMessages.OfAnItem(Name, Path[^1] is MemberStep, contract) : BinderMessages.OfAMember(last.Text, contract);
+    }
+
+    internal bool WrittenByNoBinder(JsonSerializerOptions app)
+        => !_steps[^1].IsPosition && WrittenMember.WrittenByNoBinder((MemberExpression)_steps[^1].Node, app);
+
     internal static bool Holds(string holder, string member)
         => member.Equals(holder, StringComparison.OrdinalIgnoreCase) || member.StartsWith(holder + ".", StringComparison.OrdinalIgnoreCase) ||
             member.StartsWith(holder + "[", StringComparison.OrdinalIgnoreCase);

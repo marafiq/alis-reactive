@@ -26,8 +26,9 @@ type Sent = Inputs[string]["sent"];
 const textSentValue = { kind: "field", form: { kind: "text" }, whenNothing: "empty", whenBlank: "send" } as const;
 const textField: Sent = { kind: "lit", value: textSentValue };
 const valued = (value: () => unknown) => (source: Source): unknown => (source === textField ? literalValue(source) : value());
+const notValidFor = (member: string): Inputs[string]["binderMessage"] => ({ before: "The value '", after: "' is not valid for " + member + ".", past: "' is not valid for " + member + "." });
 const field = (name: string, path: Inputs[string]["path"], converted: Converted, blank: Blank = { kind: "lit", value: null }, sent: Sent = textField): Inputs[string] =>
-  ({ name, path, converted, blank, sent, committed: "change", invalidClass: "invalid", message: "" });
+  ({ name, path, converted, blank, sent, committed: "change", invalidClass: "invalid", message: "", binderMessage: notValidFor(name) });
 const literal = (value: number | string): Blank => ({ kind: "lit", value });
 const fields: Inputs = { own: field("Nights", ["nights"], convertedFrom(literal(5))) };
 
@@ -272,8 +273,8 @@ describe("when an input is checked live", () => {
   const nights = field("Nights", ["nights"], convertedFrom(literal(5)));
   const room = field("Room", ["room"], convertedFrom(literal("B-12")));
   const held: Inputs = { own: nights, second: room };
-  const sentOwn = { name: "Nights", path: ["nights"], entry: { id: "own", binding: nights }, sent: textSentValue };
-  const sentSecond = { name: "Room", path: ["room"], entry: { id: "second", binding: room }, sent: textSentValue };
+  const sentOwn = { name: "Nights", path: ["nights"], entry: { id: "own", binding: nights }, sent: textSentValue, binderMessage: nights.binderMessage };
+  const sentSecond = { name: "Room", path: ["room"], entry: { id: "second", binding: room }, sent: textSentValue, binderMessage: room.binderMessage };
 
   test("each container that holds the input gives its live check over its own inputs, and a container that does not hold it gives none", () => {
     const inputs = page(new Map([["intake", new Set(["own", "second"])], ["kin", new Set(["own"])], ["ward", new Set(["second"])], ["bare", new Set(["own"])]]));
@@ -389,9 +390,11 @@ describe("when a request captures what it sends", () => {
   test("RecordsAMissingInput: an input the page lacks is recorded missing and its value reads nothing", () => {
     const inputs = page();
     inputs.join(plan(), new Visit(), "on the page", literalValue);
-    expect(inputs.input("gone", "Ward", ["ward"])).toStrictEqual({ kind: "missing", id: "gone", name: "Ward" });
+    expect(inputs.input("gone", "Ward", ["ward"], notValidFor("Ward"))).toStrictEqual({ kind: "missing", id: "gone", name: "Ward" });
     expect(inputs.valueOf("gone")).toBeUndefined();
-    expect(inputs.input("own", "Stay", ["stay"])).toStrictEqual({ kind: "captured", input: { name: "Stay", path: ["stay"], entry: { id: "own", binding: field("Nights", ["nights"], convertedFrom(literal(5))) }, sent: textSentValue } });
+    expect(inputs.input("own", "Stay", ["stay"], notValidFor("Stay"))).toStrictEqual({
+      kind: "captured", input: { name: "Stay", path: ["stay"], entry: { id: "own", binding: field("Nights", ["nights"], convertedFrom(literal(5))) }, sent: textSentValue, binderMessage: notValidFor("Stay") },
+    });
     expect(inputs.valueOf("own")).toBe(5);
   });
 

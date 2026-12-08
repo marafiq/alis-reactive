@@ -127,7 +127,7 @@ public sealed class WhenARequestSendsInputs
         => $$$"""{"kind":"record","fields":[{"name":"container","value":{"kind":"call","path":["{{{method}}}"],"members":"required","target":{"kind":"obj","id":"$model"},"args":[{"kind":"lit","value":"{{{id}}}"},{"kind":"lit","value":"{{{Model}}}"}]}},{"name":"individual","value":{"kind":"list","items":[]}}]}""";
 
     private static string Captured(string id, string name, string path)
-        => $$$"""{"kind":"call","path":["input"],"members":"required","target":{"kind":"obj","id":"$model"},"args":[{"kind":"lit","value":"{{{id}}}"},{"kind":"lit","value":"{{{name}}}"},{"kind":"list","items":[{"kind":"lit","value":"{{{path}}}"}]}]}""";
+        => $$$"""{"kind":"call","path":["input"],"members":"required","target":{"kind":"obj","id":"$model"},"args":[{"kind":"lit","value":"{{{id}}}"},{"kind":"lit","value":"{{{name}}}"},{"kind":"list","items":[{"kind":"lit","value":"{{{path}}}"}]},{"kind":"lit","value":{"before":"The value \u0027","after":"\u0027 is not valid for {{{name}}}.","past":"\u0027 is not valid for {{{name}}}."}}]}""";
 
     private static string Read(string captured)
         => $$$"""{"kind":"op","op":"cond","args":[{"kind":"op","op":"or","args":[{"kind":"op","op":"eq","args":[{"kind":"ref","name":"{{{captured}}}"},{"kind":"lit","value":null}]},{"kind":"op","op":"neq","args":[{"kind":"ref","name":"{{{captured}}}"},{"kind":"lit","value":null}]}]},{"kind":"record","fields":[{"name":"kind","value":{"kind":"lit","value":"held"}},{"name":"value","value":{"kind":"ref","name":"{{{captured}}}"}}]},{"kind":"record","fields":[{"name":"kind","value":{"kind":"lit","value":"nothing"}}]}]}""";

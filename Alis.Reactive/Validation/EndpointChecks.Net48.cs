@@ -18,10 +18,13 @@ namespace Alis.Reactive.Validation;
 /// </summary>
 public static class EndpointChecks
 {
+    private static readonly char[] PastTheFirstName = ['.', '['];
+
     /// <summary>Checks the model the action bound by the validator named, and adds each value the binder refused under the name it was sent under.</summary>
     /// <remarks>
     /// The validator is the one the app registered. Return the result's <c>ToErrorResponse()</c> when it is not valid.
     /// The app supplies its registered validator through MVC's dependency resolver.
+    /// A value MVC 5's binder refuses for another of the action's arguments adds nothing to the result.
     /// </remarks>
     /// <param name="controller">The action's controller.</param>
     /// <param name="request">The model the action bound.</param>
@@ -36,6 +39,7 @@ public static class EndpointChecks
     /// <remarks>
     /// The validator is the one the app registered. Return the result's <c>ToErrorResponse()</c> when it is not valid.
     /// The app supplies its registered validator through MVC's dependency resolver.
+    /// A value MVC 5's binder refuses for another of the action's arguments adds nothing to the result.
     /// </remarks>
     /// <param name="controller">The action's controller.</param>
     /// <param name="request">The model the action bound.</param>
@@ -51,6 +55,7 @@ public static class EndpointChecks
     /// <remarks>
     /// The check runs the rules the validator declares inside that rule set and no other, and a rule set it runs no
     /// rule under is refused. Return the result's <c>ToErrorResponse()</c> when it is not valid.
+    /// A value MVC 5's binder refuses for another of the action's arguments adds nothing to the result.
     /// </remarks>
     /// <param name="controller">The action's controller.</param>
     /// <param name="request">The model the action bound.</param>
@@ -66,7 +71,7 @@ public static class EndpointChecks
         var validator = catalog.Resolve<TRequest, TValidator>(services);
         RuleSetChecks.RunsARuleUnder(validator, typeof(TValidator), ruleSet);
         using var check = ServerActivities.Check(ClassNames.AsCSharpWritesIt(typeof(TValidator)), ruleSet);
-        var result = validator.CheckBound(request, ruleSet, BindingFailures(controller));
+        var result = validator.CheckBound(request, ruleSet, BindingFailures<TRequest>(controller));
         ServerActivities.Checked(check, result.Errors.Count);
         return result;
     }
@@ -75,6 +80,7 @@ public static class EndpointChecks
     /// <remarks>
     /// The check runs the rules the validator declares inside that rule set and no other, and a rule set it runs no
     /// rule under is refused. Return the result's <c>ToErrorResponse()</c> when it is not valid.
+    /// A value MVC 5's binder refuses for another of the action's arguments adds nothing to the result.
     /// </remarks>
     /// <param name="controller">The action's controller.</param>
     /// <param name="request">The model the action bound.</param>
@@ -91,14 +97,24 @@ public static class EndpointChecks
         var validator = catalog.Resolve<TRequest, TValidator>(services);
         RuleSetChecks.RunsARuleUnder(validator, typeof(TValidator), ruleSet);
         using var check = ServerActivities.Check(ClassNames.AsCSharpWritesIt(typeof(TValidator)), ruleSet);
-        var result = await validator.CheckBoundAsync(request, ruleSet, BindingFailures(controller), cancellation).ConfigureAwait(false);
+        var result = await validator.CheckBoundAsync(request, ruleSet, BindingFailures<TRequest>(controller), cancellation).ConfigureAwait(false);
         ServerActivities.Checked(check, result.Errors.Count);
         return result;
     }
 
-    private static IReadOnlyList<ValidationFailure> BindingFailures(Controller controller)
-        => controller.ModelState.SelectMany(entry => entry.Value!.Errors.Select(error => new ValidationFailure(entry.Key,
+    private static IReadOnlyList<ValidationFailure> BindingFailures<TRequest>(Controller controller)
+    {
+        var members = new HashSet<string>(ModelMetadataProviders.Current.GetMetadataForType(null, typeof(TRequest)).Properties.Select(member => member.PropertyName),
+            StringComparer.OrdinalIgnoreCase);
+        return controller.ModelState.Where(entry => members.Contains(FirstName(entry.Key))).SelectMany(entry => entry.Value!.Errors.Select(error => new ValidationFailure(entry.Key,
             error.ErrorMessage.Length > 0 ? error.ErrorMessage : string.Format(CultureInfo.CurrentCulture,
                 "The value '{0}' is not valid for {1}.", entry.Value.Value?.AttemptedValue, entry.Key.Substring(entry.Key.LastIndexOf('.') + 1))))).ToArray();
+    }
+
+    private static string FirstName(string key)
+    {
+        var at = key.IndexOfAny(PastTheFirstName);
+        return at < 0 ? key : key.Substring(0, at);
+    }
 }
 #endif

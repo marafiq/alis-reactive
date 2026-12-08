@@ -4,7 +4,7 @@ import {
   assertNever, type BoundListEmptyField, type CheckedBody, type Culture, type FnExpression, type FormCheck, type FormPlace, type InputEntry, type PathStep, type PlanDocument,
   type Registration, type RegistrationStep, type RuleGroup, type SentInput,
 } from "../Schema/index";
-import { called, isADate, readsAWholeNumberPastItsBounds, Stop, value } from "../ValuesAndSources/index";
+import { called, isADate, isBlank, readsAWholeNumberPastItsBounds, Stop, value } from "../ValuesAndSources/index";
 
 type Apply = (fn: FnExpression, args: readonly unknown[]) => unknown;
 type TypedText = (input: SentInput) => string | null;
@@ -172,14 +172,12 @@ class Run {
   }
 
   #typed(input: SentInput): void {
-    const path = input.path;
-    const scalar = this.#registration.scalars.find(bound => matches(bound.path, path));
-    if (scalar === undefined) return;
     const text = this.#typedText(input);
     if (text === null) return;
-    const after = readsAWholeNumberPastItsBounds(text, scalar.shape, this.#culture) ? scalar.past : scalar.after;
-    this.#failures.push({ name: input.name, message: scalar.before + text + after });
-    this.#refused.push(path);
+    const message = input.binderMessage;
+    const after = readsAWholeNumberPastItsBounds(text, input.entry.binding.converted.shape, this.#culture) ? message.past : message.after;
+    this.#failures.push({ name: input.name, message: message.before + text + after });
+    this.#refused.push(input.path);
   }
 
   #group(group: RuleGroup, holder: Reached): void {
@@ -241,7 +239,11 @@ function checkedBody(registration: Registration, body: CheckedBody): unknown {
 function bound(registration: Registration, start: unknown, sent: unknown, at: readonly PathStep[], fill: Fill): unknown {
   if (Array.isArray(sent)) return boundList(registration, start, sent, at, fill);
   if (isHolder(sent)) return boundObject(registration, start, sent, at, fill);
-  return fill === "form" && sent === "" ? null : sent;
+  return fill === "form" && bindsAsEmptyText(registration, sent) ? null : sent;
+}
+
+function bindsAsEmptyText(registration: Registration, sent: unknown): boolean {
+  return sent === "" || (registration.whiteSpace === "empty" && isBlank(sent));
 }
 
 function boundObject(registration: Registration, start: unknown, sent: object, at: readonly PathStep[], fill: Fill): object {
@@ -261,7 +263,7 @@ function boundList(registration: Registration, start: unknown, sent: readonly un
   const items = sent.map((item, index) => {
     const path = [...at, kept.length + index];
     if (declared === undefined) return bound(registration, undefined, item, path, fill);
-    const sentAsAnEmptyField = fill === "form" && (item === null || item === "");
+    const sentAsAnEmptyField = fill === "form" && (item === null || bindsAsEmptyText(registration, item));
     return sentAsAnEmptyField ? emptyItem(declared.emptyField) : bound(registration, structuredClone(declared.item), item, path, fill);
   });
   return [...kept, ...items];

@@ -1,6 +1,6 @@
 import type { Owner } from "../OwnershipAndState/index";
 import {
-  assertNever, type CheckedBody as CheckedForm, type Container, type ContainerCapture, type Expression, type FieldPrefix, type InputBinding, type InputCapture, type InputEntry, type InputSent,
+  assertNever, type BinderMessage, type CheckedBody as CheckedForm, type Container, type ContainerCapture, type Expression, type FieldPrefix, type InputBinding, type InputCapture, type InputEntry, type InputSent,
   type ItemWhenNothing, type ModelPluginData, type PathStep, type PlanDocument, type SentInput, type SentInputs, type ValueRead, type WhenBlank,
 } from "../Schema/index";
 import { converted, heldOrNull, isBlank, Stop, value } from "../ValuesAndSources/index";
@@ -176,10 +176,10 @@ export class PageInputs {
     return { ...captured, body };
   }
 
-  input(inputId: string, name: string, path: readonly PathStep[]): InputCapture {
+  input(inputId: string, name: string, path: readonly PathStep[], binderMessage: BinderMessage): InputCapture {
     const input = this.#inputs.get(inputId);
     if (input === undefined) return { kind: "missing", id: inputId, name };
-    return { kind: "captured", input: { name, path, entry: { id: inputId, binding: input.binding }, sent: input.sent } };
+    return { kind: "captured", input: { name, path, entry: { id: inputId, binding: input.binding }, sent: input.sent, binderMessage } };
   }
 
   valueOf(inputId: string): unknown {
@@ -283,7 +283,7 @@ function modelsOf(plan: PlanDocument): ModelPluginData[] {
 function sentInput(id: string, input: Input, prefix: FieldPrefix): SentInput {
   const rest = input.binding.name.slice(prefix.name.length);
   const name = rest.startsWith(".") ? rest.slice(1) : rest;
-  return { name, path: input.binding.path.slice(prefix.path.length), entry: { id, binding: input.binding }, sent: input.sent };
+  return { name, path: input.binding.path.slice(prefix.path.length), entry: { id, binding: input.binding }, sent: input.sent, binderMessage: input.binding.binderMessage };
 }
 
 function opens(prefix: FieldPrefix, binding: InputBinding): boolean {

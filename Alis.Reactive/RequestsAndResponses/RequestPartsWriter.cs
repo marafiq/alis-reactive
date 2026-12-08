@@ -90,6 +90,7 @@ internal sealed partial class RequestPartsWriter
     internal int Input<TRequest, TMember>(int stage, Expression<Func<TRequest, TMember>> member, string inputId, Func<int, int> placed)
     {
         var sent = Member(member);
+        RefuseAMemberNoBinderWrites(sent);
         var name = sent.Name;
         if (_inputMembers.Contains(name))
             throw new InvalidOperationException($"Request member '{name}' overlaps a member already supplied; send each member once, and send either an object or its members.");
@@ -113,7 +114,7 @@ internal sealed partial class RequestPartsWriter
         if (_guards.Count > 0 && placedAsAField && !setBefore) _inputConditions[name] = _guards.Peek();
         _inputMembers.Add(name);
         var path = new ListExpression(BodySteps(sent).Select(step => (Expression)ContractRecord<SentInput>.Literal(step.Step)).ToArray());
-        var captured = ModelPlugin.Input(_writer.Content, inputId, name, path);
+        var captured = ModelPlugin.Input(_writer.Content, inputId, name, path, sent.BinderMessageOf(_writer.Content.Json));
         _individual.Add(_guards.Count == 0 ? captured : new OpExpression(Operator.Cond, [_guards.Peek(), captured, LeftOutInput]));
         return stageAfter;
     }
@@ -363,6 +364,7 @@ internal sealed partial class RequestPartsWriter
 
     private int Literal<TValue>(int stage, RequestMember member, TValue value, bool path)
     {
+        if (!path) RefuseAMemberNoBinderWrites(member);
         if (SentByAnInput(member, true)) return Skipped(stage);
         Open(stage);
         var (held, form) = RequestValues.LiteralHeld(value, _writer, member.Lambda.ToString());
@@ -374,6 +376,7 @@ internal sealed partial class RequestPartsWriter
 
     private int Source<TValue>(int stage, RequestMember member, ITypedSource<TValue> value, bool path)
     {
+        if (!path) RefuseAMemberNoBinderWrites(member);
         if (SentByAnInput(member, true)) return Skipped(stage);
         Open(stage);
         var sent = RequestValues.Source(value, _writer, member.Lambda.ToString(), path ? _captures.Add : Capture);
@@ -384,6 +387,7 @@ internal sealed partial class RequestPartsWriter
 
     private int BodyLiteral<TValue>(int stage, RequestMember member, TValue value)
     {
+        RefuseAMemberNoBinderWrites(member);
         if (SentByAnInput(member, _body != Body.Json)) return Skipped(stage);
         Open(stage);
         if (_body == Body.Json)
@@ -398,6 +402,7 @@ internal sealed partial class RequestPartsWriter
 
     private int BodySource<TValue>(int stage, RequestMember member, ITypedSource<TValue> value)
     {
+        RefuseAMemberNoBinderWrites(member);
         if (SentByAnInput(member, _body != Body.Json)) return Skipped(stage);
         Open(stage);
         if (_body == Body.Json)
@@ -414,6 +419,15 @@ internal sealed partial class RequestPartsWriter
     private bool FillsAPlaceholder(RequestMember member) => member.TopLevel && _url.Has(member.Name);
 
     private RequestMember Member<TRequest, TMember>(Expression<Func<TRequest, TMember>> member) => RequestMember.Of(member, _writer.Content.Json.App);
+
+    private void RefuseAMemberNoBinderWrites(RequestMember member)
+    {
+        if (member.WrittenByNoBinder(_writer.Content.Json.App))
+        {
+            throw new InvalidOperationException(
+                $"'{member.Lambda}' sends a member no binder writes: it has no setter and no constructor parameter, so the endpoint keeps its start whatever the request sends; give it a setter, or leave it out of the request.");
+        }
+    }
 
     private int Skipped(int stage)
     {

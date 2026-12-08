@@ -73,6 +73,13 @@ internal sealed class WrittenMember
         return declared is not { Get: not null };
     }
 
+    internal static bool WrittenByNoBinder(MemberExpression access, JsonSerializerOptions options)
+    {
+        if (DeclaringClass(access) is not { } declaring) return false;
+        var declared = options.GetTypeInfo(declaring).Properties.FirstOrDefault(property => Equals(property.AttributeProvider, access.Member));
+        return declared is { Get: not null, Set: null, AssociatedParameter: null } && options.GetTypeInfo(declared.PropertyType).Kind == JsonTypeInfoKind.None;
+    }
+
     [SuppressMessage("ApiDesign", "RS0030:Do not use banned APIs", Justification = "The owner's exception, 2026-11-16: a member the app's JSON options leave out is named as C# declares it, the name the browser holds its start under (D16.6, X18.6).")]
     internal static string AsCSharpDeclaresIt(MemberExpression access) => access.Member.Name;
 

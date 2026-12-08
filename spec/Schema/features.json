@@ -121,7 +121,7 @@
         },
         {
           "line": "proposed",
-          "text": "A form's registration, its bound scalars, objects and lists and its rule tree are nodes the form data holds, and a request container one the model data holds.",
+          "text": "A form's registration, its bound objects and lists, its white space and its rule tree are nodes the form data holds, and a request container one the model data holds.",
           "doors": [
             "N19.2"
           ]
