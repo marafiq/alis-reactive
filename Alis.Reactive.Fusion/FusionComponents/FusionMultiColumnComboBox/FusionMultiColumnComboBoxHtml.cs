@@ -57,7 +57,7 @@ public static partial class FusionMultiColumnComboBoxHtml
         => Rendered<TModel, TMember, TValue>(field, Box(field).DataSource(FusionData.AsWritten(field.Json(rows ?? throw new ArgumentNullException(nameof(rows))))), build);
 
     /// <summary>Names the members of a row the box shows as its text and holds as its value.</summary>
-    /// <remarks>Type the first lambda's row, as <c>(Room r) =&gt; r.Name</c>.</remarks>
+    /// <remarks>Type the first lambda's row, as <c>(Room r) =&gt; r.Name</c>. A list handed to the builder's DataSource reaches it named as the app's JSON names its members.</remarks>
     /// <param name="build">The box's builder.</param>
     /// <param name="text">The member shown as a row's text.</param>
     /// <param name="value">The member held as a row's value.</param>
@@ -66,7 +66,7 @@ public static partial class FusionMultiColumnComboBoxHtml
         => Named(build, names => new MultiColumnComboBoxFieldSettings { Text = names.Of(text), Value = names.Of(value) });
 
     /// <summary>Names the members of a row the box shows as its text, holds as its value and groups it by.</summary>
-    /// <remarks>Type the first lambda's row, as <c>(Room r) =&gt; r.Name</c>.</remarks>
+    /// <remarks>Type the first lambda's row, as <c>(Room r) =&gt; r.Name</c>. A list handed to the builder's DataSource reaches it named as the app's JSON names its members.</remarks>
     /// <param name="build">The box's builder.</param>
     /// <param name="text">The member shown as a row's text.</param>
     /// <param name="value">The member held as a row's value.</param>
@@ -89,8 +89,15 @@ public static partial class FusionMultiColumnComboBoxHtml
     {
         (build ?? throw new ArgumentNullException(nameof(build)))(box);
         var names = new FieldNames<TModel, TMember>(field);
-        if (NamedFields.TryGetValue(box, out var fields)) box.Fields(fields(names));
-        if (box.model.Columns is List<Column> columns) NameEach(columns, names);
+        var named = false;
+        if (NamedFields.TryGetValue(box, out var fields))
+        {
+            box.Fields(fields(names));
+            named = true;
+        }
+
+        if (box.model.Columns is List<Column> columns && NameEach(columns, names)) named = true;
+        if (named && box.model.DataSource is { } rows) box.model.DataSource = FusionData.AsWrittenIfAList(rows, field.Json);
         return RenderedBox<TModel, TMember, TValue>(field, box);
     }
 
@@ -101,12 +108,17 @@ public static partial class FusionMultiColumnComboBoxHtml
         return text;
     }
 
-    private static void NameEach(List<Column> columns, ItemNames names)
+    private static bool NameEach(List<Column> columns, ItemNames names)
     {
+        var named = false;
         foreach (var column in columns)
         {
-            if (column.Field is { } named && DeferredColumns.TryGetValue(named, out var name)) column.Field = name(names);
+            if (column.Field is not { } deferred || !DeferredColumns.TryGetValue(deferred, out var name)) continue;
+            column.Field = name(names);
+            named = true;
         }
+
+        return named;
     }
 
     private static MultiColumnComboBoxBuilder Named(MultiColumnComboBoxBuilder build, Func<ItemNames, MultiColumnComboBoxFieldSettings> fields)

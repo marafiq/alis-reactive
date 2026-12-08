@@ -210,6 +210,11 @@
           "id": "M2.X44002",
           "rung": "behavior",
           "defect": "A number's text under the view's culture is shown, read and sent with ASCII signs alone, since the plan's Culture carries no sign (Alis.Reactive/Schema/Culture.cs, Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:112-122, :191-223 and :294-305, Alis.Reactive.Assets/runtime/RequestsAndResponses/wire.ts:77 at 3a6c8f52e), so under sv-SE, whose negative sign is U+2212, -7 shows -7 where .NET writes \u22127, an input's \u22127 reads nothing where both binders read -7, and form data sends -7. The rewrite's Culture carries negative, positive and hyphen, whether the host's parse takes a hyphen-minus as the negative sign too, and the runtime shows, reads and sends a number's sign and its exponent's as the culture's (D3.11, D3.7)."
+        },
+        {
+          "id": "M2.X50004",
+          "rung": "behavior",
+          "defect": "A promise is recognised by the text Object.prototype.toString gives it (Alis.Reactive.Assets/runtime/ValuesAndSources/read.ts:26 at 3a6c8f52e), so a genuine promise of a subclass whose Symbol.toStringTag is Task passes as a value where the declaration reads one: the pipeline goes on with the promise as its value, and its rejection is never observed. The rewrite recognises a promise by the state the platform keeps in it, of any class and from any window, stops the pipeline as D4.3 states and observes its rejection."
         }
       ],
       "promises": [
@@ -468,6 +473,14 @@
           "outcome": "The beds text reads \u22127, with sv-SE's negative sign U+2212, as .NET writes -7 under sv-SE (D3.11).",
           "opposite": "Opened at ?beds=-7&culture=en-US, the beds text reads -7.",
           "defect": "The plan carries no sign, so the beds text reads -7 with a hyphen-minus under sv-SE."
+        },
+        {
+          "for": "M2.X50004",
+          "page": "The bench page renders the ConformanceComponent at the id conformance in the version the harness seeds, with a count of 3; Show writes the component's Total() into shown and then after into done. In the tasked version Total returns a promise of the component's own Task class, a subclass of Promise whose Symbol.toStringTag is Task.",
+          "gesture": "Seed the tasked version and click Show.",
+          "outcome": "The console's one error is The method 'total' returned a promise where its declaration reads a value; a method that returns one is declared with MethodAsync., and neither shown nor done is written.",
+          "opposite": "In the current version, whose Total returns the count, Show writes 3 into shown and after into done.",
+          "defect": "The Task passes as a value: shown reads [object Task], done reads after, and the console holds no error."
         }
       ],
       "verdicts": [

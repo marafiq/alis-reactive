@@ -15,7 +15,7 @@ public static partial class FusionBulletChartHtml
     private static readonly ConditionalWeakTable<BulletChartBuilder, Action<BulletChartBuilder, ItemPaths>> NamedFields = new();
 
     /// <summary>Names the members of an item the chart draws as its value and its target.</summary>
-    /// <remarks>Type the first lambda's item, as <c>(Shift s) =&gt; s.Hours</c>. Each lambda names one member of the item, since the chart reads each field by its one name; a path past it is refused where the view renders.</remarks>
+    /// <remarks>Type the first lambda's item, as <c>(Shift s) =&gt; s.Hours</c>. Each lambda names one member of the item, since the chart reads each field by its one name; a path past it is refused where the view renders. A list handed to the builder's DataSource reaches it named as the app's JSON names its members.</remarks>
     /// <param name="build">The chart's builder.</param>
     /// <param name="value">The member drawn as an item's value.</param>
     /// <param name="target">The member drawn as an item's target.</param>
@@ -24,7 +24,7 @@ public static partial class FusionBulletChartHtml
         => Named(build, (chart, paths) => chart.ValueField(paths.Of(value)).TargetField(paths.Of(target)));
 
     /// <summary>Names the members of an item the chart draws as its value and its target, and the category it shows it under.</summary>
-    /// <remarks>Type the first lambda's item, as <c>(Shift s) =&gt; s.Hours</c>. Each lambda names one member of the item, since the chart reads each field by its one name; a path past it is refused where the view renders.</remarks>
+    /// <remarks>Type the first lambda's item, as <c>(Shift s) =&gt; s.Hours</c>. Each lambda names one member of the item, since the chart reads each field by its one name; a path past it is refused where the view renders. A list handed to the builder's DataSource reaches it named as the app's JSON names its members.</remarks>
     /// <param name="build">The chart's builder.</param>
     /// <param name="value">The member drawn as an item's value.</param>
     /// <param name="target">The member drawn as an item's target.</param>
@@ -36,7 +36,12 @@ public static partial class FusionBulletChartHtml
     private static BulletChartBuilder Built<TModel>(ReactivePlan<TModel> plan, BulletChartBuilder chart, Action<BulletChartBuilder> build)
     {
         (build ?? throw new ArgumentNullException(nameof(build)))(chart);
-        if (NamedFields.TryGetValue(chart, out var fields)) fields(chart, new PlanPaths<TModel>(plan));
+        if (NamedFields.TryGetValue(chart, out var fields))
+        {
+            fields(chart, new PlanPaths<TModel>(plan));
+            if (chart.model.DataSource is { } items) chart.model.DataSource = FusionData.AsWrittenIfAList(items, plan.Json);
+        }
+
         return chart;
     }
 

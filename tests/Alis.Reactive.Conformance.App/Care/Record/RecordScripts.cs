@@ -16,6 +16,8 @@ public static class RecordScripts
     public const string CardRadioWithAStuckSubscribe = Root + "card-radio-with-a-stuck-subscribe.js";
     public const string CardRadioThatJams = Root + "card-radio-that-jams.js";
 
+    public const string CardRadioThatTunesLate = Root + "card-radio-that-tunes-late.js";
+
     public const string CardTally = Root + "card-tally.js";
 
     public const string HallBell = Root + "hall-bell.js";

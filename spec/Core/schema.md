@@ -276,7 +276,7 @@ A listen release says when release removes the listener the step added (D12.8):
 
 | Kind | Carries | Holds | Meaning |
 |------|---------|-------|---------|
-| `lit` | `value`: a JSON scalar or null | | itself |
+| `lit` | `value`: the JSON the view writes: a scalar, null, a list or an object | | itself |
 | `obj` | `id`: an object id of `objects` | | the located object (Q5) |
 | `ref` | `name` | | the binding of that name in scope (D8.8) |
 | `get` | `path`; `members`: `required`, `optional`, `requiredIfHeld` or `optionalMember` | `target`: an expression | the one read (Q2): a required step the holder lacks stops the pipeline, an optional one reads nothing (D4.1), and a `requiredIfHeld` one reads nothing on a holder that reads nothing and stops on a holder that lacks it: an array's `length` and methods (D6.3, D6.4), the field `Find(predicate, field)` reads from the item a find returns, which is nothing when no item matched (D6.9), and the members of a live object declared optional or nullable (D5.3); an `optionalMember` one reads nothing on a holder that lacks it and stops on a holder that reads nothing: a member its declaration marks optional (D5.3) |

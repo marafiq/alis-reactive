@@ -14,7 +14,7 @@ namespace Alis.Reactive.Fusion.FusionComponents;
 public static partial class FusionGridHtml
 {
     /// <summary>Renders a grid under the id the view gives it, with what the view sets on EJ2's builder.</summary>
-    /// <remarks>Write both type arguments, the view's model and the row class.</remarks>
+    /// <remarks>Write both type arguments, the view's model and the row class. Where a column's field is named by <see cref="FusionGridColumns{TRow}.Field{TValue}"/>, a list of rows handed to the builder's <c>DataSource</c> reaches the grid named as the app's JSON names them.</remarks>
     /// <param name="html">The view's HTML helper.</param>
     /// <param name="plan">The view's plan.</param>
     /// <param name="elementId">The id the view gives the grid's element.</param>

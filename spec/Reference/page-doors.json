@@ -504,6 +504,22 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M12.F1 M12.X50001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/RadioDesk.cshtml",
+      "/Care/Record/RadioDeskCard.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M12.F1 M12.X50003 0": {
+    "modules": [],
+    "views": [
+      "/Bench/Plugins/FreedBeds.cshtml",
+      "/Bench/Plugins/ShiftLogDesk.cshtml",
+      "/Bench/Plugins/_ScriptedLayout.cshtml"
+    ]
+  },
   "M12.F1 X12.10 0": {
     "modules": [],
     "views": [
@@ -1235,6 +1251,13 @@
     "modules": [],
     "views": [
       "/Care/Record/VisitPlanner.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F1 M2.X50004 0": {
+    "modules": [],
+    "views": [
+      "/Bench/Absences/AbsencePromise.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -2332,6 +2355,20 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F2 M21.X52003 0": {
+    "modules": [],
+    "views": [
+      "/Care/AdmissionClinical/WardPlacementByTheBuilder.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F2 M21.X52004 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/RoomBedsByTheBuilder.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F20 M21.X1800 0": {
     "modules": [],
     "views": [
@@ -3116,6 +3153,13 @@
     "modules": [],
     "views": [
       "/Care/BedBoard/GridDirectory.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X52005 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/RoomBedsOfAWing.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },
@@ -4679,6 +4723,14 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M24.F5 M24.X52002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/NightCover.cshtml",
+      "/Care/Admission/QuickCover.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M24.F5 M24.X8 0": {
     "modules": [],
     "views": [
@@ -4718,6 +4770,13 @@
     "modules": [],
     "views": [
       "/Care/Admission/WingMove.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M24.F7 M24.X52001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/CarePlanLevel.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -5046,6 +5105,13 @@
     "modules": [],
     "views": [
       "/Care/Round/BedsideStatusAgainstTheChart.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M3.F1 M3.X50005 0": {
+    "modules": [],
+    "views": [
+      "/Bench/Absences/DayCheck.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },

@@ -149,6 +149,7 @@ internal sealed class NullableShape : Shape
         Inner = inner;
     }
 
+    [NotOfKind(typeof(NullableShape))]
     public Shape Inner { get; }
 }
 
@@ -197,6 +198,7 @@ internal sealed class LiveEnumValue
         Number = number;
     }
 
+    [ScalarJson]
     public JsonElement Held { get; }
 
     public JsonElement Live { get; }

@@ -1,0 +1,16 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RenderingAndDelivery
+@model CarePlanLevel
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Care plan";
+    var plan = Html.ReactivePlan<CarePlanLevel>();
+}
+<h1>Care plan</h1>
+<fieldset>
+    <legend>Care plan level</legend>
+    @(Html.InputField(plan, m => m.Level, options => options.Label("Care level"))
+        .NativeRadioGroup(group => group.Items(Html.GetEnumSelectList<PlanLevel>().Select(level => new RadioButtonItem(level.Value, level.Text)))))
+</fieldset>
+@Html.RenderPlan(plan)

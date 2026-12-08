@@ -476,7 +476,16 @@
           "$ref": "#/$defs/Expression"
         },
         "shape": {
-          "$ref": "#/$defs/Shape"
+          "allOf": [
+            {
+              "$ref": "#/$defs/Shape"
+            },
+            {
+              "not": {
+                "$ref": "#/$defs/AnyShape"
+              }
+            }
+          ]
         }
       },
       "required": [
@@ -687,7 +696,16 @@
           "const": "nullable"
         },
         "inner": {
-          "$ref": "#/$defs/Shape"
+          "allOf": [
+            {
+              "$ref": "#/$defs/Shape"
+            },
+            {
+              "not": {
+                "$ref": "#/$defs/NullableShape"
+              }
+            }
+          ]
         }
       },
       "required": [
@@ -763,7 +781,13 @@
     "LiveEnumValue": {
       "type": "object",
       "properties": {
-        "held": {},
+        "held": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
         "live": {},
         "number": {
           "type": "integer"
@@ -1280,7 +1304,8 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/Live"
-          }
+          },
+          "maxItems": 1
         }
       },
       "required": [
@@ -1922,7 +1947,9 @@
       "type": "object",
       "properties": {
         "status": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 599
         },
         "kind": {
           "$ref": "#/$defs/ErrorBody"

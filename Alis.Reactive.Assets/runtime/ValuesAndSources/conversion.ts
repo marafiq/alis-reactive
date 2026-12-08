@@ -1,6 +1,6 @@
 import { assertNever, type Culture, type DateMeaning, type EnumShape, type FieldConversion, type FieldNothing, type NumberOf, type NumberOverflow, type NumberShape, type Shape, type StringShape, type TimeZone } from "../Schema/index";
 import { flagRows } from "./flags";
-import { nothing, value, type Read } from "./read";
+import { isADate, nothing, value, type Read } from "./read";
 
 interface WallTime {
   readonly year: number;
@@ -94,7 +94,7 @@ function textOf(held: unknown, shape: StringShape, culture: Culture, timeZone: T
   if (typeof held === "number") return Number.isFinite(held) ? numberText(held, shape.negativeZero, culture) : undefined;
   if (typeof held === "boolean") return held ? "true" : "false";
   if (isList(held)) return listText(held, shape, culture, timeZone);
-  if (!(held instanceof Date) || !isMoment(held)) return undefined;
+  if (!isADate(held) || !isMoment(held)) return undefined;
   switch (shape.date) {
     case "none":
       return undefined;
@@ -136,7 +136,7 @@ function separated(digits: string, culture: Culture): string {
 function asNumber(held: unknown, shape: NumberShape, culture: Culture): Read {
   if (typeof held === "number") return Number.isFinite(held) ? value(held) : nothing;
   if (typeof held === "boolean") return value(held ? 1 : 0);
-  if (held instanceof Date) return isMoment(held) ? value(held.getTime()) : nothing;
+  if (isADate(held)) return isMoment(held) ? value(held.getTime()) : nothing;
   if (typeof held !== "string" || isBlank(held)) return nothing;
   return numberOf(held, styleOf(shape, culture), shape);
 }
@@ -366,13 +366,13 @@ function isDotNetWhiteSpace(code: number): boolean {
 }
 
 function asDate(held: unknown): Read {
-  if (held instanceof Date) return isMoment(held) ? value(held) : nothing;
+  if (isADate(held)) return isMoment(held) ? value(held) : nothing;
   const text = typeof held === "string" ? dateText(held) : undefined;
   return text === undefined ? nothing : value(localDate(text.wall));
 }
 
 function asInstant(held: unknown, from: DateMeaning, timeZone: TimeZone): Read {
-  if (held instanceof Date) return isMoment(held) ? instantOfDate(held, from, timeZone) : nothing;
+  if (isADate(held)) return isMoment(held) ? instantOfDate(held, from, timeZone) : nothing;
   const text = typeof held === "string" ? dateText(held) : undefined;
   if (text === undefined) return nothing;
   const moment = momentOf(text, timeZone);

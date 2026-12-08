@@ -11,7 +11,21 @@ const value = (read: unknown): Read => ({ kind: "value", value: read });
 const held = (read: unknown): Term => () => value(read);
 const readsNothing: Term = () => nothing;
 
+function ofAnotherRealm(source: string): unknown {
+  const host = Reflect.get(globalThis, "process") as { getBuiltinModule(name: "vm"): { runInNewContext(source: string): unknown } };
+  return host.getBuiltinModule("vm").runInNewContext(source);
+}
+
 describe("when a DateTime a live object holds is compared, it reads as its key, its wall fields to the tick", () => {
+  test("a Date of another window reads its local fields as this window's does", () => {
+    expect(operated("dateKey", [held(ofAnotherRealm("new Date(2026, 10, 9, 8, 30, 15, 120)"))])).toStrictEqual(value("2026-11-09T08:30:15.1200000"));
+    expect(operated("instantKey", [held(ofAnotherRealm("new Date(Date.UTC(2026, 10, 9, 18, 0))"))])).toStrictEqual(value("2026-11-09T18:00:00.0000000"));
+  });
+
+  test("an object that holds no Date's time is outside the forms though its Symbol.toStringTag names Date", () => {
+    expect(() => operated("dateKey", [held({ [Symbol.toStringTag]: "Date" })])).toThrow("The value an object is outside the forms the DateTime is compared in.");
+  });
+
   test("a Date reads its local fields to the millisecond", () => {
     expect(operated("dateKey", [held(new Date(2026, 10, 9, 8, 30, 15, 120))])).toStrictEqual(value("2026-11-09T08:30:15.1200000"));
   });

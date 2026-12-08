@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { converted, nothing, readsAWholeNumberPastItsBounds, value, type Read } from "./index";
 
 type Shape = Parameters<typeof converted>[1];
+type Inner = Extract<Shape, { kind: "nullable" }>["inner"];
 type Culture = Parameters<typeof converted>[2];
 type TimeZone = Parameters<typeof converted>[3];
 
@@ -30,22 +31,22 @@ const newYork: TimeZone = { kind: "zone", id: "America/New_York" };
 const kolkata: TimeZone = { kind: "zone", id: "Asia/Kolkata" };
 const sydney: TimeZone = { kind: "zone", id: "Australia/Sydney" };
 
-const text: Shape = { kind: "string", date: "none", negativeZero: "0" };
+const text: Inner = { kind: "string", date: "none", negativeZero: "0" };
 const wallText: Shape = { kind: "string", date: "date", negativeZero: "0" };
 const instantText: Shape = { kind: "string", date: "instant", negativeZero: "0" };
 const floatingText: Shape = { kind: "string", date: "none", negativeZero: "-0" };
-const fraction: Shape = { kind: "number", of: "fraction", text: "view", overflow: "nothing", least: "-1.7976931348623157E308", most: "1.7976931348623157E308" };
+const fraction: Inner = { kind: "number", of: "fraction", text: "view", overflow: "nothing", least: "-1.7976931348623157E308", most: "1.7976931348623157E308" };
 const integer: Shape = { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-2147483648", most: "2147483647" };
 const invariantNumber: Shape = { kind: "number", of: "fraction", text: "invariant", overflow: "nothing", least: "-1.7976931348623157E308", most: "1.7976931348623157E308" };
 const truth: Shape = { kind: "boolean" };
-const date: Shape = { kind: "date" };
+const date: Inner = { kind: "date" };
 const instant: Shape = { kind: "instant", from: "instant" };
 const wallInstant: Shape = { kind: "instant", from: "date" };
 const file: Shape = { kind: "file" };
 const any: Shape = { kind: "any" };
-const nullable = (inner: Shape): Shape => ({ kind: "nullable", inner });
+const nullable = (inner: Inner): Shape => ({ kind: "nullable", inner });
 const list = (item: Shape): Shape => ({ kind: "array", item });
-const stage: Shape = {
+const stage: Inner = {
   kind: "enum",
   flags: false,
   values: [
@@ -337,7 +338,7 @@ describe("as(expr, number)", () => {
   });
 
   test("a long's text reads within the whole numbers a JavaScript number holds exactly, and past them reads nothing (D3.11)", () => {
-    const long: Shape = { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-9007199254740991", most: "9007199254740991" };
+    const long: Inner = { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-9007199254740991", most: "9007199254740991" };
     expect(as("9007199254740991", long)).toStrictEqual({ kind: "value", value: 9007199254740991 });
     expect(as("-9007199254740991", long)).toStrictEqual({ kind: "value", value: -9007199254740991 });
     expect(as("9007199254740992", long)).toStrictEqual(none);
@@ -346,7 +347,7 @@ describe("as(expr, number)", () => {
   });
 
   test("a text reads a whole number past its shape's bounds only for an integer's shape, a nullable one's included, and not for a fraction or text that is no whole number (D3.11)", () => {
-    const long: Shape = { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-9007199254740991", most: "9007199254740991" };
+    const long: Inner = { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-9007199254740991", most: "9007199254740991" };
     expect(readsAWholeNumberPastItsBounds("9007199254740993", long, americanOnNet10)).toBe(true);
     expect(readsAWholeNumberPastItsBounds(" -9007199254740992 ", nullable(long), americanOnNet10)).toBe(true);
     expect(readsAWholeNumberPastItsBounds("9007199254740991", long, americanOnNet10)).toBe(false);

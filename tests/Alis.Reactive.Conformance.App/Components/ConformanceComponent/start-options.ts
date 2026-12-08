@@ -1,5 +1,5 @@
 export interface ConformanceStart {
-    version: 0 | 1 | 2;
+    version: 0 | 1 | 2 | 3 | 4;
     text: string | null;
     value: string | null;
     options: string[];

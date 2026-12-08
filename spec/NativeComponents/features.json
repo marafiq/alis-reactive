@@ -1131,7 +1131,7 @@
         },
         {
           "line": "proposed",
-          "text": "field.NativeDropDown() and field.NativeDropDown(build => ..) render MVC's DropDownListFor under the field's id and binding name, its options from Items(IEnumerable<SelectListItem>), MVC's own option type on each host, Placeholder(optionLabel) the empty first option, Enabled(bool) and CssClass, the option the member holds selected.",
+          "text": "field.NativeDropDown() and field.NativeDropDown(build => ..) render the select MVC's DropDownListFor renders under the field's id and binding name, its options from Items(IEnumerable<SelectListItem>), MVC's own option type on each host, Placeholder(optionLabel) the empty first option, Enabled(bool) and CssClass, the option the member holds selected: each option MVC selects, by the value's text in any case and an enum's number, and, unless the model state holds a value a post sent, the option whose value is the text the plan's live form writes for the member's value (D9.13, D17.13), so a box left as it started sends the value the model holds whichever of those forms its options name (M24.X52002).",
           "doors": [
             "M24.N5",
             "M7.N2"
@@ -1218,6 +1218,11 @@
           "id": "M24.X8",
           "rung": "behavior",
           "defect": "Both lines render the select by MVC's DropDownListFor (Alis.Reactive.Native/Components/NativeDropDown/NativeDropDownBuilder.cs:124 at 623dd4a27; Alis.Reactive.Native/Components/NativeDropDown/NativeDropDownBuilder.cs:116 at 65fdf118d), the option the member holds selected. A helper that selects nothing shows the first option over a member that holds another, against D17.13."
+        },
+        {
+          "id": "M24.X52002",
+          "rung": "behavior",
+          "defect": "The render helper leaves the selected option to MVC's DropDownListFor (Alis.Reactive.Native/NativeComponents/NativeDropDown/NativeDropDownHtml.Net10.cs:23-25 at 3a6c8f52e), which selects by the value's C# name in any case and by its number, so over a NightCover holding TwoCarers, an enum whose own converter writes it two-carers, a box whose options are the converter's names starts at its first option, one-carer, though its input reads two-carers as NightCover.TwoCarers, and a save of the box as it started stores OneCarer (D9.13, D17.13). The option whose value is the text the plan's live form writes for the member's value is selected too."
         }
       ],
       "promises": [
@@ -1228,6 +1233,14 @@
           "outcome": "The wing box shows East.",
           "opposite": "A model whose Wing is West shows West.",
           "defect": "The select is rendered with no option selected, so it shows North, the first, though the model holds East."
+        },
+        {
+          "for": "M24.X52002",
+          "page": "The quick cover page, whose Cover NativeDropDown, over the model's Cover, a NightCover holding TwoCarers, an enum whose own converter writes its values one-carer and two-carers, offers One carer, Two carers and Agency cover by the values one-carer, two-carers and agency.",
+          "gesture": "Open the page.",
+          "outcome": "The Cover box holds two-carers, shown as Two carers.",
+          "opposite": "The night cover page, whose model's Cover holds OneCarer, opens with the same box holding one-carer.",
+          "defect": "The box opens at One carer, the first option, since MVC's DropDownListFor selects by TwoCarers, the value's C# name, in any case and by its number 1, and no option's value is either."
         }
       ],
       "verdicts": [
@@ -1754,7 +1767,7 @@
         },
         {
           "line": "proposed",
-          "text": "field.NativeRadioGroup() and field.NativeRadioGroup(build => ..) render the group's input under the field's id and a radio per option by MVC's RadioButtonFor under the binding name, from Items(IEnumerable<RadioButtonItem>) or Option(value), Option(value, text) and Option(value, text, description), the radio of the member's value checked; CssClass and OptionCssClass style the group and each option.",
+          "text": "field.NativeRadioGroup() and field.NativeRadioGroup(build => ..) render the group's input under the field's id and a radio per option by MVC's RadioButton under the binding name, from Items(IEnumerable<RadioButtonItem>) or Option(value), Option(value, text) and Option(value, text, description), the radio of the member's value checked: a radio whose option is, in any case, the value's text, as MVC's RadioButtonFor checks one, the number of an enum's value, or the text the plan's live form writes for the member's value (D9.13, D17.13), and where the model state holds a value a post sent, the radio of that value, as MVC checks it, so a group left as it started sends the value the model holds whichever of those forms its options name (M24.X52001); CssClass and OptionCssClass style the group and each option.",
           "doors": [
             "M24.N7",
             "M7.N2"
@@ -1879,6 +1892,11 @@
           "id": "M24.X12",
           "rung": "behavior",
           "defect": "A radio group's Focus focuses the checked radio, else the first (M24.D4). The group's input is hidden, so the DOM's own focus focuses nothing; a group that focuses the first radio always, or the checked one alone, puts the person on a radio they did not choose, or leaves them on the button when none is chosen."
+        },
+        {
+          "id": "M24.X52001",
+          "rung": "behavior",
+          "defect": "The render helper leaves the checked radio to MVC's RadioButtonFor (Alis.Reactive.Native/NativeComponents/NativeRadioGroup/NativeRadioGroupHtml.Net10.cs:25 at 3a6c8f52e), which checks a radio only where its option is the member's text in any case, so over a PlanLevel holding Assisted a group whose options are Html.GetEnumSelectList's, the levels' numbers, starts with no radio checked, though its input reads the option 2 as PlanLevel.Assisted, and a save of the group as it started sends no level (D9.13, D17.13). A radio is checked where its option is the number of the value the member holds, or the text the plan's live form writes for it."
         }
       ],
       "promises": [
@@ -1905,6 +1923,14 @@
           "outcome": "The Lily radio holds the focus.",
           "opposite": "Opened for a model whose Wing is null, so no radio is chosen, the same click puts the focus on the Rose radio, the first.",
           "defect": "Focus is left to the DOM's own, which focuses no radio, or always focuses Rose, the first radio, or focuses the chosen radio alone, so with none chosen the focus stays on the button."
+        },
+        {
+          "for": "M24.X52001",
+          "page": "A care level page with a NativeRadioGroup over the model's Level, a PlanLevel holding Assisted, whose options are Html.GetEnumSelectList<PlanLevel>()'s, the levels' numbers 1 to 4 shown as Independent, Assisted, Memory and Skilled.",
+          "gesture": "Open the page.",
+          "outcome": "The Assisted radio is checked.",
+          "opposite": "The Independent radio is not checked.",
+          "defect": "No radio is checked, since MVC's RadioButtonFor checks a radio only where its option is Assisted, the member's text, in any case, and the option of Assisted is 2."
         }
       ],
       "verdicts": [

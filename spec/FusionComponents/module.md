@@ -326,7 +326,8 @@ Each name is gate 2's; each door is the capability it carries.
   nested in `FusionGrid` under EJ2's names, and `FusionGrid.coverage.tsv` names each member left without a door and why;
   `FusionGridSortDirection` and `FusionGridFilterOperator` with System.Text.Json's string enum converter; the render
   helper `Html.FusionGrid(plan, id, build => ..)` and `Html.FusionGrid(plan, id, rows, build => ..)`, which hands EJ2
-  the rows by M21.D1; `FusionGridColumns.Of<TRow>().Field(..)`; `FusionGridEditTemplates` and its dialog form; and
+  the rows by M21.D1; `FusionGridColumns.Of<TRow>().Field(..)`, named in a column's field and in the group, search
+  and aggregate settings (M21.X52005); `FusionGridEditTemplates` and its dialog form; and
   the planned projection of a validator into column rules (N16.2, the five open validator cases). It replaces main's
   twenty-two files (`Alis.Reactive.Fusion/Components/FusionGrid/` at 623dd4a27), whose doors carry their verdicts in
   `spec/FusionComponents/features.json`. Each JavaScript name is EJ2 33.1.47's public member
@@ -741,6 +742,13 @@ features they give.
   object that is no list was written as a JSON object. The rewrite's helpers refuse, where the view renders and before
   it is written, a data source that is no enumerable, or is a string or a dictionary, naming the helper and the list
   it takes.
+- A list handed to a vendor builder's DataSource is named as the helper's own door names it (M21.X52003, M21.X52004,
+  M21.D1). field.FusionDropDownList and the six other helpers whose `Fields` name an item's members, and Html.FusionGrid,
+  whose `FusionGridColumns.Of<TRow>().Field(..)` names a column's field, name them by the app's JSON names
+  (`Alis.Reactive.Fusion/FusionComponents/FusionDropDownList/FusionDropDownListHtml.cs:103` at 3a6c8f52e) and left a
+  list the build callback handed EJ2's `DataSource` to EJ2's Newtonsoft writing (`:78-83` at 3a6c8f52e), so the items
+  showed no text. Where the door names the items, the rewrite writes that list as the plan writes it; a data source
+  that is no list stays the vendor's.
 - A declaration types what the vendor holds (M21.X1). The redesign declares `Value` as `Property<string[]>`
   (`Alis.Reactive.Fusion/Components/FusionMultiSelect/FusionMultiSelect.cs:19` at 65fdf118d) where EJ2's `value` holds a
   list of one of four kinds or null by default (`@syncfusion/ej2-dropdowns/src/multi-select/multi-select.d.ts:416`), so

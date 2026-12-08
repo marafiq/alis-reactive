@@ -31,5 +31,11 @@ internal abstract class RowNames
 
 internal sealed class PlanRowNames<TModel>(ReactivePlan<TModel> plan) : RowNames
 {
-    internal override IReadOnlyList<string> Of<TRow, TMember>(Expression<Func<TRow, TMember>> member) => plan.JsonPath(member);
+    internal bool NamedAny { get; private set; }
+
+    internal override IReadOnlyList<string> Of<TRow, TMember>(Expression<Func<TRow, TMember>> member)
+    {
+        NamedAny = true;
+        return plan.JsonPath(member);
+    }
 }

@@ -16,6 +16,9 @@ public sealed class AbsenceCellsController : Controller
     [HttpGet(BenchPages.AbsencePromise)]
     public IActionResult AbsencePromise() => View("/Bench/Absences/AbsencePromise.cshtml", TheWorldsBoard());
 
+    [HttpGet(BenchPages.DayCheck)]
+    public IActionResult DayCheck() => View("/Bench/Absences/DayCheck.cshtml", TheWorldsBoard());
+
     private AbsenceBoard TheWorldsBoard()
     {
         var world = HttpContext.RequestServices.GetRequiredService<CurrentWorld>().Data;
@@ -43,4 +46,8 @@ public sealed record AbsenceBoard(string Text, string Value)
 public static class AbsenceCells
 {
     public static readonly AppEvent Show = AppEvent.Declare();
+
+    public static readonly AppEvent CheckTheDay = AppEvent.Declare();
+
+    public static readonly AppEvent CheckTheNextDay = AppEvent.Declare();
 }

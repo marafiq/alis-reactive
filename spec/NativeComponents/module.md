@@ -58,8 +58,10 @@ Each name is gate 2's; each door is the capability it carries.
   the three `Option` overloads, `CssClass` and `OptionCssClass`; `CheckListItem` is the check list's own option, and
   main's `Items(IEnumerable<RadioButtonItem>)`, which takes the radio group's type, is renamed to it.
 - `M24.N5` kept: `NativeDropDown`, mirroring `HTMLSelectElement`: `Value` as `Property<string>`, `Focus()` and
-  `Change` as `Event<Changed>`, `Changed` nested in it and mirroring lib.dom's `Event`, an input. The render helpers render MVC's `DropDownListFor` with `Items(IEnumerable<SelectListItem>)`
-  of each host's MVC, `Placeholder`, `Enabled` and `CssClass`.
+  `Change` as `Event<Changed>`, `Changed` nested in it and mirroring lib.dom's `Event`, an input. The render helpers render the select MVC's `DropDownListFor` renders with `Items(IEnumerable<SelectListItem>)`
+  of each host's MVC, `Placeholder`, `Enabled` and `CssClass`, each option MVC selects selected, and, unless the model state
+  holds a value a post sent, the option whose value is the text the plan's live form writes for the member's value
+  (D17.13, M24.X52002).
 - `M24.N6` kept: `NativeHiddenField`, mirroring `HTMLInputElement`: `Value` as `Property<string>` and
   `Change` as `Event<Changed>`, `Changed` nested in it and mirroring lib.dom's `Event`, which its code raises on a write that changes the value (M24.D3), an input. The render helper
   `Html.NativeHiddenField(plan, m => m.Member)` renders MVC's `HiddenFor` through the field and returns the rendered
@@ -71,7 +73,9 @@ Each name is gate 2's; each door is the capability it carries.
 - `M24.N7` kept: `NativeRadioGroup`, mirroring `HTMLInputElement`, the group's input under the field's id: `Value` as
   `Property<string>`, `Focus()` and `Change` as `Event<Changed>`, `Changed` nested in it and mirroring lib.dom's `Event`, which its code raises when a person picks a radio
   (M24.D4),
-  an input. The render helpers render a radio per option by MVC's `RadioButtonFor`, with
+  an input. The render helpers render a radio per option by MVC's `RadioButton`, checked where its option is, in any case, the
+  member's text, as `RadioButtonFor` checks one, the number of an enum's value or the text the plan's live form writes
+  for the member's value (D17.13, M24.X52001), with
   `Items(IEnumerable<RadioButtonItem>)`, the three `Option` overloads, `CssClass` and `OptionCssClass`; `RadioButtonItem`
   is the radio group's own option.
 - `M24.N8` kept: `NativeTextArea`, mirroring `HTMLTextAreaElement`: `Value` as `Property<string>`, `Focus()` and

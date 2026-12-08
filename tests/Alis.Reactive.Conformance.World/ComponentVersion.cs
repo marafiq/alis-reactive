@@ -5,4 +5,6 @@ public enum ComponentVersion
     Current,
     Older,
     Promised,
+    Tasked,
+    Framed,
 }

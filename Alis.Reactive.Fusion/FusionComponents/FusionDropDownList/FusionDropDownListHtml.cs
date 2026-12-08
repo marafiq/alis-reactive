@@ -37,7 +37,7 @@ public static partial class FusionDropDownListHtml
         => Rendered(field, List(field).DataSource(FusionData.AsWritten(field.Json(items ?? throw new ArgumentNullException(nameof(items))))), build);
 
     /// <summary>Names the members of an item the list shows as its text and holds as its value.</summary>
-    /// <remarks>Type the first lambda's item, as <c>(Allergy a) =&gt; a.Name</c>.</remarks>
+    /// <remarks>Type the first lambda's item, as <c>(Allergy a) =&gt; a.Name</c>. A list handed to the builder's DataSource reaches it named as the app's JSON names its members.</remarks>
     /// <param name="build">The list's builder.</param>
     /// <param name="text">The member shown as an item's text.</param>
     /// <param name="value">The member held as an item's value.</param>
@@ -46,7 +46,7 @@ public static partial class FusionDropDownListHtml
         => Named(build, names => new DropDownListFieldSettings { Text = names.Of(text), Value = names.Of(value) });
 
     /// <summary>Names the members of an item the list shows as its text, holds as its value and groups it by.</summary>
-    /// <remarks>Type the first lambda's item, as <c>(Allergy a) =&gt; a.Name</c>.</remarks>
+    /// <remarks>Type the first lambda's item, as <c>(Allergy a) =&gt; a.Name</c>. A list handed to the builder's DataSource reaches it named as the app's JSON names its members.</remarks>
     /// <param name="build">The list's builder.</param>
     /// <param name="text">The member shown as an item's text.</param>
     /// <param name="value">The member held as an item's value.</param>
@@ -78,7 +78,12 @@ public static partial class FusionDropDownListHtml
     private static Rendered<FusionDropDownList<TValue>, TModel> Rendered<TModel, TValue>(InputField<TModel, TValue> field, DropDownListBuilder list, Action<DropDownListBuilder> build)
     {
         (build ?? throw new ArgumentNullException(nameof(build)))(list);
-        if (NamedFields.TryGetValue(list, out var fields)) list.Fields(fields(new FieldNames<TModel, TValue>(field)));
+        if (NamedFields.TryGetValue(list, out var fields))
+        {
+            list.Fields(fields(new FieldNames<TModel, TValue>(field)));
+            if (list.model.DataSource is { } items) list.model.DataSource = FusionData.AsWrittenIfAList(items, field.Json);
+        }
+
         return RenderedList(field, list);
     }
 

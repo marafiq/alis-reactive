@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using Alis.Reactive.RenderingAndDelivery;
 
 namespace Alis.Reactive.Native.NativeComponents;
@@ -70,6 +71,18 @@ public sealed partial class NativeDropDownBuilder
     }
 
     internal partial Rendered<NativeDropDown, TModel> MvcDropDown<TModel, TValue>(InputField<TModel, TValue> field);
+
+    private static string? WrittenAs(string valueJson)
+    {
+        using var held = JsonDocument.Parse(valueJson);
+        var value = held.RootElement;
+        return value.ValueKind switch
+        {
+            JsonValueKind.String => value.GetString(),
+            JsonValueKind.Null => null,
+            _ => value.GetRawText(),
+        };
+    }
 
     private Dictionary<string, object> AttributesUnder(string id) => new(_attributes) { ["id"] = id };
 }

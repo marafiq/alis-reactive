@@ -1,6 +1,23 @@
 import { describe, expect, test } from "vitest";
 import { subscribe, type Listener } from "./index";
 
+async function rejectionsLeftUnheard(act: () => void): Promise<unknown[]> {
+  const host = Reflect.get(globalThis, "process") as {
+    on(event: "unhandledRejection", listener: (reason: unknown) => void): void;
+    off(event: "unhandledRejection", listener: (reason: unknown) => void): void;
+  };
+  const unheard: unknown[] = [];
+  const hears = (reason: unknown): void => { unheard.push(reason); };
+  host.on("unhandledRejection", hears);
+  try {
+    act();
+    await new Promise((settled) => { setTimeout(settled, 20); });
+  } finally {
+    host.off("unhandledRejection", hears);
+  }
+  return unheard;
+}
+
 class WardFeed {
   readonly listeners = new Map<string, Set<Listener>>();
 
@@ -147,6 +164,117 @@ describe("when a vendor's subscribe registers the listener and then throws (D12.
     expect(() => subscribe(vendor, { kind: "method", subscribe: "on", unsubscribe: "off" }, "posted", () => undefined)).toThrow(
       "The method 'on' threw (The feed jammed as it tuned in.), and the method 'off' threw as it took the listener back (The feed's dial is stuck.).",
     );
+  });
+});
+
+describe("when a vendor's pair returns a promise (D4.4, D12.5)", () => {
+  const pair = { kind: "method", subscribe: "on", unsubscribe: "off" } as const;
+
+  test("ListenLeavesWithItsOwner: a subscribe that returns a promise is refused, and the pair's unsubscribe takes back the listener it adds late", async () => {
+    const feed = new WardFeed();
+    const heard: unknown[][] = [];
+    const vendor = {
+      on(event: string, listener: Listener): Promise<void> {
+        return Promise.resolve().then(() => {
+          feed.on(event, listener);
+        });
+      },
+      off(event: string, listener: Listener): void {
+        feed.off(event, listener);
+      },
+    };
+
+    expect(() => subscribe(vendor, pair, "posted", (...args) => {
+      heard.push(args);
+    })).toThrow(expect.objectContaining({ name: "Stop", message: "The method 'on' returned a promise, so the listener it adds is not in place when it returns; a method pair adds its listener before it returns." }));
+    await new Promise((settled) => { setTimeout(settled, 0); });
+    feed.post("posted", "after");
+
+    expect(feed.removals).toStrictEqual(["posted"]);
+    expect(feed.listeners.get("posted")?.size).toBe(0);
+    expect(heard).toStrictEqual([]);
+  });
+
+  test("ListenLeavesWithItsOwner: a subscribe's promise that rejects adds no second error", async () => {
+    const vendor = {
+      on(): Promise<void> {
+        return Promise.reject(new Error("The feed jammed as it tuned in."));
+      },
+      off(): void {
+        return undefined;
+      },
+    };
+
+    const unheard = await rejectionsLeftUnheard(() => {
+      expect(() => subscribe(vendor, pair, "posted", () => undefined)).toThrow(expect.objectContaining({ name: "Stop" }));
+    });
+
+    expect(unheard).toStrictEqual([]);
+  });
+
+  test("ThrownListenerRunsNothing: an unsubscribe that returns a promise is the listener's release error, and its rejection adds no second error", async () => {
+    const feed = new WardFeed();
+    const heard: unknown[][] = [];
+    const vendor = {
+      on(event: string, listener: Listener): void {
+        feed.on(event, listener);
+      },
+      off(): Promise<void> {
+        return Promise.reject(new Error("The feed's dial is stuck."));
+      },
+    };
+    const release = subscribe(vendor, pair, "posted", (...args) => {
+      heard.push(args);
+    });
+    feed.post("posted", "before");
+
+    const unheard = await rejectionsLeftUnheard(() => {
+      expect(release).toThrow(expect.objectContaining({ name: "Stop", message: "The method 'off' returned a promise, so the listener it removes is not gone when it returns; a method pair removes its listener before it returns." }));
+    });
+    feed.post("posted", "after");
+
+    expect(unheard).toStrictEqual([]);
+    expect(heard).toStrictEqual([["before"]]);
+  });
+});
+
+describe("when a vendor raises while its subscribe runs", () => {
+  test("a returned subscribe that hands the listener its current value delivers it as the subscribe returns, in the order raised", () => {
+    const heard: unknown[][] = [];
+    const vendor = {
+      start(event: string, listener: Listener): () => void {
+        listener(event, "bed 7");
+        listener(event, "bed 9");
+        return () => undefined;
+      },
+    };
+
+    subscribe(vendor, { kind: "returned", subscribe: "start" }, "freed", (...args) => {
+      heard.push(args);
+    });
+
+    expect(heard).toStrictEqual([["freed", "bed 7"], ["freed", "bed 9"]]);
+  });
+
+  test("a pair's subscribe that raises as it adds its listener delivers the raise as the subscribe returns", () => {
+    const feed = new WardFeed();
+    const heard: unknown[][] = [];
+    const vendor = {
+      on(event: string, listener: Listener): void {
+        feed.on(event, listener);
+        feed.post(event, "current");
+      },
+      off(event: string, listener: Listener): void {
+        feed.off(event, listener);
+      },
+    };
+
+    subscribe(vendor, { kind: "method", subscribe: "on", unsubscribe: "off" }, "posted", (...args) => {
+      heard.push(args);
+    });
+    feed.post("posted", "later");
+
+    expect(heard).toStrictEqual([["current"], ["later"]]);
   });
 });
 

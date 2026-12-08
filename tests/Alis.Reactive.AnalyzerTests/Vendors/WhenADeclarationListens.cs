@@ -80,6 +80,14 @@ public sealed class WhenADeclarationListens
         => Component<ALIS017MethodMatchesPromise>("ComponentVendor.DefineReturnedUnsubscriber(\"g\", \"\", \"on\")", Returned, "ALIS017");
 
     [RefusedCase]
+    public Task a_pairs_subscribe_cannot_return_a_promise()
+        => Component<ALIS017MethodMatchesPromise>("ComponentVendor.Define(\"g\", \"\", {|#0:\"on\"|}, \"off\")", Methods + "signature\ton/s0\tmember\ton\t0\tpromise\tfalse\tfalse\n", "ALIS017", "Declaration 'Gauge' listens through 'on', whose signatures return a promise; name a method that adds or removes its listener before it returns");
+
+    [AcceptedCase]
+    public Task a_pairs_subscribe_returns_synchronously()
+        => Component<ALIS017MethodMatchesPromise>("ComponentVendor.Define(\"g\", \"\", \"on\", \"off\")", Methods + "signature\ton/s0\tmember\ton\t0\tnone\tfalse\tfalse\n", "ALIS017");
+
+    [RefusedCase]
     public Task a_returned_subscribe_cannot_return_null()
         => Component<ALIS019ValueNullability>("ComponentVendor.DefineReturnedUnsubscriber(\"g\", \"\", {|#0:\"on\"|})", Returned.Replace("\tnone\tfalse\tfalse", "\tnone\ttrue\tfalse"), "ALIS019", "Declaration 'Gauge' listens through 'on', whose return admits null or undefined; name a subscribe method that always returns its remover");
 
@@ -292,10 +300,6 @@ public sealed class WhenADeclarationListens
     [AcceptedCase]
     public Task a_method_pair_does_not_require_a_function_return()
         => Component<ALIS018DoorMatchesMemberKind>("ComponentVendor.Define(\"g\", \"\", \"on\", \"off\")", Returned.Replace("\tfunction\tremover\t", "\tother\t\tnumber"), "ALIS018");
-
-    [AcceptedCase]
-    public Task a_method_pair_does_not_await_its_return()
-        => Component<ALIS017MethodMatchesPromise>("ComponentVendor.Define(\"g\", \"\", \"on\", \"off\")", Returned.Replace("\tnone\t", "\tpromise\t"), "ALIS017");
 
     [AcceptedCase]
     public Task a_returned_subscribe_without_signatures_is_not_guessed()

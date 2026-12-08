@@ -10,6 +10,9 @@ interface ComponentElement extends HTMLElement {
     conformanceComponent?: ConformanceComponent;
 }
 const removals = { called: 0 };
+class Task<T> extends Promise<T> {
+    override readonly [Symbol.toStringTag]: string = "Task";
+}
 export class ConformanceComponent extends ComponentEvents {
     readonly element: ComponentElement;
     private readonly start: ConformanceStart;
@@ -443,6 +446,22 @@ export class ConformanceComponent extends ComponentEvents {
                     ping: { value: () => { this.called(); return Promise.resolve().then(() => { if (!this.enabled) throw new Error("Ping refused."); this.showPing(); }); } },
                 });
                 return;
+            case 3:
+                Object.defineProperties(this, {
+                    total: { value: () => { this.called(); return Task.resolve(this.count); } },
+                });
+                return;
+            case 4: {
+                const frame = document.createElement("iframe");
+                frame.hidden = true;
+                document.body.append(frame);
+                const framed = frame.contentWindow;
+                if (framed === null)
+                    throw new Error("The frame holds no window.");
+                const FramedDate = Reflect.get(framed, "Date") as DateConstructor;
+                this.heldDay = new FramedDate(2026, 10, 9, 9);
+                return;
+            }
         }
     }
     private showPing(): void { this.view.status("Ping", "Pinged " + String(++this.pings) + (this.pings === 1 ? " time" : " times")); }

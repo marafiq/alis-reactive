@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json;
 using Alis.Reactive.RenderingAndDelivery;
 
 namespace Alis.Reactive.Native.NativeComponents;
@@ -31,6 +32,27 @@ public static partial class NativeRadioGroupHtml
 
     private static Dictionary<string, string> GroupInputAttributes<TModel, TValue>(InputField<TModel, TValue> field, IReadOnlyList<GroupRadio> radios)
         => new() { ["type"] = "hidden", ["id"] = field.Id, ["data-native-radio-group"] = field.Json(radios.Select(radio => radio.Id).ToList()) };
+
+    private static HashSet<string> HeldIn(string valueJson, object? model)
+    {
+        var held = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (WrittenAs(valueJson) is { } written) held.Add(written);
+        if (model?.ToString() is { } text) held.Add(text);
+        if (model is Enum member) held.Add(member.ToString("D"));
+        return held;
+    }
+
+    private static string? WrittenAs(string valueJson)
+    {
+        using var held = JsonDocument.Parse(valueJson);
+        var value = held.RootElement;
+        return value.ValueKind switch
+        {
+            JsonValueKind.String => value.GetString(),
+            JsonValueKind.Null => null,
+            _ => value.GetRawText(),
+        };
+    }
 }
 
 /// <summary>

@@ -121,6 +121,7 @@ internal sealed class Container
 
     public string Summary { get; }
 
+    [AtMostOne]
     public IReadOnlyList<Live> Live { get; }
 }
 

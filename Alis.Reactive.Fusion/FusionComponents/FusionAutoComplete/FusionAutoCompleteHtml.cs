@@ -31,7 +31,7 @@ public static partial class FusionAutoCompleteHtml
         => Rendered(field, Box(field).DataSource(FusionData.AsWritten(field.Json(items ?? throw new ArgumentNullException(nameof(items))))), build);
 
     /// <summary>Names the members of an item the box shows as its text and holds as its value.</summary>
-    /// <remarks>Type the first lambda's item, as <c>(Allergy a) =&gt; a.Name</c>.</remarks>
+    /// <remarks>Type the first lambda's item, as <c>(Allergy a) =&gt; a.Name</c>. A list handed to the builder's DataSource reaches it named as the app's JSON names its members.</remarks>
     /// <param name="build">The box's builder.</param>
     /// <param name="text">The member shown as an item's text.</param>
     /// <param name="value">The member held as an item's value.</param>
@@ -40,7 +40,7 @@ public static partial class FusionAutoCompleteHtml
         => Named(build, names => new AutoCompleteFieldSettings { Text = names.Of(text), Value = names.Of(value) });
 
     /// <summary>Names the members of an item the box shows as its text, holds as its value and groups it by.</summary>
-    /// <remarks>Type the first lambda's item, as <c>(Allergy a) =&gt; a.Name</c>.</remarks>
+    /// <remarks>Type the first lambda's item, as <c>(Allergy a) =&gt; a.Name</c>. A list handed to the builder's DataSource reaches it named as the app's JSON names its members.</remarks>
     /// <param name="build">The box's builder.</param>
     /// <param name="text">The member shown as an item's text.</param>
     /// <param name="value">The member held as an item's value.</param>
@@ -55,7 +55,12 @@ public static partial class FusionAutoCompleteHtml
     private static Rendered<FusionAutoComplete<TValue>, TModel> Rendered<TModel, TValue>(InputField<TModel, TValue> field, AutoCompleteBuilder box, Action<AutoCompleteBuilder> build)
     {
         (build ?? throw new ArgumentNullException(nameof(build)))(box);
-        if (NamedFields.TryGetValue(box, out var fields)) box.Fields(fields(new FieldNames<TModel, TValue>(field)));
+        if (NamedFields.TryGetValue(box, out var fields))
+        {
+            box.Fields(fields(new FieldNames<TModel, TValue>(field)));
+            if (box.model.DataSource is { } items) box.model.DataSource = FusionData.AsWrittenIfAList(items, field.Json);
+        }
+
         return RenderedBox(field, box);
     }
 

@@ -359,7 +359,7 @@ type Captured = Extract<Send["query"]["inputs"]["container"], { kind: "captured"
 type Binding = Captured["inputs"][number]["entry"]["binding"];
 type InputSent = Captured["inputs"][number]["sent"];
 const asField = (form: Extract<InputSent, { kind: "field" }>["form"]): InputSent => ({ kind: "field", form, whenNothing: "empty", whenBlank: "send" });
-const bound = (name: string, path: Binding["path"], shape: Binding["converted"]["shape"], sent: InputSent): Captured["inputs"][number] => ({
+const bound = (name: string, path: Binding["path"], shape: Extract<Binding["converted"]["shape"], { kind: "nullable" }>["inner"], sent: InputSent): Captured["inputs"][number] => ({
   name,
   path,
   entry: {

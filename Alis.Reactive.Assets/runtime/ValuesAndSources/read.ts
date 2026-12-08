@@ -22,8 +22,32 @@ export class Stop extends Error {
 
 export class Absent extends Stop {}
 
+const thenOfAPromise = Reflect.get(Promise.prototype, "then") as (this: unknown, ...handlers: unknown[]) => unknown;
+
+const timeOfADate: (this: unknown) => number = Reflect.get(Date.prototype, "getTime");
+
 export function isAPromise(held: unknown): held is PromiseLike<unknown> {
-  return Object.prototype.toString.call(held) === "[object Promise]";
+  if (!isAnObject(held) || typeof Reflect.get(held, "then") !== "function") return false;
+  try {
+    void Reflect.apply(thenOfAPromise, held, [unheard, unheard]);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function isADate(held: unknown): held is Date {
+  if (!isAnObject(held)) return false;
+  try {
+    Reflect.apply(timeOfADate, held, []);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function isAnObject(held: unknown): held is object {
+  return (typeof held === "object" && held !== null) || typeof held === "function";
 }
 
 export function stoppedAt(promise: PromiseLike<unknown>, reason: string): Stop {

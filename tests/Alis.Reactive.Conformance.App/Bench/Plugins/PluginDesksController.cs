@@ -29,6 +29,9 @@ public sealed class PluginDesksController : Controller
     [HttpGet(BenchPages.PluginsShiftLog)]
     public IActionResult ShiftLogDesk()
         => View("/Bench/Plugins/ShiftLogDesk.cshtml", new ShiftLogDeskBoard([DeskScripts.ShiftLogDesk], [new ItemStart { Name = "Ada" }, new ItemStart { Name = "Bea" }]));
+
+    [HttpGet(BenchPages.PluginsFreedBeds)]
+    public IActionResult FreedBeds() => View("/Bench/Plugins/FreedBeds.cshtml", new FreedBedsBoard([DeskScripts.FreedBeds]));
 }
 
 public interface IScriptedPage
@@ -43,6 +46,8 @@ public sealed record NightWardBoard(IReadOnlyList<string> Scripts) : IScriptedPa
 public sealed record NightDeskBoard(IReadOnlyList<string> Scripts) : IScriptedPage;
 
 public sealed record ShiftLogDeskBoard(IReadOnlyList<string> Scripts, IReadOnlyList<ItemStart> Residents) : IScriptedPage;
+
+public sealed record FreedBedsBoard(IReadOnlyList<string> Scripts) : IScriptedPage;
 
 public static class DeskScripts
 {
@@ -63,6 +68,8 @@ public static class DeskScripts
     public const string NightDesk = Root + "night-desk.js";
 
     public const string ShiftLogDesk = Root + "shift-log-desk.js";
+
+    public const string FreedBeds = Root + "freed-beds.js";
 }
 
 public static class VisitorDeskButtons

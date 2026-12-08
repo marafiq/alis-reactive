@@ -12,6 +12,9 @@ public sealed class RadioDeskController : Controller
     [HttpGet(CarePages.RadioDeskWithAJammedRadio)]
     public IActionResult WithAJammedRadio() => View("/Care/Record/RadioDesk.cshtml", new RadioDesk("East ward", [RecordScripts.CardRadioThatJams, RecordScripts.CardTally]));
 
+    [HttpGet(CarePages.RadioDeskWithALateRadio)]
+    public IActionResult WithALateRadio() => View("/Care/Record/RadioDesk.cshtml", new RadioDesk("East ward", [RecordScripts.CardRadioThatTunesLate, RecordScripts.CardTally]));
+
     [HttpGet(RadioDeskEndpoints.DeskCard)]
     public IActionResult DeskCard() => PartialView("/Care/Record/RadioDeskCard.cshtml", new RadioDeskCard("Night desk", Recalled: false));
 

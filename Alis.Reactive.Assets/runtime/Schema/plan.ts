@@ -121,7 +121,7 @@ export interface UnboundAbsence {
 export interface AsExpression {
   readonly kind: "as";
   readonly expr: Expression;
-  readonly shape: Shape;
+  readonly shape: Exclude<Shape, AnyShape>;
 }
 
 export type Shape = StringShape | NumberShape | BooleanShape | DateShape | InstantShape | FileShape | AnyShape | ArrayShape | NullableShape | ObjectShape | EnumShape;
@@ -177,7 +177,7 @@ export interface ArrayShape {
 
 export interface NullableShape {
   readonly kind: "nullable";
-  readonly inner: Shape;
+  readonly inner: Exclude<Shape, NullableShape>;
 }
 
 export interface ObjectShape {
@@ -199,7 +199,7 @@ export interface EnumShape {
 }
 
 export interface LiveEnumValue {
-  readonly held: JsonValue;
+  readonly held: string | number | boolean;
   readonly live: JsonValue;
   readonly number: number;
 }
@@ -323,7 +323,7 @@ export interface Container {
   readonly model: string;
   readonly prefix: FieldPrefix;
   readonly summary: string;
-  readonly live: readonly Live[];
+  readonly live: readonly [] | readonly [Live];
 }
 
 export interface FieldPrefix {

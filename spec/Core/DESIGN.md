@@ -459,7 +459,8 @@ Terms used throughout:
   field and a member's `Read`; a converter on the member's type writes no members a read can name, and is refused as
   a member the options do not write. A start is written as its member is written, in the member's own form (D6.12),
   so a `Charted` omitted at `Due` starts "Due" where its own converter writes "Due" and the app's options "due".
-- D4.3 A read that yields a promise where a value is declared stops the pipeline. A method declared
+- D4.3 A read that yields a promise where a value is declared stops the pipeline. A promise is one the platform made,
+  of any class and from any window, whatever its `Symbol.toStringTag` names (M2.X50004). A method declared
   `MethodAsync` is awaited, and its settled value is its result. A rejected promise stops the pipeline. A
   `MethodAsync` whose vendor returns a value that is not a promise is awaited as that value, since the declaration
   decides (D11.3). The result binds at its line (D5.11); an async method called inside a list's lambda, whose
@@ -4724,7 +4725,15 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
     subscribe method that returns the function that removes the listener (`const off = store.subscribe(listener)`),
     which release calls. The doors are `ComponentVendor.Define(name, objectPath, subscribe, unsubscribe)`,
     `ComponentVendor.DefineCallbackProperties(name, objectPath)` and `ComponentVendor.DefineReturnedUnsubscriber(name,
-    objectPath, subscribe)` (N17.7). A callback property's listeners chain, gate 1's P4 (`spec/Vendors/CallbackProperty.tla`):
+    objectPath, subscribe)` (N17.7). A subscribe adds and an unsubscribe removes its listener before it returns: a method
+    pair's subscribe that returns a promise is refused as one that threw (D12.8), its handler not started and a `listen`
+    step's pipeline stopped, with one error naming the method, and the pair's unsubscribe takes the listener back once
+    that promise settles; an unsubscribe that returns a promise is that listener's release error (D12.5); neither
+    promise's rejection adds a second error (D4.4), and ALIS017 refuses at build a pair whose vendor signatures return a
+    promise (M12.X50001, M12.X50002). A raise the vendor makes while its subscribe runs, a store's current value among
+    them, reaches the listener as the subscribe returns, in the order raised, and a subscribe that throws or returns no
+    unsubscriber delivers none (M12.X50003). A callback property's listeners chain, gate 1's P4
+    (`spec/Vendors/CallbackProperty.tla`):
     - The first listener of an object's property, a handler's or a `listen` step's (D12.8), assigns the framework's
       function, which keeps the value it replaced; every later listener joins that function's list, and the property
       is not written again. The vendor's call runs the replaced value first, with the vendor's `this` and arguments,

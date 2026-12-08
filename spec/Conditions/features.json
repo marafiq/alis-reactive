@@ -433,6 +433,11 @@
           "id": "M3.X44003",
           "rung": "refusal",
           "defect": "In and NotIn over a float or double the JSON writes as text write the values as text and test them with includes (Alis.Reactive/Conditions/MembershipTests.cs:28-29, :85-90 at 3a6c8f52e), so a ratio the app writes as \"-0\" is not In(0d), where .NET's -0.0 equals 0.0, while Eq over the same source is refused (X8.22). The rewrite refuses In and NotIn over such a source where the view renders with X8.22's message, since a value is one of the values when Eq holds (M3.D1). The message: \"A condition compares a float or double the JSON writes as text, whose text does not equal as the number does, as -0 and 0 or NaN and NaN; compare it on the server.\""
+        },
+        {
+          "id": "M3.X50005",
+          "rung": "behavior",
+          "defect": "A date key reads a Date by this window's instanceof Date (Alis.Reactive.Assets/runtime/Conditions/keys.ts:97 and :101, Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:88, :129, :350 and :356 at 3a6c8f52e), so a genuine Date of a same-origin frame is outside the forms, and picker.Day.Eq(Model.Day) stops the pipeline. The rewrite reads a Date by the time value the platform keeps in it, from any window of the page."
         }
       ],
       "promises": [
@@ -654,6 +659,14 @@
           "outcome": "The page is refused where the view renders with X8.22's message, ending compare it on the server.",
           "opposite": "Under options that write numbers as JSON numbers, the same page renders, and Check the ratio runs the branch for a ratio of -0.",
           "defect": "The page renders and the browser looks for the text -0 among the texts 0 and 1, so the branch does not run where .NET finds -0.0 among 0.0 and 1.0."
+        },
+        {
+          "for": "M3.X50005",
+          "page": "A day check page renders the ConformanceComponent at the id conformance in the version the harness seeds, whose day is 9 November 2026 at 09:00; Check the day writes Booked day into checked when the component's Day equals the view's 9 November 2026 at 09:00 and Another day when it does not, and Check the next day does the same against 10 November 2026 at 09:00. In the framed version the component's day is a Date of a same-origin frame it holds.",
+          "gesture": "Seed the framed version and click Check the day.",
+          "outcome": "checked reads Booked day.",
+          "opposite": "Check the next day on the same component writes Another day into checked.",
+          "defect": "The frame's Date is outside the forms of a DateTime, so the check stops its pipeline and checked stays empty."
         }
       ],
       "verdicts": [

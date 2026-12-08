@@ -104,6 +104,28 @@ leaves this file with the unit that closes it, or with the owner's decision that
     door. It closes with the order written into `spec/OwnershipAndState/Ownership.tla` with a mutant that holds before
     admission failing TLC.
 
+28. **A grid's sort and filter columns and a board's dialog fields reach EJ2 unnamed.** `Html.FusionGrid` names a field of
+    `FusionGridColumns.Of<TRow>().Field` in a column's field, the edit templates and the group, search and aggregate
+    settings (M21.X52005), and `Html.FusionKanban` names a field of `FusionKanbanFields.Of<TCard>().Field` in its key
+    field and its card, swimlane and sort settings (M21.X1051). EJ2 33.1.47 types `GridSortSettings.Columns`,
+    `GridFilterSettings.Columns` and `KanbanDialogSettings.Fields` as object, which a view fills with anonymous objects,
+    so a door's field handed there reaches EJ2 as the placeholder text named where the helper renders, which names no
+    member of a row or a card. Found by the review at 3a6c8f52e, read at the source and in the vendor's assembly, not run
+    in a browser. The cure is typed doors that return a descriptor the helper names, as
+    `FusionGridColumns.Sorted(r => r.Member, direction)` and `FusionKanbanFields.DialogField(c => c.Member, type)`, new
+    public doors, the owner's call. Against the other way, a Newtonsoft round trip of the slot at render that swaps each
+    placeholder by reference: it rests on Newtonsoft keeping each string instance in its tokens and on writing an
+    anonymous object's member names as EJ2's own writer does, neither of which the framework states or a probe holds. It
+    closes with the doors built and a browser test of a grid sorted and a board's dialog field keyed by them.
+31. **No TLA+ spec holds the order of a subscribe.** D17.3 states that a raise a vendor makes while its subscribe runs
+    reaches the listener as the subscribe returns, in the order raised, that a subscribe that throws or returns no
+    unsubscriber delivers none, and that a method pair's unsubscribe takes the listener back once a subscribe's promise
+    settles (M12.X50001, M12.X50003, `Alis.Reactive.Assets/runtime/Vendors/listening.ts`). The browser tests of
+    M12.X50001 and M12.X50003 prove it, each caught on its plant on 2026-12-08, and no spec under `spec/` models a
+    subscribe: `Ownership.tla`'s ListenA adds a listener in one step and `CallbackProperty.tla` models a callback
+    property alone. It closes with a spec of the method pair whose subscribe holds a raise, with mutants that deliver
+    a held raise before the return, drop one, or deliver after a throw failing TLC.
+
 ## The onboarding tool (module 21)
 
 4. **The analyzers for value types, Argument doors and members only the probe saw are not built.** The owner's

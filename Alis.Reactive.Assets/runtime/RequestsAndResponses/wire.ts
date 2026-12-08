@@ -1,6 +1,6 @@
 import { assertNever, type Culture, type FlagValue, type ItemWhenNothing, type JsonForm, type ScalarWireForm, type SentField, type TimeZone, type ValueRead } from "../Schema/index";
 import { flagNames } from "../Conditions/index";
-import { flagRows, Stop } from "../ValuesAndSources/index";
+import { flagRows, isADate, Stop } from "../ValuesAndSources/index";
 
 export interface TextPlace {
   readonly decimal: string;
@@ -156,7 +156,7 @@ function invalidFlags(value: unknown, name: string): Stop {
 }
 
 function dateValue(value: unknown, name: string): Date {
-  if (!(value instanceof Date) || !Number.isFinite(value.getTime()) || value.getFullYear() < 1 || value.getFullYear() > 9999) {
+  if (!isADate(value) || !Number.isFinite(value.getTime()) || value.getFullYear() < 1 || value.getFullYear() > 9999) {
     throw invalid(name, "a date in years 1 to 9999");
   }
   return value;

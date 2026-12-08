@@ -98,6 +98,7 @@ internal sealed class AsExpression : Expression
 
     public Expression Expr { get; }
 
+    [NotOfKind(typeof(AnyShape))]
     public Shape Shape { get; }
 }
 

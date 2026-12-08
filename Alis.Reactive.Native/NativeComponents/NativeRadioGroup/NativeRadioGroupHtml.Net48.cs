@@ -12,21 +12,23 @@ public static partial class NativeRadioGroupHtml
 {
     private static partial Rendered<NativeRadioGroup, TModel> MvcRadioGroup<TModel, TValue>(InputField<TModel, TValue> field, IReadOnlyList<GroupRadio> radios, NativeRadioGroupBuilder group)
     {
+        var expression = ExpressionHelper.GetExpressionText(field.Member);
+        var held = HeldIn(field.ValueJson, ModelMetadata.FromLambdaExpression(field.Member, field.Html.ViewData).Model);
         var holder = new TagBuilder("div");
         Merges(holder, group.HolderAttributes);
         var input = new TagBuilder("input");
         Merges(input, GroupInputAttributes(field, radios));
         var inner = new StringBuilder(input.ToString(TagRenderMode.SelfClosing));
-        foreach (var radio in radios) inner.Append(OptionOf(field, radio, group).ToString(TagRenderMode.Normal));
+        foreach (var radio in radios) inner.Append(OptionOf(field, expression, radio, held.Contains(radio.Option.Value), group).ToString(TagRenderMode.Normal));
         holder.InnerHtml = inner.ToString();
         return field.Render<NativeRadioGroup>(new HtmlString(holder.ToString(TagRenderMode.Normal)));
     }
 
-    private static TagBuilder OptionOf<TModel, TValue>(InputField<TModel, TValue> field, GroupRadio radio, NativeRadioGroupBuilder group)
+    private static TagBuilder OptionOf<TModel, TValue>(InputField<TModel, TValue> field, string expression, GroupRadio radio, bool isChecked, NativeRadioGroupBuilder group)
     {
         var option = new TagBuilder("div");
         Merges(option, group.OptionAttributes);
-        var inner = new StringBuilder(field.Html.RadioButtonFor(field.Member, radio.Option.Value, radio.Attributes).ToHtmlString());
+        var inner = new StringBuilder(field.Html.RadioButton(expression, radio.Option.Value, isChecked, radio.Attributes).ToHtmlString());
         var label = new TagBuilder("label");
         label.MergeAttribute("for", radio.Id);
         label.SetInnerText(radio.Option.Text);

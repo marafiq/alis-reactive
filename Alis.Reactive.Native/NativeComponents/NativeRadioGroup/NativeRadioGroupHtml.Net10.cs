@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using Alis.Reactive.RenderingAndDelivery;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Alis.Reactive.Native.NativeComponents;
 
@@ -9,20 +11,22 @@ public static partial class NativeRadioGroupHtml
 {
     private static partial Rendered<NativeRadioGroup, TModel> MvcRadioGroup<TModel, TValue>(InputField<TModel, TValue> field, IReadOnlyList<GroupRadio> radios, NativeRadioGroupBuilder group)
     {
+        var member = field.Html.ViewContext.HttpContext.RequestServices.GetRequiredService<ModelExpressionProvider>().CreateModelExpression(field.Html.ViewData, field.Member);
+        var held = HeldIn(field.ValueJson, member.Model);
         var holder = new TagBuilder("div");
         Merges(holder, group.HolderAttributes);
         var input = new TagBuilder("input") { TagRenderMode = TagRenderMode.SelfClosing };
         Merges(input, GroupInputAttributes(field, radios));
         holder.InnerHtml.AppendHtml(input);
-        foreach (var radio in radios) holder.InnerHtml.AppendHtml(OptionOf(field, radio, group));
+        foreach (var radio in radios) holder.InnerHtml.AppendHtml(OptionOf(field, member.Name, radio, held.Contains(radio.Option.Value), group));
         return field.Render<NativeRadioGroup>(holder);
     }
 
-    private static TagBuilder OptionOf<TModel, TValue>(InputField<TModel, TValue> field, GroupRadio radio, NativeRadioGroupBuilder group)
+    private static TagBuilder OptionOf<TModel, TValue>(InputField<TModel, TValue> field, string expression, GroupRadio radio, bool isChecked, NativeRadioGroupBuilder group)
     {
         var option = new TagBuilder("div");
         Merges(option, group.OptionAttributes);
-        option.InnerHtml.AppendHtml(field.Html.RadioButtonFor(field.Member, radio.Option.Value, radio.Attributes));
+        option.InnerHtml.AppendHtml(field.Html.RadioButton(expression, radio.Option.Value, isChecked, radio.Attributes));
         var label = new TagBuilder("label");
         label.MergeAttribute("for", radio.Id);
         label.InnerHtml.Append(radio.Option.Text);

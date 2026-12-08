@@ -71,6 +71,7 @@ public static partial class CarePages
     public const string AllergyTags = AdmissionClinical + "allergy-tags";
 
     public const string WardPlacement = AdmissionClinical + "ward-placement";
+    public const string WardPlacementByTheBuilder = WardPlacement + "/by-the-builder";
 
     public const string HomeWards = AdmissionClinical + "home-wards";
 

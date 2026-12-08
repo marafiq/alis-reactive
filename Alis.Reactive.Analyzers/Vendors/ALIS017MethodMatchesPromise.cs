@@ -41,7 +41,15 @@ public sealed class ALIS017MethodMatchesPromise : DiagnosticAnalyzer
         DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(NeedsAsync, NeedsSync, NeedsSynchronousObject, AsyncListening);
+    private static readonly DiagnosticDescriptor AsyncPair = new(
+        Id,
+        "A method pair adds and removes its listener synchronously",
+        "Declaration '{0}' listens through '{1}', whose signatures return a promise; name a method that adds or removes its listener before it returns",
+        "Alis.Reactive.Analyzers",
+        DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(NeedsAsync, NeedsSync, NeedsSynchronousObject, AsyncListening, AsyncPair);
 
     public override void Initialize(AnalysisContext context)
     {
@@ -56,8 +64,8 @@ public sealed class ALIS017MethodMatchesPromise : DiagnosticAnalyzer
 
     private static void ReadListening(SymbolAnalysisContext context, RootListening listening)
     {
-        if (listening.Returned && listening.Member is { Callable: true, ReturnsPromise: true, Kind: not "writeonly" })
-            context.ReportDiagnostic(Diagnostic.Create(AsyncListening, listening.Location, listening.Declaration, listening.Name));
+        if (listening.Member is { Callable: true, ReturnsPromise: true, Kind: not "writeonly" })
+            context.ReportDiagnostic(Diagnostic.Create(listening.Returned ? AsyncListening : AsyncPair, listening.Location, listening.Declaration, listening.Name));
     }
 
     private static void Read(OperationAnalysisContext context, RootMemberDoor door)

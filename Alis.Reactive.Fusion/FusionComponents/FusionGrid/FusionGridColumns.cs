@@ -25,7 +25,7 @@ public sealed class FusionGridColumns<TRow>
     }
 
     /// <summary>Names a column's field as the app's JSON names the member, the name the grid's rows hold.</summary>
-    /// <remarks>Hand the name to the column's <c>Field</c> on EJ2's builder; the grid's render helper names it under the view's plan.</remarks>
+    /// <remarks>Hand the name to EJ2's builder as a column's <c>Field</c>, a column of the group settings, a field of the search settings, or an aggregate column's <c>Field</c> or <c>ColumnName</c>; the grid's render helper names it under the view's plan, and a list of rows handed to the builder's <c>DataSource</c> reaches the grid named as the app's JSON names them.</remarks>
     /// <typeparam name="TValue">The type of the member.</typeparam>
     /// <param name="member">The member, as <c>r =&gt; r.RoomNumber</c>.</param>
     /// <returns>The field.</returns>

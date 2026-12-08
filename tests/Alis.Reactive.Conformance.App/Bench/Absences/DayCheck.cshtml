@@ -1,0 +1,26 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Bench
+@using Alis.Reactive.Conformance.App.Components
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model AbsenceBoard
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "The bench";
+    var plan = Html.ReactivePlan<AbsenceBoard>();
+}
+<h1>The bench</h1>
+@(plan.ConformanceComponent("conformance", new ConformanceStart { Version = Model.Version, Text = Model.Text, Value = Model.Value, Count = Model.Count }))
+<p id="checked"></p>
+<button type="button" @Html.Raises(plan, AbsenceCells.CheckTheDay)>Check the day</button>
+<button type="button" @Html.Raises(plan, AbsenceCells.CheckTheNextDay)>Check the next day</button>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(AbsenceCells.CheckTheDay, pipeline => pipeline.When(pipeline.Component<ConformanceComponent>("conformance").Day.Eq(new DateTime(2026, 11, 9, 9, 0, 0)))
+            .Then(pipeline => pipeline.Element("checked").Text.Set("Booked day"))
+            .Else(pipeline => pipeline.Element("checked").Text.Set("Another day")))
+        .CustomEvent(AbsenceCells.CheckTheNextDay, pipeline => pipeline.When(pipeline.Component<ConformanceComponent>("conformance").Day.Eq(new DateTime(2026, 11, 10, 9, 0, 0)))
+            .Then(pipeline => pipeline.Element("checked").Text.Set("Booked day"))
+            .Else(pipeline => pipeline.Element("checked").Text.Set("Another day"))));
+}
+@Html.RenderPlan(plan)

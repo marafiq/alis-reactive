@@ -455,7 +455,7 @@ describe("when an input is sent by its binding's sent", () => {
 });
 
 describe("when a container is rendered under a field prefix", () => {
-  const shiftSix = { model: "ShiftRow", prefix: { name: "Rows[1]", path: ["rows", 1] }, summary: "shift-6_summary", live: [] };
+  const shiftSix: Containers[string] = { model: "ShiftRow", prefix: { name: "Rows[1]", path: ["rows", 1] }, summary: "shift-6_summary", live: [] };
   const rows: Containers = { "shift-6": shiftSix };
   const row: Inputs = {
     carer: field("Rows[1].Carer", ["rows", 1, "carer"], convertedFrom(literal("Ben"))),

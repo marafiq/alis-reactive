@@ -13,4 +13,5 @@ public static partial class CarePages
     public const string VisitDaysChange = Admission + "visit-days-change";
     public const string VisitRoutine = Admission + "visit-routine";
     public const string VisitRota = Admission + "visit-rota";
+    public const string CarePlanLevel = Admission + "care-plan-level";
 }

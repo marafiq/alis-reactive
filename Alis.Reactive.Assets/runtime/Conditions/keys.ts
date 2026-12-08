@@ -1,5 +1,5 @@
 import { assertNever, type Operator } from "../Schema/index";
-import { described, nothing, Stop, value, type Read } from "../ValuesAndSources/index";
+import { described, isADate, nothing, Stop, value, type Read } from "../ValuesAndSources/index";
 
 export type KeyOperator = Extract<Operator, "dateKey" | "wallKey" | "instantKey" | "dayKey" | "timeKey" | "spanKey">;
 
@@ -94,11 +94,11 @@ function weekdayOf(year: number, month: number, day: number): number {
 function keyedAs(key: KeyOperator, held: unknown): Keyed {
   switch (key) {
     case "dateKey":
-      return held instanceof Date ? localKey(held) : typeof held === "string" ? dateTextKey(held, false) : outside;
+      return isADate(held) ? localKey(held) : typeof held === "string" ? dateTextKey(held, false) : outside;
     case "wallKey":
       return typeof held === "string" ? dateTextKey(held, true) : outside;
     case "instantKey":
-      return held instanceof Date ? utcKey(held) : typeof held === "string" ? instantTextKey(held) : outside;
+      return isADate(held) ? utcKey(held) : typeof held === "string" ? instantTextKey(held) : outside;
     case "dayKey":
       return typeof held === "string" ? dayTextKey(held) : outside;
     case "timeKey":

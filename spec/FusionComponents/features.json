@@ -532,6 +532,21 @@
     },
     {
      "line": "proposed",
+     "text": "Where a helper's own door names an item's members as the app's JSON names them, Fields on field.FusionDropDownList, field.FusionComboBox, field.FusionAutoComplete, field.FusionMultiSelect, field.FusionMultiColumnComboBox, Html.FusionMention and Html.FusionBulletChart, or a column's Field on field.FusionMultiColumnComboBox and FusionGridColumns.Of<TRow>().Field on Html.FusionGrid, a list the build callback hands EJ2's DataSource is written as the plan writes it, as each items overload writes its items, so the data holds the names the door gives (M21.D1, M21.X52003, M21.X52004); a data source that is no list stays the vendor's.",
+     "doors": [
+      "M21.N2",
+      "M21.N20",
+      "M21.N13",
+      "M21.N5",
+      "M21.N1",
+      "M21.N31",
+      "M21.N29",
+      "M21.N7",
+      "M21.N23"
+     ]
+    },
+    {
+     "line": "proposed",
      "text": "No Fusion door writes a Newtonsoft setting: an app's own JsonConvert calls keep the app's settings, and AddReactiveFusion leaves.",
      "doors": [
       "M21.N2"
@@ -621,7 +636,7 @@
    "meanings": [
     {
      "id": "M21.D1",
-     "meaning": "A Fusion render helper gives EJ2 each C# value it writes into the component's options, its starting value and the items the view hands it, as a Newtonsoft JRaw of the text the plan's one literal writer writes (D17.13, N17.10, D7.7), under the app's System.Text.Json options and escaped as M19.D3 escapes the plan, so the data names each member as every framework read names it (D2.9); EJ2 writes a JRaw as its text (probe:fusion-ej2-builder-raw-json). Html.FusionSchedule, Html.FusionKanban, Html.FusionListView, Html.FusionPivotView and field.FusionDropDownTree, which take their items through the build callback alone, write the list of items that callback sets as the plan writes it, and refuse a data source that is no list, a DataManager among them (M21.X43013). Any other vendor builder's own DataSource(object), reached through the build callback, stays the vendor's, named by the app's own Newtonsoft settings, since EJ2 writes C# data through JsonConvert.DefaultSettings (probe:fusion-ej2-builder-newtonsoft-defaults); no Fusion door writes a Newtonsoft setting, and AddReactiveFusion, which only set that default to camel case for the whole process, leaves."
+     "meaning": "A Fusion render helper gives EJ2 each C# value it writes into the component's options, its starting value and the items the view hands it, as a Newtonsoft JRaw of the text the plan's one literal writer writes (D17.13, N17.10, D7.7), under the app's System.Text.Json options and escaped as M19.D3 escapes the plan, so the data names each member as every framework read names it (D2.9); EJ2 writes a JRaw as its text (probe:fusion-ej2-builder-raw-json). Html.FusionSchedule, Html.FusionKanban, Html.FusionListView, Html.FusionPivotView and field.FusionDropDownTree, which take their items through the build callback alone, write the list of items that callback sets as the plan writes it, and refuse a data source that is no list, a DataManager among them (M21.X43013). Where a helper's own door names an item's members as the app's JSON names them, Fields or a column's Field, the list the build callback hands EJ2's DataSource is written as the plan writes it too (M21.X52003, M21.X52004). Any other vendor builder's own DataSource(object), reached through the build callback, stays the vendor's, named by the app's own Newtonsoft settings, since EJ2 writes C# data through JsonConvert.DefaultSettings (probe:fusion-ej2-builder-newtonsoft-defaults); no Fusion door writes a Newtonsoft setting, and AddReactiveFusion, which only set that default to camel case for the whole process, leaves."
     }
    ],
    "oracle": "Syncfusion.EJ2.AspNet.Core 33.1.47's builder and ScriptManager as ASP.NET Core 10 MVC renders them (spec/probes/AspNetCoreBinding/FusionProbes.cs: fusion-ej2-builder-newtonsoft-defaults, fusion-ej2-builder-raw-json, fusion-ej2-script-text-escaped); Newtonsoft.Json 13.0.3's JsonConvert.DefaultSettings, process-wide by its type; EJ2 33.1.47's Component base as @syncfusion/ej2-base declares it; and the browser.",
@@ -644,6 +659,16 @@
      "id": "M21.X43013",
      "rung": "refusal",
      "defect": "Html.FusionSchedule, Html.FusionKanban, Html.FusionListView, Html.FusionPivotView and field.FusionDropDownTree write whatever data source the build callback sets as the plan writes it (Alis.Reactive.Fusion/FusionComponents/FusionSchedule/FusionScheduleHtml.cs:16, :32, FusionKanban/FusionKanbanHtml.cs:17, FusionListView/FusionListViewHtml.cs:12, FusionPivotView/FusionPivotViewHtml.cs:15, FusionDropDownTree/FusionDropDownTreeHtml.cs:28 at 9e30a7bb4), so a DataManager, which the owner left out of 1.0 on 2026-12-01, stops the page with System.Text.Json's InvalidOperationException on the Preamble of its System.Text.Encoding, which names neither the helper nor the list it takes, and any other object that is no list is written as a JSON object. The rewrite's helpers refuse a data source that is no list where the view renders, before it is written, the board's: \"Html.FusionKanban's DataSource is no list of cards, as a DataManager is not; hand DataSource the list of cards the board shows.\""
+    },
+    {
+     "id": "M21.X52003",
+     "rung": "behavior",
+     "defect": "field.FusionDropDownList, field.FusionComboBox, field.FusionAutoComplete, field.FusionMultiSelect, field.FusionMultiColumnComboBox, Html.FusionMention and Html.FusionBulletChart name an item's members by the app's JSON names through their Fields door (Alis.Reactive.Fusion/FusionComponents/FusionDropDownList/FusionDropDownListHtml.cs:103 at 3a6c8f52e) and leave a list the build callback hands EJ2's DataSource to EJ2 (:78-83), which writes it through Newtonsoft, which never reads a JsonPropertyName (probe:fusion-ej2-builder-newtonsoft-defaults), so over wards whose DisplayLabel member carries [JsonPropertyName(\"label\")] the list offers items with no text. Where the helper's own door names the items, the list the callback hands DataSource is written as the plan writes it (M21.D1)."
+    },
+    {
+     "id": "M21.X52004",
+     "rung": "behavior",
+     "defect": "Html.FusionGrid names a column's field by the app's JSON name through FusionGridColumns.Of<TRow>().Field and leaves a list the build callback hands EJ2's DataSource to EJ2 (Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGridHtml.cs:10-18 at 3a6c8f52e), which writes it through Newtonsoft (probe:fusion-ej2-builder-newtonsoft-defaults), so over beds whose RoomNumber member carries [JsonPropertyName(\"room\")] the Room column shows empty cells. Where a name of that door reaches the grid, the rows the callback hands DataSource are written as the plan writes them (M21.D1)."
     }
    ],
    "promises": [
@@ -678,6 +703,22 @@
      "outcome": "The page is refused where the view renders with InvalidOperationException: Html.FusionKanban's DataSource is no list of cards, as a DataManager is not; hand DataSource the list of cards the board shows.",
      "opposite": "The same board whose DataSource is the list of doses, Aspirin due, renders, and its Due column shows the card Aspirin.",
      "defect": "The page stops with System.Text.Json's InvalidOperationException on the Preamble of the DataManager's System.Text.Encoding, which names neither the helper nor the list of cards."
+    },
+    {
+     "for": "M21.X52003",
+     "page": "A ward placement page whose Ward FusionDropDownList, over the model's WardCode, sets EJ2's DataSource in its build callback to the wards Maple, M1, and Cedar, C2, of a ward class whose DisplayLabel member carries [JsonPropertyName(\"label\")], and names its fields by Fields((HomeWard w) => w.DisplayLabel, w => w.WardCode).",
+     "gesture": "Open the Ward list.",
+     "outcome": "The list offers Maple and Cedar.",
+     "opposite": "Press c in the Ward box and click Save: the page reads Ward: C2.",
+     "defect": "EJ2's builder writes the wards through Newtonsoft, which never reads the JsonPropertyName, so no item holds label, the name Fields gives the text, and the list offers two items with no text."
+    },
+    {
+     "for": "M21.X52004",
+     "page": "A beds grid rendered by Html.FusionGrid(plan, \"beds\", build => ..) whose build callback sets EJ2's DataSource to the rows East 1 and East 2, of a bed class whose RoomNumber member carries [JsonPropertyName(\"room\")], with a Room column whose field is FusionGridColumns.Of<RoomBed>().Field(b => b.RoomNumber) and a Ward column whose field is .Field(b => b.Ward).",
+     "gesture": "Open the page.",
+     "outcome": "The Room column shows East 1 and East 2.",
+     "opposite": "The Ward column shows East in each row.",
+     "defect": "EJ2's builder writes the rows through Newtonsoft, which never reads the JsonPropertyName, so no row holds room, the column's field, and the Room column shows empty cells."
     }
    ],
    "verdicts": [
@@ -10964,6 +11005,13 @@
     },
     {
      "line": "proposed",
+     "text": "Html.FusionGrid names a field of FusionGridColumns.Of<TRow>().Field wherever the build callback hands it to EJ2's builder as text: a column's Field and edit template, the edit settings' template, a column of the group settings, a field of the search settings, and an aggregate column's Field and ColumnName (M21.X52005).",
+     "doors": [
+      "M21.N23"
+     ]
+    },
+    {
+     "line": "proposed",
      "text": "The rendered grid's Reactive(g => g.RecordClick<TRow>(), pipeline) and its other events handle the grid from the plan's start, and pipeline.Component<FusionGrid>(id) reaches it from any block.",
      "doors": [
       "M12.N3",
@@ -11405,6 +11453,11 @@
      "id": "M21.X43011",
      "rung": "type",
      "defect": "The grid's edit selects take a member of any type (Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGridEditTemplates.cs:27, :42, :129 at 9e30a7bb4) and mark an option selected where the row's member is strictly equal to the option's text (:168 at 9e30a7bb4), so over an int Beds, which the rows hold as a number, no option is equal and the editor opens at its first option on every row, and saving it unchanged writes that option. The rewrite's FusionGridEditTemplates.Select and the dialog form's Select in M21.N23 take the edited member as an Expression<Func<TRow, string?>>, so a select over any other member does not compile."
+    },
+    {
+     "id": "M21.X52005",
+     "rung": "behavior",
+     "defect": "Html.FusionGrid names a field of FusionGridColumns.Of<TRow>().Field only in a column's Field and the edit templates (Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGridHtml.cs:15-16 at 3a6c8f52e), so a field handed to the group settings' columns, the search settings' fields or an aggregate column reaches EJ2 as the text named where Html.FusionGrid renders (FusionGridNames.cs:11 at 3a6c8f52e), which no row holds, and a grid that opens searching its Room column for East shows no row. The helper names the door's field in each of those settings."
     }
    ],
    "promises": [
@@ -11839,6 +11892,14 @@
      "outcome": "The page is refused where the view renders with InvalidOperationException: 'r => r.Status' is edited by a select that offers the value \"Gone to St Mary's\", which Syncfusion's template engine cannot read back as written; give each option a value of plain text: ASCII letters, digits, single spaces, underscores, hyphens and dots.",
      "opposite": "Over Admitted and Gone to St Marys the page renders, and double-clicking Bo's Status cell, Gone to St Marys, opens the select at Gone to St Marys.",
      "defect": "The page renders with the value written raw between the single quotes of the editor's template condition."
+    },
+    {
+     "for": "M21.X52005",
+     "page": "A beds grid rendered by Html.FusionGrid(plan, \"beds\", rows, build => ..) over the rows East 1, West 1 and East 2, of a bed class whose RoomNumber member carries [JsonPropertyName(\"room\")], with a Room column and a Ward column whose fields are FusionGridColumns.Of<RoomBed>().Field(b => b.RoomNumber) and .Field(b => b.Ward), and search settings that search the Room field, named by the same door, for East.",
+     "gesture": "Open the page.",
+     "outcome": "The grid shows two rows, East 1 and East 2, each of the ward East.",
+     "opposite": "West 1, whose room holds no East, is not among the rows.",
+     "defect": "The search settings' field reaches EJ2 as the text named where Html.FusionGrid renders, which no row holds, so the grid shows no row."
     }
    ],
    "verdicts": [

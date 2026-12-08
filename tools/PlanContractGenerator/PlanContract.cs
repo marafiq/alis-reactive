@@ -214,7 +214,7 @@ public sealed class PlanContract
             var isThePlansVersion = type == _root && property.Name == VersionMember;
             var isTheContractsKind = kind is { IsProperty: true } && property.Name == kind.Member;
             Member(property.Name, isTheContractsKind ? Constant(kind!.Text)
-                : isThePlansVersion ? Constant(property.Get!(RuntimeHelpers.GetUninitializedObject(type))!) : Visit(property.PropertyType, member));
+                : isThePlansVersion ? Constant(property.Get!(RuntimeHelpers.GetUninitializedObject(type))!) : Limited(Visit(property.PropertyType, member), property, member));
         }
 
         typeScript.Append('}');
@@ -230,6 +230,41 @@ public sealed class PlanContract
             required.Add(member);
         }
     }
+
+    private Reference Limited(Reference reference, JsonPropertyInfo property, string member)
+    {
+        if (property.AttributeProvider is not MemberInfo declared) return reference;
+        foreach (var limit in declared.GetCustomAttributes(inherit: false))
+        {
+            reference = limit.GetType().FullName switch
+            {
+                "Alis.Reactive.Schema.NotOfKindAttribute" => NotOfKind(reference, (Type)LimitOf(limit, "Kind"), member),
+                "Alis.Reactive.Schema.WholeNumberFromAttribute" => new Reference(reference.TypeScript,
+                    new JsonObject { ["type"] = "integer", ["minimum"] = (int)LimitOf(limit, "Least"), ["maximum"] = (int)LimitOf(limit, "Most") }),
+                "Alis.Reactive.Schema.AtMostOneAttribute" => AtMostOne(Visit(_options.GetTypeInfo(property.PropertyType).ElementType
+                    ?? throw new GrammarRefusedException($"{member} holds at most one item and is no list."), member)),
+                "Alis.Reactive.Schema.ScalarJsonAttribute" => new Reference("string | number | boolean",
+                    new JsonObject { ["type"] = new JsonArray("string", "number", "boolean") }),
+                _ => reference,
+            };
+        }
+
+        return reference;
+    }
+
+    private Reference NotOfKind(Reference reference, Type kind, string member)
+    {
+        if (!_named.TryGetValue(kind, out var name))
+            throw new GrammarRefusedException($"{member} holds no kind {kind.Name} of {reference.TypeScript}.");
+        return new Reference("Exclude<" + reference.TypeScript + ", " + name + ">",
+            new JsonObject { ["allOf"] = new JsonArray(reference.Schema, new JsonObject { ["not"] = new JsonObject { ["$ref"] = "#/$defs/" + name } }) });
+    }
+
+    private static Reference AtMostOne(Reference item)
+        => new("readonly [] | readonly [" + item.TypeScript + "]", new JsonObject { ["type"] = "array", ["items"] = item.Schema, ["maxItems"] = 1 });
+
+    private static object LimitOf(object limit, string name)
+        => limit.GetType().GetProperty(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(limit)!;
 
     private static Reference Constant(object value)
         => new(JsonSerializer.Serialize(value), new JsonObject { ["const"] = JsonSerializer.SerializeToNode(value) });

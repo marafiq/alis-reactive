@@ -7561,6 +7561,21 @@
       ]
     },
     {
+      "feature": "M24.F7",
+      "for": "M24.X52001",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "nativeInputs"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M18.F1",
       "for": "X13.4",
       "index": 0,
@@ -13396,6 +13411,21 @@
       ],
       "parts": [
         "filters"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M24.F5",
+      "for": "M24.X52002",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "inputs"
       ],
       "harness": [
         "seed"
@@ -21167,6 +21197,21 @@
       ]
     },
     {
+      "feature": "M21.F23",
+      "for": "M21.X52005",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M21.F2",
       "for": "M21.X43013",
       "index": 0,
@@ -21176,6 +21221,38 @@
       ],
       "parts": [
         "refusalFusion"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F2",
+      "for": "M21.X52003",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward",
+        "clinicalForm",
+        "clinicalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F2",
+      "for": "M21.X52004",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "grid"
       ],
       "harness": [
         "seed"
@@ -22404,6 +22481,69 @@
         "numbersAsText"
       ],
       "parts": [],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F1",
+      "for": "M2.X50004",
+      "index": 0,
+      "screen": "bench",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "conformance"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M12.F1",
+      "for": "M12.X50001",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabSlot",
+        "notes",
+        "radio",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M12.F1",
+      "for": "M12.X50003",
+      "index": 0,
+      "screen": "bench",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "plugins"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M3.F1",
+      "for": "M3.X50005",
+      "index": 0,
+      "screen": "bench",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "conformance"
+      ],
       "harness": [
         "seed"
       ]

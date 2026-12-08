@@ -3,6 +3,8 @@ using System;
 using System.Collections.Generic;
 using Alis.Reactive.RenderingAndDelivery;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Alis.Reactive.Native.NativeComponents;
 
@@ -20,8 +22,14 @@ public sealed partial class NativeDropDownBuilder
     }
 
     internal partial Rendered<NativeDropDown, TModel> MvcDropDown<TModel, TValue>(InputField<TModel, TValue> field)
-        => field.Render<NativeDropDown>(_hasOptionLabel
-            ? field.Html.DropDownListFor(field.Member, _items, _optionLabel, AttributesUnder(field.Id))
-            : field.Html.DropDownListFor(field.Member, _items, AttributesUnder(field.Id)));
+    {
+        var context = field.Html.ViewContext;
+        var member = context.HttpContext.RequestServices.GetRequiredService<ModelExpressionProvider>().CreateModelExpression(field.Html.ViewData, field.Member);
+        var generator = context.HttpContext.RequestServices.GetRequiredService<IHtmlGenerator>();
+        var selected = generator.GetCurrentValues(context, member.ModelExplorer, member.Name, allowMultiple: false);
+        var sent = context.ViewData.ModelState.TryGetValue(context.ViewData.TemplateInfo.GetFullHtmlFieldName(member.Name), out var entry) && entry is { RawValue: not null };
+        if (!sent && WrittenAs(field.ValueJson) is { } written) selected = new HashSet<string>(selected ?? [], StringComparer.OrdinalIgnoreCase) { written };
+        return field.Render<NativeDropDown>(generator.GenerateSelect(context, member.ModelExplorer, _hasOptionLabel ? _optionLabel : null, member.Name, _items, selected, allowMultiple: false, AttributesUnder(field.Id)));
+    }
 }
 #endif

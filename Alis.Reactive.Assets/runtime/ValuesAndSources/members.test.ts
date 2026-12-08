@@ -197,6 +197,10 @@ describe("when a call runs a declared method, it calls it on its holder as the m
   });
 });
 
+class Task<T> extends Promise<T> {
+  override readonly [Symbol.toStringTag]: string = "Task";
+}
+
 function ofAnotherRealm(source: string): unknown {
   const host = Reflect.get(globalThis, "process") as { getBuiltinModule(name: "vm"): { runInNewContext(source: string): unknown } };
   return host.getBuiltinModule("vm").runInNewContext(source);
@@ -244,6 +248,24 @@ describe("when a read meets a promise where a value is declared (D4.3, D4.4)", (
     });
 
     expect(unheard).toStrictEqual([]);
+  });
+
+  test("PromiseWhereValueStops: a method that returns a promise of a class whose Symbol.toStringTag is Task stops the pipeline, and its rejection adds no second error", async () => {
+    const counter = { total: (): unknown => Task.reject(new Error("The count is out of order.")) };
+
+    const unheard = await rejectionsLeftUnheard(() => {
+      expect(() => called(value(counter), ["total"], "required", () => [], "value")).toThrow(
+        new Stop("The method 'total' returned a promise where its declaration reads a value; a method that returns one is declared with MethodAsync."),
+      );
+    });
+
+    expect(unheard).toStrictEqual([]);
+  });
+
+  test("an object that holds no promise reads as its value though its Symbol.toStringTag names Promise", () => {
+    const booking = { then: (): undefined => undefined, [Symbol.toStringTag]: "Promise" };
+
+    expect(got(value({ booking }), ["booking"], "required")).toStrictEqual(value(booking));
   });
 
   test("an object that is no promise and holds a then member reads as its value", () => {

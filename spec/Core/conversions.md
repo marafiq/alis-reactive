@@ -146,6 +146,9 @@ the forms, since the binding reads `"24:00:00"` as 24 days (the same probe).
 | `timeKey` | `TimeOnly`, net10's alone | text T | `"HH:mm:ss.fffffff"` |
 | `spanKey` | `TimeSpan` | text S | its ticks plus 2^63, as 20 digits through `BigInt` |
 
+A `Date` the keys read is one of any window of the page, a same-origin frame's included, read by the time value the
+platform keeps in it (M3.X50005).
+
 A `DateTime` text with O is outside `dateKey`'s forms, since each host reads it its own way: MVC 10's binding as the
 instant's UTC wall time, System.Text.Json as UTC's for `"Z"` and the server clock's for any other offset, MVC 5's
 `DateTime.Parse` as the server clock's (`probe:core-bound-offset-into-datetime`). A `DateTimeOffset` text with no O is

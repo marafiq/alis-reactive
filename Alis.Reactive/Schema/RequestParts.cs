@@ -55,6 +55,7 @@ internal sealed class StatusRoute
         Do = body;
     }
 
+    [WholeNumberFrom(300, 599)]
     public int Status { get; }
 
     public ErrorBody Kind { get; }

@@ -18,7 +18,7 @@ public static partial class FusionMentionHtml
     private static readonly ConditionalWeakTable<MentionBuilder, Func<ItemNames, MentionFieldSettings>> NamedFields = new();
 
     /// <summary>Names the members of an item the mention shows as its text and holds as its value.</summary>
-    /// <remarks>Type the first lambda's item, as <c>(Resident r) =&gt; r.Name</c>.</remarks>
+    /// <remarks>Type the first lambda's item, as <c>(Resident r) =&gt; r.Name</c>. A list handed to the builder's DataSource reaches it named as the app's JSON names its members.</remarks>
     /// <param name="build">The mention's builder.</param>
     /// <param name="text">The member shown as an item's text.</param>
     /// <param name="value">The member held as an item's value.</param>
@@ -31,7 +31,12 @@ public static partial class FusionMentionHtml
     private static MentionBuilder Built<TModel>(ReactivePlan<TModel> plan, MentionBuilder mention, Action<MentionBuilder> build)
     {
         (build ?? throw new ArgumentNullException(nameof(build)))(mention);
-        if (NamedFields.TryGetValue(mention, out var fields)) mention.Fields(fields(new PlanNames<TModel>(plan)));
+        if (NamedFields.TryGetValue(mention, out var fields))
+        {
+            mention.Fields(fields(new PlanNames<TModel>(plan)));
+            if (mention.model.DataSource is { } items) mention.model.DataSource = FusionData.AsWrittenIfAList(items, plan.Json);
+        }
+
         return mention;
     }
 

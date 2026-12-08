@@ -510,6 +510,21 @@
         {
           "id": "X12.20",
           "rung": "behavior"
+        },
+        {
+          "id": "M12.X50001",
+          "rung": "behavior",
+          "defect": "A method pair's subscribe that returns a promise passes as one that added its listener (Alis.Reactive.Assets/runtime/Vendors/listening.ts:51 at 3a6c8f52e): a vendor whose on adds the listener once its promise settles starts the handler with no word, a release while on waits calls off before the listener is in place, so the listener is installed after its release, and a rejected on or off is never observed. The rewrite refuses such a subscribe as one that threw (D12.8): the handler does not start, and the console names the handler and \"The method 'on' returned a promise, so the listener it adds is not in place when it returns; a method pair adds its listener before it returns.\"; the pair's off takes the listener back once that promise settles, an off that returns a promise is that listener's release error, and neither promise's rejection adds a second error (D4.4)."
+        },
+        {
+          "id": "M12.X50002",
+          "rung": "analyzer",
+          "defect": "ALIS017 refuses a returned unsubscriber whose subscribe's vendor signatures return a promise, and checks no method pair (Alis.Reactive.Analyzers/Vendors/ALIS017MethodMatchesPromise.cs:57-60 at 3a6c8f52e), so ComponentVendor.Define(\"ward\", \"store\", \"on\", \"off\") (N17.7) over a vendor whose on returns a Promise builds and fails only in the browser (M12.X50001). The rewrite's ALIS017 reports a method pair whose subscribe or unsubscribe signatures return a promise: \"Declaration 'Gauge' listens through 'on', whose signatures return a promise; name a method that adds or removes its listener before it returns\"."
+        },
+        {
+          "id": "M12.X50003",
+          "rung": "behavior",
+          "defect": "A raise is heard only after the subscribe that added its listener returns (Alis.Reactive.Assets/runtime/Vendors/listening.ts:14-16 at 3a6c8f52e), so a store whose subscribe hands the new listener its current value before it returns, as a store or a BehaviorSubject does, loses that value, and the handler does not run on it. The rewrite holds each raise made while the subscribe runs and delivers them once it returns, in the order raised; a subscribe that throws or returns no unsubscriber delivers none."
         }
       ],
       "promises": [
@@ -707,6 +722,22 @@
           "outcome": "desk-tally reads 1, and the console's one error is The handler of 'call' on the plugin 'card-radio' did not start: The card radio jammed as it tuned to 'call'.",
           "opposite": "With a radio whose on returns, Open the desk card, Count and Call the ward show 1 in desk-tally, The desk card heard the call in card-heard, and no console error.",
           "defect": "The throw that is no stop leaves the plan's start, so the card's Count handler never starts and desk-tally stays at 0, and the error names no handler."
+        },
+        {
+          "for": "M12.X50001",
+          "page": "The ward radio desk whose page provides the plugin card-radio, subscribed with on and off, whose on returns a promise and adds its listener once that promise settles; Open the desk card loads a card whose plan first listens to the radio's Call, writing into card-heard, and then counts on its Count button through the page's tally into desk-tally; Call the ward makes the radio raise Call.",
+          "gesture": "Click Open the desk card, then Count.",
+          "outcome": "desk-tally reads 1, and the console's one error is The handler of 'call' on the plugin 'card-radio' did not start: The method 'on' returned a promise, so the listener it adds is not in place when it returns; a method pair adds its listener before it returns.",
+          "opposite": "With a radio whose on adds its listener before it returns, Open the desk card, Count and Call the ward show 1 in desk-tally, The desk card heard the call in card-heard, and no console error.",
+          "defect": "The promise passes as a subscribe that added its listener: the console holds no error, and the listener the radio adds once the promise settles hears the call, or stays added past the card's release."
+        },
+        {
+          "for": "M12.X50003",
+          "page": "A freed beds desk whose page provides the plugin bedstore, subscribed by a subscribe that returns its unsubscriber and hands each new listener the bed it last freed, bed 7, before it returns, as a store hands its current value; the page's plan listens to the store's Freed and writes the bed into bed-freed; Free bed 4 makes the store free bed 4.",
+          "gesture": "Open the page, then click Free bed 4.",
+          "outcome": "bed-freed reads 7 once the page opens, then 4 after the click.",
+          "opposite": "The shift log desk's bedstore, whose subscribe hands no value, leaves its bed freed empty until Free bed 4 writes 4.",
+          "defect": "The bed the store hands the listener while its subscribe runs is dropped, so bed-freed stays empty until a bed is freed."
         }
       ],
       "verdicts": []

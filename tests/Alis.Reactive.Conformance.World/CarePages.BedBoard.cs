@@ -20,6 +20,10 @@ public static partial class CarePages
 
     public const string RoomBeds = BedBoard + "room-beds";
 
+    public const string RoomBedsByTheBuilder = RoomBeds + "/by-the-builder";
+
+    public const string RoomBedsOfAWing = RoomBeds + "/of-a-wing";
+
     public const string LinenCount = BedBoard + "linen-count";
 
     public const string ResidentNames = BedBoard + "resident-names";
