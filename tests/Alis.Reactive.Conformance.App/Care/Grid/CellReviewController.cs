@@ -17,6 +17,9 @@ public sealed class CellReviewController : Controller
     [HttpGet(CarePages.GridCellReview)]
     public IActionResult Schedule() => View("/Care/Grid/CellReview.cshtml", _schedule);
 
+    [HttpGet(CarePages.GridVisitSwap)]
+    public IActionResult Swap() => View("/Care/Grid/VisitSwap.cshtml", _schedule);
+
     [HttpPost(CellReviewEvents.PreviewUrl)]
     public IActionResult Preview([FromBody] MarkedVisits? selection)
     {

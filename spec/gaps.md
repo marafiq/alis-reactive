@@ -82,13 +82,13 @@ leaves this file with the unit that closes it, or with the owner's decision that
 15. **A payload member of Int128, UInt128 or Half that markup raises on net10.** A handler reads a payload member
     by the shape `PayloadShapes` names for its type, its lists first and then the start the live form writes
     (`Alis.Reactive/Declarations/PayloadShapes.cs` and `Alis.Reactive/Declarations/Data.cs`), and markup carries
-    each member as text (M1.D3). The lists name none of the three, so a nullable Int128, UInt128 or Half member,
-    whose start is null, reads as text, and a Half member, whose start is the number 0, takes the integer shape where
-    the fractions take their own. A ward's wearable that keeps a resident's skin temperature as a Half of 36.5,
-    raised from a reading's button by `Html.Raises`, is read by the integer shape, and a nullable Int128 ledger total
-    as text, where Dispatch of the same payload carries a number; read at the source and not run. It closes with the
-    three and their nullables on the lists in a net10 file of their own, Half among the fractions, then a browser
-    test that raises each from markup.
+    each member as text (M1.D3). The lists name none of the three, so the whole payload holds none of them as a
+    number, and `Html.Raises` refuses each that holds a value where the view renders, naming Dispatch (M1.X56001):
+    a ward's wearable that keeps a resident's skin temperature as a Half of 36.5, raised from a reading's button, and a
+    nullable Int128 ledger total. Dispatch of the same payload carries a number, and a Half member, whose start is the
+    number 0, takes the integer shape where the fractions take their own; read at the source and not run. It closes
+    with the three and their nullables on the lists in a net10 file of their own, Half among the fractions, which lifts
+    the refusal, then a browser test that raises each from markup.
 
 19. **The schema takes a `set` with no step in its path.** `spec/Core/schema.md` states a `set` takes a `path` of at
     least one step, and no producer writes another: `SetStatement` is sealed with an internal constructor, and each
@@ -134,6 +134,20 @@ leaves this file with the unit that closes it, or with the owner's decision that
     subscribe: `Ownership.tla`'s ListenA adds a listener in one step and `CallbackProperty.tla` models a callback
     property alone. It closes with a spec of the method pair whose subscribe holds a raise, with mutants that deliver
     a held raise before the return, drop one, or deliver after a throw failing TLC.
+
+32. **A typed row read over a list a vendor builder names.** M21.D1 writes the items a view hands a Fusion helper as
+    the plan writes them, and the list a build callback hands EJ2's `DataSource` too where the helper's own door names
+    an item's members (M21.X52003, M21.X52004); any other builder's `DataSource(object)` reached through the build
+    callback stays the vendor's, named by the app's own Newtonsoft settings. A typed read of that list names a row's
+    members by the app's System.Text.Json policy (`Alis.Reactive/PathsAndWire/AppJson.cs:33`): `GetDataList<TRow>()`
+    or `DataSource<TRow>()` on a list box whose items the build callback set
+    (`Alis.Reactive.Fusion/FusionComponents/FusionListBox/FusionListBox.cs:58,163`), or a row read of a grid whose
+    columns are named by strings, whose list `FusionGridHtml.cs:20` writes as the plan writes it only when a typed
+    field is named. Under an app whose Newtonsoft settings name a member otherwise than its System.Text.Json policy,
+    as Newtonsoft's default keeps `ResidentName` where ASP.NET Core's camel case names it `residentName`, the read
+    finds no member and reads nothing. Found by the final review's rerun, read at the source and not run. It closes
+    with one rendered page of a list box of objects set through the build callback with a typed read, then the list
+    written as the plan writes it wherever a typed read can reach it, or that read refused where the view renders.
 
 ## The onboarding tool (module 21)
 

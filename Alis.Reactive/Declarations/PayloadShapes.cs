@@ -33,13 +33,13 @@ internal static class PayloadShapes
         var fields = new Dictionary<string, FieldConversion>(StringComparer.Ordinal);
         foreach (var property in payload.Properties)
         {
-            if (property.Get is null || property.CustomConverter is not null) continue;
-            var member = payload.Options.GetTypeInfo(property.PropertyType);
-            if (HeldWhole(property, payload, member) is { } shape) fields[property.Name] = new FieldConversion(shape, ConversionShapes.NothingOf(member));
+            if (HeldWhole(payload, property) is { } shape) fields[property.Name] = new FieldConversion(shape, ConversionShapes.NothingOf(payload.Options.GetTypeInfo(property.PropertyType)));
         }
 
         return fields.Count == 0 ? null : new ObjectShape(fields);
     }
+
+    internal static bool TakesBackAsItsType(JsonTypeInfo payload, JsonPropertyInfo property) => HeldWhole(payload, property) is not null;
 
     internal static Shape? DateOf(JsonTypeInfo member) => member switch
     {
@@ -57,8 +57,10 @@ internal static class PayloadShapes
         return HoldsAnEnumWrittenAsANumber(member) ? new NullableShape(Number(NumberOf.Integer, member)) : null;
     }
 
-    private static Shape? HeldWhole(JsonPropertyInfo property, JsonTypeInfo holder, JsonTypeInfo member)
+    private static Shape? HeldWhole(JsonTypeInfo holder, JsonPropertyInfo property)
     {
+        if (property.Get is null || property.CustomConverter is not null) return null;
+        var member = holder.Options.GetTypeInfo(property.PropertyType);
         if (member.Kind != JsonTypeInfoKind.None || DateOf(member) is not null) return null;
         var held = Nullable.GetUnderlyingType(member.Type) ?? member.Type;
         if (held == typeof(bool)) return ReadAs(member);

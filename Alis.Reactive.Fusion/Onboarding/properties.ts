@@ -182,13 +182,15 @@ export function declare(context: Context, member: TableMember, owner: ClassEntry
   const pair = twoForms(found);
   const inputUnion = owner === root && input?.value === member.name && found.length > 1 && found.every((branch) => branch.kind === "value");
   const declaredRow = found.length > 0 && found.every((branch) => branch.kind === "row" || branch.kind === "rows") && (value.parts.some((p) => p.kind === "object") || seen?.observed === "mixed:object|row");
+  const [declared] = found;
+  const scalarSeenLive = found.length === 1 && declared?.kind === "value" && declared.type.kind === "named" && declared.type.args.length === 0 && (seen?.observed === "object" || seen?.observed === "element");
   const seenDecides =
     seen !== undefined &&
     !declaredRow &&
     (owner !== root || inputUnion) &&
     !rowOrRows &&
     pair === null &&
-    (["row", "rows", "value"].includes(seen.observed) || (found.length !== 1 && !confirmsUnion) || found.every((branch) => branch.kind === "weak" || branch.kind === "row" || branch.kind === "rows"));
+    (["row", "rows", "value"].includes(seen.observed) || scalarSeenLive || (found.length !== 1 && !confirmsUnion) || found.every((branch) => branch.kind === "weak" || branch.kind === "row" || branch.kind === "rows"));
   if (seenDecides) return declareSeen(context, { ...seen, optional: member.optional, refusesNull: !member.writesNull }, owner);
   const takesNull = owner === root && probe.takesNull.has(config.root.module + "|" + config.root.name + "|" + member.name);
   const nullable = heldNull || takesNull || seen?.readsNull === true;

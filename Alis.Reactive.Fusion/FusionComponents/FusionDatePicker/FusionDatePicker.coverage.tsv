@@ -269,7 +269,7 @@ Popup	allowServerDataBinding	door	Property<bool>
 Popup	appendTo	door	3 overloads
 Popup	close	skip	an event of a nested object: only the component's own events are listened to
 Popup	collision	door	LiveObject<CollisionAxis>
-Popup	content	door	Property<string?>
+Popup	content	door	WriteOnly<string?>
 Popup	content	door	LiveObject<HTMLElement>
 Popup	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Popup	dataBind	door	1 overload
@@ -298,7 +298,7 @@ Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
 Popup	refreshPosition	door	3 overloads
-Popup	relateTo	door	Property<string>
+Popup	relateTo	door	WriteOnly<string>
 Popup	relateTo	door	LiveObject<HTMLElement>
 Popup	removeEventListener	skip	parameter handler has no usable type
 Popup	resolveCollision	door	1 overload

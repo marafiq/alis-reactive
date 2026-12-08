@@ -816,7 +816,7 @@ CellSelectEventArgs	cells	door	LiveObjects<ElementObject>
 CellSelectEventArgs	currentCell	door	LiveObject<ElementObject>
 CellSelectEventArgs	data	door	Property<TRow>
 CellSelectEventArgs	previousRowCell	door	LiveObject<ElementObject>
-CellSelectEventArgs	previousRowCellIndex	door	ReadOnly<int?>
+CellSelectEventArgs	previousRowCellIndex	door	LiveObject<CellSelectEventArgsPreviousRowCellIndex>
 CellSelectEventArgs	foreignKeyData	door	LiveObject<CellSelectEventArgsForeignKeyData>
 CellSelectEventArgs	name	door	Property<string>
 CellSelectEventArgs	selectedRowCellIndex	skip	the probe saw array
@@ -829,7 +829,7 @@ CellSelectingEventArgs	data	door	Property<TRow>
 CellSelectingEventArgs	isCtrlPressed	door	Property<bool>
 CellSelectingEventArgs	isShiftPressed	door	Property<bool>
 CellSelectingEventArgs	previousRowCell	door	LiveObject<ElementObject>
-CellSelectingEventArgs	previousRowCellIndex	door	ReadOnly<int?>
+CellSelectingEventArgs	previousRowCellIndex	door	LiveObject<CellSelectingEventArgsPreviousRowCellIndex>
 CellSelectingEventArgs	foreignKeyData	door	LiveObject<CellSelectingEventArgsForeignKeyData>
 CellSelectingEventArgs	name	door	Property<string>
 CheckBoxChangeEventArgs	cancel	door	Property<bool>
@@ -2308,6 +2308,10 @@ ISelectedCell	cellIndexes	door	Property<IReadOnlyList<int>>
 ISelectedCell	rowIndex	door	Property<int>
 IIndex	cellIndex	door	Property<int>
 IIndex	rowIndex	door	Property<int>
+CellSelectEventArgsPreviousRowCellIndex	cellIndex	door	Property<int>
+CellSelectEventArgsPreviousRowCellIndex	rowIndex	door	Property<int>
+CellSelectingEventArgsPreviousRowCellIndex	cellIndex	door	Property<int>
+CellSelectingEventArgsPreviousRowCellIndex	rowIndex	door	Property<int>
 ColumnDataStateChangeEventArgsAction	cancel	door	Property<bool>
 ColumnDataStateChangeEventArgsAction	columnName	door	Property<string>
 ColumnDataStateChangeEventArgsAction	direction	door	Property<string>

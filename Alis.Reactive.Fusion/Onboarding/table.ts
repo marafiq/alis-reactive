@@ -181,14 +181,18 @@ export function pathType(table: ContractTable, module: string, path: readonly st
   const ids = first === undefined ? [] : (table.names.get(module + "|" + first) ?? []);
   const [only] = ids;
   if (ids.length !== 1 || only === undefined) return undefined;
-  return rest.reduce((id: string | undefined, property) => {
+  return walkedPath(table, only, rest);
+}
+
+export function walkedPath(table: ContractTable, start: string, path: readonly string[]): string | undefined {
+  return path.reduce((id: string | undefined, property) => {
     if (id === undefined) return undefined;
     const refs = membersOf(table, id)
       .filter((member) => member.name === property && !documentedOf(table, member.id).hidden)
       .flatMap((member) => holdsOf(table, member.id, "read").flatMap((hold) => (hold.kind === "object" && hold.ref !== "" ? [hold.ref] : [])));
     const [ref] = refs;
     return refs.length === 1 ? ref : undefined;
-  }, only);
+  }, start);
 }
 
 export function chainTypes(table: ContractTable, chained: string): readonly string[] {

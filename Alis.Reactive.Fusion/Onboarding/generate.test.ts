@@ -401,6 +401,46 @@ invariant("A member the probe saw in a payload EJ2 types as a union of objects t
   );
 });
 
+invariant("A member EJ2 types as one scalar that the probe saw hold an object or an element reads what the probe saw, as a member EJ2's type lacks does.", () => {
+  const build = (t: Table): void => {
+    t.row("type", "lib.dom:HTMLElement", "lib.dom", "HTMLElement", "interface", "HTMLElement");
+    t.holds(t.member("lib.dom:HTMLElement", "id"), "read", "other", "", "string");
+    t.type("api:SelectArgs", "SelectArgs");
+    t.holds(t.member("api:SelectArgs", "anchor"), "read", "other", "", "string");
+    t.holds(t.member("api:SelectArgs", "previousIndex", "property", { optional: true }), "read", "other", "", "number");
+    t.holds(t.member("api:SelectArgs", "rowIndex"), "read", "other", "", "number");
+    const selected = t.member("api:Gauge", "selected", "property", { callable: true });
+    t.holds(selected, "read", "function", "api:Fn");
+    const signature = t.signature(selected);
+    t.holds(signature, "returns", "other", "", "void");
+    t.holds(t.parameter(signature, "args", 0), "value", "object", "api:SelectArgs");
+  };
+  const seen = [
+    "probe\t1\t33.1.47",
+    "observed\tselected",
+    "member\tapi\tSelectArgs\tanchor\tproperty\tfalse\tfalse\tfalse\telement",
+    "member\tapi\tSelectArgs\tpreviousIndex\tproperty\tfalse\ttrue\tfalse\tobject",
+    "type\tapi\tGauge.SelectArgs.previousIndex",
+    "plain\tapi\tGauge.SelectArgs.previousIndex",
+    "member\tapi\tGauge.SelectArgs.previousIndex\tcellIndex\tproperty\tfalse\tfalse\tfalse\tnumber",
+    "member\tapi\tGauge.SelectArgs.previousIndex\trowIndex\tproperty\tfalse\tfalse\tfalse\tnumber",
+    "member\tapi\tSelectArgs\trowIndex\tproperty\tfalse\tfalse\tfalse\tnumber",
+  ].join("\n");
+  assert.deepEqual(lines(gauge(build, seen)).filter((line) => !line.includes(" Selected ")), [
+    "public HTMLElement Anchor => LiveObject<HTMLElement>();",
+    "public SelectArgsPreviousIndex PreviousIndex => LiveObject<SelectArgsPreviousIndex>(optional: true, nullable: true);",
+    "public Property<int> RowIndex => Property<int>();",
+    "public Property<string> Id => Property<string>();",
+    "public Property<int> CellIndex => Property<int>();",
+    "public Property<int> RowIndex => Property<int>();",
+  ]);
+  assert.deepEqual(lines(gauge(build)).filter((line) => !line.includes(" Selected ")), [
+    "public Property<string> Anchor => Property<string>();",
+    "public Property<int> PreviousIndex => Property<int>(optional: true);",
+    "public Property<int> RowIndex => Property<int>();",
+  ]);
+});
+
 invariant("A member or argument under a ROWS name that EJ2 types as its component's fields model holds the caller's row, as an untyped one does.", () => {
   const result = gauge((t) => {
     t.row("type", "dd:FieldSettingsModel", "@syncfusion/ej2-dropdowns", "FieldSettingsModel", "interface", "FieldSettingsModel");
@@ -1909,6 +1949,37 @@ invariant("A union of two forms the probe saw hold one of, on its class or along
     "public Property<string> Target => Property<string>();",
     "public HTMLElement TargetElement => LiveObject<HTMLElement>(name: \"target\");",
     "public Property<string> RelateTo => Property<string>();",
+    "public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: \"relateTo\");",
+  ]);
+  const opened = (t: Table): void => {
+    t.row("type", "lib.dom:HTMLElement", "lib.dom", "HTMLElement", "interface", "HTMLElement");
+    t.holds(t.member("lib.dom:HTMLElement", "id"), "read", "other", "", "string");
+    t.type("api:Preventable", "Preventable");
+    t.holds(t.member("api:Preventable", "cancel"), "read", "other", "", "boolean");
+    t.type("api:PopupArgs", "PopupArgs");
+    t.holds(t.member("api:PopupArgs", "popup"), "read", "object", "api:Pop");
+    t.type("api:Pop", "Pop", "class");
+    const relateTo = t.member("api:Pop", "relateTo");
+    t.holds(relateTo, "read", "object", "lib.dom:HTMLElement", "", 0);
+    t.holds(relateTo, "read", "other", "", "string", 1);
+    const open = t.member("api:Gauge", "open", "property", { callable: true });
+    t.holds(open, "read", "function", "api:Fn");
+    const signature = t.signature(open);
+    t.holds(signature, "returns", "other", "", "void");
+    const args = t.parameter(signature, "args", 0);
+    t.holds(args, "value", "object", "api:Preventable", "", 0);
+    t.holds(args, "value", "object", "api:PopupArgs", "", 1);
+  };
+  const heard = [
+    "probe\t1\t33.1.47",
+    "observed\topen",
+    "type\tapi\tGauge.open",
+    "member\tapi\tGauge.open\tpopup\tproperty\tfalse\tfalse\tfalse\tobject",
+    "type\tapi\tGauge.open.popup",
+    "member\tapi\tGauge.open.popup\trelateTo\tproperty\tfalse\tfalse\tfalse\telement",
+  ].join("\n");
+  assert.deepEqual(lines(gauge(opened, heard)).filter((line) => line.includes("RelateTo")), [
+    "public WriteOnly<string> RelateTo => WriteOnly<string>();",
     "public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: \"relateTo\");",
   ]);
 });

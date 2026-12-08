@@ -34,6 +34,7 @@ public static class Promises
         public const string M1_X11_1 = "M1.F2 M1.X11 1";
         public const string M1_X11_2 = "M1.F2 M1.X11 2";
         public const string M1_X48008_0 = "M1.F2 M1.X48008 0";
+        public const string M1_X56001_0 = "M1.F2 M1.X56001 0";
     }
 
     public static class M2_F1
@@ -1264,6 +1265,7 @@ public static class Promises
         public const string M21_X41004_0 = "M21.F23 M21.X41004 0";
         public const string M21_X213_0 = "M21.F23 M21.X213 0";
         public const string M21_X52005_0 = "M21.F23 M21.X52005 0";
+        public const string M21_X55002_0 = "M21.F23 M21.X55002 0";
     }
 
     public static class M21_F24

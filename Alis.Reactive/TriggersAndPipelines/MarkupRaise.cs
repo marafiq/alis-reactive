@@ -6,6 +6,7 @@ using System.Net;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
+using Alis.Reactive.Declarations;
 using Alis.Reactive.PathsAndWire;
 using Alis.Reactive.TypeKnowledge;
 
@@ -87,6 +88,11 @@ internal static class MarkupRaise
         => new($"'{AsCSharpNamesIt(payload, member)}' is a {ClassNames.AsCSharpWritesIt(member.PropertyType)}, and markup carries each member of the payload it raises as the text of one "
             + "attribute, so a member it carries is text, a number, a bool, a date, a Guid or an enum. " + cure);
 
+    private static InvalidOperationException ReadBackAsText(JsonTypeInfo payload, JsonPropertyInfo member, JsonElement held)
+        => new($"'{AsCSharpNamesIt(payload, member)}' is written as {held.GetRawText()}{(member.CustomConverter is null ? "" : " by its own JSON converter")}, and markup carries each member of the payload it raises "
+            + "as the text of one attribute, which a handler takes back as a number or a bool only for an sbyte, byte, short, ushort, int, uint, long, ulong, float, double, decimal, bool or enum member "
+            + "with no JSON converter of its own. Raise the payload from a pipeline, with p.Dispatch.");
+
     private static InvalidOperationException NamedSoNoAttributeCarriesIt(JsonTypeInfo payload, JsonPropertyInfo member, string cure)
         => new($"'{AsCSharpNamesIt(payload, member)}' is named '{member.Name}', and markup carries each member of the payload it raises as an "
             + "attribute whose name the browser lowercases, so a name it carries is camel case: a lowercase first letter, then letters, digits or underscores. " + cure);
@@ -117,6 +123,7 @@ internal static class MarkupRaise
     {
         JsonValueKind.String => held.ToString(),
         JsonValueKind.Object or JsonValueKind.Array => throw HoldsARecordOrAList(payload, member, ByDispatch.ForARecordOrAList),
+        _ when !PayloadShapes.TakesBackAsItsType(payload, member) => throw ReadBackAsText(payload, member, held),
         _ => held.GetRawText(),
     };
 }

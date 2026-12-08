@@ -59,7 +59,12 @@ public static class PlanHtml
     public static IHtmlString Raises<TModel, TPayload>(this HtmlHelper<TModel> html, ReactivePlan<TModel> plan, AppEvent<TPayload> appEvent) => new HtmlString(MarkupRaise.Of(appEvent));
 
     /// <summary>Marks an element so that a click at or inside it raises an app event with a payload.</summary>
-    /// <remarks>Write it inside the element's tag. Each member is named as the app's JSON names it, and the event's handlers read the payload as they read a step's dispatch of it.</remarks>
+    /// <remarks>
+    /// Write it inside the element's tag. Each member is named as the app's JSON names it, and the event's handlers read
+    /// the payload as they read a step's dispatch of it. Markup carries each member as text, so a member that holds a
+    /// record or a list, or a number or a bool its handlers would not take back from that text, as one its own JSON
+    /// converter writes, is refused where the view renders, naming p.Dispatch.
+    /// </remarks>
     /// <typeparam name="TModel">The model of the view.</typeparam>
     /// <typeparam name="TPayload">The class of the payload.</typeparam>
     /// <param name="html">The view's HTML helper.</param>

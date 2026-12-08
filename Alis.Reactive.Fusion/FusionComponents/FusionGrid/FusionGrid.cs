@@ -2356,8 +2356,8 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Defines the previously selected cell element.</summary>
         public ElementObject PreviousRowCell => LiveObject<ElementObject>(optional: true, nullable: true);
 
-        /// <summary>Defines the previously selected cell index.</summary>
-        public ReadOnly<int?> PreviousRowCellIndex => ReadOnly<int?>(optional: true);
+        /// <summary>Gets previousRowCellIndex, which EJ2 passes here at run time (seen by the probe).</summary>
+        public CellSelectEventArgsPreviousRowCellIndex PreviousRowCellIndex => LiveObject<CellSelectEventArgsPreviousRowCellIndex>(optional: true, nullable: true);
 
         /// <summary>Gets foreignKeyData, which EJ2 passes here at run time (seen by the probe).</summary>
         public CellSelectEventArgsForeignKeyData ForeignKeyData => LiveObject<CellSelectEventArgsForeignKeyData>();
@@ -2403,8 +2403,8 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Defines the previously selected cell element.</summary>
         public ElementObject PreviousRowCell => LiveObject<ElementObject>(optional: true, nullable: true);
 
-        /// <summary>Defines the previously selected cell index.</summary>
-        public ReadOnly<int?> PreviousRowCellIndex => ReadOnly<int?>(optional: true);
+        /// <summary>Gets previousRowCellIndex, which EJ2 passes here at run time (seen by the probe).</summary>
+        public CellSelectingEventArgsPreviousRowCellIndex PreviousRowCellIndex => LiveObject<CellSelectingEventArgsPreviousRowCellIndex>(optional: true, nullable: true);
 
         /// <summary>Gets foreignKeyData, which EJ2 passes here at run time (seen by the probe).</summary>
         public CellSelectingEventArgsForeignKeyData ForeignKeyData => LiveObject<CellSelectingEventArgsForeignKeyData>();
@@ -6239,10 +6239,32 @@ public sealed class FusionGrid : FusionComponent
         public Property<int> RowIndex => Property<int>(optional: true);
     }
 
+    /// <summary>What EJ2 passes or holds as Grid.CellSelectEventArgs.previousRowCellIndex.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.CellSelectEventArgs.previousRowCellIndex")]
+    public sealed class CellSelectEventArgsPreviousRowCellIndex : JsObject
+    {
+        /// <summary>Gets cellIndex, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<int> CellIndex => Property<int>();
+
+        /// <summary>Gets rowIndex, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<int> RowIndex => Property<int>();
+    }
+
     /// <summary>What EJ2 passes or holds as Grid.CellSelectEventArgs.foreignKeyData.</summary>
     [Mirrors("@syncfusion/ej2-grids", "Grid.CellSelectEventArgs.foreignKeyData")]
     public sealed class CellSelectEventArgsForeignKeyData : JsObject
     {
+    }
+
+    /// <summary>What EJ2 passes or holds as Grid.CellSelectingEventArgs.previousRowCellIndex.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "Grid.CellSelectingEventArgs.previousRowCellIndex")]
+    public sealed class CellSelectingEventArgsPreviousRowCellIndex : JsObject
+    {
+        /// <summary>Gets cellIndex, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<int> CellIndex => Property<int>();
+
+        /// <summary>Gets rowIndex, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<int> RowIndex => Property<int>();
     }
 
     /// <summary>What EJ2 passes or holds as Grid.CellSelectingEventArgs.foreignKeyData.</summary>

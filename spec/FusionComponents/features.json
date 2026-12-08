@@ -6744,6 +6744,11 @@
      "id": "M21.X51002",
      "rung": "refusal",
      "defect": "The rewrite's FusionDatePicker, FusionDateTimePicker and FusionTimePicker take the bound member's type as their type argument, held to a DateTime or a DateTimeOffset by ALIS037 (M21.X702, M21.X706, M21.X713), and the analyzers no unit has built wait until after 1.0 (the owner, 2026-11-15), so a picker over a member of another type, net10's DateOnly and TimeOnly among them, renders: its value is a JavaScript date, which the plan reads into that member's text shape as nothing, so the pick is lost and the request sends the member's blank, 0001-01-01 for a DateOnly. Each render helper refuses it where the view renders, before it is written (D17.5): \"FusionDatePickerHtml.FusionDatePicker binds 'Day', a member that holds no DateTime or DateTimeOffset, and the picker's value is a JavaScript date, which the plan sends as one of those alone; bind a DateTime, a DateTimeOffset or the nullable form of either.\""
+    },
+    {
+     "id": "M21.X55001",
+     "rung": "type",
+     "defect": "The generator read the probe's record of DatePicker's open and close payloads, which it names by the event because EJ2 types each as PreventableEventArgs | PopupObjectArgs, through a path whose first segment it took for a type name (Alis.Reactive.Fusion/Onboarding/context.ts:71 and table.ts:181-183 at d863075aa), so nothing the probe saw there reached Popup, and relateTo and content, which EJ2 types HTMLElement | string and the probe saw hold an element on every call, were declared Property<string> and Property<string?> on FusionDatePicker.Popup (Alis.Reactive.Fusion/FusionComponents/FusionDatePicker/FusionDatePicker.cs:884, :797 at d863075aa): a view that read opening.Popup.RelateTo as text compiled and read an element. The generator reaches a class along a payload path that starts at its event's name through the types that event's payload declares, as it does along one that starts at the payload's type, so the rewrite's FusionDatePicker in M21.N15 declares RelateTo and Content WriteOnly, a read of either does not compile (CS1503), and RelateToElement and ContentElement read the element EJ2 holds."
     }
    ],
    "promises": [
@@ -11484,6 +11489,11 @@
      "id": "M21.X52005",
      "rung": "behavior",
      "defect": "Html.FusionGrid names a field of FusionGridColumns.Of<TRow>().Field only in a column's Field and the edit templates (Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGridHtml.cs:15-16 at 3a6c8f52e), so a field handed to the group settings' columns, the search settings' fields or an aggregate column reaches EJ2 as the text named where Html.FusionGrid renders (FusionGridNames.cs:11 at 3a6c8f52e), which no row holds, and a grid that opens searching its Room column for East shows no row. The helper names the door's field in each of those settings."
+    },
+    {
+     "id": "M21.X55002",
+     "rung": "behavior",
+     "defect": "The generator kept the scalar EJ2 declares for a payload member the probe saw hold an object, as it let the record decide only for a union, an untyped member or a row (Alis.Reactive.Fusion/Onboarding/properties.ts:185-192 at d863075aa), so CellSelectEventArgs.PreviousRowCellIndex and CellSelectingEventArgs.PreviousRowCellIndex were ReadOnly<int?> (Alis.Reactive.Fusion/FusionComponents/FusionGrid/FusionGrid.cs:2360, :2407 at d863075aa), where EJ2 declares number and hands the previous cell's row and cell index as one object (@syncfusion/ej2-grids/src/grid/actions/selection.js:1050), and no view could read which cell was chosen before. What a member reads fits its C# type (D17.5), so a member EJ2 declares as one scalar and the probe saw hold an object or an element reads what the probe saw: the rewrite's FusionGrid in M21.N23 reads each as a live object of RowIndex and CellIndex."
     }
    ],
    "promises": [
@@ -11926,6 +11936,14 @@
      "outcome": "The grid shows two rows, East 1 and East 2, each of the ward East.",
      "opposite": "West 1, whose room holds no East, is not among the rows.",
      "defect": "The search settings' field reaches EJ2 as the text named where Html.FusionGrid renders, which no row holds, so the grid shows no row."
+    },
+    {
+     "for": "M21.X55002",
+     "page": "A visit swap page whose FusionGrid of Mara Ellis, Hugo Ives and Nina Rao's visits marks one cell at a time, and whose CellSelected handler writes the row and the column of the visit chosen before it into two outputs.",
+     "gesture": "Click Mara Ellis's Courtyard walk, then click Nina Rao's Speech practice.",
+     "outcome": "The visit to move shows row 0 and column 2, Mara Ellis's Courtyard walk.",
+     "opposite": "Neither output shows row 2 or column 3, the cell of Speech practice, the visit chosen last.",
+     "defect": "The door reads the cell chosen last, or reads no index of the cell chosen before."
     }
    ],
    "verdicts": [

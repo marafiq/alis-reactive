@@ -155,6 +155,14 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M1.F2 M1.X56001 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/TriggersAndPipelines/BedAssignmentOfABed.cshtml",
+      "/Refusals/TriggersAndPipelines/BedAssignmentOfAnImportedBed.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M1.F2 M1.X8 0": {
     "modules": [],
     "views": [
@@ -3181,6 +3189,13 @@
     "modules": [],
     "views": [
       "/Care/BedBoard/RoomBedsOfAWing.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F23 M21.X55002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Grid/VisitSwap.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },

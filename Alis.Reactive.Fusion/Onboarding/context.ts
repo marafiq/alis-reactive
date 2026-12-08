@@ -3,7 +3,7 @@ import type { CsType, DataRecord, Door, Skip, Verdict } from "./ir.ts";
 import { modulePascal, pascal, reserved } from "./names.ts";
 import { refusal } from "./reasons.ts";
 import type { ProbeRecord } from "./record.ts";
-import { declaredTwice, documentedOf, membersOf, pathType, typeId, type ContractTable } from "./table.ts";
+import { declaredTwice, documentedOf, holdsOf, membersOf, parametersOf, pathType, signaturesOf, typeId, walkedPath, type ContractTable } from "./table.ts";
 
 export interface ClassEntry {
   readonly name: string;
@@ -63,12 +63,28 @@ export interface Context {
   readonly observedAt: ReadonlyMap<string, ReadonlyMap<string, readonly string[]>>;
 }
 
-function observedAt(table: ContractTable, config: GenerateConfig, probe: ProbeRecord): ReadonlyMap<string, ReadonlyMap<string, readonly string[]>> {
+function payloadTypes(table: ContractTable, rootId: string, event: string): readonly string[] {
+  const member = membersOf(table, rootId).find((candidate) => candidate.name === event);
+  const [signature] = member === undefined ? [] : signaturesOf(table, member.id);
+  const [first] = signature === undefined ? [] : parametersOf(table, signature.id);
+  return first === undefined ? [] : holdsOf(table, first.id, "value").flatMap((hold) => (hold.kind === "object" && hold.ref !== "" ? [hold.ref] : []));
+}
+
+function reachedType(table: ContractTable, rootId: string, module: string, path: readonly string[]): string | undefined {
+  const named = pathType(table, module, path);
+  if (named !== undefined) return named;
+  const [event = "", ...rest] = path;
+  const reached = new Set(payloadTypes(table, rootId, event).flatMap((start) => walkedPath(table, start, rest) ?? []));
+  const [only] = reached;
+  return reached.size === 1 ? only : undefined;
+}
+
+function observedAt(table: ContractTable, config: GenerateConfig, probe: ProbeRecord, rootId: string): ReadonlyMap<string, ReadonlyMap<string, readonly string[]>> {
   const found = new Map<string, Map<string, string[]>>();
   for (const [key, members] of probe.members) {
     const [module = "", mirror = ""] = key.split("|");
     const segments = mirror.split(".");
-    const ref = pathType(table, module, segments[0] === config.root.name ? segments.slice(1) : segments);
+    const ref = reachedType(table, rootId, module, segments[0] === config.root.name ? segments.slice(1) : segments);
     if (ref === undefined) continue;
     const held = found.get(ref) ?? new Map<string, string[]>();
     for (const member of members) held.set(member.name, [...(held.get(member.name) ?? []), member.observed]);
@@ -104,7 +120,7 @@ export function createContext(table: ContractTable, config: GenerateConfig, prob
     enums: new Map(),
     records: new Map(),
     building: new Set(),
-    observedAt: observedAt(table, config, probe),
+    observedAt: observedAt(table, config, probe, rootId),
   };
 }
 

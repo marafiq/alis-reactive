@@ -41,6 +41,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A union of two forms the probe saw hold one of, on its class or along a payload path that reaches its class, reads that form alone where what it saw names one form: the other is written only, or has no door where it cannot be written.
 - A nested object is mirrored at any depth, each type once.
 - A member the probe saw in a payload EJ2 types as a union of objects takes the object type a branch declares for it.
+- A member EJ2 types as one scalar that the probe saw hold an object or an element reads what the probe saw, as a member EJ2's type lacks does.
 - A member or argument under a ROWS name that EJ2 types as its component's fields model holds the caller's row, as an untyped one does.
 - EJ2's Record of string keys reads as the untyped object it is, so under a ROWS name it holds the caller's row.
 - A string member whose declared text joins string with one EJ2 enum, or with literals EJ2 declares under that name alone, is that enum.

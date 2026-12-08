@@ -68,7 +68,9 @@ The meanings `M1.D1` to `M1.D3` are in `spec/TriggersAndPipelines/features.json`
   named in the core's `data-alis-null`: the redesign drops it (`Alis.Reactive/Razor/MarkupRaise.cs:26` at 65fdf118d) and
   hands `{}` for markup with no payload (`Alis.Reactive.Assets/runtime/plugins/document.ts:65-73` at 65fdf118d), which
   its reads take as missing, like null, while D4.2 reads a member a present payload lacks as its start. The refusals of a record, a
-  list and a name an attribute cannot carry back stay (`Alis.Reactive/Razor/MarkupRaise.cs:36-56` at 65fdf118d); under
+  list and a name an attribute cannot carry back stay (`Alis.Reactive/Razor/MarkupRaise.cs:36-56` at 65fdf118d), and a
+  member written as a number or a boolean that its handler would read as markup's text, as one its own JSON converter
+  writes, is refused too, naming `Dispatch`; under
   an app whose naming starts a name with a capital letter, every markup payload member is refused, naming `Dispatch`.
 - Two declarations of one name are one DOM event, so a handler of one hears the other's dispatch with another payload
   type. The redesign's own test app declares `DeskEvents.Rang` as an `AppEvent<BellRang>` and `HallEvents.Rang` as an
