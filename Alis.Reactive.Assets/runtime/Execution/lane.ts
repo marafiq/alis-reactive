@@ -1,4 +1,4 @@
-import type { Owner } from "../OwnershipAndState/index";
+import { isLive, type Owner } from "../OwnershipAndState/index";
 import { assertNever, type Policy, type Statement } from "../Schema/index";
 import type { Context } from "./context";
 import { Run } from "./run";
@@ -20,7 +20,7 @@ export class Lane {
   }
 
   raise(context: Raised): void {
-    if (this.#disposed) return;
+    if (this.#disposed || !isLive(this.#owner)) return;
     switch (this.#policy) {
       case "overlap":
         this.#begins(context);

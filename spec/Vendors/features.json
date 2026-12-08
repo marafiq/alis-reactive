@@ -525,6 +525,21 @@
           "id": "M12.X50003",
           "rung": "behavior",
           "defect": "A raise is heard only after the subscribe that added its listener returns (Alis.Reactive.Assets/runtime/Vendors/listening.ts:14-16 at 3a6c8f52e), so a store whose subscribe hands the new listener its current value before it returns, as a store or a BehaviorSubject does, loses that value, and the handler does not run on it. The rewrite holds each raise made while the subscribe runs and delivers them once it returns, in the order raised; a subscribe that throws or returns no unsubscriber delivers none."
+        },
+        {
+          "id": "M12.X57001",
+          "rung": "behavior",
+          "defect": "A raise a store hands its listener while its subscribe runs is delivered before the owner holds the listener's removal and the handler's lane (Alis.Reactive.Assets/runtime/Execution/start.ts:59-86 at d863075aa, Alis.Reactive.Assets/runtime/Vendors/listening.ts:16-19), so a slot's handler that such a raise runs and that unloads its own slot releases an owner that holds neither: the listener and the lane outlive the slot, the store's next raise runs the handler again, and the plan's later handlers start on the released owner and are never removed. The rewrite hands the owner the removal and the lane before a held raise reaches the listener, and a plan whose start ended its owner starts none of its later handlers (D12.4, D17.3)."
+        },
+        {
+          "id": "M12.X57003",
+          "rung": "behavior",
+          "defect": "A listen step takes its object only after the subscribe returns (Alis.Reactive.Assets/runtime/Execution/listen.ts:29-32 at d863075aa), so the raise a store hands as it subscribes runs the step's block before the object is taken, and a block whose raise reaches the same step again subscribes a second listener: each later raise runs the block twice, or, with a store that hands its value to every subscribe, the step subscribes again until the stack overflows. The rewrite takes the object before it subscribes and gives it back when the subscribe throws (D12.8)."
+        },
+        {
+          "id": "M12.X57004",
+          "rung": "behavior",
+          "defect": "The unsubscriber a returned subscribe gave is called and its result dropped (Alis.Reactive.Assets/runtime/Vendors/listening.ts:86-91 at d863075aa), so one that returns a promise passes as a removal: the release reports nothing while the listener is not gone, and a rejection of that promise is never observed. The rewrite holds it to a method pair's unsubscribe: the promise is that listener's release error, named in the release's one error, and its rejection adds no second error (D4.4, D12.5)."
         }
       ],
       "promises": [
@@ -738,6 +753,30 @@
           "outcome": "bed-freed reads 7 once the page opens, then 4 after the click.",
           "opposite": "The shift log desk's bedstore, whose subscribe hands no value, leaves its bed freed empty until Free bed 4 writes 4.",
           "defect": "The bed the store hands the listener while its subscribe runs is dropped, so bed-freed stays empty until a bed is freed."
+        },
+        {
+          "for": "M12.X57001",
+          "page": "A bed watch desk whose page provides the plugin bedstore, subscribed by a subscribe that returns its unsubscriber and hands each new listener the bed it last freed, bed 7, before it returns, as a store hands its current value, and that shows in store-listeners how many listen to it; Free bed 4 makes the store free bed 4, Open the bed card loads the bed card into bed-card, and Call the ward raises the page's ward call. The bed card's plan first listens to the store's Freed, appending the bed to the page's card-log, unloading bed-card and then appending after closing; it then listens to Freed again, writing the bed into the card's last freed, and then handles the ward call, writing The bed card heard the call into card-call, outside the slot.",
+          "gesture": "Click Open the bed card, then Free bed 4, then Call the ward.",
+          "outcome": "card-log reads 7 once the card opens, the card's heading is gone and store-listeners reads 0; after Free bed 4 card-log still reads 7, after Call the ward card-call is empty, and the console holds no error.",
+          "opposite": "With a store that hands no bed as it subscribes, Open the bed card leaves the card open, card-log empty and store-listeners at 2, and Call the ward writes The bed card heard the call into card-call.",
+          "defect": "The owner's release runs before it holds the listener's removal, and the plan's later handlers start on the released owner: the store keeps the card's listeners, so store-listeners reads 1 or more, Free bed 4 appends 4, and Call the ward writes The bed card heard the call into card-call."
+        },
+        {
+          "for": "M12.X57003",
+          "page": "The bed watch desk whose bedstore hands each new listener bed 7 as it subscribes; its Watch the beds raises the page's watch, whose handler listens to the store's Freed with a block that appends the bed to watch-log and raises the watch again, so the block's raise reaches the same listen step.",
+          "gesture": "Click Watch the beds, then Free bed 4.",
+          "outcome": "watch-log reads 7 after Watch the beds and 74 after Free bed 4, and the console holds no error.",
+          "opposite": "Click Watch the beds a second time before Free bed 4: watch-log still reads 7, since the step reached again adds no listener.",
+          "defect": "The step takes the store after its subscribe returns, so the raise the subscribe hands reaches the step again before it is taken and subscribes again: watch-log reads 7 more than once, and Free bed 4 appends 4 more than once."
+        },
+        {
+          "for": "M12.X57004",
+          "page": "The bed watch desk whose bedstore hands no bed as it subscribes and whose unsubscriber is an async function that rejects with The bed store could not let go of its listener.; Open the bed card loads the bed card, which listens to the store's Freed twice, and Close the bed card unloads bed-card.",
+          "gesture": "Click Open the bed card, then Close the bed card.",
+          "outcome": "The card's heading is gone, and the console's one error names the promise once for each of the card's two listeners: Releasing the slot 'bed-card' threw, and every owner was released past it: the slot 'bed-card' threw while removing its listeners (The unsubscriber of the method 'subscribe' returned a promise, so the listener it removes is not gone when it returns; an unsubscriber removes its listener before it returns.); the slot 'bed-card' threw while removing its listeners (The unsubscriber of the method 'subscribe' returned a promise, so the listener it removes is not gone when it returns; an unsubscriber removes its listener before it returns.)",
+          "opposite": "With the store whose unsubscriber returns nothing, the bed card that hears bed 7 as it opens closes itself, and the console holds no error.",
+          "defect": "The promise passes as a removal: the release reports nothing, so the console holds no error, and the rejection is never observed."
         }
       ],
       "verdicts": []

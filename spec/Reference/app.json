@@ -22289,6 +22289,30 @@
     },
     {
       "feature": "M17.F1",
+      "for": "M17.X57002",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "innerSlot",
+        "notes",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Composition.tla:Answer",
+          "on": "the card desk's answer to round 1"
+        }
+      ]
+    },
+    {
+      "feature": "M17.F1",
       "for": "M17.X45003",
       "index": 0,
       "screen": "record",
@@ -22586,6 +22610,53 @@
       ],
       "parts": [
         "plugins"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M12.F1",
+      "for": "M12.X57001",
+      "index": 0,
+      "screen": "bench",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "plugins",
+        "benchSlot"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M12.F1",
+      "for": "M12.X57003",
+      "index": 0,
+      "screen": "bench",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "plugins"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M12.F1",
+      "for": "M12.X57004",
+      "index": 0,
+      "screen": "bench",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "plugins",
+        "benchSlot"
       ],
       "harness": [
         "seed"

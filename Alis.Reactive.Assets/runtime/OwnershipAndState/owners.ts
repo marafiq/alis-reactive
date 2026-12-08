@@ -21,6 +21,8 @@ interface LiveSlot {
 
 const liveSlots = new Map<string, LiveSlot>();
 
+const closed = new WeakSet<Owner>();
+
 export const page: Owner = new Holdings();
 
 export function slotOwner(container: Placed, announcesUnmount: AnnouncesUnmount): Owner {
@@ -54,14 +56,27 @@ export function ownersEndedBy(container: Placed): Owner[] {
   return leavingWith(container).map((slot) => slot.owner);
 }
 
+export function isLive(owner: Owner): boolean {
+  return !closed.has(owner);
+}
+
+export function closeWith(container: Placed): Owner[] {
+  return closes(leavingWith(container)).map((slot) => slot.owner);
+}
+
 export function endRunsWith(container: Placed): Thrown[] {
-  return leavingWith(container).flatMap((slot) => slot.owner.endsRuns().map((thrown) => ({ slot: slot.container.id, ...thrown })));
+  return closes(leavingWith(container)).flatMap((slot) => slot.owner.endsRuns().map((thrown) => ({ slot: slot.container.id, ...thrown })));
 }
 
 export function releaseSlot(container: Placed): Thrown[] {
-  const leaving = leavingWith(container);
+  const leaving = closes(leavingWith(container));
   for (const slot of leaving) liveSlots.delete(slot.container.id);
   return leaving.flatMap((slot) => slot.owner.release().map((thrown) => ({ slot: slot.container.id, ...thrown })));
+}
+
+function closes(leaving: LiveSlot[]): LiveSlot[] {
+  for (const slot of leaving) closed.add(slot.owner);
+  return leaving;
 }
 
 function leavingWith(container: Placed): LiveSlot[] {

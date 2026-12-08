@@ -790,6 +790,9 @@ public static class Promises
         public const string X12_20_0 = "M12.F1 X12.20 0";
         public const string M12_X50001_0 = "M12.F1 M12.X50001 0";
         public const string M12_X50003_0 = "M12.F1 M12.X50003 0";
+        public const string M12_X57001_0 = "M12.F1 M12.X57001 0";
+        public const string M12_X57003_0 = "M12.F1 M12.X57003 0";
+        public const string M12_X57004_0 = "M12.F1 M12.X57004 0";
     }
 
     public static class M12_F2
@@ -898,6 +901,8 @@ public static class Promises
         public const string X11_28_0 = "M17.F1 X11.28 0";
         [Holds(CompositionGate.Answer)]
         public const string M17_X45002_0 = "M17.F1 M17.X45002 0";
+        [Holds(CompositionGate.Answer)]
+        public const string M17_X57002_0 = "M17.F1 M17.X57002 0";
         [Holds(CompositionGate.Answer)]
         public const string M17_X45003_0 = "M17.F1 M17.X45003 0";
     }

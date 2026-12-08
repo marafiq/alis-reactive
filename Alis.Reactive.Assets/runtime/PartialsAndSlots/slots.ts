@@ -1,4 +1,5 @@
 import {
+  closeWith,
   endRunsWith,
   ownerAround,
   ownersEndedBy,
@@ -139,7 +140,7 @@ export class Slots<Element extends Placed, Content> {
     const released = new Promise<Released>((settled) => {
       settles = settled;
     });
-    const asker = this.#page.cuts(ownersEndedBy(container), () => {
+    const asker = this.#page.cuts(closeWith(container), () => {
       settles(this.#settledAfterTheWait(key, container, endedAtTheCut, fills));
     });
     switch (asker) {

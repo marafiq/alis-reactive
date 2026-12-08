@@ -1,0 +1,37 @@
+@using Alis.Reactive.Conformance.App.Bench
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model BedWatchBoard
+@{
+    Layout = "/Bench/Plugins/_ScriptedLayout.cshtml";
+    ViewData["Title"] = "Bed watch";
+    var plan = Html.ReactivePlan<BedWatchBoard>();
+}
+<h1>Bed watch</h1>
+<button type="button" @Html.Raises(plan, BedWatchButtons.OpenTheBedCard)>Open the bed card</button>
+<button type="button" @Html.Raises(plan, BedWatchButtons.CloseTheBedCard)>Close the bed card</button>
+<button type="button" @Html.Raises(plan, BedWatchButtons.CallTheWard)>Call the ward</button>
+<button type="button" @Html.Raises(plan, BedWatchButtons.WatchTheBeds)>Watch the beds</button>
+<button type="button" id="free-bed-4">Free bed 4</button>
+<dl>
+    <dt>Card log</dt>
+    <dd id="card-log"></dd>
+    <dt>Card call</dt>
+    <dd id="card-call"></dd>
+    <dt>Watch log</dt>
+    <dd id="watch-log"></dd>
+    <dt>Store listeners</dt>
+    <dd id="store-listeners">0</dd>
+</dl>
+<section id="bed-card" aria-label="Bed card"></section>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(BedWatchButtons.OpenTheBedCard, pipeline => pipeline.Get(BedWatchEndpoints.Card).Into("bed-card"))
+        .CustomEvent(BedWatchButtons.CloseTheBedCard, pipeline => pipeline.Unload("bed-card"))
+        .CustomEvent(BedWatchButtons.WatchTheBeds, pipeline => pipeline.Listen(pipeline.Plugin<BedStore>(), store => store.Freed, (freed, heard) =>
+        {
+            heard.Element("watch-log").Text.Append(freed.Bed);
+            heard.Dispatch(BedWatchButtons.WatchTheBeds);
+        })));
+}
+@Html.RenderPlan(plan)

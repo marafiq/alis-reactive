@@ -5,7 +5,7 @@ CONSTANT Mutant
 
 Mutants == {"none", "DisposeLeavesRunsGoing", "ReplaceKeepsOld", "SkipStartsAnyway", "AllSettledEarly",
             "BranchStopStopsOthers", "ReleaseBeforeFinally", "JoinAtTheBranchAwait", "ReplaceSparesTheFinally",
-            "ErrorRunsTheTail", "RaisedRunBeginsInTheRaise", "ReleaseAtTheBranchReturn"}
+            "ErrorRunsTheTail", "RaisedRunBeginsInTheRaise", "ReleaseAtTheBranchReturn", "ClosesLaneByLane"}
 
 ASSUME Mutant \in Mutants
 
@@ -14,13 +14,15 @@ Branches == {"one", "two"}
 
 VARIABLES policy, owner, pc, completion, routeRan, finallyRan, decided, ranWhileDisposed, branch,
           branchCompletion, stoppedItself, allSettled, parallelDone, released, finallyAfterRelease, tail, tailPending,
-          routeAfterReplace, afterAfterReplace, tailed, afterAfterError, byABranch
+          routeAfterReplace, afterAfterReplace, tailed, afterAfterError, byABranch, otherLane, other
 
 trigger == <<policy, owner, pc, completion, routeRan, finallyRan, decided, ranWhileDisposed, tail, tailPending,
              routeAfterReplace, afterAfterReplace, afterAfterError>>
 parallel == <<branch, branchCompletion, stoppedItself, allSettled, parallelDone, tailed>>
 
-vars == <<trigger, byABranch, parallel, released, finallyAfterRelease>>
+admission == <<otherLane, other>>
+
+vars == <<trigger, byABranch, parallel, released, finallyAfterRelease, admission>>
 
 Init ==
     /\ policy \in {"overlap", "replace", "skip"}
@@ -45,6 +47,10 @@ Init ==
     /\ tailed = [b \in Branches |-> FALSE]
     /\ afterAfterError = FALSE
     /\ byABranch = "none"
+    /\ otherLane = "open"
+    /\ other = "none"
+
+OwnerCloses == IF Mutant = "ClosesLaneByLane" THEN otherLane ELSE "closed"
 
 InFlight(r) ==
     IF Mutant = "ReplaceSparesTheFinally" THEN pc[r] = "attempt" \/ (pc[r] = "route" /\ tailPending[r])
@@ -62,7 +68,7 @@ FireFirst ==
     /\ owner = "live"
     /\ pc' = [pc EXCEPT !["first"] = "attempt"]
     /\ UNCHANGED <<policy, owner, completion, routeRan, finallyRan, decided, ranWhileDisposed, tail, tailPending,
-                   routeAfterReplace, afterAfterReplace, afterAfterError, byABranch, parallel, released, finallyAfterRelease>>
+                   routeAfterReplace, afterAfterReplace, afterAfterError, byABranch, parallel, released, finallyAfterRelease, admission>>
 
 FireSecond ==
     /\ decided = "none"
@@ -82,14 +88,14 @@ FireSecond ==
               /\ decided' = IF policy = "skip" /\ InFlight("first") THEN "skip" ELSE "overlap"
               /\ UNCHANGED completion
     /\ UNCHANGED <<policy, owner, routeRan, finallyRan, ranWhileDisposed, tail, tailPending, routeAfterReplace, afterAfterReplace,
-                   afterAfterError, byABranch, parallel, released, finallyAfterRelease>>
+                   afterAfterError, byABranch, parallel, released, finallyAfterRelease, admission>>
 
 Respond(r) ==
     /\ pc[r] = "attempt"
     /\ owner = "live" \/ Mutant = "DisposeLeavesRunsGoing"
     /\ pc' = [pc EXCEPT ![r] = "route"]
     /\ UNCHANGED <<policy, owner, completion, routeRan, finallyRan, decided, ranWhileDisposed, tail, tailPending,
-                   routeAfterReplace, afterAfterReplace, afterAfterError, byABranch, parallel, released, finallyAfterRelease>>
+                   routeAfterReplace, afterAfterReplace, afterAfterError, byABranch, parallel, released, finallyAfterRelease, admission>>
 
 Route(r) ==
     /\ pc[r] = "route"
@@ -101,7 +107,7 @@ Route(r) ==
     /\ tailPending' = [tailPending EXCEPT ![r] = tail[r]]
     /\ pc' = [pc EXCEPT ![r] = IF tail[r] THEN "route" ELSE "finally"]
     /\ completion' = IF tail[r] THEN completion ELSE [completion EXCEPT ![r] = "completed"]
-    /\ UNCHANGED <<policy, owner, finallyRan, decided, tail, afterAfterReplace, afterAfterError, byABranch, parallel, released, finallyAfterRelease>>
+    /\ UNCHANGED <<policy, owner, finallyRan, decided, tail, afterAfterReplace, afterAfterError, byABranch, parallel, released, finallyAfterRelease, admission>>
 
 SettleTheTail(r) ==
     /\ pc[r] = "route"
@@ -112,7 +118,7 @@ SettleTheTail(r) ==
     /\ routeAfterReplace' = (routeAfterReplace \/ (decided = "replace" /\ r = "first"))
     /\ pc' = [pc EXCEPT ![r] = "finally"]
     /\ completion' = [completion EXCEPT ![r] = "completed"]
-    /\ UNCHANGED <<policy, owner, routeRan, finallyRan, decided, tail, afterAfterReplace, afterAfterError, byABranch, parallel, released, finallyAfterRelease>>
+    /\ UNCHANGED <<policy, owner, routeRan, finallyRan, decided, tail, afterAfterReplace, afterAfterError, byABranch, parallel, released, finallyAfterRelease, admission>>
 
 Throws(r) ==
     /\ pc[r] = "route"
@@ -123,7 +129,7 @@ Throws(r) ==
     /\ tailPending' = [tailPending EXCEPT ![r] = FALSE]
     /\ pc' = [pc EXCEPT ![r] = "finally"]
     /\ completion' = [completion EXCEPT ![r] = "stopped"]
-    /\ UNCHANGED <<policy, owner, finallyRan, decided, tail, afterAfterReplace, afterAfterError, byABranch, parallel, released, finallyAfterRelease>>
+    /\ UNCHANGED <<policy, owner, finallyRan, decided, tail, afterAfterReplace, afterAfterError, byABranch, parallel, released, finallyAfterRelease, admission>>
 
 EndsAtItsFinally(r) == completion[r] = "aborted" \/ (completion[r] = "stopped" /\ Mutant # "ErrorRunsTheTail")
 
@@ -136,7 +142,7 @@ Finally(r) ==
                            !["second"] = IF due /\ owner = "live" THEN "attempt" ELSE @]
        /\ byABranch' = IF due THEN (IF owner = "live" THEN "begun" ELSE "dropped") ELSE byABranch
        /\ UNCHANGED <<policy, owner, completion, routeRan, decided, ranWhileDisposed, tail, tailPending, routeAfterReplace, afterAfterReplace,
-                      afterAfterError, parallel, released>>
+                      afterAfterError, parallel, released, admission>>
 
 After(r) ==
     /\ pc[r] = "after"
@@ -146,7 +152,7 @@ After(r) ==
     /\ afterAfterError' = (afterAfterError \/ completion[r] = "stopped")
     /\ pc' = [pc EXCEPT ![r] = "done"]
     /\ UNCHANGED <<policy, owner, completion, routeRan, finallyRan, decided, tail, tailPending, routeAfterReplace,
-                   byABranch, parallel, released, finallyAfterRelease>>
+                   byABranch, parallel, released, finallyAfterRelease, admission>>
 
 Dispose ==
     /\ owner = "live"
@@ -155,8 +161,9 @@ Dispose ==
          THEN UNCHANGED <<pc, completion>>
          ELSE /\ pc' = [r \in Runs |-> EndOnCut(pc[r])]
               /\ completion' = [r \in Runs |-> IF pc[r] \in Cut THEN "aborted" ELSE completion[r]]
+    /\ otherLane' = OwnerCloses
     /\ UNCHANGED <<policy, routeRan, finallyRan, decided, ranWhileDisposed, tail, tailPending, routeAfterReplace, afterAfterReplace,
-                   afterAfterError, byABranch, parallel, released, finallyAfterRelease>>
+                   afterAfterError, byABranch, parallel, released, finallyAfterRelease, other>>
 
 Settle(b) ==
     /\ branch[b] \in {"attempt", "route"}
@@ -167,14 +174,15 @@ Settle(b) ==
             /\ branchCompletion' = [c \in Branches |-> IF ends(c) THEN how ELSE branchCompletion[c]]
             /\ stoppedItself' = [stoppedItself EXCEPT ![b] = (how = "stopped")]
             /\ tailed' = [tailed EXCEPT ![b] = @ \/ how = "tail"]
-    /\ UNCHANGED <<trigger, byABranch, released, finallyAfterRelease, allSettled, parallelDone>>
+    /\ UNCHANGED <<trigger, byABranch, released, finallyAfterRelease, allSettled, parallelDone, admission>>
 
 Release ==
     /\ owner = "disposed"
     /\ ~released
     /\ \A r \in Runs : pc[r] # "finally" \/ Mutant = "ReleaseBeforeFinally"
     /\ released' = TRUE
-    /\ UNCHANGED <<trigger, byABranch, parallel, finallyAfterRelease>>
+    /\ otherLane' = "closed"
+    /\ UNCHANGED <<trigger, byABranch, parallel, finallyAfterRelease, other>>
 
 AllSettled ==
     /\ ~parallelDone
@@ -183,7 +191,7 @@ AllSettled ==
          [] OTHER -> \A b \in Branches : branch[b] = "done"
     /\ allSettled' = allSettled + 1
     /\ parallelDone' = TRUE
-    /\ UNCHANGED <<trigger, byABranch, released, finallyAfterRelease, branch, branchCompletion, stoppedItself, tailed>>
+    /\ UNCHANGED <<trigger, byABranch, released, finallyAfterRelease, branch, branchCompletion, stoppedItself, tailed, admission>>
 
 InItsStep(b) ==
     /\ pc["first"] = "route"
@@ -211,7 +219,7 @@ BranchRaises(b) ==
     /\ completion' = [completion EXCEPT !["first"] = "aborted"]
     /\ byABranch' = IF Mutant = "RaisedRunBeginsInTheRaise" THEN "begun" ELSE "raised"
     /\ UNCHANGED <<policy, owner, routeRan, finallyRan, ranWhileDisposed, tail, routeAfterReplace, afterAfterReplace, afterAfterError,
-                   released, finallyAfterRelease>>
+                   released, finallyAfterRelease, admission>>
 
 BranchReleases(b) ==
     /\ InItsStep(b)
@@ -221,11 +229,18 @@ BranchReleases(b) ==
     /\ completion' = [r \in Runs |-> IF pc[r] \in Cut THEN "aborted" ELSE completion[r]]
     /\ released' = (Mutant = "ReleaseAtTheBranchReturn")
     /\ byABranch' = "released"
+    /\ otherLane' = OwnerCloses
     /\ UNCHANGED <<policy, routeRan, finallyRan, decided, ranWhileDisposed, tail, routeAfterReplace, afterAfterReplace, afterAfterError,
-                   finallyAfterRelease>>
+                   finallyAfterRelease, other>>
+
+RaiseTheOther ==
+    /\ \E r \in Runs : pc[r] = "finally"
+    /\ other = "none"
+    /\ other' = IF otherLane = "open" THEN owner ELSE "dropped"
+    /\ UNCHANGED <<trigger, byABranch, parallel, released, finallyAfterRelease, otherLane>>
 
 Next ==
-    \/ FireFirst \/ FireSecond \/ Dispose \/ Release \/ AllSettled
+    \/ FireFirst \/ FireSecond \/ Dispose \/ Release \/ AllSettled \/ RaiseTheOther
     \/ \E r \in Runs : Respond(r) \/ Route(r) \/ SettleTheTail(r) \/ Throws(r) \/ Finally(r) \/ After(r)
     \/ \E b \in Branches : Settle(b) \/ BranchRaises(b) \/ BranchReleases(b)
 
@@ -251,6 +266,8 @@ ErrorRunsNothingAfter == ~afterAfterError
 
 TheOldFinallyRunsBeforeTheNewRun == byABranch = "begun" => finallyRan["first"] > 0
 
+DisposedOwnerAdmitsNoRaise == other # "disposed"
+
 ReachReplaced == ~(decided = "replace" /\ pc["first"] = "done" /\ completion["first"] = "aborted" /\ finallyRan["first"] = 1
                    /\ routeRan["second"])
 
@@ -274,5 +291,9 @@ ReachFiredAgainAfterAnErrorUnderReplace == ~(policy = "replace" /\ FiredAgainAft
 ReachRaisedByABranch == ~(byABranch = "begun" /\ pc["first"] = "done" /\ routeRan["second"])
 
 ReachReleasedByABranch == ~(byABranch = "released" /\ released /\ finallyRan["first"] = 1)
+
+ReachRaisedFromALiveFinally == ~(other = "live")
+
+ReachRaisedFromADisposedFinally == ~(other = "dropped" /\ owner = "disposed" /\ completion["first"] = "aborted")
 
 ====

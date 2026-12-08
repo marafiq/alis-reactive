@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Bench
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model BedWatchCard
+@{
+    var plan = Html.ReactivePlan<BedWatchCard>();
+    plan.Plugin<BedStore>().Reactive(store => store.Freed, (freed, pipeline) =>
+    {
+        pipeline.Element("card-log").Text.Append(freed.Bed);
+        pipeline.Unload("bed-card");
+        pipeline.Element("card-log").Text.Append(" after closing");
+    });
+    plan.Plugin<BedStore>().Reactive(store => store.Freed, (freed, pipeline) => pipeline.Element("card-last").Text.Set(freed.Bed));
+}
+<h2>@Model.Name</h2>
+<p>Last freed: <span id="card-last"></span></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(BedWatchButtons.CallTheWard, pipeline => pipeline.Element("card-call").Text.Set("The bed card heard the call")));
+}
+@Html.RenderPlan(plan)

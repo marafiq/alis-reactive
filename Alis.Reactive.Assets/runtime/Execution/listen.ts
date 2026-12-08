@@ -28,11 +28,21 @@ function listens(statement: ListenStatement, context: Context, elementFor: Eleme
   const objects = objectsOf(statement, context.owner);
   if (objects.has(object)) return;
   const stillHeld = releaseOf(statement.release, object, context, elementFor);
-  const hearing = new Hearing(statement, context, object);
   objects.add(object);
-  const weak = new WeakRef(hearing);
-  context.owner.runs(ends(weak));
-  context.owner.listens(releases(weak, new WeakRef(object), stillHeld, telling(remover(hearing, statement.listen.kind === "returned"), told)));
+  const hearing = new Hearing(statement, context);
+  const subscribed = { kept: false };
+  try {
+    subscribe(object, statement.listen, statement.event, hearing.receive, (remove) => {
+      subscribed.kept = true;
+      hearing.remove = remove;
+      const weak = new WeakRef(hearing);
+      context.owner.runs(ends(weak));
+      context.owner.listens(releases(weak, new WeakRef(object), stillHeld, telling(remover(hearing, statement.listen.kind === "returned"), told)));
+    });
+  } catch (thrown) {
+    if (!subscribed.kept) objects.delete(object);
+    throw thrown;
+  }
 }
 
 function toldOf(statement: ListenStatement, context: Context): Told {
@@ -77,12 +87,13 @@ function objectsOf(statement: ListenStatement, owner: Owner): WeakSet<object> {
 
 class Hearing {
   readonly lane: Lane;
-  readonly remove: Unsubscribe;
+  readonly receive: Listener;
+  remove: Unsubscribe = removesNothing;
   released = false;
 
-  constructor(statement: ListenStatement, context: Context, object: object) {
+  constructor(statement: ListenStatement, context: Context) {
     this.lane = new Lane(statement.policy, statement.do, context.owner);
-    const receive: Listener = (...args) => {
+    this.receive = (...args) => {
       if (this.released) return;
       try {
         const payload = got(value(args), statement.payload, statement.members);
@@ -92,8 +103,11 @@ class Hearing {
         console.error(stopped.reason);
       }
     };
-    this.remove = subscribe(object, statement.listen, statement.event, receive);
   }
+}
+
+function removesNothing(): void {
+  return undefined;
 }
 
 function ends(weak: WeakRef<Hearing>): () => void {

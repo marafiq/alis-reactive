@@ -127,13 +127,15 @@ leaves this file with the unit that closes it, or with the owner's decision that
     with the filter taken out.
 
 31. **No TLA+ spec holds the order of a subscribe.** D17.3 states that a raise a vendor makes while its subscribe runs
-    reaches the listener as the subscribe returns, in the order raised, that a subscribe that throws or returns no
-    unsubscriber delivers none, and that a method pair's unsubscribe takes the listener back once a subscribe's promise
-    settles (M12.X50001, M12.X50003, `Alis.Reactive.Assets/runtime/Vendors/listening.ts`). The browser tests of
-    M12.X50001 and M12.X50003 prove it, each caught on its plant on 2026-12-08, and no spec under `spec/` models a
-    subscribe: `Ownership.tla`'s ListenA adds a listener in one step and `CallbackProperty.tla` models a callback
-    property alone. It closes with a spec of the method pair whose subscribe holds a raise, with mutants that deliver
-    a held raise before the return, drop one, or deliver after a throw failing TLC.
+    reaches the listener once the subscribe has returned and the owner holds the listener's removal and its lane, in
+    the order raised, that a subscribe that throws or returns no unsubscriber delivers none, and that a method pair's
+    unsubscribe takes the listener back once a subscribe's promise settles; D12.8 states that a listen step takes its
+    object before it subscribes (M12.X50001, M12.X50003, M12.X57001, M12.X57003,
+    `Alis.Reactive.Assets/runtime/Vendors/listening.ts`). The browser tests of these defects prove it, each caught on
+    its plant, and no spec under `spec/` models a subscribe: `Ownership.tla`'s ListenA adds a listener in one step
+    and `CallbackProperty.tla` models a callback property alone. It closes with a spec of the method pair whose
+    subscribe holds a raise, with mutants that deliver a held raise before the return or before the owner holds the
+    removal, drop one, deliver after a throw, or take the object after the subscribe failing TLC.
 
 32. **A typed row read over a list a vendor builder names.** M21.D1 writes the items a view hands a Fusion helper as
     the plan writes them, and the list a build callback hands EJ2's `DataSource` too where the helper's own door names

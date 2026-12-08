@@ -1,5 +1,17 @@
 import { describe, expect, test } from "vitest";
-import { subscribe } from "./index";
+import { subscribe as subscribeKeeping, type Listener, type Unsubscribe } from "./index";
+
+type Listening = Parameters<typeof subscribeKeeping>[1];
+
+function subscribe(raiser: object, listening: Listening, event: string, listener: Listener): Unsubscribe {
+  const kept: Unsubscribe[] = [];
+  subscribeKeeping(raiser, listening, event, listener, (remove) => {
+    kept.push(remove);
+  });
+  const [remove] = kept;
+  if (remove === undefined) throw new Error("The subscribe kept no removal.");
+  return remove;
+}
 
 function ring(bell: { onRaised: unknown }, ...args: unknown[]): unknown {
   const callback = bell.onRaised;

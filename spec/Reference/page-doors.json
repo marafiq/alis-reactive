@@ -528,6 +528,30 @@
       "/Bench/Plugins/_ScriptedLayout.cshtml"
     ]
   },
+  "M12.F1 M12.X57001 0": {
+    "modules": [],
+    "views": [
+      "/Bench/Plugins/BedWatch.cshtml",
+      "/Bench/Plugins/BedWatchCard.cshtml",
+      "/Bench/Plugins/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M12.F1 M12.X57003 0": {
+    "modules": [],
+    "views": [
+      "/Bench/Plugins/BedWatch.cshtml",
+      "/Bench/Plugins/BedWatchCard.cshtml",
+      "/Bench/Plugins/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M12.F1 M12.X57004 0": {
+    "modules": [],
+    "views": [
+      "/Bench/Plugins/BedWatch.cshtml",
+      "/Bench/Plugins/BedWatchCard.cshtml",
+      "/Bench/Plugins/_ScriptedLayout.cshtml"
+    ]
+  },
   "M12.F1 X12.10 0": {
     "modules": [],
     "views": [
@@ -966,6 +990,13 @@
     ]
   },
   "M17.F1 M17.X45003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/BedCardRefresh.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M17.F1 M17.X57002 0": {
     "modules": [],
     "views": [
       "/Care/Record/BedCardRefresh.cshtml",

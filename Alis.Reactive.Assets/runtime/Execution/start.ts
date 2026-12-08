@@ -1,5 +1,5 @@
 import { pageInputs } from "../InputsAndIds/index";
-import { holdSlots, placeOf, slotsNamedBy, type Owner } from "../OwnershipAndState/index";
+import { holdSlots, isLive, placeOf, slotsNamedBy, type Owner } from "../OwnershipAndState/index";
 import { assertNever, type Expression, type FnExpression, type Handler, type InputBinding, type Locator, type PathStep, type PlanDocument, type Trace } from "../Schema/index";
 import type { Traced } from "../Tracing/index";
 import { transportOf } from "../Realtime/index";
@@ -37,6 +37,7 @@ export function start(plan: PlanDocument, owner: Owner, elementFor: ElementFor, 
   holds(plan, owner);
   holdSlots(slotsNamedBy(plan), owner);
   for (const [index, handler] of plan.handlers.entries()) {
+    if (!isLive(owner)) break;
     try {
       listen(handler, within(context, traced.handler(index, handler.event).heardOn(transportOf(locatorOf(context, handler.on)))), elementFor);
     } catch (thrown) {
@@ -45,6 +46,7 @@ export function start(plan: PlanDocument, owner: Owner, elementFor: ElementFor, 
     }
   }
   for (const [inputId, binding] of inputsOf(plan)) {
+    if (!isLive(owner)) break;
     try {
       hears(context, inputId, [], binding.committed, elementFor, () => { pageForms.checkLive({ id: inputId, binding }); });
     } catch (thrown) {
@@ -57,12 +59,12 @@ export function start(plan: PlanDocument, owner: Owner, elementFor: ElementFor, 
 
 function listen(handler: Handler, context: Context, elementFor: ElementFor): void {
   const lane = new Lane(handler.policy, handler.do, context.owner);
+  context.owner.runs(() => {
+    lane.dispose();
+  });
   hears(context, handler.on, handler.path, handler.event, elementFor, (...args: unknown[]) => {
     const payload = got(value(args), handler.payload, handler.members);
     lane.raise(bind(bind(context, payloadName, payload), argumentsName, value(args)));
-  });
-  context.owner.runs(() => {
-    lane.dispose();
   });
 }
 
@@ -72,7 +74,7 @@ function hears(context: Context, on: string, path: readonly PathStep[], event: s
   if (raiser.kind === "nothing" || !isAnObject(raiser.value)) throw new Stop("The object that raises '" + event + "' is not on the page.");
   const stillHeld = stillHeldOf(source, context);
   const released = { released: false };
-  const unsubscribe = subscribe(raiser.value, source.listen, event, (...args: unknown[]) => {
+  subscribe(raiser.value, source.listen, event, (...args: unknown[]) => {
     if (released.released) return;
     try {
       heard(...args);
@@ -80,10 +82,11 @@ function hears(context: Context, on: string, path: readonly PathStep[], event: s
       if (!(stopped instanceof Stop)) throw stopped;
       console.error(stopped.reason);
     }
-  });
-  context.owner.listens(() => {
-    released.released = true;
-    if (stillHeld()) unsubscribe();
+  }, (unsubscribe) => {
+    context.owner.listens(() => {
+      released.released = true;
+      if (stillHeld()) unsubscribe();
+    });
   });
 }
 

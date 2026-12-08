@@ -11,4 +11,5 @@ public static partial class CarePages
     public const string WardBellRungAtOnceUnderOverlap = Record + "ward-bell/at-once/overlap";
     public const string BedCardThatClosesAfterItsRefresh = Record + "bed-card/closes-after-its-refresh";
     public const string BedCardThatAsksAgain = Record + "bed-card/asks-again";
+    public const string BedCardThatNotesItsRefresh = Record + "bed-card/notes-its-refresh";
 }

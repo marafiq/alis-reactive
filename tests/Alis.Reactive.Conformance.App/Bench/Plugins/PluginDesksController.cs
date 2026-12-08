@@ -32,6 +32,15 @@ public sealed class PluginDesksController : Controller
 
     [HttpGet(BenchPages.PluginsFreedBeds)]
     public IActionResult FreedBeds() => View("/Bench/Plugins/FreedBeds.cshtml", new FreedBedsBoard([DeskScripts.FreedBeds]));
+
+    [HttpGet(BenchPages.PluginsBedWatch)]
+    public IActionResult BedWatch() => View("/Bench/Plugins/BedWatch.cshtml", new BedWatchBoard([DeskScripts.BedWatch]));
+
+    [HttpGet(BenchPages.PluginsBedWatchLettingGoLate)]
+    public IActionResult BedWatchLettingGoLate() => View("/Bench/Plugins/BedWatch.cshtml", new BedWatchBoard([DeskScripts.FreedBedsLettingGoLate]));
+
+    [HttpGet(BedWatchEndpoints.Card)]
+    public IActionResult BedWatchCard() => PartialView("/Bench/Plugins/BedWatchCard.cshtml", new BedWatchCard("Bed card"));
 }
 
 public interface IScriptedPage
@@ -48,6 +57,15 @@ public sealed record NightDeskBoard(IReadOnlyList<string> Scripts) : IScriptedPa
 public sealed record ShiftLogDeskBoard(IReadOnlyList<string> Scripts, IReadOnlyList<ItemStart> Residents) : IScriptedPage;
 
 public sealed record FreedBedsBoard(IReadOnlyList<string> Scripts) : IScriptedPage;
+
+public sealed record BedWatchBoard(IReadOnlyList<string> Scripts) : IScriptedPage;
+
+public sealed record BedWatchCard(string Name);
+
+public static class BedWatchEndpoints
+{
+    public const string Card = BenchPages.Area + "plugins/bed-watch/card";
+}
 
 public static class DeskScripts
 {
@@ -70,6 +88,10 @@ public static class DeskScripts
     public const string ShiftLogDesk = Root + "shift-log-desk.js";
 
     public const string FreedBeds = Root + "freed-beds.js";
+
+    public const string FreedBedsLettingGoLate = Root + "freed-beds-letting-go-late.js";
+
+    public const string BedWatch = Root + "bed-watch.js";
 }
 
 public static class VisitorDeskButtons
@@ -91,6 +113,17 @@ public static class NightWardButtons
 public static class NightDeskButtons
 {
     public static readonly AppEvent ReadTheHour = AppEvent.Declare();
+}
+
+public static class BedWatchButtons
+{
+    public static readonly AppEvent OpenTheBedCard = AppEvent.Declare();
+
+    public static readonly AppEvent CloseTheBedCard = AppEvent.Declare();
+
+    public static readonly AppEvent CallTheWard = AppEvent.Declare();
+
+    public static readonly AppEvent WatchTheBeds = AppEvent.Declare();
 }
 
 public static class ShiftLogDeskButtons

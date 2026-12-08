@@ -9,9 +9,13 @@
 }
 <h1>Bed card of @Model.Ward</h1>
 <button type="button" @Html.Raises(plan, BedCardRefreshes.OpenTheCard)>Open the bed card</button>
+<button type="button" @Html.Raises(plan, BedCardRefreshes.CloseTheCard)>Close the bed card</button>
+<p>Bed: <output id="bed-status">Open</output></p>
 <p>Log: <output id="card-log"></output></p>
 <div id="card"></div>
 @{
-    Html.On(plan, trigger => trigger.CustomEvent(BedCardRefreshes.OpenTheCard, pipeline => pipeline.Get(Model.CardAddress).Into("card")));
+    Html.On(plan, trigger => trigger
+        .CustomEvent(BedCardRefreshes.OpenTheCard, pipeline => pipeline.Get(Model.CardAddress).Into("card"))
+        .CustomEvent(BedCardRefreshes.CloseTheCard, pipeline => pipeline.Unload("card")));
 }
 @Html.RenderPlan(plan)

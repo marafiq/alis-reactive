@@ -236,7 +236,8 @@
         "Lanes.tla:ReplacedRunRunsNothingAfter",
         "Lanes.tla:AllSettledAfterEveryRequest",
         "Lanes.tla:JoinAfterEveryBranchTail",
-        "Lanes.tla:ErrorRunsNothingAfter"
+        "Lanes.tla:ErrorRunsNothingAfter",
+        "Lanes.tla:DisposedOwnerAdmitsNoRaise"
       ],
       "defects": [
         {
@@ -352,6 +353,11 @@
           "id": "M17.X45003",
           "rung": "behavior",
           "defect": "A replace raised while the old run waits begins its new run after the cut, even where the old run's Finally, which the cut runs at once, raised the same handler again: both rounds run, the Finally's own round first, where only the last raise begins (D11.7, Lanes.tla:ReplacedRunRunsNoRoute)."
+        },
+        {
+          "id": "M17.X57002",
+          "rung": "behavior",
+          "defect": "A dispose closes its owner's lanes one at a time (Alis.Reactive.Assets/runtime/Execution/lane.ts:23 at d863075aa, Alis.Reactive.Assets/runtime/OwnershipAndState/owner.ts:47-55), so a Finally the cut of the first lane runs that raises another handler of the same owner begins a run on a lane the dispose has not reached: a bed card whose refresh's Finally raises the card's noted handler writes the page's bed status while the card closes. The rewrite closes admission for the whole owner before the first cut (D11.8, Lanes.tla:DisposedOwnerAdmitsNoRaise)."
         }
       ],
       "promises": [
@@ -625,6 +631,15 @@
           "opposite": "In the second world card-log reads refresh 1 answered 1 finally 1 refresh 3 answered 3 finally 3.",
           "defect": "Both raises begin, the Finally's round 3 first, so card-log reads refresh 1 finally 1 refresh 3 refresh 2 and the desk is sent three requests.",
           "observes": "Lanes.tla:FireSecond"
+        },
+        {
+          "for": "M17.X57002",
+          "page": "A bed card page whose Open the bed card loads Bed 4's card into card and whose Close the bed card unloads it; the page shows bed-status, which reads Open, outside the slot. The card's plan handles its Refresh the card first: the handler appends refresh 1 to the page's card-log and sends a GET to the card's desk, whose success appends answered 1 and whose Finally appends finally 1 and raises the card's noted event; it then handles noted, writing Refreshed into bed-status. The harness gates the desk's answer (Composition.tla's Answer).",
+          "gesture": "Open the bed card, hold the desk's answer at its gate, click Refresh the card, then Close the bed card, and release the held answer.",
+          "outcome": "card-log reads refresh 1 finally 1, the card's heading Bed 4 is gone, and bed-status still reads Open.",
+          "opposite": "In a second world open the bed card, hold the answer, click Refresh the card and release it: card-log reads refresh 1 answered 1 finally 1 and bed-status reads Refreshed.",
+          "defect": "The noted handler's lane still admits when the refresh's lane is cut: the Finally's raise begins a run of the closing card, so bed-status reads Refreshed after the card is closed.",
+          "observes": "Lanes.tla:RaiseTheOther"
         }
       ],
       "verdicts": []

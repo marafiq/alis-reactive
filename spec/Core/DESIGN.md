@@ -3064,6 +3064,9 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     (D17.11) hears the abort and settles as its code decides, NativeConfirm's ask by closing, or by leaving its
     queue unshown, and answering false (M25.D4); its settling runs nothing either.
   - No route and no step after runs for a disposed owner.
+  - The owner admits no raise once its dispose begins, before the first of its runs is cut: every lane of the owner
+    closes with it, not one lane at a time, so a `Finally` the dispose runs that raises another handler of the same
+    owner, or a `listen` step's, begins no run (`Lanes.tla:DisposedOwnerAdmitsNoRaise`, M17.X57002).
   - Every `Finally` runs before the owner releases its listeners, components and content, while its
     elements are still on the page. So a `Finally` that clears what its `WhileLoading` showed, or re-enables a
     button in the slot, finds what it names. A `Finally`'s steps after its own first awaited step do not run for a
@@ -3182,6 +3185,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
 - `Lanes.tla:JoinAfterEveryBranchTail`
 - `Lanes.tla:ErrorRunsNothingAfter`
 - `Lanes.tla:TheOldFinallyRunsBeforeTheNewRun`
+- `Lanes.tla:DisposedOwnerAdmitsNoRaise`
 - `Run.tla:WritesAfterTheTurnAreRefused`
 - `Run.tla:NothingRunsWhileItWaits`
 - `Run.tla:SyncRunEndsInItsTurn`
@@ -3378,7 +3382,9 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
   mounts the content and starts its new owner, which subscribes once, so no listener piles up across loads, a throwing
   release's included. A load whose owner a release ended while its content mounted (a component's mount raised an
   event whose handler unloaded or loaded the slot, or the slot around it) starts none of the content's plans, since
-  their scripts left with that owner (M9.X46002). A replacement that throws all the same, a container's own method,
+  their scripts left with that owner (M9.X46002). A plan whose own start ended its owner, a handler that a raise its
+  subscribe delivered ran unloading the slot, starts none of its later handlers (M12.X57001). A replacement that
+  throws all the same, a container's own method,
   ends the placement with one error naming the slot, which stops the step that asked for it, a step waiting on the
   release included, or is logged when that step's run has ended, so no step waits on a placement that never comes. Then the step that loaded or unloaded stops its pipeline with one error that names each owner
   and the step that threw, and each `Finally` of the requests the step is inside runs, as any stop runs them. The page
@@ -3411,7 +3417,7 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
   on it. A `listen` step that reaches the new object adds its own listener, as for any other object (D12.8). An element
   that no longer holds the object a handler subscribed to is read as one whose host destroyed that object, listeners and
   all. A listener is marked released before its removal runs, so one whose removal threw, which its vendor still holds,
-  runs nothing when its object raises, and a callback property whose put-back threw keeps the framework's function,
+  runs nothing when its object raises and keeps none of what it is raised with, and a callback property whose put-back threw keeps the framework's function,
   which calls the value it replaced and no listener (D17.3). A check that throws is that listener's error, and its
   removal is not called.
 - D12.6 A hub or a stream is held by every owner whose plans name it. The connection opens at the first hold
@@ -3427,8 +3433,9 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
   returns, an item of a list) is listened to by a step written in that pipeline, `listen`, with a vendor's
   listening, a payload declaration and a policy, as a handler has. Its listener:
   - belongs to the owner of the plan whose pipeline added it, and leaves at that owner's release (D12.5);
-  - is added once per object and step: the same object reached again adds no second listener, and another
-    object gets its own;
+  - is added once per object and step: the same object reached again adds no second listener, a reach from a raise
+    its own subscribe delivers included, since the step takes the object before it subscribes and gives it back when
+    the subscribe throws, and another object gets its own (M12.X57003);
   - holds its object weakly, and its listener too, since the listener's scope can hold the payload that holds the
     object: the object lives as long as its vendor keeps it, at release a living object's listener is removed by its
     listening kind, and a collected object took its listener with it. A returned subscribe's remover is the vendor's
@@ -4765,11 +4772,14 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
     objectPath, subscribe)` (N17.7). A subscribe adds and an unsubscribe removes its listener before it returns: a method
     pair's subscribe that returns a promise is refused as one that threw (D12.8), its handler not started and a `listen`
     step's pipeline stopped, with one error naming the method, and the pair's unsubscribe takes the listener back once
-    that promise settles; an unsubscribe that returns a promise is that listener's release error (D12.5); neither
-    promise's rejection adds a second error (D4.4), and ALIS017 refuses at build a pair whose vendor signatures return a
-    promise (M12.X50001, M12.X50002). A raise the vendor makes while its subscribe runs, a store's current value among
-    them, reaches the listener as the subscribe returns, in the order raised, and a subscribe that throws or returns no
-    unsubscriber delivers none (M12.X50003). A callback property's listeners chain, gate 1's P4
+    that promise settles; an unsubscribe that returns a promise, a method pair's or the unsubscriber a returned
+    subscribe gave, is that listener's release error (D12.5, M12.X57004); neither promise's rejection adds a second
+    error (D4.4), and ALIS017 refuses at build a pair whose vendor signatures return a promise (M12.X50001,
+    M12.X50002). A raise the vendor makes while its subscribe runs, a store's current value among them, reaches the
+    listener once the subscribe has returned and the owner holds the listener's removal and its lane, in the order
+    raised, a raise made while they are delivered waiting behind them, so a handler such a raise runs that ends its
+    own owner leaves no listener and no lane behind (M12.X50003, M12.X57001); a subscribe that throws or returns no
+    unsubscriber delivers none, and a raise that reaches a released listener is dropped (D12.5). A callback property's listeners chain, gate 1's P4
     (`spec/Vendors/CallbackProperty.tla`):
     - The first listener of an object's property, a handler's or a `listen` step's (D12.8), assigns the framework's
       function, which keeps the value it replaced; every later listener joins that function's list, and the property

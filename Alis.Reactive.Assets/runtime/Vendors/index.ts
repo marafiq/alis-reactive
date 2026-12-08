@@ -1,1 +1,1 @@
-export { subscribe, type Listener, type Unsubscribe } from "./listening";
+export { subscribe, type Keeps, type Listener, type Unsubscribe } from "./listening";

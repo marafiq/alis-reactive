@@ -16,11 +16,17 @@ public sealed class BedCardRefreshController : Controller
     [HttpGet(CarePages.BedCardThatAsksAgain)]
     public IActionResult AsksAgain() => View(Page, new BedCardRefresh("East ward", BedCardRefreshEndpoints.CardThatAsksAgain));
 
+    [HttpGet(CarePages.BedCardThatNotesItsRefresh)]
+    public IActionResult NotesItsRefresh() => View(Page, new BedCardRefresh("East ward", BedCardRefreshEndpoints.CardThatNotes));
+
     [HttpGet(BedCardRefreshEndpoints.CardThatCloses)]
     public IActionResult CardThatCloses() => PartialView(Card, new RefreshedBedCard("Bed 4", ClosesAfterItsRefresh: true));
 
     [HttpGet(BedCardRefreshEndpoints.CardThatAsksAgain)]
     public IActionResult CardThatAsksAgain() => PartialView(Card, new RefreshedBedCard("Bed 4", ClosesAfterItsRefresh: false));
+
+    [HttpGet(BedCardRefreshEndpoints.CardThatNotes)]
+    public IActionResult CardThatNotes() => PartialView("/Care/Record/BedCardNotingCard.cshtml", new NotingBedCard("Bed 4"));
 
     [HttpGet(CareEndpoints.BedCardDesk)]
     [AtTheAnswerGate]
@@ -30,6 +36,8 @@ public sealed class BedCardRefreshController : Controller
 public sealed record BedCardRefresh(string Ward, string CardAddress);
 
 public sealed record RefreshedBedCard(string Bed, bool ClosesAfterItsRefresh);
+
+public sealed record NotingBedCard(string Bed);
 
 public sealed class CardRefresh
 {
@@ -43,11 +51,17 @@ public static class BedCardRefreshEndpoints
     public const string CardThatCloses = Root + "card/closes";
 
     public const string CardThatAsksAgain = Root + "card/asks-again";
+
+    public const string CardThatNotes = Root + "card/notes";
 }
 
 public static class BedCardRefreshes
 {
     public static readonly AppEvent OpenTheCard = AppEvent.Declare();
+
+    public static readonly AppEvent CloseTheCard = AppEvent.Declare();
+
+    public static readonly AppEvent Noted = AppEvent.Declare();
 
     public static readonly AppEvent<CardRefresh> Refreshed = AppEvent.Declare<CardRefresh>();
 }

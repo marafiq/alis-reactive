@@ -12,4 +12,6 @@ public static partial class BenchPages
     public const string PluginsNightDeskFaceFirst = Plugins + "night-desk/face-first";
     public const string PluginsShiftLog = Plugins + "shift-log";
     public const string PluginsFreedBeds = Plugins + "freed-beds";
+    public const string PluginsBedWatch = Plugins + "bed-watch/store-hands-its-bed";
+    public const string PluginsBedWatchLettingGoLate = Plugins + "bed-watch/store-lets-go-late";
 }
