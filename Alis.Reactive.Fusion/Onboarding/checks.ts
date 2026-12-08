@@ -48,12 +48,7 @@ export async function answeredNulls(page: Page, methods: readonly string[]): Pro
       names.filter((name) => {
         const instance = window.probeInstance;
         if (instance === undefined) throw new Error("the probe page holds no component");
-        try {
-          const answer: unknown = (instance[name] as () => unknown).call(instance);
-          return answer === null || answer === undefined;
-        } catch {
-          return false;
-        }
+        return window.probeAnsweredNothing(() => (instance[name] as () => unknown).call(instance));
       }),
     methods,
   );
@@ -78,16 +73,7 @@ export async function takenNulls(page: Page, names: readonly string[]): Promise<
 }
 
 export async function misstatedLiterals(page: Page, literals: Readonly<Record<string, Literal>>): Promise<readonly string[]> {
-  return page.evaluate(
-    (stated) =>
-      Object.entries(stated).flatMap(([at, entry]) => {
-        const table = entry.from.split(".").reduce((scope: unknown, part) => (scope as Record<string, unknown>)[part], (window as unknown as { readonly ej: unknown }).ej) as object;
-        return Object.values(entry.values)
-          .filter((value) => !(value in table))
-          .map((value) => at + ": " + value + " is not a key of ej." + entry.from);
-      }),
-    literals,
-  );
+  return page.evaluate((stated) => window.probeMissingLiterals(stated, (window as unknown as { readonly ej: unknown }).ej), literals);
 }
 
 export async function fluentAnswers(page: Page, checks: readonly FluentCheck[]): Promise<readonly (readonly string[])[]> {

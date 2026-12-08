@@ -82,7 +82,7 @@ member	@syncfusion/ej2-dropdowns	ChangeEventArgs	item	property	false	true	false	
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	itemData	property	false	true	false	mixed:object|row
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	previousItem	property	false	true	false	null
-member	@syncfusion/ej2-dropdowns	ChangeEventArgs	previousItemData	property	false	false	false	mixed:object|row
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	previousItemData	property	false	true	false	mixed:object|row
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	value	property	false	true	false	value
 plain	@syncfusion/ej2-dropdowns	PopupEventArgs
 member	@syncfusion/ej2-dropdowns	PopupEventArgs	animation	property	false	false	false	object

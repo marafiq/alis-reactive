@@ -180,7 +180,7 @@ public sealed class FusionNumericTextBox<TValue> : FusionComponent, IInputCompon
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Gets previousValue, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<TValue> PreviousValue => Property<TValue>(optional: true);
+        public ReadOnly<TValue?> PreviousValue => ReadOnly<TValue?>(optional: true);
 
         /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<TValue> Value => Property<TValue>(optional: true);
@@ -200,7 +200,7 @@ public sealed class FusionNumericTextBox<TValue> : FusionComponent, IInputCompon
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<TValue> Value => Property<TValue>();
+        public ReadOnly<TValue?> Value => ReadOnly<TValue?>();
     }
 }
 

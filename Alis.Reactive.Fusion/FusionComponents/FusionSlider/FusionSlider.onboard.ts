@@ -17,5 +17,6 @@ export default slice(import.meta, {
       await page.keyboard.press("ArrowRight");
       await page.mouse.click(600, 400);
     },
+    renderingTicks: (_page, probe) => probe.call("setProperties", { ticks: { placement: "Before", largeStep: 5, smallStep: 1, showSmallTicks: true } }),
   },
 });

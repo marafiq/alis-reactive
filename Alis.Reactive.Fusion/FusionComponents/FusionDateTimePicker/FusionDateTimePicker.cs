@@ -963,7 +963,7 @@ public static class FusionDateTimePicker
         public Property<string> CalendarMode => Property<string>();
 
         /// <summary>Gets dayHeaderFormat, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> DayHeaderFormat => Property<string>();
+        public Property<string> DayHeaderFormat => Property<string>(optional: true);
 
         /// <summary>Gets depth, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Depth => Property<string>();
@@ -981,7 +981,7 @@ public static class FusionDateTimePicker
         public Property<bool> Enabled => Property<bool>();
 
         /// <summary>Gets firstDayOfWeek, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> FirstDayOfWeek => Property<double>();
+        public Property<double> FirstDayOfWeek => Property<double>(optional: true);
 
         /// <summary>Gets floatLabelType, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> FloatLabelType => Property<string>();
@@ -996,7 +996,7 @@ public static class FusionDateTimePicker
         public FocusEventArgsModelHtmlAttributes HtmlAttributes => LiveObject<FocusEventArgsModelHtmlAttributes>();
 
         /// <summary>Gets isMultiSelection, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsMultiSelection => Property<bool>();
+        public Property<bool> IsMultiSelection => Property<bool>(optional: true);
 
         /// <summary>Gets locale, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Locale => Property<string>();
@@ -1014,7 +1014,7 @@ public static class FusionDateTimePicker
         public Property<bool> ShowClearButton => Property<bool>();
 
         /// <summary>Gets showTodayButton, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> ShowTodayButton => Property<bool>();
+        public Property<bool> ShowTodayButton => Property<bool>(optional: true);
 
         /// <summary>Gets start, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Start => Property<string>();
@@ -1026,7 +1026,7 @@ public static class FusionDateTimePicker
         public Property<string> TimeFormat => Property<string>();
 
         /// <summary>Gets weekNumber, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> WeekNumber => Property<bool>();
+        public Property<bool> WeekNumber => Property<bool>(optional: true);
 
         /// <summary>Gets zIndex, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<int> ZIndex => Property<int>(optional: true);

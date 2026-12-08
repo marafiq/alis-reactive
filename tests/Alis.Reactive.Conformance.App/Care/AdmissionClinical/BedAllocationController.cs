@@ -21,6 +21,8 @@ public sealed class BedAllocation
 {
     public string? BedCode { get; set; }
 
+    public string? BedMove { get; set; }
+
     public IReadOnlyList<CareBed> Beds { get; init; } = [];
 }
 

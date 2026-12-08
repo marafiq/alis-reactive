@@ -18,8 +18,7 @@ observed	beginDrillThrough
 argument	beginDrillThrough	0	object	false
 observed	calculatedFieldCreate
 argument	calculatedFieldCreate	0	object	false
-observed	cellClick
-argument	cellClick	0	object	false
+unraised	cellClick
 observed	cellSelected
 argument	cellSelected	0	object	false
 observed	cellSelecting
@@ -55,8 +54,7 @@ observed	fieldRemove
 argument	fieldRemove	0	object	false
 observed	hyperlinkCellClick
 argument	hyperlinkCellClick	0	object	false
-observed	load
-argument	load	0	object	false
+unraised	load
 unraised	loadReport
 observed	memberEditorOpen
 argument	memberEditorOpen	0	object	false
@@ -238,7 +236,6 @@ type	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column
 plain	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column
 member	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column	actualText	property	false	false	false	string
 member	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column	axis	property	false	false	false	string
-member	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column	colSpan	property	true	false	false	number
 member	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column	formattedText	property	false	false	false	string
 member	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column	hasChild	property	false	false	false	boolean
 member	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column	index	property	false	false	false	array
@@ -249,7 +246,7 @@ member	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column	isSum	prope
 member	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column	level	property	false	false	false	number
 member	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column	members	property	false	false	false	array
 member	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column	ordinal	property	false	false	false	number
-member	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column	type	property	true	false	false	string
+member	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column	type	property	false	false	false	string
 member	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column	valueSort	property	false	false	false	object
 type	@syncfusion/ej2-pivotview	PivotView.AggregateEventArgs.column.valueSort
 member	@syncfusion/ej2-pivotview	AggregateEventArgs	columnCellType	property	false	false	false	string
@@ -411,32 +408,6 @@ member	@syncfusion/ej2-pivotview	CalculatedFieldCreateEventArgs	calculatedFieldS
 member	@syncfusion/ej2-pivotview	CalculatedFieldCreateEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-pivotview	CalculatedFieldCreateEventArgs	fieldName	property	false	false	false	string
 member	@syncfusion/ej2-pivotview	CalculatedFieldCreateEventArgs	name	property	false	false	false	string
-plain	@syncfusion/ej2-pivotview	CellClickEventArgs
-member	@syncfusion/ej2-pivotview	CellClickEventArgs	currentCell	property	false	false	false	element
-member	@syncfusion/ej2-pivotview	CellClickEventArgs	data	property	false	false	false	object
-type	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data
-plain	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	actualText	property	false	false	false	string
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	actualValue	property	true	false	false	number
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	axis	property	false	false	false	string
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	colIndex	property	false	false	false	number
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	columnHeaders	property	true	false	false	string
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	formattedText	property	false	false	false	string
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	hierarchyName	property	true	true	false	null
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	index	property	true	true	false	null
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	indexObject	property	false	true	false	object
-type	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data.indexObject
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	isGrandSum	property	true	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	isSum	property	true	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	level	property	true	false	false	number
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	rowHeaders	property	true	false	false	string
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	rowIndex	property	false	false	false	number
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	showSubTotals	property	true	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	value	property	true	false	false	number
-member	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data	valueSort	property	true	false	false	object
-type	@syncfusion/ej2-pivotview	PivotView.CellClickEventArgs.data.valueSort
-member	@syncfusion/ej2-pivotview	CellClickEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-pivotview	CellClickEventArgs	nativeEvent	property	false	false	false	event:PointerEvent
 plain	@syncfusion/ej2-pivotview	PivotCellSelectedEventArgs
 member	@syncfusion/ej2-pivotview	PivotCellSelectedEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-pivotview	PivotCellSelectedEventArgs	currentCell	property	false	true	false	element
@@ -503,6 +474,7 @@ member	@syncfusion/ej2-pivotview	DrillArgs	name	property	false	false	false	strin
 member	@syncfusion/ej2-pivotview	DrillArgs	pivotview	property	false	false	false	object
 type	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview
 chain	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview	pivotview.PivotView base.Component base.Base
+member	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview	aggregateCellInfo	property	false	true	false	null
 member	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview	allowCalculatedField	property	false	false	false	boolean
 member	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview	allowConditionalFormatting	property	false	false	false	boolean
 member	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview	allowDataCompression	property	false	false	false	boolean
@@ -536,6 +508,7 @@ member	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview	hyperlinkSettings
 type	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview.hyperlinkSettings
 member	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview	locale	property	false	false	false	string
 member	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview	maxNodeLimitInMemberEditor	property	false	false	false	number
+member	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview	onHeadersSort	property	false	true	false	null
 member	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview	pageSettings	property	false	false	false	object
 type	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview.pageSettings
 member	@syncfusion/ej2-pivotview	PivotView.DrillArgs.pivotview	pivotValues	property	false	false	false	array
@@ -947,67 +920,6 @@ member	@syncfusion/ej2-pivotview	PivotView.HyperCellClickEventArgs.data	valueSor
 type	@syncfusion/ej2-pivotview	PivotView.HyperCellClickEventArgs.data.valueSort
 member	@syncfusion/ej2-pivotview	HyperCellClickEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-pivotview	HyperCellClickEventArgs	nativeEvent	property	false	false	false	event:PointerEvent
-plain	@syncfusion/ej2-pivotview	LoadEventArgs
-member	@syncfusion/ej2-pivotview	LoadEventArgs	dataSourceSettings	property	false	false	false	object
-type	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.dataSourceSettings
-chain	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.dataSourceSettings	pivotview.DataSourceSettings base.ChildProperty
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.dataSourceSettings	dataSource	property	true	false	false	array
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.dataSourceSettings	expandAll	property	true	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.dataSourceSettings	formatSettings	property	false	false	false	array
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.dataSourceSettings	mode	property	false	false	false	string
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.dataSourceSettings	providerType	property	false	false	false	string
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.dataSourceSettings	rows	property	false	false	false	array
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.dataSourceSettings	url	property	false	true	false	string
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.dataSourceSettings	valueSortSettings	property	true	false	false	object
-type	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.dataSourceSettings.valueSortSettings
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.dataSourceSettings	values	property	false	false	false	array
-member	@syncfusion/ej2-pivotview	LoadEventArgs	defaultFieldListOrder	property	false	false	false	string
-member	@syncfusion/ej2-pivotview	LoadEventArgs	fieldsType	property	false	false	false	object
-type	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.fieldsType
-plain	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.fieldsType
-member	@syncfusion/ej2-pivotview	LoadEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-pivotview	LoadEventArgs	pivotview	property	false	false	false	object
-type	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview
-chain	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	pivotview.PivotView base.Component base.Base
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	allowCalculatedField	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	allowConditionalFormatting	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	allowDeferLayoutUpdate	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	allowDrillThrough	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	allowExcelExport	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	allowGrouping	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	allowNumberFormatting	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	allowPdfExport	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	cellTemplate	property	false	true	false	null
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	chartSettings	property	false	false	false	object
-type	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview.chartSettings
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	cssClass	property	false	false	false	string
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	dataSourceSettings	property	false	false	false	object
-type	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview.dataSourceSettings
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	displayOption	property	false	false	false	object
-type	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview.displayOption
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	editSettings	property	true	false	false	object
-type	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview.editSettings
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	enableHtmlSanitizer	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	enablePaging	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	enablePersistence	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	enableRtl	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	enableVirtualization	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	gridSettings	property	false	false	false	object
-type	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview.gridSettings
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	height	property	false	false	false	string
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	hyperlinkSettings	property	true	false	false	object
-type	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview.hyperlinkSettings
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	locale	property	false	false	false	string
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	maxNodeLimitInMemberEditor	property	false	false	false	number
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	pivotValues	property	false	false	false	array
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	showFieldList	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	showGroupingBar	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	showToolbar	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	showTooltip	property	false	false	false	boolean
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	spinnerTemplate	property	false	true	false	null
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	toolbar	property	true	false	false	array
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	tooltipTemplate	property	false	true	false	null
-member	@syncfusion/ej2-pivotview	PivotView.LoadEventArgs.pivotview	width	property	false	false	false	string
 plain	@syncfusion/ej2-pivotview	MemberEditorOpenEventArgs
 member	@syncfusion/ej2-pivotview	MemberEditorOpenEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-pivotview	MemberEditorOpenEventArgs	fieldMembers	property	false	false	false	array

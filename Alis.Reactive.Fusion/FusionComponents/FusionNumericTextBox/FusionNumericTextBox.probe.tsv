@@ -25,7 +25,7 @@ member	@syncfusion/ej2-inputs	ChangeEventArgs	event	property	false	false	false	e
 member	@syncfusion/ej2-inputs	ChangeEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	ChangeEventArgs	isInteraction	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	ChangeEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-inputs	ChangeEventArgs	previousValue	property	false	false	false	value
+member	@syncfusion/ej2-inputs	ChangeEventArgs	previousValue	property	false	true	false	value
 member	@syncfusion/ej2-inputs	ChangeEventArgs	value	property	false	false	false	value
 type	@syncfusion/ej2-inputs	NumericTextBox.destroyed
 plain	@syncfusion/ej2-inputs	NumericTextBox.destroyed
@@ -35,7 +35,7 @@ plain	@syncfusion/ej2-inputs	NumericFocusEventArgs
 member	@syncfusion/ej2-inputs	NumericFocusEventArgs	container	property	false	false	false	element
 member	@syncfusion/ej2-inputs	NumericFocusEventArgs	event	property	false	false	false	event:FocusEvent
 member	@syncfusion/ej2-inputs	NumericFocusEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-inputs	NumericFocusEventArgs	value	property	false	false	false	value
+member	@syncfusion/ej2-inputs	NumericFocusEventArgs	value	property	false	true	false	value
 type	@syncfusion/ej2-inputs	NumericTextBox.appendTemplate
 type	@syncfusion/ej2-inputs	NumericTextBox.prependTemplate
 takes-null	@syncfusion/ej2-inputs	NumericTextBox	prependTemplate

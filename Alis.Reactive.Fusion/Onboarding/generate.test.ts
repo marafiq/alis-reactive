@@ -3,20 +3,21 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
-import { scalarCalls } from "./checks.ts";
-import { describe, exportedNames, licenseNotice } from "./describe.ts";
+import { returnsProblems, scalarCalls } from "./checks.ts";
+import { answeredNothing, describe, exportedNames, licenseNotice, missingLiterals, seededRows, templateAnswer } from "./describe.ts";
 import { summary } from "./docs.ts";
-import { TWIN } from "./ej2.ts";
+import { ROW_OPTIONS, TWIN } from "./ej2.ts";
 import { coverage, declaration } from "./emit.ts";
-import { scriptEnding, sliceOf, type GenerateConfig } from "./facts.ts";
+import { scriptEnding, sliceOf, type GenerateConfig, type SliceConfig } from "./facts.ts";
 import { generate } from "./generate.ts";
 import type { SliceModel } from "./ir.ts";
 import { camel, enumMember } from "./names.ts";
 import { unpinnedOutcomes } from "./onboard.ts";
-import { performed } from "./probe.ts";
+import { performed, watchedOf } from "./probe.ts";
 import { skipTexts } from "./reasons.ts";
-import { filesProblems, readRecord, recordRows, unraisedProblems, type Call, type RecordInput } from "./record.ts";
+import { filesProblems, readRecord, recordRows, takesNullProblems, unraisedProblems, type Call, type RecordInput } from "./record.ts";
 import { components, repository, work } from "./repository.ts";
+import { scenesOf, type Scene } from "./scenes.ts";
 import { SETTLE, settled } from "./settle.ts";
 import { integer } from "./shapes.ts";
 import { parseTable } from "./table.ts";
@@ -1856,6 +1857,179 @@ invariant("A call the page raises from a timer after a gesture is recorded: a ge
   } finally {
     clearInterval(progress);
   }
+});
+
+invariant("A union of two forms the probe saw hold one of, on its class or along a payload path that reaches its class, reads that form alone where what it saw names one form: the other is written only, or has no door where it cannot be written.", () => {
+  const build = (t: Table): void => {
+    t.row("type", "lib.dom:HTMLElement", "lib.dom", "HTMLElement", "interface", "HTMLElement");
+    t.holds(t.member("lib.dom:HTMLElement", "id"), "read", "other", "", "string");
+    const target = t.member("api:Gauge", "target");
+    t.holds(target, "read", "object", "lib.dom:HTMLElement", "", 0);
+    t.holds(target, "read", "other", "", "string", 1);
+    const level = t.member("api:Gauge", "level");
+    t.holds(level, "read", "other", "", "number", 0);
+    t.holds(level, "read", "items", "", "number", 1);
+    const anchor = t.member("api:Gauge", "anchor");
+    t.holds(anchor, "read", "object", "lib.dom:HTMLElement", "", 0);
+    t.holds(anchor, "read", "items", "lib.dom:HTMLElement", "", 1);
+    t.type("api:Pop", "Pop");
+    const lanes = t.member("api:Gauge", "lanes");
+    t.holds(lanes, "read", "items", "", "string", 0);
+    t.holds(lanes, "read", "items", "api:Pop", "", 1);
+    const relateTo = t.member("api:Pop", "relateTo");
+    t.holds(relateTo, "read", "object", "lib.dom:HTMLElement", "", 0);
+    t.holds(relateTo, "read", "other", "", "string", 1);
+    t.holds(t.member("api:Gauge", "popup"), "read", "object", "api:Pop");
+    t.type("api:OpenEventArgs", "OpenEventArgs");
+    t.holds(t.member("api:OpenEventArgs", "popup"), "read", "object", "api:Pop");
+  };
+  const seen = [
+    "probe\t1\t33.1.47",
+    "member\tapi\tGauge\ttarget\tproperty\tfalse\tfalse\tfalse\telement",
+    "member\tapi\tGauge\tlevel\tproperty\tfalse\tfalse\tfalse\tnumber",
+    "member\tapi\tGauge\tanchor\tproperty\tfalse\tfalse\tfalse\telement",
+    "member\tapi\tGauge\tlanes\tproperty\tfalse\tfalse\tfalse\tarray",
+    "member\tapi\tGauge.OpenEventArgs.popup\trelateTo\tproperty\tfalse\tfalse\tfalse\telement",
+  ].join("\n");
+  assert.deepEqual(lines(gauge(build, seen)), [
+    "public HTMLElement Anchor => LiveObject<HTMLElement>();",
+    "public Property<IReadOnlyList<string>> Lanes => Property<IReadOnlyList<string>>();",
+    "public LiveObjects<Pop> LanesObjects => LiveObjects<Pop>(name: \"lanes\");",
+    "public Property<double> Level => Property<double>();",
+    "public WriteOnly<IReadOnlyList<double>> LevelList => WriteOnly<IReadOnlyList<double>>(name: \"level\");",
+    "public Pop Popup => LiveObject<Pop>();",
+    "public WriteOnly<string> Target => WriteOnly<string>();",
+    "public HTMLElement TargetElement => LiveObject<HTMLElement>(name: \"target\");",
+    "public Property<string> Id => Property<string>();",
+    "public WriteOnly<string> RelateTo => WriteOnly<string>();",
+    "public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: \"relateTo\");",
+  ]);
+  assert.equal(skipped(gauge(build, seen), "anchor"), "the probe saw element");
+  assert.deepEqual(lines(gauge(build)).filter((line) => line.includes("Target") || line.includes("RelateTo")), [
+    "public Property<string> Target => Property<string>();",
+    "public HTMLElement TargetElement => LiveObject<HTMLElement>(name: \"target\");",
+    "public Property<string> RelateTo => Property<string>();",
+    "public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: \"relateTo\");",
+  ]);
+});
+
+invariant("A record member left out, as @hidden, @deprecated, no C# identifier or an optional member no record form holds, gets a coverage line under its record that names why.", () => {
+  const result = gauge((t) => {
+    t.type("api:IStyle", "IStyle");
+    t.holds(t.member("api:IStyle", "fill", "property", { optional: true }), "read", "other", "", "string");
+    t.holds(t.member("api:IStyle", "clip-path", "property", { optional: true }), "read", "other", "", "string");
+    t.holds(t.member("api:IStyle", "secret", "property", { optional: true, hidden: true }), "read", "other", "", "string");
+    t.holds(t.member("api:IStyle", "old", "property", { optional: true, deprecated: true }), "read", "other", "", "string");
+    t.type("api:Query", "Query", "class");
+    t.holds(t.member("api:Query", "run", "method", { callable: true }), "read", "other", "", "void");
+    t.holds(t.member("api:IStyle", "query", "property", { optional: true }), "read", "object", "api:Query");
+    t.holds(t.parameter(t.signature(t.member("api:Gauge", "paint", "method", { callable: true })), "style", 0), "value", "object", "api:IStyle");
+  });
+  assert.deepEqual(
+    coverage(result)
+      .split("\n")
+      .filter((row) => row.startsWith("FusionGaugeStyle\t")),
+    ["FusionGaugeStyle\tclip-path\tskip\tnot a C# identifier", "FusionGaugeStyle\told\tskip\t@deprecated", "FusionGaugeStyle\tquery\tskip\tholds object api:Query", "FusionGaugeStyle\tsecret\tskip\t@hidden"],
+  );
+  assert.deepEqual(unfound(declaration(result), ["public string? Fill { get; init; }"]), []);
+});
+
+invariant("A root whose EJ2 module the vendor contract does not import is refused, naming the import line that adds it.", () => {
+  assert.throws(() => gauge(() => undefined, "probe\t1\t33.1.47", { root: { module: "@syncfusion/ej2-layouts", name: "Splitter" } }), {
+    id: "moduleUncontracted",
+    message: "@syncfusion/ej2-layouts Splitter names no type, as the vendor contract imports nothing of @syncfusion/ej2-layouts; add import \"@syncfusion/ej2-layouts\"; to Alis.Reactive.Fusion/vendor-contract.d.ts",
+  });
+  assert.throws(() => gauge(() => undefined, "probe\t1\t33.1.47", { root: { module: "api", name: "Meter" } }), { id: "typeCount", message: "api Meter names 0 types in the vendor contract" });
+});
+
+invariant("Void events share one page, a gesture with its own options or modules runs on a page of its own, and a slice with an input, generic or not, runs the shared gestures again on a page without its start value.", () => {
+  const act = (): Promise<unknown> => Promise.resolve();
+  const config: SliceConfig = {
+    slice: "FusionGauge",
+    argumentTypes: new Map(),
+    root: { module: "api", name: "Gauge", global: "ej.api.Gauge" },
+    summary: "A gauge.",
+    generic: null,
+    html: "",
+    options: { value: 3, max: 5 },
+    gestures: { change: act, opened: { options: { mode: "Popup" }, inject: ["Pager"], act } },
+  };
+  const pages = (scenes: readonly Scene[]): readonly unknown[] => scenes.map((scene) => [scene.options, scene.inject, scene.acts.map((each) => each.name), scene.reads, scene.clear]);
+  const input = { value: "value", committedBy: "change" };
+  assert.deepEqual(pages(scenesOf(config, ["change", "opened"], false)), [
+    [{ value: 3, max: 5 }, [], ["change"], false, false],
+    [{ value: 3, max: 5, mode: "Popup" }, ["Pager"], ["opened"], false, false],
+  ]);
+  assert.deepEqual(pages(scenesOf({ ...config, input }, ["change", "opened"], true)), [
+    [{ value: 3, max: 5 }, [], ["change"], true, false],
+    [{ value: 3, max: 5, mode: "Popup" }, ["Pager"], ["opened"], false, false],
+    [{ max: 5 }, [], ["change"], true, false],
+    [{ value: 3, max: 5 }, [], [], true, true],
+  ]);
+  assert.deepEqual(pages(scenesOf({ ...config, input, generic: "TValue" }, ["change", "opened"], true)), [
+    [{ value: 3, max: 5 }, [], ["change"], false, false],
+    [{ value: 3, max: 5, mode: "Popup" }, ["Pager"], ["opened"], false, false],
+    [{ max: 5 }, [], ["change"], false, false],
+  ]);
+});
+
+invariant("A template is an option the component is built with, and a callback that answers a value is assigned once it is built, each probed alone; an event is listened to by addEventListener once the component is built, as a page listens.", () => {
+  const target = { module: "api", mirror: "Gauge.change", named: false };
+  const watched = watchedOf({ events: [{ member: { name: "change" }, target, answers: false }, { member: { name: "sortComparer" }, target, answers: true }], templates: [{ member: { name: "itemTemplate" }, target }] });
+  assert.deepEqual(
+    watched.map((entry) => [entry.name, entry.hearing, entry.alone]),
+    [
+      ["change", "listened", false],
+      ["sortComparer", "assigned", true],
+      ["itemTemplate", "option", true],
+    ],
+  );
+});
+
+invariant("The seeded rows are the page's dataSource or eventSettings.dataSource, or its result where the page binds one page of rows.", () => {
+  assert.deepEqual(seededRows({ dataSource: [{ id: 1 }] }, ROW_OPTIONS), [{ id: 1 }]);
+  assert.deepEqual(seededRows({ eventSettings: { dataSource: [{ id: 2 }] } }, ROW_OPTIONS), [{ id: 2 }]);
+  assert.deepEqual(seededRows({ dataSource: { result: [{ id: 3 }], count: 1 } }, ROW_OPTIONS), [{ id: 3 }]);
+  assert.deepEqual(seededRows({ items: [{ id: 4 }], dataSource: "rows" }, ROW_OPTIONS), []);
+});
+
+invariant("A recorded template answers one empty element, the shape EJ2's compile returns.", () => {
+  assert.deepEqual(
+    templateAnswer((tag) => ({ tag })),
+    [{ tag: "span" }],
+  );
+});
+
+invariant("The probe refuses a stated literal EJ2's table lacks, and a stated return that answers no member on any page it opens or a member its type does not hold.", () => {
+  const ej = { grids: { SortDirection: { Ascending: "Ascending", Descending: "Descending" } } };
+  assert.deepEqual(missingLiterals({ "sortColumn:direction": { from: "grids.SortDirection", values: { Up: "Ascending", Down: "Downward" } } }, ej), ["sortColumn:direction: Downward is not a key of ej.grids.SortDirection"]);
+  assert.deepEqual(missingLiterals({ "sortColumn:direction": { from: "grids.SortDirection", values: { Up: "Ascending" } } }, ej), []);
+  assert.deepEqual(returnsProblems(new Map([["getSelected", ["id", "name"]]]), new Map([["getSelected", new Set(["id", "rank"])]])), ["getSelected answered rank, which its stated type does not hold"]);
+  assert.deepEqual(returnsProblems(new Map([["getSelected", ["id"]]]), new Map([["getSelected", new Set<string>()]])), ["getSelected answered no member on any probe page, so its stated type is unchecked"]);
+  assert.deepEqual(returnsProblems(new Map([["getSelected", ["id", "name"]]]), new Map([["getSelected", new Set(["id"])]])), []);
+});
+
+invariant("A member in takesNull is declared nullable only when the probe saw EJ2 keep the null it wrote.", () => {
+  assert.deepEqual(takesNullProblems("Gauge", ["label", "caption"], ["label"]), ["Gauge.caption did not keep a null the probe wrote; remove it from takesNull"]);
+  const build = (t: Table): void => {
+    t.holds(t.member("api:Gauge", "label"), "read", "other", "", "string");
+  };
+  assert.deepEqual(lines(gauge(build)), ["public Property<string> Label => Property<string>();"]);
+  assert.deepEqual(lines(gauge(build, "probe\t1\t33.1.47\ntakes-null\tapi\tGauge\tlabel")), ["public Property<string?> Label => Property<string?>();"]);
+});
+
+invariant("A method the probe calls with no argument answers null when it returns null or undefined, and nothing when it throws.", () => {
+  assert.deepEqual(
+    [
+      answeredNothing(() => null),
+      answeredNothing(() => undefined),
+      answeredNothing(() => 0),
+      answeredNothing(() => {
+        throw new Error("no rows");
+      }),
+    ],
+    [true, true, false, false],
+  );
 });
 
 test("every line of invariants.md is a test here, and every test a line", () => {

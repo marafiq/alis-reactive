@@ -84,7 +84,7 @@ member	@syncfusion/ej2-dropdowns	ChangeEventArgs	isInteracted	property	false	fal
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	item	property	false	true	false	element
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	itemData	property	false	true	false	row
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-dropdowns	ChangeEventArgs	previousItem	property	false	false	false	element
+member	@syncfusion/ej2-dropdowns	ChangeEventArgs	previousItem	property	false	true	false	element
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	previousItemData	property	false	true	false	row
 member	@syncfusion/ej2-dropdowns	ChangeEventArgs	value	property	false	true	false	value
 plain	@syncfusion/ej2-dropdowns	PopupEventArgs

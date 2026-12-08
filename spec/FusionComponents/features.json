@@ -9414,6 +9414,11 @@
      "id": "M21.X1850",
      "rung": "behavior",
      "defect": "Reverse one stacking level, ignore the current priority when giving the instructions, or assign a ward from the urgent review."
+    },
+    {
+     "id": "M21.X53001",
+     "rung": "behavior",
+     "defect": "EJ2 33.1.47's DropDownList hands its change payload a previousItem of null on the first pick of a list that starts with no value, as its probe record shows (Alis.Reactive.Fusion/FusionComponents/FusionDropDownList/FusionDropDownList.probe.tsv), while the slice declared ChangeEventArgs.PreviousItem a LiveObject that always holds an element (Alis.Reactive.Fusion/FusionComponents/FusionDropDownList/FusionDropDownList.cs:407 at 3a6c8f52e), so a read of its text stops the reaction on that first pick. The probe watches a page of the list with no value, and the generator declares a member the probe saw null a LiveObject(nullable: true), whose members read nothing while it holds nothing."
     }
    ],
    "promises": [
@@ -9840,6 +9845,14 @@
      "outcome": "With the ward roster in front, the click assigns Maple and shows the receiving-team assignment.",
      "opposite": "With the urgent arrival in front, the same area opens the duty-nurse review and leaves the ward unassigned.",
      "defect": "Reverse one stacking level, ignore the current priority when giving the instructions, or assign a ward from the urgent review."
+    },
+    {
+     "for": "M21.X53001",
+     "page": "Placement review",
+     "gesture": "With the ward handover list empty, choose its first ward, Maple, then its last, Cedar.",
+     "outcome": "The first choice shows Maple as the receiving ward.",
+     "opposite": "The second choice shows Cedar as the receiving ward and Maple as the ward it came from.",
+     "defect": "The first choice stops at the read of the earlier ward, which is null, and Maple is never shown as the receiving ward."
     }
    ],
    "verdicts": [
@@ -17418,6 +17431,11 @@
      "id": "M21.X43003",
      "rung": "refusal",
      "defect": "EJ2 33.1.47's MultiColumnComboBox matches its value to a row by JavaScript's text of the row's value, getValue(field, row).toString() === value (@syncfusion/ej2-multicolumn-combobox/src/multicolumn-combobox/multi-column-combo-box.js:862, :879, :924), while the plan reads the box's held text as a number under the view's culture (D17.13). The render helper starts the box at the member's JSON text (Alis.Reactive.Fusion/FusionComponents/FusionMultiColumnComboBox/FusionMultiColumnComboBoxHtml.cs:69 at 9e30a7bb4), so over a decimal WeeklyFee of 1250.75 under de-DE the box holds 1250.75, which the plan reads as 125075, and a start at the culture's text, 1250,75, matches no row. The helper refuses a member of float, double or decimal where the view renders: \"FusionMultiColumnComboBoxHtml.FusionMultiColumnComboBox binds 'WeeklyFee', a member of decimal, and the box matches a row by JavaScript's text of its value while the plan reads that text under the view's culture; key the rows by a whole number or a text.\""
+    },
+    {
+     "id": "M21.X53002",
+     "rung": "behavior",
+     "defect": "EJ2 33.1.47's MultiColumnComboBox hands its change payload a previousItemElement of null on the first pick of a box that starts with no value, as its probe record shows (Alis.Reactive.Fusion/FusionComponents/FusionMultiColumnComboBox/FusionMultiColumnComboBox.probe.tsv), while the slice declared ChangeEventArgs.PreviousItemElement a LiveObject that always holds an element (Alis.Reactive.Fusion/FusionComponents/FusionMultiColumnComboBox/FusionMultiColumnComboBox.cs:260 at 3a6c8f52e), so a read of its text stops the reaction on that first pick. The probe watches a page of the box with no value, and the generator declares a member the probe saw null a LiveObject(nullable: true), whose members read nothing while it holds nothing."
     }
    ],
    "promises": [
@@ -17452,6 +17470,14 @@
      "outcome": "The page is refused where the view renders with InvalidOperationException: FusionMultiColumnComboBoxHtml.FusionMultiColumnComboBox binds 'WeeklyFee', a member of decimal, and the box matches a row by JavaScript's text of its value while the plan reads that text under the view's culture; key the rows by a whole number or a text.",
      "opposite": "With the box over BandNumber, an int? holding 2, and the bands keyed by their numbers, 1 and 2, the page renders, and the care band box shows Nursing.",
      "defect": "The box renders over the weekly fee, holding 1250.75, which the plan reads under de-DE as 125075."
+    },
+    {
+     "for": "M21.X53002",
+     "page": "Bed allocation",
+     "gesture": "With the bed move box empty, choose the row 12A Maple, then the row 14B Cedar.",
+     "outcome": "The first choice shows 12A Maple as the bed moved to.",
+     "opposite": "The second choice shows 14B Cedar as the bed moved to and 12A Maple as the bed moved from.",
+     "defect": "The first choice stops at the read of the earlier row, which is null, and 12A Maple is never shown as the bed moved to."
     }
    ],
    "verdicts": [

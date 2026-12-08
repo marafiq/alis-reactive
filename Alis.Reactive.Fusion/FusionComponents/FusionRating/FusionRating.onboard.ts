@@ -13,5 +13,6 @@ export default slice(import.meta, {
       await probe.call("reset");
     },
     onItemHover: (page) => page.locator(".e-rating-item-container").nth(1).hover(),
+    beforeItemRender: (_page, probe) => probe.call("setProperties", { itemsCount: 6 }),
   },
 });

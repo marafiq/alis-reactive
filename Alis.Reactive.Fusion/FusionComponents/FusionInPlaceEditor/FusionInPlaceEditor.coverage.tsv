@@ -134,7 +134,7 @@ MouseEvent	stopPropagation	door	1 overload
 MouseEvent	type	door	ReadOnly<string>
 ChangeEventArgs	itemData	door	Property<TRow>
 ChangeEventArgs	previousItemData	door	Property<TRow>
-ChangeEventArgs	previousValue	door	Property<TValue>
+ChangeEventArgs	previousValue	door	ReadOnly<TValue?>
 ChangeEventArgs	value	door	Property<string>
 ChangeEventArgs	name	door	Property<string>
 EventObject	AT_TARGET	skip	not a C# identifier

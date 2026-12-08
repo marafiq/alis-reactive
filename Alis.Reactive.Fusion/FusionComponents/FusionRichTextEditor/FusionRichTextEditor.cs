@@ -893,7 +893,7 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public Property<bool> PreventFocus => Property<bool>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public Property<string> Target => Property<string>(optional: true);
+        public WriteOnly<string> Target => WriteOnly<string>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
         public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
@@ -928,7 +928,7 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public Property<string> MaxHeight => Property<string>();
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public Property<string> Target => Property<string>(optional: true);
+        public WriteOnly<string> Target => WriteOnly<string>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
         public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
@@ -2835,7 +2835,7 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public CollisionAxis Collision => LiveObject<CollisionAxis>();
 
         /// <summary>Specifies the content of the popup element, it can be string or HTMLElement.</summary>
-        public Property<string?> Content => Property<string?>();
+        public WriteOnly<string?> Content => WriteOnly<string?>();
 
         /// <summary>Specifies the content of the popup element, it can be string or HTMLElement.</summary>
         public HTMLElement ContentElement => LiveObject<HTMLElement>(name: "content", nullable: true);
@@ -2922,7 +2922,7 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public void RefreshPosition() => Method();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public Property<string> RelateTo => Property<string>();
+        public WriteOnly<string> RelateTo => WriteOnly<string>();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
         public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: "relateTo");

@@ -27,6 +27,8 @@ FusionMenu	hamburgerMode	door	Property<bool>
 FusionMenu	hideItems	door	2 overloads
 FusionMenu	hoverDelay	door	Property<double>
 FusionMenu	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionMenuMenuItemModel	htmlAttributes	skip	holds weak
+FusionMenuMenuItemModel	items	skip	holds objects %40syncfusion%2Fej2-navigations:MenuItemModel@1
 FusionMenu	insertAfter	door	2 overloads
 FusionMenu	insertBefore	door	2 overloads
 FusionMenu	isAngular	skip	EJ2 base plumbing

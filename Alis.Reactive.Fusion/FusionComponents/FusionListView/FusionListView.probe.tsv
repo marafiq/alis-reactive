@@ -3,8 +3,7 @@ observed	actionBegin
 observed	actionComplete
 argument	actionComplete	0	object	false
 unraised	actionFailure
-observed	scroll
-argument	scroll	0	object	false
+unraised	scroll
 observed	select
 argument	select	0	object	false
 observed	groupTemplate
@@ -24,11 +23,6 @@ type	@syncfusion/ej2-lists	ListView.actionComplete
 plain	@syncfusion/ej2-lists	ListView.actionComplete
 member	@syncfusion/ej2-lists	ListView.actionComplete	data	property	false	false	false	rows
 member	@syncfusion/ej2-lists	ListView.actionComplete	name	property	false	false	false	string
-plain	@syncfusion/ej2-lists	ScrolledEventArgs
-member	@syncfusion/ej2-lists	ScrolledEventArgs	distanceY	property	false	false	false	number
-member	@syncfusion/ej2-lists	ScrolledEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-lists	ScrolledEventArgs	originalEvent	property	false	false	false	event:Event
-member	@syncfusion/ej2-lists	ScrolledEventArgs	scrollDirection	property	false	false	false	string
 plain	@syncfusion/ej2-lists	SelectEventArgs
 member	@syncfusion/ej2-lists	SelectEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-lists	SelectEventArgs	data	property	false	false	false	row

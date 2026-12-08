@@ -30,6 +30,7 @@ export default slice(import.meta, {
     actionSuccess: save,
     endEdit: save,
     change: save,
+    beforeSanitizeHtml: (_page, probe) => probe.call("setProperties", { value: "Lena Ortiz-Ruiz" }),
     destroyed: (_page, probe) => probe.call("destroy"),
     actionFailure: {
       options: { url: "http://probe.test/save", primaryKey: "lena", adaptor: "UrlAdaptor" },

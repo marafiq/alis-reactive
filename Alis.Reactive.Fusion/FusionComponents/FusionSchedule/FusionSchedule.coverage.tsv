@@ -117,12 +117,15 @@ FusionSchedule	eventsProcessed	skip	untyped (any or Object), not observed by the
 FusionSchedule	excelExport	door	Event<ExcelExportEventArgs>
 FusionSchedule	excelExportModule	door	LiveObject<ExcelExportObject>
 FusionSchedule	expandResource	door	2 overloads
+FusionScheduleExportOptions	customData	skip	holds weak
 FusionSchedule	exportToExcel	door	2 overloads
 FusionSchedule	exportToICalendar	door	2 overloads
 FusionSchedule	firstDayOfWeek	door	Property<double>
 FusionSchedule	firstMonthOfYear	door	Property<double>
 FusionSchedule	generateEventOccurrences	skip	parameter event has no usable type
 FusionSchedule	getBlockEvents	door	4 overloads
+FusionScheduleCellClickEventArgs	element	skip	a union of element lib.dom:HTMLElement@1, elements lib.dom:HTMLElement@1
+FusionScheduleCellClickEventArgs	event	skip	holds object lib.dom:Event@1
 FusionSchedule	getCellDetails	door	1 overload
 FusionSchedule	getCurrentViewDates	door	1 overload
 FusionSchedule	getCurrentViewEvents	door	1 overload
@@ -136,6 +139,7 @@ FusionSchedule	getEvents	door	4 overloads
 FusionSchedule	getIndexFromResourceId	door	4 overloads
 FusionSchedule	getOccurrencesByID	door	2 overloads
 FusionSchedule	getOccurrencesByRange	door	1 overload
+FusionScheduleResourcesModel	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
 FusionSchedule	getResourceCollections	door	1 overload
 FusionSchedule	getResourcesByIndex	door	1 overload
 FusionSchedule	getRootElement	door	1 overload
@@ -360,7 +364,7 @@ ActionEventArgs	promise	skip	holds a promise: a member that holds a promise is n
 ActionEventArgs	requestType	door	Property<string>
 CellClickEventArgs	cancel	door	Property<bool>
 CellClickEventArgs	element	door	LiveObject<HTMLElement>
-CellClickEventArgs	element	door	LiveObjects<HTMLElement>
+CellClickEventArgs	element	skip	the probe saw element
 CellClickEventArgs	endTime	door	Property<DateTime>
 CellClickEventArgs	event	door	LiveObject<EventObject>
 CellClickEventArgs	groupIndex	door	Property<int>
@@ -370,7 +374,7 @@ CellClickEventArgs	startTime	door	Property<DateTime>
 EventClickArgs	cancel	door	Property<bool>
 EventClickArgs	date	door	Property<DateTime>
 EventClickArgs	element	door	LiveObject<HTMLElement>
-EventClickArgs	element	door	LiveObjects<HTMLElement>
+EventClickArgs	element	skip	the probe saw element
 EventClickArgs	event	door	Property<TRow>
 EventClickArgs	name	door	Property<string>
 EventClickArgs	originalEvent	door	LiveObject<MouseEvent>
@@ -380,6 +384,8 @@ IRenderer	createTableLayout	door	2 overloads
 IRenderer	destroy	door	1 overload
 IRenderer	element	door	LiveObject<HTMLElement>
 IRenderer	endDate	door	1 overload
+FusionScheduleTdData	resourceData	skip	holds weak
+FusionScheduleTdData	template	skip	a union of elements lib.dom:Element@1, other NodeList
 IRenderer	generateColumnLevels	door	1 overload
 IRenderer	getAdjustedDate	door	1 overload
 IRenderer	getColumnLevels	door	1 overload
@@ -596,6 +602,7 @@ CellTemplateArgs	groupIndex	skip	the probe saw null
 CellTemplateArgs	type	door	Property<string>
 Crud	addEvent	skip	parameter eventData has no usable type
 Crud	crudObj	door	LiveObject<CrudAction>
+FusionScheduleReturnType	aggregates	skip	holds weak
 Crud	dataManagerFailure	door	1 overload
 Crud	deleteEvent	door	2 overloads
 Crud	refreshDataManager	door	1 overload
@@ -631,6 +638,8 @@ Day	colLevels	door	LiveObjects<TdData>
 Day	collapseRows	door	1 overload
 Day	createAllDayRow	door	1 overload
 Day	createColGroup	door	1 overload
+FusionScheduleTimeSlotData	resourceData	skip	holds weak
+FusionScheduleTimeSlotData	template	skip	a union of elements lib.dom:Element@1, other NodeList
 Day	createContentTd	door	1 overload
 Day	createEventTable	door	1 overload
 Day	createTableLayout	door	2 overloads
@@ -1088,6 +1097,8 @@ MonthAgenda	isWorkHour	door	1 overload
 MonthAgenda	monthAgendaDate	door	Property<DateTime>
 MonthAgenda	onCellClick	door	1 overload
 MonthAgenda	onContentScroll	door	1 overload
+FusionScheduleNotifyEventArgs	processedData	skip	holds weak
+FusionScheduleNotifyEventArgs	scrollPosition	skip	holds weak
 MonthAgenda	onDataReady	door	1 overload
 MonthAgenda	onScrollUIUpdate	door	1 overload
 MonthAgenda	parent	skip	the component itself
@@ -1517,7 +1528,7 @@ SelectEventArgs	allowMultipleRow	door	Property<bool>
 SelectEventArgs	data	door	Property<TRow>
 SelectEventArgs	data	door	Property<IReadOnlyList<TRow>>
 SelectEventArgs	element	door	LiveObject<HTMLElement>
-SelectEventArgs	element	door	LiveObjects<HTMLElement>
+SelectEventArgs	element	skip	the probe saw element
 SelectEventArgs	event	door	LiveObject<EventObject>
 SelectEventArgs	groupIndex	door	Property<int>
 SelectEventArgs	name	door	Property<string>

@@ -37,7 +37,7 @@ plain	@syncfusion/ej2-dropdowns	ListBox.actionBegin
 member	@syncfusion/ej2-dropdowns	ListBox.actionBegin	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	ListBox.actionBegin	data	property	false	false	false	rows
 member	@syncfusion/ej2-dropdowns	ListBox.actionBegin	name	property	false	false	false	string
-member	@syncfusion/ej2-dropdowns	ListBox.actionBegin	query	property	false	true	false	object
+member	@syncfusion/ej2-dropdowns	ListBox.actionBegin	query	property	false	false	false	object
 type	@syncfusion/ej2-dropdowns	ListBox.actionBegin.query
 chain	@syncfusion/ej2-dropdowns	ListBox.actionBegin.query	data.Query
 member	@syncfusion/ej2-dropdowns	ListBox.actionBegin.query	distincts	property	false	false	false	array

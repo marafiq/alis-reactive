@@ -28,6 +28,10 @@ export default slice(import.meta, {
   gestures: {
     change: (page) => page.getByRole("option", { name: "Ann" }).click(),
     filtering: (page) => page.locator(".e-filter-parent input").pressSequentially("zz"),
+    beforeItemRender: async (page) => {
+      await page.locator(".e-filter-parent input").fill("");
+      await page.locator(".e-filter-parent input").pressSequentially("Ca");
+    },
     destroyed: (_page, probe) => probe.call("destroy"),
     dragStart: reorder,
     drag: reorder,

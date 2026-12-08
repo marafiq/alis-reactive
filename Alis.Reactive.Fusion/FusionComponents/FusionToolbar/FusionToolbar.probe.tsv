@@ -1,16 +1,11 @@
 probe	1	33.1.47
-observed	beforeCreate
-argument	beforeCreate	0	object	false
+unraised	beforeCreate
 observed	clicked
 argument	clicked	0	object	false
 observed	destroyed
 argument	destroyed	0	object	false
 observed	keyDown
 argument	keyDown	0	object	false
-plain	@syncfusion/ej2-navigations	BeforeCreateArgs
-member	@syncfusion/ej2-navigations	BeforeCreateArgs	enableCollision	property	false	false	false	boolean
-member	@syncfusion/ej2-navigations	BeforeCreateArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-navigations	BeforeCreateArgs	scrollStep	property	false	true	false	null
 plain	@syncfusion/ej2-navigations	ClickEventArgs
 member	@syncfusion/ej2-navigations	ClickEventArgs	item	property	false	false	false	object
 type	@syncfusion/ej2-navigations	Toolbar.ClickEventArgs.item

@@ -219,7 +219,7 @@ public sealed class FusionDialog : FusionComponent
         public Property<bool> PreventFocus => Property<bool>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public Property<string> Target => Property<string>(optional: true);
+        public WriteOnly<string> Target => WriteOnly<string>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
         public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);
@@ -248,7 +248,7 @@ public sealed class FusionDialog : FusionComponent
         public Property<string> MaxHeight => Property<string>();
 
         /// <summary>Returns the target element of the dialog.</summary>
-        public Property<string> Target => Property<string>(optional: true);
+        public WriteOnly<string> Target => WriteOnly<string>(optional: true);
 
         /// <summary>Returns the target element of the dialog.</summary>
         public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", optional: true);

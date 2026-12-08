@@ -225,7 +225,7 @@ public sealed class FusionInPlaceEditor<TValue> : FusionComponent, IInputCompone
         public Property<TRow> PreviousItemData<TRow>() => Property<TRow>(optional: true);
 
         /// <summary>Gets previousValue, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<TValue> PreviousValue => Property<TValue>();
+        public ReadOnly<TValue?> PreviousValue => ReadOnly<TValue?>();
 
         /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Value => Property<string>();

@@ -19,6 +19,7 @@ public sealed class WardPlacementReview
     public string? Display { get; set; }
     public string? LayoutWard { get; set; }
     public string? Preview { get; set; } = "M1";
+    public string? Handover { get; set; }
     public IReadOnlyList<PlacementWard> Wards { get; } = [new("M1", "Maple", "North wing"), new("C2", "Cedar", "South wing")];
 }
 

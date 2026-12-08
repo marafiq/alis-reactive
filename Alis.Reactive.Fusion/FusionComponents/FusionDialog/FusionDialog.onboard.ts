@@ -20,6 +20,7 @@ export default slice(import.meta, {
       await show(page, probe);
       await page.locator(".e-dlg-closeicon-btn").click();
     },
+    beforeSanitizeHtml: (_page, probe) => probe.call("setProperties", { content: "Confirm the transfer" }),
     destroyed: (_page, probe) => probe.call("destroy"),
     dragStart: { options: { visible: true, allowDragging: true, isModal: true }, act: async (page, probe) => {
         const box = await probe.box(page.locator(".e-dlg-header-content").first());

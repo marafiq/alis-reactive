@@ -5,14 +5,26 @@ import { answeredKeys, answeredNulls, fluentAnswers, fluentChecks, misstatedLite
 import type { Described } from "./describe.ts";
 import type { Probe, SliceConfig } from "./facts.ts";
 import { generate } from "./generate.ts";
-import { launch, loadedEj2, openPage, type PageSetup } from "./page.ts";
-import { filesProblems, recordRows, unraisedProblems, type Call, type Watched } from "./record.ts";
+import { launch, loadedEj2, openPage, type Hearing, type PageSetup } from "./page.ts";
+import { filesProblems, recordRows, takesNullProblems, unraisedProblems, type Call, type Target, type Watched } from "./record.ts";
 import { listened, scenesOf, type Scene } from "./scenes.ts";
 import { membersOf, typeId, type ContractTable } from "./table.ts";
 
 interface WatchEntry extends Watched {
-  readonly template: boolean;
+  readonly hearing: Hearing;
   readonly alone: boolean;
+}
+
+interface Listened {
+  readonly events: readonly { readonly member: { readonly name: string }; readonly target: Target; readonly answers: boolean }[];
+  readonly templates: readonly { readonly member: { readonly name: string }; readonly target: Target }[];
+}
+
+export function watchedOf(found: Listened): readonly WatchEntry[] {
+  return [
+    ...found.events.map((entry): WatchEntry => ({ name: entry.member.name, target: entry.target, hearing: entry.answers ? "assigned" : "listened", alone: entry.answers })),
+    ...found.templates.map((entry): WatchEntry => ({ name: entry.member.name, target: entry.target, hearing: "option", alone: true })),
+  ];
 }
 
 interface Run {
@@ -45,7 +57,7 @@ function probeOf(page: Page): Probe {
 }
 
 function setupOf(config: SliceConfig, scene: Pick<Scene, "options" | "inject">, watching: readonly WatchEntry[]): PageSetup {
-  return { html: config.html, global: config.root.global, generic: config.generic, options: scene.options, inject: scene.inject, watching: watching.map((entry) => ({ name: entry.name, template: entry.template })) };
+  return { html: config.html, global: config.root.global, generic: config.generic, options: scene.options, inject: scene.inject, watching: watching.map((entry) => ({ name: entry.name, hearing: entry.hearing })) };
 }
 
 export async function performed(slice: string, gesture: string, act: () => Promise<unknown>, alone: boolean): Promise<boolean> {
@@ -89,11 +101,7 @@ async function run(browser: Browser, config: SliceConfig, errors: string[], watc
 }
 
 export async function probeSlice(config: SliceConfig, folder: string, model: ContractTable): Promise<string> {
-  const { events, templates } = listened(model, config);
-  const watched: readonly WatchEntry[] = [
-    ...events.map((entry) => ({ name: entry.member.name, target: entry.target, template: false, alone: entry.answers })),
-    ...templates.map((entry) => ({ name: entry.member.name, target: entry.target, template: true, alone: true })),
-  ];
+  const watched = watchedOf(listened(model, config));
   const checks = fluentChecks(model, config);
   const returned = returnedMembers(model, config);
   const scalars = scalarCalls(generate(model, { ...config, input: null }));
@@ -147,7 +155,8 @@ export async function probeSlice(config: SliceConfig, folder: string, model: Con
     config.unraisable ?? {},
   );
   if (unraisable.length > 0) throw new Error("the probe input's unraisable differs from the run: " + unraisable.join("; "));
-  for (const name of config.takesNull ?? []) if (!nulls.includes(name)) throw new Error(config.root.name + "." + name + " did not keep a null the probe wrote; remove it from takesNull");
+  const unkept = takesNullProblems(config.root.name, config.takesNull ?? [], nulls);
+  if (unkept.length > 0) throw new Error(unkept.join("; "));
   const rows = recordRows({ ej2: loadedEj2, root: config.root, watched, seen, input: input?.value ?? "", reads, takesNull: config.takesNull ?? [], fluent, answersNull: [...answersNull] });
   const files = filesProblems(rows, config.files ?? []);
   if (files.length > 0) throw new Error("the probe input's files differs from the run: " + files.join("; "));

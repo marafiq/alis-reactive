@@ -5060,6 +5060,21 @@
       ]
     },
     {
+      "feature": "M21.F20",
+      "for": "M21.X53001",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "ward"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M21.F23",
       "for": "M21.X204",
       "index": 0,
@@ -13607,6 +13622,21 @@
       ],
       "parts": [
         "refusalFusion"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F31",
+      "for": "M21.X53002",
+      "index": 0,
+      "screen": "admission-clinical",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "bed"
       ],
       "harness": [
         "seed"

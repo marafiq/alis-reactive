@@ -257,7 +257,7 @@ public sealed class FusionMultiColumnComboBox<TValue> : FusionComponent, IInputC
         public FusionMultiColumnComboBox.HTMLElement ItemElement => LiveObject<FusionMultiColumnComboBox.HTMLElement>();
 
         /// <summary>Returns the previous selected tr element.</summary>
-        public FusionMultiColumnComboBox.HTMLElement PreviousItemElement => LiveObject<FusionMultiColumnComboBox.HTMLElement>();
+        public FusionMultiColumnComboBox.HTMLElement PreviousItemElement => LiveObject<FusionMultiColumnComboBox.HTMLElement>(nullable: true);
 
         /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<TValue> Value => Property<TValue>();
@@ -272,7 +272,7 @@ public sealed class FusionMultiColumnComboBox<TValue> : FusionComponent, IInputC
         public ReadOnly<FusionMultiColumnComboBox.HTMLElement> ItemElementSource => ReadOnly<FusionMultiColumnComboBox.HTMLElement>(name: "itemElement");
 
         /// <summary>Returns the previous selected tr element.</summary>
-        public ReadOnly<FusionMultiColumnComboBox.HTMLElement> PreviousItemElementSource => ReadOnly<FusionMultiColumnComboBox.HTMLElement>(name: "previousItemElement");
+        public ReadOnly<FusionMultiColumnComboBox.HTMLElement?> PreviousItemElementSource => ReadOnly<FusionMultiColumnComboBox.HTMLElement?>(name: "previousItemElement");
     }
 }
 
@@ -299,9 +299,6 @@ public static class FusionMultiColumnComboBox
     {
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
-
-        /// <summary>Gets result, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<IReadOnlyList<TRow>> Result<TRow>() => Property<IReadOnlyList<TRow>>();
     }
 
     /// <summary>What EJ2 passes or holds as PopupEventArgs.</summary>
@@ -1168,7 +1165,7 @@ public static class FusionMultiColumnComboBox
         public void RefreshPosition() => Method();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public Property<string> RelateTo => Property<string>();
+        public WriteOnly<string> RelateTo => WriteOnly<string>();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
         public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: "relateTo");

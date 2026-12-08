@@ -169,7 +169,7 @@ MultiSelectChangeEventArgs	e	door	LiveObject<EventObject>
 MultiSelectChangeEventArgs	element	door	LiveObject<HTMLElement>
 MultiSelectChangeEventArgs	event	door	LiveObject<EventObject>
 MultiSelectChangeEventArgs	isInteracted	door	Property<bool>
-MultiSelectChangeEventArgs	oldValue	door	Property<TValue>
+MultiSelectChangeEventArgs	oldValue	door	ReadOnly<TValue?>
 MultiSelectChangeEventArgs	value	door	Property<TValue>
 MultiSelectChangeEventArgs	name	door	Property<string>
 MouseEvent	altKey	door	ReadOnly<bool>
@@ -429,7 +429,7 @@ Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
 Popup	refreshPosition	door	3 overloads
-Popup	relateTo	door	Property<string>
+Popup	relateTo	door	WriteOnly<string>
 Popup	relateTo	door	LiveObject<HTMLElement>
 Popup	removeEventListener	skip	parameter handler has no usable type
 Popup	resolveCollision	door	1 overload
@@ -513,7 +513,7 @@ RemoveEventArgs	e	door	ReadOnly<EventObject>
 RemoveEventArgs	item	door	ReadOnly<HTMLLIElement>
 SelectEventArgs	e	door	ReadOnly<EventObject>
 SelectEventArgs	item	door	ReadOnly<HTMLLIElement>
-TaggingEventArgs	e	door	ReadOnly<EventObject?>
+TaggingEventArgs	e	door	ReadOnly<EventObject>
 Popup	content	door	ReadOnly<HTMLElement?>
 Popup	element	door	ReadOnly<HTMLElement>
 Popup	hideAnimation	door	ReadOnly<AnimationModel>

@@ -38,6 +38,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A union of one enum's members is that enum, and a list of string literals a list of an enum.
 - A list EJ2 writes as text is a list of its type.
 - A union of two forms is a door for each, the second named by its form: Number, Boolean, Date, List, Element, Elements, Object or Objects.
+- A union of two forms the probe saw hold one of, on its class or along a payload path that reaches its class, reads that form alone where what it saw names one form: the other is written only, or has no door where it cannot be written.
 - A nested object is mirrored at any depth, each type once.
 - A member the probe saw in a payload EJ2 types as a union of objects takes the object type a branch declares for it.
 - A member or argument under a ROWS name that EJ2 types as its component's fields model holds the caller's row, as an untyped one does.
@@ -52,10 +53,12 @@ when a line here and a test there differ. The lines under the last heading are h
 - An argument's DOM event branches are one mirror of Event, as a member's are, never a record, so an event a payload holds passes to a method that takes one.
 - A member the slice names under valueTyped holds the component's value type.
 - A record member whose EJ2 name is no C# identifier is left out, and a required one leaves its type no record.
+- A record member left out, as @hidden, @deprecated, no C# identifier or an optional member no record form holds, gets a coverage line under its record that names why.
 - A class takes its EJ2 type's name in PascalCase, and its Mirrors keeps EJ2's.
 - A type EJ2 also names by an alias takes its declaration's name, a type only a file-local alias names is read as the anonymous type it is, and a type only an exported alias names takes the alias's.
 - A type EJ2 declares twice under one name in one module gets no mirror, and a member or a payload that holds it gets no door.
 - The input names a readable door and an event door of the component, or the generator stops.
+- A root whose EJ2 module the vendor contract does not import is refused, naming the import line that adds it.
 - An input value EJ2 types as a union of scalars takes the type the probe read.
 - A member the probe saw hold null reads null, though EJ2 types it without null.
 - A row that reads null and refuses a null write is read-only, like a value.
@@ -110,15 +113,16 @@ when a line here and a test there differ. The lines under the last heading are h
 - A run refuses each of its slices while the EJ2 installed is not the pinned one, naming both.
 - A gesture that throws ends the page that probes one event or template alone, and fails the probe anywhere else, naming the slice and the gesture.
 - A call the page raises from a timer after a gesture is recorded: a gesture ends once the calls the probe saw have not grown for 1000 ms, read every 50 ms, and a page whose calls still grow 10000 ms after it is refused by their names.
+- Void events share one page, a gesture with its own options or modules runs on a page of its own, and a slice with an input, generic or not, runs the shared gestures again on a page without its start value.
+- A template is an option the component is built with, and a callback that answers a value is assigned once it is built, each probed alone; an event is listened to by addEventListener once the component is built, as a page listens.
+- The seeded rows are the page's `dataSource` or `eventSettings.dataSource`, or its `result` where the page binds one page of rows.
+- A recorded template answers one empty element, the shape EJ2's compile returns.
+- The probe refuses a stated literal EJ2's table lacks, and a stated return that answers no member on any page it opens or a member its type does not hold.
+- A member in `takesNull` is declared nullable only when the probe saw EJ2 keep the null it wrote.
+- A method the probe calls with no argument answers null when it returns null or undefined, and nothing when it throws.
 
 ## What does a probe run hold?
 
 - Every onboarded slice is what the generator writes from its committed probe: `slices.test.ts`.
 - Two runs of the probe write the same file: probe the slice twice and compare the files.
-- Void events share one page, and a gesture with its own options or modules runs on a page of its own; a template, or a callback that answers a value, is probed alone, page by page, until it is called.
-- The seeded rows are the page's `dataSource` or `eventSettings.dataSource`, or its `result` where the page binds one page of rows.
-- A recorded template answers one empty element, the shape EJ2's compile returns.
-- The probe refuses a stated literal EJ2's table lacks, and a stated return that answers no member on any page it opens or a member its type does not hold.
-- A member in `takesNull` is declared nullable only when the probe saw EJ2 keep the null it wrote.
-- The probe calls each of those methods with no argument on its first page, which holds no listener, before it writes a null there, and on each shared page before its gestures and after each one; a call that throws answers nothing.
 - A run restores `Alis.Reactive.Fusion` from its lock before it probes or writes a file, so a fresh checkout onboards as a built one does: `scripts/onboard-fresh.sh`.

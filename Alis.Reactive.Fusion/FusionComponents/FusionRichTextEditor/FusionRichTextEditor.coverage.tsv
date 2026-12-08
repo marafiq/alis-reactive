@@ -77,6 +77,21 @@ FusionRichTextEditor	enabled	door	Property<bool>
 FusionRichTextEditor	ensureModuleInjected	skip	@hidden
 FusionRichTextEditor	enterKey	door	Property<FusionRichTextEditorEnterKey>
 FusionRichTextEditor	executeAIPrompt	door	1 overload
+FusionRichTextEditorAudioCommandsArgs	selectParent	skip	holds elements lib.dom:Node@1
+FusionRichTextEditorAudioCommandsArgs	selection	skip	holds object %40syncfusion%2Fej2-richtexteditor:NodeSelection@1
+FusionRichTextEditorImageCommandsArgs	height	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+FusionRichTextEditorImageCommandsArgs	selectParent	skip	holds elements lib.dom:Node@1
+FusionRichTextEditorImageCommandsArgs	selection	skip	holds object %40syncfusion%2Fej2-richtexteditor:NodeSelection@1
+FusionRichTextEditorImageCommandsArgs	width	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+FusionRichTextEditorLinkCommandsArgs	selectParent	skip	holds elements lib.dom:Node@1
+FusionRichTextEditorLinkCommandsArgs	selection	skip	holds object %40syncfusion%2Fej2-richtexteditor:NodeSelection@1
+FusionRichTextEditorTableCommandsArgs	selection	skip	holds object %40syncfusion%2Fej2-richtexteditor:NodeSelection@1
+FusionRichTextEditorTableCommandsArgs	width	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+FusionRichTextEditorVideoCommandsArgs	fileName	skip	a union of element lib.dom:DocumentFragment@1, value string
+FusionRichTextEditorVideoCommandsArgs	height	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+FusionRichTextEditorVideoCommandsArgs	selectParent	skip	holds elements lib.dom:Node@1
+FusionRichTextEditorVideoCommandsArgs	selection	skip	holds object %40syncfusion%2Fej2-richtexteditor:NodeSelection@1
+FusionRichTextEditorVideoCommandsArgs	width	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 FusionRichTextEditor	executeCommand	door	19 overloads
 FusionRichTextEditor	exportPdf	door	LiveObject<ExportPdfModel>
 FusionRichTextEditor	exportWord	door	LiveObject<ExportWordModel>
@@ -99,6 +114,7 @@ FusionRichTextEditor	formatPainterModule	skip	@hidden
 FusionRichTextEditor	formatPainterSettings	door	LiveObject<FormatPainterSettingsModel>
 FusionRichTextEditor	formatter	door	LiveObject<IFormatter>
 FusionRichTextEditor	fullScreenModule	skip	@hidden
+FusionRichTextEditorPromptModel	attachedFiles	skip	holds objects %40syncfusion%2Fej2-inputs:FileInfo@1
 FusionRichTextEditor	getAIPromptHistory	door	1 overload
 FusionRichTextEditor	getBaseToolbarObject	skip	@hidden
 FusionRichTextEditor	getCharCount	door	1 overload
@@ -342,14 +358,14 @@ BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
 BeforeCloseEventArgs	event	door	LiveObject<EventObject>
 BeforeCloseEventArgs	isInteracted	door	Property<bool>
 BeforeCloseEventArgs	preventFocus	door	Property<bool>
-BeforeCloseEventArgs	target	door	Property<string>
+BeforeCloseEventArgs	target	door	WriteOnly<string>
 BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
 BeforeCloseEventArgs	name	door	Property<string>
 BeforeOpenEventArgs	cancel	door	Property<bool>
 BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
 BeforeOpenEventArgs	maxHeight	door	Property<string>
-BeforeOpenEventArgs	target	door	Property<string>
+BeforeOpenEventArgs	target	door	WriteOnly<string>
 BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	name	door	Property<string>
 BeforeUploadEventArgs	cancel	door	Property<bool>
@@ -934,7 +950,7 @@ Popup	allowServerDataBinding	door	Property<bool>
 Popup	appendTo	door	3 overloads
 Popup	close	skip	an event of a nested object: only the component's own events are listened to
 Popup	collision	door	LiveObject<CollisionAxis>
-Popup	content	door	Property<string?>
+Popup	content	door	WriteOnly<string?>
 Popup	content	door	LiveObject<HTMLElement>
 Popup	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
 Popup	dataBind	door	1 overload
@@ -963,7 +979,7 @@ Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
 Popup	refreshPosition	door	3 overloads
-Popup	relateTo	door	Property<string>
+Popup	relateTo	door	WriteOnly<string>
 Popup	relateTo	door	LiveObject<HTMLElement>
 Popup	removeEventListener	skip	parameter handler has no usable type
 Popup	resolveCollision	door	1 overload

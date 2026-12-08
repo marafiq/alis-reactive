@@ -40,6 +40,13 @@ const scalarSuffix: ReadonlyMap<string, string> = new Map([
   ["bool", "Boolean"],
   ["DateTime", "Date"],
 ]);
+const observedScalar: ReadonlyMap<string, string> = new Map([
+  ["string", "string"],
+  ["double", "number"],
+  ["int", "number"],
+  ["bool", "boolean"],
+  ["DateTime", "date"],
+]);
 const stringType = named("string");
 const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
@@ -55,6 +62,35 @@ function twoForms(found: readonly Branch[]): Pair | null {
   if (first === undefined || second === undefined) return null;
   const suffix = second.kind === "value" ? valueSuffix.get(scalarName(second.type)) : formSuffix.get(second.kind);
   return suffix === undefined || rank(first) === rank(second) ? null : { first, second, suffix };
+}
+
+function observedForm(branch: Branch): string | undefined {
+  switch (branch.kind) {
+    case "value":
+      return observedScalar.get(scalarName(branch.type));
+    case "values":
+    case "objects":
+      return "array";
+    case "element":
+    case "elements":
+    case "object":
+      return branch.kind;
+    case "function":
+    case "other":
+    case "promise":
+    case "row":
+    case "rows":
+    case "self":
+    case "template":
+    case "weak":
+      return undefined;
+  }
+}
+
+function unread(context: Context, member: TableMember, owner: ClassEntry, branch: Branch, cs: string, doc: string, writesNull: boolean, observed: string): readonly Door[] {
+  const writable = member.kind !== "readonly" && (branch.kind === "value" || branch.kind === "values" || ((branch.kind === "object" || branch.kind === "objects") && recordOf(context, branch.ref) !== null));
+  if (!writable) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "probeSaw", observed });
+  return form(context, member, owner, branch, cs, doc, "WriteOnly", "WriteOnly", writesNull, writesNull);
 }
 
 function single(context: Context, member: TableMember, owner: ClassEntry, branch: Branch, cs: string, doc: string, kind: Access, access: Access, nullable: boolean): readonly Door[] {
@@ -192,7 +228,13 @@ export function declare(context: Context, member: TableMember, owner: ClassEntry
     if (owner === root && context.classNames.has(second)) throw refusal("doorClassShareName", member.name, second);
     if (owner === root) context.taken.add(second);
     const writesNull = takesNull || member.writesNull;
-    return [...form(context, member, owner, pair.first, cs, doc, declaredKind, access, nullable, writesNull), ...form(context, member, owner, pair.second, second, doc, declaredKind, access, nullable, writesNull)];
+    const observed = new Set([...(seen === undefined ? [] : [seen.observed]), ...(context.observedAt.get(owner.key)?.get(member.name) ?? [])]);
+    const [kind] = observed;
+    const matched = [pair.first, pair.second].filter((branch) => observedForm(branch) === kind);
+    const read = observed.size === 1 && matched.length === 1 ? matched[0] : undefined;
+    const written = (branch: Branch, name: string): readonly Door[] =>
+      read === undefined || kind === undefined || branch === read ? form(context, member, owner, branch, name, doc, declaredKind, access, nullable, writesNull) : unread(context, member, owner, branch, name, doc, writesNull, kind);
+    return [...written(pair.first, cs), ...written(pair.second, second)];
   }
   const [only] = found;
   if (found.length !== 1 || only === undefined) {

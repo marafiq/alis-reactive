@@ -256,7 +256,6 @@ ModuleDeclaration	name	door	Property<string>
 ScrolledEventArgs	distanceY	door	Property<double>
 ScrolledEventArgs	originalEvent	door	LiveObject<EventObject>
 ScrolledEventArgs	scrollDirection	door	Property<FusionListViewScrollDirection>
-ScrolledEventArgs	name	door	Property<string>
 SelectEventArgs	cancel	door	Property<bool>
 SelectEventArgs	data	door	Property<TRow>
 SelectEventArgs	event	door	LiveObject<EventObject>

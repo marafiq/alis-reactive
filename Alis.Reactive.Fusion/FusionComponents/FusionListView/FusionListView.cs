@@ -887,9 +887,6 @@ public sealed class FusionListView : FusionComponent
         /// <summary>Specifies the direction “Top” or “Bottom” in which the scrolling occurs.</summary>
         public Property<FusionListViewScrollDirection> ScrollDirection => Property<FusionListViewScrollDirection>();
 
-        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Name => Property<string>();
-
         /// <summary>Specifies the default scroll event arguments.</summary>
         public ReadOnly<EventObject> OriginalEventSource => ReadOnly<EventObject>(name: "originalEvent");
     }

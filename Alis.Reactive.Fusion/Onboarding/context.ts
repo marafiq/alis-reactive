@@ -3,7 +3,7 @@ import type { CsType, DataRecord, Door, Skip, Verdict } from "./ir.ts";
 import { modulePascal, pascal, reserved } from "./names.ts";
 import { refusal } from "./reasons.ts";
 import type { ProbeRecord } from "./record.ts";
-import { declaredTwice, documentedOf, membersOf, typeId, type ContractTable } from "./table.ts";
+import { declaredTwice, documentedOf, membersOf, pathType, typeId, type ContractTable } from "./table.ts";
 
 export interface ClassEntry {
   readonly name: string;
@@ -60,6 +60,21 @@ export interface Context {
   readonly enums: Map<string, EnumEntry>;
   readonly records: Map<string, DataRecord | null>;
   readonly building: Set<string>;
+  readonly observedAt: ReadonlyMap<string, ReadonlyMap<string, readonly string[]>>;
+}
+
+function observedAt(table: ContractTable, config: GenerateConfig, probe: ProbeRecord): ReadonlyMap<string, ReadonlyMap<string, readonly string[]>> {
+  const found = new Map<string, Map<string, string[]>>();
+  for (const [key, members] of probe.members) {
+    const [module = "", mirror = ""] = key.split("|");
+    const segments = mirror.split(".");
+    const ref = pathType(table, module, segments[0] === config.root.name ? segments.slice(1) : segments);
+    if (ref === undefined) continue;
+    const held = found.get(ref) ?? new Map<string, string[]>();
+    for (const member of members) held.set(member.name, [...(held.get(member.name) ?? []), member.observed]);
+    found.set(ref, held);
+  }
+  return found;
 }
 
 export function createContext(table: ContractTable, config: GenerateConfig, probe: ProbeRecord): Context {
@@ -89,6 +104,7 @@ export function createContext(table: ContractTable, config: GenerateConfig, prob
     enums: new Map(),
     records: new Map(),
     building: new Set(),
+    observedAt: observedAt(table, config, probe),
   };
 }
 

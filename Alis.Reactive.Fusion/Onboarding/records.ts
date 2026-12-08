@@ -1,7 +1,7 @@
 import type { Context } from "./context.ts";
 import { summary } from "./docs.ts";
 import { ROWS } from "./ej2.ts";
-import { mentions, named, type Branch, type CsType, type DataRecord } from "./ir.ts";
+import { mentions, named, type Branch, type CsType, type DataRecord, type Skip } from "./ir.ts";
 import { alias, identifier, modulePascal, pascal } from "./names.ts";
 import { refusal } from "./reasons.ts";
 import { branches, shape, widened } from "./shapes.ts";
@@ -38,6 +38,12 @@ function valueType(context: Context, branch: Branch): CsType | null {
   }
 }
 
+function unformed(js: string, found: readonly Branch[]): Skip {
+  const [only] = found;
+  if (found.length === 0 || only === undefined) return { kind: "skip", owner: "", js, reason: "noValue" };
+  return found.length === 1 ? { kind: "skip", owner: "", js, reason: "holds", branch: only } : { kind: "skip", owner: "", js, reason: "union", branches: found };
+}
+
 export function recordOf(context: Context, ref: string): CsType | null {
   if (context.records.has(ref)) {
     const known = context.records.get(ref) ?? null;
@@ -47,12 +53,19 @@ export function recordOf(context: Context, ref: string): CsType | null {
   if (type === undefined || (type.kind !== "interface" && type.kind !== "alias") || context.building.has(ref)) return null;
   context.building.add(ref);
   const members: DataRecord["members"][number][] = [];
+  const left: Skip[] = [];
   let plain = true;
   for (const member of membersOf(context.table, ref)) {
     const documented = documentedOf(context.table, member.id);
-    if (documented.hidden || documented.deprecated) continue;
+    if (documented.hidden || documented.deprecated) {
+      left.push({ kind: "skip", owner: "", js: member.name, reason: documented.hidden ? "hidden" : "deprecated" });
+      continue;
+    }
     if (!identifier(member.name)) {
-      if (member.optional) continue;
+      if (member.optional) {
+        left.push({ kind: "skip", owner: "", js: member.name, reason: "notIdentifier" });
+        continue;
+      }
       plain = false;
       break;
     }
@@ -65,7 +78,10 @@ export function recordOf(context: Context, ref: string): CsType | null {
     const rows = ROWS.has(member.name) ? found.find((branch) => branch.kind === "rows" || branch.kind === "row") : undefined;
     const [only] = found;
     const cs = rows !== undefined ? valueType(context, rows) : found.length === 1 && only !== undefined ? valueType(context, only) : null;
-    if (cs === null && member.optional) continue;
+    if (cs === null && member.optional) {
+      left.push(unformed(member.name, found));
+      continue;
+    }
     if (cs === null) {
       plain = false;
       break;
@@ -90,6 +106,7 @@ export function recordOf(context: Context, ref: string): CsType | null {
     members,
   };
   context.records.set(ref, record);
+  for (const skipped of left) context.verdicts.push({ ...skipped, owner: name });
   return typeOf(record);
 }
 

@@ -142,7 +142,7 @@ public sealed class FusionToolbar : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Specifies the scrolling distance in scroller.</summary>
-        public ReadOnly<double?> ScrollStep => ReadOnly<double?>();
+        public Property<double> ScrollStep => Property<double>();
     }
 
     /// <summary>An interface that holds options to control the toolbar clicked action.</summary>

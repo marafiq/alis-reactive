@@ -437,7 +437,7 @@ public static class FusionListBox
         public Property<string> Name => Property<string>();
 
         /// <summary>Gets query, which EJ2 passes here at run time (seen by the probe).</summary>
-        public ActionBeginEventArgsQuery Query => LiveObject<ActionBeginEventArgsQuery>(nullable: true);
+        public ActionBeginEventArgsQuery Query => LiveObject<ActionBeginEventArgsQuery>();
     }
 
     /// <summary>What EJ2 passes or holds as ListBox.actionComplete.</summary>

@@ -168,6 +168,21 @@ leaves this file with the unit that closes it, or with the owner's decision that
     public method that raises those events. It closes with each such event raised by its public method in its slice's
     gesture and those slices probed again, or the owner's choice that a payload's browser event is always declared
     nullable.
+30. **An event a page never hears keeps its door.** The probe listens as a page does, by addEventListener once the
+    component is built (M12.D2), and its slice scripts name seven events it never hears, each with EJ2's line:
+    Toolbar's beforeCreate, raised by preRender before the toolbar renders
+    (`@syncfusion/ej2-navigations/src/toolbar/toolbar.js:233`); PivotView's load, raised by initialLoad as the pivot
+    is built (`@syncfusion/ej2-pivotview/src/pivotview/base/pivotview.js:1639`), and its cellClick, raised only
+    while the cellClick property holds a handler (`pivotview.js:4536`); Grid's beforePrint and printComplete,
+    raised on the print copy, which takes the grid's event properties alone
+    (`@syncfusion/ej2-grids/src/grid/actions/print.js:277`); ListView's scroll, whose listener wireEvents adds only
+    when a scroll handler is set as the list is built (`@syncfusion/ej2-lists/src/list-view/list-view.js:992-994`);
+    and Grid's load, raised as the grid renders. Grid's load has no door, since its payload is untyped; the other six
+    keep an Event door with EJ2's declared payload (`FusionToolbar.BeforeCreate`, `FusionPivotView.Load` and
+    `CellClick`, `FusionGrid.BeforePrint` and `PrintComplete`, `FusionListView.Scroll`), so a view's listen
+    compiles and never runs. Found by the Onboarding unit's probe run at 3a6c8f52e, read at the source and not run in
+    a browser. It closes with the tool writing no Event door for an event its slice script names unraisable, a
+    coverage line that carries the reason instead, a pure test of that rule, and the six slices regenerated.
 
 
 ## The browser tests
@@ -203,9 +218,16 @@ leaves this file with the unit that closes it, or with the owner's decision that
     query sends the day alone as D3.9 keeps it; or a `DateOnly` input read as a date, so the date form takes it. It
     closes with th-TH among the app's cultures and a test that sends a `DateOnly` in a form under it.
 
-23. **A fresh onboarding run can miss FusionGrid's columnMenuClick and columnMenuClose.** Its column-menu gesture,
-   run alone 20 times at fd6e8e4fe, raised neither event in 5 of 40 gestures: the header cell takes focus back 20 to
-   40 ms after the menu opens ("68 columnMenuOpen | 69 focus ul.e-colmenu | 93 focus th.e-headercell[Name] | 95 key
-   ArrowDown on th | 101 key Enter on th"), so the keys land on the header and the menu never selects or closes;
-   `allowSorting: false` did not stop it. It closes when what moves the focus back is read in a run that misses it
-   and the probe observes both events on every run.
+23. **A fresh onboarding run can throw on FusionGrid's batch-edit gesture.** A pointer step on the grid hands its focus
+   to `FocusStrategy.setFocusedElement` (`focus-strategy.js:884-899`), which moves it in a `setTimeout` that landed
+   23 to 32 ms later in the runs traced, so a key a gesture presses next lands where that queued focus leaves it. The
+   column-menu gesture met it: its keys reached the menu on some runs and the header on others, so the gate's fresh run
+   at 2e4a6a316 recorded a keyboard columnMenuClick, a keyboard columnMenuClose and a column width "Autofit this column"
+   wrote as text where the run before recorded none. It now picks "Autofit all columns" with the pointer, with sorting
+   off so its header click starts no refresh, and beforeCustomFilterOpen turns sorting off for the same reason; two Grid
+   probes then gave byte-equal records. beforeBatchSave still presses Escape after Add, which a traced run pressed on
+   the Add button before the focus queued for the added row's input moved; run 10 times with eight pages at once, 5 runs
+   threw "Cannot read properties of undefined (reading 'writeText')", as `Selection` answers Escape with
+   `navigator.clipboard.writeText` (`selection.js:3943-3946`), which the probe page, served over http, lacks. It
+   closes when the batch-edit gesture presses no key the queued focus can move, and the probe gives one record on every
+   run.

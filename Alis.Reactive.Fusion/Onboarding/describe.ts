@@ -93,6 +93,37 @@ export function describe(value: unknown, depth: number, seeded: Seeded, key = ""
   return prototype === Object.prototype || prototype === null ? { type: "object", members, plain: true } : { type: "object", members, plain: false, chain: chainOf(prototype) };
 }
 
+export function seededRows(options: Readonly<Record<string, unknown>>, routes: readonly string[]): readonly unknown[] {
+  return routes.flatMap((route) => {
+    const source = route.split(".").reduce((scope: unknown, name) => (scope !== null && typeof scope === "object" ? (scope as Readonly<Record<string, unknown>>)[name] : undefined), options);
+    const result = source !== null && typeof source === "object" && !Array.isArray(source) ? (source as Readonly<Record<string, unknown>>)["result"] : undefined;
+    const found: readonly unknown[] = Array.isArray(source) ? source : Array.isArray(result) ? result : [];
+    return found;
+  });
+}
+
+export function templateAnswer(make: (tag: string) => unknown): readonly unknown[] {
+  return [make("span")];
+}
+
+export function answeredNothing(call: () => unknown): boolean {
+  try {
+    const answer = call();
+    return answer === null || answer === undefined;
+  } catch {
+    return false;
+  }
+}
+
+export function missingLiterals(stated: Readonly<Record<string, { readonly from: string; readonly values: Readonly<Record<string, string>> }>>, ej: unknown): readonly string[] {
+  return Object.entries(stated).flatMap(([at, entry]) => {
+    const table = entry.from.split(".").reduce((scope: unknown, part) => (scope as Readonly<Record<string, unknown>>)[part], ej) as object;
+    return Object.values(entry.values)
+      .filter((value) => !(value in table))
+      .map((value) => at + ": " + value + " is not a key of ej." + entry.from);
+  });
+}
+
 export function exportedNames(namespace: Readonly<Record<string, unknown>>): ReadonlyMap<unknown, string> {
   const names = new Map<unknown, string>();
   for (const [module, listed] of Object.entries(namespace).toSorted((left, right) => (left[0] < right[0] ? -1 : 1))) {

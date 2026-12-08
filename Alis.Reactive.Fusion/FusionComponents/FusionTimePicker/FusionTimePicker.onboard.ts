@@ -10,7 +10,12 @@ export default slice(import.meta, {
   options: { value: new Date(2026, 0, 5, 9, 30), format: "HH:mm", step: 30, showClearButton: true },
   gestures: {
     focus: (page) => page.locator("#subject").click(),
-    cleared: (page) => page.locator(".e-clear-icon").click(),
+    cleared: {
+      act: async (page) => {
+        await page.locator("#subject").click();
+        await page.locator(".e-clear-icon").click();
+      },
+    },
     open: async (page, probe) => {
       await probe.call("hide");
       await page.locator(".e-time-icon").click();

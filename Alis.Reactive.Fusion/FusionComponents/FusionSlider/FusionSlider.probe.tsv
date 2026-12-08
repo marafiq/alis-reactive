@@ -13,7 +13,7 @@ plain	@syncfusion/ej2-inputs	SliderChangeEventArgs
 member	@syncfusion/ej2-inputs	SliderChangeEventArgs	action	property	false	false	false	string
 member	@syncfusion/ej2-inputs	SliderChangeEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	SliderChangeEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-inputs	SliderChangeEventArgs	previousValue	property	false	false	false	value
+member	@syncfusion/ej2-inputs	SliderChangeEventArgs	previousValue	property	false	false	false	mixed:number|value
 member	@syncfusion/ej2-inputs	SliderChangeEventArgs	text	property	false	false	false	string
 member	@syncfusion/ej2-inputs	SliderChangeEventArgs	value	property	false	false	false	value
 plain	@syncfusion/ej2-inputs	SliderTickRenderedEventArgs

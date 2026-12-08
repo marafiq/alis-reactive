@@ -26,6 +26,8 @@ FusionContextMenu	getRootElement	door	1 overload
 FusionContextMenu	hideItems	door	2 overloads
 FusionContextMenu	hoverDelay	door	Property<double>
 FusionContextMenu	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionContextMenuMenuItemModel	htmlAttributes	skip	holds weak
+FusionContextMenuMenuItemModel	items	skip	holds objects %40syncfusion%2Fej2-navigations:MenuItemModel@1
 FusionContextMenu	insertAfter	door	2 overloads
 FusionContextMenu	insertBefore	door	2 overloads
 FusionContextMenu	isAngular	skip	EJ2 base plumbing

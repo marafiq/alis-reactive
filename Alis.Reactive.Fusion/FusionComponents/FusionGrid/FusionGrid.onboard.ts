@@ -129,14 +129,12 @@ export default slice(import.meta, {
       act: (page) => page.locator(".e-row .e-checkbox-wrapper").first().click(),
     },
     columnMenuOpen: {
-      options: { showColumnMenu: true },
+      options: { showColumnMenu: true, allowSorting: false },
       inject: ["grids.ColumnMenu"],
       act: async (page) => {
         await page.getByRole("columnheader", { name: "Name" }).click();
         await page.keyboard.press("Alt+ArrowDown");
-        await page.keyboard.press("ArrowDown");
-        await page.keyboard.press("ArrowDown");
-        await page.keyboard.press("Enter");
+        await page.getByRole("menuitem", { name: "Autofit all columns" }).click();
       },
     },
     contextMenuOpen: {
@@ -169,15 +167,8 @@ export default slice(import.meta, {
       inject: ["grids.DetailRow", "grids.ExcelExport"],
       act: async (page, probe) => {
         await page.locator(".e-detailrowcollapse").first().click();
+        await page.getByRole("gridcell", { name: "Morning" }).waitFor();
         await Promise.all([page.waitForEvent("download"), probe.call("excelExport")]);
-      },
-    },
-    beforePrint: {
-      options: { toolbar: ["Print"] },
-      inject: ["grids.Print"],
-      act: async (page, probe) => {
-        await page.getByRole("button", { name: "Print" }).click();
-        await probe.seen("printComplete");
       },
     },
     beforeOpenColumnChooser: {
@@ -186,7 +177,7 @@ export default slice(import.meta, {
       act: (page) => page.getByRole("button", { name: "Columns" }).click(),
     },
     beforeCustomFilterOpen: {
-      options: { filterSettings: { type: "Excel" } },
+      options: { filterSettings: { type: "Excel" }, allowSorting: false },
       act: async (page) => {
         await page.getByRole("columnheader", { name: "Name" }).click();
         await page.keyboard.press("Alt+ArrowDown");
@@ -245,5 +236,8 @@ export default slice(import.meta, {
   },
   unraisable: {
     actionFailure: "EJ2 raises it when a DataManager request fails or the page's code misconfigures the grid, and the shared DataManager has no door on a component",
+    load: "Grid.render raises it as the grid is built (grid.js:943-962), and a page listens once the grid is built",
+    beforePrint: "Print.contentReady raises it on the print copy of the grid, which takes the grid's event properties alone (print.js:277), never a listener a page adds once the grid is built",
+    printComplete: "Print.printGrid raises it on the print copy of the grid, which takes the grid's event properties alone (print.js:277), never a listener a page adds once the grid is built",
   },
 });

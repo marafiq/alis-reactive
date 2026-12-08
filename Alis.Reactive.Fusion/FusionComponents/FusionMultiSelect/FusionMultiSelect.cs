@@ -461,7 +461,7 @@ public sealed class FusionMultiSelect<TValue> : FusionComponent, IInputComponent
         public Property<bool> IsInteracted => Property<bool>();
 
         /// <summary>Gets oldValue, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<TValue> OldValue => Property<TValue>();
+        public ReadOnly<TValue?> OldValue => ReadOnly<TValue?>();
 
         /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<TValue> Value => Property<TValue>();
@@ -1419,7 +1419,7 @@ public static class FusionMultiSelect
         public Property<bool> Cancel => Property<bool>();
 
         /// <summary>Specifies the original event arguments.</summary>
-        public EventObject E => LiveObject<EventObject>(nullable: true);
+        public EventObject E => LiveObject<EventObject>();
 
         /// <summary>If the event is triggered by interaction, it returns true.</summary>
         public Property<bool> IsInteracted => Property<bool>();
@@ -1431,7 +1431,7 @@ public static class FusionMultiSelect
         public Property<string> Name => Property<string>();
 
         /// <summary>Specifies the original event arguments.</summary>
-        public ReadOnly<EventObject?> ESource => ReadOnly<EventObject?>(name: "e");
+        public ReadOnly<EventObject> ESource => ReadOnly<EventObject>(name: "e");
     }
 
     /// <summary>What EJ2 passes or holds as MultiSelect.valueTemplate.</summary>
@@ -1572,7 +1572,7 @@ public static class FusionMultiSelect
         public void RefreshPosition() => Method();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public Property<string> RelateTo => Property<string>();
+        public WriteOnly<string> RelateTo => WriteOnly<string>();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
         public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: "relateTo");

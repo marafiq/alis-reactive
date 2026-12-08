@@ -22,7 +22,7 @@ member	@syncfusion/ej2-navigations	StepperRenderingEventArgs	name	property	false
 plain	@syncfusion/ej2-navigations	StepperChangedEventArgs
 member	@syncfusion/ej2-navigations	StepperChangedEventArgs	activeStep	property	false	false	false	number
 member	@syncfusion/ej2-navigations	StepperChangedEventArgs	element	property	false	false	false	element
-member	@syncfusion/ej2-navigations	StepperChangedEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-navigations	StepperChangedEventArgs	event	property	false	true	false	event:PointerEvent
 member	@syncfusion/ej2-navigations	StepperChangedEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	StepperChangedEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-navigations	StepperChangedEventArgs	previousStep	property	false	false	false	number
@@ -30,7 +30,7 @@ plain	@syncfusion/ej2-navigations	StepperChangingEventArgs
 member	@syncfusion/ej2-navigations	StepperChangingEventArgs	activeStep	property	false	false	false	number
 member	@syncfusion/ej2-navigations	StepperChangingEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	StepperChangingEventArgs	element	property	false	false	false	element
-member	@syncfusion/ej2-navigations	StepperChangingEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-navigations	StepperChangingEventArgs	event	property	false	true	false	event:PointerEvent
 member	@syncfusion/ej2-navigations	StepperChangingEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	StepperChangingEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-navigations	StepperChangingEventArgs	previousStep	property	false	false	false	number

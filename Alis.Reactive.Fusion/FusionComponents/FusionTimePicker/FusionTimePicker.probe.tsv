@@ -111,9 +111,9 @@ member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	serverTimezoneO
 member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	showClearButton	property	false	false	false	boolean
 member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	step	property	false	false	false	number
 member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	strictMode	property	false	false	false	boolean
-member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	value	property	false	false	false	date
+member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	value	property	false	true	false	date
 member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	width	property	false	true	false	null
-member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	zIndex	property	false	false	false	number
+member	@syncfusion/ej2-calendars	TimePicker.FocusEventArgs.model	zIndex	property	true	false	false	number
 member	@syncfusion/ej2-calendars	FocusEventArgs	name	property	false	false	false	string
 plain	@syncfusion/ej2-calendars	ItemEventArgs
 member	@syncfusion/ej2-calendars	ItemEventArgs	element	property	false	false	false	element

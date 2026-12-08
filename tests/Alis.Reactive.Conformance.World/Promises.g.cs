@@ -1186,6 +1186,7 @@ public static class Promises
         public const string M21_X1848_0 = "M21.F20 M21.X1848 0";
         public const string M21_X1849_0 = "M21.F20 M21.X1849 0";
         public const string M21_X1850_0 = "M21.F20 M21.X1850 0";
+        public const string M21_X53001_0 = "M21.F20 M21.X53001 0";
     }
 
     public static class M21_F21
@@ -1309,6 +1310,7 @@ public static class Promises
         public const string M21_X512_1 = "M21.F31 M21.X512 1";
         public const string M21_X1052_0 = "M21.F31 M21.X1052 0";
         public const string M21_X43003_0 = "M21.F31 M21.X43003 0";
+        public const string M21_X53002_0 = "M21.F31 M21.X53002 0";
     }
 
     public static class M21_F32

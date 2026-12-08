@@ -404,7 +404,7 @@ public sealed class FusionDropDownList<TValue> : FusionComponent, IInputComponen
         public ReadOnly<TRow?> ItemData<TRow>() => ReadOnly<TRow?>();
 
         /// <summary>Returns the previous selected list item.</summary>
-        public FusionDropDownList.HTMLLIElement PreviousItem => LiveObject<FusionDropDownList.HTMLLIElement>();
+        public FusionDropDownList.HTMLLIElement PreviousItem => LiveObject<FusionDropDownList.HTMLLIElement>(nullable: true);
 
         /// <summary>Returns the previous selected item as JSON Object from the data source.</summary>
         public ReadOnly<TRow?> PreviousItemData<TRow>() => ReadOnly<TRow?>();
@@ -428,7 +428,7 @@ public sealed class FusionDropDownList<TValue> : FusionComponent, IInputComponen
         public ReadOnly<FusionDropDownList.HTMLLIElement?> ItemSource => ReadOnly<FusionDropDownList.HTMLLIElement?>(name: "item");
 
         /// <summary>Returns the previous selected list item.</summary>
-        public ReadOnly<FusionDropDownList.HTMLLIElement> PreviousItemSource => ReadOnly<FusionDropDownList.HTMLLIElement>(name: "previousItem");
+        public ReadOnly<FusionDropDownList.HTMLLIElement?> PreviousItemSource => ReadOnly<FusionDropDownList.HTMLLIElement?>(name: "previousItem");
     }
 }
 
@@ -1409,7 +1409,7 @@ public static class FusionDropDownList
         public void RefreshPosition() => Method();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public Property<string> RelateTo => Property<string>();
+        public WriteOnly<string> RelateTo => WriteOnly<string>();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
         public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: "relateTo");

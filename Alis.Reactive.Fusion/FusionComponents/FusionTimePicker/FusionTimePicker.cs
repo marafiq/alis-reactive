@@ -635,7 +635,7 @@ public static class FusionTimePicker
         public void RefreshPosition() => Method();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public Property<string> RelateTo => Property<string>();
+        public WriteOnly<string> RelateTo => WriteOnly<string>();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
         public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: "relateTo");
@@ -748,7 +748,7 @@ public static class FusionTimePicker
         public Property<bool> StrictMode => Property<bool>();
 
         /// <summary>Gets zIndex, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<int> ZIndex => Property<int>();
+        public Property<int> ZIndex => Property<int>(optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as TimePicker.BlurEventArgs.model.htmlAttributes.</summary>

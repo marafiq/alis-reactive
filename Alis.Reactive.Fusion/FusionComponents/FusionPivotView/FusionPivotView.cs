@@ -681,14 +681,11 @@ public sealed class FusionPivotView : FusionComponent
         /// <summary>Defines the cell element that is clicked.</summary>
         public ElementObject CurrentCell => LiveObject<ElementObject>();
 
-        /// <summary>Gets data, which EJ2 passes here at run time (seen by the probe).</summary>
-        public CellClickEventArgsData Data => LiveObject<CellClickEventArgsData>();
+        /// <summary>Defines the cell item that is clicked.</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>();
 
         /// <summary>Defines the native event properties.</summary>
         public MouseEvent NativeEvent => LiveObject<MouseEvent>();
-
-        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Name => Property<string>();
 
         /// <summary>Defines the cell element that is clicked.</summary>
         public ReadOnly<ElementObject> CurrentCellSource => ReadOnly<ElementObject>(name: "currentCell");
@@ -1607,9 +1604,6 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Defines the type of specific fields.</summary>
         public IStringIndex FieldsType => LiveObject<IStringIndex>(optional: true);
-
-        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Name => Property<string>();
     }
 
     /// <summary>The load report event arguments provides the necessary information to load the report.</summary>
@@ -4048,56 +4042,6 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
         public Property<string> TextContent => Property<string>();
-    }
-
-    /// <summary>What EJ2 passes or holds as PivotView.CellClickEventArgs.data.</summary>
-    [Mirrors("@syncfusion/ej2-pivotview", "PivotView.CellClickEventArgs.data")]
-    public sealed class CellClickEventArgsData : JsObject
-    {
-        /// <summary>Gets actualText, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> ActualText => Property<string>();
-
-        /// <summary>Gets actualValue, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> ActualValue => Property<double>(optional: true);
-
-        /// <summary>Gets axis, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Axis => Property<string>();
-
-        /// <summary>Gets colIndex, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<int> ColIndex => Property<int>();
-
-        /// <summary>Gets columnHeaders, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> ColumnHeaders => Property<string>(optional: true);
-
-        /// <summary>Gets formattedText, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> FormattedText => Property<string>();
-
-        /// <summary>Gets indexObject, which EJ2 passes here at run time (seen by the probe).</summary>
-        public CellClickEventArgsDataIndexObject IndexObject => LiveObject<CellClickEventArgsDataIndexObject>(nullable: true);
-
-        /// <summary>Gets isGrandSum, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsGrandSum => Property<bool>(optional: true);
-
-        /// <summary>Gets isSum, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> IsSum => Property<bool>(optional: true);
-
-        /// <summary>Gets level, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> Level => Property<double>(optional: true);
-
-        /// <summary>Gets rowHeaders, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> RowHeaders => Property<string>(optional: true);
-
-        /// <summary>Gets rowIndex, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<int> RowIndex => Property<int>();
-
-        /// <summary>Gets showSubTotals, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<bool> ShowSubTotals => Property<bool>(optional: true);
-
-        /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<double> Value => Property<double>(optional: true);
-
-        /// <summary>Gets valueSort, which EJ2 passes here at run time (seen by the probe).</summary>
-        public CellClickEventArgsDataValueSort ValueSort => LiveObject<CellClickEventArgsDataValueSort>(optional: true);
     }
 
     /// <summary>The MouseEvent interface represents events that occur due to the user interacting with a pointing device (such as a mouse).</summary>
@@ -7633,18 +7577,6 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Mirrors EJ2's toolbar.</summary>
         public NavigationsToolbar Toolbar => LiveObject<NavigationsToolbar>();
-    }
-
-    /// <summary>What EJ2 passes or holds as PivotView.CellClickEventArgs.data.indexObject.</summary>
-    [Mirrors("@syncfusion/ej2-pivotview", "PivotView.CellClickEventArgs.data.indexObject")]
-    public sealed class CellClickEventArgsDataIndexObject : JsObject
-    {
-    }
-
-    /// <summary>What EJ2 passes or holds as PivotView.CellClickEventArgs.data.valueSort.</summary>
-    [Mirrors("@syncfusion/ej2-pivotview", "PivotView.CellClickEventArgs.data.valueSort")]
-    public sealed class CellClickEventArgsDataValueSort : JsObject
-    {
     }
 
     /// <summary>What EJ2 passes or holds as PivotView.cellTemplate.cellInfo.indexObject.</summary>

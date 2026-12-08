@@ -14,4 +14,7 @@ export default slice(import.meta, {
     },
     destroyed: (_page, probe) => probe.call("destroy"),
   },
+  unraisable: {
+    beforeCreate: "Toolbar.preRender raises it before the toolbar renders (toolbar.js:233), and a page listens once the toolbar is built",
+  },
 });

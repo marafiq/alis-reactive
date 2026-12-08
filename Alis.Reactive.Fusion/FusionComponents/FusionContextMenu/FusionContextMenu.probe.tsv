@@ -24,7 +24,16 @@ member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	isFocused	proper
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	items	property	false	false	false	array
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	left	property	true	false	false	number
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	parentItem	property	false	true	false	null
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	parentItem	property	false	true	false	object
+type	@syncfusion/ej2-navigations	ContextMenu.BeforeOpenCloseMenuEventArgs.parentItem
+chain	@syncfusion/ej2-navigations	ContextMenu.BeforeOpenCloseMenuEventArgs.parentItem	navigations.MenuItem base.ChildProperty
+member	@syncfusion/ej2-navigations	ContextMenu.BeforeOpenCloseMenuEventArgs.parentItem	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ContextMenu.BeforeOpenCloseMenuEventArgs.parentItem	iconCss	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ContextMenu.BeforeOpenCloseMenuEventArgs.parentItem	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ContextMenu.BeforeOpenCloseMenuEventArgs.parentItem	items	property	false	false	false	array
+member	@syncfusion/ej2-navigations	ContextMenu.BeforeOpenCloseMenuEventArgs.parentItem	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ContextMenu.BeforeOpenCloseMenuEventArgs.parentItem	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ContextMenu.BeforeOpenCloseMenuEventArgs.parentItem	url	property	false	false	false	string
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	showSubMenuOn	property	true	false	false	string
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	top	property	true	false	false	number
 plain	@syncfusion/ej2-navigations	MenuEventArgs
@@ -45,7 +54,16 @@ plain	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs
 member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	items	property	false	false	false	array
 member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	parentItem	property	false	true	false	null
+member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	parentItem	property	false	true	false	object
+type	@syncfusion/ej2-navigations	ContextMenu.OpenCloseMenuEventArgs.parentItem
+chain	@syncfusion/ej2-navigations	ContextMenu.OpenCloseMenuEventArgs.parentItem	navigations.MenuItem base.ChildProperty
+member	@syncfusion/ej2-navigations	ContextMenu.OpenCloseMenuEventArgs.parentItem	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ContextMenu.OpenCloseMenuEventArgs.parentItem	iconCss	property	false	true	false	null
+member	@syncfusion/ej2-navigations	ContextMenu.OpenCloseMenuEventArgs.parentItem	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ContextMenu.OpenCloseMenuEventArgs.parentItem	items	property	false	false	false	array
+member	@syncfusion/ej2-navigations	ContextMenu.OpenCloseMenuEventArgs.parentItem	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ContextMenu.OpenCloseMenuEventArgs.parentItem	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ContextMenu.OpenCloseMenuEventArgs.parentItem	url	property	false	false	false	string
 type	@syncfusion/ej2-navigations	ContextMenu.itemTemplate
 chain	@syncfusion/ej2-navigations	ContextMenu.itemTemplate	navigations.MenuItem base.ChildProperty
 member	@syncfusion/ej2-navigations	ContextMenu.itemTemplate	htmlAttributes	property	false	true	false	null

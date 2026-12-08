@@ -47,6 +47,7 @@ export const composedSkipTexts = {
 
 interface RefusalValues {
   readonly typeCount: [module: string, name: string, count: number];
+  readonly moduleUncontracted: [module: string, name: string];
   readonly noType: [ref: string];
   readonly unionsShareName: [name: string, keys: readonly string[]];
   readonly noClassName: [candidates: readonly string[]];
@@ -67,6 +68,7 @@ type RefusalId = keyof RefusalValues;
 
 const refusalTexts: { readonly [Id in RefusalId]: (...values: RefusalValues[Id]) => string } = {
   typeCount: (module, name, count) => module + " " + name + " names " + String(count) + " types in the vendor contract",
+  moduleUncontracted: (module, name) => module + " " + name + " names no type, as the vendor contract imports nothing of " + module + "; add import \"" + module + "\"; to Alis.Reactive.Fusion/vendor-contract.d.ts",
   noType: (ref) => "the vendor contract holds no type " + ref,
   unionsShareName: (name, keys) => "two unions of literals are both named " + name + "; add the rule that tells them apart: " + keys.join(" and "),
   noClassName: (candidates) => "no free class name among " + candidates.join(", ") + "; add the rule that tells them apart",

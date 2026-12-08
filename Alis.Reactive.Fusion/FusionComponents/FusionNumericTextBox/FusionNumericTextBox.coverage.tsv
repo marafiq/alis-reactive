@@ -82,7 +82,7 @@ NumericBlurEventArgs	value	door	Property<TValue>
 ChangeEventArgs	event	door	LiveObject<EventObject>
 ChangeEventArgs	isInteracted	door	Property<bool>
 ChangeEventArgs	name	door	Property<string>
-ChangeEventArgs	previousValue	door	Property<TValue>
+ChangeEventArgs	previousValue	door	ReadOnly<TValue?>
 ChangeEventArgs	value	door	Property<TValue>
 ChangeEventArgs	isInteraction	skip	@private
 DestroyedEventArgs	cancel	door	Property<bool>
@@ -113,7 +113,7 @@ HTMLInputElement	title	door	Property<string>
 NumericFocusEventArgs	container	door	LiveObject<HTMLElement>
 NumericFocusEventArgs	event	door	LiveObject<EventObject>
 NumericFocusEventArgs	name	door	Property<string>
-NumericFocusEventArgs	value	door	Property<TValue>
+NumericFocusEventArgs	value	door	ReadOnly<TValue?>
 HTMLElement	blur	door	1 overload
 HTMLElement	className	door	Property<string>
 HTMLElement	click	door	1 overload

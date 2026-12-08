@@ -407,7 +407,7 @@ public sealed class FusionAutoComplete<TValue> : FusionComponent, IInputComponen
         public FusionAutoComplete.HTMLLIElement PreviousItem => LiveObject<FusionAutoComplete.HTMLLIElement>(nullable: true);
 
         /// <summary>Returns the previous selected item as JSON Object from the data source.</summary>
-        public Property<TRow> PreviousItemData<TRow>() => Property<TRow>();
+        public ReadOnly<TRow?> PreviousItemData<TRow>() => ReadOnly<TRow?>();
 
         /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
         public ReadOnly<TValue?> Value => ReadOnly<TValue?>();
@@ -1432,7 +1432,7 @@ public static class FusionAutoComplete
         public void RefreshPosition() => Method();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
-        public Property<string> RelateTo => Property<string>();
+        public WriteOnly<string> RelateTo => WriteOnly<string>();
 
         /// <summary>Specifies the relative container element of the popup element.Based on the relative element, popup element will be positioned.</summary>
         public HTMLElement RelateToElement => LiveObject<HTMLElement>(name: "relateTo");

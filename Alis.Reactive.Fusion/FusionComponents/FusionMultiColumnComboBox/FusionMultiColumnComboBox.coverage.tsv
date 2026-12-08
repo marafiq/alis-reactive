@@ -17,6 +17,7 @@ FusionMultiColumnComboBox	created	skip	EJ2 base plumbing
 FusionMultiColumnComboBox	cssClass	door	Property<string>
 FusionMultiColumnComboBox	currentContext	skip	EJ2 base plumbing
 FusionMultiColumnComboBox	dataBind	door	1 overload
+FusionMultiColumnComboBoxDataResult	aggregates	skip	holds weak
 FusionMultiColumnComboBox	dataSource	door	Property<IReadOnlyList<TRow>>
 FusionMultiColumnComboBox	dataSource	door	WriteOnly<FusionMultiColumnComboBoxDataResult<TRow>>
 FusionMultiColumnComboBox	destroy	door	1 overload
@@ -102,7 +103,7 @@ ActionBeginEventArgs	cancel	door	Property<bool>
 ActionBeginEventArgs	name	door	Property<string>
 ActionBeginEventArgs	query	skip	the probe saw null
 ActionCompleteEventArgs	name	door	Property<string>
-ActionCompleteEventArgs	result	door	Property<IReadOnlyList<TRow>>
+ActionCompleteEventArgs	result	skip	the probe saw array
 ChangeEventArgs	cancel	door	Property<bool>
 ChangeEventArgs	event	door	LiveObject<EventObject>
 ChangeEventArgs	isInteracted	door	Property<bool>
@@ -350,7 +351,7 @@ Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
 Popup	refreshPosition	door	3 overloads
-Popup	relateTo	door	Property<string>
+Popup	relateTo	door	WriteOnly<string>
 Popup	relateTo	door	LiveObject<HTMLElement>
 Popup	removeEventListener	skip	parameter handler has no usable type
 Popup	resolveCollision	door	1 overload
@@ -413,7 +414,7 @@ FusionMultiColumnComboBox	element	door	ReadOnly<HTMLElement>
 FusionMultiColumnComboBox	query	door	ReadOnly<QueryObject?>
 ChangeEventArgs	event	door	ReadOnly<EventObject>
 ChangeEventArgs	itemElement	door	ReadOnly<HTMLElement>
-ChangeEventArgs	previousItemElement	door	ReadOnly<HTMLElement>
+ChangeEventArgs	previousItemElement	door	ReadOnly<HTMLElement?>
 PopupEventArgs	animation	door	ReadOnly<AnimationModel?>
 PopupEventArgs	event	door	ReadOnly<EventObject?>
 SelectEventArgs	event	door	ReadOnly<EventObject>

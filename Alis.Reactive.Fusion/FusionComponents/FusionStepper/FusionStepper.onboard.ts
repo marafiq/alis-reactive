@@ -11,5 +11,6 @@ export default slice(import.meta, {
     stepChanging: (page) => page.getByText("Consent", { exact: true }).click(),
     tooltipTemplate: { options: { showTooltip: true }, act: (page) => page.getByText("Clinical", { exact: true }).hover() },
     stepChanged: (page) => page.getByText("Identity", { exact: true }).click(),
+    beforeStepRender: (_page, probe) => probe.call("setProperties", { steps: [{ label: "Identity" }, { label: "Clinical" }, { label: "Consent" }, { label: "Discharge" }] }),
   },
 });

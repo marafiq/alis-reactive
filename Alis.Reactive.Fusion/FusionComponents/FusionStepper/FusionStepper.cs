@@ -216,7 +216,7 @@ public sealed class FusionStepper : FusionComponent
         public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Provides the original event.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", nullable: true);
 
         /// <summary>Provides whether the change is triggered by user interaction.</summary>
         public Property<bool> IsInteracted => Property<bool>();
@@ -242,7 +242,7 @@ public sealed class FusionStepper : FusionComponent
         public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Provides the original event.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", nullable: true);
 
         /// <summary>Provides whether the change is triggered by user interaction.</summary>
         public Property<bool> IsInteracted => Property<bool>();

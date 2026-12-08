@@ -190,6 +190,10 @@ export function filesProblems(rows: readonly string[], files: readonly string[])
   return files.filter((name) => !held.includes(name)).map((name) => name + " held no File the probe saw, so files cannot name it");
 }
 
+export function takesNullProblems(root: string, stated: readonly string[], kept: readonly string[]): readonly string[] {
+  return stated.filter((name) => !kept.includes(name)).map((name) => root + "." + name + " did not keep a null the probe wrote; remove it from takesNull");
+}
+
 export function unraisedProblems(watched: readonly string[], seen: readonly string[], reasons: Readonly<Record<string, string>>): readonly string[] {
   const unraised = watched.filter((name) => !seen.includes(name));
   return [

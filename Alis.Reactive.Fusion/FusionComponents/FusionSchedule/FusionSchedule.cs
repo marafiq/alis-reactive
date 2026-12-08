@@ -867,9 +867,6 @@ public sealed class FusionSchedule : FusionComponent
         /// <summary>Returns the single or collection of HTML element(s).</summary>
         public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
 
-        /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public LiveObjects<HTMLElement> ElementElements => LiveObjects<HTMLElement>(name: "element", optional: true);
-
         /// <summary>Returns the end time of the cell.</summary>
         public Property<DateTime> EndTime => Property<DateTime>();
 
@@ -907,9 +904,6 @@ public sealed class FusionSchedule : FusionComponent
 
         /// <summary>Returns the single or collection of HTML element(s).</summary>
         public HTMLElement Element => LiveObject<HTMLElement>();
-
-        /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public LiveObjects<HTMLElement> ElementElements => LiveObjects<HTMLElement>(name: "element");
 
         /// <summary>Gets event, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<TRow> EventValue<TRow>() => Property<TRow>(name: "event");
@@ -4727,9 +4721,6 @@ public sealed class FusionSchedule : FusionComponent
 
         /// <summary>Returns the single or collection of HTML element(s).</summary>
         public HTMLElement Element => LiveObject<HTMLElement>();
-
-        /// <summary>Returns the single or collection of HTML element(s).</summary>
-        public LiveObjects<HTMLElement> ElementElements => LiveObjects<HTMLElement>(name: "element");
 
         /// <summary>Defines the type of the event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);

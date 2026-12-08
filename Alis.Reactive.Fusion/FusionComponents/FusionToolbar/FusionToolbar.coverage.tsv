@@ -61,7 +61,7 @@ FusionToolbar	trigger	skip	@private
 FusionToolbar	triggerStateChange	skip	@private
 BeforeCreateArgs	enableCollision	door	Property<bool>
 BeforeCreateArgs	name	door	Property<string>
-BeforeCreateArgs	scrollStep	door	ReadOnly<double?>
+BeforeCreateArgs	scrollStep	door	Property<double>
 ClickEventArgs	cancel	door	Property<bool>
 ClickEventArgs	item	door	LiveObject<ItemModel>
 ClickEventArgs	name	door	Property<string>

@@ -104,7 +104,7 @@ member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	element	property	fal
 member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	event	property	false	false	false	event:Event
 member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	oldValue	property	false	false	false	value
+member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	oldValue	property	false	true	false	value
 member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	value	property	false	false	false	value
 type	@syncfusion/ej2-dropdowns	MultiSelect.chipSelection
 plain	@syncfusion/ej2-dropdowns	PopupEventArgs
@@ -186,7 +186,7 @@ member	@syncfusion/ej2-dropdowns	SelectEventArgs	itemData	property	false	false	f
 member	@syncfusion/ej2-dropdowns	SelectEventArgs	name	property	false	false	false	string
 plain	@syncfusion/ej2-dropdowns	TaggingEventArgs
 member	@syncfusion/ej2-dropdowns	TaggingEventArgs	cancel	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	TaggingEventArgs	e	property	false	true	false	event:Event
+member	@syncfusion/ej2-dropdowns	TaggingEventArgs	e	property	false	false	false	event:Event
 member	@syncfusion/ej2-dropdowns	TaggingEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	TaggingEventArgs	itemData	property	false	false	false	mixed:object|row
 member	@syncfusion/ej2-dropdowns	TaggingEventArgs	name	property	false	false	false	string

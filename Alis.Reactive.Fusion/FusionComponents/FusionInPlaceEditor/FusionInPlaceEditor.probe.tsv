@@ -60,7 +60,7 @@ member	@syncfusion/ej2-inplace-editor	BeginEditEventArgs	name	property	false	fal
 type	@syncfusion/ej2-inplace-editor	InPlaceEditor.cancelClick
 plain	@syncfusion/ej2-inplace-editor	ChangeEventArgs
 member	@syncfusion/ej2-inplace-editor	ChangeEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-inplace-editor	ChangeEventArgs	previousValue	property	false	false	false	value
+member	@syncfusion/ej2-inplace-editor	ChangeEventArgs	previousValue	property	false	true	false	value
 member	@syncfusion/ej2-inplace-editor	ChangeEventArgs	value	property	false	false	false	string
 type	@syncfusion/ej2-inplace-editor	InPlaceEditor.destroyed
 plain	@syncfusion/ej2-inplace-editor	InPlaceEditor.destroyed

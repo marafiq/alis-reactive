@@ -86,6 +86,7 @@ FusionKanban	query	door	LiveObject<QueryObject>
 FusionKanban	queryCellInfo	door	Event<QueryCellInfoEventArgs>
 FusionKanban	refresh	door	1 overload
 FusionKanban	refreshHeader	door	1 overload
+FusionKanbanActionEventArgs	target	skip	holds element lib.dom:HTMLElement@1
 FusionKanban	refreshUI	door	2 overloads
 FusionKanban	removeEventListener	skip	EJ2 base plumbing
 FusionKanban	renderTemplates	door	1 overload
@@ -265,7 +266,7 @@ DragEventArgs	cancel	door	Property<bool>
 DragEventArgs	data	door	Property<IReadOnlyList<TRow>>
 DragEventArgs	dropIndex	door	Property<int>
 DragEventArgs	element	door	LiveObject<HTMLElement>
-DragEventArgs	element	door	LiveObjects<HTMLElement>
+DragEventArgs	element	skip	the probe saw element
 DragEventArgs	event	door	LiveObject<MouseEvent>
 DragEventArgs	name	door	Property<string>
 DragAndDrop	dragObj	door	LiveObject<DragArgs>
@@ -1102,6 +1103,8 @@ AnimationModel	timingFunction	door	Property<string>
 NodeAnimationSettingsModel	collapse	door	LiveObject<ActionSettingsModel>
 NodeAnimationSettingsModel	expand	door	LiveObject<ActionSettingsModel>
 FieldsSettingsModel	child	door	Property<string>
+FusionKanbanFieldsSettingsModel	child	skip	a union of object %40syncfusion%2Fej2-navigations:FieldsSettingsModel@1, value string
+FusionKanbanFieldsSettingsModel	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
 FieldsSettingsModel	child	door	WriteOnly<FusionKanbanFieldsSettingsModel<TRow>>
 FieldsSettingsModel	dataSource	door	Property<IReadOnlyList<TRow>>
 FieldsSettingsModel	expanded	door	Property<string>

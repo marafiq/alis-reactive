@@ -101,14 +101,14 @@ BeforeCloseEventArgs	element	door	LiveObject<ElementObject>
 BeforeCloseEventArgs	event	door	LiveObject<EventObject>
 BeforeCloseEventArgs	isInteracted	door	Property<bool>
 BeforeCloseEventArgs	preventFocus	door	Property<bool>
-BeforeCloseEventArgs	target	door	Property<string>
+BeforeCloseEventArgs	target	door	WriteOnly<string>
 BeforeCloseEventArgs	target	door	LiveObject<HTMLElement>
 BeforeCloseEventArgs	name	door	Property<string>
 BeforeOpenEventArgs	cancel	door	Property<bool>
 BeforeOpenEventArgs	container	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	element	door	LiveObject<ElementObject>
 BeforeOpenEventArgs	maxHeight	door	Property<string>
-BeforeOpenEventArgs	target	door	Property<string>
+BeforeOpenEventArgs	target	door	WriteOnly<string>
 BeforeOpenEventArgs	target	door	LiveObject<HTMLElement>
 BeforeOpenEventArgs	name	door	Property<string>
 BeforeSanitizeHtmlArgs	cancel	door	Property<bool>

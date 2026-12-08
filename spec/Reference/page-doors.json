@@ -2741,6 +2741,13 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F20 M21.X53001 0": {
+    "modules": [],
+    "views": [
+      "/Care/AdmissionClinical/WardPlacementReview.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F21 M21.X1013 0": {
     "modules": [],
     "views": [
@@ -3296,6 +3303,13 @@
     "modules": [],
     "views": [
       "/Care/AdmissionClinical/OpenBeds.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F31 M21.X53002 0": {
+    "modules": [],
+    "views": [
+      "/Care/AdmissionClinical/BedAllocation.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },

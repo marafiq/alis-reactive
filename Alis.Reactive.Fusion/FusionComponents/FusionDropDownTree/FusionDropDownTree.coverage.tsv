@@ -177,6 +177,8 @@ ElementObject	scrollWidth	door	ReadOnly<double>
 ElementObject	tagName	door	ReadOnly<string>
 ElementObject	textContent	door	Property<string>
 FieldsModel	child	door	Property<string>
+FusionDropDownTreeFieldsModel	child	skip	a union of object %40syncfusion%2Fej2-dropdowns:FieldsModel@1, value string
+FusionDropDownTreeFieldsModel	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
 FieldsModel	child	door	WriteOnly<FusionDropDownTreeFieldsModel<TRow>>
 FieldsModel	dataSource	door	Property<IReadOnlyList<TRow>>
 FieldsModel	expanded	door	Property<string>
@@ -257,7 +259,7 @@ Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
 Popup	refreshPosition	door	3 overloads
-Popup	relateTo	door	Property<string>
+Popup	relateTo	door	WriteOnly<string>
 Popup	relateTo	door	LiveObject<HTMLElement>
 Popup	removeEventListener	skip	parameter handler has no usable type
 Popup	resolveCollision	door	1 overload

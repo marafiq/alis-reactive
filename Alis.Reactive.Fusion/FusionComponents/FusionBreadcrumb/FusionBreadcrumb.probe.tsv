@@ -20,7 +20,6 @@ member	@syncfusion/ej2-navigations	BreadcrumbBeforeItemRenderEventArgs	item	prop
 type	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item
 plain	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item
 member	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item	iconCss	property	true	true	false	null
-member	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item	isEmptyUrl	property	true	false	false	boolean
 member	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item	nextItem	property	true	false	false	object
 type	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item.nextItem
 member	@syncfusion/ej2-navigations	Breadcrumb.BreadcrumbBeforeItemRenderEventArgs.item	previousItem	property	true	false	false	object

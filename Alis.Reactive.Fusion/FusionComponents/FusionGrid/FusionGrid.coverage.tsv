@@ -63,6 +63,8 @@ FusionGrid	cellSave	door	Event<CellSaveArgs>
 FusionGrid	cellSaved	door	Event<CellSaveArgs>
 FusionGrid	cellSelected	door	Event<CellSelectEventArgs>
 FusionGrid	cellSelecting	door	Event<CellSelectingEventArgs>
+FusionGridDataResult	aggregates	skip	holds weak
+FusionGridCommandModel	buttonOption	skip	holds object %40syncfusion%2Fej2-grids:CommandButtonOptions@1
 FusionGrid	changeDataSource	door	5 overloads
 FusionGrid	checkAllRows	skip	@hidden
 FusionGrid	checkBoxChange	door	Event<CheckBoxChangeEventArgs>
@@ -91,6 +93,9 @@ FusionGrid	columnDrop	door	Event<ColumnDragEventArgs>
 FusionGrid	columnMenuClick	door	Event<MenuEventArgs>
 FusionGrid	columnMenuClose	door	Event<ColumnMenuOpenEventArgs>
 FusionGrid	columnMenuItems	door	Property<IReadOnlyList<FusionGridColumnMenuItems>?>
+FusionGridMenuItemModel	htmlAttributes	skip	holds weak
+FusionGridMenuItemModel	items	skip	holds objects %40syncfusion%2Fej2-navigations:MenuItemModel@1
+FusionGridColumnMenuItemModel	htmlAttributes	skip	holds weak
 FusionGrid	columnMenuItems	door	WriteOnly<IReadOnlyList<FusionGridColumnMenuItemModel>?>
 FusionGrid	columnMenuModule	skip	a live object of a type EJ2 marks @hidden
 FusionGrid	columnMenuOpen	door	Event<ColumnMenuOpenEventArgs>
@@ -106,6 +111,7 @@ FusionGrid	contentRowIndexes	skip	@hidden
 FusionGrid	contextMenuClick	door	Event<ContextMenuClickEventArgs>
 FusionGrid	contextMenuClose	door	Event<ContextMenuOpenEventArgs>
 FusionGrid	contextMenuItems	door	Property<IReadOnlyList<FusionGridContextMenuItems>?>
+FusionGridContextMenuItemModel	htmlAttributes	skip	holds weak
 FusionGrid	contextMenuItems	door	WriteOnly<IReadOnlyList<FusionGridContextMenuItemModel>?>
 FusionGrid	contextMenuModule	door	LiveObject<ContextMenu>
 FusionGrid	contextMenuOpen	door	Event<ContextMenuOpenEventArgs>
@@ -114,6 +120,10 @@ FusionGrid	createColumnchooser	skip	@hidden
 FusionGrid	createTooltip	skip	@hidden
 FusionGrid	created	skip	EJ2 base plumbing
 FusionGrid	cssClass	door	Property<string>
+FusionGridExcelCell	value	skip	a union of value DateTime, value bool, value double, value string
+FusionGridExcelRow	grouping	skip	holds weak
+FusionGridExcelExportProperties	columns	skip	holds objects %40syncfusion%2Fej2-grids:Column@1
+FusionGridExcelExportProperties	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
 FusionGrid	csvExport	door	5 overloads
 FusionGrid	currentAction	door	LiveObject<ActionArgs>
 FusionGrid	currentContext	skip	EJ2 base plumbing
@@ -274,6 +284,9 @@ FusionGrid	getRowByIndex	door	1 overload
 FusionGrid	getRowElementByUID	skip	@hidden
 FusionGrid	getRowHeight	skip	@hidden
 FusionGrid	getRowIndexByPrimaryKey	door	2 overloads
+FusionGridRowInfo	cell	skip	holds element lib.dom:Element@1
+FusionGridRowInfo	column	skip	holds weak
+FusionGridRowInfo	row	skip	holds element lib.dom:Element@1
 FusionGrid	getRowInfo	door	2 overloads
 FusionGrid	getRowObjectFromUID	skip	@hidden
 FusionGrid	getRowUid	skip	@hidden
@@ -355,7 +368,7 @@ FusionGrid	lazyLoadGroupCollapse	door	Event<LazyLoadArgs>
 FusionGrid	lazyLoadGroupExpand	door	Event<LazyLoadArgs>
 FusionGrid	lazyLoadRender	skip	@hidden
 FusionGrid	leftrightColumnWidth	skip	@hidden
-FusionGrid	load	door	Event<LoadEventArgs>
+FusionGrid	load	skip	the probe's gestures did not raise it
 FusionGrid	loadingIndicator	door	LiveObject<LoadingIndicatorModel>
 FusionGrid	locale	door	Property<string>
 FusionGrid	localeObj	skip	@hidden
@@ -376,6 +389,12 @@ FusionGrid	parentDetails	door	LiveObject<ParentDetailsObject>
 FusionGrid	partialSelectedIndexes	skip	@hidden
 FusionGrid	partialSelectedRecords	skip	@hidden
 FusionGrid	pdfAggregateQueryCellInfo	door	Event<AggregateQueryCellInfoEventArgs>
+FusionGridPdfHeaderFooterContent	font	skip	a union of object %40syncfusion%2Fej2-pdf-export:PdfStandardFont@1, object %40syncfusion%2Fej2-pdf-export:PdfTrueTypeFont@1
+FusionGridPdfHeaderFooterContent	stringFormat	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfStringFormat@1
+FusionGridPdfHeaderFooterContent	value	skip	holds weak
+FusionGridPdfThemeStyle	font	skip	a union of object %40syncfusion%2Fej2-pdf-export:PdfStandardFont@1, object %40syncfusion%2Fej2-pdf-export:PdfTrueTypeFont@1
+FusionGridPdfExportProperties	columns	skip	holds objects %40syncfusion%2Fej2-grids:Column@1
+FusionGridPdfExportProperties	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
 FusionGrid	pdfExport	door	3 overloads
 FusionGrid	pdfExportComplete	door	Event<PdfExportCompleteArgs>
 FusionGrid	pdfExportModule	skip	a live object of a type EJ2 marks @hidden
@@ -654,7 +673,7 @@ BatchAddArgs	columnObject	door	LiveObject<Column>
 BatchAddArgs	defaultData	door	Property<TRow>
 BatchAddArgs	primaryKey	door	Property<IReadOnlyList<string>>
 BatchAddArgs	row	door	LiveObject<ElementObject>
-BatchAddArgs	row	door	LiveObjects<ElementObject>
+BatchAddArgs	row	skip	the probe saw element
 BatchAddArgs	name	door	Property<string>
 BatchCancelArgs	requestType	door	Property<string>
 BatchCancelArgs	rows	skip	holds other Row<Column>
@@ -674,7 +693,7 @@ BeforeBatchAddArgs	primaryKey	door	Property<IReadOnlyList<string>>
 BeforeBatchAddArgs	name	door	Property<string>
 BeforeBatchDeleteArgs	cancel	door	Property<bool>
 BeforeBatchDeleteArgs	primaryKey	door	Property<IReadOnlyList<string>>
-BeforeBatchDeleteArgs	row	door	LiveObject<ElementObject>
+BeforeBatchDeleteArgs	row	skip	the probe saw elements
 BeforeBatchDeleteArgs	row	door	LiveObjects<ElementObject>
 BeforeBatchDeleteArgs	rowData	door	Property<IReadOnlyList<TRow>>
 BeforeBatchDeleteArgs	rowIndex	door	Property<int>
@@ -748,7 +767,6 @@ PrintEventArgs	hierarchyPrintMode	door	Property<FusionGridHierarchyGridPrintMode
 PrintEventArgs	requestType	door	Property<FusionGridAction>
 PrintEventArgs	selectedRows	skip	holds other NodeListOf
 PrintEventArgs	type	door	Property<string>
-PrintEventArgs	name	door	Property<string>
 BeginEditArgs	cancel	door	Property<bool>
 BeginEditArgs	primaryKey	door	Property<IReadOnlyList<string>>
 BeginEditArgs	primaryKeyValue	door	Property<IReadOnlyList<string>>
@@ -1023,7 +1041,7 @@ ColumnDeselectEventArgs	column	door	LiveObject<Column>
 ColumnDeselectEventArgs	columnIndex	door	Property<int>
 ColumnDeselectEventArgs	columnIndexes	door	Property<IReadOnlyList<int>>
 ColumnDeselectEventArgs	headerCell	door	LiveObject<ElementObject>
-ColumnDeselectEventArgs	headerCell	door	LiveObjects<ElementObject>
+ColumnDeselectEventArgs	headerCell	skip	the probe saw element
 ColumnDeselectEventArgs	isInteracted	door	Property<bool>
 ColumnDeselectEventArgs	target	door	LiveObject<ElementObject>
 ColumnDeselectEventArgs	name	door	Property<string>
@@ -1052,7 +1070,7 @@ ColumnSelectEventArgs	column	door	LiveObject<Column>
 ColumnSelectEventArgs	columnIndex	door	Property<int>
 ColumnSelectEventArgs	columnIndexes	door	Property<IReadOnlyList<int>>
 ColumnSelectEventArgs	headerCell	door	LiveObject<ElementObject>
-ColumnSelectEventArgs	headerCell	door	LiveObjects<ElementObject>
+ColumnSelectEventArgs	headerCell	skip	the probe saw element
 ColumnSelectEventArgs	isInteracted	door	Property<bool>
 ColumnSelectEventArgs	previousColumnIndex	door	ReadOnly<int?>
 ColumnSelectEventArgs	target	door	LiveObject<ElementObject>
@@ -1062,7 +1080,7 @@ ColumnSelectingEventArgs	column	door	LiveObject<Column>
 ColumnSelectingEventArgs	columnIndex	door	Property<int>
 ColumnSelectingEventArgs	columnIndexes	door	Property<IReadOnlyList<int>>
 ColumnSelectingEventArgs	headerCell	door	LiveObject<ElementObject>
-ColumnSelectingEventArgs	headerCell	door	LiveObjects<ElementObject>
+ColumnSelectingEventArgs	headerCell	skip	the probe saw element
 ColumnSelectingEventArgs	isCtrlPressed	door	Property<bool>
 ColumnSelectingEventArgs	isInteracted	door	Property<bool>
 ColumnSelectingEventArgs	isShiftPressed	door	Property<bool>
@@ -1138,7 +1156,7 @@ DataSourceChangedEventArgs	data	door	Property<IReadOnlyList<TRow>>
 DataSourceChangedEventArgs	endEdit	skip	a Function EJ2 gives no signature
 DataSourceChangedEventArgs	index	door	Property<int>
 DataSourceChangedEventArgs	key	door	Property<string>
-DataSourceChangedEventArgs	key	door	Property<IReadOnlyList<string>>
+DataSourceChangedEventArgs	key	door	WriteOnly<IReadOnlyList<string>>
 DataSourceChangedEventArgs	primaryKeyValues	skip	untyped (any or Object), not observed by the probe
 DataSourceChangedEventArgs	query	door	LiveObject<QueryObject>
 DataSourceChangedEventArgs	requestType	door	Property<string>
@@ -1728,7 +1746,7 @@ RowSelectEventArgs	isInteracted	door	Property<bool>
 RowSelectEventArgs	previousRow	door	LiveObject<ElementObject>
 RowSelectEventArgs	previousRowIndex	door	ReadOnly<int?>
 RowSelectEventArgs	row	door	LiveObject<ElementObject>
-RowSelectEventArgs	row	door	LiveObjects<ElementObject>
+RowSelectEventArgs	row	skip	the probe saw element
 RowSelectEventArgs	rowIndex	door	Property<int>
 RowSelectEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
 RowSelectEventArgs	target	door	LiveObject<ElementObject>
@@ -1746,7 +1764,7 @@ RowSelectingEventArgs	isShiftPressed	door	Property<bool>
 RowSelectingEventArgs	previousRow	door	LiveObject<ElementObject>
 RowSelectingEventArgs	previousRowIndex	door	ReadOnly<int?>
 RowSelectingEventArgs	row	door	LiveObject<ElementObject>
-RowSelectingEventArgs	row	door	LiveObjects<ElementObject>
+RowSelectingEventArgs	row	skip	the probe saw element
 RowSelectingEventArgs	rowIndex	door	Property<int>
 RowSelectingEventArgs	rowIndexes	door	Property<IReadOnlyList<int>>
 RowSelectingEventArgs	target	door	LiveObject<ElementObject>
@@ -2052,6 +2070,8 @@ BeforeExcelExportEventArgsGridObject	allowSelection	door	Property<bool>
 BeforeExcelExportEventArgsGridObject	allowSorting	door	Property<bool>
 BeforeExcelExportEventArgsGridObject	allowTextWrap	door	Property<bool>
 BeforeExcelExportEventArgsGridObject	autoFit	door	Property<bool>
+BeforeExcelExportEventArgsGridObject	beforeDataBound	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	beforePrint	skip	the probe saw null
 BeforeExcelExportEventArgsGridObject	childGrid	door	LiveObject<BeforeExcelExportEventArgsGridObjectChildGrid>
 BeforeExcelExportEventArgsGridObject	clipMode	door	Property<string>
 BeforeExcelExportEventArgsGridObject	columnChooserSettings	door	LiveObject<BeforeExcelExportEventArgsGridObjectColumnChooserSettings>
@@ -2090,13 +2110,16 @@ BeforeExcelExportEventArgsGridObject	hierarchyPrintMode	door	Property<string>
 BeforeExcelExportEventArgsGridObject	infiniteScrollSettings	door	LiveObject<BeforeExcelExportEventArgsGridObjectInfiniteScrollSettings>
 BeforeExcelExportEventArgsGridObject	isRowPinned	skip	the probe saw null
 BeforeExcelExportEventArgsGridObject	isRowSelectable	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	load	skip	the probe saw null
 BeforeExcelExportEventArgsGridObject	loadingIndicator	door	LiveObject<BeforeExcelExportEventArgsGridObjectLoadingIndicator>
 BeforeExcelExportEventArgsGridObject	locale	door	Property<string>
 BeforeExcelExportEventArgsGridObject	pageSettings	door	LiveObject<BeforeExcelExportEventArgsGridObjectPageSettings>
 BeforeExcelExportEventArgsGridObject	pagerTemplate	skip	the probe saw null
 BeforeExcelExportEventArgsGridObject	parentDetails	skip	the probe saw null
+BeforeExcelExportEventArgsGridObject	printComplete	skip	the probe saw null
 BeforeExcelExportEventArgsGridObject	printMode	door	Property<string>
 BeforeExcelExportEventArgsGridObject	query	door	LiveObject<BeforeExcelExportEventArgsGridObjectQuery>
+BeforeExcelExportEventArgsGridObject	queryCellInfo	skip	the probe saw null
 BeforeExcelExportEventArgsGridObject	queryString	skip	the probe saw null
 BeforeExcelExportEventArgsGridObject	rowHeight	skip	the probe saw null
 BeforeExcelExportEventArgsGridObject	rowRenderingMode	door	Property<string>
@@ -2176,7 +2199,7 @@ Dialog	sanitizeHelper	door	1 overload
 Dialog	serverDataBind	door	1 overload
 Dialog	show	door	2 overloads
 Dialog	showCloseIcon	door	Property<bool>
-Dialog	target	door	Property<string?>
+Dialog	target	door	WriteOnly<string?>
 Dialog	target	door	LiveObject<HTMLElement>
 Dialog	visible	door	Property<bool>
 Dialog	width	door	WriteOnly<double>
@@ -2216,6 +2239,8 @@ BeforePdfExportEventArgsGridObject	allowSelection	door	Property<bool>
 BeforePdfExportEventArgsGridObject	allowSorting	door	Property<bool>
 BeforePdfExportEventArgsGridObject	allowTextWrap	door	Property<bool>
 BeforePdfExportEventArgsGridObject	autoFit	door	Property<bool>
+BeforePdfExportEventArgsGridObject	beforeDataBound	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	beforePrint	skip	the probe saw null
 BeforePdfExportEventArgsGridObject	childGrid	skip	the probe saw null
 BeforePdfExportEventArgsGridObject	clipMode	door	Property<string>
 BeforePdfExportEventArgsGridObject	columnChooserSettings	door	LiveObject<BeforePdfExportEventArgsGridObjectColumnChooserSettings>
@@ -2254,13 +2279,16 @@ BeforePdfExportEventArgsGridObject	hierarchyPrintMode	door	Property<string>
 BeforePdfExportEventArgsGridObject	infiniteScrollSettings	door	LiveObject<BeforePdfExportEventArgsGridObjectInfiniteScrollSettings>
 BeforePdfExportEventArgsGridObject	isRowPinned	skip	the probe saw null
 BeforePdfExportEventArgsGridObject	isRowSelectable	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	load	skip	the probe saw null
 BeforePdfExportEventArgsGridObject	loadingIndicator	door	LiveObject<BeforePdfExportEventArgsGridObjectLoadingIndicator>
 BeforePdfExportEventArgsGridObject	locale	door	Property<string>
 BeforePdfExportEventArgsGridObject	pageSettings	door	LiveObject<BeforePdfExportEventArgsGridObjectPageSettings>
 BeforePdfExportEventArgsGridObject	pagerTemplate	skip	the probe saw null
 BeforePdfExportEventArgsGridObject	parentDetails	skip	the probe saw null
+BeforePdfExportEventArgsGridObject	printComplete	skip	the probe saw null
 BeforePdfExportEventArgsGridObject	printMode	door	Property<string>
 BeforePdfExportEventArgsGridObject	query	door	LiveObject<BeforePdfExportEventArgsGridObjectQuery>
+BeforePdfExportEventArgsGridObject	queryCellInfo	skip	the probe saw null
 BeforePdfExportEventArgsGridObject	queryString	skip	the probe saw null
 BeforePdfExportEventArgsGridObject	rowHeight	skip	the probe saw null
 BeforePdfExportEventArgsGridObject	rowRenderingMode	door	Property<string>
@@ -2524,6 +2552,8 @@ ExcelExportCompleteArgsGridInstance	allowSelection	door	Property<bool>
 ExcelExportCompleteArgsGridInstance	allowSorting	door	Property<bool>
 ExcelExportCompleteArgsGridInstance	allowTextWrap	door	Property<bool>
 ExcelExportCompleteArgsGridInstance	autoFit	door	Property<bool>
+ExcelExportCompleteArgsGridInstance	beforeDataBound	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	beforePrint	skip	the probe saw null
 ExcelExportCompleteArgsGridInstance	childGrid	door	LiveObject<ExcelExportCompleteArgsGridInstanceChildGrid>
 ExcelExportCompleteArgsGridInstance	clipMode	door	Property<string>
 ExcelExportCompleteArgsGridInstance	columnChooserSettings	door	LiveObject<ExcelExportCompleteArgsGridInstanceColumnChooserSettings>
@@ -2562,13 +2592,16 @@ ExcelExportCompleteArgsGridInstance	hierarchyPrintMode	door	Property<string>
 ExcelExportCompleteArgsGridInstance	infiniteScrollSettings	door	LiveObject<ExcelExportCompleteArgsGridInstanceInfiniteScrollSettings>
 ExcelExportCompleteArgsGridInstance	isRowPinned	skip	the probe saw null
 ExcelExportCompleteArgsGridInstance	isRowSelectable	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	load	skip	the probe saw null
 ExcelExportCompleteArgsGridInstance	loadingIndicator	door	LiveObject<ExcelExportCompleteArgsGridInstanceLoadingIndicator>
 ExcelExportCompleteArgsGridInstance	locale	door	Property<string>
 ExcelExportCompleteArgsGridInstance	pageSettings	door	LiveObject<ExcelExportCompleteArgsGridInstancePageSettings>
 ExcelExportCompleteArgsGridInstance	pagerTemplate	skip	the probe saw null
 ExcelExportCompleteArgsGridInstance	parentDetails	skip	the probe saw null
+ExcelExportCompleteArgsGridInstance	printComplete	skip	the probe saw null
 ExcelExportCompleteArgsGridInstance	printMode	door	Property<string>
 ExcelExportCompleteArgsGridInstance	query	door	LiveObject<ExcelExportCompleteArgsGridInstanceQuery>
+ExcelExportCompleteArgsGridInstance	queryCellInfo	skip	the probe saw null
 ExcelExportCompleteArgsGridInstance	queryString	skip	the probe saw null
 ExcelExportCompleteArgsGridInstance	rowHeight	skip	the probe saw null
 ExcelExportCompleteArgsGridInstance	rowRenderingMode	door	Property<string>
@@ -2714,6 +2747,8 @@ PdfExportCompleteArgsGridInstance	allowSelection	door	Property<bool>
 PdfExportCompleteArgsGridInstance	allowSorting	door	Property<bool>
 PdfExportCompleteArgsGridInstance	allowTextWrap	door	Property<bool>
 PdfExportCompleteArgsGridInstance	autoFit	door	Property<bool>
+PdfExportCompleteArgsGridInstance	beforeDataBound	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	beforePrint	skip	the probe saw null
 PdfExportCompleteArgsGridInstance	childGrid	skip	the probe saw null
 PdfExportCompleteArgsGridInstance	clipMode	door	Property<string>
 PdfExportCompleteArgsGridInstance	columnChooserSettings	door	LiveObject<PdfExportCompleteArgsGridInstanceColumnChooserSettings>
@@ -2752,13 +2787,16 @@ PdfExportCompleteArgsGridInstance	hierarchyPrintMode	door	Property<string>
 PdfExportCompleteArgsGridInstance	infiniteScrollSettings	door	LiveObject<PdfExportCompleteArgsGridInstanceInfiniteScrollSettings>
 PdfExportCompleteArgsGridInstance	isRowPinned	skip	the probe saw null
 PdfExportCompleteArgsGridInstance	isRowSelectable	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	load	skip	the probe saw null
 PdfExportCompleteArgsGridInstance	loadingIndicator	door	LiveObject<PdfExportCompleteArgsGridInstanceLoadingIndicator>
 PdfExportCompleteArgsGridInstance	locale	door	Property<string>
 PdfExportCompleteArgsGridInstance	pageSettings	door	LiveObject<PdfExportCompleteArgsGridInstancePageSettings>
 PdfExportCompleteArgsGridInstance	pagerTemplate	skip	the probe saw null
 PdfExportCompleteArgsGridInstance	parentDetails	skip	the probe saw null
+PdfExportCompleteArgsGridInstance	printComplete	skip	the probe saw null
 PdfExportCompleteArgsGridInstance	printMode	door	Property<string>
 PdfExportCompleteArgsGridInstance	query	door	LiveObject<PdfExportCompleteArgsGridInstanceQuery>
+PdfExportCompleteArgsGridInstance	queryCellInfo	skip	the probe saw null
 PdfExportCompleteArgsGridInstance	queryString	skip	the probe saw null
 PdfExportCompleteArgsGridInstance	rowHeight	skip	the probe saw null
 PdfExportCompleteArgsGridInstance	rowRenderingMode	door	Property<string>
@@ -3076,7 +3114,6 @@ BatchAddArgs	cell	door	ReadOnly<HTMLElement?>
 BatchAddArgs	columnObject	door	ReadOnly<Column?>
 BatchAddArgs	row	door	ReadOnly<ElementObject?>
 BeforeAutoFillEventArgs	column	door	ReadOnly<Column?>
-BeforeBatchDeleteArgs	row	door	ReadOnly<ElementObject?>
 BeforeCustomFilterOpenEventArgs	target	door	ReadOnly<ElementObject?>
 ColumnChooserEventArgs	element	door	ReadOnly<ElementObject?>
 BeforePasteEventArgs	column	door	ReadOnly<Column?>

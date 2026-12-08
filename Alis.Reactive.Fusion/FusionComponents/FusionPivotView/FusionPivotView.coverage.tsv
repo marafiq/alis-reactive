@@ -46,6 +46,12 @@ CellTemplateArgs	propName	door	Argument
 CellTemplateArgs	data	door	Argument
 FusionPivotView	cellTemplate	door	Callback<CellTemplateArgs, string>
 FusionPivotView	chart	skip	@hidden
+FusionPivotViewPdfHeaderFooterContent	font	skip	a union of object %40syncfusion%2Fej2-pdf-export:PdfStandardFont@1, object %40syncfusion%2Fej2-pdf-export:PdfTrueTypeFont@1
+FusionPivotViewPdfHeaderFooterContent	stringFormat	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfStringFormat@1
+FusionPivotViewPdfHeaderFooterContent	value	skip	holds weak
+FusionPivotViewPdfThemeStyle	font	skip	a union of object %40syncfusion%2Fej2-pdf-export:PdfStandardFont@1, object %40syncfusion%2Fej2-pdf-export:PdfTrueTypeFont@1
+FusionPivotViewPdfExportProperties	columns	skip	holds objects %40syncfusion%2Fej2-grids:Column@1
+FusionPivotViewPdfExportProperties	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
 FusionPivotView	chartExport	door	3 overloads
 FusionPivotView	chartExportModule	skip	@hidden
 FusionPivotView	chartSeriesCreated	door	Event<ChartSeriesCreatedEventArgs>
@@ -64,6 +70,10 @@ FusionPivotView	copy	skip	@hidden
 FusionPivotView	createCalculatedFieldDialog	door	1 overload
 FusionPivotView	created	skip	EJ2 base plumbing
 FusionPivotView	cssClass	door	Property<string>
+FusionPivotViewExcelCell	value	skip	a union of value DateTime, value bool, value double, value string
+FusionPivotViewExcelRow	grouping	skip	holds weak
+FusionPivotViewExcelExportProperties	columns	skip	holds objects %40syncfusion%2Fej2-grids:Column@1
+FusionPivotViewExcelExportProperties	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
 FusionPivotView	csvExport	door	5 overloads
 FusionPivotView	currencyCode	skip	@hidden
 FusionPivotView	currentAction	skip	@hidden
@@ -375,9 +385,8 @@ CalculatedFieldCreateEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
 CalculatedFieldCreateEventArgs	fieldName	door	Property<string>
 CalculatedFieldCreateEventArgs	name	door	Property<string>
 CellClickEventArgs	currentCell	door	LiveObject<ElementObject>
-CellClickEventArgs	data	door	LiveObject<CellClickEventArgsData>
+CellClickEventArgs	data	door	Property<TRow>
 CellClickEventArgs	nativeEvent	door	LiveObject<MouseEvent>
-CellClickEventArgs	name	door	Property<string>
 PivotCellSelectedEventArgs	cancel	door	Property<bool>
 PivotCellSelectedEventArgs	cellIndex	door	LiveObject<IIndex>
 PivotCellSelectedEventArgs	cellIndexes	door	LiveObjects<ISelectedCell>
@@ -635,6 +644,9 @@ GridSettingsModel	columnRender	skip	an event of a nested object: only the compon
 GridSettingsModel	columnWidth	door	Property<double>
 GridSettingsModel	contextMenuClick	skip	an event of a nested object: only the component's own events are listened to
 GridSettingsModel	contextMenuItems	door	Property<IReadOnlyList<FusionPivotViewGridSettingsContextMenuItems>?>
+FusionPivotViewMenuItemModel	htmlAttributes	skip	holds weak
+FusionPivotViewMenuItemModel	items	skip	holds objects %40syncfusion%2Fej2-navigations:MenuItemModel@1
+FusionPivotViewContextMenuItemModel	htmlAttributes	skip	holds weak
 GridSettingsModel	contextMenuItems	door	WriteOnly<IReadOnlyList<FusionPivotViewContextMenuItemModel>?>
 GridSettingsModel	contextMenuOpen	skip	an event of a nested object: only the component's own events are listened to
 GridSettingsModel	excelHeaderQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
@@ -686,7 +698,6 @@ LoadEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
 LoadEventArgs	defaultFieldListOrder	door	Property<FusionPivotViewSorting>
 LoadEventArgs	fieldsType	door	LiveObject<IStringIndex>
 LoadEventArgs	pivotview	skip	the component itself
-LoadEventArgs	name	door	Property<string>
 LoadReportArgs	report	door	Property<string>
 LoadReportArgs	reportName	door	Property<string>
 MemberEditorOpenEventArgs	cancel	door	Property<bool>
@@ -1055,6 +1066,8 @@ GridObject	cellSave	skip	an event of a nested object: only the component's own e
 GridObject	cellSaved	skip	an event of a nested object: only the component's own events are listened to
 GridObject	cellSelected	skip	an event of a nested object: only the component's own events are listened to
 GridObject	cellSelecting	skip	an event of a nested object: only the component's own events are listened to
+FusionPivotViewDataResult	aggregates	skip	holds weak
+FusionPivotViewCommandModel	buttonOption	skip	holds object %40syncfusion%2Fej2-grids:CommandButtonOptions@1
 GridObject	changeDataSource	door	5 overloads
 GridObject	checkAllRows	skip	@hidden
 GridObject	checkBoxChange	skip	an event of a nested object: only the component's own events are listened to
@@ -1083,6 +1096,7 @@ GridObject	columnDrop	skip	an event of a nested object: only the component's own
 GridObject	columnMenuClick	skip	an event of a nested object: only the component's own events are listened to
 GridObject	columnMenuClose	skip	an event of a nested object: only the component's own events are listened to
 GridObject	columnMenuItems	door	Property<IReadOnlyList<FusionPivotViewColumnMenuItems>?>
+FusionPivotViewColumnMenuItemModel	htmlAttributes	skip	holds weak
 GridObject	columnMenuItems	door	WriteOnly<IReadOnlyList<FusionPivotViewColumnMenuItemModel>?>
 GridObject	columnMenuModule	skip	a live object of a type EJ2 marks @hidden
 GridObject	columnMenuOpen	skip	an event of a nested object: only the component's own events are listened to
@@ -1106,6 +1120,8 @@ GridObject	createColumnchooser	skip	@hidden
 GridObject	createTooltip	skip	@hidden
 GridObject	created	skip	an event of a nested object: only the component's own events are listened to
 GridObject	cssClass	door	Property<string>
+FusionPivotViewGridsExcelExportProperties	columns	skip	holds objects %40syncfusion%2Fej2-grids:Column@1
+FusionPivotViewGridsExcelExportProperties	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
 GridObject	csvExport	door	5 overloads
 GridObject	currentAction	door	LiveObject<ActionArgs>
 GridObject	currentContext	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
@@ -1262,6 +1278,9 @@ GridObject	getRowByIndex	door	1 overload
 GridObject	getRowElementByUID	skip	@hidden
 GridObject	getRowHeight	skip	@hidden
 GridObject	getRowIndexByPrimaryKey	door	2 overloads
+FusionPivotViewRowInfo	cell	skip	holds element lib.dom:Element@1
+FusionPivotViewRowInfo	column	skip	holds weak
+FusionPivotViewRowInfo	row	skip	holds element lib.dom:Element@1
 GridObject	getRowInfo	door	2 overloads
 GridObject	getRowObjectFromUID	skip	@hidden
 GridObject	getRowUid	skip	@hidden
@@ -1360,6 +1379,8 @@ GridObject	parentDetails	door	LiveObject<ParentDetails>
 GridObject	partialSelectedIndexes	skip	@hidden
 GridObject	partialSelectedRecords	skip	@hidden
 GridObject	pdfAggregateQueryCellInfo	skip	an event of a nested object: only the component's own events are listened to
+FusionPivotViewGridsPdfExportProperties	columns	skip	holds objects %40syncfusion%2Fej2-grids:Column@1
+FusionPivotViewGridsPdfExportProperties	query	skip	holds object %40syncfusion%2Fej2-data:Query@1
 GridObject	pdfExport	door	3 overloads
 GridObject	pdfExportComplete	skip	an event of a nested object: only the component's own events are listened to
 GridObject	pdfExportModule	skip	a live object of a type EJ2 marks @hidden
@@ -1564,23 +1585,6 @@ ElementObject	scrollTop	door	Property<double>
 ElementObject	scrollWidth	door	ReadOnly<double>
 ElementObject	tagName	door	ReadOnly<string>
 ElementObject	textContent	door	Property<string>
-CellClickEventArgsData	actualText	door	Property<string>
-CellClickEventArgsData	actualValue	door	Property<double>
-CellClickEventArgsData	axis	door	Property<string>
-CellClickEventArgsData	colIndex	door	Property<int>
-CellClickEventArgsData	columnHeaders	door	Property<string>
-CellClickEventArgsData	formattedText	door	Property<string>
-CellClickEventArgsData	hierarchyName	skip	the probe saw null
-CellClickEventArgsData	index	skip	the probe saw null
-CellClickEventArgsData	indexObject	door	LiveObject<CellClickEventArgsDataIndexObject>
-CellClickEventArgsData	isGrandSum	door	Property<bool>
-CellClickEventArgsData	isSum	door	Property<bool>
-CellClickEventArgsData	level	door	Property<double>
-CellClickEventArgsData	rowHeaders	door	Property<string>
-CellClickEventArgsData	rowIndex	door	Property<int>
-CellClickEventArgsData	showSubTotals	door	Property<bool>
-CellClickEventArgsData	value	door	Property<double>
-CellClickEventArgsData	valueSort	door	LiveObject<CellClickEventArgsDataValueSort>
 MouseEvent	altKey	door	ReadOnly<bool>
 MouseEvent	button	door	ReadOnly<double>
 MouseEvent	clientX	door	ReadOnly<double>

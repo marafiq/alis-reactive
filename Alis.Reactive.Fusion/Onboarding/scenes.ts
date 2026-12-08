@@ -63,9 +63,10 @@ export function scenesOf(config: SliceConfig, watched: readonly string[], inputW
         : [{ options: { ...config.options, ...gesture.options }, inject: [...new Set([...inject, ...(gesture.inject ?? [])])], acts: [{ name, act: gesture.act }], reads: false, clear: false }],
     ),
   ];
-  if (input === undefined) return scenes;
-  const withoutValue = Object.fromEntries(Object.entries(config.options).filter(([key]) => key !== input.value));
-  scenes.push({ options: withoutValue, inject, acts: shared, reads: true, clear: false });
-  if (inputWritesNull || (config.takesNull ?? []).includes(input.value)) scenes.push({ options: config.options, inject, acts: [], reads: true, clear: true });
+  const value = config.input?.value;
+  if (value === undefined) return scenes;
+  const withoutValue = Object.fromEntries(Object.entries(config.options).filter(([key]) => key !== value));
+  scenes.push({ options: withoutValue, inject, acts: shared, reads: input !== undefined, clear: false });
+  if (input !== undefined && (inputWritesNull || (config.takesNull ?? []).includes(input.value))) scenes.push({ options: config.options, inject, acts: [], reads: true, clear: true });
   return scenes;
 }

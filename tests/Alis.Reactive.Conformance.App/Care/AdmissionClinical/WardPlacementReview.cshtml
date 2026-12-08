@@ -49,6 +49,18 @@
     <p id="assignment-before">None</p>
 </fieldset>
 <fieldset>
+    <legend>Ward handover</legend>
+    @(Html.InputField(plan, m => m.Handover, options => options.Label("Ward handover"))
+        .FusionDropDownList(Model.Wards, build => build.Fields((PlacementWard ward) => ward.Label, ward => ward.Code))
+        .Reactive(list => list.Change, (changed, pipeline) =>
+        {
+            pipeline.Element("handover-from").Text.Set(changed.PreviousItem.TextContent);
+            pipeline.Element("handover-to").Text.Set(changed.Item.TextContent);
+        }))
+    <p>Came from: <output id="handover-from">No earlier ward</output></p>
+    <p>Received by: <output id="handover-to">No receiving ward</output></p>
+</fieldset>
+<fieldset>
     <legend>Round stop</legend>
     <button type="button" @Html.Raises(plan, PlacementReviewActions.First)>Select first stop</button>
     <button type="button" @Html.Raises(plan, PlacementReviewActions.Last)>Select last stop</button>

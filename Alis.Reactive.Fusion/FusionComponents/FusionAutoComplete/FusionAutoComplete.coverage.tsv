@@ -146,7 +146,7 @@ ChangeEventArgs	isInteracted	door	Property<bool>
 ChangeEventArgs	item	door	LiveObject<HTMLLIElement>
 ChangeEventArgs	itemData	door	ReadOnly<TRow?>
 ChangeEventArgs	previousItem	door	LiveObject<HTMLLIElement>
-ChangeEventArgs	previousItemData	door	Property<TRow>
+ChangeEventArgs	previousItemData	door	ReadOnly<TRow?>
 ChangeEventArgs	value	door	ReadOnly<TValue?>
 ChangeEventArgs	name	door	Property<string>
 PopupEventArgs	animation	door	LiveObject<AnimationModel>
@@ -393,7 +393,7 @@ Popup	portals	skip	untyped (any or Object), not observed by the probe
 Popup	position	door	LiveObject<PositionDataModel>
 Popup	refresh	door	1 overload
 Popup	refreshPosition	door	3 overloads
-Popup	relateTo	door	Property<string>
+Popup	relateTo	door	WriteOnly<string>
 Popup	relateTo	door	LiveObject<HTMLElement>
 Popup	removeEventListener	skip	parameter handler has no usable type
 Popup	resolveCollision	door	1 overload

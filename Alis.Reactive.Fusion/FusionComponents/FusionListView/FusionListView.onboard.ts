@@ -22,12 +22,16 @@ export default slice(import.meta, {
   },
   gestures: {
     select: (page) => page.getByText("Omar Haddad").click(),
-    scroll: async (page) => {
-      await page.getByText("Lena Ortiz").hover();
-      await page.mouse.wheel(0, 120);
-    },
+    actionBegin: (_page, probe) =>
+      probe.call("setProperties", {
+        dataSource: [
+          { id: "lena", text: "Lena Ortiz", ward: "North" },
+          { id: "vera", text: "Vera Lund", ward: "West" },
+        ],
+      }),
   },
   unraisable: {
+    scroll: "ListView.wireEvents adds its scroll listener only when a scroll handler is set as the list is built (list-view.js:992-994), and a page listens once the list is built",
     actionFailure: "EJ2 raises it in triggerActionFailure when a DataManager query fails, and the shared DataManager has no door on a component",
   },
 });

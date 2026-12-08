@@ -3,11 +3,13 @@
 @using Alis.Reactive.RequestsAndResponses
 @using Alis.Reactive.RenderingAndDelivery
 @using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.MultiColumnComboBox
 @model BedAllocation
 @{
     Layout = "/Shared/_FusionLayout.cshtml";
     ViewData["Title"] = "Bed allocation";
     var plan = Html.ReactivePlan<BedAllocation>();
+    var bed = FusionMultiColumnComboBoxColumns.Of<CareBed>();
 }
 <h1>Bed allocation</h1>
 @using (var allocation = Html.BeginRequestContainer(plan, "bed-allocation"))
@@ -23,4 +25,18 @@
         .OnSuccess(Content.Text, (saved, pipeline) => pipeline.Element("saved").Text.Set(saved.Body))));
 }
 <p id="saved">Not saved</p>
+<fieldset>
+    <legend>Bed move</legend>
+    @(Html.InputField(plan, m => m.BedMove, options => options.Label("Bed move"))
+        .FusionMultiColumnComboBox<BedAllocation, string?, CareBed, string>(Model.Beds, build => build
+            .Fields((CareBed b) => b.DisplayLabel, b => b.BedCode)
+            .Columns([new Column { Field = bed.Field(b => b.DisplayLabel), Header = "Bed" }]))
+        .Reactive(box => box.Change, (changed, pipeline) =>
+        {
+            pipeline.Element("move-from").Text.Set(changed.PreviousItemElement.TextContent);
+            pipeline.Element("move-to").Text.Set(changed.ItemElement.TextContent);
+        }))
+</fieldset>
+<p>Moved from: <output id="move-from">No earlier bed</output></p>
+<p>Moved to: <output id="move-to">No bed chosen</output></p>
 @Html.RenderPlan(plan)

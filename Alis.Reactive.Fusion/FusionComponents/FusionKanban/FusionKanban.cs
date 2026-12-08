@@ -792,9 +792,6 @@ public sealed class FusionKanban : FusionComponent
         /// <summary>Returns the drag element.</summary>
         public HTMLElement Element => LiveObject<HTMLElement>();
 
-        /// <summary>Returns the drag element.</summary>
-        public LiveObjects<HTMLElement> ElementElements => LiveObjects<HTMLElement>(name: "element");
-
         /// <summary>Returns the mouse event.</summary>
         public MouseEvent EventValue => LiveObject<MouseEvent>(name: "event");
 

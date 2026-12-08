@@ -94,7 +94,6 @@ export default slice(import.meta, {
     width: "700px",
   },
   gestures: {
-    cellClick: value,
     actionBegin: (page) => page.locator(".e-expand").first().click(),
     actionComplete: (page) => page.locator(".e-collapse").first().click(),
     drill: (page) => page.locator(".e-expand").first().click(),
@@ -144,7 +143,7 @@ export default slice(import.meta, {
       inject: ["pivotview.GroupingBar"],
       act: (page) => page.locator("#subject_residents").locator(".e-dropdown-icon").click(),
     },
-    toolbarRender: toolbar,
+    toolbarRender: { ...toolbar, act: (_page, probe) => probe.call("setProperties", { toolbar: ["Grid", "Chart", "Export", "FieldList"] }) },
     toolbarClick: toolbar,
     fetchReport: toolbar,
     chartSeriesCreated: toolbar,
@@ -195,5 +194,7 @@ export default slice(import.meta, {
     loadReport: "EJ2 raises it in Toolbar.reportLoad and Toolbar.okButtonClick only for a report name the page's fetchReport listener writes into the list, and the probe's listener writes none",
     spinnerTemplate: "initialLoad hands it to ej2-popups' createSpinner, whose replaceContent writes it as markup and never calls it",
     toolbarTemplate: "Toolbar.createToolbar reads it only as a string, the selector of the element the toolbar is appended to, and never calls it",
+    cellClick: "PivotView.cellClicked raises it only while its cellClick property holds a handler (pivotview.js:4536), and a page listens by addEventListener once the pivot is built",
+    load: "PivotView.initialLoad raises it as the pivot is built (pivotview.js:1639), and a page listens once the pivot is built",
   },
 });

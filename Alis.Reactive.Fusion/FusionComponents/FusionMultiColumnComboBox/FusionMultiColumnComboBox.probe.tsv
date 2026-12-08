@@ -39,7 +39,7 @@ member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.actionBegin	quer
 type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.actionComplete
 plain	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.actionComplete
 member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.actionComplete	name	property	false	false	false	string
-member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.actionComplete	result	property	false	false	false	rows
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.actionComplete	result	property	false	false	false	array
 plain	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs
 member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	event	property	false	false	false	event:PointerEvent
@@ -55,9 +55,9 @@ member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	name	property	false	
 member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	previousItemData	property	false	false	false	object
 type	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.ChangeEventArgs.previousItemData
 plain	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.ChangeEventArgs.previousItemData
-member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.ChangeEventArgs.previousItemData	text	property	false	false	false	string
-member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.ChangeEventArgs.previousItemData	value	property	false	false	false	value
-member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	previousItemElement	property	false	false	false	element
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.ChangeEventArgs.previousItemData	text	property	false	true	false	string
+member	@syncfusion/ej2-multicolumn-combobox	MultiColumnComboBox.ChangeEventArgs.previousItemData	value	property	false	true	false	value
+member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	previousItemElement	property	false	true	false	element
 member	@syncfusion/ej2-multicolumn-combobox	ChangeEventArgs	value	property	false	false	false	value
 plain	@syncfusion/ej2-multicolumn-combobox	PopupEventArgs
 member	@syncfusion/ej2-multicolumn-combobox	PopupEventArgs	animation	property	false	false	false	object

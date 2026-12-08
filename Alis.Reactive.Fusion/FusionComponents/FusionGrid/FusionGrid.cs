@@ -1104,9 +1104,6 @@ public sealed class FusionGrid : FusionComponent
     /// <summary>Triggers when expand the caption row in lazy load grouping.</summary>
     public Event<LazyLoadArgs> LazyLoadGroupExpand => Event<LazyLoadArgs>();
 
-    /// <summary>This event allows customization of Grid properties before rendering.</summary>
-    public Event<LoadEventArgs> Load => Event<LoadEventArgs>();
-
     /// <summary>Configures the Loading Indicator of the Grid.</summary>
     public LoadingIndicatorModel LoadingIndicator => LiveObject<LoadingIndicatorModel>();
 
@@ -1827,9 +1824,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Defines the row element.</summary>
         public ElementObject Row => LiveObject<ElementObject>(optional: true);
 
-        /// <summary>Defines the row element.</summary>
-        public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true);
-
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
 
@@ -1922,9 +1916,6 @@ public sealed class FusionGrid : FusionComponent
         public Property<IReadOnlyList<string>> PrimaryKey => Property<IReadOnlyList<string>>(optional: true);
 
         /// <summary>Defines the row element.</summary>
-        public ElementObject Row => LiveObject<ElementObject>(optional: true);
-
-        /// <summary>Defines the row element.</summary>
         public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true);
 
         /// <summary>Gets rowData, which EJ2 passes here at run time (seen by the probe).</summary>
@@ -1935,9 +1926,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
-
-        /// <summary>Defines the row element.</summary>
-        public ReadOnly<ElementObject?> RowSource => ReadOnly<ElementObject?>(name: "row", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as BeforeBatchSaveArgs.</summary>
@@ -2174,9 +2162,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Defines the type of event.</summary>
         public Property<string> Type => Property<string>(optional: true);
-
-        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<string> Name => Property<string>();
 
         /// <summary>Defines the Grid element.</summary>
         public ReadOnly<ElementObject?> ElementSource => ReadOnly<ElementObject?>(name: "element", optional: true);
@@ -2805,9 +2790,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Defines the selected/deselected column.</summary>
         public ElementObject HeaderCell => LiveObject<ElementObject>(optional: true);
 
-        /// <summary>Defines the selected/deselected column.</summary>
-        public LiveObjects<ElementObject> HeaderCellElements => LiveObjects<ElementObject>(name: "headerCell", optional: true);
-
         /// <summary>Defines whether event is triggered by interaction or not.</summary>
         public Property<bool> IsInteracted => Property<bool>(optional: true);
 
@@ -2942,9 +2924,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Defines the selected/deselected column.</summary>
         public ElementObject HeaderCell => LiveObject<ElementObject>(optional: true);
 
-        /// <summary>Defines the selected/deselected column.</summary>
-        public LiveObjects<ElementObject> HeaderCellElements => LiveObjects<ElementObject>(name: "headerCell", optional: true);
-
         /// <summary>Defines whether event is triggered by interaction or not.</summary>
         public Property<bool> IsInteracted => Property<bool>(optional: true);
 
@@ -2985,9 +2964,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Defines the selected/deselected column.</summary>
         public ElementObject HeaderCell => LiveObject<ElementObject>(optional: true);
-
-        /// <summary>Defines the selected/deselected column.</summary>
-        public LiveObjects<ElementObject> HeaderCellElements => LiveObjects<ElementObject>(name: "headerCell", optional: true);
 
         /// <summary>Defines whether CTRL key is pressed.</summary>
         public Property<bool> IsCtrlPressed => Property<bool>(optional: true);
@@ -3258,7 +3234,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Key => Property<string>(optional: true);
 
         /// <summary>Defines the primary column field.</summary>
-        public Property<IReadOnlyList<string>> KeyList => Property<IReadOnlyList<string>>(name: "key", optional: true);
+        public WriteOnly<IReadOnlyList<string>> KeyList => WriteOnly<IReadOnlyList<string>>(name: "key", optional: true);
 
         /// <summary>Defines the query.</summary>
         public QueryObject Query => LiveObject<QueryObject>(optional: true);
@@ -4392,12 +4368,6 @@ public sealed class FusionGrid : FusionComponent
         public ReadOnly<HTMLTableRowElement?> CaptionRowElementSource => ReadOnly<HTMLTableRowElement?>(name: "captionRowElement", optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as Grid.load.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "Grid.load")]
-    public sealed class LoadEventArgs : JsObject
-    {
-    }
-
     /// <summary>Interface for a class LoadingIndicator.</summary>
     [Mirrors("@syncfusion/ej2-grids", "LoadingIndicatorModel")]
     public sealed class LoadingIndicatorModel : JsObject
@@ -5140,9 +5110,6 @@ public sealed class FusionGrid : FusionComponent
         /// <summary>Defines the selected/deselected row.</summary>
         public ElementObject Row => LiveObject<ElementObject>(optional: true);
 
-        /// <summary>Defines the selected/deselected row.</summary>
-        public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true);
-
         /// <summary>Defines the selected/deselected row index.</summary>
         public Property<int> RowIndex => Property<int>(optional: true);
 
@@ -5204,9 +5171,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Defines the selected/deselected row.</summary>
         public ElementObject Row => LiveObject<ElementObject>(optional: true);
-
-        /// <summary>Defines the selected/deselected row.</summary>
-        public LiveObjects<ElementObject> RowElements => LiveObjects<ElementObject>(name: "row", optional: true);
 
         /// <summary>Defines the selected/deselected row index.</summary>
         public Property<int> RowIndex => Property<int>(optional: true);
@@ -6015,7 +5979,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> ShowCloseIcon => Property<bool>();
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
-        public Property<string?> Target => Property<string?>();
+        public WriteOnly<string?> Target => WriteOnly<string?>();
 
         /// <summary>Specifies the target element in which to display the dialog.</summary>
         public HTMLElement TargetElement => LiveObject<HTMLElement>(name: "target", nullable: true);
