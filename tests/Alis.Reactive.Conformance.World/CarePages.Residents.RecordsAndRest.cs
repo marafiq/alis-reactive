@@ -22,9 +22,17 @@ public static partial class CarePages
     public const string WardBedsAskedAsSeven = WardBeds + "?beds=7";
     public const string WardBedsAskedPastTheLargestInt = WardBeds + "?beds=2147483648";
     public const string WardBedsAskedAsTheLargestInt = WardBeds + "?beds=2147483647";
+    public const string WardBedsAskedAsSevenWithAPoint = WardBeds + "?beds=7.0";
+    public const string WardBedsAskedAsZeroWithAPoint = WardBeds + "?beds=0.0";
+    public const string WardBedsAskedAsMinusSeven = WardBeds + "?beds=-7";
+    public const string WardBedsAskedAsMinusSevenUnderSwedish = WardBeds + "?beds=-7&culture=sv-SE";
+    public const string WardBedsAskedAsMinusSevenUnderAmericanEnglish = WardBeds + "?beds=-7&culture=en-US";
     public const string WardsOnFile = Residents + "wards";
     public const string WardOnFile = WardsOnFile + "/{Ward}";
     public const string TheEastWardAskedAsWest = WardsOnFile + "/East?ward=West";
+    public const string WardOfTheDeseretWing = Residents + "wings/\U00010400/{Ward}";
+    public const string TheEastWardOfTheDeseretWing = Residents + "wings/\U00010400/East";
+    public const string TheEastWardOfTheDeseretWingInItsSmallLetter = Residents + "wings/\U00010428/East";
     public const string ResidentsOfTheEastWing = Residents + "by-wing/east";
     public const string ResidentsOfTheWestWing = Residents + "by-wing/west";
 }

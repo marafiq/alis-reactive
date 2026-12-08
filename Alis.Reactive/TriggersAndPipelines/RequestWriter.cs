@@ -345,7 +345,7 @@ internal sealed class RequestWriter<TModel> : IDefaultRoutes
         var modified = new Dictionary<string, Expression>(StringComparer.Ordinal);
         foreach (var statement in _success.Do)
         {
-            var (key, target) = TargetWrittenBy(statement, boundOnceTheRequestStarts);
+            var (key, target) = TargetWrittenBy(_writer.Content, statement, boundOnceTheRequestStarts);
             if (key is not null && !modified.ContainsKey(key)) modified.Add(key, target!);
         }
 
@@ -353,9 +353,9 @@ internal sealed class RequestWriter<TModel> : IDefaultRoutes
         return [.. modified.Values];
     }
 
-    private static (string? Key, Expression? Target) TargetWrittenBy(Statement statement, HashSet<string> boundOnceTheRequestStarts)
+    private static (string? Key, Expression? Target) TargetWrittenBy(PlanContent content, Statement statement, HashSet<string> boundOnceTheRequestStarts)
     {
-        if (WrittenElement(statement) is { } id) return (id, ElementTarget(id));
+        if (WrittenElement(content, statement) is { } id) return (id, ElementTarget(id));
         if (WrittenObject(statement) is not { } held || HeldComponents.ElementPathOf(held) is not { } elementPath || End(held) is not RefExpression holder) return (null, null);
         var readWhenTheRequestStarts = !boundOnceTheRequestStarts.Contains(holder.Name);
         if (!readWhenTheRequestStarts) return (null, null);
@@ -366,8 +366,8 @@ internal sealed class RequestWriter<TModel> : IDefaultRoutes
     private static RecordExpression ElementTarget(string id)
         => new ContractRecord<ElementBusyTarget>().Set(target => target.Kind, "element").Set(target => target.Id, id).Written;
 
-    private static string? WrittenElement(Statement statement)
-        => SlotPlugin.ElementLoadedBy(statement) ?? (WrittenObject(statement) is ObjExpression written && !written.Id.StartsWith("$", StringComparison.Ordinal) ? written.Id : null);
+    private static string? WrittenElement(PlanContent content, Statement statement)
+        => SlotPlugin.ElementLoadedBy(statement) ?? (WrittenObject(statement) is ObjExpression written ? content.ElementIdOf(written.Id) : null);
 
     private static Expression? WrittenObject(Statement statement) => GuardedWrites.ObjectWrittenBy(statement) is { } guarded ? Root(guarded) : statement switch
     {

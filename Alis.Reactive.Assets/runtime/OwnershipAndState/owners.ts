@@ -35,6 +35,10 @@ export function slotOwner(container: Placed, announcesUnmount: AnnouncesUnmount)
   return owner;
 }
 
+export function ownsTheSlot(container: Placed, owner: Owner): boolean {
+  return liveSlots.get(container.id)?.owner === owner;
+}
+
 export function ownerAround(placed: Placed, named: ReadonlySet<string>, announcesUnmount: AnnouncesUnmount): Owner {
   const held = heldSlots();
   const innermost = elementsAround(placed).find((around) => named.has(around.id) || held.has(around.id));

@@ -150,7 +150,7 @@ const home = (objects: "fill" | "replace"): Registration => ({
 function plan(registrations: Registration[]): Plan {
   return {
     version: 7, planId: "Page",
-    culture: { name: "en-US", collation: "en-US", decimal: ".", group: ",", integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } },
+    culture: { name: "en-US", collation: "en-US", decimal: ".", group: ",", negative: "-", positive: "+", hyphen: true, integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } },
     timeZone: { kind: "clock" }, trace: { kind: "off" }, vendors: {}, handlers: [],
     objects: Object.fromEntries(registrations.map(registration => ["$form:" + registration.validator + ":default", {
       kind: "plugin", name: "alis.form", key: registration.validator + ":default",

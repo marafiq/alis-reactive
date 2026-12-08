@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model BedCardRefresh
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Bed card";
+    var plan = Html.ReactivePlan<BedCardRefresh>();
+}
+<h1>Bed card of @Model.Ward</h1>
+<button type="button" @Html.Raises(plan, BedCardRefreshes.OpenTheCard)>Open the bed card</button>
+<p>Log: <output id="card-log"></output></p>
+<div id="card"></div>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(BedCardRefreshes.OpenTheCard, pipeline => pipeline.Get(Model.CardAddress).Into("card")));
+}
+@Html.RenderPlan(plan)

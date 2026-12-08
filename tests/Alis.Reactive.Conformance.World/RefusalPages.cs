@@ -14,6 +14,8 @@ public static partial class RefusalPages
     public const string AccountFallingBackPastWholeNumbers = Area + "values-and-sources/account/falling-back-past-whole-numbers";
     public const string AccountClosedPastWholeNumbers = Area + "values-and-sources/account/closed-past-whole-numbers";
     public const string AccountWithinWholeNumbers = Area + "values-and-sources/account/within-whole-numbers";
+    public const string InvoiceCorrectedPastWholeNumbers = Area + "values-and-sources/invoice/corrected-past-whole-numbers";
+    public const string InvoiceCorrectedWithinWholeNumbers = Area + "values-and-sources/invoice/corrected-within-whole-numbers";
     public const string AccountLedgerClosedPastWholeNumbers = Area + "array-lambdas/account-ledger/closed-past-whole-numbers";
     public const string AccountLedgerClosedWithinWholeNumbers = Area + "array-lambdas/account-ledger/closed-within-whole-numbers";
 }

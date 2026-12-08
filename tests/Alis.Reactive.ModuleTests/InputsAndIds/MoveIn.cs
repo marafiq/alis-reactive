@@ -133,7 +133,7 @@ public sealed class IntakeBox : Component, IInputComponent
 internal static class MoveInPlans
 {
     internal const string Head =
-        """{"version":7,"planId":"Alis.Reactive.ModuleTests.InputsAndIds.MoveIn","culture":{"name":"en-US","collation":"en-US","decimal":".","group":",","integer":{"group":false,"exponent":false},"fraction":{"group":true,"exponent":true}},"timeZone":{"kind":"clock"},"trace":{"kind":"off"},"vendors":{"native":{"locate":{"kind":"fn","params":["element"],"body":{"kind":"ref","name":"element"}},"listen":{"kind":"method","subscribe":"addEventListener","unsubscribe":"removeEventListener"}}},"objects":{"$model":{"kind":"plugin","name":"alis.model","key":"","listen":{"kind":"method","subscribe":"addEventListener","unsubscribe":"removeEventListener"},"data":{"kind":"model","inputs":{""";
+        """{"version":7,"planId":"Alis.Reactive.ModuleTests.InputsAndIds.MoveIn","culture":{"name":"en-US","collation":"en-US","decimal":".","group":",","negative":"-","positive":"\u002B","hyphen":true,"integer":{"group":false,"exponent":false},"fraction":{"group":true,"exponent":true}},"timeZone":{"kind":"clock"},"trace":{"kind":"off"},"vendors":{"native":{"locate":{"kind":"fn","params":["element"],"body":{"kind":"ref","name":"element"}},"listen":{"kind":"method","subscribe":"addEventListener","unsubscribe":"removeEventListener"}}},"objects":{"$model":{"kind":"plugin","name":"alis.model","key":"","listen":{"kind":"method","subscribe":"addEventListener","unsubscribe":"removeEventListener"},"data":{"kind":"model","inputs":{""";
 
     internal const string Tail = "},\"handlers\":[]}";
 

@@ -8,15 +8,25 @@
     var plan = Html.ReactivePlan<HandbackDesk>();
 }
 <h1>Handback of @Model.Resident</h1>
+<button type="button" @Html.Raises(plan, HandbackDesks.BringTheCard)>Bring the card</button>
 <button type="button" @Html.Raises(plan, HandbackDesks.ReplaceTheNightNotes)>Replace the notes</button>
 <p>Desk: <span id="handback-status">Open</span></p>
 <p>Left on the desk: <span id="handback-left">-</span></p>
+@if (Model.Clears)
+{
+    <button type="button" @Html.Raises(plan, HandbackDesks.ClearTheDesk)>Clear the desk</button>
+    <p>Desk clearing: <output id="$slot:handback-card" aria-label="Desk clearing">Not cleared</output></p>
+}
 <section id="handback-card" aria-label="Card">
-    @await Html.PartialAsync("/Care/Record/HandbackCard.cshtml", new HandbackCard("Night card"))
+    @if (Model.CardAtBoot)
+    {
+        @await Html.PartialAsync("/Care/Record/HandbackCard.cshtml", new HandbackCard("Night card"))
+    }
 </section>
 <section id="handback-notes" aria-label="Notes">@Model.Notes</section>
 @{
     Html.On(plan, trigger => trigger
+        .CustomEvent(HandbackDesks.BringTheCard, pipeline => pipeline.Get(HandbackDeskEndpoints.Card).Into("handback-card"))
         .CustomEvent(HandbackDesks.CardHandedBack, pipeline =>
         {
             pipeline.Unload("handback-card");
@@ -28,5 +38,13 @@
             pipeline.Element("handback-notes").Text.Set("No notes tonight");
             pipeline.Element("handback-status").Text.Set("Notes replaced");
         }));
+    if (Model.Clears)
+    {
+        Html.On(plan, trigger => trigger.CustomEvent(HandbackDesks.ClearTheDesk, pipeline =>
+        {
+            pipeline.Unload("handback-card");
+            pipeline.Element("$slot:handback-card").Text.Set("Desk cleared");
+        }));
+    }
 }
 @Html.RenderPlan(plan)

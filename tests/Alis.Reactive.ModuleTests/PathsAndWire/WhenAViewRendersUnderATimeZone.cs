@@ -13,7 +13,7 @@ public sealed class WhenAViewRendersUnderATimeZone
 
     private const string AVisitPlanUnderEnglish =
         "{\"version\":7,\"planId\":\"Alis.Reactive.ModuleTests.PathsAndWire.Visit\"," +
-        "\"culture\":{\"name\":\"en-US\",\"collation\":\"en-US\",\"decimal\":\".\",\"group\":\",\"," +
+        "\"culture\":{\"name\":\"en-US\",\"collation\":\"en-US\",\"decimal\":\".\",\"group\":\",\",\"negative\":\"-\",\"positive\":\"\\u002B\",\"hyphen\":true," +
         "\"integer\":{\"group\":false,\"exponent\":false},\"fraction\":{\"group\":true,\"exponent\":true}},";
 
     private const string WithNothingWritten = ",\"trace\":{\"kind\":\"off\"},\"vendors\":{},\"objects\":{},\"handlers\":[]}";

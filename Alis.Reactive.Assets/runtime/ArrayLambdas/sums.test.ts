@@ -40,7 +40,7 @@ describe("when a double sum adds the map of its term, it is JavaScript's additio
   });
 });
 
-describe("when a decimal sum adds the map of its term, it adds exactly, as .NET adds decimals", () => {
+describe("when a decimal sum adds the map of its term, it adds as .NET adds decimals", () => {
   test("0.1 and 0.2 sum to 0.3, the terms added as whole numbers at the largest scale among them", () => {
     expect(summedDecimals(value([0.1, 0.2]))).toStrictEqual(value(0.3));
   });
@@ -51,6 +51,15 @@ describe("when a decimal sum adds the map of its term, it adds exactly, as .NET 
 
   test("an exact sum rounds nothing, so a dose of 0.125 stays 0.125", () => {
     expect(summedDecimals(value([0.125]))).toStrictEqual(value(0.125));
+  });
+
+  test("a running total past a decimal's digits drops places, rounding half to even, as .NET's decimal addition does at each term", () => {
+    expect(summedDecimals(value(["10000000000000000000000000000", "0.1", "-10000000000000000000000000000"]))).toStrictEqual(value(0));
+    expect(summedDecimals(value(["1000000000000000000000000000", "0.1", "-1000000000000000000000000000"]))).toStrictEqual(value(0.1));
+    expect(summedDecimals(value(["7922816251426433759354395033", "0.15", "-7922816251426433759354395033"]))).toStrictEqual(value(0.2));
+    expect(summedDecimals(value(["7922816251426433759354395033", "0.25", "-7922816251426433759354395033"]))).toStrictEqual(value(0.2));
+    expect(summedDecimals(value(["10000000000000000000000000000", "1.5", "-10000000000000000000000000000"]))).toStrictEqual(value(2));
+    expect(summedDecimals(value(["1.05", "-10000000000000000000000000000", "10000000000000000000000000000"]))).toStrictEqual(value(1));
   });
 
   test("a list with no item sums to 0, and a list that reads nothing sums to nothing", () => {

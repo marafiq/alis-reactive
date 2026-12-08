@@ -3,7 +3,7 @@ import {
   assertNever, type CheckedBody as CheckedForm, type Container, type ContainerCapture, type Expression, type FieldPrefix, type InputBinding, type InputCapture, type InputEntry, type InputSent,
   type ItemWhenNothing, type ModelPluginData, type PathStep, type PlanDocument, type SentInput, type SentInputs, type ValueRead, type WhenBlank,
 } from "../Schema/index";
-import { isBlank, Stop } from "../ValuesAndSources/index";
+import { converted, heldOrNull, isBlank, Stop, value } from "../ValuesAndSources/index";
 
 type ReadValue = (expression: Expression) => unknown;
 type Inside = (containerId: string) => ((inputId: string) => boolean) | null;
@@ -31,6 +31,7 @@ export interface CheckedBody {
 
 interface Contribution {
   readonly plan: PlanDocument;
+  readonly owner: Owner;
   readonly place: string;
   readonly data: ModelPluginData;
   readonly read: ReadValue;
@@ -68,26 +69,29 @@ export class PageInputs {
   readonly #inputs = new Map<string, Input>();
   readonly #containers = new Map<string, Map<Contribution, Container>>();
   readonly #refused = new Map<string, string | null>();
+  #held: { readonly id: string; readonly model: string; readonly capture: CapturedContainer } | null = null;
 
   constructor(inside: Inside, hiddenOf: HiddenOf) {
     this.#inside = inside;
     this.#hiddenOf = hiddenOf;
   }
 
-  join(plan: PlanDocument, owner: Owner, place: string, read: ReadValue): void {
-    const data = Object.values(plan.objects).flatMap(locator =>
-      locator.kind === "plugin" && locator.name === "alis.model" && locator.data.kind === "model" ? [locator.data] : []);
-    for (const model of data) {
+  admits(plan: PlanDocument, place: string, leaving: readonly Owner[]): void {
+    for (const model of modelsOf(plan)) {
       for (const id of Object.keys(model.inputs)) {
         const first = this.#inputs.get(id);
-        if (first !== undefined) {
+        if (first !== undefined && !leaving.includes(first.contribution.owner)) {
           throw new Stop("Input '" + id + "' is already held by plan '" + first.contribution.plan.planId + "' " + first.contribution.place +
             "; plan '" + plan.planId + "' " + place + " did not start.");
         }
       }
     }
-    for (const model of data) {
-      const contribution: Contribution = { plan, place, data: model, read };
+  }
+
+  join(plan: PlanDocument, owner: Owner, place: string, read: ReadValue): void {
+    this.admits(plan, place, []);
+    for (const model of modelsOf(plan)) {
+      const contribution: Contribution = { plan, owner, place, data: model, read };
       for (const [id, binding] of Object.entries(model.inputs)) this.#inputs.set(id, { binding, sent: read(binding.sent) as InputSent, contribution });
       for (const [id, container] of Object.entries(model.containers)) {
         let renderings = this.#containers.get(id);
@@ -106,6 +110,8 @@ export class PageInputs {
   }
 
   captured(containerId: string, modelKey: string): CapturedContainer {
+    const held = this.#held;
+    if (held !== null && held.id === containerId && held.model === modelKey) return held.capture;
     const inside = this.#inside(containerId);
     if (inside === null) throw new Stop("No element has the id '" + containerId + "'.");
     const prefix = this.#prefixOf(containerId, modelKey);
@@ -120,20 +126,23 @@ export class PageInputs {
       if (first !== undefined) throw new Stop("Inputs '" + first + "' and '" + id + "' both bind '" + input.binding.name + "' inside container '" + containerId + "'.");
       names.set(input.binding.name, id);
     }
-    const held = inputs.map(([id, input]) => ({ input, sent: sentInput(id, input, prefix) }));
-    const [first] = held;
+    const read = inputs.map(([id, input]) => ({ input, sent: sentInput(id, input, prefix) }));
+    const [first] = read;
     const body = first !== undefined && typeof first.sent.path[0] === "number" ? [] : {};
     const leftUnlessAlone: SentInput[] = [];
-    for (const { input, sent } of held) {
+    const written: SentInput[] = [];
+    for (const { input, sent } of read) {
       const bound = this.#bound(sent.entry.id, input);
       const whenBlank = bound.blank ? whenBlankOf(input.sent) : "send";
       if (whenBlank === "leaveUnlessAlone") leftUnlessAlone.push(sent);
       if (whenBlank !== "send") continue;
       refuseAnItemThatReadsNothing(input, bound.value);
       write(body, sent.path, bound.value);
+      written.push(sent);
     }
     for (const sent of leftUnlessAlone) refuseAnItemLeftWithNoField(body, sent, containerId);
-    return { kind: "captured", id: containerId, body, inputs: held.map(({ sent }) => sent) };
+    for (const sent of written) refuseAPositionPastAHole(body, sent, containerId);
+    return { kind: "captured", id: containerId, body, inputs: read.map(({ sent }) => sent) };
   }
 
   liveChecksOf(inputId: string): readonly LiveCheck[] {
@@ -143,8 +152,13 @@ export class PageInputs {
       if (!inside(inputId)) return [];
       return [...renderings].flatMap(([contribution, container]) => {
         if (container.live.length === 0) return [];
-        const { inputs } = this.captured(containerId, container.model);
-        return container.live.map(live => ({ plan: contribution.plan, registration: live.validator + ":" + live.ruleSet, body: contribution.read(live.body) as CheckedForm, inputs }));
+        const capture = this.captured(containerId, container.model);
+        this.#held = { id: containerId, model: container.model, capture };
+        try {
+          return container.live.map(live => ({ plan: contribution.plan, registration: live.validator + ":" + live.ruleSet, body: contribution.read(live.body) as CheckedForm, inputs: capture.inputs }));
+        } finally {
+          this.#held = null;
+        }
       });
     });
   }
@@ -157,8 +171,8 @@ export class PageInputs {
     const hidden = this.#hiddenOf(containerId);
     if (hidden === null) return { kind: "missing", id: containerId };
     const captured = this.captured(containerId, modelKey);
-    const framework = new Set(captured.inputs.map(input => input.entry.binding.name));
-    const body: ContainerBody = { members: captured.body, hidden: hidden.filter(input => !framework.has(input.name)) };
+    const framework = new Set(captured.inputs.map(input => input.entry.binding.name.toLowerCase()));
+    const body: ContainerBody = { members: captured.body, hidden: hidden.filter(input => !framework.has(input.name.toLowerCase())) };
     return { ...captured, body };
   }
 
@@ -261,6 +275,11 @@ export class PageInputs {
   }
 }
 
+function modelsOf(plan: PlanDocument): ModelPluginData[] {
+  return Object.values(plan.objects).flatMap(locator =>
+    locator.kind === "plugin" && locator.name === "alis.model" && locator.data.kind === "model" ? [locator.data] : []);
+}
+
 function sentInput(id: string, input: Input, prefix: FieldPrefix): SentInput {
   const rest = input.binding.name.slice(prefix.name.length);
   const name = rest.startsWith(".") ? rest.slice(1) : rest;
@@ -273,11 +292,11 @@ function opens(prefix: FieldPrefix, binding: InputBinding): boolean {
 }
 
 function boundOf(input: Input): Bound {
-  const { converted } = input.binding;
-  const typed = input.contribution.read(converted.expr);
-  if (typeof typed !== "string") return heldAs(input, input.contribution.read(converted), null);
-  const read = input.contribution.read({ ...converted, expr: { kind: "lit", value: typed } });
-  return heldAs(input, read, read === null && !isBlank(typed) ? typed : null);
+  const { converted: as } = input.binding;
+  const { culture, timeZone } = input.contribution.plan;
+  const typed = input.contribution.read(as.expr);
+  const read = heldOrNull(converted(value(typed), as.shape, culture, timeZone));
+  return heldAs(input, read, typeof typed === "string" && read === null && !isBlank(typed) ? typed : null);
 }
 
 function heldAs(input: Input, converted: unknown, refused: string | null): Bound {
@@ -300,6 +319,20 @@ function refuseAnItemLeftWithNoField(body: object, input: SentInput, containerId
   if (holds(body, itemOf(input.path))) return;
   throw new Stop("Input '" + input.entry.binding.name + "' is left out while it holds its blank, and no other input of container '" + containerId +
     "' writes a field of its item, so the endpoint's list would end before it on both hosts.");
+}
+
+function refuseAPositionPastAHole(body: object, input: SentInput, containerId: string): void {
+  let holder: unknown = body;
+  for (const step of input.path) {
+    if (typeof step === "number" && Array.isArray(holder)) {
+      for (let position = 0; position < step; position += 1) {
+        if (Object.hasOwn(holder, position)) continue;
+        throw new Stop("Input '" + input.entry.binding.name + "' writes position " + String(step) + " of a list inside container '" + containerId +
+          "', and no input inside it writes position " + String(position) + ", so the endpoint's list would end before it on both hosts.");
+      }
+    }
+    holder = typeof holder === "object" && holder !== null ? Reflect.get(holder, step) : undefined;
+  }
 }
 
 function itemOf(path: readonly PathStep[]): readonly PathStep[] {

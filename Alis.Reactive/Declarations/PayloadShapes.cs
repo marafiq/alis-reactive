@@ -1,9 +1,12 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using Alis.Reactive.PathsAndWire;
 using Alis.Reactive.Schema;
+using Alis.Reactive.TypeKnowledge;
 using Alis.Reactive.ValuesAndSources;
 
 namespace Alis.Reactive.Declarations;
@@ -24,6 +27,20 @@ internal static class PayloadShapes
         _ => null,
     };
 
+    internal static ObjectShape? Whole(JsonTypeInfo payload)
+    {
+        if (payload.Kind != JsonTypeInfoKind.Object) return null;
+        var fields = new Dictionary<string, FieldConversion>(StringComparer.Ordinal);
+        foreach (var property in payload.Properties)
+        {
+            if (property.Get is null || property.CustomConverter is not null) continue;
+            var member = payload.Options.GetTypeInfo(property.PropertyType);
+            if (HeldWhole(property, payload, member) is { } shape) fields[property.Name] = new FieldConversion(shape, ConversionShapes.NothingOf(member));
+        }
+
+        return fields.Count == 0 ? null : new ObjectShape(fields);
+    }
+
     internal static Shape? DateOf(JsonTypeInfo member) => member switch
     {
         JsonTypeInfo<DateTime> => DateShape.Instance,
@@ -38,6 +55,24 @@ internal static class PayloadShapes
         if (member.Kind != JsonTypeInfoKind.None) return null;
         if (start.ValueKind == JsonValueKind.Number) return Number(NumberOf.Integer, member);
         return HoldsAnEnumWrittenAsANumber(member) ? new NullableShape(Number(NumberOf.Integer, member)) : null;
+    }
+
+    private static Shape? HeldWhole(JsonPropertyInfo property, JsonTypeInfo holder, JsonTypeInfo member)
+    {
+        if (member.Kind != JsonTypeInfoKind.None || DateOf(member) is not null) return null;
+        var held = Nullable.GetUnderlyingType(member.Type) ?? member.Type;
+        if (held == typeof(bool)) return ReadAs(member);
+        if (EnumRows.IsEnum(held)) return EnumWrittenAsANumber(held, member);
+        var handling = property.NumberHandling ?? holder.NumberHandling ?? holder.Options.NumberHandling;
+        if (!ComparedTypes.IsNumber(held) || (handling & JsonNumberHandling.WriteAsString) != 0) return null;
+        return ReadAs(member) ?? Number(NumberOf.Integer, member);
+    }
+
+    private static Shape? EnumWrittenAsANumber(Type held, JsonTypeInfo member)
+    {
+        var number = JsonSerializer.SerializeToElement(Enum.ToObject(held, 0), member.Options.GetTypeInfo(held)).ValueKind == JsonValueKind.Number;
+        if (!number) return null;
+        return held == member.Type ? Number(NumberOf.Integer, member) : new NullableShape(Number(NumberOf.Integer, member));
     }
 
     private static bool HoldsAnEnumWrittenAsANumber(JsonTypeInfo member)

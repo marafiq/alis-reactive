@@ -66,6 +66,15 @@
         "group": {
           "type": "string"
         },
+        "negative": {
+          "type": "string"
+        },
+        "positive": {
+          "type": "string"
+        },
+        "hyphen": {
+          "type": "boolean"
+        },
         "integer": {
           "$ref": "#/$defs/NumberText"
         },
@@ -78,6 +87,9 @@
         "collation",
         "decimal",
         "group",
+        "negative",
+        "positive",
+        "hyphen",
         "integer",
         "fraction"
       ],

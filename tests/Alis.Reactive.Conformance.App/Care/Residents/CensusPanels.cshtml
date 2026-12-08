@@ -14,9 +14,11 @@
 <h1>Census of the @Model.Wing</h1>
 <button type="button" @Html.Raises(plan, ResidentsBusyEvents.LoadBoth)>Load both</button>
 <button type="button" @Html.Raises(plan, ResidentsBusyEvents.LoadThird)>Load third</button>
+<button type="button" @Html.Raises(plan, ResidentsBusyEvents.LoadTheTally)>Load the tally</button>
 @(plan.ConformanceComponent("census-north", new ConformanceStart { Text = "North census" }))
 @(plan.ConformanceComponent("census-south", new ConformanceStart { Text = "South census" }))
 <p>Third: <span id="third-status">-</span></p>
+<p>Tally: <output id="$tally" aria-label="Tally">-</output></p>
 @{
     Html.On(plan, trigger => trigger
         .CustomEvent(ResidentsBusyEvents.LoadBoth, pipeline => pipeline.Parallel(
@@ -26,6 +28,8 @@
                 .OnSuccess(Content.Json<PanelCensus>(), (census, pipeline) => pipeline.Component<ConformanceComponent>("census-south").Value.Set(census.Body.Read(counted => counted.Count)))))
         .CustomEvent(ResidentsBusyEvents.LoadThird, pipeline => pipeline.Get(CareEndpoints.CensusOfTheThirdCount)
             .OnSuccess(Content.Json<PanelCensus>(), (census, pipeline) => pipeline.When(census.Body.Read(counted => counted.Count).Eq("3"))
-                .Then(pipeline => pipeline.Element("third-status").Text.Set("Counted")))));
+                .Then(pipeline => pipeline.Element("third-status").Text.Set("Counted"))))
+        .CustomEvent(ResidentsBusyEvents.LoadTheTally, pipeline => pipeline.Get(CareEndpoints.CensusOfTheThirdCount)
+            .OnSuccess(Content.Json<PanelCensus>(), (census, pipeline) => pipeline.Element("$tally").Text.Set(census.Body.Read(counted => counted.Count)))));
 }
 @Html.RenderPlan(plan)

@@ -31,7 +31,7 @@ internal static class SeatPlans
     internal const string ScriptClose = "</script>";
 
     private const string Head =
-        """{"version":7,"planId":"Alis.Reactive.ModuleTests.Elements.Seating","culture":{"name":"en-US","collation":"en-US","decimal":".","group":",","integer":{"group":false,"exponent":false},"fraction":{"group":true,"exponent":true}},"timeZone":{"kind":"clock"},"trace":{"kind":"off"},"vendors":{"native":{"locate":{"kind":"fn","params":["element"],"body":{"kind":"ref","name":"element"}},"listen":{"kind":"method","subscribe":"addEventListener","unsubscribe":"removeEventListener"}}},"objects":{""";
+        """{"version":7,"planId":"Alis.Reactive.ModuleTests.Elements.Seating","culture":{"name":"en-US","collation":"en-US","decimal":".","group":",","negative":"-","positive":"\u002B","hyphen":true,"integer":{"group":false,"exponent":false},"fraction":{"group":true,"exponent":true}},"timeZone":{"kind":"clock"},"trace":{"kind":"off"},"vendors":{"native":{"locate":{"kind":"fn","params":["element"],"body":{"kind":"ref","name":"element"}},"listen":{"kind":"method","subscribe":"addEventListener","unsubscribe":"removeEventListener"}}},"objects":{""";
 
     private const string Document =
         "\"$document\":{\"kind\":\"plugin\",\"name\":\"alis.document\",\"key\":\"\",\"listen\":{\"kind\":\"method\",\"subscribe\":\"addEventListener\",\"unsubscribe\":\"removeEventListener\"},\"data\":{\"kind\":\"none\"}}";

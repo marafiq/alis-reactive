@@ -510,6 +510,31 @@
           "id": "M4.X13",
           "rung": "behavior",
           "defect": "A Sum over numbers the app's JSON writes as text adds the texts, so sumDouble stops on the hourly rate 0.1 and sumInt on the units 2147483000, and a decimal total that passes decimal.MaxValue at a term and comes back within it, decimal.MaxValue, 1 and -1, shows decimal.MaxValue where .NET's checked sum throws at the second term; an int or double term the app writes as text is converted into its number, and a decimal total is checked at each term as an int total is (D6.11, D7.7)."
+        },
+        {
+          "id": "M4.X47001",
+          "rung": "behavior",
+          "defect": "A choice in a list's lambda, ?: or ??, whose one term the browser computes and whose other is read as the app's JSON writes it holds a value in either form, so under options that write numbers as text (w.ShowsName ? w.Name.Length : w.Characters) == 3 compares the length 3 with the text 3 and counts no band that shows a name of three letters, (w.SetWidth ?? w.Name.Length) == 3 likewise for a band with no set width, and OrderBy(w => w.ShowsName ? w.Name.Length : w.Characters) is refused as a key the app writes as text; the choice takes both terms in the live form, a number written as text converted and an enum mapped by its rows, and is a value the browser computes, which an order compares as numbers (D6.14, D6.13, D7.7)."
+        },
+        {
+          "id": "M4.X47002",
+          "rung": "behavior",
+          "defect": "A comparison in a list's lambda of an enum the browser computes, a date's DayOfWeek, with an enum member the app's JSON writes by name compares the day's number with the name, so v.At.DayOfWeek == v.Booked counts no visit on its booked day where the app writes Monday as monday; the member is mapped into the live form by its enum's rows (D6.12, D7.7)."
+        },
+        {
+          "id": "M4.X47003",
+          "rung": "refusal",
+          "defect": "A char converted to a number in a list's lambda is read as the char's text, so Sum(d => (decimal)d.Route) over a dose by route I stops on \"I\" where .NET adds 73; it is refused where the view renders wherever the lambda takes it as a number, a Sum term, a Select's field, an order key, a choice's term, and a comparison with a member that is no char or with a value the view holds as a number other than int: \"'{char}' is a char read as its number, and the browser holds a char as its text, with no number; compare the char itself, such as d => d.Route == 'I', or move the work to the server.\" (D6.12)."
+        },
+        {
+          "id": "M4.X47004",
+          "rung": "behavior",
+          "defect": "A sort whose key reads nothing keeps a list of one item, since JavaScript's toSorted compares nothing in a list of one, so OrderBy(r => r.Carer!.Name, StringComparer.Ordinal) over one resident whose carer is null hands that resident on, where .NET's enumeration of the order throws; every item's key is read before the sort, and one that reads nothing stops the pipeline whatever the list's length (D6.13)."
+        },
+        {
+          "id": "M4.X47005",
+          "rung": "behavior",
+          "defect": "A decimal Sum adds its terms exactly past the digits a decimal holds, so refunds of 10000000000000000000000000000, 0.1 and -10000000000000000000000000000 sum to 0.1 where .NET's decimal addition drops the tenth at the second term and sums to 0; a running total past a decimal's 96 bits at its scale drops places, rounding half to even, as .NET adds decimals (D6.11)."
         }
       ],
       "promises": [
@@ -880,6 +905,46 @@
           "outcome": "Within an int the charges read 0.3, the hourly rates 0.30000000000000004, the refunds 0, the units 2147483600 and the status Summed.",
           "opposite": "Past a decimal the hourly rates read 0.30000000000000004, while the refunds keep - and the status keeps Waiting.",
           "defect": "The hourly rates stop on the text 0.1, so they keep - and the status keeps Waiting within an int, or the refunds past a decimal read decimal.MaxValue and the status reads Summed."
+        },
+        {
+          "for": "M4.X47001",
+          "page": "The wristbands on the residents screen, on the host whose app's JSON writes numbers as text: on open the page GETs four bands, Ada showing her name, with 5 characters and no set width, Bertram not showing his, with 3 characters and a set width of 3, Cy not showing his, with 1 character and no set width, and Dora showing hers, with 3 characters and a set width of 1; three-character-count shows the bands' Count(w => (w.ShowsName ? w.Name.Length : w.Characters) == 3), three-wide-count their Count(w => (w.SetWidth ?? w.Name.Length) == 3) and narrowest-band the Name of the first band of OrderBy(w => w.ShowsName ? w.Name.Length : w.Characters), then bands-status reads Counted.",
+          "gesture": "Open the wristbands.",
+          "outcome": "three-character-count reads 2, three-wide-count reads 2, narrowest-band reads Cy and bands-status reads Counted.",
+          "opposite": "Dora, whose name of four letters is shown, and Cy, whose name of two letters is no set width of 3, are counted by neither count; Bertram is counted by his characters and by his set width, and Ada by her name's length in both.",
+          "defect": "The length compared with the text 3, so three-character-count and three-wide-count read 1; or the choice ordered as a key the app writes as text, so the page is refused where the view renders."
+        },
+        {
+          "for": "M4.X47002",
+          "page": "The visit days on the residents screen, whose app's JSON writes enums by name: on open the page GETs three visits, at Monday 7 December 2026 booked for Monday, at Tuesday 8 December booked for Monday and at Sunday 6 December booked for Sunday; on-day-count shows the visits' Count(v => v.At.DayOfWeek == v.Booked) and moved-count their Count(v => v.At.DayOfWeek != v.Booked), then visit-days-status reads Counted.",
+          "gesture": "Open the visit days.",
+          "outcome": "on-day-count reads 2, moved-count reads 1 and visit-days-status reads Counted.",
+          "opposite": "The Tuesday visit booked for Monday is the one moved; the Monday visit and the Sunday visit are on their booked days.",
+          "defect": "The day's number compared with the booked day's name, so on-day-count reads 0 and moved-count reads 3."
+        },
+        {
+          "for": "M4.X47003",
+          "page": "The route codes on the refusals screen: on open the page GETs two doses, by route I with 2 units and by route O with 3, and shows their Sum(d => (decimal)d.Route) in the total.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with M4.X47003's message, naming d.Route.",
+          "opposite": "The units page, the same doses summed by Sum(d => (decimal)d.Units), renders, and the total reads 5.",
+          "defect": "The cast read through, so the page renders and its total keeps its dash, the sum stopped on \"I\"."
+        },
+        {
+          "for": "M4.X47004",
+          "page": "The carer handover on the residents screen: on open the page GETs the residents, shows in first-room the Room of the first of OrderBy(r => r.Carer!.Name, StringComparer.Ordinal), then sets handover-status to Ordered; the unassigned handover holds one resident, in room 12, whose carer is null.",
+          "gesture": "Open the unassigned handover.",
+          "outcome": "first-room keeps its dash and handover-status keeps Waiting.",
+          "opposite": "The assigned handover, one resident in room 12 whose carer is Ada, shows 12 in first-room and Ordered in handover-status.",
+          "defect": "The lone resident's key never read, so the unassigned handover shows 12 in first-room and Ordered in handover-status."
+        },
+        {
+          "for": "M4.X47005",
+          "page": "The bill on the residents screen, on the host whose app's JSON writes numbers as text: Sum GETs the month's figures and shows the Sum of the Charges' Amount, decimals 0.1 and 0.2, of the Rates' Hourly, doubles 0.1 and 0.2, of the Refunds' Amount and of the Units' Billed, ints 2147483000 and 600, then sets the status to Summed; the bill past a decimal's digits refunds 10000000000000000000000000000, 0.1 and -10000000000000000000000000000, the bill within them 1000000000000000000000000000, 0.1 and -1000000000000000000000000000.",
+          "gesture": "Click Sum on the bill past a decimal's digits, then on the bill within them.",
+          "outcome": "Past a decimal's digits the charges read 0.3, the hourly rates 0.30000000000000004, the refunds 0, the units 2147483600 and the status Summed.",
+          "opposite": "Within a decimal's digits the refunds read 0.1 and the status Summed.",
+          "defect": "The refunds added exactly past a decimal's digits, so they read 0.1 on the bill past a decimal's digits."
         }
       ],
       "verdicts": [

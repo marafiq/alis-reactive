@@ -1,0 +1,28 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model VisitDays
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Visit days";
+    var plan = Html.ReactivePlan<VisitDays>();
+}
+<h1>Visit days of the week of @Model.Week</h1>
+<dl>
+    <dt>Visits on their booked day</dt>
+    <dd id="on-day-count">-</dd>
+    <dt>Visits moved off their booked day</dt>
+    <dd id="moved-count">-</dd>
+</dl>
+<p id="visit-days-status">Waiting</p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Get(VisitDayEndpoints.Visits)
+        .OnSuccess<List<DayBookedVisit>>((visits, pipeline) =>
+        {
+            pipeline.Element("on-day-count").Text.Set(visits.Body.Count(v => v.At.DayOfWeek == v.Booked));
+            pipeline.Element("moved-count").Text.Set(visits.Body.Count(v => v.At.DayOfWeek != v.Booked));
+            pipeline.Element("visit-days-status").Text.Set("Counted");
+        })));
+}
+@Html.RenderPlan(plan)

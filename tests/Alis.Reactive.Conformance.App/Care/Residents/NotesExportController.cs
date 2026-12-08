@@ -19,6 +19,13 @@ public sealed class NotesExportController : Controller
         return File(Encoding.UTF8.GetBytes("Ada Hart slept well"), PlainText);
     }
 
+    [HttpGet(CareEndpoints.NotesUnderASpacedName)]
+    public IActionResult UnderASpacedName()
+    {
+        Response.Headers.ContentDisposition = "attachment; filename*=UTF-8''June notes.txt";
+        return File(Encoding.UTF8.GetBytes("Ada Hart slept well"), PlainText);
+    }
+
     [HttpGet(CareEndpoints.NotesInTheirForm)]
     public IActionResult InTheirForm()
     {
@@ -32,6 +39,8 @@ public sealed record NotesExport(string Month);
 public static class NotesExportButtons
 {
     public static readonly AppEvent ExportTheSlashedName = AppEvent.Declare();
+
+    public static readonly AppEvent ExportTheSpacedName = AppEvent.Declare();
 
     public static readonly AppEvent ExportTheNotes = AppEvent.Declare();
 }

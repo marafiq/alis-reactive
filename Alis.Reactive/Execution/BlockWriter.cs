@@ -12,6 +12,7 @@ internal sealed class BlockWriter
     private readonly Stack<List<Action>> _sentenceEnds = new();
     private readonly Stack<HandlerResults> _handlers = new();
     private readonly Stack<LambdaResults> _lambdas = new();
+    private readonly Stack<Action<LetStatement>> _guardedResults = new();
     private readonly Dictionary<string, int> _bindings = new(StringComparer.Ordinal);
     private int _results;
     private int _liveItems;
@@ -36,8 +37,28 @@ internal sealed class BlockWriter
         if (_lambdas.Count > 0 && awaits) throw AsyncInLambda();
         var name = ResultBinding.NameStem + (++_results).ToString(CultureInfo.InvariantCulture);
         if (_lambdas.Count > 0) return _lambdas.Peek().Add(name, call);
+        if (_guardedResults.Count > 0)
+        {
+            if (awaits) throw AsyncUnderAPartsCondition();
+            _guardedResults.Peek()(new LetStatement(name, false, LetBinds.Line, call));
+            return _handlers.Peek().Add(name);
+        }
+
         Write(new LetStatement(name, awaits, LetBinds.Line, call));
         return _handlers.Peek().Add(name);
+    }
+
+    internal void GuardedResults(Action<LetStatement> bind, Action body)
+    {
+        _guardedResults.Push(bind);
+        try
+        {
+            body();
+        }
+        finally
+        {
+            _guardedResults.Pop();
+        }
     }
 
     internal RefExpression RequestReply()
@@ -242,6 +263,9 @@ internal sealed class BlockWriter
 
     private static InvalidOperationException AsyncInAnswer()
         => new("A callback answers its vendor at once, so its answer cannot wait for an async method or a request.");
+
+    private static InvalidOperationException AsyncUnderAPartsCondition()
+        => new("An async method is called under a condition on a request's parts, which are read when the request is sent and await nothing there; call the method under a When around the request, and set the part from its result.");
 
     private static InvalidOperationException AsyncInLambda()
         => new("An async method is called inside a list's lambda, which reads every item in one turn and waits for nothing. Call the method in the pipeline and read its result in the lambda.");

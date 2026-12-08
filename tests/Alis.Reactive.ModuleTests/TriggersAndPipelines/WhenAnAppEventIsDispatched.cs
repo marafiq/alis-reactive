@@ -57,13 +57,14 @@ public sealed class WhenAnAppEventIsDispatched
     }
 
     [Test]
-    public void a_handler_passes_on_the_payload_it_heard_as_it_holds_it()
+    public void a_handler_passes_on_the_payload_it_heard_with_each_number_held_as_its_type()
     {
         var html = Views.Of(new CareCall("North"));
         var plan = html.ReactivePlan<CareCall>();
         html.On(plan, trigger => trigger.CustomEvent(CareEvents.Flagged, (flagged, pipeline) => pipeline.Dispatch(CareEvents.Acknowledged, flagged)));
         var json = JsonOf(html.RenderPlan(plan));
-        var expected = Plan(Document, Handler("flagged", """[0,"detail"]""", "overlap", Dispatches("acknowledged", Payload)));
+        var expected = Plan(Document, Handler("flagged", """[0,"detail"]""", "overlap", Dispatches("acknowledged",
+            """{"kind":"as","expr":""" + Payload + ""","shape":{"kind":"nullable","inner":{"kind":"object","fields":{"room":{"shape":{"kind":"number","of":"integer","text":"invariant","overflow":"nothing","least":"-2147483648","most":"2147483647"},"nothing":"omit"}}}}}""")));
         Assert.That(json, Is.EqualTo(expected));
         Assert.That(PlanSchema.ProblemsOf(expected), Is.Empty);
     }

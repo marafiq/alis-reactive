@@ -7,7 +7,7 @@ const closed = 2;
 
 type Listener = (...args: unknown[]) => void;
 
-type Wire = (event: MessageEvent<unknown>) => void;
+type Wire = (event: Event) => void;
 
 export interface MessageSource {
   readonly readyState: number;
@@ -145,7 +145,7 @@ export class LiveStream {
   #hears(connection: Live, name: string): void {
     if (connection.heard.has(name)) return;
     const wire: Wire = (event) => {
-      if (this.#connection !== connection) return;
+      if (this.#connection !== connection || !("data" in event)) return;
       this.#received(name, event.data);
     };
     connection.heard.set(name, wire);

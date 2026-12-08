@@ -24,7 +24,9 @@ public sealed class HandlerPolicy
     /// <summary>Gets the policy that ends the run in flight and starts the new one, so a late answer never overwrites a newer one.</summary>
     /// <remarks>
     /// The ended run's request runs no route, and each of its <c>Finally</c> blocks whose <c>WhileLoading</c> completed
-    /// runs once. A run ended inside a <c>Finally</c> finishes that <c>Finally</c> and runs nothing after it.
+    /// runs once. A run ended inside a <c>Finally</c> finishes that <c>Finally</c> and runs nothing after it. The new run
+    /// begins after the ended run's <c>Finally</c>: a raise that <c>Finally</c> makes replaces the one that ended it, and a
+    /// <c>Finally</c> that unloads the handler's owner leaves no run to begin.
     /// </remarks>
     public static HandlerPolicy Replace { get; } = new(Policy.Replace);
 

@@ -428,6 +428,11 @@
           "id": "M3.X10",
           "rung": "refusal",
           "defect": "An ordering of two decimals the app's JSON writes as text, two sources by Gt or two members of a list's item by >, converts each into a double, so 1.0000000000000001 is not above 1.0000000000000000; an ordering of a decimal written as text is refused where the view renders (D6.12, D8.10), a condition's with \"A condition orders a value the app's JSON writes as text, which does not order as the value does in .NET; compare it with Eq or NotEq, or order on the server.\" and a list's lambda's with X6.12's message for a decimal."
+        },
+        {
+          "id": "M3.X44003",
+          "rung": "refusal",
+          "defect": "In and NotIn over a float or double the JSON writes as text write the values as text and test them with includes (Alis.Reactive/Conditions/MembershipTests.cs:28-29, :85-90 at 3a6c8f52e), so a ratio the app writes as \"-0\" is not In(0d), where .NET's -0.0 equals 0.0, while Eq over the same source is refused (X8.22). The rewrite refuses In and NotIn over such a source where the view renders with X8.22's message, since a value is one of the values when Eq holds (M3.D1). The message: \"A condition compares a float or double the JSON writes as text, whose text does not equal as the number does, as -0 and 0 or NaN and NaN; compare it on the server.\""
         }
       ],
       "promises": [
@@ -641,6 +646,14 @@
           "outcome": "Each page is refused where the view renders: the check with M3.X10's message for a condition, telling to compare with Eq or NotEq, and the lines' page with X6.12's message for a decimal, telling to compare with == or !=.",
           "opposite": "On the same host the given as charted check, which compares its decimals by Eq, renders, and Check the round writes as charted into morning.",
           "defect": "The decimals are ordered as doubles, both 1, so the check renders and reads within the chart and the lines' page counts 0, where .NET orders 1.0000000000000001 above 1.0000000000000000."
+        },
+        {
+          "for": "M3.X44003",
+          "page": "A fluid ratio page whose Check the ratio button gets the residents' fluid ratios, a response body of the page's own endpoint whose Ratio, a double, the app's number handling writes as text; its success route's When tests the found resident's Ratio In 0 and 1.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with X8.22's message, ending compare it on the server.",
+          "opposite": "Under options that write numbers as JSON numbers, the same page renders, and Check the ratio runs the branch for a ratio of -0.",
+          "defect": "The page renders and the browser looks for the text -0 among the texts 0 and 1, so the branch does not run where .NET finds -0.0 among 0.0 and 1.0."
         }
       ],
       "verdicts": [

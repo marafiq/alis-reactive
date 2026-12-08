@@ -13,6 +13,8 @@ public static class ResidentsScripts
 
     public const string RosterRounds = Root + "roster-rounds.js";
 
+    public const string VisitCalendar = Root + "visit-calendar.js";
+
     public const string EveryClickPrevented = Root + "every-click-prevented.js";
 
     public const string BusyLightThatJams = Root + "busy-light-that-jams.js";

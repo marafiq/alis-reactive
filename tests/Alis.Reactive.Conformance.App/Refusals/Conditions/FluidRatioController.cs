@@ -9,6 +9,9 @@ public sealed class FluidRatioController : Controller
     [HttpGet(RefusalPages.FluidRatioAtZero)]
     public IActionResult AtZero() => View("/Refusals/Conditions/FluidRatioAtZero.cshtml", new FluidRatioCheck("Ada Brooks"));
 
+    [HttpGet(RefusalPages.FluidRatioAmongTheBalanced)]
+    public IActionResult AmongTheBalanced() => View("/Refusals/Conditions/FluidRatioAmongTheBalanced.cshtml", new FluidRatioCheck("Ada Brooks"));
+
     [HttpGet(ConditionEndpoints.FluidRatios)]
     public IActionResult Ratios() => Json(new List<FluidRatio>
     {

@@ -49,6 +49,12 @@ internal static class CollectorArea
         app.MapGet(WorldEndpoints.PharmacyStock, (HttpRequest request, CurrentWorld world, Collector collector) => Results.Text(TraceEcho.Traceparent(request, world.Key, collector)))
             .RequireCors(SecondOrigin.Policy)
             .AddEndpointFilter(AtTheRespondGate);
+        app.MapGet(WorldEndpoints.FormularyStock, () => Results.Text("Formulary stock"))
+            .RequireCors(SecondOrigin.OriginAlonePolicy);
+        app.MapGet(CareEndpoints.PharmacyStockMoved, (HttpRequest request, SecondOrigin origin, CurrentWorld world)
+            => Results.Redirect(origin.AddressBeside(request) + WorldEndpoints.PharmacyStock + "?" + WorldKey.AtTheSecondOrigin + "=" + world.Key));
+        app.MapGet(CareEndpoints.FormularyStockMoved, (HttpRequest request, SecondOrigin origin, CurrentWorld world)
+            => Results.Redirect(origin.AddressBeside(request) + WorldEndpoints.FormularyStock + "?" + WorldKey.AtTheSecondOrigin + "=" + world.Key));
     }
 
     private static async IAsyncEnumerable<string> LinesAsTheyChange(string world, string search, Collector collector, CollectorChanges changes, [EnumeratorCancellation] CancellationToken stop)

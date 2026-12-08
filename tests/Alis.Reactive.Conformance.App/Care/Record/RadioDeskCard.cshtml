@@ -7,6 +7,10 @@
     plan.Plugin<CardRadio>().Reactive(radio => radio.Call, pipeline => pipeline.Element("card-heard").Text.Set("The desk card heard the call"));
 }
 <h2>@Model.Name</h2>
+@if (Model.Recalled)
+{
+    <p data-recall-notice>Recalled to the office</p>
+}
 <button type="button" @Html.Raises(plan, RadioDeskButtons.CountAtTheDesk)>Count</button>
 <p>Tally: <span id="desk-tally">0</span></p>
 @{

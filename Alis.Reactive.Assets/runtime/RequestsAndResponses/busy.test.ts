@@ -8,7 +8,7 @@ const untraced: Parameters<typeof attempt>[4] = {
 type Send = Parameters<typeof prepare>[0];
 type ElementFor = NonNullable<Parameters<typeof captureBusy>[1]>;
 type Target = NonNullable<ReturnType<ElementFor>>;
-const culture = { name: "en-US", collation: "en-US", decimal: ".", group: ",", integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } };
+const culture = { name: "en-US", collation: "en-US", decimal: ".", group: ",", negative: "-", positive: "+", hyphen: true, integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } };
 const send = (busy: Send["busy"], contracts: Send["contracts"] = ["busy"]): Send => ({
   method: "GET", url: { parts: [{ kind: "text", text: "/Residents" }], query: "" },
   query: { fields: [], inputs: { container: { kind: "none" }, individual: [] } }, body: { kind: "none" }, headers: [],

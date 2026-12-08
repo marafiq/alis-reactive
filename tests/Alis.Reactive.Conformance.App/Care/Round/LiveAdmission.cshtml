@@ -10,17 +10,25 @@
     var plan = Html.ReactivePlan<LiveAdmission>();
 }
 <h1>Admission to the North ward</h1>
-@(Html.InputField(plan, m => m.Ward, options => options.Label("Ward")).NativeTextBox())
+<section id="refused-slot" aria-label="Second admission"></section>
+@using (var admission = Html.BeginRequestContainer(plan, "admission-form"))
+{
+    @(Html.InputField(plan, m => m.Ward, options => options.Label("Ward")).NativeTextBox())
+    Html.On(plan, trigger => trigger.CustomEvent(LiveRoundButtons.ReadTheWard, pipeline => pipeline.Element("ward-read").Text.Set(admission.Container.Read(m => m.Ward))));
+}
 <p>Board lines: <span id="board-lines"></span></p>
+<p>Second form: <span id="second-form-status">Not opened</span></p>
+<p>Ward on the form: <span id="ward-read">-</span></p>
 <button type="button" @Html.Raises(plan, LiveRoundButtons.OpenTheRefusedCard)>Open the refused card</button>
+<button type="button" @Html.Raises(plan, LiveRoundButtons.ReadTheWard)>Read the ward</button>
 <button type="button" @Html.Raises(plan, LiveRoundButtons.OpenTheBedCard)>Open the bed card</button>
 <button type="button" @Html.Raises(plan, LiveRoundButtons.CloseTheBedCard)>Close the bed card</button>
-<section id="refused-slot" aria-label="Second admission"></section>
 <div id="bed-slot"></div>
 @{
     Html.On(plan, trigger => trigger
         .ServerPush(Switchboard.Live, lines => lines.Lines, (lines, pipeline) => pipeline.Element("board-lines").Text.Set(lines.Read(l => l.Open)))
-        .CustomEvent(LiveRoundButtons.OpenTheRefusedCard, pipeline => pipeline.Get(CareEndpoints.RefusedWardCard).Into("refused-slot"))
+        .CustomEvent(LiveRoundButtons.OpenTheRefusedCard, pipeline => pipeline.Get(CareEndpoints.RefusedWardCard).Into("refused-slot")
+            .Finally(pipeline => pipeline.Element("second-form-status").Text.Set("Answered")))
         .CustomEvent(LiveRoundButtons.OpenTheBedCard, pipeline => pipeline.Get(CareEndpoints.BoardCard).Into("bed-slot"))
         .CustomEvent(LiveRoundButtons.CloseTheBedCard, pipeline => pipeline.Unload("bed-slot")));
 }

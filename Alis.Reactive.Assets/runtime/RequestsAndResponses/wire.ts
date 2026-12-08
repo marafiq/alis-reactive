@@ -4,13 +4,15 @@ import { flagRows, Stop } from "../ValuesAndSources/index";
 
 export interface TextPlace {
   readonly decimal: string;
+  readonly negative: string;
+  readonly positive: string;
   readonly dateWithTime: boolean;
 }
 
-export const invariantPlace: TextPlace = { decimal: ".", dateWithTime: false };
+export const invariantPlace: TextPlace = { decimal: ".", negative: "-", positive: "+", dateWithTime: false };
 
 export function formDataPlace(culture: Culture): TextPlace {
-  return { decimal: culture.decimal, dateWithTime: true };
+  return { decimal: culture.decimal, negative: culture.negative, positive: culture.positive, dateWithTime: true };
 }
 
 export function held(read: ValueRead): unknown {
@@ -74,7 +76,7 @@ export function scalarText(value: unknown, form: ScalarWireForm, name: string, z
       return value;
     case "number":
       if (typeof value !== "number" || !Number.isFinite(value)) throw invalid(name, "a finite number");
-      return String(value).split(".").join(place.decimal);
+      return numberText(value, place);
     case "boolean":
       if (typeof value !== "boolean") throw invalid(name, "a boolean");
       return value ? "true" : "false";
@@ -158,6 +160,23 @@ function dateValue(value: unknown, name: string): Date {
     throw invalid(name, "a date in years 1 to 9999");
   }
   return value;
+}
+
+function numberText(value: number, place: TextPlace): string {
+  return Array.from(String(value), character => numberCharacter(character, place)).join("");
+}
+
+function numberCharacter(character: string, place: TextPlace): string {
+  switch (character) {
+    case ".":
+      return place.decimal;
+    case "-":
+      return place.negative;
+    case "+":
+      return place.positive;
+    default:
+      return character;
+  }
 }
 
 function digits(value: number, places = 2): string {

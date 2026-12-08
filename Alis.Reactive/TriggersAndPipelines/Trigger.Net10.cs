@@ -13,7 +13,8 @@ public sealed partial class Trigger<TModel>
     /// <summary>Runs a pipeline each time a stream's endpoint sends one of its declared events, with the event's message.</summary>
     /// <remarks>
     /// Messages run in the order they arrive. A message whose data is not JSON runs nothing and logs one error, and the
-    /// next message runs. A message's member the data lacks reads nothing.
+    /// next message runs. A member the message's data lacks reads the value the app's JSON gives it in a new message of
+    /// its class.
     /// </remarks>
     /// <typeparam name="TStream">The stream's declaration.</typeparam>
     /// <typeparam name="TMessage">The class of the event's message.</typeparam>
@@ -30,7 +31,8 @@ public sealed partial class Trigger<TModel>
     /// <summary>Runs a pipeline each time a stream's endpoint sends one of its declared events, under a policy for a message that comes while its last run is in flight.</summary>
     /// <remarks>
     /// Messages run in the order they arrive. A message whose data is not JSON runs nothing and logs one error, and the
-    /// next message runs. A message's member the data lacks reads nothing.
+    /// next message runs. A member the message's data lacks reads the value the app's JSON gives it in a new message of
+    /// its class.
     /// </remarks>
     /// <typeparam name="TStream">The stream's declaration.</typeparam>
     /// <typeparam name="TMessage">The class of the event's message.</typeparam>
@@ -86,7 +88,8 @@ public sealed partial class Trigger<TModel>
     /// <summary>Runs a pipeline each time a hub sends one of its declared pushes, with the push's message.</summary>
     /// <remarks>
     /// Pushes run in the order they arrive. A push that holds more than one argument, or one that is not an object,
-    /// runs nothing and logs one error, and the next push runs. A message's member the data lacks reads nothing.
+    /// runs nothing and logs one error, and the next push runs. A member the message's data lacks reads the value the
+    /// app's JSON gives it in a new message of its class.
     /// </remarks>
     /// <typeparam name="THub">The hub's declaration.</typeparam>
     /// <typeparam name="TMessage">The class of the push's message.</typeparam>
@@ -103,7 +106,8 @@ public sealed partial class Trigger<TModel>
     /// <summary>Runs a pipeline each time a hub sends one of its declared pushes, under a policy for a push that comes while its last run is in flight.</summary>
     /// <remarks>
     /// Pushes run in the order they arrive. A push that holds more than one argument, or one that is not an object,
-    /// runs nothing and logs one error, and the next push runs. A message's member the data lacks reads nothing.
+    /// runs nothing and logs one error, and the next push runs. A member the message's data lacks reads the value the
+    /// app's JSON gives it in a new message of its class.
     /// </remarks>
     /// <typeparam name="THub">The hub's declaration.</typeparam>
     /// <typeparam name="TMessage">The class of the push's message.</typeparam>

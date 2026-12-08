@@ -18,9 +18,9 @@ public sealed class WhenAListADeclaredMemberHoldsIsOrdered
 
     private const string PlanOpen = "{\"version\":7,\"planId\":\"Alis.Reactive.ModuleTests.ArrayLambdas.MedicationRound\",";
 
-    private const string EnUs = "\"culture\":{\"name\":\"en-US\",\"collation\":\"en-US\",\"decimal\":\".\",\"group\":\",\",";
+    private const string EnUs = "\"culture\":{\"name\":\"en-US\",\"collation\":\"en-US\",\"decimal\":\".\",\"group\":\",\",\"negative\":\"-\",\"positive\":\"\\u002B\",\"hyphen\":true,";
 
-    private const string DeDe = "\"culture\":{\"name\":\"de-DE\",\"collation\":\"de-DE\",\"decimal\":\",\",\"group\":\".\",";
+    private const string DeDe = "\"culture\":{\"name\":\"de-DE\",\"collation\":\"de-DE\",\"decimal\":\",\",\"group\":\".\",\"negative\":\"-\",\"positive\":\"\\u002B\",\"hyphen\":true,";
 
     private const string OnLoad =
         "\"integer\":{\"group\":false,\"exponent\":false},\"fraction\":{\"group\":true,\"exponent\":true}}," +
@@ -34,8 +34,13 @@ public sealed class WhenAListADeclaredMemberHoldsIsOrdered
         "\"handlers\":[{\"on\":\"$document\",\"path\":[],\"event\":\"ready\",\"payload\":[],\"members\":\"required\",\"policy\":\"overlap\",\"do\":[" +
         "{\"kind\":\"set\",\"path\":[\"shown\"],\"members\":\"required\",\"content\":false,\"target\":{\"kind\":\"obj\",\"id\":\"cart\"},\"value\":" +
         "{\"kind\":\"call\",\"path\":[\"toSorted\"],\"members\":\"requiredIfHeld\"," +
+        "\"target\":{\"kind\":\"call\",\"path\":[\"filter\"],\"members\":\"requiredIfHeld\"," +
         "\"target\":{\"kind\":\"get\",\"path\":[\"doses\"],\"members\":\"required\",\"target\":{\"kind\":\"obj\",\"id\":\"cart\"}}," +
-        "\"args\":[{\"kind\":\"fn\",\"params\":[\"left1\",\"right1\"],\"body\":{\"kind\":\"op\",\"op\":";
+        "\"args\":[{\"kind\":\"fn\",\"params\":[\"item1\"],\"body\":{\"kind\":\"op\",\"op\":\"eq\",\"args\":[{\"kind\":\"op\",\"op\":";
+
+    private const string EveryKeyRead = "]},{\"kind\":\"lit\",\"value\":0}]}}]},\"args\":[{\"kind\":\"fn\",\"params\":[\"left1\",\"right1\"],\"body\":{\"kind\":\"op\",\"op\":";
+
+    private const string Item = "{\"kind\":\"ref\",\"name\":\"item1\"}";
 
     private const string Ends = "]}}]}}]}]}";
 
@@ -57,29 +62,29 @@ public sealed class WhenAListADeclaredMemberHoldsIsOrdered
 
     private const string DueKey = "{\"kind\":\"op\",\"op\":\"dateKey\",\"args\":[{\"kind\":\"data\",\"path\":[{\"name\":\"due\",\"requires\":[],\"absent\":{\"kind\":\"start\",\"value\":\"0001-01-01T00:00:00\"}}],\"target\":";
 
-    private const string ByUnits = PlanOpen + EnUs + OnLoad + "\"compareNumbers\",\"args\":[" + Units + Left + "}," + Units + Right + "}" + Ends;
+    private const string ByUnits = PlanOpen + EnUs + OnLoad + "\"compareNumbers\",\"args\":[" + Units + Item + "}," + Units + Item + "}" + EveryKeyRead + "\"compareNumbers\",\"args\":[" + Units + Left + "}," + Units + Right + "}" + Ends;
 
-    private const string ByUnitsGreatestFirst = PlanOpen + EnUs + OnLoad + "\"compareNumbers\",\"args\":[" + Units + Right + "}," + Units + Left + "}" + Ends;
+    private const string ByUnitsGreatestFirst = PlanOpen + EnUs + OnLoad + "\"compareNumbers\",\"args\":[" + Units + Item + "}," + Units + Item + "}" + EveryKeyRead + "\"compareNumbers\",\"args\":[" + Units + Right + "}," + Units + Left + "}" + Ends;
 
-    private const string ByPriority = PlanOpen + EnUs + OnLoad + "\"compareNumbers\",\"args\":[" + Priority + Left + "}," + Priority + Right + "}" + Ends;
+    private const string ByPriority = PlanOpen + EnUs + OnLoad + "\"compareNumbers\",\"args\":[" + Priority + Item + "}," + Priority + Item + "}" + EveryKeyRead + "\"compareNumbers\",\"args\":[" + Priority + Left + "}," + Priority + Right + "}" + Ends;
 
-    private const string ByPriorityGreatestFirst = PlanOpen + EnUs + OnLoad + "\"compareNumbers\",\"args\":[" + Priority + Right + "}," + Priority + Left + "}" + Ends;
+    private const string ByPriorityGreatestFirst = PlanOpen + EnUs + OnLoad + "\"compareNumbers\",\"args\":[" + Priority + Item + "}," + Priority + Item + "}" + EveryKeyRead + "\"compareNumbers\",\"args\":[" + Priority + Right + "}," + Priority + Left + "}" + Ends;
 
-    private const string ByLateness = PlanOpen + EnUs + OnLoad + "\"compareBooleans\",\"args\":[" + Late + Left + "}," + Late + Right + "}" + Ends;
+    private const string ByLateness = PlanOpen + EnUs + OnLoad + "\"compareBooleans\",\"args\":[" + Late + Item + "}," + Late + Item + "}" + EveryKeyRead + "\"compareBooleans\",\"args\":[" + Late + Left + "}," + Late + Right + "}" + Ends;
 
-    private const string ByInitial = PlanOpen + EnUs + OnLoad + "\"compareOrdinal\",\"args\":[" + Initial + Left + "}," + Initial + Right + "}" + Ends;
+    private const string ByInitial = PlanOpen + EnUs + OnLoad + "\"compareOrdinal\",\"args\":[" + Initial + Item + "}," + Initial + Item + "}" + EveryKeyRead + "\"compareOrdinal\",\"args\":[" + Initial + Left + "}," + Initial + Right + "}" + Ends;
 
-    private const string ByStatus = PlanOpen + EnUs + OnLoad + "\"compareNumbers\",\"args\":[" + Status + Left + "}," + Status + Right + "}" + Ends;
+    private const string ByStatus = PlanOpen + EnUs + OnLoad + "\"compareNumbers\",\"args\":[" + Status + Item + "}," + Status + Item + "}" + EveryKeyRead + "\"compareNumbers\",\"args\":[" + Status + Left + "}," + Status + Right + "}" + Ends;
 
-    private const string ByDue = PlanOpen + EnUs + OnLoad + "\"compareOrdinal\",\"args\":[" + DueKey + Left + "}]}," + DueKey + Right + "}]}" + Ends;
+    private const string ByDue = PlanOpen + EnUs + OnLoad + "\"compareOrdinal\",\"args\":[" + DueKey + Item + "}]}," + DueKey + Item + "}]}" + EveryKeyRead + "\"compareOrdinal\",\"args\":[" + DueKey + Left + "}]}," + DueKey + Right + "}]}" + Ends;
 
-    private const string ByDrugUnderTheCulture = PlanOpen + EnUs + OnLoad + "\"compareCulture\",\"args\":[" + Drug + Left + "}," + Drug + Right + "}" + Ends;
+    private const string ByDrugUnderTheCulture = PlanOpen + EnUs + OnLoad + "\"compareCulture\",\"args\":[" + Drug + Item + "}," + Drug + Item + "}" + EveryKeyRead + "\"compareCulture\",\"args\":[" + Drug + Left + "}," + Drug + Right + "}" + Ends;
 
-    private const string ByDrugUnderGerman = PlanOpen + DeDe + OnLoad + "\"compareCulture\",\"args\":[" + Drug + Left + "}," + Drug + Right + "}" + Ends;
+    private const string ByDrugUnderGerman = PlanOpen + DeDe + OnLoad + "\"compareCulture\",\"args\":[" + Drug + Item + "}," + Drug + Item + "}" + EveryKeyRead + "\"compareCulture\",\"args\":[" + Drug + Left + "}," + Drug + Right + "}" + Ends;
 
-    private const string ByDrugCodeUnits = PlanOpen + EnUs + OnLoad + "\"compareOrdinal\",\"args\":[" + Drug + Left + "}," + Drug + Right + "}" + Ends;
+    private const string ByDrugCodeUnits = PlanOpen + EnUs + OnLoad + "\"compareOrdinal\",\"args\":[" + Drug + Item + "}," + Drug + Item + "}" + EveryKeyRead + "\"compareOrdinal\",\"args\":[" + Drug + Left + "}," + Drug + Right + "}" + Ends;
 
-    private const string ByDrugCodeUnitsLastFirst = PlanOpen + EnUs + OnLoad + "\"compareOrdinal\",\"args\":[" + Drug + Right + "}," + Drug + Left + "}" + Ends;
+    private const string ByDrugCodeUnitsLastFirst = PlanOpen + EnUs + OnLoad + "\"compareOrdinal\",\"args\":[" + Drug + Item + "}," + Drug + Item + "}" + EveryKeyRead + "\"compareOrdinal\",\"args\":[" + Drug + Right + "}," + Drug + Left + "}" + Ends;
 
     [Test]
     public void a_number_key_orders_as_numbers_each_item_read_by_its_own_parameter()

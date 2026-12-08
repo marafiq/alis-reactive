@@ -40,6 +40,9 @@ function aPlan(planId: string, slots: readonly string[]): Plan {
       collation: "en-US",
       decimal: ".",
       group: ",",
+      negative: "-",
+      positive: "+",
+      hyphen: true,
       integer: { group: false, exponent: false },
       fraction: { group: true, exponent: true },
     },
@@ -59,6 +62,8 @@ class Hall implements Page {
   readonly chart: string[] = [];
   readonly body = new Box("", null);
   readonly stuck = new Set<string>();
+  readonly torn = new Set<string>();
+  readonly holding = new Map<string, string>();
   asker: Asker = "goes on";
   readonly #boxes: Box[] = [];
   readonly #contents = new Map<string, Content>();
@@ -93,7 +98,13 @@ class Hall implements Page {
 
   readonly plansIn = (content: Content): readonly PlanScript[] => content.plans;
 
+  readonly admits = (plan: Plan, place: string): void => {
+    const holder = this.holding.get(plan.planId);
+    if (holder !== undefined) throw new Error("Input 'ward' is already held by plan '" + holder + "' on the page; plan '" + plan.planId + "' " + place + " did not start.");
+  };
+
   readonly replaces = (container: Box, content: Content): void => {
+    if (this.torn.has(content.name)) throw new Error("The markup of " + content.name + " is torn.");
     this.#leaves(container);
     for (const node of content.nodes) node.parentElement = container;
     this.#inside.set(container, content);
@@ -281,6 +292,29 @@ describe("when a slot loads (D12.4, M9.D1, M1.D1)", () => {
     expect(() => {
       void slots.of("board-slot").load(torn);
     }).toThrow("The content loaded into the slot 'board-slot' holds a plan this page refuses: This plan's text is not JSON.");
+    expect(hall.chart).toStrictEqual([]);
+  });
+
+  test("M9.X46001: content whose plan renders an input a live plan it does not release holds stops the step with one error naming the plan's place, before anything is released or replaced", async () => {
+    const { Slots } = await theSlots();
+    const hall = new Hall();
+    hall.box("board-slot", hall.body);
+    const slots = new Slots(hall);
+    void slots.of("board-slot").load(aBoard(hall, "the board"));
+    hall.chart.splice(0);
+    hall.holding.set("the second ward form", "the ward form");
+    const noteSlot = hall.box("note-slot", null);
+    const script = hall.box("", noteSlot);
+    const second = hall.writes({
+      name: "the second ward form",
+      nodes: [noteSlot],
+      plans: [itsScript(aPlan("the second ward form", ["note-slot"]), script)],
+      scripts: ["the second form's stamp"],
+    });
+
+    expect(() => {
+      void slots.of("board-slot").load(second);
+    }).toThrow("Input 'ward' is already held by plan 'the ward form' on the page; plan 'the second ward form' in slot 'note-slot' did not start.");
     expect(hall.chart).toStrictEqual([]);
   });
 
@@ -563,6 +597,37 @@ describe("when a release meets a run of its owners in its step that another run'
       "the board's listeners removed",
       "'board-slot' emptied",
       "the run in its step returned",
+    ]);
+  });
+});
+
+describe("when the placement throws after the run in its step returned (D12.4)", () => {
+  test("the asker that waits is stopped with one error naming the slot, and one whose run ended logs it, so neither waits on a placement that never comes", async () => {
+    const { Slots } = await theSlots();
+    const hall = new Hall();
+    hall.box("card-slot", hall.body);
+    hall.box("note-slot", hall.body);
+    const slots = new Slots(hall);
+    hall.torn.add("the torn card");
+    hall.torn.add("the torn note");
+    hall.asker = "waits";
+    const waited = slots.of("card-slot").load(aNote(hall, "the torn card"));
+    hall.asker = "ends";
+    const ended = slots.of("note-slot").load(aNote(hall, "the torn note"));
+
+    hall.returns();
+
+    await expect(waited.placed).rejects.toThrow("The slot 'card-slot' threw while its content was placed: The markup of the torn card is torn.");
+    expect([await ended.placed, hall.chart]).toStrictEqual([
+      false,
+      [
+        "the release waits for the run in its step",
+        "the release waits for the run in its step",
+        "the run in its step returned",
+        "the unmount of 'card-slot' announced",
+        "the unmount of 'note-slot' announced",
+        "logged: The slot 'note-slot' threw while its content was placed: The markup of the torn note is torn.",
+      ],
     ]);
   });
 });

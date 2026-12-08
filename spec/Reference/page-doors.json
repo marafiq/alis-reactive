@@ -141,6 +141,13 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M1.F2 M1.X48008 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/PartyDesk.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M1.F2 M1.X5 0": {
     "modules": [],
     "views": [
@@ -168,6 +175,28 @@
     "modules": [],
     "views": [
       "/Care/Round/LiveAlerts.cshtml",
+      "/Care/Round/_LiveLayout.cshtml"
+    ]
+  },
+  "M10.F1 M10.X45001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/LiveWardNotes.cshtml",
+      "/Care/Round/_LiveLayout.cshtml"
+    ]
+  },
+  "M10.F1 M10.X45004 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/LiveWardNotes.cshtml",
+      "/Care/Round/_JammedOfferLayout.cshtml",
+      "/Care/Round/_RejectingOfferLayout.cshtml"
+    ]
+  },
+  "M10.F1 M10.X45008 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/LiveWardNotes.cshtml",
       "/Care/Round/_LiveLayout.cshtml"
     ]
   },
@@ -905,6 +934,20 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M17.F1 M17.X45002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/BedCardRefresh.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M17.F1 M17.X45003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/BedCardRefresh.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M17.F1 X11.11 0": {
     "modules": [],
     "views": [
@@ -1143,6 +1186,22 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M18.F1 M18.X46003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/HandbackCard.cshtml",
+      "/Care/Record/HandbackDesk.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M18.F1 M18.X46005 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/HandbackCard.cshtml",
+      "/Care/Record/HandbackDesk.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
+    ]
+  },
   "M18.F1 X13.4 0": {
     "modules": [],
     "views": [
@@ -1155,6 +1214,20 @@
     "modules": [],
     "views": [
       "/Care/Record/ResidentNameCard.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F1 M2.X44002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/WardBeds.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F1 M2.X44004 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/ValuesAndSources/Invoice.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -1397,6 +1470,27 @@
     "modules": [],
     "views": [
       "/Care/Residents/WardOnFile.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F2 M2.X44001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/WardBeds.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F2 M2.X44005 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/WardOfTheDeseretWing.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F2 M2.X44006 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/VisitArrival.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -4897,6 +4991,13 @@
       "/Care/Round/_TracedLayout.cshtml"
     ]
   },
+  "M26.F3 X20.4 1": {
+    "modules": [],
+    "views": [
+      "/Care/Round/PharmacyCheck.cshtml",
+      "/Care/Round/_TracedLayout.cshtml"
+    ]
+  },
   "M26.F3 X20.7 0": {
     "modules": [],
     "views": [
@@ -4931,6 +5032,13 @@
     "modules": [],
     "views": [
       "/Care/Record/VisitArrival.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M3.F1 M3.X44003 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/Conditions/FluidRatioAmongTheBalanced.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -5157,6 +5265,42 @@
     "modules": [],
     "views": [
       "/Care/Residents/CensusSort.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M4.F1 M4.X47001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/WristbandRun.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M4.F1 M4.X47002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/VisitDays.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M4.F1 M4.X47003 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/ArrayLambdas/RouteCodes.cshtml",
+      "/Refusals/ArrayLambdas/RoutedUnits.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M4.F1 M4.X47004 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/HandoverOrder.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M4.F1 M4.X47005 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/Billing.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -5619,6 +5763,41 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M6.F1 M6.X48001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/RoundSignOff.cshtml",
+      "/Care/Residents/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M6.F1 M6.X48002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/DoseNote.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F1 M6.X48004 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/ResidentRename.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F1 M6.X48006 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/RequestsAndResponses/RoundSignOffCountedLater.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F1 M6.X48007 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/FamilyMemberEdit.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M6.F1 M6.X5 0": {
     "modules": [],
     "views": [
@@ -6014,6 +6193,41 @@
     "modules": [],
     "views": [
       "/Care/Residents/WardNotice.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F2 M6.X45006 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/NotesExport.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F2 M6.X45007 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/DietNote.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F2 M6.X46006 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/CensusPanels.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F2 M6.X48003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/VisitBooking.cshtml",
+      "/Care/Residents/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M6.F2 M6.X48005 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/RoomCodes.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -17058,6 +17272,23 @@
       "/Care/MoveIn/WaitlistRecord.cshtml",
       "/Care/MoveIn/WaitlistTerms.cshtml",
       "/Care/MoveIn/_MoveInLayout.cshtml"
+    ]
+  },
+  "M9.F2 M9.X46001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/LiveAdmission.cshtml",
+      "/Care/Round/LiveRefusedWardCard.cshtml",
+      "/Care/Round/LiveWardCard.cshtml",
+      "/Care/Round/_LiveLayout.cshtml"
+    ]
+  },
+  "M9.F2 M9.X46002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/RadioDesk.cshtml",
+      "/Care/Record/RadioDeskCard.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
     ]
   },
   "M9.F2 M9.X47 0": {

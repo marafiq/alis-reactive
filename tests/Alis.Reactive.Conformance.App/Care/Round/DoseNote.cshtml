@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model DoseNoteDesk
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Dose note";
+    var plan = Html.ReactivePlan<DoseNoteDesk>();
+}
+<h1>Dose note of @Model.Resident</h1>
+@(Html.InputField(plan, m => m.Late, options => options.Label("Late")).NativeCheckBox())
+<button type="button" @Html.Raises(plan, DoseNotes.Send)>Send the note</button>
+<p>Answer: <span id="bound">-</span></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(DoseNotes.Send, pipeline => pipeline
+        .Post<DoseNoteSent>(DoseNotes.Bound, request => request.Json(body => body
+            .When(pipeline.Input(m => m.Late).Component<NativeCheckBox>().Checked)
+            .Then(late => late.Set(r => r.Doses[0].Note, "Late"))))
+        .OnSuccess(Content.Text, (bound, pipeline) => pipeline.Element("bound").Text.Set(bound.Body))));
+}
+@Html.RenderPlan(plan)

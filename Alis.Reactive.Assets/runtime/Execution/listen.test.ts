@@ -98,7 +98,7 @@ function context(owner: Card, bindings: Readonly<Record<string, unknown>>): Cont
     owner,
     plan: {
       version: 7, planId: "card",
-      culture: { name: "en-US", collation: "en-US", decimal: ".", group: ",", integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } },
+      culture: { name: "en-US", collation: "en-US", decimal: ".", group: ",", negative: "-", positive: "+", hyphen: true, integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } },
       timeZone: { kind: "clock" }, trace: { kind: "off" },
       vendors: {
         feed: { locate: { kind: "fn", params: ["element"], body: read("element", ["current"]) }, listen: { kind: "method", subscribe: "on", unsubscribe: "off" } },

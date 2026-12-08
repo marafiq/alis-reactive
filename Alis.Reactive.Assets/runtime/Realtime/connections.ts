@@ -7,8 +7,8 @@ export const hubPlugin = "alis.hub";
 export type ConnectionState = "connecting" | "open" | "reconnecting" | "closed";
 
 export interface ReconnectContract {
-  show(retry: () => void): void;
-  hide(): void;
+  show(retry: () => void): unknown;
+  hide(): unknown;
 }
 
 export interface Offered {
@@ -17,10 +17,12 @@ export interface Offered {
 
 export class ReconnectOffer {
   readonly #reconnect: () => ReconnectContract;
+  readonly #logs: (error: string) => void;
   readonly #offered = new Set<Offered>();
 
-  constructor(reconnect: () => ReconnectContract) {
+  constructor(reconnect: () => ReconnectContract, logs: (error: string) => void) {
     this.#reconnect = reconnect;
+    this.#logs = logs;
   }
 
   contract(): ReconnectContract {
@@ -44,10 +46,24 @@ export class ReconnectOffer {
 
   #tells(before: number): void {
     const after = this.#offered.size;
-    if (before === 0 && after > 0) this.#reconnect().show(() => {
+    if (before === 0 && after > 0) this.#asks("show(retry)", (contract) => contract.show(() => {
       this.#retries();
+    }));
+    if (before > 0 && after === 0) this.#asks("hide()", (contract) => contract.hide());
+  }
+
+  #asks(member: string, call: (contract: ReconnectContract) => unknown): void {
+    let returned: unknown;
+    try {
+      returned = call(this.#reconnect());
+    } catch (error) {
+      this.#logs("The plugin 'reconnect' threw from " + member + ": " + messageOf(error));
+      return;
+    }
+    if (!isThenable(returned)) return;
+    Promise.resolve(returned).then(runsNothing, (error: unknown) => {
+      this.#logs("The plugin 'reconnect' rejected from " + member + ": " + messageOf(error));
     });
-    if (before > 0 && after === 0) this.#reconnect().hide();
   }
 
   #retries(): void {
@@ -84,11 +100,19 @@ export function reconnectContract(found: unknown): ReconnectContract {
   const hide: unknown = Reflect.get(found, "hide");
   if (typeof show !== "function" || typeof hide !== "function") throw new Error("The plugin 'reconnect' has no show(retry) and hide().");
   return {
-    show: (retry) => {
-      Reflect.apply(show, found, [retry]);
-    },
-    hide: () => {
-      Reflect.apply(hide, found, []);
-    },
+    show: (retry): unknown => Reflect.apply(show, found, [retry]),
+    hide: (): unknown => Reflect.apply(hide, found, []),
   };
+}
+
+function isThenable(value: unknown): value is PromiseLike<unknown> {
+  return typeof value === "object" && value !== null && typeof Reflect.get(value, "then") === "function";
+}
+
+function runsNothing(): void {
+  return undefined;
+}
+
+function messageOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
 }

@@ -33,6 +33,7 @@ public static class Promises
         public const string M1_X11_0 = "M1.F2 M1.X11 0";
         public const string M1_X11_1 = "M1.F2 M1.X11 1";
         public const string M1_X11_2 = "M1.F2 M1.X11 2";
+        public const string M1_X48008_0 = "M1.F2 M1.X48008 0";
     }
 
     public static class M2_F1
@@ -67,6 +68,8 @@ public static class Promises
         public const string M2_X6_0 = "M2.F1 M2.X6 0";
         public const string M2_X7_0 = "M2.F1 M2.X7 0";
         public const string M2_X8_0 = "M2.F1 M2.X8 0";
+        public const string M2_X44004_0 = "M2.F1 M2.X44004 0";
+        public const string M2_X44002_0 = "M2.F1 M2.X44002 0";
     }
 
     public static class M2_F2
@@ -76,6 +79,9 @@ public static class Promises
         public const string M2_X2_1 = "M2.F2 M2.X2 1";
         public const string M2_X3_0 = "M2.F2 M2.X3 0";
         public const string M2_X9_0 = "M2.F2 M2.X9 0";
+        public const string M2_X44001_0 = "M2.F2 M2.X44001 0";
+        public const string M2_X44005_0 = "M2.F2 M2.X44005 0";
+        public const string M2_X44006_0 = "M2.F2 M2.X44006 0";
     }
 
     public static class M3_F1
@@ -108,6 +114,7 @@ public static class Promises
         public const string M3_X12_0 = "M3.F1 M3.X12 0";
         public const string M3_X9_0 = "M3.F1 M3.X9 0";
         public const string M3_X10_0 = "M3.F1 M3.X10 0";
+        public const string M3_X44003_0 = "M3.F1 M3.X44003 0";
     }
 
     public static class M3_F2
@@ -165,6 +172,11 @@ public static class Promises
         public const string M4_X11_0 = "M4.F1 M4.X11 0";
         public const string M4_X12_0 = "M4.F1 M4.X12 0";
         public const string M4_X13_0 = "M4.F1 M4.X13 0";
+        public const string M4_X47001_0 = "M4.F1 M4.X47001 0";
+        public const string M4_X47002_0 = "M4.F1 M4.X47002 0";
+        public const string M4_X47003_0 = "M4.F1 M4.X47003 0";
+        public const string M4_X47004_0 = "M4.F1 M4.X47004 0";
+        public const string M4_X47005_0 = "M4.F1 M4.X47005 0";
     }
 
     public static class M4_F2
@@ -252,6 +264,11 @@ public static class Promises
         public const string X9_51_0 = "M6.F1 X9.51 0";
         public const string X9_52_0 = "M6.F1 X9.52 0";
         public const string X10_37_0 = "M6.F1 X10.37 0";
+        public const string M6_X48001_0 = "M6.F1 M6.X48001 0";
+        public const string M6_X48002_0 = "M6.F1 M6.X48002 0";
+        public const string M6_X48004_0 = "M6.F1 M6.X48004 0";
+        public const string M6_X48006_0 = "M6.F1 M6.X48006 0";
+        public const string M6_X48007_0 = "M6.F1 M6.X48007 0";
     }
 
     public static class M6_F2
@@ -295,6 +312,12 @@ public static class Promises
         public const string X10_40_0 = "M6.F2 X10.40 0";
         public const string X10_41_0 = "M6.F2 X10.41 0";
         public const string X10_42_0 = "M6.F2 X10.42 0";
+        [Holds(CompositionGate.Answer)]
+        public const string M6_X46006_0 = "M6.F2 M6.X46006 0";
+        public const string M6_X45006_0 = "M6.F2 M6.X45006 0";
+        public const string M6_X45007_0 = "M6.F2 M6.X45007 0";
+        public const string M6_X48003_0 = "M6.F2 M6.X48003 0";
+        public const string M6_X48005_0 = "M6.F2 M6.X48005 0";
     }
 
     public static class M7_F1
@@ -656,6 +679,8 @@ public static class Promises
         public const string M9_X270_0 = "M9.F2 M9.X270 0";
         public const string M9_X271_0 = "M9.F2 M9.X271 0";
         public const string M9_X272_0 = "M9.F2 M9.X272 0";
+        public const string M9_X46001_0 = "M9.F2 M9.X46001 0";
+        public const string M9_X46002_0 = "M9.F2 M9.X46002 0";
     }
 
     public static class M10_F1
@@ -682,6 +707,9 @@ public static class Promises
         public const string M10_X5_0 = "M10.F1 M10.X5 0";
         public const string M10_X6_0 = "M10.F1 M10.X6 0";
         public const string X21_17_0 = "M10.F1 X21.17 0";
+        public const string M10_X45001_0 = "M10.F1 M10.X45001 0";
+        public const string M10_X45004_0 = "M10.F1 M10.X45004 0";
+        public const string M10_X45008_0 = "M10.F1 M10.X45008 0";
     }
 
     public static class M10_F2
@@ -853,6 +881,10 @@ public static class Promises
         [Holds(RunGate.Settle)]
         public const string X11_23_0 = "M17.F1 X11.23 0";
         public const string X11_28_0 = "M17.F1 X11.28 0";
+        [Holds(CompositionGate.Answer)]
+        public const string M17_X45002_0 = "M17.F1 M17.X45002 0";
+        [Holds(CompositionGate.Answer)]
+        public const string M17_X45003_0 = "M17.F1 M17.X45003 0";
     }
 
     public static class M18_F1
@@ -860,6 +892,8 @@ public static class Promises
         public const string X13_4_0 = "M18.F1 X13.4 0";
         public const string M18_X1_0 = "M18.F1 M18.X1 0";
         public const string M18_X1_1 = "M18.F1 M18.X1 1";
+        public const string M18_X46003_0 = "M18.F1 M18.X46003 0";
+        public const string M18_X46005_0 = "M18.F1 M18.X46005 0";
     }
 
     public static class M19_F1
@@ -1681,6 +1715,7 @@ public static class Promises
         public const string X20_2_0 = "M26.F3 X20.2 0";
         [Holds(TracingGate.Respond)]
         public const string X20_4_0 = "M26.F3 X20.4 0";
+        public const string X20_4_1 = "M26.F3 X20.4 1";
         [Holds(TracingGate.Respond)]
         public const string X20_7_0 = "M26.F3 X20.7 0";
     }

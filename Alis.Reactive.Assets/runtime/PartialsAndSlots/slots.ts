@@ -2,6 +2,7 @@ import {
   endRunsWith,
   ownerAround,
   ownersEndedBy,
+  ownsTheSlot,
   releaseSlot,
   slotOwner,
   slotsNamedBy,
@@ -24,6 +25,7 @@ export interface SlotPage<Element extends Placed, Content> {
   readonly holdsContent: (container: Element) => boolean;
   readonly parsed: (html: string) => Content;
   readonly plansIn: (content: Content) => readonly PlanScript[];
+  readonly admits: (plan: PlanDocument, place: string, leaving: readonly Owner[]) => void;
   readonly replaces: (container: Element, content: Content) => void;
   readonly empties: (container: Element) => void;
   readonly runsScripts: (container: Element) => void;
@@ -90,12 +92,16 @@ export class Slots<Element extends Placed, Content> {
     if (typeof html !== "string") throw new Stop("The slot '" + key + "' was handed no HTML to load.");
     const content = this.#page.parsed(html);
     const loaded = this.#plansOf(key, content);
+    const named = new Set(loaded.flatMap(({ plan }) => slotsNamedBy(plan)));
+    const leaving = ownersEndedBy(container);
+    for (const { plan, script } of loaded) this.#page.admits(plan, placeIn(key, script, named), leaving);
     return this.#releases(key, container, () => {
       this.#page.replaces(container, content);
       this.#page.runsScripts(container);
-      slotOwner(container, this.#announcesUnmount);
+      const owner = slotOwner(container, this.#announcesUnmount);
       this.#page.mounts(container);
-      const named = new Set(loaded.flatMap(({ plan }) => slotsNamedBy(plan)));
+      if (!ownsTheSlot(container, owner)) return;
+      this.holdsWhatTheServerRendered(named);
       for (const { plan, script } of loaded) this.#page.starts(plan, this.ownerAround(script, named));
       this.#page.started();
     });
@@ -134,7 +140,7 @@ export class Slots<Element extends Placed, Content> {
       settles = settled;
     });
     const asker = this.#page.cuts(ownersEndedBy(container), () => {
-      settles(this.#releasesAfterTheWait(key, container, endedAtTheCut, fills));
+      settles(this.#settledAfterTheWait(key, container, endedAtTheCut, fills));
     });
     switch (asker) {
       case "goes on": {
@@ -151,6 +157,14 @@ export class Slots<Element extends Placed, Content> {
         return { asker, placed: released.then(stopsTheAsker) };
       default:
         return assertNever(asker);
+    }
+  }
+
+  #settledAfterTheWait(key: string, container: Element, endedAtTheCut: readonly Thrown[], fills: () => void): Released {
+    try {
+      return this.#releasesAfterTheWait(key, container, endedAtTheCut, fills);
+    } catch (error) {
+      return { kind: "stopped", placed: false, stop: new Stop("The slot '" + key + "' threw while its content was placed: " + messageOf(error)) };
     }
   }
 
@@ -192,6 +206,11 @@ function stopsTheAsker(released: Released): boolean {
     default:
       return assertNever(released);
   }
+}
+
+function placeIn(key: string, script: Placed, named: ReadonlySet<string>): string {
+  for (let around = script.parentElement; around !== null; around = around.parentElement) if (named.has(around.id)) return "in slot '" + around.id + "'";
+  return "in slot '" + key + "'";
 }
 
 function noElement(key: string): string {

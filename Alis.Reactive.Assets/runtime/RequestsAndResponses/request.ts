@@ -217,11 +217,16 @@ function appendInputs(form: URLSearchParams | FormData, inputs: SentInputs, zone
 function appendHidden(form: URLSearchParams | FormData, inputs: SentInputs, sentNames: readonly string[], request: object): void {
   const container = inputs.container;
   if (container.kind !== "captured") return;
+  const sent = new Set([...sentNames, ...sentInputs(inputs).map(input => input.name)].map(boundName));
   for (const hidden of containerBody(container).hidden) {
-    if (sentNames.includes(hidden.name)) continue;
+    if (sent.has(boundName(hidden.name))) continue;
     form.append(hidden.name, hidden.value);
     write(request, namedSteps(hidden.name), hidden.value);
   }
+}
+
+function boundName(name: string): string {
+  return name.toLowerCase();
 }
 
 function partName(part: MultipartPart): string {
@@ -265,25 +270,28 @@ function setInput(form: URLSearchParams | FormData, input: SentInput, members: u
 }
 
 function recordPath(input: SentInput): readonly PathStep[] {
-  return namedSteps(input.name).map((text, at) => {
+  return namedParts(input.name).map(({ text }, at) => {
     const sent = input.path[at];
     return typeof sent === "number" ? sent : text;
   });
 }
 
 function namedSteps(name: string): readonly PathStep[] {
-  const steps: PathStep[] = [];
+  return namedParts(name).map(({ text, position }) => (position && /^\d+$/u.test(text) ? Number(text) : text));
+}
+
+function namedParts(name: string): readonly { readonly text: string; readonly position: boolean }[] {
+  const parts: { readonly text: string; readonly position: boolean }[] = [];
   let at = 0;
   while (at < name.length) {
     const position = name.charAt(at) === "[";
-    if (position || steps.length > 0) at += 1;
+    if (position || parts.length > 0) at += 1;
     const start = at;
     while (at < name.length && !endsStep(name.charAt(at), position)) at += 1;
-    const text = name.slice(start, at);
-    steps.push(position && /^\d+$/u.test(text) ? Number(text) : text);
+    parts.push({ text: name.slice(start, at), position });
     if (position) at += 1;
   }
-  return steps;
+  return parts;
 }
 
 function endsStep(character: string, position: boolean): boolean {

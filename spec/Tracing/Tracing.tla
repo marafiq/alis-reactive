@@ -5,7 +5,7 @@ CONSTANT Mutant
 
 Mutants == {"none", "RecordsWhenOff", "ReplacedRunLeftOpen", "DisposeEndsRunFirst", "AttemptHeaderFromRun",
             "HeaderToEveryOrigin", "SinkErrorStopsRun", "HeaderNeedsSink", "RetryUntracedWhenOff", "ResendCountMissing",
-            "SlotLoadEndsAtTheCall", "SlotUnloadEndsAtTheCall"}
+            "SlotLoadEndsAtTheCall", "SlotUnloadEndsAtTheCall", "TracedAttemptStopsAtRedirect"}
 
 ASSUME Mutant \in Mutants
 
@@ -17,9 +17,9 @@ Children(s) == {c \in SpanNames : Parent(c) = s}
 
 AttemptName(n) == IF n = 1 THEN "attempt1" ELSE "attempt2"
 
-VARIABLES traceOn, origin, sinkFails, status, pc, attempts, spans, sent, outcome, slotOp, slot
+VARIABLES traceOn, origin, sinkFails, status, pc, attempts, spans, sent, outcome, slotOp, slot, moves, allows, hops
 
-vars == <<traceOn, origin, sinkFails, status, pc, attempts, spans, sent, outcome, slotOp, slot>>
+vars == <<traceOn, origin, sinkFails, status, pc, attempts, spans, sent, outcome, slotOp, slot, moves, allows, hops>>
 
 Init ==
     /\ traceOn \in BOOLEAN
@@ -33,6 +33,9 @@ Init ==
     /\ outcome = "none"
     /\ slotOp \in {"none", "load", "unload"}
     /\ slot = "idle"
+    /\ moves \in {"none", "own", "other"}
+    /\ allows \in BOOLEAN
+    /\ hops = {}
 
 Records == traceOn \/ Mutant = "RecordsWhenOff"
 
@@ -60,12 +63,22 @@ Header(n, failing) ==
 
 Resend(n) == IF Mutant = "ResendCountMissing" THEN 0 ELSE n - 1
 
+Carried(n) == (CHOOSE r \in sent : r.n = n).parent
+
+HopRead(to, carried) ==
+    IF Mutant = "TracedAttemptStopsAtRedirect" /\ carried # "none" THEN "opaque"
+    ELSE IF to = "other" /\ carried # "none" /\ ~allows THEN "network"
+    ELSE IF to = "other" THEN "redirect"
+    ELSE "followed"
+
+UntracedRead(h) == IF h.to = "other" THEN "redirect" ELSE "followed"
+
 Trigger ==
     /\ status = "idle"
     /\ IF Records /\ sinkFails /\ Mutant = "SinkErrorStopsRun"
        THEN status' = "ended" /\ outcome' = "sinkError" /\ UNCHANGED <<pc, spans>>
        ELSE status' = "running" /\ pc' = "check" /\ spans' = Started("run") /\ UNCHANGED outcome
-    /\ UNCHANGED <<traceOn, origin, sinkFails, attempts, sent, slotOp, slot>>
+    /\ UNCHANGED <<moves, allows, hops, traceOn, origin, sinkFails, attempts, sent, slotOp, slot>>
 
 Attempt ==
     /\ status = "running"
@@ -77,7 +90,7 @@ Attempt ==
         /\ sent' = sent \cup {[n |-> n, to |-> origin, parent |-> Header(n, sinkFails), resend |-> Resend(n)]}
     /\ pc' = "attempt"
     /\ status' = "waiting"
-    /\ UNCHANGED <<traceOn, origin, sinkFails, outcome, slotOp, slot>>
+    /\ UNCHANGED <<moves, allows, hops, traceOn, origin, sinkFails, outcome, slotOp, slot>>
 
 Respond ==
     /\ status = "waiting"
@@ -89,7 +102,16 @@ Respond ==
         ELSE /\ spans' = [Ended(AttemptName(attempts)) EXCEPT !["send"] = IF @ = "open" THEN "ended" ELSE @]
              /\ pc' = "route"
     /\ status' = "running"
-    /\ UNCHANGED <<traceOn, origin, sinkFails, attempts, sent, outcome, slotOp, slot>>
+    /\ UNCHANGED <<moves, allows, hops, traceOn, origin, sinkFails, attempts, sent, outcome, slotOp, slot>>
+
+Redirect ==
+    /\ status = "waiting"
+    /\ pc = "attempt"
+    /\ origin = "own"
+    /\ moves # "none"
+    /\ ~\E h \in hops : h.n = attempts
+    /\ hops' = hops \cup {[n |-> attempts, to |-> moves, parent |-> Carried(attempts), read |-> HopRead(moves, Carried(attempts))]}
+    /\ UNCHANGED <<traceOn, origin, sinkFails, status, pc, attempts, spans, sent, outcome, slotOp, slot, moves, allows>>
 
 SlotCall ==
     /\ status = "running"
@@ -102,7 +124,7 @@ SlotCall ==
         ELSE /\ slot' = "filled"
              /\ spans' = StartedAndEnded(SlotSpan)
     /\ pc' = "slotted"
-    /\ UNCHANGED <<traceOn, origin, sinkFails, status, attempts, sent, outcome, slotOp>>
+    /\ UNCHANGED <<moves, allows, hops, traceOn, origin, sinkFails, status, attempts, sent, outcome, slotOp>>
 
 Route ==
     /\ status = "running"
@@ -113,7 +135,7 @@ Route ==
     /\ slot' = FilledAtItsReturn
     /\ pc' = "done"
     /\ status' = "ended"
-    /\ UNCHANGED <<traceOn, origin, sinkFails, attempts, sent, slotOp>>
+    /\ UNCHANGED <<moves, allows, hops, traceOn, origin, sinkFails, attempts, sent, slotOp>>
 
 Abort ==
     /\ status \in {"running", "waiting"}
@@ -127,9 +149,9 @@ Abort ==
            THEN spans' = Ended("run") /\ status' = "running"
            ELSE spans' = EndAll /\ status' = "ended"
     /\ slot' = FilledAtItsReturn
-    /\ UNCHANGED <<traceOn, origin, sinkFails, attempts, sent, slotOp>>
+    /\ UNCHANGED <<moves, allows, hops, traceOn, origin, sinkFails, attempts, sent, slotOp>>
 
-Next == Trigger \/ Attempt \/ Respond \/ SlotCall \/ Route \/ Abort
+Next == Trigger \/ Attempt \/ Redirect \/ Respond \/ SlotCall \/ Route \/ Abort
 
 Spec == Init /\ [][Next]_vars
 
@@ -151,6 +173,8 @@ RetriesAlwaysTraced == \A r \in sent : (r.n >= 2 /\ r.to = "own") => r.parent # 
 
 ResendCountSent == \A r \in sent : r.parent # "none" => r.resend = r.n - 1
 
+TracingChangesOnlyARefusedHop == \A h \in hops : h.read # UntracedRead(h) => (h.to = "other" /\ h.parent # "none" /\ ~allows /\ h.read = "network")
+
 SlotLoadEndsAfterItsContent == spans["slotLoad"] = "ended" => slot # "waiting" \/ spans["run"] = "ended"
 
 SlotUnloadEndsAfterItsEmpty == spans["slotUnload"] = "ended" => slot # "waiting" \/ spans["run"] = "ended"
@@ -160,6 +184,8 @@ ReachRetriedAttemptTraced == ~(traceOn /\ ~sinkFails /\ spans["attempt2"] = "end
 ReachDisposedInFlight == ~(traceOn /\ ~sinkFails /\ outcome = "disposed" /\ spans["attempt1"] = "ended" /\ status = "ended")
 
 ReachRetryTracedWhileOff == ~(~traceOn /\ \E r \in sent : r.n = 2 /\ r.parent = "minted" /\ r.resend = 1)
+
+ReachRefusedHopReadsNetwork == ~(traceOn /\ \E h \in hops : h.read = "network")
 
 ReachSlotFilledAtItsRunsReturn == ~(traceOn /\ slotOp = "unload" /\ slot = "filledAtItsReturn" /\ outcome = "disposed" /\ spans["slotUnload"] = "ended")
 

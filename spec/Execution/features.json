@@ -342,6 +342,16 @@
         {
           "id": "X11.28",
           "rung": "behavior"
+        },
+        {
+          "id": "M17.X45002",
+          "rung": "behavior",
+          "defect": "A replace raised while the old run waits begins its new run after the cut, even where the old run's Finally, which the cut runs at once, disposed the owner: a bed card whose refresh's Finally closes the card sends the next refresh's request after the card is gone, where no step runs for a disposed owner (D11.7, D11.8, Lanes.tla:DisposedRunsNothingMore)."
+        },
+        {
+          "id": "M17.X45003",
+          "rung": "behavior",
+          "defect": "A replace raised while the old run waits begins its new run after the cut, even where the old run's Finally, which the cut runs at once, raised the same handler again: both rounds run, the Finally's own round first, where only the last raise begins (D11.7, Lanes.tla:ReplacedRunRunsNoRoute)."
         }
       ],
       "promises": [
@@ -597,6 +607,24 @@
           "opposite": "The second page, whose branch sends a request, is refused.",
           "defect": "Every Parallel counted as an await, so the first page is refused though its branches complete in the vendor's turn.",
           "observes": "Run.tla:Fire"
+        },
+        {
+          "for": "M17.X45002",
+          "page": "A bed card page whose Open the bed card loads Bed 4's card into card; the card's Refresh the card and Refresh the card again raise its refresh, rounds 1 and 2, handled under replace: the handler appends refresh and its round to the page's card-log and sends a GET to the card's desk, whose success appends answered and the round and whose Finally appends finally and the round and unloads card.",
+          "gesture": "Open the bed card, hold the desk's answer at its gate, click Refresh the card, then Refresh the card again, and release the held answer; in a second world open the bed card, hold the answer, click Refresh the card and release it.",
+          "outcome": "card-log reads refresh 1 finally 1, the card's heading Bed 4 is gone, and the desk was sent one request.",
+          "opposite": "In the second world card-log reads refresh 1 answered 1 finally 1 and the card is gone.",
+          "defect": "The second refresh begins after its card closed, so card-log reads refresh 1 finally 1 refresh 2 and the desk is sent a second request.",
+          "observes": "Lanes.tla:FireSecond"
+        },
+        {
+          "for": "M17.X45003",
+          "page": "The bed card page whose card's refresh Finally, in place of closing the card, raises the refresh again as round 3 when it ends round 1; each round appends refresh, answered and finally with its round to card-log as the first card does.",
+          "gesture": "Open the bed card, hold the desk's answer at its gate, click Refresh the card, then Refresh the card again, and release the held answer; in a second world open the bed card, hold the answer, click Refresh the card and release it.",
+          "outcome": "card-log reads refresh 1 finally 1 refresh 3 answered 3 finally 3, and the desk was sent two requests.",
+          "opposite": "In the second world card-log reads refresh 1 answered 1 finally 1 refresh 3 answered 3 finally 3.",
+          "defect": "Both raises begin, the Finally's round 3 first, so card-log reads refresh 1 finally 1 refresh 3 refresh 2 and the desk is sent three requests.",
+          "observes": "Lanes.tla:FireSecond"
         }
       ],
       "verdicts": []

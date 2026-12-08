@@ -27,4 +27,6 @@ public static class RecordScripts
     public const string NoteEditor = Root + "note-editor.js";
 
     public const string TallyBoard = Root + "tally-board.js";
+
+    public const string RecallNotice = Root + "recall-notice.js";
 }

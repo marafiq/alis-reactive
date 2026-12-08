@@ -111,3 +111,6 @@ The meaning `M26.D1` is in `spec/Tracing/features.json`, on the feature it gives
   sent with no preflight (`probe:browser-cross-origin-plain-get-no-preflight`), and to the page's own origin the
   browser sends `traceparent`, `tracestate` and `baggage` as written (`probe:browser-same-origin-trace-headers-sent`).
   A runtime that sent them everywhere would hand the page's trace id to another party and break that party's GETs.
+  A redirect is the browser's own hop: fetch keeps the attempt's headers across it and gives no control of them per
+  hop, so a GET to the page's origin redirected to another origin is preflighted there with them, and that origin's
+  refusal reads `network` (D20.3, D20.9, `Tracing.tla`'s `Redirect`).

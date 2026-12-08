@@ -31,7 +31,7 @@ public sealed class WhenAPageNamesItsCulture(string host) : ConformanceFixture(h
         var unserved = await NewWorld();
         await unserved.Page.GotoAsync(WorldPages.CultureSlipUnderAnUnservedCulture);
 
-        await Expect(unserved.Page.GetByRole(AriaRole.Paragraph)).ToHaveTextAsync("The culture query names one of en-US, de-DE, tr-TR, haw-US, de-DE_phoneb and invariant, once.");
+        await Expect(unserved.Page.GetByRole(AriaRole.Paragraph)).ToHaveTextAsync("The culture query names one of en-US, de-DE, tr-TR, haw-US, de-DE_phoneb, sv-SE and invariant, once.");
 
         var german = await NewWorld();
         await german.Page.GotoAsync(WorldPages.CultureSlipUnderGerman);

@@ -98,7 +98,7 @@ public static class Choices
         return Chosen<TValue>(op, first.Form.Computed, [.. leading, first.Form.IntoLive<TFirst>(first.Expression, JoinsAValueWrittenOtherwise), second.Form.IntoLive<TValue>(second.Expression, JoinsAValueWrittenOtherwise)]);
     }
 
-    private static string JoinsAValueWrittenOtherwise(string read, string? member) => member is null
+    internal static string JoinsAValueWrittenOtherwise(string read, string? member) => member is null
         ? $"A choice joins '{read}', which the app's JSON converter writes unlike JavaScript's value, with another value read from the page; choose between it and a value the view writes, or choose on the server."
         : $"A choice joins '{read}', whose '{member}' the app's JSON converter writes unlike JavaScript's value, with another value read from the page; choose between it and a value the view writes, or choose on the server.";
 

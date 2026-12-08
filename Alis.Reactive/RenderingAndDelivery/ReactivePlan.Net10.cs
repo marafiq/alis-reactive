@@ -3,6 +3,7 @@ using System.IO;
 using System.Text.Encodings.Web;
 using Alis.Reactive.Declarations;
 using Alis.Reactive.Execution;
+using Alis.Reactive.OwnershipAndState;
 using Alis.Reactive.Schema;
 using Alis.Reactive.Vendors;
 using Microsoft.AspNetCore.Html;
@@ -30,10 +31,10 @@ public sealed partial class Rendered<TComponent, TModel> : IHtmlContent
     {
         _writer = writer;
         _html = html;
-        _component = JsObject.Reaching<TComponent>(new Reached(new ObjExpression(id), writer));
+        _component = JsObject.Reaching<TComponent>(new Reached(new ObjExpression(PlanContent.ElementObjectIdOf(id)), writer));
         var vendor = _component.Vendor;
         writer.Content.Uses(vendor.Name, vendor.Grammar);
-        writer.Content.Declares(id, new ElementLocator(id, vendor.Name), rendered: true);
+        _ = writer.Content.DeclaresElement(id, vendor.Name, rendered: true);
     }
 
     /// <summary>Writes the component's markup.</summary>

@@ -11,6 +11,7 @@
 <h1>Visit arrival</h1>
 <p>The link names <span id="day-check"></span></p>
 <p>The visitor arrives at <span id="arrives"></span></p>
+<p>The visitor arrives <span id="arrival-check"></span></p>
 @{
     Html.On(plan, trigger => trigger.DomReady(pipeline =>
     {
@@ -19,6 +20,9 @@
             .Then(pipeline => pipeline.Element("day-check").Text.Set("the booked day"))
             .Else(pipeline => pipeline.Element("day-check").Text.Set("another day"));
         pipeline.Element("arrives").Text.Set(link.Read(visit => visit.Arrives));
+        pipeline.When(link.Read(visit => visit.Arrives).Eq(Model.Expected))
+            .Then(pipeline => pipeline.Element("arrival-check").Text.Set("at the expected moment"))
+            .Else(pipeline => pipeline.Element("arrival-check").Text.Set("at another moment"));
     }));
 }
 @Html.RenderPlan(plan)

@@ -517,6 +517,7 @@
         "core:Q10",
         "Tracing.tla:AttemptsJoinTheTrace",
         "Tracing.tla:TraceHeadersStayHome",
+        "Tracing.tla:TracingChangesOnlyARefusedHop",
         "Tracing.tla:RetriesAlwaysTraced",
         "Tracing.tla:ResendCountSent"
       ],
@@ -556,6 +557,15 @@
           "opposite": "Click Check ward: ward-echo reads a traceparent naming the attempt's span under the page's trace id (probe:browser-same-origin-trace-headers-sent).",
           "defect": "A runtime that adds the trace headers to every request (Tracing.tla's HeaderToEveryOrigin mutant, which breaks TraceHeadersStayHome) hands the page's trace id to another party and turns each cross-origin GET into a preflighted one: Chromium sends OPTIONS asking traceparent first, and where the other origin does not allow the header the GET is never sent and fetch rejects with a TypeError (probe:browser-cross-origin-traceparent-preflight). Here pharmacy-echo shows the traceparent and the log lists an OPTIONS.",
           "observes": "Tracing.tla:Attempt"
+        },
+        {
+          "for": "X20.4",
+          "page": "The medication round, whose view renders the trace on. Its Check the moved formulary button GETs, with no retry, an endpoint of the page's own origin that answers 302 to the formulary's stock on the harness's second origin, which allows the page's origin by CORS and not the trace headers; its Check the moved pharmacy button GETs one that answers 302 to the pharmacy's stock there, which allows the page's origin and the trace headers; its Check the moved ward button GETs one that answers 302 to the ward's stock on the page's own origin, which answers with the traceparent it received. Each error route sets the request's outcome as the text of its status, and the ward's success route sets the body as the text of moved-ward-echo. The harness lists every request the second origin received on its log page.",
+          "gesture": "Click Check the moved formulary; wait until formulary-status has text; open the harness's log page for the second origin.",
+          "outcome": "formulary-status reads network, and the second origin's log lists one OPTIONS of the formulary's stock and no GET.",
+          "opposite": "Click Check the moved pharmacy: moved-pharmacy-status reads redirect, and the log lists the OPTIONS and the GET of the pharmacy's stock. Click Check the moved ward: moved-ward-echo reads a traceparent naming the attempt's span under the page's trace id.",
+          "defect": "A runtime that stops a traced attempt at its redirect, sending it with redirect manual to keep the trace headers home (Tracing.tla's TracedAttemptStopsAtRedirect mutant, which breaks TracingChangesOnlyARefusedHop), reads an opaque answer for every redirect of a traced page: the formulary's request reads status with nothing sent to the second origin, and the ward's redirect within its own origin is never followed.",
+          "observes": "Tracing.tla:Redirect"
         },
         {
           "for": "X20.7",

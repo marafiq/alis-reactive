@@ -30,6 +30,10 @@ public sealed class WardBoardStream : ServerPushStream
     public ServerEvent<News> News => Message<News>();
 
     public ServerEvent<WardNote> WardClosed => Message<WardNote>("closed");
+
+    public ServerEvent<WardNote> WardOpens => Message<WardNote>("open");
+
+    public ServerEvent<WardNote> ChartingError => Message<WardNote>("error");
 }
 
 public sealed class RoundNews : ServerPushStream
@@ -151,4 +155,6 @@ public static class LiveRoundButtons
     public static readonly AppEvent Load = AppEvent.Declare();
 
     public static readonly AppEvent OpenTheRefusedCard = AppEvent.Declare();
+
+    public static readonly AppEvent ReadTheWard = AppEvent.Declare();
 }

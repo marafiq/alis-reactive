@@ -18,7 +18,7 @@ public sealed class WhenARefusedSlotPlanNamesAStream(string host) : ConformanceF
         await refused.Page.GotoAsync(CarePages.LiveAdmission);
         await Expect(refused.Page.Locator("#board-lines")).ToHaveTextAsync("0");
         await refused.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open the refused card", Exact = true }).ClickAsync();
-        await Expect(refused.Page.GetByRole(AriaRole.Heading, new PageGetByRoleOptions { Name = "Second admission form", Exact = true })).ToBeVisibleAsync();
+        await Expect(refused.Page.Locator("#second-form-status")).ToHaveTextAsync("Answered");
         await refused.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Open the bed card", Exact = true }).ClickAsync();
         await Expect(refused.Page.Locator("#board-lines")).ToHaveTextAsync("1");
         await refused.Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Close the bed card", Exact = true }).ClickAsync();

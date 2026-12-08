@@ -3543,7 +3543,14 @@ def run_ci():
     return 0 if all(outcome["pass"] for outcome in outcomes.values()) else 1
 
 
+OPTIONS = {"--ci", "--generate", "--check", "--plants", "--brief", "--recorded"}
+
+
 def main():
+    unknown = [argument for argument in sys.argv[1:] if argument.startswith("--") and argument not in OPTIONS]
+    if unknown:
+        print(f"check.py: no option {', '.join(unknown)}; its options are {', '.join(sorted(OPTIONS))}", file=sys.stderr)
+        return 2
     if "--ci" in sys.argv[1:]:
         return run_ci()
     if "--generate" in sys.argv[1:]:

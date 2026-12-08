@@ -29,4 +29,6 @@ public static class ArrayLambdaEndpoints
     public const string Visits = Root + "visits/visits";
 
     public const string Copays = Root + "copays/doses";
+
+    public const string RoutedDoses = Root + "routed-doses/doses";
 }

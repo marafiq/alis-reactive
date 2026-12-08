@@ -125,7 +125,7 @@ internal sealed partial class RequestPartsWriter
         var guard = _writer.NextBinding("partCondition");
         _captures.Add(new LetStatement(guard.Name, false, LetBinds.Line, _guards.Count == 0 ? held : new OpExpression(Operator.And, [_guards.Peek(), held])));
         _guards.Push(guard);
-        branch(_stage);
+        _writer.GuardedResults(Capture, () => branch(_stage));
         _guards.Pop();
         return _stage;
     }
@@ -492,6 +492,8 @@ internal sealed partial class RequestPartsWriter
         {
             var held = members.Where(names => names.Count > holder.Count && holder.SequenceEqual(names.Take(holder.Count))).ToArray();
             if (!held.All(_jsonGuards.ContainsKey)) continue;
+            var itHoldsAListPosition = held.Any(names => names.Skip(holder.Count).Any(step => step.IsIndex));
+            if (itHoldsAListPosition) continue;
             var whens = held.Select(names => (Expression)_jsonGuards[names]).Distinct().ToArray();
             yield return GuardedRecord(holder, whens.Skip(1).Aggregate(whens[0], (either, next) => new OpExpression(Operator.Or, [either, next])));
         }

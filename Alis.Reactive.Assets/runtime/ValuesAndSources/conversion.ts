@@ -22,6 +22,9 @@ interface DateText {
 interface NumberStyle {
   readonly decimal: string;
   readonly group: string;
+  readonly negative: string;
+  readonly positive: string;
+  readonly hyphen: boolean;
   readonly decimalPoint: boolean;
   readonly thousands: boolean;
   readonly exponent: boolean;
@@ -33,7 +36,13 @@ interface DecimalText {
   readonly exponent: number;
 }
 
-const invariantFloat: NumberStyle = { decimal: ".", group: ",", decimalPoint: true, thousands: false, exponent: true };
+const hyphenMinus = "-";
+
+const plusSign = "+";
+
+const invariantFloat: NumberStyle = { decimal: ".", group: ",", negative: hyphenMinus, positive: plusSign, hyphen: true, decimalPoint: true, thousands: false, exponent: true };
+
+const invariantInteger: NumberStyle = { decimal: ".", group: ",", negative: hyphenMinus, positive: plusSign, hyphen: true, decimalPoint: false, thousands: false, exponent: false };
 
 const earliestInstant = -62_135_596_800_000;
 
@@ -113,14 +122,15 @@ function numberText(held: number, negativeZero: string, culture: Culture): strin
   const at = written.indexOf("e");
   const exponent = Number(written.slice(at + 1));
   if (exponent < -4 || exponent >= 17) {
-    const sign = exponent < 0 ? "-" : "+";
-    return separated(written.slice(0, at), culture.decimal) + "E" + sign + String(Math.abs(exponent)).padStart(2, "0");
+    const sign = exponent < 0 ? culture.negative : culture.positive;
+    return separated(written.slice(0, at), culture) + "E" + sign + String(Math.abs(exponent)).padStart(2, "0");
   }
-  return separated(String(held), culture.decimal);
+  return separated(String(held), culture);
 }
 
-function separated(digits: string, decimal: string): string {
-  return digits.split(".").join(decimal);
+function separated(digits: string, culture: Culture): string {
+  const shown = digits.split(".").join(culture.decimal);
+  return shown.startsWith(hyphenMinus) ? culture.negative + shown.slice(hyphenMinus.length) : shown;
 }
 
 function asNumber(held: unknown, shape: NumberShape, culture: Culture): Read {
@@ -136,18 +146,29 @@ function styleOf(shape: NumberShape, culture: Culture): NumberStyle {
     case "view":
       return viewStyle(shape.of, culture);
     case "invariant":
-      return invariantFloat;
+      return invariantStyle(shape.of);
     default:
       return assertNever(shape.text);
+  }
+}
+
+function invariantStyle(of: NumberOf): NumberStyle {
+  switch (of) {
+    case "integer":
+      return invariantInteger;
+    case "fraction":
+      return invariantFloat;
+    default:
+      return assertNever(of);
   }
 }
 
 function viewStyle(of: NumberOf, culture: Culture): NumberStyle {
   switch (of) {
     case "integer":
-      return { decimal: culture.decimal, group: culture.group, decimalPoint: false, thousands: culture.integer.group, exponent: culture.integer.exponent };
+      return { decimal: culture.decimal, group: culture.group, negative: culture.negative, positive: culture.positive, hyphen: culture.hyphen, decimalPoint: false, thousands: culture.integer.group, exponent: culture.integer.exponent };
     case "fraction":
-      return { decimal: culture.decimal, group: culture.group, decimalPoint: true, thousands: culture.fraction.group, exponent: culture.fraction.exponent };
+      return { decimal: culture.decimal, group: culture.group, negative: culture.negative, positive: culture.positive, hyphen: culture.hyphen, decimalPoint: true, thousands: culture.fraction.group, exponent: culture.fraction.exponent };
     default:
       return assertNever(of);
   }
@@ -176,13 +197,9 @@ function numberOf(text: string, style: NumberStyle, shape: NumberShape): Read {
 }
 
 function writtenNumber(text: string, style: NumberStyle): string | undefined {
-  let at = pastNumberWhite(text, 0);
-  let written = "";
-  if (text.startsWith("+", at)) at += 1;
-  else if (text.startsWith("-", at)) {
-    written = "-";
-    at += 1;
-  }
+  const sign = signAt(text, pastNumberWhite(text, 0), style);
+  let at = sign.end;
+  let written = sign.written;
   let digits = false;
   let decimal = false;
   while (at < text.length) {
@@ -200,7 +217,7 @@ function writtenNumber(text: string, style: NumberStyle): string | undefined {
   }
   if (!digits) return undefined;
   if (style.exponent && (text.startsWith("e", at) || text.startsWith("E", at))) {
-    const power = exponentAt(text, at + 1);
+    const power = exponentAt(text, at + 1, style);
     if (power !== undefined) {
       written += "e" + power.written;
       at = power.end;
@@ -278,17 +295,19 @@ function magnitudeCompared(one: DecimalText, other: DecimalText): number {
   return oneDigits < otherDigits ? -1 : 1;
 }
 
-function exponentAt(text: string, from: number): { readonly written: string; readonly end: number } | undefined {
-  let at = from;
-  let written = "";
-  if (text.startsWith("+", at)) at += 1;
-  else if (text.startsWith("-", at)) {
-    written = "-";
-    at += 1;
-  }
-  const start = at;
+function exponentAt(text: string, from: number, style: NumberStyle): { readonly written: string; readonly end: number } | undefined {
+  const sign = signAt(text, from, style);
+  const start = sign.end;
+  let at = start;
   while (at < text.length && isDigit(text.charCodeAt(at))) at += 1;
-  return at === start ? undefined : { written: written + text.slice(start, at), end: at };
+  return at === start ? undefined : { written: sign.written + text.slice(start, at), end: at };
+}
+
+function signAt(text: string, at: number, style: NumberStyle): { readonly written: string; readonly end: number } {
+  if (startsWithSeparator(text, at, style.positive)) return { written: "", end: at + style.positive.length };
+  if (startsWithSeparator(text, at, style.negative)) return { written: hyphenMinus, end: at + style.negative.length };
+  if (style.hyphen && text.startsWith(hyphenMinus, at)) return { written: hyphenMinus, end: at + hyphenMinus.length };
+  return { written: "", end: at };
 }
 
 function startsWithSeparator(text: string, at: number, separator: string): boolean {

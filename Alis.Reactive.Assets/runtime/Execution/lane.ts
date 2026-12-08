@@ -43,18 +43,18 @@ export class Lane {
   }
 
   #replaces(context: Raised): void {
+    const replacing = this.#due.length > 0;
+    this.#due = [context];
+    if (replacing) return;
     for (const run of this.#inFlight) run.cut("replace");
     const [inItsOwnStep] = this.#inFlight.filter((run) => run.inItsStep);
     if (inItsOwnStep === undefined) {
-      this.#begins(context);
+      this.#beginsWhatIsDue();
       return;
     }
-    if (this.#due.length === 0) {
-      inItsOwnStep.afterItReturns(() => {
-        this.#beginsWhatIsDue();
-      });
-    }
-    this.#due = [context];
+    inItsOwnStep.afterItReturns(() => {
+      this.#beginsWhatIsDue();
+    });
   }
 
   #beginsWhatIsDue(): void {

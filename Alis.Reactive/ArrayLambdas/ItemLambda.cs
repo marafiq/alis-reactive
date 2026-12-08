@@ -152,8 +152,8 @@ internal sealed class ItemLambda
         _ when TranslatedMembers.Computes(read) => true,
         UnaryExpression { NodeType: ExpressionType.ArrayLength } => true,
         UnaryExpression { NodeType: ExpressionType.Convert or ExpressionType.ConvertChecked } valueOf => Computes(valueOf.Operand),
-        BinaryExpression { NodeType: ExpressionType.Coalesce } coalesce => Computes(coalesce.Left) && Computes(coalesce.Right),
-        ConditionalExpression choice => Computes(choice.IfTrue) && Computes(choice.IfFalse),
+        BinaryExpression { NodeType: ExpressionType.Coalesce } coalesce => Computes(coalesce.Left) || Computes(coalesce.Right),
+        ConditionalExpression choice => Computes(choice.IfTrue) || Computes(choice.IfFalse),
         _ => false,
     };
 
@@ -164,6 +164,22 @@ internal sealed class ItemLambda
     }
 
     private bool HoldsADecimalAsText(LinqExpression node) => ComparedTypes.IsDecimal(node.Type) && !Computes(node) && _form.Base.WritesItsNumberAsText(node.Type);
+
+    internal static FnExpression ReadingEveryKey(LambdaExpression key, HeldForm form, Operator comparison) => Outermost(key, form).EveryKeyRead(key, comparison);
+
+    internal static HeldForm FormOfAKey(LambdaExpression key, HeldForm form)
+    {
+        var keyed = Outermost(key, form);
+        var reading = keyed.Binding(new Dictionary<ParameterExpression, string> { [key.Parameters[0]] = keyed.NextItem });
+        return reading.Computes(key.Body) ? form.Computed : form;
+    }
+
+    private FnExpression EveryKeyRead(LambdaExpression key, Operator comparison)
+    {
+        var item = NextItem;
+        var read = KeyOf(key, item);
+        return new FnExpression([item], new OpExpression(Operator.Eq, [new OpExpression(comparison, [read, read]), new LitExpression(JsonSerializer.SerializeToElement(0))]));
+    }
 
     private FnExpression Sort(LambdaExpression key, Operator comparison, bool descending)
     {
@@ -192,6 +208,7 @@ internal sealed class ItemLambda
 
     private PlanExpression Read(LinqExpression node)
     {
+        RefuseACharReadAsItsNumber(node);
         var read = Unconverted(node);
         if (!ReadsAnItem(read)) return _form.Base.Beside(ViewValues.Of(read), read.Type);
         if (TranslatedMembers.TryTranslating(read, this, out var translated)) return translated;
@@ -202,7 +219,7 @@ internal sealed class ItemLambda
             UnaryExpression { NodeType: ExpressionType.ArrayLength } length => ListForms.Length(Read(length.Operand)),
             UnaryExpression { NodeType: ExpressionType.Convert or ExpressionType.ConvertChecked } valueOf => new OpExpression(Operator.NullableValue, [Read(valueOf.Operand)]),
             BinaryExpression { NodeType: ExpressionType.Coalesce } coalesce => Coalesced(coalesce),
-            ConditionalExpression choice => new OpExpression(Operator.Cond, [Term(choice.Test), Term(choice.IfTrue), Term(choice.IfFalse)]),
+            ConditionalExpression choice => new OpExpression(Operator.Cond, [Term(choice.Test), .. InOneForm(choice.IfTrue, choice.IfFalse)]),
             MemberExpression member => DataRead(member),
             _ => throw NoBrowserForm(read),
         };
@@ -272,8 +289,15 @@ internal sealed class ItemLambda
     {
         if (coalesce.Conversion is not null)
             throw Refused(coalesce, "converts its left side by a user-defined conversion, which the browser does not have; coalesce values of one type, or move the work to the server.");
-        return new OpExpression(Operator.Coalesce, [Term(coalesce.Left), Term(coalesce.Right)]);
+        return new OpExpression(Operator.Coalesce, InOneForm(coalesce.Left, coalesce.Right));
     }
+
+    private PlanExpression[] InOneForm(LinqExpression one, LinqExpression other)
+        => Computes(one) == Computes(other) ? [Term(one), Term(other)] : [InTheLiveForm(one), InTheLiveForm(other)];
+
+    private PlanExpression InTheLiveForm(LinqExpression node) => Computes(node) ? Term(node) : _form.Base.IntoLive(node.Type, Term(node), Choices.JoinsAValueWrittenOtherwise);
+
+    private PlanExpression BesideItsPartner(LinqExpression node, LinqExpression partner) => Computes(partner) && !Computes(node) ? InTheLiveForm(node) : NumberOf(node);
 
     private OpExpression Compared(BinaryExpression comparison, Operator op, bool orders)
     {
@@ -284,6 +308,7 @@ internal sealed class ItemLambda
         if (!leftReadsAnItem && !rightReadsAnItem) throw ViewValues.Computed(comparison);
         if (leftReadsAnItem && rightReadsAnItem)
         {
+            if (ComparedTypes.IsChar(left.Type) != ComparedTypes.IsChar(right.Type)) throw ACharReadAsItsNumber(ComparedTypes.IsChar(left.Type) ? left : right);
             RefuseAMemberInItsOwnFormBesideAnother(comparison, left, right);
             RefuseADateTheAppsConverterWrites(comparison, left.Type);
             RefuseADateTheAppsConverterWrites(comparison, right.Type);
@@ -291,11 +316,13 @@ internal sealed class ItemLambda
             var aMemberHoldsADecimalAsText = HoldsADecimalAsText(left) || HoldsADecimalAsText(right);
             if (orders && aMemberHoldsADecimalAsText) throw ViewValues.OrdersAValueWrittenAsText(TermOf(comparison), typeof(decimal));
             if (aMemberHoldsADecimalAsText) return EqualByValue(op, [Keys.Of(left.Type, Read(left), _form), Keys.Of(right.Type, Read(right), _form)]);
-            return new OpExpression(op, [Keys.Of(left.Type, NumberOf(left), _form), Keys.Of(right.Type, NumberOf(right), _form)]);
+            return new OpExpression(op, [Keys.Of(left.Type, BesideItsPartner(left, right), _form), Keys.Of(right.Type, BesideItsPartner(right, left), _form)]);
         }
 
         var member = leftReadsAnItem ? left : right;
         var held = leftReadsAnItem ? right : left;
+        var aCharBesideANumberOtherThanAnInt = ComparedTypes.IsChar(member.Type) && ComparedTypes.IsNumber(held.Type) && (Nullable.GetUnderlyingType(held.Type) ?? held.Type) != typeof(int);
+        if (aCharBesideANumberOtherThanAnInt) throw ACharReadAsItsNumber(member);
         if (ReadsItsOwnForm(member, out var inItsOwnForm)) return ComparedInItsOwnForm(comparison, op, orders, inItsOwnForm, held, leftReadsAnItem);
         RefuseADateTheAppsConverterWrites(comparison, member.Type);
         var writtenAs = ViewValues.WrittenAs(member, held);
@@ -394,6 +421,18 @@ internal sealed class ItemLambda
 
         return node;
     }
+
+    private static void RefuseACharReadAsItsNumber(LinqExpression node)
+    {
+        while (node is UnaryExpression { NodeType: ExpressionType.Convert or ExpressionType.ConvertChecked } conversion)
+        {
+            if (ComparedTypes.IsChar(conversion.Operand.Type) && ComparedTypes.IsNumber(conversion.Type)) throw ACharReadAsItsNumber(conversion.Operand);
+            node = conversion.Operand;
+        }
+    }
+
+    private static InvalidOperationException ACharReadAsItsNumber(LinqExpression read)
+        => Refused(read, "is a char read as its number, and the browser holds a char as its text, with no number; compare the char itself, such as d => d.Route == 'I', or move the work to the server.");
 
     internal bool ReadsAnItem(LinqExpression node) => new ItemFinder(_items.Keys).Finds(node);
 

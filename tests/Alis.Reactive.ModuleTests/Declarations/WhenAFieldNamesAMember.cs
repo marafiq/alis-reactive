@@ -17,7 +17,7 @@ public sealed class WhenAFieldNamesAMember
 
     private const string SortBy =
         "{\"version\":7,\"planId\":\"Alis.Reactive.ModuleTests.Declarations.Resident\"," +
-        "\"culture\":{\"name\":\"en-US\",\"collation\":\"en-US\",\"decimal\":\".\",\"group\":\",\"," +
+        "\"culture\":{\"name\":\"en-US\",\"collation\":\"en-US\",\"decimal\":\".\",\"group\":\",\",\"negative\":\"-\",\"positive\":\"\\u002B\",\"hyphen\":true," +
         "\"integer\":{\"group\":false,\"exponent\":false},\"fraction\":{\"group\":true,\"exponent\":true}}," +
         "\"timeZone\":{\"kind\":\"clock\"},\"trace\":{\"kind\":\"off\"}," +
         "\"vendors\":{\"native\":{\"locate\":{\"kind\":\"fn\",\"params\":[\"element\"],\"body\":{\"kind\":\"ref\",\"name\":\"element\"}}," +

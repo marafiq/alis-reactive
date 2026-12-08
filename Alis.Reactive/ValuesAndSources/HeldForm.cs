@@ -111,22 +111,24 @@ internal sealed class HeldForm
 
     internal Expression IntoLive<TValue>(Expression held) => IntoLive<TValue>(held, HeldIntoLive.TakenByALiveObject);
 
-    internal Expression IntoLive<TValue>(Expression held, WrittenOtherwise refusal) => MappedIntoLive<TValue>(held, new HeldIntoLive(_json, _read, refusal));
+    internal Expression IntoLive<TValue>(Expression held, WrittenOtherwise refusal) => IntoLive(typeof(TValue), held, refusal);
 
-    internal Expression NumbersAndDatesIntoLive<TValue>(Expression held) => MappedIntoLive<TValue>(held, null);
+    internal Expression IntoLive(Type type, Expression held, WrittenOtherwise refusal) => MappedIntoLive(type, held, new HeldIntoLive(_json, _read, refusal));
+
+    internal Expression NumbersAndDatesIntoLive<TValue>(Expression held) => MappedIntoLive(typeof(TValue), held, null);
 
     internal bool WritesItsNumberAsText(Type type) => ComparedTypes.IsNumber(type) && LiveShapes.Converts(DataOptions.GetTypeInfo(type), out _);
 
     internal Expression AsItsNumber(Type type, Expression held)
         => ComparedTypes.IsNumber(type) && LiveShapes.Converts(DataOptions.GetTypeInfo(type), out var shape) ? new AsExpression(held, shape) : held;
 
-    private Expression MappedIntoLive<TValue>(Expression held, HeldIntoLive? into)
+    private Expression MappedIntoLive(Type type, Expression held, HeldIntoLive? into)
     {
         if (Own is not { } own)
-            return _fromApp && LiveShapes.Converts(DataOptions.GetTypeInfo(typeof(TValue)), into, out var appShape) ? new AsExpression(held, appShape) : held;
+            return _fromApp && LiveShapes.Converts(DataOptions.GetTypeInfo(type), into, out var appShape) ? new AsExpression(held, appShape) : held;
         if (own.Member.HasItsOwnConverter)
             throw new InvalidOperationException($"A live object takes '{own.Read}' as JavaScript holds its type, and its own JSON converter writes it otherwise; pass the value from the server.");
-        return LiveShapes.Converts(own.Member.OwnForm().GetTypeInfo(typeof(TValue)), out var shape) ? new AsExpression(held, shape) : held;
+        return LiveShapes.Converts(own.Member.OwnForm().GetTypeInfo(type), out var shape) ? new AsExpression(held, shape) : held;
     }
 
     internal void RefuseAComputation()

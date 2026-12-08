@@ -12,4 +12,6 @@ public sealed class RosterRounds : Plugin
     }
 
     public MethodResult<int> Next() => Method<int>();
+
+    public MethodResult<int> NextLater() => MethodAsync<int>();
 }

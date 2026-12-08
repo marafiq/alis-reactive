@@ -23,7 +23,7 @@ const untraced: Raised["trace"] = {
 
 const plan: Raised["plan"] = {
   version: 7, planId: "ward",
-  culture: { name: "en-US", collation: "en-US", decimal: ".", group: ",", integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } },
+  culture: { name: "en-US", collation: "en-US", decimal: ".", group: ",", negative: "-", positive: "+", hyphen: true, integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } },
   timeZone: { kind: "clock" }, trace: { kind: "off" }, vendors: {}, objects: {}, handlers: [],
 };
 const send = {

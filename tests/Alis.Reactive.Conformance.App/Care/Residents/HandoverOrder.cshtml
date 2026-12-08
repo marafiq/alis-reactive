@@ -1,0 +1,22 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model HandoverOrder
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Carer handover";
+    var plan = Html.ReactivePlan<HandoverOrder>();
+}
+<h1>@Model.Shift shift handover</h1>
+<p>First room in carer order: <span id="first-room">-</span></p>
+<p id="handover-status">Waiting</p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Get(Model.Residents)
+        .OnSuccess<List<OrderedResident>>((residents, pipeline) =>
+        {
+            pipeline.Element("first-room").Text.Set(residents.Body.OrderBy(r => r.Carer!.Name, StringComparer.Ordinal).Find(r => true, r => r.Room));
+            pipeline.Element("handover-status").Text.Set("Ordered");
+        })));
+}
+@Html.RenderPlan(plan)

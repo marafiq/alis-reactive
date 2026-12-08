@@ -16,6 +16,9 @@ export interface Culture {
   readonly collation: string;
   readonly decimal: string;
   readonly group: string;
+  readonly negative: string;
+  readonly positive: string;
+  readonly hyphen: boolean;
   readonly integer: NumberText;
   readonly fraction: NumberText;
 }

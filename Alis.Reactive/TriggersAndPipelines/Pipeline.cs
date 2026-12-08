@@ -57,8 +57,8 @@ public sealed partial class Pipeline<TModel>
     {
         var vendor = component.Vendor;
         _writer.Content.Uses(vendor.Name, vendor.Grammar);
-        _writer.Content.Declares(id, new ElementLocator(id, vendor.Name));
-        component.Reach(new Reached(new ObjExpression(id), _writer));
+        var objectId = _writer.Content.DeclaresElement(id, vendor.Name);
+        component.Reach(new Reached(new ObjExpression(objectId), _writer));
         return component;
     }
 

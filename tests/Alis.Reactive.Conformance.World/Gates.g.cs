@@ -103,6 +103,7 @@ public enum TracingGate
 {
     Trigger,
     Attempt,
+    Redirect,
     Respond,
     SlotCall,
     Route,

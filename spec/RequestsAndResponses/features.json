@@ -525,6 +525,31 @@
         {
           "id": "X10.37",
           "rung": "behavior"
+        },
+        {
+          "id": "M6.X48001",
+          "rung": "behavior",
+          "defect": "A method a JSON member reads under a parts condition is called when the condition fails: the request's parts write the method's binding before the condition's and guard only the read of its result, so a plugin counts what the request never sent (D10.16)."
+        },
+        {
+          "id": "M6.X48006",
+          "rung": "refusal",
+          "defect": "An async method a request's guarded part calls runs whether or not its condition holds: the let that binds its result is written into the handler before the request, so the method is awaited before the condition is read (D10.16). The rewrite refuses it where the view renders: \"An async method is called under a condition on a request's parts, which are read when the request is sent and await nothing there; call the method under a When around the request, and set the part from its result.\""
+        },
+        {
+          "id": "M6.X48002",
+          "rung": "behavior",
+          "defect": "A JSON body member past a list position, the only member its item sets, leaves with the list under a failed parts condition: the holder above the list is guarded as a holder only guarded members fill, so the body is {} where the item keeps its place (D10.16)."
+        },
+        {
+          "id": "M6.X48004",
+          "rung": "behavior",
+          "defect": "A hidden input inside a request's container whose name differs by case alone from a member the request sets is sent beside it, first, and both hosts bind a form's names ignoring case and the first value, so the endpoint binds the hidden one (D9.15, D13.4)."
+        },
+        {
+          "id": "M6.X48007",
+          "rung": "behavior",
+          "defect": "A container whose inputs write a list position past one no input inside it writes is sent with the hole, and both hosts end the list at the hole, so the member past it is lost: the capture stops the request, as an item left out ends the list there (D9.10, D13.3)."
         }
       ],
       "promises": [
@@ -952,6 +977,46 @@
           "outcome": "The first GET ends ?Name=Ada and the page reads Called Ada.",
           "opposite": "With the box checked the GET ends ?Name=Bea and the page reads Called Bea.",
           "defect": "The guarded input drops the Set member as an unguarded one does, so with the box unchecked the GET carries no Name and the page reads Called by no name."
+        },
+        {
+          "for": "M6.X48001",
+          "page": "A round sign-off page whose Count the round checkbox guards, in a JSON body, r => r.Round set from the roster-rounds plugin's Next, whose Sign off button POSTs that body and writes the answer into Signed off, and whose Count a round button writes the plugin's Next into Rounds counted; the endpoint answers Round and the round it bound, starting at 0.",
+          "gesture": "Click Sign off with Count the round unticked, then click Count a round.",
+          "outcome": "The POST's body is {} and Signed off reads Round 0, and Rounds counted reads 1: the plugin counted no round for the sign-off.",
+          "opposite": "With Count the round ticked, the body is {\"round\":1}, Signed off reads Round 1, and Rounds counted reads 2.",
+          "defect": "The plugin's Next called at its line, before the condition, so Rounds counted reads 2."
+        },
+        {
+          "for": "M6.X48006",
+          "page": "A round sign-off page under the refusals with the checkbox Count the round, whose Sign off posts Json(body => body.When(the box's Checked).Then(counted => counted.Set(r => r.Round, the roster-rounds plugin's async NextLater()))).",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with \"An async method is called under a condition on a request's parts, which are read when the request is sent and await nothing there; call the method under a When around the request, and set the part from its result.\"",
+          "opposite": "A synchronous method under the same condition renders, and is not called while the box is clear (M6.X48001).",
+          "defect": "The async method is not refused, so the page renders and the method runs while the box is clear."
+        },
+        {
+          "for": "M6.X48002",
+          "page": "A dose note page whose Late checkbox guards, in a JSON body, r => r.Doses[0].Note as Late, and whose Send the note button POSTs that body; the endpoint answers Bound, the count of doses it bound and the first dose's note, a note starting at unnoted.",
+          "gesture": "Click Send the note with Late unticked.",
+          "outcome": "The POST's body is {\"doses\":[{}]}: the note leaves its item, which keeps its place, and the answer reads Bound 1 unnoted.",
+          "opposite": "With Late ticked, the body is {\"doses\":[{\"note\":\"Late\"}]} and the answer reads Bound 1 Late.",
+          "defect": "The list left out with its item's only member, so the body is {} and the answer reads Bound 0 with no dose."
+        },
+        {
+          "for": "M6.X48004",
+          "page": "A resident rename page whose container holds a hand-written hidden input named name holding Ada Okafor and a hidden input named Ward holding North, and whose Rename to Ada Hart button POSTs the container URL-encoded with Set(r => r.Name, \"Ada Hart\"); the endpoint answers Renamed to, the name and the ward it bound.",
+          "gesture": "Click Rename to Ada Hart.",
+          "outcome": "The POST's body is Ward=North&Name=Ada+Hart and the answer reads Renamed to Ada Hart in North.",
+          "opposite": "The hidden Ward, whose name no member the request sends holds, is sent beside the member.",
+          "defect": "The hidden name compared by its case, so the body is name=Ada+Okafor&Ward=North&Name=Ada+Hart and the answer reads Renamed to Ada Okafor in North."
+        },
+        {
+          "for": "M6.X48007",
+          "page": "A family page whose container renders a text box for m => m.Members[1].Name alone, holding Ben, and whose Save the family button writes Sending, then POSTs the container URL-encoded and writes the answer into Saved; the endpoint answers Saved and the names it bound. The same view renders a text box for m => m.Members[0].Name, holding Ada, before it on the family of both members.",
+          "gesture": "Click Save the family on the family of the second member.",
+          "outcome": "The request stops before it is sent: Sending reads Sending, Saved keeps its dash, and the console holds one error, \"Input 'Members[1].Name' writes position 1 of a list inside container 'family-members', and no input inside it writes position 0, so the endpoint's list would end before it on both hosts.\"",
+          "opposite": "On the family of both members, the body is Members%5B0%5D.Name=Ada&Members%5B1%5D.Name=Ben and Saved reads Saved Ada and Ben.",
+          "defect": "The hole sent, so the body is Members%5B1%5D.Name=Ben and the endpoint binds no member."
         }
       ],
       "verdicts": [
@@ -1723,6 +1788,31 @@
         {
           "id": "X10.42",
           "rung": "refusal"
+        },
+        {
+          "id": "M6.X45006",
+          "rung": "behavior",
+          "defect": "A Content-Disposition parameter's unquoted value is cut at its first space and checked in part, so filename*=UTF-8''June notes.txt saves the download as June: the value is read whole, up to the ; that ends it, and a raw space is outside RFC 8187's value characters, so the request stops naming its address (D10.20)."
+        },
+        {
+          "id": "M6.X45007",
+          "rung": "behavior",
+          "defect": "A charset inside another parameter's quoted value of the Content-Type is read as the body's, so text/plain; profile=\"ward;charset=windows-1252;rev=2\"; charset=utf-8 decodes the UTF-8 body café as cafÃ©, where RFC 9110 and .NET's MediaTypeHeaderValue read the charset utf-8 (D10.6)."
+        },
+        {
+          "id": "M6.X48003",
+          "rung": "behavior",
+          "defect": "A date the request sent is handed to a plugin by reference: the runtime copies an object or a list it hands on and hands a Date as it is, so a plugin that moves the date it is given moves the run's record, and a later read of the request reads the moved date (D10.18)."
+        },
+        {
+          "id": "M6.X48005",
+          "rung": "behavior",
+          "defect": "A reply's read of a dictionary member an input sent under a key of digits reads nothing: the run records the key it reads back from the field's name as a list position, so the record holds position 7 where the plan reads \"007\" (D10.19)."
+        },
+        {
+          "id": "M6.X46006",
+          "rung": "behavior",
+          "defect": "A request whose success route writes an element whose id starts with `$` leaves that element out of its busy targets, since the C# reads every object id that starts with `$` as a plugin's, and a route that writes no other element holds the page instead (D10.21)."
         }
       ],
       "promises": [
@@ -2010,6 +2100,46 @@
           "outcome": "The page is refused where the view renders with \"'sent => sent.Photo' is a file the request sends in its form data, and a reply reads back no file: the browser's File is not the file the endpoint binds; read what the reply needs from the file's input.\"",
           "opposite": "A reply's read of a hidden input the container sent in its form data renders and reads it back (X10.39).",
           "defect": "The read of a file part is not refused, so the page renders and its reply reads nothing back for the photo it sent."
+        },
+        {
+          "for": "M6.X45006",
+          "page": "A notes export page whose Export under a spaced name downloads a file the endpoint names filename*=UTF-8''June notes.txt, and whose Export the notes downloads one named filename*=UTF-8''June-notes.txt; each request's Finally writes Export ended and its Chained writes Exported.",
+          "gesture": "Click Export under a spaced name; in a second world click Export the notes.",
+          "outcome": "The page reads Export ended, Exported keeps its dash, the console holds one error and the endpoint was sent one request.",
+          "opposite": "Export the notes saves the download June-notes.txt and the page reads Exported.",
+          "defect": "The value cut at its space passes as June, so the browser saves the file June and Exported shows."
+        },
+        {
+          "for": "M6.X45007",
+          "page": "A GET of text whose action answers café in UTF-8 with Content-Type text/plain; profile=\"ward;charset=windows-1252;rev=2\"; charset=utf-8, its route setting a text from the body.",
+          "gesture": "Click Load note.",
+          "outcome": "The text reads café.",
+          "opposite": "Answered with Content-Type text/plain; charset=windows-1252 and café in windows-1252, the text reads café.",
+          "defect": "The charset read from inside the quoted profile, so the text reads cafÃ©."
+        },
+        {
+          "for": "M6.X48003",
+          "page": "A visit booking page whose Book the visit button GETs the booking with r => r.Visit, 7 December 2026 at 14:30, in its query, and in its success route hands booked.Request.Read(r => r.Visit) to the visit-calendar plugin's Mark, which moves the date it is given back to the Sunday that starts its week, then writes the same read into Booked for.",
+          "gesture": "Click Book the visit.",
+          "outcome": "Booked for reads 2026-12-07T14:30:00, the date the request sent.",
+          "opposite": "The plugin keeps its own copy, moved to Sunday, and the run's record keeps what the request sent.",
+          "defect": "The Date handed by reference, so Booked for reads 2026-12-06T14:30:00."
+        },
+        {
+          "for": "M6.X48005",
+          "page": "A room codes page whose container holds a text box bound to m => m.Codes[\"007\"], holding K4, and whose Save the codes button POSTs the container URL-encoded, writing the answer into Saved and saved.Request.Read(r => r.Codes[\"007\"]) into Code sent; the endpoint answers each room and its code.",
+          "gesture": "Click Save the codes.",
+          "outcome": "The POST's body is Codes%5B007%5D=K4, Saved reads room 007 K4, and Code sent reads K4.",
+          "opposite": "An input under a list position is recorded under its position, as the plan's step is a number there.",
+          "defect": "The key recorded as position 7, so Code sent reads nothing."
+        },
+        {
+          "for": "M6.X46006",
+          "page": "The census panels, whose Load the tally sends the third count's GET, the answer gate holding its answer, and whose success route writes the count into the tally, an output labelled Tally whose id is $tally.",
+          "gesture": "Click Load the tally, then release the held answer.",
+          "outcome": "While the answer is held the busy indicator reads Busy: $tally and the tally is busy; once released the tally reads 3 and the indicator Busy: none.",
+          "opposite": "Load third, whose route writes only inside a condition, holds the page: the indicator reads Busy: the page.",
+          "defect": "The C# drops the $tally element from the busy targets, so the request holds the page and the indicator reads Busy: the page."
         }
       ],
       "verdicts": [

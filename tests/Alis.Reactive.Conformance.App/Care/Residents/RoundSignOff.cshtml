@@ -1,0 +1,27 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model RoundSignOff
+@{
+    Layout = "/Care/Residents/_ScriptedLayout.cshtml";
+    ViewData["Title"] = "Round sign-off";
+    var plan = Html.ReactivePlan<RoundSignOff>();
+}
+<h1>Round sign-off of the @Model.Wing</h1>
+@(Html.InputField(plan, m => m.CountTheRound, options => options.Label("Count the round")).NativeCheckBox())
+<button type="button" @Html.Raises(plan, RoundSignOffs.SignOff)>Sign off</button>
+<button type="button" @Html.Raises(plan, RoundSignOffs.CountARound)>Count a round</button>
+<p>Signed off: <span id="signed-off">-</span></p>
+<p>Rounds counted: <span id="rounds-counted">-</span></p>
+@{
+    Html.On(plan, trigger => trigger
+        .CustomEvent(RoundSignOffs.SignOff, pipeline => pipeline
+            .Post<RoundSigned>(RoundSignOffEndpoints.Signed, request => request.Json(body => body
+                .When(pipeline.Input(m => m.CountTheRound).Component<NativeCheckBox>().Checked)
+                .Then(counted => counted.Set(r => r.Round, pipeline.Plugin<RosterRounds>().Next()))))
+            .OnSuccess(Content.Text, (signed, pipeline) => pipeline.Element("signed-off").Text.Set(signed.Body)))
+        .CustomEvent(RoundSignOffs.CountARound, pipeline => pipeline.Element("rounds-counted").Text.Set(pipeline.Plugin<RosterRounds>().Next())));
+}
+@Html.RenderPlan(plan)

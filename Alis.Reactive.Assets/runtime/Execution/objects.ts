@@ -33,7 +33,7 @@ export function handed(target: Expression, held: unknown, context: Context): unk
     const locator = locatorOf(context, target.id);
     if (locator.kind === "plugin" && (locator.name === formPlugin || providedByTheRuntime(locator.name))) return held;
   }
-  return Array.isArray(held) || (typeof held === "object" && held !== null && isPlainData(held)) ? structuredClone(held) : held;
+  return Array.isArray(held) || held instanceof Date || (typeof held === "object" && held !== null && isPlainData(held)) ? structuredClone(held) : held;
 }
 
 function isPlainData(held: object): boolean {

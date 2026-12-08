@@ -20,7 +20,7 @@ public sealed class WhenAViewRendersUnderACulture
         var rendered = Views.TextOf(html.RenderPlan(plan));
 
         Assert.That(rendered, Is.EqualTo(
-            ScriptOpen + "\"culture\":{\"name\":\"de-DE\",\"collation\":\"de-DE\",\"decimal\":\",\",\"group\":\".\"," + TheHostsNumberText + ScriptClose));
+            ScriptOpen + "\"culture\":{\"name\":\"de-DE\",\"collation\":\"de-DE\",\"decimal\":\",\",\"group\":\".\",\"negative\":\"-\",\"positive\":\"\\u002B\",\"hyphen\":true," + TheHostsNumberText + ScriptClose));
     }
 
     [Test]
@@ -33,7 +33,7 @@ public sealed class WhenAViewRendersUnderACulture
         var rendered = Views.TextOf(html.RenderPlan(plan));
 
         Assert.That(rendered, Is.EqualTo(
-            ScriptOpen + "\"culture\":{\"name\":\"\",\"collation\":\"en\",\"decimal\":\".\",\"group\":\",\"," + TheHostsNumberText + ScriptClose));
+            ScriptOpen + "\"culture\":{\"name\":\"\",\"collation\":\"en\",\"decimal\":\".\",\"group\":\",\",\"negative\":\"-\",\"positive\":\"\\u002B\",\"hyphen\":true," + TheHostsNumberText + ScriptClose));
     }
 }
 

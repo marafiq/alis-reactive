@@ -34,7 +34,7 @@ const fields: Inputs = { own: field("Nights", ["nights"], convertedFrom(literal(
 function plan(inputs: Inputs = fields, containers: Containers = intake, planId = "Admission"): Plan {
   return {
     version: 7, planId,
-    culture: { name: "en-US", collation: "en-US", decimal: ".", group: ",", integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } },
+    culture: { name: "en-US", collation: "en-US", decimal: ".", group: ",", negative: "-", positive: "+", hyphen: true, integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } },
     timeZone: { kind: "clock" }, trace: { kind: "off" }, vendors: {}, handlers: [],
     objects: { $model: { kind: "plugin", name: "alis.model", key: "", listen: { kind: "method", subscribe: "addEventListener", unsubscribe: "removeEventListener" }, data: { kind: "model", inputs, containers } } },
   };
@@ -302,6 +302,39 @@ describe("when an input is checked live", () => {
     owner.release();
     expect(inputs.liveChecksOf("own")).toStrictEqual([]);
     expect(inputs.entries()).toStrictEqual([]);
+  });
+});
+
+describe("when an input's member is read for what its container sends", () => {
+  const reading = (reads: string[]): ((expression: Source) => unknown) => {
+    const read = (expression: Source): unknown => {
+      if (expression.kind === "ref") {
+        reads.push(expression.name);
+        return reads.length;
+      }
+      if (expression.kind === "as") return read(expression.expr);
+      return literalValue(expression);
+    };
+    return read;
+  };
+  const nights = field("Nights", ["nights"], convertedFrom({ kind: "ref", name: "nights" }));
+
+  test("a member that is no text is read once per capture and converted from that one read", () => {
+    const reads: string[] = [];
+    const inputs = page(new Map([["intake", new Set(["own"])]]));
+    inputs.join(plan({ own: nights }), new Visit(), "on the page", reading(reads));
+    expect(inputs.sent("intake", "Admission")).toStrictEqual({ nights: 1 });
+    expect(reads).toStrictEqual(["nights"]);
+  });
+
+  test("a live check reads the one capture its body is written from", () => {
+    const reads: string[] = [];
+    const inputs = page(new Map([["intake", new Set(["own"])]]));
+    const read = reading(reads);
+    const checked = { intake: { model: "Admission", prefix: { name: "", path: [] }, summary: "intake_summary", live: [{ validator: "AdmissionRules", ruleSet: "default", body: { kind: "ref", name: "body" } }] } } satisfies Containers;
+    inputs.join(plan({ own: nights }, checked), new Visit(), "on the page", expression => (expression.kind === "ref" && expression.name === "body" ? inputs.sent("intake", "Admission") : read(expression)));
+    expect(inputs.liveChecksOf("own").map(check => check.body)).toStrictEqual([{ nights: 1 }]);
+    expect(reads).toStrictEqual(["nights"]);
   });
 });
 

@@ -9,7 +9,7 @@ namespace Alis.Reactive.ModuleTests.InputsAndIds;
 [SetCulture("en-US")]
 public sealed class WhenAViewRendersARequestContainer
 {
-    private const string Head = """{"version":7,"planId":"Alis.Reactive.ModuleTests.InputsAndIds.Family","culture":{"name":"en-US","collation":"en-US","decimal":".","group":",","integer":{"group":false,"exponent":false},"fraction":{"group":true,"exponent":true}},"timeZone":{"kind":"clock"},"trace":{"kind":"off"},"vendors":{},"objects":{"$model":{"kind":"plugin","name":"alis.model","key":"","listen":{"kind":"method","subscribe":"addEventListener","unsubscribe":"removeEventListener"},"data":{"kind":"model","inputs":{},"containers":{""";
+    private const string Head = """{"version":7,"planId":"Alis.Reactive.ModuleTests.InputsAndIds.Family","culture":{"name":"en-US","collation":"en-US","decimal":".","group":",","negative":"-","positive":"\u002B","hyphen":true,"integer":{"group":false,"exponent":false},"fraction":{"group":true,"exponent":true}},"timeZone":{"kind":"clock"},"trace":{"kind":"off"},"vendors":{},"objects":{"$model":{"kind":"plugin","name":"alis.model","key":"","listen":{"kind":"method","subscribe":"addEventListener","unsubscribe":"removeEventListener"},"data":{"kind":"model","inputs":{},"containers":{""";
     private const string Tail = """}}}},"handlers":[]}""";
 
     [Test]
@@ -45,7 +45,7 @@ public sealed class WhenAViewRendersARequestContainer
         html.On(plan, trigger => trigger.DomReady(pipeline => reached = pipeline.Container<Family>("kin")));
         Assert.That(reached, Is.Not.Null);
         var json = MoveInPlans.JsonOf(html.RenderPlan(plan));
-        Assert.That(json, Is.EqualTo("""{"version":7,"planId":"Alis.Reactive.ModuleTests.InputsAndIds.MoveIn","culture":{"name":"en-US","collation":"en-US","decimal":".","group":",","integer":{"group":false,"exponent":false},"fraction":{"group":true,"exponent":true}},"timeZone":{"kind":"clock"},"trace":{"kind":"off"},"vendors":{},"objects":{"$document":{"kind":"plugin","name":"alis.document","key":"","listen":{"kind":"method","subscribe":"addEventListener","unsubscribe":"removeEventListener"},"data":{"kind":"none"}}},"handlers":[{"on":"$document","path":[],"event":"ready","payload":[],"members":"required","policy":"overlap","do":[]}]}"""));
+        Assert.That(json, Is.EqualTo("""{"version":7,"planId":"Alis.Reactive.ModuleTests.InputsAndIds.MoveIn","culture":{"name":"en-US","collation":"en-US","decimal":".","group":",","negative":"-","positive":"\u002B","hyphen":true,"integer":{"group":false,"exponent":false},"fraction":{"group":true,"exponent":true}},"timeZone":{"kind":"clock"},"trace":{"kind":"off"},"vendors":{},"objects":{"$document":{"kind":"plugin","name":"alis.document","key":"","listen":{"kind":"method","subscribe":"addEventListener","unsubscribe":"removeEventListener"},"data":{"kind":"none"}}},"handlers":[{"on":"$document","path":[],"event":"ready","payload":[],"members":"required","policy":"overlap","do":[]}]}"""));
         Assert.That(PlanSchema.ProblemsOf(json), Is.Empty);
         Assert.That(html.ViewContext.Writer.ToString(), Is.EqualTo(""));
     }

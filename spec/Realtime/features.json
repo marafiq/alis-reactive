@@ -291,6 +291,21 @@
         {
           "id": "X21.17",
           "rung": "behavior"
+        },
+        {
+          "id": "M10.X45001",
+          "rung": "behavior",
+          "defect": "A member a pushed message lacks reads nothing, where data reads its start (D4.2): a pushed Welcome whose data is {} makes welcome.Read(w => w.Accepted) read nothing, where the value System.Text.Json binds for it under the app's options, the 0 a new Welcome holds, is the read (D21.4, D5.7)."
+        },
+        {
+          "id": "M10.X45004",
+          "rung": "behavior",
+          "defect": "A reconnect offer whose show or hide throws, or returns a promise that rejects, breaks the connection's lifecycle: a throwing show escapes before a stream that gave up runs its closed steps, and a rejected promise goes unhandled, where each logs one error naming the plugin and its member and the lifecycle goes on (D21.11)."
+        },
+        {
+          "id": "M10.X45008",
+          "rung": "behavior",
+          "defect": "The browser's own open or error event of a stream's connection is read as a declared message named open or error: a stream that declares Message<WardNote>(\"open\") logs at every healthy connection that its server sent the event open, whose data is not JSON, where a message is a MessageEvent the endpoint wrote and the browser's own events run no message handler (D21.4)."
         }
       ],
       "promises": [
@@ -441,6 +456,30 @@
           "opposite": "The stream giving up runs only its Closed steps: board-given-up reads given up and ward-note keeps the text the message wrote.",
           "defect": "A message or a push named closed shares the connection's lifecycle event, so the browser never listens for it on the wire and ward-note or feed-note stays empty; or the stream giving up runs the message's handler with no data.",
           "observes": "Realtime.tla:Message"
+        },
+        {
+          "for": "M10.X45001",
+          "page": "The ward notes page, whose WardBoard stream's Welcome handler writes the message's Accepted, an int, into board-call; the endpoint's own Welcome on connection holds accepted 1, and the harness pushes on WardBoard the messages the test names, their data as written.",
+          "gesture": "Open the ward notes and wait until board-call reads 1. Push through the harness a welcome whose data is {\"accepted\":3}, then one whose data is {}.",
+          "outcome": "board-call reads 0 after the second push, the Accepted a new Welcome holds.",
+          "opposite": "After the first push board-call reads 3.",
+          "defect": "The member the message lacks reads nothing, so the second push leaves board-call empty."
+        },
+        {
+          "for": "M10.X45004",
+          "page": "The ward notes page, whose WardBoard stream's Closed handler writes given up into board-given-up, under a layout whose own script provides reconnect, an offer whose show throws The offer's banner is torn.; a second layout's own offer returns from show a promise rejected with The offer's banner did not load.",
+          "gesture": "Open the ward notes under the first layout, wait until board-call reads 1, then refuse WardBoard through the harness; in a second world do the same under the second layout.",
+          "outcome": "board-given-up reads given up, and the console holds The plugin 'reconnect' threw from show(retry): The offer's banner is torn.",
+          "opposite": "Under the second layout board-given-up reads given up, and the console holds The plugin 'reconnect' rejected from show(retry): The offer's banner did not load.",
+          "defect": "show's throw escapes before the closed steps run, so board-given-up stays empty; or the rejected promise goes unhandled, so the console holds no error naming it."
+        },
+        {
+          "for": "M10.X45008",
+          "page": "The ward notes page, whose WardBoard stream declares WardOpens, a message named open, and ChartingError, a message named error, each a WardNote whose Text the page writes into ward-opens and charting-error; the harness pushes on WardBoard the messages the test names, their data as written.",
+          "gesture": "Open the ward notes and wait until board-call reads 1. Push through the harness an open whose data is {\"text\":\"Visiting opens at two.\"}, then an error whose data is {\"text\":\"The night chart was signed twice.\"}.",
+          "outcome": "ward-opens reads Visiting opens at two., charting-error reads The night chart was signed twice., and the console holds no error.",
+          "opposite": "Before the pushes the connection opened and board-call reads 1.",
+          "defect": "The browser's own open event reaches the open handler with no data, so the console holds The stream '/care/round/live/endpoints/ward-board' sent the event 'open', whose data is not JSON."
         }
       ],
       "verdicts": [

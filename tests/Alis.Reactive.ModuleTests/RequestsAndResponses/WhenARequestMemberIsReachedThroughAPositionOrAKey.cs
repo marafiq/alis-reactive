@@ -158,7 +158,7 @@ public sealed class WhenARequestMemberIsReachedThroughAPositionOrAKey
     }
 
     [Test]
-    public void a_json_body_list_item_whose_every_member_a_condition_guards_keeps_its_position_and_its_list_is_the_holder_left_out()
+    public void a_json_body_list_item_whose_every_member_a_condition_guards_keeps_its_position_and_its_list_is_never_left_out()
     {
         var plan = RequestPage.Rendered(pipeline =>
         {
@@ -166,9 +166,7 @@ public sealed class WhenARequestMemberIsReachedThroughAPositionOrAKey
             pipeline.Post<WardOrder>("/orders", request => request.Json(body => body.When(desk.Urgent).Then(urgent => urgent.Set(r => r.Items[0].Name, "Aspirin"))));
         });
         Assert.That(RequestPage.Field(RequestPage.Send(plan, "body"), "guarded").GetRawText(), Is.EqualTo(
-            """{"kind":"list","items":[""" +
-            """{"kind":"record","fields":[{"name":"path","value":{"kind":"list","items":[{"kind":"lit","value":"items"}]}},{"name":"when","value":{"kind":"ref","name":"partCondition1"}}]},""" +
-            """{"kind":"record","fields":[{"name":"path","value":{"kind":"list","items":[{"kind":"lit","value":"items"},{"kind":"lit","value":"0"},{"kind":"lit","value":"name"}]}},{"name":"when","value":{"kind":"ref","name":"partCondition1"}}]}]}"""));
+            """{"kind":"list","items":[{"kind":"record","fields":[{"name":"path","value":{"kind":"list","items":[{"kind":"lit","value":"items"},{"kind":"lit","value":"0"},{"kind":"lit","value":"name"}]}},{"name":"when","value":{"kind":"ref","name":"partCondition1"}}]}]}"""));
         Assert.That(PlanSchema.ProblemsOf(plan), Is.Empty);
     }
 

@@ -10,7 +10,7 @@ using Alis.Reactive.TypeKnowledge;
 
 namespace Alis.Reactive.ValuesAndSources;
 
-internal static class Literals
+internal static partial class Literals
 {
     private const long LastWholeNumberJavaScriptHolds = 9007199254740991L;
     private const int DigitsEveryDoubleCarriesBack = 15;
@@ -60,6 +60,20 @@ internal static class Literals
         if (declared.IsList(out var item) && written.ValueKind == JsonValueKind.Array)
         {
             foreach (var held in written.EnumerateArray()) RefuseBesideASource(held, item);
+            return;
+        }
+
+        if (declared.IsDictionary(out _, out var entry) && written.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var held in written.EnumerateObject()) RefuseBesideASource(held.Value, entry);
+            return;
+        }
+
+        if (declared.Kind == JsonTypeInfoKind.Object && written.ValueKind == JsonValueKind.Object)
+        {
+            var contract = declared.ContractItWasWrittenBy(written);
+            foreach (var member in contract.Properties)
+                if (written.TryGetProperty(member.Name, out var held)) RefuseBesideASource(held, contract.Options.GetTypeInfo(member.PropertyType));
             return;
         }
 
@@ -127,7 +141,7 @@ internal static class Literals
         JsonTypeInfo<decimal> or JsonTypeInfo<decimal?> => WhyJavaScriptReadsAnother(written.GetDecimal()),
         JsonTypeInfo<long> or JsonTypeInfo<long?> => WhyJavaScriptReadsAnother(written.GetInt64()),
         JsonTypeInfo<ulong> or JsonTypeInfo<ulong?> => WhyJavaScriptReadsAnother(written.GetUInt64()),
-        _ => string.Empty,
+        _ => WhyAWideNumber(written, declared),
     };
 
     private static InvalidOperationException Refused(string member, string? value, string reason)
@@ -144,7 +158,7 @@ internal static class Literals
             decimal number when SignificantDigits(number) > DigitsEveryDoubleCarriesBack => PastTheDigits,
             long number when number is < -LastWholeNumberJavaScriptHolds or > LastWholeNumberJavaScriptHolds => PastTheWholeNumbers,
             ulong number when number > LastWholeNumberJavaScriptHolds => PastTheWholeNumbers,
-            _ => string.Empty,
+            _ => WhyAWideValue(value),
         };
 
     private static Expression Live<TValue>(TValue value, AppJson json)
@@ -152,6 +166,24 @@ internal static class Literals
         var literal = Of(value, json);
         return LiveShapes.Converts(json.LiveForm.GetTypeInfo(typeof(TValue)), out var shape) ? new AsExpression(literal, shape) : literal;
     }
+
+    private static string WhyAWideNumber(JsonElement written, JsonTypeInfo declared)
+    {
+        var reason = string.Empty;
+        WhyAWideNumberReadsAnother(written, declared, ref reason);
+        return reason;
+    }
+
+    private static string WhyAWideValue(object? value)
+    {
+        var reason = string.Empty;
+        WhyAWideValueReadsAnother(value, ref reason);
+        return reason;
+    }
+
+    static partial void WhyAWideNumberReadsAnother(JsonElement written, JsonTypeInfo declared, ref string reason);
+
+    static partial void WhyAWideValueReadsAnother(object? value, ref string reason);
 
     private static bool IsWhole(decimal number) => decimal.Truncate(number) == number;
 

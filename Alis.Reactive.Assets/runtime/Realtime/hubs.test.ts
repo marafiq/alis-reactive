@@ -127,7 +127,7 @@ class SlotOwner implements Owner {
 function planNaming(...urls: string[]): PlanDocument {
   return {
     version: 7, planId: "round",
-    culture: { name: "en-US", collation: "en-US", decimal: ".", group: ",", integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } },
+    culture: { name: "en-US", collation: "en-US", decimal: ".", group: ",", negative: "-", positive: "+", hyphen: true, integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } },
     timeZone: { kind: "clock" }, trace: { kind: "off" }, vendors: {},
     objects: Object.fromEntries(urls.map((url) => ["$hub:" + url, {
       kind: "plugin", name: "alis.hub", key: url,
@@ -176,7 +176,9 @@ function page(waits: Waits = waitsNothing) {
     logs: (error) => {
       errors.push(error);
     },
-  }, new ReconnectOffer(() => contract));
+  }, new ReconnectOffer(() => contract, (error) => {
+    errors.push(error);
+  }));
   const connection = (url: string) => connections.find(([at]) => at === url)?.[1] ?? new Connection();
   const heard: string[] = [];
   const hears = (url: string, ...names: string[]) => {

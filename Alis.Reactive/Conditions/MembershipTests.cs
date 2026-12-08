@@ -14,7 +14,8 @@ namespace Alis.Reactive.Conditions;
 /// </summary>
 /// <remarks>
 /// A value is one of the values when it equals one of them as <c>Eq</c> compares the two, so a date or a time is
-/// never compared as its text. A source the page cannot read is neither in nor out, so neither <c>In</c> nor
+/// never compared as its text, and a float or double the app's JSON writes as text is refused where the view renders,
+/// as <c>Eq</c> refuses it. A source the page cannot read is neither in nor out, so neither <c>In</c> nor
 /// <c>NotIn</c> holds over it, and a value that is null lies between no bounds.
 /// </remarks>
 public static class MembershipTests
@@ -87,6 +88,8 @@ public static class MembershipTests
         var written = source.Form.Beside(values);
         var holdsAnObject = written.Value.EnumerateArray().Any(item => item.ValueKind is JsonValueKind.Object or JsonValueKind.Array);
         if (holdsAnObject) throw Comparisons.ComparesObjects();
+        var aFractionWrittenAsText = ComparedTypes.IsBinaryFraction(typeof(TValue)) && written.Value.EnumerateArray().Any(item => item.ValueKind == JsonValueKind.String);
+        if (aFractionWrittenAsText) throw Comparisons.ComparesAFractionWrittenAsText();
         return new Computed<bool>(new OpExpression(Operator.Includes, [written, source.Expression]), source.Form.Computed);
     }
 

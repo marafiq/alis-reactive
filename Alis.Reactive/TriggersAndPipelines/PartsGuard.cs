@@ -25,7 +25,12 @@ public sealed class PartsGuard<TParts>
     }
 
     /// <summary>Writes the parts the request sends when the condition is true.</summary>
-    /// <remarks>A branch writes any number of parts, and each is left out when the condition is not true.</remarks>
+    /// <remarks>
+    /// A branch writes any number of parts, and each is left out when the condition is not true: its value is not read and
+    /// a method its value calls is not called. An async method called in the branch is refused where the view renders;
+    /// call it under a <c>When</c> around the request. A JSON member past a list position leaves its item, which keeps its
+    /// place.
+    /// </remarks>
     /// <param name="branch">The parts sent under the condition.</param>
     /// <returns>The request's parts, which take more.</returns>
     public TParts Then(Action<TParts> branch) => _staged(_parts.Guarded(_stage, _condition, stage => branch(_staged(stage))));

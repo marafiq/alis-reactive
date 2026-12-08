@@ -206,7 +206,7 @@ Terms used throughout:
   takes beside it, and a number shape's blank a JSON number, as the input's number is one and System.Text.Json reads a
   JSON number under every number handling. The browser chooses no default by shape.
 - D3.7 A number goes into JSON as a JSON number. Into form data it goes as its text with the decimal
-  separator of the culture the view renders under, which C# writes into the request argument, because both
+  separator and the signs of the culture the view renders under (M2.X44002), which C# writes into the request argument, because both
   hosts bind form values under the request's culture (`probe:core-form-decimal-culture`,
   `probe:mvc5-form-current-culture`). Into the query and the route it goes as its invariant text, because both hosts
   bind those under the invariant culture (`probe:core-query-decimal-invariant`, `probe:mvc5-query-invariant-culture`).
@@ -259,25 +259,30 @@ Terms used throughout:
   - The net48 door N10.6 writes System.Text.Json instead. A text no row of `spec/Core/conversions.md`
     converts to a date reads nothing.
 - D3.11 Culture is the server's, never the browser's (the owner, 2026-11-06). C# writes the view's culture
-  into the plan once: its name, its decimal separator, its group separator and its collation, the tag the
-  browser's collator orders text by (the culture's name, `en` for the invariant culture, D6.13). Every
+  into the plan once: its name, its decimal separator, its group separator, its negative and positive signs, whether
+  its parse takes a hyphen-minus as the negative sign too, and its collation, the tag the browser's collator orders text by (the culture's name, `en` for the invariant culture, D6.13). Every
   culture-dependent conversion and comparison in the browser uses it, and none reads the browser's locale:
   - An input's text converts to a number as the endpoint's host binds that number's .NET type under the
     view's culture. On net10, a decimal, double or float takes the group separator, an exponent and
     surrounding white space (`probe:core-form-decimal-group`). On net48, it takes `NumberStyles.Float`, which
     refuses a group separator (`probe:mvc5-decimal-float-style`, `probe:mvc5-number-format-from-culture`).
     An integer refuses both separators on both hosts (`probe:core-form-int-culture`, `probe:mvc5-int-integer-style`).
-    So under de-DE, `1.5` reads 15 on net10 and nothing on net48, as each server binds it. C# writes a number shape's
+    So under de-DE, `1.5` reads 15 on net10 and nothing on net48, as each server binds it. The sign before the
+    number and before its exponent is the culture's, and a hyphen-minus too where the plan's `hyphen` holds, so under
+    sv-SE, whose negative sign is U+2212, `−7` and `-7` both read -7 (M2.X44002). C# writes a number shape's
     `overflow` from that host's parsing of the member's .NET type: text past the double's range binds infinity for
     net10's `float` and `double`, and nothing for integers, `decimal` and net48's numbers.
     A `long`'s or `ulong`'s text past ±9007199254740991, the whole numbers a JavaScript number holds exactly
     (`probe:js-number-safe-integer`), is refused in the browser with a message of its own, as D7.7 refuses such a
     literal: C# writes those bounds as its shape's `least` and `most`, and a checked input shows "The value '{text}'
     for {name} is past ±9007199254740991, the whole numbers a browser holds exactly." and is not sent.
-  - A URL parameter's text converts to a number under the invariant culture, as both hosts bind the query.
+  - A URL parameter's text converts to a number under the invariant culture, as both hosts bind the query: an
+    integer's with `NumberStyles.Integer`, which takes no decimal point and no exponent, so `?beds=7.0` binds the
+    member's start (`probe:mvc5-int-integer-style`, `probe:core-form-int-culture`, M2.X44001), a fraction's with
+    `NumberStyles.Float`.
   - A number shows as text the way .NET writes it under the view's culture: JavaScript's shortest digits,
-    the culture's decimal separator, no group separator. A double below 1E-04 or from 1E+17 up is written in
-    .NET's exponent form, `E`, a sign and at least two digits (`probe:core-number-text-culture`,
+    the culture's decimal separator and negative sign, no group separator, so under sv-SE -7 shows `−7` (M2.X44002).
+    A double below 1E-04 or from 1E+17 up is written in .NET's exponent form, `E`, the culture's sign and at least two digits (`probe:core-number-text-culture`,
     `probe:core-number-text-exponent`).
     Negative zero reads the shape's `negativeZero`: C# formats the declared number type's zero on this host under
     the view's culture, retaining the sign for net10's `float` and `double`, and writing unsigned zero for integers,
@@ -795,8 +800,10 @@ Terms used throughout:
 - D6.11 `Sum` agrees with .NET for each number type. Over `double` it is JavaScript's addition, the same IEEE 754
   addition .NET does, left to right. Over `decimal` it is decimal arithmetic, the owner's finance standard
   (2026-11-06): each term's places are read from its shortest text, the terms are added as `BigInt` whole numbers
-  at the largest scale among them, and the point is placed once, so 0.1 + 0.2 is 0.3 as in .NET. An exact sum
-  rounds nothing. The owner set two app-wide knobs, places (2) and rounding (`MidpointRounding.ToEven` unless the
+  at the largest scale among them, and the point is placed once, so 0.1 + 0.2 is 0.3 as in .NET. The sum is exact
+  while the running total's digits fit a decimal's 96 bits at its scale; a total that needs more drops places,
+  rounding half to even, as .NET's decimal addition does at each term, so 1E28, 0.1 and -1E28 sum to 0 as in .NET,
+  the tenth dropped at the second term (M4.X47005). The owner set two app-wide knobs, places (2) and rounding (`MidpointRounding.ToEven` unless the
   app chooses `AwayFromZero`). They apply only where an operation must round: a division, an average, a value
   fitted to its places. Sums and comparisons stay exact, so a dose of 0.125 mg stays 0.125 (the owner, 2026-11-06). A decimal the app sends as a JSON number keeps
   about 15 significant digits when the browser parses it; an app whose amounts need more sends decimals as text,
@@ -854,7 +861,11 @@ Terms used throughout:
   - Equality (`==`, `!=`) compares a member with a value written as a JSON scalar or null, or two members of one type
     written as a scalar: a number, text, `bool`, `char`, `Guid` or an enum, and a date or a time by its key (below). A
     value written as an object or a list is refused, and so are two members of a type that is not a scalar: the browser
-    compares objects by reference.
+    compares objects by reference. Two members held in two forms, one a value the browser computes (a text's
+    `Length`, a date's part) and one read as the app's JSON writes it, compare in the live form (D7.7), as two sources
+    a comparison joins do: a number the app writes as text is converted by `as` (M4.X12) and an enum is mapped by its
+    rows, so `v.At.DayOfWeek == v.Booked` compares the day's number with the booked day's where the app's JSON writes
+    the day by name (M4.X47002).
   - Ordering (`<`, `<=`, `>`, `>=`) compares a member with a value written as a JSON number or null, or a `char` with a
     `char`. A value written as text is refused, which covers an enum the app writes by name and a number the app writes
     as text; a date or a time is ordered by its key (below). Between two members it compares number types, `char`, and
@@ -889,7 +900,13 @@ Terms used throughout:
     number does not.
   - A cast between `decimal` and `float` or `double` is refused (X6.50): .NET rounds `(decimal)0.30000000000000004` to
     0.3 and `(double)1E-28m` to 1.0000000000000001E-28, where the browser keeps the number it parsed. A whole number
-    or a `char` converted to `decimal` keeps its value, and the lambda reads through it (X6.51).
+    converted to `decimal` keeps its value, and the lambda reads through it (X6.51). A `char` converted to a number,
+    `(decimal)d.Route` or `(int)d.Route`, is refused where the view renders wherever the lambda takes it as that
+    number: a `Sum` term, a `Select`'s field, an order key, a choice's arm, and a comparison with a member that is no
+    `char` or with a value the view holds as a number other than `int`. The browser holds a `char` as its text and no
+    operator reads its code, so `Sum(d => (decimal)d.Route)` over a route 'I' would stop on "I" where .NET adds 73
+    (M4.X47003). A `char` compared with a `char`, which C# writes as both converted to `int` (`d.Route == 'I'`, its
+    `'I'` folded to 73), reads the char itself.
   - A conversion a type declares for itself, a user-defined conversion in C#'s terms (`d.Seal == "S4"` through
     `DoseSeal`'s implicit operator to text), is refused at every position of a list's lambda (X6.49), as it is in `??`
     (X6.33): the browser has no conversion the app wrote. `decimal`'s exact conversions are the closed set the lambda
@@ -933,8 +950,10 @@ Terms used throughout:
     (X4.13). Outside a list's lambda, a source carries its form (D7.7).
 - D6.13 `OrderBy(key)` and `OrderByDescending(key)` write `call(list, ["toSorted"], [fn(a, b)])` whose body compares
   the key read from each item, the two items swapped for descending, so items with equal keys keep their list order
-  as .NET's stable sort keeps it. C# picks the comparison from the key's type and how the app's JSON writes it, where
-  the view renders: a key written as a JSON number compares as numbers (`compareNumbers`), a `bool` puts false first
+  as .NET's stable sort keeps it. C# picks the comparison from the key's type and the form the key is held in, where
+  the view renders: a key the browser computes, a text's `Length` or a choice one of whose arms it computes (D6.14),
+  is in the live form (D7.7), and any other key is as the app's JSON writes it (M4.X47001). A key written as a JSON
+  number compares as numbers (`compareNumbers`), a `bool` puts false first
   (`compareBooleans`), a `char` compares by its code unit (`compareOrdinal`), a date or a time compares its key
   (D6.12) by code unit (`compareOrdinal`, `probe:js-key-text-order`, `probe:js-span-key-order`), and null comes first, as
   `Comparer<T>.Default` puts it. A nullable value key binds the overload whose sample is the underlying type's value.
@@ -951,12 +970,22 @@ Terms used throughout:
   order by its own locale. `OrderBy(key, StringComparer.Ordinal)` orders by UTF-16 code unit, as .NET's ordinal
   comparer does. A key member the item lacks reads its start first (D4.2), so `OrderBy(d => d.Refills)` sorts a dose the app
   omitted at 0 as 0. A key that reads nothing, past a holder that holds null, or holds a value its comparison does not
-  compare, stops the pipeline.
+  compare, stops the pipeline, the key of a list of one item too: the `list` `toSorted` is called on is the list's
+  `filter` by an `fn(item)` that compares the item's key with itself by the sort's comparison and keeps the item
+  on 0, which every key that reads compares, since JavaScript's `toSorted` compares nothing in a list of one item.
+  .NET reads each key as it enumerates the order: on .NET 10, enumerating `OrderBy(r => r.Carer!.Name)` over one
+  item whose carer is null, or taking its `First`, throws, where its `Count()` and `ToList()` skip the key of a
+  list of one, which the view's list does not follow (M4.X47004).
 - D6.14 A list's lambda chooses between values as C# does, each term read only when it is reached (D4.7).
   `a ?? b` writes `op(coalesce, a, b)`: it reads `a` when `a` holds a value, and `b` when `a` holds null or reads
   nothing, so `d.Carer.Name ?? "unassigned"` is "unassigned" for a dose whose carer is null, where .NET throws.
   `test ? a : b` writes `op(cond, test, a, b)`: it reads `a` when the test reads true, and `b` when it reads false or
-  nothing, as a condition holds only on true (D8.9). A nullable's `HasValue` is `neq` of it and null, so it reads
+  nothing, as a condition holds only on true (D8.9). A choice, `??` or `?:`, whose two terms are held in two forms,
+  one a value the browser computes (a text's `Length`, a date's part) and one read as the app's JSON writes it, takes
+  both in the live form, as D7.7 joins two sources a choice joins: a number the app writes as text is converted by
+  `as` and an enum is mapped by its rows. The choice is then a value the browser computes wherever it goes, a
+  comparison, an order key or a `Select`'s list, so under options that write numbers as text
+  `(w.ShowsName ? w.Name.Length : w.Characters) == 3` compares numbers whichever term it reads (M4.X47001). A nullable's `HasValue` is `neq` of it and null, so it reads
   nothing past a holder that holds null (D8.9); its `Value` is `op(nullableValue, x)`, the value, or nothing where the
   nullable holds null and .NET throws, as a text operator reads nothing on null (`spec/Core/translated-members.md`).
   A cast from a nullable to a type that holds no null, `(int)d.Priority`, is its `Value`, as the compiler writes it,
@@ -1391,7 +1420,8 @@ Terms used throughout:
     form. A date or a time a comparison joins is read by its key (D6.12), so a `DateTime` in the app's form meets a
     live one by its wall time.
   - A live number is a JavaScript number, so a literal written into one that JavaScript would read as another value
-    is refused where the view renders, and by ALIS033 at build when it is a constant (X7.13): NaN and ±Infinity,
+    is refused where the view renders, at any depth of an object, a dictionary or a list the view writes, an `Int128`
+    and a `UInt128` as a `long` (M2.X44004), and by ALIS033 at build when it is a constant (X7.13): NaN and ±Infinity,
     which no JSON number holds (`probe:core-stj-live-nan`); a `decimal` of more than 15 significant digits, the
     digits every double carries back (`probe:js-number-fifteen-digits`); and a whole number past ±9007199254740991,
     `Number.MAX_SAFE_INTEGER` (`probe:js-number-safe-integer`). The rule refuses some longer literals JavaScript
@@ -1609,7 +1639,7 @@ Terms used throughout:
   in its own form follows D6.12's rules (POC 13f-iii); two sources in the two base forms meet by D7.7's rules: a literal it is
   compared with by `Eq` or `NotEq` is written in its form, and an ordering (X8.19), a type that is not a scalar (X8.20),
   two sources where either is in its own form (X8.21), and a `float` or `double` written as text or a `decimal` its own
-  converter writes as text (X8.22) are refused. A `decimal` the options or number handling write as text is compared
+  converter writes as text (X8.22) are refused, by `In` and `NotIn` over values the view holds as by `Eq` (M3.X44003). A `decimal` the options or number handling write as text is compared
   by `Eq` and `NotEq` through `eqDecimal`, by value (D6.12, X8.26). A date or a time compares by its key (D6.12), so a
   `DateTime` in the app's form meets a live one by its wall time, and the redesign's date pages hold as their tests
   expect (X8.27).
@@ -1946,7 +1976,8 @@ Terms used throughout:
     with a name and not disabled, MVC's `HiddenFor` and its antiforgery field among them, is sent under its own name
     with its value in a URL-encoded or a multipart body, read when the container is captured; a framework input that
     renders one is sent once, as that framework input. A member the request sends under that name, by `Set`, by an input
-    or as its antiforgery field, replaces it, and so does one it leaves out where it reads nothing or holds its blank; a
+    or as its antiforgery field, replaces it, its name compared ignoring case as both hosts bind a form's names, and
+    so does one it leaves out where it reads nothing or holds its blank; a
     part whose condition failed was never gathered (D10.16) and replaces nothing. A JSON body and a GET's query carry
     none: a JSON member is named by the endpoint's contract and a hidden text has no declared type, and an antiforgery
     token never rides in a URL (the lead, within the owner's decision of 2026-11-25). A form the view writes around a
@@ -2310,7 +2341,8 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
   `Run.tla:FinallyOnlyWhenLoaded`).
 - D10.4 A request follows a redirect that ends on the page's own origin, and the response it ends at is the
   request's answer: its status and body pick the route (`probe:fetch-follows-relative-redirect`). A redirect
-  that ends on another origin is refused.
+  that ends on another origin is refused. The browser makes each hop itself, with the attempt's headers, so a hop
+  that carries the trace headers to another origin is preflighted there first (D20.3).
 - D10.5 The outcomes are closed, and exactly one route runs for each, by D10.13:
 
   | Outcome | Route |
@@ -2339,7 +2371,9 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
   `Failure.Outcome` content (D10.5, X10.30); a route of kind none reads no body, so a 204 runs its `OnSuccess`.
 
   Text and HTML are decoded by the `charset` their `Content-Type` names, else as UTF-8, through `TextDecoder`, since
-  fetch's `text()` decodes UTF-8 whatever the header says (`probe:fetch-text-ignores-charset`). A HEAD answer has no
+  fetch's `text()` decodes UTF-8 whatever the header says (`probe:fetch-text-ignores-charset`). The `charset` is a
+  parameter of the media type, read as RFC 9110, section 5.6.6, reads parameters, as .NET's `MediaTypeHeaderValue`
+  reads it: text inside another parameter's quoted value names no charset (M6.X45007). A HEAD answer has no
   body, so a HEAD request's routes are of kind none. C# writes `Accept` from the success route's kind alone, with no
   `*/*`, because net10 does not respect an `Accept` that holds `*/*` and answers a string action as JSON only to
   `application/json` (`probe:core-accept-weighted`): `application/json` for JSON, `text/*` for text, `text/html` for
@@ -2414,14 +2448,17 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
     (`Alis.Reactive/PlanAuthoring/Requests/ResponseBuilder.cs:116`,
     `Alis.Reactive/PlanAuthoring/Requests/RequestExtensions.cs:42`).
   - A part the request sends takes a condition: a member `Set`, a named input, a header and a file part.
-    When the condition fails, the part is left out, as if it were never gathered: its value is not read and a
-    named input is not looked up. The endpoint binds the member's starting value (D9.10), and the check reads
+    When the condition fails, the part is left out, as if it were never gathered: its value is not read, a method
+    its value calls is not called and a named input is not looked up; an async method called there is refused
+    where the view renders, since nothing awaits between the condition and the send, naming a `When` around the
+    request as the cure. The endpoint binds the member's starting value (D9.10), and the check reads
     the member as the endpoint binds it (Q16). A header the defaults configure is sent where the request's own
     header of its name is left out (D9.12).
     A part whose condition fails is never sent as nothing, which a nullable member would bind as null.
     A member past a list position in a JSON body takes a condition as any member does: when it fails the member
-    leaves its item, which keeps its place, and a holder that is a list position is never left out, since a JSON list
-    leaves out no position and the items after it would move into its place. A list position itself set under a
+    leaves its item, which keeps its place, and a holder that is a list position, or that holds one, is never left
+    out, so `Rows[0].Name` alone under a failed condition sends `{"rows":[{}]}`, since a JSON list leaves out no
+    position and the items after it would move into its place. A list position itself set under a
     condition is refused where the view renders, for the same reason (X9.31).
   - A chained request whose condition fails is not sent, and the steps after the first request run. A
     parallel branch whose condition fails sends nothing and settles at once.
@@ -2454,7 +2491,8 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
     A `Parallel`'s requests start in one turn and send what the page held then.
   - A response's data belongs to its run. The plan has no door that writes into it, and the generated contract types
     it read-only, so the runtime's own code cannot write into it either. A step that hands it, or any data value, to a
-    vendor or to a plugin an app registers (a `set` or a call argument) hands a structured copy
+    vendor or to a plugin an app registers (a `set` or a call argument) hands a structured copy, a `Date` handed
+    alone among them, so a plugin that moves the date it is given moves its own copy
     (`probe:js-structured-clone-separate`). The runtime's own plugins, `alis.document`, `alis.model`, `alis.form` and
     `alis.slot`, read what the run holds, so the run's record of each input it sent, with the name and the path it sent
     it by, reaches the check with the table's own entries.
@@ -2482,7 +2520,9 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
   every data path does (Q1, Q2). Each is a source (Q7) in its route and in the block `Chained` runs (D10.9), and in
   every block inside them (D8.8); the steps after the request do not read it, since no door hands them the reply
   (`ReplyOutsideItsRoute`, `Schema.tla:RefsReadTheirBlock`).
-  The reply reads back a member the request sent in its path, query or form data. The plan keeps no sent JSON body, so
+  The reply reads back a member the request sent in its path, query or form data, under the steps the plan sent it
+  by: a dictionary key of digits stays its text, so an input bound to `Codes["007"]` reads back under `"007"`. The
+  plan keeps no sent JSON body, so
   a read of a member the request sent in its JSON body, or of the request whole when that body sends a member, is
   refused where the view renders; the cure is the value read from its source, or the member sent in the path, query
   or form data. A HEAD route reads the status and the headers, and an OPTIONS route reads its
@@ -2493,7 +2533,10 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
   of RFC 6266, section 4.3, before its `filename`, since MVC 5 writes a non-ASCII name as `filename*` alone
   (`probe:mvc5-file-name-rfc2231`) and net10 writes both, the `filename` with underscores
   (`probe:core-file-disposition`); a response with neither is named by the last segment of the request's path, as a
-  browser names a link's download. A `filename*` outside RFC 8187's UTF-8 form, and a `filename*` or a path segment
+  browser names a link's download. A parameter's value is read whole, up to the `;` that ends it, so
+  `filename*=UTF-8''June notes.txt` holds a raw space, outside RFC 8187's form, a header .NET's
+  `ContentDispositionHeaderValue` refuses too (M6.X45006). A `filename*` outside RFC 8187's UTF-8 form, and a
+  `filename*` or a path segment
   that does not decode, stop the request naming its address, as a response with no name does: a name changed in
   decoding is not the name the server wrote.
 - D10.21 The defaults name a busy indicator and a notice, each a contract the core owns and a component fulfils: the
@@ -3000,6 +3043,10 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     never overwrites a newer one. The aborted request runs no route, and each of its `Finally` layers whose
     `WhileLoading` completed runs once (D10.23). A run it reaches in a `Finally` finishes that `Finally`
     (`Run.tla:ReplacedFinallyGoesOn`) and runs nothing after it (`Lanes.tla:ReplacedRunRunsNothingAfter`).
+    The new run begins once the cut returns, so a `Finally` the cut runs at once runs first: a raise of the same
+    handler that `Finally` makes replaces the one that cut it, so only the last raise begins
+    (`Lanes.tla:ReplacedRunRunsNoRoute`, M17.X45003), and a `Finally` that disposes the owner leaves none to begin
+    (`Lanes.tla:DisposedRunsNothingMore`, M17.X45002).
   - `skip` starts nothing while a run is in flight, so a save clicked twice sends once.
 - D11.8 Dispose ends its owner's runs first, then releases what the owner holds.
   - A request in flight is aborted through its fetch's abort signal and runs no route. Each of its `Finally`
@@ -3293,7 +3340,10 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     container that is one: the rewrite keeps its target and its detail and drops that match;
   - the slots whose containers it holds;
   - the plans whose scripts it holds, content the server rendered inside a slot's container included. Such
-    content belongs to that slot from boot, so the slot's first load or unload releases it.
+    content belongs to that slot from boot, so the slot's first load or unload releases it. The browser learns a slot
+    when a plan first names it, at boot or at a later load, and what the page held there at boot that the slot still
+    holds then belongs to the slot from that moment, so a card that first names the slot and closes leaves it held;
+    what a step added there belongs to no one (D12.9, M18.X46003).
 - D12.4 A slot's load replaces its content, and its unload empties it. Before either, the slot releases every
   owner whose container is inside its content, innermost first, then itself. An owner's release runs in a
   closed order, and what each step calls is closed:
@@ -3319,7 +3369,11 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
   owner and its step. Then the content is replaced, which throws to no one: a custom element's callbacks are reactions
   the HTML Standard invokes with "report" (HTML Standard 4.13.6), and `alis:mount` is a dispatch, as in step 2. A load
   mounts the content and starts its new owner, which subscribes once, so no listener piles up across loads, a throwing
-  release's included. Then the step that loaded or unloaded stops its pipeline with one error that names each owner
+  release's included. A load whose owner a release ended while its content mounted (a component's mount raised an
+  event whose handler unloaded or loaded the slot, or the slot around it) starts none of the content's plans, since
+  their scripts left with that owner (M9.X46002). A replacement that throws all the same, a container's own method,
+  ends the placement with one error naming the slot, which stops the step that asked for it, a step waiting on the
+  release included, or is logged when that step's run has ended, so no step waits on a placement that never comes. Then the step that loaded or unloaded stops its pipeline with one error that names each owner
   and the step that threw, and each `Finally` of the requests the step is inside runs, as any stop runs them. The page
   is consistent, every owner released and the new one started, and the pipeline does not go on as if the release had
   been clean. This is no catch-and-continue (principle 8): no error is dropped or given a default, and each reaches
@@ -3599,10 +3653,14 @@ plans name.
   that binds the name, as the container sends it, under a prefix the member past it (D14.8)
   (`container.Read(m => m.Member)`, N13.1): what the endpoint binds from what the container sends. It runs in its step
   and reads the inputs inside the element then, so an input a slot loads into the container counts from its load, and
-  one whose slot unloads counts no more. One input reads its value (N3.3), so a blank or unconverted one reads the
+  one whose slot unloads counts no more. One input reads its value (N3.3) once per capture, its component's member
+  read once and converted from that one read, and a live check reads the one capture its body is written from, so
+  a blank or unconverted one reads the
   member's start (D3.6); a member no input inside the container binds reads its start (D4.2); two inputs under the name
   stop it (D13.4), and so do a container whose element the page lacks, a list input whose item reads nothing where the
-  item admits none, an input left out under a list index that leaves its item no field and an input inside the container
+  item admits none, an input left out under a list index that leaves its item no field, an input at a list position
+  past one no input inside the container writes, since an item left out ends the list there on both hosts (D9.10),
+  and an input inside the container
   that its prefix does not open, as each stops the container's request (D9.15, D9.10, D14.8) (`ContainerRead.tla`). A
   page-wide read by binding name is refused: two views can bind one name, so on a page a name names no single input.
   That ends the chain of guesses that read the last contributed input, then the plan's own. C# writes the read as a
@@ -3794,7 +3852,10 @@ and a request's state, which no node holds: it is its `request` statement's, in 
   - At composition, in the browser:
     - R14.6 a plan holding an input id a live plan already holds is not started. One error names the id, and
       each plan by its id and its place, the page or the slot that holds its script, since a plan carries no view
-      and two plans of one model share an id. A slot's content that renders an id the page holds is the same case.
+      and two plans of one model share an id. A slot's content that renders an input id a live plan holds is the same
+      case, checked before the load releases or replaces anything: an id held by a plan the load does not release
+      stops the load with that one error, and the slot keeps what it held, so the page never holds two elements of
+      one id and its reads find its own input (`Partials.tla:PageReadFindsEachAttachedInput`, M9.X46001).
     - R14.7 a step that sets the text or HTML of an element that is or holds a held slot, one a live plan names or
       whose content has a live owner (D12.9), stops, with one error naming the first held slot at or inside the
       element in document order (X12.12).
@@ -3941,8 +4002,8 @@ and a request's state, which no node holds: it is its `request` statement's, in 
 - `X14.6` analyzer (D14.5): a JSON request over a number-keyed dictionary entry is refused with "{member} sits under
   '{prefix}', a dictionary entry keyed by a number, which JSON reads as a list position: send this request
   with AsFormData()." At build by ALIS030, and where the view renders on code it does not follow (D18.6): new:N18.7.
-- `X14.7` behavior: a slot's content that renders an input id the page holds runs none of its handlers, and the
-  console names the id and both plans with their places.
+- `X14.7` behavior: a slot's content that renders an input id the page holds is not loaded and runs none of its
+  handlers, and the console names the id and both plans with their places.
 - `X14.8` behavior: an `EditorFor` template's input of `NextOfKin.Name` shows the page's server message for
   `NextOfKin.Name` beside it, and the page's rule checks it.
 - `X14.9` behavior (D13.2, D14.1, D14.2): one partial rendered by `PartialFor` for two members posts each card's own values.
@@ -5692,6 +5753,10 @@ Each Schema.tla invariant is the browser's need, and each mutant drops the one r
   and to no other origin. The endpoint's activities, the validation door's among them, join that trace. A slot's
   content is rendered by a traced request, so its plan's trace context is the server's span, and nested partials nest
   in the trace. The trace context is the run's, as its blocks' abort signals are (Q11), and `HttpSend` carries none.
+  An answer that redirects is followed by the browser itself, which keeps the attempt's headers across the hop (the
+  Fetch Standard's HTTP-redirect fetch), so a hop to another origin carries them and that origin's preflight decides
+  them: one that allows them receives them, and one that refuses them leaves the attempt reading `network`
+  (`Tracing.tla`'s `Redirect`, X20.4).
 - D20.4 The spans are closed: a plan's boot, a handler run, a send and each of its attempts, a `MethodAsync`, a
   consumer's confirm among them, since the core names no consumer (D17.9), a hub invoke, each block of an `all`, and a
   slot's load and unload. A slot's span is a child of the run that calls it, from the call until the slot holds what
@@ -5722,7 +5787,9 @@ Each Schema.tla invariant is the browser's need, and each mutant drops the one r
   `System.Diagnostics.DiagnosticSource` package, pinned to one version (gate 1, C8), and joining an inbound `traceparent` takes the
   app's ASP.NET instrumentation module, a fact U7's first step probes on verify-net48 before the unit claims it.
 - D20.9 Tracing changes nothing a plan does: on and off run the same statements in the same order with the same
-  results, and the port returns nothing the runtime reads.
+  results, and the port returns nothing the runtime reads. One hop is the browser's, never the plan's: an attempt that
+  carries the trace headers and is redirected to another origin whose preflight refuses them reads `network`, where
+  the same attempt without them reads `redirect` (D10.4, D20.3, `Tracing.tla:TracingChangesOnlyARefusedHop`).
 - D20.11 A retry is always traced (the owner, 2026-11-06: downstream services act on it, by standard headers). Every
   attempt after a send's first sends `traceparent` with the sampled flag set, so the server's parent-based sampler
   records the endpoint and what it calls, and W3C `baggage` with `http.request.resend_count`, OpenTelemetry's name
@@ -5770,6 +5837,9 @@ Each Schema.tla invariant is the browser's need, and each mutant drops the one r
   under the page's trace id.
 - `X20.3` behavior (D20.4, D20.6, M26.D1): a handler replaced while its request is in flight lists its run span ended with the outcome replaced.
 - `X20.4` behavior (D20.3): with the trace on, a request to another origin carries no `traceparent`, which that endpoint echoes.
+  A GET to the page's own origin that its endpoint redirects to another origin is preflighted there with the trace
+  headers: an origin that refuses them receives one OPTIONS and the request reads `network`, one that allows them
+  receives the OPTIONS and the GET and the request reads `redirect`, and a redirect within the page's origin keeps them.
 - `X20.5` behavior (D20.2, D20.6, D20.9, M26.D1): with an exporter that throws on every span, a save succeeds and the console shows one error.
 - `X20.7` behavior (D20.11): with the trace off, a GET retried after a 503 reaches the endpoint the second time with a sampled
   `traceparent` and `baggage` holding `http.request.resend_count=1`, which the endpoint echoes, and the first time with
@@ -5809,7 +5879,11 @@ Each Schema.tla invariant is the browser's need, and each mutant drops the one r
 - D21.3 A server event is declared once, its name and its message type, and the endpoint that writes it and the view
   that listens to it share that declaration, as an app event's dispatcher and listener do (G9). A hub's methods are
   declared once the same way, for the calls a view makes and the pushes it receives.
-- D21.4 A message is data (D5.7): a member it lacks reads nothing.
+- D21.4 A message is data (D5.7): a member it lacks reads its start, the value System.Text.Json binds for it under
+  the app's options, as D4.2 reads data, so a pushed `{}` reads each member as a new message of its class holds it
+  (M10.X45001).
+  - A message named `open` or `error` runs its handler with the data its endpoint wrote. The browser's own `open` and
+    `error` events of the connection carry no message, so they run no message handler and log nothing (M10.X45008).
   - A server-sent event whose data is not JSON, and a hub push that holds more than one argument, or one that is not
     an object, is a message the framework did not produce. It is logged once as an error, no handler runs, and the
     next message runs.
@@ -5851,6 +5925,9 @@ Each Schema.tla invariant is the browser's need, and each mutant drops the one r
     calls show when the count leaves 0 and hide when it returns to 0. A connection leaves the count when it opens or its
     last holder releases it (D12.6), so a retry keeps the offer until a connection opens, and a retry that fails keeps it
     shown (`Realtime.tla:OfferNeverHidesEarly`, `Realtime.tla:OfferNeverStaysShown`).
+  - A `show` or `hide` that throws, or that returns a promise that rejects, logs one error naming the plugin, its
+    member and what it threw, and the connection's lifecycle goes on: a connection that gave up runs its closed steps
+    and stays counted (M10.X45004).
   - An app that renders a stream or a hub chooses at startup, `ShowReconnect()` or `NoReconnectOffer()`, as it chooses
     antiforgery (D9.22). A view that names one in an app without the choice is refused, naming both, since a page whose
     connection gave up, with no offer and no `closed` steps, goes stale and shows nothing. Under `ShowReconnect()`, a

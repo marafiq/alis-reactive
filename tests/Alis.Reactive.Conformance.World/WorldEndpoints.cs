@@ -26,6 +26,7 @@ public static class WorldEndpoints
     public const string CollectorTraces = "/world/collector/v1/traces";
     public const string CollectorLines = "/world/collector/lines";
     public const string PharmacyStock = "/world/pharmacy/stock";
+    public const string FormularyStock = "/world/formulary/stock";
     public const string FinallySettle = "/world/settle/finally";
     public const string StreamPush = "/world/streams/push";
     public const string StreamOpen = "/world/streams/open";

@@ -10,6 +10,9 @@ public sealed class WardsOnFileController : Controller
 
     [HttpGet(CarePages.WardOnFile)]
     public IActionResult OfAWard(WardOnFile page) => View("/Care/Residents/WardOnFile.cshtml", page);
+
+    [HttpGet(CarePages.WardOfTheDeseretWing)]
+    public IActionResult OfAWardOfTheDeseretWing(WardOnFile page) => View("/Care/Residents/WardOfTheDeseretWing.cshtml", page);
 }
 
 public sealed class WardOnFile

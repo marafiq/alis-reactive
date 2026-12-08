@@ -11,7 +11,10 @@ public sealed class PharmacyCheckController : Controller
 
     [HttpGet(CarePages.PharmacyCheck)]
     public IActionResult Check()
-        => View("/Care/Round/PharmacyCheck.cshtml", new PharmacyCheck("North", Service<SecondOrigin>().AddressBeside(Request) + WorldEndpoints.PharmacyStock + "?" + WorldKey.AtTheSecondOrigin + "=" + World.Key));
+        => View("/Care/Round/PharmacyCheck.cshtml", new PharmacyCheck("North", AtTheSecondOrigin(WorldEndpoints.PharmacyStock)));
+
+    [HttpGet(CareEndpoints.WardStockMoved)]
+    public IActionResult WardStockMoved() => Redirect(CareEndpoints.WardStock);
 
     [HttpGet(CareEndpoints.WardStock)]
     public IActionResult WardStock()
@@ -21,6 +24,8 @@ public sealed class PharmacyCheckController : Controller
     }
 
     private CurrentWorld World => Service<CurrentWorld>();
+
+    private string AtTheSecondOrigin(string path) => Service<SecondOrigin>().AddressBeside(Request) + path + "?" + WorldKey.AtTheSecondOrigin + "=" + World.Key;
 
     private TService Service<TService>()
         where TService : notnull
@@ -33,4 +38,7 @@ public static class PharmacyCheckEvents
 {
     public static readonly AppEvent CheckPharmacy = AppEvent.Declare();
     public static readonly AppEvent CheckWard = AppEvent.Declare();
+    public static readonly AppEvent CheckMovedFormulary = AppEvent.Declare();
+    public static readonly AppEvent CheckMovedPharmacy = AppEvent.Declare();
+    public static readonly AppEvent CheckMovedWard = AppEvent.Declare();
 }

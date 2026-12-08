@@ -20,7 +20,10 @@ public sealed class RealtimeChoices
     internal TimeSpan Interval { get; private set; } = StatedByNoApp;
 
     /// <summary>Shows the page's reconnect component while a connection has given up, so a person can reconnect it.</summary>
-    /// <remarks>A page whose scripts provide no reconnect component opens no stream and logs one error.</remarks>
+    /// <remarks>
+    /// A page whose scripts provide no reconnect component opens no stream and logs one error. A <c>show</c> or <c>hide</c>
+    /// of the component that throws, or that returns a promise that rejects, logs one error, and the connection goes on.
+    /// </remarks>
     /// <returns>The choices.</returns>
     public RealtimeChoices ShowReconnect() => Chosen(OfferChoice.Show);
 

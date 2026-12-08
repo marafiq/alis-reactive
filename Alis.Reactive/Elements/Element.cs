@@ -125,7 +125,7 @@ public sealed partial class ElementContent : ReadOnly<string?>
     private void Written(Expression value)
     {
         var bound = Owner.Bound;
-        if (bound.Target is ObjExpression element) bound.Writer.Content.SetsContentOf(element.Id, _contentName);
+        if (bound.Target is ObjExpression element && bound.Writer.Content.ElementIdOf(element.Id) is { } elementId) bound.Writer.Content.SetsContentOf(elementId, _contentName);
         bound.Writer.Write(new SetStatement([Member], SetMembers.Required, true, bound.Target, value));
     }
 

@@ -52,8 +52,9 @@ meaning, and `spec/Schema/Schema.tla` checks that what C# accepts is what the br
 | `handlers` | a list of `Handler` | what runs on which event (Q11) |
 
 `Culture` carries `name` (the .NET culture name), `collation` (the tag the browser's collator orders text by: the
-name, `en` for the invariant culture, D6.13), `decimal` and `group` (its separators), and `integer` and
-`fraction`, each a `NumberText`: the text a host's binder accepts for that kind of .NET number, `group` and
+name, `en` for the invariant culture, D6.13), `decimal` and `group` (its separators), `negative` and `positive` (its
+signs, a number's and its exponent's), `hyphen` (true where the host's parse takes a hyphen-minus as the negative sign
+too, as .NET 10 does under sv-SE, whose negative sign is U+2212), and `integer` and `fraction`, each a `NumberText`: the text a host's binder accepts for that kind of .NET number, `group` and
 `exponent`, two booleans C# writes for the host (D3.11: on net10 a fraction takes both, on net48 a fraction
 takes the exponent only, an integer takes neither on both hosts).
 
@@ -106,7 +107,7 @@ listening: `method`, `assignment` or `returned`. `Vendor.payload` of 65fdf118d l
 
 | Kind | Carries | Holds | Meaning |
 |------|---------|-------|---------|
-| `element` | `id`: an element id; `vendor`: a vendor name of `vendors` | | the component the vendor's `locate` finds on that element (D17.3). An element the page lacks, or one where `locate` finds no object, stops the pipeline that reads it (D4.1). |
+| `element` | `id`: an element id; `vendor`: a vendor name of `vendors` | | the component the vendor's `locate` finds on that element (D17.3). Its object id is its element id, and for an id that starts with `$`, `$element:` and the id, so an element whose id is a plugin's object id keeps its own (M18.X46005). An element the page lacks, or one where `locate` finds no object, stops the pipeline that reads it (D4.1). |
 | `plugin` | `name`: the plugin's name; `key`: text the plugin reads; `listen`: a vendor listening, how its events are listened to (D17.14) | `data`: plugin data | the plugin's object for that key. Its object id is `$plugin:` and its name for a plugin an app or a component brings, and for a core plugin that reads a key, `$`, the plugin's name after `alis.`, a colon and the key (`$slot:card`, as `Alis.Reactive/PlanModel/Writing/Scope.cs:234` writes it), so no element id meets it and each key is its own object; a core plugin that reads no key is `$` and its name after `alis.`, as `$document` (`Alis.Reactive/PlanModel/Writing/Scope.cs:175` at 65fdf118d). A name no script provides, or two scripts provide, stops the pipeline that reads it (D17.14). |
 
 The plugins the core's C# names are `alis.form`, `alis.model`, `alis.slot`, `alis.hub`, `alis.stream` and
@@ -132,7 +133,8 @@ container read is a `data` read over it (N13.1, D13.3), and `Live.body`'s `value
 whose key matches it ignoring case, as both hosts bind the query, and null where no key does. Its `segment`, called
 with the template's segments after the app's path base, a placeholder written in braces, and a placeholder's place,
 returns that segment of the page's path, decoded; a path that does not match the template, its literal segments
-compared ignoring case, stops the pipeline. Each reads the page's address when it is called. A page URL member is the
+compared as .NET's `OrdinalIgnoreCase` compares them, one code point at a time, a letter outside ASCII never meeting an
+ASCII one (M2.X44005), stops the pipeline. Each reads the page's address when it is called. A page URL member is the
 `coalesce` of the `as` of its text with a `lit` of the member's start (N10.7, D9.18).
 
 ## Plugin data
@@ -321,7 +323,9 @@ operator: a text part is a `lit` and a source part the `coalesce` of its `as` te
 type (D6.11): one operator over the whole list, where JavaScript's `reduce` would add a decimal as a double and
 carry no range. `sumDecimal` reads each term by the one decimal reader: a JSON number at its double's shortest text,
 or a text of an optional `-`, digits and an optional `.` with one to 28 digits, whose digits without the point are at
-most decimal.MaxValue's; any other term, and one past 28 places or those digits, stops the pipeline.
+most decimal.MaxValue's; any other term, and one past 28 places or those digits, stops the pipeline. It adds each term
+to the running total at the larger of their scales, and a total whose digits pass decimal.MaxValue's drops places,
+rounding half to even, as .NET's decimal addition does; one that passes them at no place stops the pipeline.
 `eqDecimal` compares two decimals by value, as .NET's decimal equality does (D6.12): it reads each argument by the
 same reader and compares the two as whole numbers at the larger scale, so "0.10" equals "0.1" where `eq` compares two
 texts. An argument that reads nothing makes it read nothing, null equals null and no decimal, and any other value
@@ -372,7 +376,7 @@ and nothing where it holds null (D6.14).
 | Kind | Carries | Holds | Converts |
 |------|---------|-------|----------|
 | `string` | `date`: `none`, `date` or `instant`; `negativeZero`: text | | yes: C# states the source's declared date type and the text its number type writes for negative zero on this host under the view's culture; a list takes its leaf item's facts (D3.4, D3.11) |
-| `number` | `of`: `integer` or `fraction`; `text`: `view` or `invariant`; `overflow`: `nothing` or `infinity`; `least` and `most`: texts | | yes: C# states whether this host binds text past the double's range for the member's .NET type; a text under the view's culture with the culture's number text for `of`, or under the invariant culture with `NumberStyles.Float`, an integer's text read whole as `int.Parse` reads it (D3.11); `least` and `most` are an integer type's least and most value in invariant digits, a `long`'s and a `ulong`'s held to ±9007199254740991, else the double's, and a text whose number lies past them reads as `overflow` states, an integer's held to them at its exact digits (D3.11) |
+| `number` | `of`: `integer` or `fraction`; `text`: `view` or `invariant`; `overflow`: `nothing` or `infinity`; `least` and `most`: texts | | yes: C# states whether this host binds text past the double's range for the member's .NET type; a text under the view's culture with the culture's number text for `of`, or under the invariant culture, an integer's text with `NumberStyles.Integer`, as `int.Parse` reads it, and a fraction's with `NumberStyles.Float` (D3.11); `least` and `most` are an integer type's least and most value in invariant digits, a `long`'s and a `ulong`'s held to ±9007199254740991, else the double's, and a text whose number lies past them reads as `overflow` states, an integer's held to them at its exact digits (D3.11) |
 | `boolean` | | | yes |
 | `date` | | | yes |
 | `instant` | `from`: `none`, `date` or `instant` | | yes: the source's declared date type; `none` admits text alone, `date` reads a Date's wall at the view's zone, and `instant` keeps its moment (D3.12) |
@@ -448,7 +452,8 @@ no argument type of its own (D9.1).
   condition over `true` and `false`, or the `and` of the enclosing binding and that `cond` under a nested `When`
   (N10.4). The browser leaves out each part whose `when` is false before `check` binds the argument, so the check,
   the send and the reply's `request` read the body without it; C# reads a guarded part's value under the same
-  binding, so a value whose condition fails is never read, and writes the check's entry of a guarded field as
+  binding, and binds there the result of a method that value calls, so a value whose condition fails is never read
+  and its method never called, and writes the check's entry of a guarded field as
   nothing there. A header the defaults configure carries the `cond` of the request's own header's binding over
   `false` and `true` (D9.12, D10.16).
 - `SentEnum`, an enum a JSON body sends from a source (D9.13): `name`, the member's C# path; `path`, the wire names to
@@ -517,7 +522,8 @@ each choice a sealed class (`Alis.Reactive/RequestsAndResponses/HttpSend.cs`, `H
   no other input writes a field of its item (D9.10); else by
   `form` in a query or form data, an item that reads nothing by its `itemWhenNothing`, and in a JSON body a `field` as
   held, a date or an instant as its wire text, and an `enum` by `json`.
-- `GuardedMember`: `path`, the wire names to a JSON member a `When` guards or to a holder only such members fill,
+- `GuardedMember`: `path`, the wire names to a JSON member a `When` guards or to a holder only such members fill
+  that neither is nor holds a list position,
   and `when`, the `or` of their bindings for a holder; or to a member of a value type whose JSON converter writes its
   default as `null`, and `when`, that its read reads something (D9.10); the browser takes it out of the body's `value`
   where `when` is false (D10.16).

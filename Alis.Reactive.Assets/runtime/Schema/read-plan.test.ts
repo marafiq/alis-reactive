@@ -8,7 +8,7 @@ const noVersion = "This plan names no plan version; this page runs version 7.";
 describe("when a plan script's text is read", () => {
   test("a plan of version 7 is the plan its text holds", () => {
     const text =
-      '{"version":7,"planId":"rounds","culture":{"name":"en-US","collation":"en-US","decimal":".","group":",",' +
+      '{"version":7,"planId":"rounds","culture":{"name":"en-US","collation":"en-US","decimal":".","group":",","negative":"-","positive":"+","hyphen":true,' +
       '"integer":{"group":false,"exponent":false},"fraction":{"group":true,"exponent":true}},' +
       '"timeZone":{"kind":"clock"},"trace":{"kind":"off"},"vendors":{},"objects":{},"handlers":[]}';
 
@@ -22,6 +22,9 @@ describe("when a plan script's text is read", () => {
           collation: "en-US",
           decimal: ".",
           group: ",",
+          negative: "-",
+          positive: "+",
+          hyphen: true,
           integer: { group: false, exponent: false },
           fraction: { group: true, exponent: true },
         },

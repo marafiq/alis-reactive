@@ -585,11 +585,11 @@
         },
         {
           "for": "X14.7",
-          "page": "A reception page whose plan renders an input of Name; a Load button loads into a slot a partial whose own plan renders an input of Name of the page's model class, which takes the same id, and whose handler on that input's change writes its value into the slot's note.",
-          "gesture": "Click Load, then type Ada in the slot's input and press Tab.",
-          "outcome": "The slot's note stays empty, and the console's one error names the id and both plans with their places: Input 'Alis_Reactive_Conformance_App_Care_Reception__Name' is already held by plan 'Alis.Reactive.Conformance.App.Care.Reception' on the page; plan 'Alis.Reactive.Conformance.App.Care.Reception' in slot 'section' did not start.",
+          "page": "A reception page whose plan renders an input of Name; a Load button loads into a slot a partial whose own plan renders an input of Name of the page's model class, which takes the same id, and whose handler on that input's change writes its value into the slot's note; the Load request's Finally writes Answered into the section's status.",
+          "gesture": "Click Load.",
+          "outcome": "The section's status reads Answered, the section stays empty, and the console's one error names the id and both plans with their places: Input 'Alis_Reactive_Conformance_App_Care_Reception__Name' is already held by plan 'Alis.Reactive.Conformance.App.Care.Reception' on the page; plan 'Alis.Reactive.Conformance.App.Care.Reception' in slot 'section' did not start.",
           "opposite": "A slot partial whose input binds Phone loads, and typing 0101 there and pressing Tab shows 0101 in its note.",
-          "defect": "The slot's plan starts beside the page's while two live inputs hold one id, so its handler listens on the page's input, the first that holds the id, and the console shows no error."
+          "defect": "The slot's content is installed while admission refuses its plan, so the page holds two inputs of one id and the section shows the second Name box; or the slot's plan starts beside the page's and the console shows no error."
         },
         {
           "for": "X14.8",
@@ -620,7 +620,7 @@
         },
         {
           "for": "X14.17",
-          "page": "The medication round's admission page under ShowReconnect(), whose plan renders an input of Ward and writes the Switchboard stream's count of open WardBoard connections into board-lines; Open the refused card loads into refused-slot a second admission form whose own plan renders an input of Ward of the page's model class, which takes the same id, and names WardBoard in a handler of its Welcome; Open the bed card loads into bed-slot the ward card, whose plan reads WardBoard's state, and Close the bed card unloads it.",
+          "page": "The medication round's admission page under ShowReconnect(), whose plan renders an input of Ward and writes the Switchboard stream's count of open WardBoard connections into board-lines; Open the refused card loads into refused-slot a second admission form whose own plan renders an input of Ward of the page's model class, which takes the same id, and names WardBoard in a handler of its Welcome, and the request's Finally writes Answered into the second form's status; Open the bed card loads into bed-slot the ward card, whose plan reads WardBoard's state, and Close the bed card unloads it.",
           "gesture": "Click Open the refused card, then Open the bed card, then Close the bed card.",
           "outcome": "board-lines reads 1 once the ward card shows and 0 once it is closed, and the console's one error names the id and both plans: Input 'Alis_Reactive_Conformance_App_Care_LiveAdmission__Ward' is already held by plan 'Alis.Reactive.Conformance.App.Care.LiveAdmission' on the page; plan 'Alis.Reactive.Conformance.App.Care.LiveAdmission' in slot 'refused-slot' did not start.",
           "opposite": "Without the refused form, Open the bed card shows 1 and Close the bed card 0, with no console error.",

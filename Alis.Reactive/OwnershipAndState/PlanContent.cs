@@ -12,6 +12,7 @@ namespace Alis.Reactive.OwnershipAndState;
 internal sealed class PlanContent
 {
     private const string PluginObjectId = "$plugin:";
+    private const string ElementObjectId = "$element:";
 
     private readonly string _planId;
     private readonly Culture _culture;
@@ -118,14 +119,26 @@ internal sealed class PlanContent
         _objects[objectId] = heard;
     }
 
-    internal void Declares(string objectId, Locator locator, bool rendered = false)
+    internal void Declares(string objectId, PluginLocator locator)
     {
         RefuseOnceRendered();
-        if (_objects.TryGetValue(objectId, out var first) && first is ElementLocator previous && locator is ElementLocator next && previous.Vendor != next.Vendor)
-            throw new InvalidOperationException($"Element '{objectId}' is named as a component of vendor '{previous.Vendor}' and as one of vendor '{next.Vendor}', but an element holds one component: name it by the declaration of the component its view renders.");
-        if (rendered) RendersElement(objectId);
         _objects[objectId] = locator;
     }
+
+    internal string DeclaresElement(string elementId, string vendor, bool rendered = false)
+    {
+        RefuseOnceRendered();
+        var objectId = ElementObjectIdOf(elementId);
+        if (_objects.TryGetValue(objectId, out var first) && first is ElementLocator previous && previous.Vendor != vendor)
+            throw new InvalidOperationException($"Element '{elementId}' is named as a component of vendor '{previous.Vendor}' and as one of vendor '{vendor}', but an element holds one component: name it by the declaration of the component its view renders.");
+        if (rendered) RendersElement(elementId);
+        _objects[objectId] = new ElementLocator(elementId, vendor);
+        return objectId;
+    }
+
+    internal static string ElementObjectIdOf(string elementId) => elementId.StartsWith("$", StringComparison.Ordinal) ? ElementObjectId + elementId : elementId;
+
+    internal string? ElementIdOf(string objectId) => _objects.TryGetValue(objectId, out var located) && located is ElementLocator element ? element.Id : null;
 
     internal void RendersElement(string elementId)
     {

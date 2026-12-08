@@ -15,7 +15,7 @@ export interface Answer {
   readonly saveDownload: () => void;
 }
 
-const dispositionParameter = /;\s*([^\s;=]+)\s*=\s*(?:"((?:[^"\\]|\\.)*)"|([^\s;]*))/gu;
+const headerParameter = /;\s*([^\s;=]+)\s*=\s*(?:"((?:[^"\\]|\\.)*)"|([^;]*))/gu;
 
 const extendedWithNoName = "its filename* holds no name RFC 8187 encodes in UTF-8";
 
@@ -218,8 +218,17 @@ function decode(bytes: ArrayBuffer, kind: "json" | "text" | "html", contentType:
 
 function charset(contentType: string | null): string {
   if (contentType === null) return "utf-8";
-  const found = /;\s*charset\s*=\s*(?:"([^"]*)"|([^;\s]*))/iu.exec(contentType);
-  return found === null ? "utf-8" : found[1] ?? found[2] ?? "";
+  return parametersOf(contentType).get("charset") ?? "utf-8";
+}
+
+function parametersOf(header: string): ReadonlyMap<string, string> {
+  const parameters = new Map<string, string>();
+  for (const found of header.matchAll(headerParameter)) {
+    const name = (found[1] ?? "").toLowerCase();
+    const quoted = found[2];
+    if (!parameters.has(name)) parameters.set(name, quoted === undefined ? (found[3] ?? "").trim() : quoted.replace(/\\(.)/gu, "$1"));
+  }
+  return parameters;
 }
 
 function fileName(disposition: string | null, url: URL): string {
@@ -231,12 +240,7 @@ function fileName(disposition: string | null, url: URL): string {
 }
 
 function nameIn(disposition: string, url: URL): string {
-  const parameters = new Map<string, string>();
-  for (const found of disposition.matchAll(dispositionParameter)) {
-    const name = (found[1] ?? "").toLowerCase();
-    const quoted = found[2];
-    if (!parameters.has(name)) parameters.set(name, quoted === undefined ? found[3] ?? "" : quoted.replace(/\\(.)/gu, "$1"));
-  }
+  const parameters = parametersOf(disposition);
   const written = parameters.get("filename*");
   const extended = written === undefined ? "" : extendedValue(written, url);
   return extended === "" ? parameters.get("filename") ?? "" : extended;

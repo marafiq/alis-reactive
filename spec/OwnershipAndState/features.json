@@ -217,6 +217,16 @@
           "id": "M18.X1",
           "rung": "behavior",
           "defect": "A plan's culture or time zone held once per page, the boot plan's, so content a slot loads, which the app rendered under another culture or zone, reads its numbers by the page's culture and shows and sends its instants at the page's zone; or the culture or zone of the plan loaded last replaces the page's for every plan (D13.1: a plan's culture and time zone live with its owner, by its plan). Neither line carries a zone in a plan: both read an instant at the browser clock's offset (Alis.Reactive.Assets/runtime/grammar/shape.ts:110 at 65fdf118d, Alis.Reactive.Assets/runtime/execution/requests/request-wire-format.ts:37 at 623dd4a27)."
+        },
+        {
+          "id": "M18.X46003",
+          "rung": "behavior",
+          "defect": "Content the server rendered in a slot no boot plan names gets no owner when a card loaded later is the first plan to name that slot, so the card's hold is the slot's only one and leaves with the card, and a page step over the slot's text then writes over what the server put there (D12.3, D12.9, `SlotHolds.tla:ReachNotesTheServerPutThereStop`)."
+        },
+        {
+          "id": "M18.X46005",
+          "rung": "behavior",
+          "defect": "An element whose id the view wrote as `$slot:` and a slot's container id takes the object id of that slot's plugin in the plan, so the later declaration replaces the earlier: the slot's unload then calls unload on the element and stops its pipeline, or the element's write reaches the slot plugin (D12.9, D17.14)."
         }
       ],
       "promises": [
@@ -243,6 +253,22 @@
           "outcome": "desk-strength shows 1.5 and board-strength shows 1.5, each typed number read and sent under its own plan's culture (probe:core-form-decimal-culture-en-us, probe:core-form-decimal-culture).",
           "opposite": "With the desk partial rendered and bound under de-DE, typing 1,5 into the desk's Strength and clicking Save desk shows 1.5 in desk-strength.",
           "defect": "The page holds one culture, the boot plan's, so the desk's 1.5 is read under de-DE as 15 and desk-strength shows 15; or the desk plan's culture replaces the page's, so the board's 1,5, typed after the desk loads, is read under en-US as 15 and board-strength shows 15."
+        },
+        {
+          "for": "M18.X46003",
+          "page": "The handback desk with its card out: the card slot is empty at boot and Bring the card loads the night card into it, the notes slot holds the night notes the server rendered, and no plan of the page names the notes slot; the card's File the notes unloads the notes, its Hand back the card raises an event the page answers by unloading the card, and the page's Replace the notes writes Replacing the notes into the desk's status, No notes tonight into the notes and Notes replaced into the status.",
+          "gesture": "Click Bring the card, Hand back the card, then Replace the notes.",
+          "outcome": "The status reads Replacing the notes, the notes keep Ada slept through the night., and the console's one error reads: The step sets the content of an element that is or holds the slot 'handback-notes', which a live plan names or whose content has a live owner, so what the slot loaded would keep running under content it no longer shows. Write the content into an element beside the slot.",
+          "opposite": "At the desk whose notes the server left empty, the same clicks show No notes tonight in the notes and Notes replaced in the status, with no console error.",
+          "defect": "The served notes get no owner when the card first names their slot, so the card's hold leaves with it and the step writes No notes tonight over the notes."
+        },
+        {
+          "for": "M18.X46005",
+          "page": "The handback desk, whose desk clearing, an output labelled Desk clearing whose id is $slot:handback-card, reads Not cleared, and whose Clear the desk unloads the card slot handback-card and then writes Desk cleared into the element $slot:handback-card.",
+          "gesture": "Click Clear the desk.",
+          "outcome": "The card region is empty and Desk clearing reads Desk cleared, with no console error.",
+          "opposite": "At the desk with no desk clearing, Hand back the card, whose page handler unloads the same slot, empties the card and shows 0 in Left on the desk, with no console error.",
+          "defect": "The element's declaration takes the slot plugin's object id, so the unload calls unload on the output, the step stops, the card stays and Desk clearing keeps Not cleared."
         }
       ]
     }

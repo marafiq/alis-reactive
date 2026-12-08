@@ -24,5 +24,7 @@ public static partial class CarePages
     public const string LiveTracedNurseLine = LiveRound + "traced-nurse-line";
     public const string LiveAdmission = LiveRound + "admission";
     public const string LiveWardNotes = LiveRound + "ward-notes";
+    public const string LiveWardNotesUnderAJammedOffer = LiveRound + "ward-notes/jammed-offer";
+    public const string LiveWardNotesUnderARejectingOffer = LiveRound + "ward-notes/rejecting-offer";
     public const string LiveCardBulletins = LiveRound + "card-bulletins";
 }

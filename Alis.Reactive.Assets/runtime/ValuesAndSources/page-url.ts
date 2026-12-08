@@ -41,13 +41,25 @@ function decoded(part: string, pathname: string): string {
   }
 }
 
+const asciiEnd = 0x80;
+
 function equalIgnoringCase(one: string, other: string): boolean {
-  if (one.length !== other.length) return false;
-  for (let at = 0; at < one.length; at++) if (upper(one.charAt(at)) !== upper(other.charAt(at))) return false;
+  const ones = Array.from(one);
+  const others = Array.from(other);
+  if (ones.length !== others.length) return false;
+  for (let at = 0; at < ones.length; at++) {
+    const point = ones[at];
+    const otherPoint = others[at];
+    if (point === undefined || otherPoint === undefined || upper(point) !== upper(otherPoint)) return false;
+  }
   return true;
 }
 
-function upper(unit: string): string {
-  const raised = unit.toUpperCase();
-  return raised.length === 1 ? raised : unit;
+function upper(point: string): string {
+  const raised = point.toUpperCase();
+  return Array.from(raised).length === 1 && isAscii(raised) === isAscii(point) ? raised : point;
+}
+
+function isAscii(point: string): boolean {
+  return point.charCodeAt(0) < asciiEnd;
 }

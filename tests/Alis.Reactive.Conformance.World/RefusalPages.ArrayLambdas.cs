@@ -22,4 +22,6 @@ public static partial class RefusalPages
     public const string CopaysCompared = Area + "array-lambdas/copays/compared";
     public const string TheRoomBeforeTheFirst = Area + "array-lambdas/rooms/before-the-first";
     public const string TheFirstRoom = Area + "array-lambdas/rooms/first";
+    public const string RouteCodesSummed = Area + "array-lambdas/routed-doses/route-codes";
+    public const string RoutedUnitsSummed = Area + "array-lambdas/routed-doses/units";
 }

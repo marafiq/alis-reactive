@@ -16,22 +16,26 @@ namespace Alis.Reactive.Declarations;
 /// holds nothing reads nothing. A member of a server-pushed message reads as the app's JSON wrote it, as a response
 /// body's member does, and is converted where a comparison, a choice or a live object takes it. In other data, a
 /// number, a boolean, an enum written as its number and a date read as their type, whether the data holds them as
-/// JSON writes them or as text.
+/// JSON writes them or as text. The payload of an app event, handed on whole, holds each such member but a date as its
+/// type too, so a payload markup raised sends what Dispatch of it sends.
 /// </remarks>
 /// <typeparam name="T">The class of the data, as the app's JSON writes it.</typeparam>
 public sealed class Data<T> : TypedSource<T>
 {
     private readonly BlockWriter _writer;
+    private readonly Schema.Expression _received;
 
     internal Data(BlockWriter writer)
         : this(writer, HeldForm.Live(writer.Content.Json, writer.Content.RendersUnder))
     {
+        if (PayloadShapes.Whole(writer.Content.Json.LiveForm.GetTypeInfo(typeof(T))) is { } whole) Expression = new AsExpression(_received, new NullableShape(whole));
     }
 
     internal Data(BlockWriter writer, HeldForm form)
     {
         _writer = writer;
-        Expression = new Received(writer).Target;
+        _received = new Received(writer).Target;
+        Expression = _received;
         Form = form;
     }
 
@@ -45,9 +49,9 @@ public sealed class Data<T> : TypedSource<T>
     /// <returns>A source of the member's value.</returns>
     public TypedSource<TResult> Read<TResult>(Expression<Func<T, TResult>> path)
     {
-        if (Form.IsTheAppsOwn) return DataReads.Past<TResult>(Expression, Form, path, Form.DataOptions);
+        if (Form.IsTheAppsOwn) return DataReads.Past<TResult>(_received, Form, path, Form.DataOptions);
         var live = _writer.Content.Json.LiveForm;
-        var read = DataReads.Past<TResult>(Expression, Form, path, live);
+        var read = DataReads.Past<TResult>(_received, Form, path, live);
         var writtenByItsOwnConverter = read.Form.Own is { Member.HasItsOwnConverter: true };
         if (writtenByItsOwnConverter) return read;
         var member = live.GetTypeInfo(typeof(TResult));

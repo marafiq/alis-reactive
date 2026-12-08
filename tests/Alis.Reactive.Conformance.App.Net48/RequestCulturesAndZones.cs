@@ -15,7 +15,7 @@ internal static class RequestCulturesAndZones
         var cultures = context.Request.QueryString.GetValues(CultureQuery);
         var culture = cultures is null ? CultureInfo.GetCultureInfo("en-US") : cultures is [var named] ? ServedCulture(named) : null;
         if (culture is null)
-            return Refused(context, "An unserved culture", "The culture query names one of en-US, de-DE, tr-TR, haw-US, de-DE_phoneb and invariant, once.");
+            return Refused(context, "An unserved culture", "The culture query names one of en-US, de-DE, tr-TR, haw-US, de-DE_phoneb, sv-SE and invariant, once.");
 
         var zones = context.Request.QueryString.GetValues(ZoneQuery);
         var zone = zones is null ? null : zones is [var chosen] ? ServedZone(chosen) : null;
@@ -30,7 +30,7 @@ internal static class RequestCulturesAndZones
 
     private static CultureInfo? ServedCulture(string name) => name switch
     {
-        "en-US" or "de-DE" or "tr-TR" or "haw-US" or "de-DE_phoneb" => CultureInfo.GetCultureInfo(name),
+        "en-US" or "de-DE" or "tr-TR" or "haw-US" or "de-DE_phoneb" or "sv-SE" => CultureInfo.GetCultureInfo(name),
         "invariant" => CultureInfo.InvariantCulture,
         _ => null,
     };

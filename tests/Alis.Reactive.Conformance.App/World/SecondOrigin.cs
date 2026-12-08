@@ -7,6 +7,8 @@ internal sealed class SecondOrigin(IServer server)
 {
     internal const string Policy = "the page's origin and the trace headers";
 
+    internal const string OriginAlonePolicy = "the page's origin alone";
+
     private const int TheTracingHostsAddresses = 2;
 
     internal string AddressBeside(HttpRequest request)

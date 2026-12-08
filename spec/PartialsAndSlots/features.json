@@ -1358,6 +1358,16 @@
           "id": "M9.X272",
           "rung": "behavior",
           "defect": "A card that loads itself again into its slot, whose new content listens to a plugin whose subscribe throws, lets that throw end the load once the content shows: the new card's other handlers never start, the load never settles, and the releases queued behind it never run (D12.4, D12.8, D4.8)."
+        },
+        {
+          "id": "M9.X46001",
+          "rung": "behavior",
+          "defect": "A slot's load whose content renders an input id a live plan outside the slot holds installs that content before admission refuses its plan (R14.6, D14.6), so the page holds two elements of one id: where the slot comes before the page's own input, the page's reads find the slot's copy, its container read leaves the page's own input out, and the member reads its start where the person typed (D13.3, `Partials.tla:PageReadFindsEachAttachedInput`)."
+        },
+        {
+          "id": "M9.X46002",
+          "rung": "behavior",
+          "defect": "A load whose content's mount raises an event a page handler answers by unloading the same slot starts the content's plans once the mount returns, under the page, since their scripts left the slot with the unload: the closed card's handlers keep listening and a later event runs them (D12.2, D12.4, `Ownership.tla:ListenersDoNotAccumulate`, `Ownership.tla:ListenLeavesWithItsOwner`)."
         }
       ],
       "promises": [
@@ -2879,6 +2889,22 @@
           "outcome": "At the round whose card radio's subscribe throws, the round in progress shows its checks at 1, and the console's one error reads that the handler of 'call' on the plugin 'card-radio' did not start, with the radio's own message.",
           "opposite": "With a radio that subscribes, the same clicks and Call the ward show the checks at 1 and Called, with no console error.",
           "defect": "The subscribe's throw escapes the new card's start, so its Check never starts and its checks stay at 0, and the error reaches the page as an uncaught exception rather than as the handler that did not start."
+        },
+        {
+          "for": "M9.X46001",
+          "page": "The medication round's admission page, whose second admission slot comes before its admission form, a request container that holds the input of Ward; Open the refused card loads into that slot a second admission form whose own plan renders an input of Ward of the page's model class, which takes the same id, and the request's Finally writes Answered into the second form's status; Read the ward writes the admission form's container read of Ward into the ward read.",
+          "gesture": "Type North into Ward, click Open the refused card, then Read the ward.",
+          "outcome": "The second form's status reads Answered, no second admission form shows, the ward read shows North, and the console's one error names the id and both plans: Input 'Alis_Reactive_Conformance_App_Care_LiveAdmission__Ward' is already held by plan 'Alis.Reactive.Conformance.App.Care.LiveAdmission' on the page; plan 'Alis.Reactive.Conformance.App.Care.LiveAdmission' in slot 'refused-slot' did not start.",
+          "opposite": "Without the refused card, typing North into Ward and clicking Read the ward shows North, with no console error.",
+          "defect": "The second form is installed before admission refuses its plan, so the page's read finds the slot's Ward first, leaves the form's own out, and the ward read stays empty."
+        },
+        {
+          "for": "M9.X46002",
+          "page": "The ward radio desk, whose page plan answers the app event DeskCardRecalled by unloading the desk slot and writing Recalled into the desk's status, and whose Call the ward makes the card radio transmit and then writes Called into the desk's call; Open the recalled desk card loads into the desk slot a desk card whose recall notice, an app script, raises DeskCardRecalled as the card mounts, and whose plan writes The desk card heard the call into the page's card heard on each call of the radio.",
+          "gesture": "Click Open the recalled desk card, then Call the ward.",
+          "outcome": "The desk's status reads Recalled, the desk slot is empty, the desk's call reads Called and the card heard stays empty.",
+          "opposite": "Open the desk card, whose card raises nothing as it mounts, and Call the ward show The desk card heard the call in the card heard and Called in the desk's call.",
+          "defect": "The recalled card's plan starts after the unload that emptied its slot, under the page, so its handler hears the radio and the card heard reads The desk card heard the call."
         }
       ],
       "verdicts": []

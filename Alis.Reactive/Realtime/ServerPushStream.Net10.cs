@@ -48,7 +48,7 @@ public abstract class ServerPushStream : JsObject
 
     /// <summary>Declares an event the endpoint sends, with the class of its message.</summary>
     /// <typeparam name="TMessage">The class of the message, as the app's JSON writes it.</typeparam>
-    /// <param name="name">The event's name on the wire, when it is not the declaring member's name in camel case; a message the endpoint sends with no event name is <c>"message"</c>.</param>
+    /// <param name="name">The event's name on the wire, when it is not the declaring member's name in camel case; a message the endpoint sends with no event name is <c>"message"</c>, and one named <c>"open"</c> or <c>"error"</c> is a message the endpoint sends, never the connection's own open or error.</param>
     /// <param name="declaredBy">The name of the C# member that declares it, which the compiler supplies.</param>
     /// <returns>The event.</returns>
     [TypedDslExemption("The name is the event's own on the wire, which the endpoint writes and the browser hears.")]

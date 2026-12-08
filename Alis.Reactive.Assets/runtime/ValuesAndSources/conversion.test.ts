@@ -10,6 +10,9 @@ const germanOnNet10: Culture = {
   collation: "de-DE",
   decimal: ",",
   group: ".",
+  negative: "-",
+  positive: "+",
+  hyphen: true,
   integer: { group: false, exponent: false },
   fraction: { group: true, exponent: true },
 };
@@ -17,6 +20,10 @@ const germanOnNet10: Culture = {
 const germanOnNet48: Culture = { ...germanOnNet10, fraction: { group: false, exponent: true } };
 
 const americanOnNet10: Culture = { ...germanOnNet10, name: "en-US", collation: "en-US", decimal: ".", group: "," };
+
+const swedishOnNet10: Culture = { ...germanOnNet10, name: "sv-SE", collation: "sv-SE", decimal: ",", group: "\u{a0}", negative: "\u{2212}" };
+
+const aCultureWhoseMinusIsATilde: Culture = { ...germanOnNet10, negative: "~", hyphen: false };
 
 const clock: TimeZone = { kind: "clock" };
 const newYork: TimeZone = { kind: "zone", id: "America/New_York" };
@@ -174,6 +181,23 @@ describe("as(expr, string)", () => {
     expect(as(1e15, text)).toStrictEqual({ kind: "value", value: "1000000000000000" });
   });
 
+  test("a number's sign and its exponent's show as the culture's, so under sv-SE -7 shows with U+2212, as .NET writes it (M2.X44002)", () => {
+    expect(asUnder(swedishOnNet10, -7, text)).toStrictEqual({ kind: "value", value: "\u{2212}7" });
+    expect(asUnder(swedishOnNet10, -1.5, text)).toStrictEqual({ kind: "value", value: "\u{2212}1,5" });
+    expect(asUnder(swedishOnNet10, -1e-5, text)).toStrictEqual({ kind: "value", value: "\u{2212}1E\u{2212}05" });
+    expect(asUnder(swedishOnNet10, 1e17, text)).toStrictEqual({ kind: "value", value: "1E+17" });
+    expect(as(-7, text)).toStrictEqual({ kind: "value", value: "-7" });
+  });
+
+  test("an input's sign and its exponent's read as the culture's, and a hyphen-minus too where the plan's hyphen holds, as .NET parses sv-SE (M2.X44002)", () => {
+    expect(asUnder(swedishOnNet10, "\u{2212}7", integer)).toStrictEqual({ kind: "value", value: -7 });
+    expect(asUnder(swedishOnNet10, "-7", integer)).toStrictEqual({ kind: "value", value: -7 });
+    expect(asUnder(swedishOnNet10, "1e\u{2212}5", fraction)).toStrictEqual({ kind: "value", value: 0.00001 });
+    expect(asUnder(aCultureWhoseMinusIsATilde, "~7", integer)).toStrictEqual({ kind: "value", value: -7 });
+    expect(asUnder(aCultureWhoseMinusIsATilde, "-7", integer)).toStrictEqual(none);
+    expect(as("\u{2212}7", integer)).toStrictEqual(none);
+  });
+
   test("a number from 1E-04 to below 1E+17 shows in fixed point and outside it in .NET's exponent form (probe:core-number-text-exponent)", () => {
     expect(as(1e16, text)).toStrictEqual({ kind: "value", value: "10000000000000000" });
     expect(as(1e20, text)).toStrictEqual({ kind: "value", value: "1E+20" });
@@ -293,10 +317,12 @@ describe("as(expr, number)", () => {
     expect(as("1.5 kg", invariantNumber)).toStrictEqual(none);
   });
 
-  test("an integer's text under the invariant culture reads as int.Parse reads it with NumberStyles.Float: a fraction of zeros or an exponent that lands on a whole number, and no other fraction (D3.11)", () => {
+  test("an integer's text under the invariant culture reads as int.Parse reads it with NumberStyles.Integer: a sign and digits, and no decimal point, exponent or group (D3.11, M2.X44001)", () => {
     const invariantInteger: Shape = { kind: "number", of: "integer", text: "invariant", overflow: "nothing", least: "-2147483648", most: "2147483647" };
-    expect(as("2.0", invariantInteger)).toStrictEqual({ kind: "value", value: 2 });
-    expect(as("1e3", invariantInteger)).toStrictEqual({ kind: "value", value: 1000 });
+    expect(as("-7", invariantInteger)).toStrictEqual({ kind: "value", value: -7 });
+    expect(as("2.0", invariantInteger)).toStrictEqual(none);
+    expect(as("0.0", invariantInteger)).toStrictEqual(none);
+    expect(as("1e3", invariantInteger)).toStrictEqual(none);
     expect(as("2.5", invariantInteger)).toStrictEqual(none);
     expect(as("1,000", invariantInteger)).toStrictEqual(none);
   });
@@ -330,12 +356,12 @@ describe("as(expr, number)", () => {
     expect(readsAWholeNumberPastItsBounds("21474836.475e2", { kind: "number", of: "integer", text: "invariant", overflow: "nothing", least: "-2147483648", most: "2147483647" }, americanOnNet10)).toBe(false);
   });
 
-  test("an integer's text under the invariant culture is held to its type's range at the whole number its fraction and exponent land on (D3.11)", () => {
+  test("an integer's text under the invariant culture is held to its type's range at its exact digits (D3.11)", () => {
     const invariantInteger: Shape = { kind: "number", of: "integer", text: "invariant", overflow: "nothing", least: "-2147483648", most: "2147483647" };
-    expect(as("2147483647.0", invariantInteger)).toStrictEqual({ kind: "value", value: 2147483647 });
-    expect(as("2.147483648e9", invariantInteger)).toStrictEqual(none);
-    expect(as("21474836.47e2", invariantInteger)).toStrictEqual({ kind: "value", value: 2147483647 });
-    expect(as("1e-1", invariantInteger)).toStrictEqual(none);
+    expect(as("2147483647", invariantInteger)).toStrictEqual({ kind: "value", value: 2147483647 });
+    expect(as("-2147483648", invariantInteger)).toStrictEqual({ kind: "value", value: -2147483648 });
+    expect(as("2147483648", invariantInteger)).toStrictEqual(none);
+    expect(as("2147483647.0", invariantInteger)).toStrictEqual(none);
   });
 
   test("a boolean converts to 1 or 0", () => {

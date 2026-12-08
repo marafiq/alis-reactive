@@ -200,6 +200,16 @@
           "id": "M2.X8",
           "rung": "refusal",
           "defect": "A literal a choice falls back to or chooses beside a live number is written into the plan though JavaScript reads it as another value, so a fallback of 9007199254740993 for a live long reads 9007199254740992; it is refused where the view renders, as D7.7 refuses such a literal written into a live number: \"A value the view writes beside one read from the page holds a JavaScript number, and {value} is {NaN or an infinity, which no JSON number holds | a decimal of more than 15 significant digits | a whole number past 9007199254740991}, which JavaScript reads as another value; write a finite number of at most 15 significant digits.\" (D7.7)."
+        },
+        {
+          "id": "M2.X44004",
+          "rung": "refusal",
+          "defect": "A value the view writes beside a source is checked for a number JavaScript reads as another value only where it is a number or a list (Alis.Reactive/ValuesAndSources/Literals.cs:58-69 at 3a6c8f52e), and an Int128 or UInt128 not at all (:125-131), so Choose between two invoices whose Cents, an Int128, is 9007199254740993 writes it into the plan, and JSON.parse reads 9007199254740992. The rewrite checks every member of an object, every entry of a dictionary and every item of a list the view writes beside a source, an Int128 or UInt128 as a long, and refuses where the view renders with the message for a value beside a source (X7.13). The message: \"A value the view writes beside one read from the page holds a JavaScript number, and 9007199254740993 is a whole number past 9007199254740991, which JavaScript reads as another value; write a finite number of at most 15 significant digits.\""
+        },
+        {
+          "id": "M2.X44002",
+          "rung": "behavior",
+          "defect": "A number's text under the view's culture is shown, read and sent with ASCII signs alone, since the plan's Culture carries no sign (Alis.Reactive/Schema/Culture.cs, Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:112-122, :191-223 and :294-305, Alis.Reactive.Assets/runtime/RequestsAndResponses/wire.ts:77 at 3a6c8f52e), so under sv-SE, whose negative sign is U+2212, -7 shows -7 where .NET writes \u22127, an input's \u22127 reads nothing where both binders read -7, and form data sends -7. The rewrite's Culture carries negative, positive and hyphen, whether the host's parse takes a hyphen-minus as the negative sign too, and the runtime shows, reads and sends a number's sign and its exponent's as the culture's (D3.11, D3.7)."
         }
       ],
       "promises": [
@@ -442,6 +452,22 @@
           "outcome": "The page is refused where the view renders with M2.X8's message, naming 9007199254740993.",
           "opposite": "The account page whose numbers are both 9007199254740991 renders, and account reads 9007199254740991.",
           "defect": "JavaScript reads the fallback as 9007199254740992, so the page renders and account reads 9007199254740992."
+        },
+        {
+          "for": "M2.X44004",
+          "page": "An invoice page on the refusals screen whose Send the invoice button posts the invoice the page's URL's Corrected, which starts true, Chooses between the view's corrected invoice and its issued one, each an Invoice whose Cents is a long, and shows the cents the endpoint received; one view at two addresses, the corrected invoice's cents 9007199254740993 and 9007199254740991.",
+          "gesture": "Open the invoice page whose corrected cents are 9007199254740993.",
+          "outcome": "The page is refused where the view renders with InvalidOperationException naming 9007199254740993 a whole number past 9007199254740991.",
+          "opposite": "The invoice page whose corrected cents are 9007199254740991 renders, and Send the invoice shows the cents 9007199254740991.",
+          "defect": "JavaScript reads the corrected cents as 9007199254740992, so the page renders and the endpoint receives another invoice."
+        },
+        {
+          "for": "M2.X44002",
+          "page": "The ward page typed by WardPage, whose int Beds member starts as 2, and whose on-load sets the beds text from the page's URL's Beds, rendered under the culture its address names.",
+          "gesture": "Open the page at ?beds=-7&culture=sv-SE.",
+          "outcome": "The beds text reads \u22127, with sv-SE's negative sign U+2212, as .NET writes -7 under sv-SE (D3.11).",
+          "opposite": "Opened at ?beds=-7&culture=en-US, the beds text reads -7.",
+          "defect": "The plan carries no sign, so the beds text reads -7 with a hyphen-minus under sv-SE."
         }
       ],
       "verdicts": [
@@ -596,6 +622,21 @@
           "id": "M2.X9",
           "rung": "behavior",
           "defect": "A wall time the view's zone repeats, read as a DateTimeOffset from the page's URL under the browser's clock, takes the offset the browser's Date gives its first occurrence, the daylight offset, where D3.12 gives it the zone's standard offset; the clock's offsets resolve a repeated or skipped wall time as a named zone's do (D3.12)."
+        },
+        {
+          "id": "M2.X44001",
+          "rung": "behavior",
+          "defect": "A page URL member of an integer type reads its query text under NumberStyles.Float (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:36, :134-140 at 3a6c8f52e), so ?beds=7.0 reads 7, where both hosts bind an int's query text through Int32Converter with NumberStyles.Integer, which takes no decimal point and no exponent (probe:mvc5-int-integer-style, probe:core-form-int-culture), and the action bound its start, 2; ?beds=0.0 reads the start only because zero's significant digits are empty. The rewrite reads an integer's invariant text with NumberStyles.Integer and a fraction's with NumberStyles.Float (D3.11)."
+        },
+        {
+          "id": "M2.X44005",
+          "rung": "behavior",
+          "defect": "A page URL template's literal segment is compared with the path's segment ignoring case one UTF-16 code unit at a time (Alis.Reactive.Assets/runtime/ValuesAndSources/page-url.ts:44-53 at 3a6c8f52e), so a literal segment of a letter past the Basic Multilingual Plane, Deseret's capital U+10400, does not meet its small letter U+10428, which ASP.NET Core routes to the page by OrdinalIgnoreCase, and the read stops. The rewrite compares as .NET's OrdinalIgnoreCase compares, one code point at a time, a letter outside ASCII never meeting an ASCII one."
+        },
+        {
+          "id": "M2.X44006",
+          "rung": "behavior",
+          "defect": "A page URL member of DateTimeOffset is keyed over its as instant, a JavaScript Date of milliseconds, where a DateTime member is keyed over its text (Alis.Reactive/RequestsAndResponses/PageUrlReads.cs:29 at 3a6c8f52e), so ?arrives=2026-12-07T12:00:00.0000001Z Eq noon holds, where .NET's DateTimeOffset a tick past noon is not noon. The rewrite keys a DateTimeOffset as it keys a DateTime, its text with the member's start as the key's second argument (spec/Core/conversions.md, Keys)."
         }
       ],
       "promises": [
@@ -638,6 +679,30 @@
           "outcome": "arrives reads 2026-11-01T01:30:00-05:00, the zone's standard offset.",
           "opposite": "At ?arrives=2026-11-01T00:30, a wall time New York holds once, arrives reads 2026-11-01T00:30:00-04:00.",
           "defect": "The browser's Date resolves the repeated wall time to its first occurrence, so arrives reads 2026-11-01T01:30:00-04:00."
+        },
+        {
+          "for": "M2.X44001",
+          "page": "The ward page typed by WardPage, whose int Beds member starts as 2, and whose on-load sets the beds text from the page's URL's Beds.",
+          "gesture": "Open the page at ?beds=7.0, then at ?beds=0.0.",
+          "outcome": "The beds text reads 2 after each, the start the action bound, since both hosts bind an int's query text with NumberStyles.Integer, which takes no decimal point (D3.11).",
+          "opposite": "Opened at ?beds=-7, the beds text reads -7.",
+          "defect": "The integer's text is read under NumberStyles.Float, so the beds text reads 7 after the first, a number the action never bound."
+        },
+        {
+          "for": "M2.X44005",
+          "page": "A ward page of a wing named by Deseret's capital letter U+10400, whose URL template is /care/residents/wings/U+10400/{Ward}, and whose on-load sets the ward text from the page's URL, read with that template, at its Ward.",
+          "gesture": "Open the wing's path in its small letter U+10428, at the East ward.",
+          "outcome": "The ward text reads East, as ASP.NET Core matched the literal segment ignoring case.",
+          "opposite": "Opened in the capital letter, the ward text reads East.",
+          "defect": "The literal segment is compared one UTF-16 code unit at a time, so the small letter does not match, the read stops, and the ward text stays empty."
+        },
+        {
+          "for": "M2.X44006",
+          "page": "The visit arrival page, whose DomReady sets arrival-check to at the expected moment When the page URL's Arrives, a DateTimeOffset, Eq the view's expected arrival, noon UTC on 2026-12-07, Else to at another moment.",
+          "gesture": "Open the visit arrival page at ?arrives=2026-12-07T12:00:00.0000001Z.",
+          "outcome": "arrival-check reads at another moment.",
+          "opposite": "At ?arrives=2026-12-07T12:00:00Z, arrival-check reads at the expected moment.",
+          "defect": "The instant is keyed at its milliseconds, so the tick is dropped and arrival-check reads at the expected moment."
         }
       ],
       "verdicts": [

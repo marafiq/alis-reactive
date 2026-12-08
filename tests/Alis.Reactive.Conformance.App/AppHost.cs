@@ -191,10 +191,16 @@ internal static class AppHost
             .SetSampler(services => new ParentBasedSampler(new RendersSampler(services.GetRequiredService<IHttpContextAccessor>(), services.GetRequiredService<Worlds>())))
             .AddProcessor(services => new SimpleActivityExportProcessor(new InMemoryExporter<Activity>(services.GetRequiredService<ExportedActivities>()))));
         builder.Services.AddCors();
-        builder.Services.AddOptions<CorsOptions>().Configure<SecondOrigin>((cors, second) => cors.AddPolicy(SecondOrigin.Policy, policy => policy
-            .SetIsOriginAllowed(second.IsThisServers)
-            .WithMethods(HttpMethods.Get)
-            .WithHeaders(HeaderNames.TraceParent, HeaderNames.TraceState, HeaderNames.Baggage)));
+        builder.Services.AddOptions<CorsOptions>().Configure<SecondOrigin>((cors, second) =>
+        {
+            cors.AddPolicy(SecondOrigin.Policy, policy => policy
+                .SetIsOriginAllowed(second.IsThisServers)
+                .WithMethods(HttpMethods.Get)
+                .WithHeaders(HeaderNames.TraceParent, HeaderNames.TraceState, HeaderNames.Baggage));
+            cors.AddPolicy(SecondOrigin.OriginAlonePolicy, policy => policy
+                .SetIsOriginAllowed(second.IsThisServers)
+                .WithMethods(HttpMethods.Get));
+        });
     }
 
     internal static void UseTracing(string host, WebApplication app)

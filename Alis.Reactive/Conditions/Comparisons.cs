@@ -248,9 +248,11 @@ public static class Comparisons
     private static void RefuseAFractionWrittenAsText<TValue>(LitExpression written)
     {
         var fractionWrittenAsText = written.Value.ValueKind == JsonValueKind.String && ComparedTypes.IsBinaryFraction(typeof(TValue));
-        if (fractionWrittenAsText)
-            throw new InvalidOperationException("A condition compares a float or double the JSON writes as text, whose text does not equal as the number does, as -0 and 0 or NaN and NaN; compare it on the server.");
+        if (fractionWrittenAsText) throw ComparesAFractionWrittenAsText();
     }
+
+    internal static InvalidOperationException ComparesAFractionWrittenAsText()
+        => new("A condition compares a float or double the JSON writes as text, whose text does not equal as the number does, as -0 and 0 or NaN and NaN; compare it on the server.");
 
     private static bool IsADecimalWrittenAsText<TValue>(LitExpression written)
         => written.Value.ValueKind == JsonValueKind.String && ComparedTypes.IsDecimal(typeof(TValue));

@@ -89,6 +89,7 @@ public static class DataLists
     /// <remarks>
     /// The order is the one .NET gives the key's type, and items with equal keys keep their order. A text key is
     /// ordered by the culture the view renders under. The list itself is left as it is.
+    /// A key that cannot be read stops the pipeline, the key of a list of one item too.
     /// </remarks>
     /// <param name="list">The list to order.</param>
     /// <param name="key">The key read from each item.</param>
@@ -97,6 +98,7 @@ public static class DataLists
         => Sorted(Checked(list, nameof(OrderBy)), key, ListOrder.ComparisonOf<TKey>(key, Sources.FormOf(list)), descending: false);
 
     /// <summary>Orders the list's items by a key that holds null, the smallest first and null before every value.</summary>
+    /// <remarks>A key that cannot be read stops the pipeline, the key of a list of one item too.</remarks>
     /// <param name="list">The list to order.</param>
     /// <param name="key">The key read from each item.</param>
     /// <returns>A source of a new list in the key's order.</returns>
@@ -108,6 +110,7 @@ public static class DataLists
     /// <remarks>
     /// <see cref="StringComparer.Ordinal"/> orders by UTF-16 code unit, and <see cref="StringComparer.CurrentCulture"/>
     /// by the culture the view renders under, as no comparer does. The build refuses any other comparer.
+    /// A key that cannot be read stops the pipeline, the key of a list of one item too.
     /// </remarks>
     /// <param name="list">The list to order.</param>
     /// <param name="key">The text read from each item.</param>
@@ -120,6 +123,7 @@ public static class DataLists
     /// <remarks>
     /// The order is the reverse of the one .NET gives the key's type, and items with equal keys keep their order.
     /// A text key is ordered by the culture the view renders under. The list itself is left as it is.
+    /// A key that cannot be read stops the pipeline, the key of a list of one item too.
     /// </remarks>
     /// <param name="list">The list to order.</param>
     /// <param name="key">The key read from each item.</param>
@@ -128,6 +132,7 @@ public static class DataLists
         => Sorted(Checked(list, nameof(OrderByDescending)), key, ListOrder.ComparisonOf<TKey>(key, Sources.FormOf(list)), descending: true);
 
     /// <summary>Orders the list's items by a key that holds null, the greatest first and null after every value.</summary>
+    /// <remarks>A key that cannot be read stops the pipeline, the key of a list of one item too.</remarks>
     /// <param name="list">The list to order.</param>
     /// <param name="key">The key read from each item.</param>
     /// <returns>A source of a new list in the key's reverse order.</returns>
@@ -139,6 +144,7 @@ public static class DataLists
     /// <remarks>
     /// <see cref="StringComparer.Ordinal"/> orders by UTF-16 code unit, and <see cref="StringComparer.CurrentCulture"/>
     /// by the culture the view renders under, as no comparer does. The build refuses any other comparer.
+    /// A key that cannot be read stops the pipeline, the key of a list of one item too.
     /// </remarks>
     /// <param name="list">The list to order.</param>
     /// <param name="key">The text read from each item.</param>
@@ -160,7 +166,11 @@ public static class DataLists
     /// <returns>A source of the total.</returns>
     public static TypedSource<double> Sum<TItem>(this ITypedSource<IEnumerable<TItem>> list, Expression<Func<TItem, double>> term) => Summed<TItem, double>(Operator.SumDouble, Checked(list, nameof(Sum)), term);
 
-    /// <summary>Adds a decimal read from every item, exactly, as .NET adds decimals.</summary>
+    /// <summary>Adds a decimal read from every item, as .NET adds decimals.</summary>
+    /// <remarks>
+    /// The total is exact while its digits fit a decimal. A total that needs more drops places, rounding half to even,
+    /// as .NET's decimal addition does at each item, and one past <see cref="decimal.MaxValue"/> stops the pipeline.
+    /// </remarks>
     /// <param name="list">The list to add over.</param>
     /// <param name="term">The decimal read from each item.</param>
     /// <returns>A source of the total.</returns>
@@ -180,7 +190,11 @@ public static class DataLists
         => ListForms.Find(Sources.Of(list), ItemLambda.Of(predicate, Sources.FormOf(list)));
 
     private static Computed<IReadOnlyList<TItem>> Sorted<TItem>(ITypedSource<IEnumerable<TItem>> list, LambdaExpression key, Operator comparison, bool descending)
-        => new(ListForms.ToSorted(Sources.Of(list), ItemLambda.Comparing(key, Sources.FormOf(list), comparison, descending)), Sources.FormOf(list));
+    {
+        var form = Sources.FormOf(list);
+        var everyKeyRead = ListForms.Filter(Sources.Of(list), ItemLambda.ReadingEveryKey(key, form, comparison));
+        return new(ListForms.ToSorted(everyKeyRead, ItemLambda.Comparing(key, form, comparison, descending)), form);
+    }
 
     private static Computed<TTotal> Summed<TItem, TTotal>(Operator sum, ITypedSource<IEnumerable<TItem>> list, LambdaExpression term)
         => new(new OpExpression(sum, [ListForms.Map(Sources.Of(list), ItemLambda.Totalling(term, Sources.FormOf(list)))]), Sources.FormOf(list).Computed);

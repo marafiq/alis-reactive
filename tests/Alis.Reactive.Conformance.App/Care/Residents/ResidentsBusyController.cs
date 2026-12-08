@@ -109,6 +109,7 @@ public static class ResidentsBusyEvents
     public static readonly AppEvent Load = AppEvent.Declare();
     public static readonly AppEvent LoadBoth = AppEvent.Declare();
     public static readonly AppEvent LoadThird = AppEvent.Declare();
+    public static readonly AppEvent LoadTheTally = AppEvent.Declare();
     public static readonly AppEvent LoadFirst = AppEvent.Declare();
     public static readonly AppEvent LoadSecond = AppEvent.Declare();
 }

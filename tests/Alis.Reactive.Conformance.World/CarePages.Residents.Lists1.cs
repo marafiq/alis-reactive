@@ -26,4 +26,7 @@ public static partial class CarePages
     public const string VialsSummedThroughASelect = RefusalPages.Area + "care/residents/vials-summed-through-a-select";
     public const string RoutineDosesWithAnUnprioritisedDose = Residents + "routine-doses/an-unprioritised-dose";
     public const string RoutineDosesWithEveryDosePrioritised = Residents + "routine-doses/every-dose-prioritised";
+    public const string VisitDays = Residents + "visit-days";
+    public const string CarerHandoverUnassigned = Residents + "carer-handover/unassigned";
+    public const string CarerHandoverAssigned = Residents + "carer-handover/assigned";
 }

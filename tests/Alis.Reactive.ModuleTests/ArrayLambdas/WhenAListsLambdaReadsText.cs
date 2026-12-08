@@ -18,9 +18,9 @@ public sealed class WhenAListsLambdaReadsText
 
     private const string PlanOpen = "{\"version\":7,\"planId\":\"Alis.Reactive.ModuleTests.ArrayLambdas.MedicationRound\",";
 
-    private const string EnUs = "\"culture\":{\"name\":\"en-US\",\"collation\":\"en-US\",\"decimal\":\".\",\"group\":\",\",";
+    private const string EnUs = "\"culture\":{\"name\":\"en-US\",\"collation\":\"en-US\",\"decimal\":\".\",\"group\":\",\",\"negative\":\"-\",\"positive\":\"\\u002B\",\"hyphen\":true,";
 
-    private const string TrTr = "\"culture\":{\"name\":\"tr-TR\",\"collation\":\"tr-TR\",\"decimal\":\",\",\"group\":\".\",";
+    private const string TrTr = "\"culture\":{\"name\":\"tr-TR\",\"collation\":\"tr-TR\",\"decimal\":\",\",\"group\":\".\",\"negative\":\"-\",\"positive\":\"\\u002B\",\"hyphen\":true,";
 
     private const string AnyDose =
         "\"integer\":{\"group\":false,\"exponent\":false},\"fraction\":{\"group\":true,\"exponent\":true}}," +

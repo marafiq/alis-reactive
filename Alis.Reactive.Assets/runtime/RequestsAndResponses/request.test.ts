@@ -10,8 +10,9 @@ type Body = Send["body"];
 
 const prepare = (send: Send, zone: Zone, culture: Culture) => prepareChecked(send, zone, culture, captureBusy(send.busy));
 const clock: Zone = { kind: "clock" };
-const enUs: Culture = { name: "en-US", collation: "en-US", decimal: ".", group: ",", integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } };
+const enUs: Culture = { name: "en-US", collation: "en-US", decimal: ".", group: ",", negative: "-", positive: "+", hyphen: true, integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } };
 const deDe: Culture = { ...enUs, name: "de-DE", collation: "de-DE", decimal: ",", group: "." };
+const svSe: Culture = { ...enUs, name: "sv-SE", collation: "sv-SE", decimal: ",", group: "\u{a0}", negative: "\u{2212}" };
 const emptyInputs: Send["query"]["inputs"] = { container: { kind: "none" }, individual: [] };
 const get = (fields: readonly Field[] = []): Send => ({
   method: "GET",
@@ -293,6 +294,15 @@ describe("when a request sends a body, D9.7 to D9.10, D9.16, D9.19, D9.21 and D9
     expect(prepared.url).toBe("/Residents?Rate=12.5");
     expect(await sent(prepared.body)).toBe("Rate=12%2C5&Day=2026-01-12T00%3A00%3A00&Visit=2026-01-12T09%3A30%3A00");
     expect(prepared.request).toStrictEqual({ Rate: 12.5, Day: new Date(2026, 0, 12), Visit: new Date(2026, 0, 12, 9, 30) });
+  });
+
+  test("a number goes into form data with the culture's signs and into the query as its invariant text, as both hosts bind them under sv-SE (D3.7, M2.X44002)", async () => {
+    const prepared = prepare({
+      ...post(urlEncoded([field("Rate", -2.5, { kind: "number" }), field("Tiny", -1e-7, { kind: "number" })])),
+      query: { fields: [field("Rate", -2.5, { kind: "number" })], inputs: emptyInputs },
+    }, clock, svSe);
+    expect(prepared.url).toBe("/Residents?Rate=-2.5");
+    expect(await sent(prepared.body)).toBe("Rate=%E2%88%922%2C5&Tiny=%E2%88%921e%E2%88%927");
   });
 
   test("MultipartSendsFieldsAndFiles: each field by its binding name and each file under its part's name with its own name", () => {

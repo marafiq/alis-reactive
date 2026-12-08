@@ -42,8 +42,13 @@ function parsed(html: string): DocumentFragment {
   return template.content;
 }
 
-function holdsContent(container: HTMLElement): boolean {
-  return [...container.childNodes].some((node) => node instanceof Element || (node instanceof Text && node.data.trim() !== ""));
+function holdsServedContent(served: WeakSet<Node>): (container: HTMLElement) => boolean {
+  return (container) => [...container.childNodes].some((node) => served.has(node) && (node instanceof Element || (node instanceof Text && node.data.trim() !== "")));
+}
+
+function serves(served: WeakSet<Node>, root: Node): void {
+  const walker = document.createTreeWalker(root);
+  for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) served.add(node);
 }
 
 function runsScripts(container: HTMLElement): void {
@@ -91,7 +96,7 @@ function logs(error: string): void {
 }
 
 export function boot(): void {
-  const offer = new ReconnectOffer(() => reconnectContract(plugin("reconnect", "")));
+  const offer = new ReconnectOffer(() => reconnectContract(plugin("reconnect", "")), logs);
   const streams = new Streams({ opens: (url) => new EventSource(url), logs }, offer);
   const hubs = new Hubs({
     client: clientsByAsset(),
@@ -108,11 +113,15 @@ export function boot(): void {
   const documentPlugin = new DocumentPlugin(document, location);
   raisesOnClick(document, documentPlugin);
   checksLive(document);
+  const served = new WeakSet<Node>();
   const slots = new Slots<HTMLElement, DocumentFragment>({
     elementById,
-    holdsContent,
+    holdsContent: holdsServedContent(served),
     parsed,
     plansIn: planReadsWithin,
+    admits: (plan, place, leaving) => {
+      pageInputs.admits(plan, place, leaving);
+    },
     replaces: (container, content) => {
       container.replaceChildren(content);
     },
@@ -138,6 +147,7 @@ export function boot(): void {
   provideOwn("alis.hub", (key) => hubs.of(key));
   readQueue(window.__alisPlugins ??= []);
   announces("alis:mount")(document.body);
+  serves(served, document.body);
   const found = plansWithin(document);
   const named = new Set(found.flatMap(({ plan }) => slotsNamedBy(plan)));
   slots.holdsWhatTheServerRendered(named);

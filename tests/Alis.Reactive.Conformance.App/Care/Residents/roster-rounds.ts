@@ -2,12 +2,17 @@ let rounds = 0;
 
 interface RosterRounds {
   next(): number;
+  nextLater(): Promise<number>;
 }
 
 const rosterRounds: RosterRounds = {
   next(): number {
     rounds += 1;
     return rounds;
+  },
+  nextLater(): Promise<number> {
+    rounds += 1;
+    return Promise.resolve(rounds);
   },
 };
 

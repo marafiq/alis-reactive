@@ -15,6 +15,8 @@ public sealed class LiveRoundController : Controller
 {
     private const string Live = "/Care/Round/_LiveLayout.cshtml";
     private const string LiveTraced = "/Care/Round/_LiveTracedLayout.cshtml";
+    private const string JammedOffer = "/Care/Round/_JammedOfferLayout.cshtml";
+    private const string RejectingOffer = "/Care/Round/_RejectingOfferLayout.cshtml";
 
     private WorldData World => HttpContext.RequestServices.GetRequiredService<CurrentWorld>().Data;
 
@@ -55,6 +57,12 @@ public sealed class LiveRoundController : Controller
 
     [HttpGet(CarePages.LiveWardNotes)]
     public IActionResult WardNotes() => View("/Care/Round/LiveWardNotes.cshtml", new LiveRound("North", Live));
+
+    [HttpGet(CarePages.LiveWardNotesUnderAJammedOffer)]
+    public IActionResult WardNotesUnderAJammedOffer() => View("/Care/Round/LiveWardNotes.cshtml", new LiveRound("North", JammedOffer));
+
+    [HttpGet(CarePages.LiveWardNotesUnderARejectingOffer)]
+    public IActionResult WardNotesUnderARejectingOffer() => View("/Care/Round/LiveWardNotes.cshtml", new LiveRound("North", RejectingOffer));
 
     [HttpGet(CarePages.LiveCardBulletins)]
     public IActionResult CardBulletins() => View("/Care/Round/LiveCardBulletins.cshtml", new LiveRound("North", Live));

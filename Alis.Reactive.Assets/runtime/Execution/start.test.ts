@@ -72,7 +72,7 @@ function handler(on: string, event: string, path: Handler["path"] = [], payload:
 function planOf(...handlers: Handler[]): Plan {
   return {
     version: 7, planId: "round",
-    culture: { name: "en-US", collation: "en-US", decimal: ".", group: ",", integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } },
+    culture: { name: "en-US", collation: "en-US", decimal: ".", group: ",", negative: "-", positive: "+", hyphen: true, integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } },
     timeZone: { kind: "clock" }, trace: { kind: "off" },
     vendors: { bell: { locate: { kind: "fn", params: ["element"], body: read("element", ["current"]) }, listen: onAndOff } },
     objects: {

@@ -21,7 +21,7 @@ date (`Alis.Reactive.Assets/runtime/grammar/shape.ts:93-94`), and a scalar read 
 | Source | Result |
 |--------|--------|
 | text | itself |
-| number, finite | its text as .NET writes it under the view's culture (D3.11): the shortest digits, the culture's decimal separator, no group separator, and below 1E-04 or from 1E+17 up the form `1,234565E+17`; negative zero reads the shape's `negativeZero`, the text C# writes from the declared .NET number type on the rendering host |
+| number, finite | its text as .NET writes it under the view's culture (D3.11): the shortest digits, the culture's decimal separator and signs, no group separator, and below 1E-04 or from 1E+17 up the form `1,234565E+17`, so under sv-SE -7 shows `−7` (M2.X44002); negative zero reads the shape's `negativeZero`, the text C# writes from the declared .NET number type on the rendering host |
 | boolean | `"true"` or `"false"` |
 | date, the shape's `date` is `date` | its local day `"yyyy-MM-dd"`, with `"THH:mm:ss"` when not midnight and `".fff"` when its milliseconds are nonzero (`spec/PathsAndWire/DateWire.tla`) |
 | instant, the shape's `date` is `instant` | its wall time in the view's time zone with that zone's offset for its own day (D3.12), `"yyyy-MM-ddTHH:mm:ss-08:00"`, with `".fff"` before the offset when its milliseconds are nonzero, `"Z"` at zero offset |
@@ -34,7 +34,7 @@ date (`Alis.Reactive.Assets/runtime/grammar/shape.ts:93-94`), and a scalar read 
 | number, finite | itself |
 | text, blank | nothing |
 | an input's text | that number, parsed as the endpoint's host binds the member's .NET type under the view's culture (D3.11); text that host refuses converts to nothing; past the double's range the shape's `overflow` states `infinity` for net10's `double` and `float`, `nothing` for integers, `decimal` and net48's numbers |
-| a URL parameter's text, or a number the app's form holds as text (D7.7) | that number, parsed under the invariant culture with `NumberStyles.Float`, with the shape's `overflow` for its .NET type and host |
+| a URL parameter's text, or a number the app's form holds as text (D7.7) | that number, parsed under the invariant culture, an integer's with `NumberStyles.Integer`, which takes no decimal point and no exponent, as both hosts bind an integer (`probe:mvc5-int-integer-style`, `probe:core-form-int-culture`, M2.X44001), and a fraction's with `NumberStyles.Float`, with the shape's `overflow` for its .NET type and host |
 | boolean | 1 or 0 |
 | date or instant | its milliseconds since 1970-01-01T00:00:00Z |
 
@@ -172,7 +172,7 @@ C# picks the key and its second argument by the source, a closed set:
 |--------|-----|-----------------|
 | the app's form: a response body, success or error, a pushed message, data past them (D7.7) | `wallKey` for a `DateTime`, the type's key for the others | none: its text is System.Text.Json's, and any other text is JSON the framework did not produce |
 | the live form: a live object's member, payload, argument or result, data past them (D7.7) | `dateKey` for a `DateTime`, the type's key for the others | none: a vendor's text outside the forms stops |
-| a page URL member (D9.18), its query or path text as the invariant culture binds it | the type's key, `dateKey` for a `DateTime` | the member's start, as N10.7 reads text that does not convert |
+| a page URL member (D9.18), its query or path text as the invariant culture binds it | the type's key, `dateKey` for a `DateTime`, over the text, never over its `as` (M2.X44006) | the member's start, as N10.7 reads text that does not convert |
 | an input (N3.3), the value its container sends (N13.1) | the type's key, `dateKey` for a `DateTime` | the member's start, for the text an input of a `DateOnly`, `TimeOnly` or `TimeSpan` hands; an input of a `DateTime` or `DateTimeOffset` hands the `Date` `as` converts its text to, or its start |
 | a value the view holds | its partner's key, over the value written in its partner's form (D7.7, D8.10), a `DateTime` with no offset (D3.9) | none |
 | a member a check's body lacks (D16.16) | the type's key, `dateKey` for a `DateTime`, over the start C# writes in the member's form with no offset (D16.6, D3.9) | none: C# wrote the start |

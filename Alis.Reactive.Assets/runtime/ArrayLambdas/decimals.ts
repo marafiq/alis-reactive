@@ -54,15 +54,31 @@ function isDigits(text: string): boolean {
 }
 
 export function decimalSum(terms: readonly unknown[]): number {
-  const exact = terms.map(decimalOf);
-  const scale = exact.reduce((largest, term) => Math.max(largest, term.scale), 0);
-  const greatest = greatestDigits * 10n ** BigInt(scale);
-  let total = 0n;
-  for (const term of exact) {
-    total += term.digits * 10n ** BigInt(scale - term.scale);
-    if (total > greatest || total < -greatest) throw new Stop("A decimal sum passes decimal.MaxValue.");
+  let total: Decimal = { digits: 0n, scale: 0 };
+  for (const term of terms.map(decimalOf)) total = added(total, term);
+  return Number(placed(total.digits, total.scale));
+}
+
+function added(total: Decimal, term: Decimal): Decimal {
+  const scale = Math.max(total.scale, term.scale);
+  const exact = total.digits * 10n ** BigInt(scale - total.scale) + term.digits * 10n ** BigInt(scale - term.scale);
+  return fitted(exact, scale);
+}
+
+function fitted(exact: bigint, scale: number): Decimal {
+  for (let dropped = 0; dropped <= scale; dropped += 1) {
+    const digits = roundedHalfToEven(exact, 10n ** BigInt(dropped));
+    if (digits <= greatestDigits && digits >= -greatestDigits) return { digits, scale: scale - dropped };
   }
-  return Number(placed(total, scale));
+  throw new Stop("A decimal sum passes decimal.MaxValue.");
+}
+
+function roundedHalfToEven(exact: bigint, divisor: bigint): bigint {
+  const quotient = exact / divisor;
+  const remainder = exact % divisor;
+  const twice = 2n * (remainder < 0n ? -remainder : remainder);
+  if (twice < divisor || (twice === divisor && quotient % 2n === 0n)) return quotient;
+  return exact < 0n ? quotient - 1n : quotient + 1n;
 }
 
 export function decimalsCompared(left: unknown, right: unknown): boolean {

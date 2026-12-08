@@ -6,7 +6,7 @@ const untraced: Parameters<typeof attempt>[4] = {
   end: () => undefined,
 };
 type Send = Parameters<typeof prepare>[0];
-const culture = { name: "en-US", collation: "en-US", decimal: ".", group: ",", integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } };
+const culture = { name: "en-US", collation: "en-US", decimal: ".", group: ",", negative: "-", positive: "+", hyphen: true, integer: { group: false, exponent: false }, fraction: { group: true, exponent: true } };
 const send: Send = {
   method: "GET", url: { parts: [{ kind: "text", text: "/Residents" }], query: "" },
   query: { fields: [], inputs: { container: { kind: "none" }, individual: [] } }, body: { kind: "none" }, headers: [],

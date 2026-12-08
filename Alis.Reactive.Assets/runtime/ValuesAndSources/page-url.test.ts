@@ -25,6 +25,12 @@ describe("the page's query, read by a member's binding name (N10.7, M2.X1)", () 
     expect(queried({ pathname: "/", search: "?stra%C3%9Fe=Hof" }, "STRASSE")).toBeNull();
     expect(queried({ pathname: "/", search: "?%C3%BCbung=1" }, "\u00DCbung")).toBe("1");
   });
+
+  test("a name past the basic plane matches its other case, and a letter past ASCII never meets an ASCII one, as OrdinalIgnoreCase compares it (M2.X44005)", () => {
+    expect(queried({ pathname: "/", search: "?%F0%90%90%A8=East" }, "\u{10400}")).toBe("East");
+    expect(queried({ pathname: "/", search: "?%C4%B1d=1" }, "Id")).toBeNull();
+    expect(queried({ pathname: "/", search: "?%C5%BFtay=1" }, "Stay")).toBeNull();
+  });
 });
 
 describe("the page's path, read at a placeholder of its template (N10.7, M2.X3)", () => {

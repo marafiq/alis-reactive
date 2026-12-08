@@ -36,7 +36,7 @@ public class WhenAnAppRendersItsPages
         RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     private const string AWardsPlan =
-        "{\"version\":7,\"planId\":\"Ward\",\"culture\":{\"name\":\"en-US\",\"collation\":\"en-US\",\"decimal\":\".\",\"group\":\",\"," +
+        "{\"version\":7,\"planId\":\"Ward\",\"culture\":{\"name\":\"en-US\",\"collation\":\"en-US\",\"decimal\":\".\",\"group\":\",\",\"negative\":\"-\",\"positive\":\"\\u002B\",\"hyphen\":true," +
         "\"integer\":{\"group\":false,\"exponent\":false},\"fraction\":{\"group\":true,\"exponent\":true}}," +
         "\"timeZone\":{\"kind\":\"clock\"},\"trace\":{\"kind\":\"off\"},\"vendors\":{},\"objects\":{},\"handlers\":[]}";
 

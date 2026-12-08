@@ -7615,6 +7615,40 @@
       ]
     },
     {
+      "feature": "M18.F1",
+      "for": "M18.X46003",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabSlot",
+        "notes",
+        "radio",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M18.F1",
+      "for": "M18.X46005",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabSlot",
+        "notes"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M9.F2",
       "for": "X12.1",
       "index": 0,
@@ -10886,6 +10920,23 @@
           "action": "Tracing.tla:Respond",
           "on": "the GET to the second origin"
         }
+      ]
+    },
+    {
+      "feature": "M26.F3",
+      "for": "X20.4",
+      "index": 1,
+      "screen": "round",
+      "hosts": [
+        "tracing"
+      ],
+      "parts": [
+        "doses",
+        "roundEndpoint",
+        "collector"
+      ],
+      "harness": [
+        "seed"
       ]
     },
     {
@@ -20447,6 +20498,41 @@
       ]
     },
     {
+      "feature": "M9.F2",
+      "for": "M9.X46001",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "doseInputs",
+        "cardSlot",
+        "roundEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X46002",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabSlot",
+        "notes",
+        "radio",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M6.F1",
       "for": "X9.36",
       "index": 0,
@@ -21776,6 +21862,32 @@
       ]
     },
     {
+      "feature": "M6.F2",
+      "for": "M6.X46006",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "list",
+        "residentsEndpoint",
+        "census",
+        "busy"
+      ],
+      "harness": [
+        "seed",
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Composition.tla:Answer",
+          "on": "the tally's GET"
+        }
+      ]
+    },
+    {
       "feature": "M4.F1",
       "for": "M4.X11",
       "index": 0,
@@ -21822,6 +21934,83 @@
       ]
     },
     {
+      "feature": "M4.F1",
+      "for": "M4.X47001",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "numbersAsText"
+      ],
+      "parts": [
+        "list",
+        "residentsEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M4.F1",
+      "for": "M4.X47002",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "list",
+        "residentsEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M4.F1",
+      "for": "M4.X47003",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M4.F1",
+      "for": "M4.X47004",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "list",
+        "residentsEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M4.F1",
+      "for": "M4.X47005",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "numbersAsText"
+      ],
+      "parts": [
+        "list",
+        "residentsEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M3.F1",
       "for": "M3.X9",
       "index": 0,
@@ -21847,6 +22036,374 @@
       "parts": [
         "refusalEndpoint"
       ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M10.F1",
+      "for": "M10.X45001",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "board"
+      ],
+      "harness": [
+        "seed",
+        "push"
+      ],
+      "held": [
+        {
+          "verb": "push",
+          "action": "Realtime.tla:Message",
+          "on": "welcome on WardBoard"
+        }
+      ]
+    },
+    {
+      "feature": "M10.F1",
+      "for": "M10.X45004",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "board"
+      ],
+      "harness": [
+        "seed",
+        "refuse"
+      ],
+      "held": [
+        {
+          "verb": "refuse",
+          "action": "Realtime.tla:GiveUp",
+          "on": "WardBoard"
+        }
+      ]
+    },
+    {
+      "feature": "M10.F1",
+      "for": "M10.X45008",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "board"
+      ],
+      "harness": [
+        "seed",
+        "push"
+      ],
+      "held": [
+        {
+          "verb": "push",
+          "action": "Realtime.tla:Message",
+          "on": "open and error on WardBoard"
+        }
+      ]
+    },
+    {
+      "feature": "M6.F2",
+      "for": "M6.X45006",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "residentsEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F2",
+      "for": "M6.X45007",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabSlot",
+        "notes",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M17.F1",
+      "for": "M17.X45002",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "innerSlot",
+        "notes",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Composition.tla:Answer",
+          "on": "the card desk's answer to round 1"
+        }
+      ]
+    },
+    {
+      "feature": "M17.F1",
+      "for": "M17.X45003",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "innerSlot",
+        "notes",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "gate"
+      ],
+      "held": [
+        {
+          "verb": "gate",
+          "action": "Composition.tla:Answer",
+          "on": "the card desk's answer to round 1"
+        }
+      ]
+    },
+    {
+      "feature": "M6.F1",
+      "for": "M6.X48001",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "filters",
+        "residentsEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F1",
+      "for": "M6.X48002",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "doseInputs",
+        "roundEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F2",
+      "for": "M6.X48003",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "list",
+        "residentsEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F1",
+      "for": "M6.X48004",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabForm",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F2",
+      "for": "M6.X48005",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "intakeForm",
+        "inputs",
+        "intakeEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F1",
+      "for": "M6.X48006",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalEndpoint",
+        "refusalInputs"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M6.F1",
+      "for": "M6.X48007",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "intakeForm",
+        "inputs",
+        "intakeEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M1.F2",
+      "for": "M1.X48008",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "notes",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F2",
+      "for": "M2.X44001",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "filters",
+        "list"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F2",
+      "for": "M2.X44005",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "filters",
+        "list"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F2",
+      "for": "M2.X44006",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "notes"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F1",
+      "for": "M2.X44004",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F1",
+      "for": "M2.X44002",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "filters",
+        "list"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M3.F1",
+      "for": "M3.X44003",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "numbersAsText"
+      ],
+      "parts": [],
       "harness": [
         "seed"
       ]
@@ -23784,7 +24341,7 @@
       "unit": "U11",
       "page": "The world's culture slip, at its address under fr-FR, a culture the app does not serve.",
       "gesture": "Open the culture slip at its address under culture=fr-FR.",
-      "outcome": "The page reads The culture query names one of en-US, de-DE, tr-TR, haw-US, de-DE_phoneb and invariant, once.",
+      "outcome": "The page reads The culture query names one of en-US, de-DE, tr-TR, haw-US, de-DE_phoneb, sv-SE and invariant, once.",
       "opposite": "The culture slip opened under culture=de-DE reads de-DE 1.234,5.",
       "defect": "An unserved culture is served as en-US or as the machine's, so the page shows a slip, en-US 1,234.5, and a test that names a culture by mistake runs under another.",
       "hosts": [

@@ -11,6 +11,7 @@ public static partial class RefusalPages
     public const string DoseGivenAtAConvertedTime = Area + "conditions/dose-given/its-converter-writes";
     public const string DoseGivenAtATime = Area + "conditions/dose-given/the-apps-form";
     public const string FluidRatioAtZero = Area + "conditions/fluid-ratio/at-zero";
+    public const string FluidRatioAmongTheBalanced = Area + "conditions/fluid-ratio/among-the-balanced";
     public const string GauzeStock = Area + "conditions/gauze-stock";
     public const string GauzeBatches = Area + "conditions/gauze-stock/batches";
 }
