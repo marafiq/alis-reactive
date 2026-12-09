@@ -42,6 +42,11 @@ NUL characters (U+0000) past a number and the white space after it end the numbe
 reads them so on both hosts, an integer's and a fraction's, so `?beds=3%00` binds 3, and a NUL
 anywhere else refuses the text (M2.X59003).
 
+An integer's text, an input's or a URL parameter's, is first trimmed of the characters .NET's `char.IsWhiteSpace`
+accepts, as the integer converter both hosts bind it through (`Int32Converter` and its siblings) trims it before
+`int.Parse` reads it, so `?beds=3%00%20` and 3 between no-break spaces bind 3, and a zero-width space, which is no
+white space, refuses the text (M2.X62007).
+
 A text converts at the precision of the member's .NET type, the shape's `precision`: `single` for a `float`, `half` for
 net10's `Half`, and `double` for every other type, as JavaScript holds a number. A `single` or `half` text reads the value
 of that type nearest the text's exact digits, ties to even, as net10 parses it, held as the double of the shortest text

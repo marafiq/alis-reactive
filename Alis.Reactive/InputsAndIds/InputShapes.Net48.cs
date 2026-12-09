@@ -10,5 +10,7 @@ internal static partial class InputShapes
     private static partial bool IsAHostsFile(JsonTypeInfo member) => member is JsonTypeInfo<HttpPostedFileBase>;
 
     private static partial Type[] HostsFractions() => [];
+
+    private static partial Type[] HostsIntegers() => [];
 }
 #endif

@@ -22729,6 +22729,34 @@
       ]
     },
     {
+      "feature": "M2.F1",
+      "for": "M2.X62001",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F1",
+      "for": "M2.X62002",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "refusalEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M12.F1",
       "for": "M12.X50001",
       "index": 0,
@@ -22818,6 +22846,36 @@
       ],
       "parts": [
         "conformance"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M3.F1",
+      "for": "M3.X62003",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "numbersAsText"
+      ],
+      "parts": [
+        "roundEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M3.F1",
+      "for": "M3.X62004",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "roundEndpoint"
       ],
       "harness": [
         "seed"
@@ -23068,8 +23126,56 @@
       ]
     },
     {
+      "feature": "M2.F2",
+      "for": "M2.X62005",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "filters",
+        "list"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F2",
+      "for": "M2.X62007",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "list"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M7.F3",
       "for": "M7.X51001",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "doseInputs",
+        "roundEndpoint",
+        "roundValidator"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M7.F3",
+      "for": "M7.X62006",
       "index": 0,
       "screen": "round",
       "hosts": [

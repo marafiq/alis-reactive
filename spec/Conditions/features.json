@@ -245,7 +245,7 @@
       "meanings": [
         {
           "id": "M3.D1",
-          "meaning": "Each value, text and membership test reads as the .NET term it stands for, written in the one core's operators under D8.9, as the lambda door reads the same term (spec/Core/translated-members.md). IsNull is eq of the source and null, NotNull is neq: a member the data lacks reads its start first (D4.2), so IsNull holds over one whose start is null, and a value past a holder that holds null reads nothing, so neither IsNull nor NotNull holds over it, as HasValue reads in a list's lambda. IsEmpty over a text is string.IsNullOrEmpty, the nullOrEmpty operator, which holds on nothing, null and the empty text; over a list it is the empty operator, which holds on nothing, null and a list with no item; NotEmpty is not of IsEmpty, so it holds on none of them. Contains, StartsWith and EndsWith compare ordinally, as the lambda door's Contains(string) and StartsWith and EndsWith with StringComparison.Ordinal compare; Matches is Regex.IsMatch over a literal pattern D16.11's reader copies where the view renders (D7.5); MinLength(n) is gte of the text's Length in UTF-16 code units and n, a constant n below zero refused at build and a source n read as .NET reads text.Length >= n. Each text test reads nothing on a text that reads nothing or holds null, and stops its pipeline on a value that is not text. In over literal values is includes of the source in them, each written in the source's form (D8.10), over a date or a time or of eq of the keys, one term per value, with no value neq of the source's key with itself (D6.12), and over a source in its own form or of its Eq, one term per value, by D8.10's rules for it; In over a source that holds a list (N7.3) reads as that list's Any(item => item == value) (D6.2, D8.9), by keys for a date or a time, when the condition runs, and is refused where the value or the list's items are in their own form (X8.21); NotIn is not of In, and both read nothing on a source that reads nothing; Between(low, high) is gte of low and lte of high, both bounds included, by keys for a date or a time, so it holds over no null. A condition that reads nothing does not hold, so its branch does not run (D8.5)."
+          "meaning": "Each value, text and membership test reads as the .NET term it stands for, written in the one core's operators under D8.9, as the lambda door reads the same term (spec/Core/translated-members.md). IsNull is eq of the source and null, NotNull is neq: a member the data lacks reads its start first (D4.2), so IsNull holds over one whose start is null, and a value past a holder that holds null reads nothing, so neither IsNull nor NotNull holds over it, as HasValue reads in a list's lambda. IsEmpty over a text is string.IsNullOrEmpty, the nullOrEmpty operator, which holds on nothing, null and the empty text; over a list it is the empty operator, which holds on nothing, null and a list with no item; NotEmpty is not of IsEmpty, so it holds on none of them. Contains, StartsWith and EndsWith compare ordinally, as the lambda door's Contains(string) and StartsWith and EndsWith with StringComparison.Ordinal compare; Matches is Regex.IsMatch over a literal pattern D16.11's reader copies where the view renders (D7.5); MinLength(n) is gte of the text's Length in UTF-16 code units and n, a constant n below zero refused at build and a source n read as .NET reads text.Length >= n. Each text test reads nothing on a text that reads nothing or holds null, and stops its pipeline on a value that is not text. In over literal values is includes of the source in them, each written in the source's form (D8.10), over a date or a time or of eq of the keys, one term per value, and over a source in its own form or of its Eq, one term per value, by D8.10's rules for it, and with no value, whatever form the source holds its value in, is includes of the source in an empty list, which reads nothing over nothing and fails over any other value (D6.12, M3.X62004); In over a source that holds a list (N7.3) reads as that list's Any(item => item == value) (D6.2, D8.9), by keys for a date or a time, when the condition runs, and is refused where the value or the list's items are in their own form (X8.21); NotIn is not of In, and both read nothing on a source that reads nothing; Between(low, high) is gte of low and lte of high, both bounds included, by keys for a date or a time, so it holds over no null. A condition that reads nothing does not hold, so its branch does not run (D8.5)."
         }
       ],
       "oracle": "The C# language specification: an if statement and its else if nesting, the conditional logical operators that read their right operand only when the left does not decide, and the lifted operators over Nullable<T>; .NET's string.IsNullOrEmpty, the ordinal Contains, StartsWith and EndsWith, Regex.IsMatch and String.Length, through spec/Core/translated-members.md; the spec itself for nothing (D8.9), a block's scope (D8.8) and a source's form (D8.10); and for a date or a time, .NET's comparison operators on both hosts and the forms each host writes and binds (D6.12, spec/Core/conversions.md's Keys).",
@@ -443,6 +443,16 @@
           "id": "M3.X60003",
           "rung": "analyzer",
           "defect": "An ordering of a bool, a Guid or a comparable struct of the app's compiles, since Gt, Gte, Lt and Lte take any struct that is IComparable<T> (Alis.Reactive/Conditions/Comparisons.cs:53 at 36939175c), and only the render refuses it (Alis.Reactive/Conditions/Comparisons.cs:303 at 36939175c), though the ordered type, which the compiler holds, decides it. ALIS048 refuses it at build, at the method's name, naming the type: \"A condition orders {type}, which the browser cannot order as .NET does; order numbers, a char, or a date or a time, or order on the server\", new:M3.N2. An ordering through the app's own generic helper and every ordering in an MVC 5 view are still refused where the view renders (D18.6)."
+        },
+        {
+          "id": "M3.X62003",
+          "rung": "behavior",
+          "defect": "A number the app's JSON writes as text is converted to the live form's number by as only for the types LiveShapes names (Alis.Reactive/ValuesAndSources/LiveShapes.cs:16-19 at 0716ae707), which leave out net10's Half, Int128 and UInt128 though System.Text.Json writes each as text under WriteAsString, so a reply's Half Temperature Eq the page URL's compares the text \"36.5\" with the number 36.5 and never holds. The rewrite converts a Half and a Half? as fractions and an Int128, a UInt128 and their nullables as integers (D3.13)."
+        },
+        {
+          "id": "M3.X62004",
+          "rung": "behavior",
+          "defect": "In with no value over a source in its own form tests neq of the source with itself (Alis.Reactive/Conditions/MembershipTests.cs:118-119 at 0716ae707), which compares two values where one is written in its own form and is refused, so In over an empty list of strengths whose member has its own JsonNumberHandling throws where the view renders. The rewrite writes In with no value as includes over an empty list, which reads nothing over nothing and fails over any other value, whatever form the source holds its value in (D6.12)."
         }
       ],
       "promises": [
@@ -672,6 +682,22 @@
           "outcome": "checked reads Booked day.",
           "opposite": "Check the next day on the same component writes Another day into checked.",
           "defect": "The frame's Date is outside the forms of a DateTime, so the check stops its pipeline and checked stays empty."
+        },
+        {
+          "for": "M3.X62003",
+          "page": "A skin reading check on the medication round typed by SkinReading, whose Half Temperature the page's URL holds; Check the reading gets the reading taken, whose Half Temperature, 36.5, the app's JSON writes as text, and writes Matches the page into compared when it equals the URL's Temperature and Differs from the page when it does not.",
+          "gesture": "Open the page at ?temperature=36.5 and click Check the reading.",
+          "outcome": "compared reads Matches the page.",
+          "opposite": "Opened at ?temperature=37, Check the reading writes Differs from the page.",
+          "defect": "The reply's text 36.5 never equals the URL's number 36.5, so compared reads Differs from the page."
+        },
+        {
+          "for": "M3.X62004",
+          "page": "A listed strength check on the medication round whose Check the strength button gets the doses, each a Strength int its own JsonNumberHandling writes as text, finds Aspirin's, 10, and writes among the listed strengths into strength when it is In the view's listed strengths and not among the listed strengths when it is not; one view at two addresses, the listed strengths none and 10.",
+          "gesture": "Open the page whose listed strengths are none and click Check the strength.",
+          "outcome": "strength reads not among the listed strengths.",
+          "opposite": "On the page whose listed strength is 10, Check the strength writes among the listed strengths.",
+          "defect": "The view throws where it renders, so the page is an error and nothing is checked."
         }
       ],
       "verdicts": [

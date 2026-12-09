@@ -30,6 +30,9 @@ public static partial class CarePages
     public const string WardBedsAskedAsThreeEndedByANul = WardBeds + "?beds=3%00";
     public const string WardBedsAskedAsThreeEndedByASpaceAndTwoNuls = WardBeds + "?beds=3%20%00%00";
     public const string WardBedsAskedAsThreeThenANulAndALetter = WardBeds + "?beds=3%00x";
+    public const string WardBedsAskedAsThreeEndedByANulAndASpace = WardBeds + "?beds=3%00%20";
+    public const string WardBedsAskedAsThreeBetweenNoBreakSpaces = WardBeds + "?beds=%C2%A03%C2%A0";
+    public const string WardBedsAskedAsThreeAfterAZeroWidthSpace = WardBeds + "?beds=%E2%80%8B3";
     public const string WardVisiting = Residents + "ward-visiting";
     public const string WardVisitingAskedAsFalseWithALongS = WardVisiting + "?open=fal%C5%BFe";
     public const string WardVisitingAskedAsFalseEndedByANul = WardVisiting + "?open=false%00";
@@ -40,6 +43,9 @@ public static partial class CarePages
     public const string WardOfTheDeseretWing = Residents + "wings/\U00010400/{Ward}";
     public const string TheEastWardOfTheDeseretWing = Residents + "wings/\U00010400/East";
     public const string TheEastWardOfTheDeseretWingInItsSmallLetter = Residents + "wings/\U00010428/East";
+    public const string WardOfTheAlphaWing = Residents + "wings/\u1FB3/{Ward}";
+    public const string TheEastWardOfTheAlphaWing = Residents + "wings/\u1FB3/East";
+    public const string TheEastWardOfTheAlphaWingInItsCapital = Residents + "wings/\u1FBC/East";
     public const string ResidentsOfTheEastWing = Residents + "by-wing/east";
     public const string ResidentsOfTheWestWing = Residents + "by-wing/west";
 }

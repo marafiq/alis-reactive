@@ -11,12 +11,12 @@ using Alis.Reactive.TypeKnowledge;
 
 namespace Alis.Reactive.ValuesAndSources;
 
-internal static class LiveShapes
+internal static partial class LiveShapes
 {
-    private static readonly Type[] Integers = [typeof(byte), typeof(sbyte), typeof(short), typeof(ushort), typeof(int), typeof(uint), typeof(long), typeof(ulong)];
-    private static readonly Type[] Fractions = [typeof(float), typeof(double), typeof(decimal)];
-    private static readonly Type[] NullableIntegers = [typeof(byte?), typeof(sbyte?), typeof(short?), typeof(ushort?), typeof(int?), typeof(uint?), typeof(long?), typeof(ulong?)];
-    private static readonly Type[] NullableFractions = [typeof(float?), typeof(double?), typeof(decimal?)];
+    private static readonly Type[] Integers = [typeof(byte), typeof(sbyte), typeof(short), typeof(ushort), typeof(int), typeof(uint), typeof(long), typeof(ulong), .. HostsIntegers()];
+    private static readonly Type[] Fractions = [typeof(float), typeof(double), typeof(decimal), .. HostsFractions()];
+    private static readonly Type[] NullableIntegers = [typeof(byte?), typeof(sbyte?), typeof(short?), typeof(ushort?), typeof(int?), typeof(uint?), typeof(long?), typeof(ulong?), .. HostsNullableIntegers()];
+    private static readonly Type[] NullableFractions = [typeof(float?), typeof(double?), typeof(decimal?), .. HostsNullableFractions()];
 
     internal static bool Converts(JsonTypeInfo type, [NotNullWhen(true)] out Shape? shape) => Converts(type, null, out shape);
 
@@ -39,6 +39,14 @@ internal static class LiveShapes
         _ when NullableFractions.Contains(type.Type) => new NullableShape(ConversionShapes.Number(NumberOf.Fraction, NumberCulture.Invariant, type)),
         _ => null,
     };
+
+    private static partial Type[] HostsIntegers();
+
+    private static partial Type[] HostsFractions();
+
+    private static partial Type[] HostsNullableIntegers();
+
+    private static partial Type[] HostsNullableFractions();
 
     private static bool HoldsADate(Shape shape) => Holds(shape, held => held is DateShape or InstantShape);
 

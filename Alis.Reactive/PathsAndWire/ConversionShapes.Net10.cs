@@ -13,6 +13,10 @@ internal static partial class ConversionShapes
 
     private static partial NumberPrecision HostsPrecision(JsonTypeInfo member) => IsAHalf(member) ? NumberPrecision.Half : NumberPrecision.Double;
 
+    private static partial bool IsAHostsWideInteger(JsonTypeInfo member) => member is JsonTypeInfo<Int128> or JsonTypeInfo<Int128?>;
+
+    private static partial bool IsAHostsWideNatural(JsonTypeInfo member) => member is JsonTypeInfo<UInt128> or JsonTypeInfo<UInt128?>;
+
     private static bool IsAHalf(JsonTypeInfo member) => member is JsonTypeInfo<Half> or JsonTypeInfo<Half?>;
 }
 #endif

@@ -395,6 +395,16 @@ describe("as(expr, number)", () => {
     expect(readsAWholeNumberPastItsBounds("2147483648\u0000", integer, americanOnNet10)).toBe(true);
   });
 
+  test("an integer's text is first trimmed of the white space char.IsWhiteSpace accepts, as the integer converter both hosts bind it through trims it, and a fraction's is not (M2.X62007)", () => {
+    expect(as("3\u0000 ", integer)).toStrictEqual({ kind: "value", value: 3 });
+    expect(as("\u00A03\u00A0", integer)).toStrictEqual({ kind: "value", value: 3 });
+    expect(as("\u20283\u3000", integer)).toStrictEqual({ kind: "value", value: 3 });
+    expect(as("\u200B3", integer)).toStrictEqual(none);
+    expect(as("3\uFEFF", integer)).toStrictEqual(none);
+    expect(as("2.5\u0000 ", invariantNumber)).toStrictEqual(none);
+    expect(readsAWholeNumberPastItsBounds("\u00A02147483648\u00A0", integer, americanOnNet10)).toBe(true);
+  });
+
   test("a Half's text reads the Half nearest its digits, ties to even, held as the double of the text .NET writes for it (M2.X59002)", () => {
     const half: Shape = { kind: "number", of: "fraction", text: "invariant", overflow: "infinity", least: "-1.7976931348623157E308", most: "1.7976931348623157E308", precision: "half" };
     expect(as("2049", half)).toStrictEqual({ kind: "value", value: 2048 });

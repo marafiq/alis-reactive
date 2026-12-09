@@ -9,5 +9,9 @@ internal static partial class ConversionShapes
     private static partial bool HostsFractionBindsPastItsRange(JsonTypeInfo member) => false;
 
     private static partial NumberPrecision HostsPrecision(JsonTypeInfo member) => NumberPrecision.Double;
+
+    private static partial bool IsAHostsWideInteger(JsonTypeInfo member) => false;
+
+    private static partial bool IsAHostsWideNatural(JsonTypeInfo member) => false;
 }
 #endif

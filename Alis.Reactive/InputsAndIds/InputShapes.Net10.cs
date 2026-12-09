@@ -10,5 +10,7 @@ internal static partial class InputShapes
     private static partial bool IsAHostsFile(JsonTypeInfo member) => member is JsonTypeInfo<IFormFile>;
 
     private static partial Type[] HostsFractions() => [typeof(Half), typeof(Half?)];
+
+    private static partial Type[] HostsIntegers() => [typeof(Int128), typeof(UInt128), typeof(Int128?), typeof(UInt128?)];
 }
 #endif

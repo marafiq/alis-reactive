@@ -215,6 +215,16 @@
           "id": "M2.X50004",
           "rung": "behavior",
           "defect": "A promise is recognised by the text Object.prototype.toString gives it (Alis.Reactive.Assets/runtime/ValuesAndSources/read.ts:26 at 3a6c8f52e), so a genuine promise of a subclass whose Symbol.toStringTag is Task passes as a value where the declaration reads one: the pipeline goes on with the promise as its value, and its rejection is never observed. The rewrite recognises a promise by the state the platform keeps in it, of any class and from any window, stops the pipeline as D4.3 states and observes its rejection."
+        },
+        {
+          "id": "M2.X62001",
+          "rung": "refusal",
+          "defect": "A value the view writes beside a source is checked for a number JavaScript reads as another value by its declared type alone (Alis.Reactive/ValuesAndSources/Literals.cs:58-84 and :139-145 at 0716ae707), and a member declared object states no number type, so Choose between two dictionaries of string to object whose cents entry is the boxed long 9007199254740993 writes it into the plan, and JSON.parse reads 9007199254740992. The rewrite judges a number under a member declared object, JsonElement or JsonNode, at any depth, by the digits of its JSON text as a decimal's, and refuses where the view renders with the message for a value beside a source (D7.7). The message: \"A value the view writes beside one read from the page holds a JavaScript number, and 9007199254740993 is a whole number past 9007199254740991, which JavaScript reads as another value; write a finite number of at most 15 significant digits.\""
+        },
+        {
+          "id": "M2.X62002",
+          "rung": "refusal",
+          "defect": "An enum's rows are keyed by the raw text of each value's JSON (Alis.Reactive/ValuesAndSources/EnumRows.cs:63-68 at 0716ae707), so a member's own converter that writes Early as \"early\" and Dawn as \"\\u0065arly\", which JSON.parse reads as the same text, keeps a row for each that the browser cannot tell apart, and a reply's Dawn is read as Early. The rewrite keys a text by the text it decodes to and a number by its value, each with its JSON kind, and refuses where the view renders with the message for two values in one form (X9.20). The message: \"'r => r.Part' holds Early and Dawn in one form, \\\"early\\\", under the app's options, so the browser cannot tell which one it holds; give one of them a JsonStringEnumMemberName of its own.\""
         }
       ],
       "promises": [
@@ -481,6 +491,22 @@
           "outcome": "The console's one error is The method 'total' returned a promise where its declaration reads a value; a method that returns one is declared with MethodAsync., and neither shown nor done is written.",
           "opposite": "In the current version, whose Total returns the count, Show writes 3 into shown and after into done.",
           "defect": "The Task passes as a value: shown reads [object Task], done reads after, and the console holds no error."
+        },
+        {
+          "for": "M2.X62001",
+          "page": "An invoice lines page on the refusals screen whose Send the invoice button posts the lines the page's URL's Corrected, which starts true, Chooses between the view's corrected lines and its issued ones, each a dictionary of string to object whose cents entry is a boxed long, and shows the cents the endpoint received; one view at two addresses, the corrected cents 9007199254740993 and 9007199254740991.",
+          "gesture": "Open the invoice lines page whose corrected cents are 9007199254740993.",
+          "outcome": "The page is refused where the view renders with InvalidOperationException naming 9007199254740993 a whole number past 9007199254740991.",
+          "opposite": "The invoice lines page whose corrected cents are 9007199254740991 renders, and Send the invoice shows the cents 9007199254740991.",
+          "defect": "JavaScript reads the corrected cents as 9007199254740992, so the page renders and the endpoint receives another number."
+        },
+        {
+          "for": "M2.X62002",
+          "page": "A beds page on the refusals screen whose Find beds button reads the part of the shift a reply holds and asks the beds endpoint for that part's beds by its name, the reply's Part a ShiftPart its own JSON converter writes, Early as \"early\", Dawn as \"\\u0065arly\" and Late as \"late\"; beside it the same page over ShiftPartWrittenApart, whose reply's converter writes Dawn as \"\\u0064awn\", and whose reply holds Dawn.",
+          "gesture": "Open the beds page over ShiftPart.",
+          "outcome": "The page is refused where the view renders with InvalidOperationException naming Early and Dawn in one form, \"early\".",
+          "opposite": "The page over ShiftPartWrittenApart renders, and Find beds sends Part=Dawn and shows Beds of Dawn.",
+          "defect": "Early and Dawn keep a row each, so the page renders and a reply's Dawn is read as whichever row the browser meets first."
         }
       ],
       "verdicts": [
@@ -675,6 +701,16 @@
           "id": "M2.X60001",
           "rung": "analyzer",
           "defect": "A page URL read of a char, a Guid, a DateOnly, a TimeSpan or an enum, or the nullable form of one, compiles, since PageUrl<TPage>.Read takes a member of any type (Alis.Reactive/RequestsAndResponses/PageUrl.cs:38 at 36939175c), and only the render refuses it (M2.X51004), though the member's declared type, which the compiler holds, decides it. ALIS045 refuses it at build, at the member lambda, with the render's message, new:M2.N2. A read whose type the build does not see, through the app's own generic helper or a member lambda a variable holds, and every read in an MVC 5 view, which the build does not read, are still refused where the view renders (D18.6)."
+        },
+        {
+          "id": "M2.X62005",
+          "rung": "behavior",
+          "defect": "A page URL's template letter outside ASCII is compared with the address's after toUpperCase, and a letter whose capital is two characters is kept as it is (Alis.Reactive.Assets/runtime/ValuesAndSources/page-url.ts:54-55 at 0716ae707), so PageUrl<WardOnFile> of /care/residents/wings/U+1FB3/{Ward} reads nothing at wings/U+1FBC/East, which ASP.NET Core's routing matches, since OrdinalIgnoreCase raises U+1FB3 to U+1FBC by its simple uppercase mapping. The rewrite raises each such letter by its simple uppercase mapping, as .NET's ToUpperInvariant does (M2.X44005)."
+        },
+        {
+          "id": "M2.X62007",
+          "rung": "behavior",
+          "defect": "An integer's text from a page's URL or an input is parsed as int.Parse reads it with NumberStyles.Integer (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:199-239 at 0716ae707), and both hosts bind an integer through Int32Converter and its siblings, which trim the text of what char.IsWhiteSpace accepts before int.Parse reads it, so ?beds=3%00%20 and 3 between no-break spaces bind 3 on the server while the browser reads nothing. The rewrite trims an integer's text of the white space char.IsWhiteSpace accepts before it parses it (D3.11)."
         }
       ],
       "promises": [
@@ -773,6 +809,22 @@
           "outcome": "The beds text reads 3 after each, as both hosts' number parsing reads the NULs past the number and its trailing white space as the text's end.",
           "opposite": "Opened at ?beds=3%00x, whose NUL a letter follows, the beds text reads 2, the start.",
           "defect": "A text that ends in NUL reads nothing, so the beds text reads 2 after each."
+        },
+        {
+          "for": "M2.X62005",
+          "page": "A ward page of a wing named by the Greek small letter alpha with ypogegrammeni U+1FB3, whose URL template is /care/residents/wings/U+1FB3/{Ward}, and whose on-load sets the ward text from the page's URL, read with that template, at its Ward.",
+          "gesture": "Open the wing's path in its capital U+1FBC, at the East ward.",
+          "outcome": "The ward text reads East, as ASP.NET Core matched the literal segment ignoring case.",
+          "opposite": "Opened in the small letter, the ward text reads East.",
+          "defect": "The template's small letter is kept as it is where it is raised, so the capital does not match, the read stops, and the ward text stays empty."
+        },
+        {
+          "for": "M2.X62007",
+          "page": "The ward page typed by WardPage, whose int Beds member starts as 2, and whose on-load sets the beds text from the page's URL's Beds.",
+          "gesture": "Open the page at ?beds=3%00%20, then at ?beds=%C2%A03%C2%A0.",
+          "outcome": "The beds text reads 3 after each, as both hosts' integer converter trims the text before it parses it.",
+          "opposite": "Opened at ?beds=%E2%80%8B3, whose zero-width space is no white space, the beds text reads 2, the start.",
+          "defect": "A text a NUL and a space end, or no-break spaces surround, reads nothing, so the beds text reads 2 after each."
         }
       ],
       "verdicts": [

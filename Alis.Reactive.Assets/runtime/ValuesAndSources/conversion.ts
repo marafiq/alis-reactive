@@ -190,14 +190,14 @@ function viewStyle(of: NumberOf, culture: Culture): NumberStyle {
 export function readsAWholeNumberPastItsBounds(text: string, shape: Shape, culture: Culture): boolean {
   if (shape.kind === "nullable") return readsAWholeNumberPastItsBounds(text, shape.inner, culture);
   if (shape.kind !== "number" || shape.of !== "integer") return false;
-  const written = writtenNumber(text, styleOf(shape, culture));
+  const written = writtenNumber(trimmed(text, isDotNetWhiteSpace), styleOf(shape, culture));
   if (written === undefined) return false;
   const exact = decimalText(written);
   return exact.digits.length <= exact.exponent && sideOfBounds(exact, shape) !== 0;
 }
 
 function numberOf(text: string, style: NumberStyle, shape: NumberShape): Read {
-  const written = writtenNumber(text, style);
+  const written = writtenNumber(shape.of === "integer" ? trimmed(text, isDotNetWhiteSpace) : text, style);
   if (written === undefined) return nothing;
   switch (shape.of) {
     case "integer":

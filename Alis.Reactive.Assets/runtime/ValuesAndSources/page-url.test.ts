@@ -54,6 +54,14 @@ describe("the page's path, read at a placeholder of its template (N10.7, M2.X3)"
       .toThrow(new Stop("The page's path '/care/residents/wards/East/beds' does not match its template '/care/residents/wards/{Ward}'."));
   });
 
+  test("a template letter whose capital JavaScript writes as two characters meets its simple capital, as OrdinalIgnoreCase raises it, and a letter with no simple capital meets only itself (M2.X62005)", () => {
+    expect(routed({ pathname: "/care/residents/wings/%E1%BE%BC/East", search: "" }, ["care", "residents", "wings", "\u1FB3", "{Ward}"], 4)).toBe("East");
+    expect(routed({ pathname: "/care/residents/wings/%E1%BE%B3/East", search: "" }, ["care", "residents", "wings", "\u1FBC", "{Ward}"], 4)).toBe("East");
+    expect(routed({ pathname: "/care/residents/wings/%E1%BE%AF/East", search: "" }, ["care", "residents", "wings", "\u1FA7", "{Ward}"], 4)).toBe("East");
+    expect(() => routed({ pathname: "/care/residents/wings/SS/East", search: "" }, ["care", "residents", "wings", "\u00DF", "{Ward}"], 4))
+      .toThrow(new Stop("The page's path '/care/residents/wings/SS/East' does not match its template '/care/residents/wings/\u00DF/{Ward}'."));
+  });
+
   test("a segment that is no percent-encoded text stops the pipeline, naming it", () => {
     expect(() => routed({ pathname: "/care/residents/wards/%E0%A4%A", search: "" }, ["care", "residents", "wards", "{Ward}"], 3))
       .toThrow(new Stop("The page's path '/care/residents/wards/%E0%A4%A' holds '%E0%A4%A', which is no percent-encoded text."));

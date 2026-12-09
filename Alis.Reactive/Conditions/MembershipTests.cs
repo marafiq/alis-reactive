@@ -22,6 +22,8 @@ public static class MembershipTests
 {
     private const string Item = "item1";
 
+    private static readonly JsonElement NoValues = JsonSerializer.SerializeToElement(Array.Empty<string>());
+
     /// <summary>Tests that the source's value equals one of the values.</summary>
     /// <param name="source">The source the test reads.</param>
     /// <param name="values">The values, each written in the form the source holds its value in.</param>
@@ -116,5 +118,8 @@ public static class MembershipTests
     private static bool IsANumberWrittenAsText<TValue>(HeldForm form) => ComparedTypes.IsNumber(typeof(TValue)) && form.WritesItsNumberAsText(typeof(TValue));
 
     private static TypedSource<bool> AnyKeyEqual<TValue>(TypedSource<TValue> source, TValue[] values)
-        => values.Length == 0 ? source.NotEq(source) : values.Select(source.Eq).Aggregate(Comparisons.Or);
+        => values.Length == 0 ? AmongNoValue(source) : values.Select(source.Eq).Aggregate(Comparisons.Or);
+
+    private static TypedSource<bool> AmongNoValue<TValue>(TypedSource<TValue> source)
+        => new Computed<bool>(new OpExpression(Operator.Includes, [new LitExpression(NoValues), source.Expression]), source.Form.Computed);
 }

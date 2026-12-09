@@ -819,6 +819,11 @@
           "id": "M7.X51001",
           "rung": "behavior",
           "defect": "On net10 an input bound to a Half is read and checked as a whole number or as text, where the endpoint's binder takes a fraction: InputShapes names Half on neither of its number lists, so a non-nullable Half, whose start is the number 0, takes the integer shape its start's JSON kind picks, the browser's check refuses 36.5 with the binder's message and nothing is sent, and a nullable Half, whose start is null, takes the text shape and sends any text unchecked. Half is among the fractions on net10, read under the view's culture as a float is (D3.11, D16.7)."
+        },
+        {
+          "id": "M7.X62006",
+          "rung": "behavior",
+          "defect": "An input bound to an Int128 or a UInt128, or to their nullables, takes the shape its start's JSON kind picks (Alis.Reactive/InputsAndIds/InputShapes.cs:14-18 and :38 at 0716ae707), since InputShapes names neither on its integer list, so a zero-start Int128 takes an integer shape held to a double's range and 9007199254740993 is sent as 9007199254740992, and a null-start Int128? takes the text shape and sends oops unchecked. The rewrite gives both 128-bit integers and their nullables an integer's shape held to \u00b19007199254740991 and to 0 through 9007199254740991, with the binder's message for a value past them, as a long and a ulong are (D3.11, M8.X1)."
         }
       ],
       "promises": [
@@ -903,6 +908,14 @@
           "outcome": "36.5 is sent, and the page shows Saved: Ada Brooks 36.5.",
           "opposite": "36.5x shows The value '36.5x' is not valid for Temperature. under Skin temperature, and no request is sent.",
           "defect": "The Half is read as a whole number, so 36.5 shows The value '36.5' is not valid for Temperature. and nothing is saved; or it is read as text, so 36.5x is sent and the endpoint refuses it."
+        },
+        {
+          "for": "M7.X62006",
+          "page": "A ledger credit on the medication round, its model's Resident Ada Brooks, its Cents an Int128 starting at 0 and its Adjustment an Int128? starting empty, each in a NativeTextBox labelled Resident, Cents and Adjustment; Save posts the container's inputs as a form checked by the page's validator, and the endpoint answers the resident and the cents it bound.",
+          "gesture": "Type 9007199254740993 in Cents and click Save; then type 9007199254740991 in Cents and oops in Adjustment and click Save.",
+          "outcome": "Each Save shows its message and sends nothing: The value '9007199254740993' for Cents is past \u00b19007199254740991, the whole numbers a browser holds exactly., then The value 'oops' is not valid for Adjustment.",
+          "opposite": "With Cents 9007199254740991 and Adjustment empty, Save shows Saved: Ada Brooks 9007199254740991.",
+          "defect": "9007199254740993 is sent as 9007199254740992 and saved, and oops is sent for the endpoint to refuse."
         }
       ],
       "verdicts": [

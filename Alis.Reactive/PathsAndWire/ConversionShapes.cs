@@ -62,7 +62,8 @@ internal static partial class ConversionShapes
 
     internal static NumberShape Number(NumberOf of, NumberCulture text, NumberOverflow overflow) => new(of, text, overflow, DoublesLeast, DoublesMost, NumberPrecision.Double);
 
-    internal static bool HeldToTheWholeNumbersJavaScriptHolds(JsonTypeInfo member) => member is JsonTypeInfo<long> or JsonTypeInfo<long?> or JsonTypeInfo<ulong> or JsonTypeInfo<ulong?>;
+    internal static bool HeldToTheWholeNumbersJavaScriptHolds(JsonTypeInfo member)
+        => member is JsonTypeInfo<long> or JsonTypeInfo<long?> or JsonTypeInfo<ulong> or JsonTypeInfo<ulong?> || IsAHostsWideInteger(member) || IsAHostsWideNatural(member);
 
     private static (string Least, string Most) RangeOf(JsonTypeInfo member) => member switch
     {
@@ -74,6 +75,8 @@ internal static partial class ConversionShapes
         JsonTypeInfo<uint> or JsonTypeInfo<uint?> => Range(uint.MinValue, uint.MaxValue),
         JsonTypeInfo<long> or JsonTypeInfo<long?> => Range(-LastWholeNumberJavaScriptHolds, LastWholeNumberJavaScriptHolds),
         JsonTypeInfo<ulong> or JsonTypeInfo<ulong?> => Range(0UL, (ulong)LastWholeNumberJavaScriptHolds),
+        _ when IsAHostsWideInteger(member) => Range(-LastWholeNumberJavaScriptHolds, LastWholeNumberJavaScriptHolds),
+        _ when IsAHostsWideNatural(member) => Range(0UL, (ulong)LastWholeNumberJavaScriptHolds),
         _ => (DoublesLeast, DoublesMost),
     };
 
@@ -103,4 +106,8 @@ internal static partial class ConversionShapes
     private static partial bool HostsFractionBindsPastItsRange(JsonTypeInfo member);
 
     private static partial NumberPrecision HostsPrecision(JsonTypeInfo member);
+
+    private static partial bool IsAHostsWideInteger(JsonTypeInfo member);
+
+    private static partial bool IsAHostsWideNatural(JsonTypeInfo member);
 }

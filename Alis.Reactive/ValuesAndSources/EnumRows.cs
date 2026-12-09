@@ -34,7 +34,7 @@ internal static class EnumRows
             if (byHeld.TryGetValue(key, out var previous))
             {
                 if (previous == name) continue;
-                throw new InvalidOperationException($"'{member}' holds {previous} and {name} in one form, {written.GetRawText()}, under the app's options, so the browser cannot tell which one it holds; give one of them a JsonStringEnumMemberName of its own.");
+                throw new InvalidOperationException($"'{member}' holds {previous} and {name} in one form, {Shown(written)}, under the app's options, so the browser cannot tell which one it holds; give one of them a JsonStringEnumMemberName of its own.");
             }
 
             byHeld.Add(key, name);
@@ -60,12 +60,16 @@ internal static class EnumRows
         }
     }
 
-    private static string KeyOf(JsonElement written)
+    private static string KeyOf(JsonElement written) => written.ValueKind switch
     {
-        if (written.ValueKind != JsonValueKind.Number) return written.GetRawText();
-        var number = written.GetDouble();
-        return number == 0 ? "0" : number.ToString("R", CultureInfo.InvariantCulture);
-    }
+        JsonValueKind.String => "text " + written.GetString(),
+        JsonValueKind.Number => "number " + NumberKey(written.GetDouble()),
+        _ => written.GetRawText(),
+    };
+
+    private static string NumberKey(double number) => number == 0 ? "0" : number.ToString("R", CultureInfo.InvariantCulture);
+
+    private static string Shown(JsonElement written) => written.ValueKind == JsonValueKind.String ? JsonSerializer.Serialize(written.GetString()) : written.GetRawText();
 
     private static long FlagNumber(Enum value, string name, string member)
     {

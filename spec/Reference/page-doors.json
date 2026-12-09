@@ -1335,6 +1335,21 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M2.F1 M2.X62001 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/ValuesAndSources/InvoiceLines.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F1 M2.X62002 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/ValuesAndSources/ShiftBedsOfPartsWrittenApart.cshtml",
+      "/Refusals/ValuesAndSources/ShiftBedsOfPartsWrittenAsOneText.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M2.F1 M2.X7 0": {
     "modules": [],
     "views": [
@@ -1606,6 +1621,20 @@
     ]
   },
   "M2.F2 M2.X59003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/WardBeds.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F2 M2.X62005 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/WardOfTheAlphaWing.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F2 M2.X62007 0": {
     "modules": [],
     "views": [
       "/Care/Residents/WardBeds.cshtml",
@@ -5253,6 +5282,20 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M3.F1 M3.X62003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/SkinReadingCheck.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M3.F1 M3.X62004 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/ListedStrengthCheck.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M3.F1 M3.X7 0": {
     "modules": [],
     "views": [
@@ -6857,6 +6900,13 @@
     "views": [
       "/Care/Admission/KinCards.cshtml",
       "/Care/Admission/KinCopyCard.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M7.F3 M7.X62006 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/LedgerCredit.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },

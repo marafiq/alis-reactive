@@ -15,6 +15,7 @@ internal static partial class InputShapes
     [
         typeof(byte), typeof(sbyte), typeof(short), typeof(ushort), typeof(int), typeof(uint), typeof(long), typeof(ulong),
         typeof(byte?), typeof(sbyte?), typeof(short?), typeof(ushort?), typeof(int?), typeof(uint?), typeof(long?), typeof(ulong?),
+        .. HostsIntegers(),
     ];
 
     private static readonly Type[] Fractions = [typeof(float), typeof(double), typeof(decimal), typeof(float?), typeof(double?), typeof(decimal?), .. HostsFractions()];
@@ -52,6 +53,8 @@ internal static partial class InputShapes
     private static partial bool IsAHostsFile(JsonTypeInfo member);
 
     private static partial Type[] HostsFractions();
+
+    private static partial Type[] HostsIntegers();
 
     private static EnumShape LiveRows(JsonTypeInfo member, string input, AppJson json)
     {

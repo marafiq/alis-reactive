@@ -16,6 +16,10 @@ public static partial class RefusalPages
     public const string AccountWithinWholeNumbers = Area + "values-and-sources/account/within-whole-numbers";
     public const string InvoiceCorrectedPastWholeNumbers = Area + "values-and-sources/invoice/corrected-past-whole-numbers";
     public const string InvoiceCorrectedWithinWholeNumbers = Area + "values-and-sources/invoice/corrected-within-whole-numbers";
+    public const string InvoiceLinesCorrectedPastWholeNumbers = Area + "values-and-sources/invoice-lines/corrected-past-whole-numbers";
+    public const string InvoiceLinesCorrectedWithinWholeNumbers = Area + "values-and-sources/invoice-lines/corrected-within-whole-numbers";
+    public const string ShiftBedsOfPartsWrittenAsOneText = Area + "values-and-sources/shift-beds/parts-written-as-one-text";
+    public const string ShiftBedsOfPartsWrittenApart = Area + "values-and-sources/shift-beds/parts-written-apart";
     public const string AccountLedgerClosedPastWholeNumbers = Area + "array-lambdas/account-ledger/closed-past-whole-numbers";
     public const string AccountLedgerClosedWithinWholeNumbers = Area + "array-lambdas/account-ledger/closed-within-whole-numbers";
 }

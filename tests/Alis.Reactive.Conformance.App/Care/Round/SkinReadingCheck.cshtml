@@ -1,0 +1,22 @@
+@using Alis.Reactive.Conditions
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model SkinReading
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Skin reading check";
+    var plan = Html.ReactivePlan<SkinReading>();
+}
+<h1>Skin reading check</h1>
+@(Html.NativeButton("check-reading", "Check the reading").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+    .Get(CareEndpoints.SkinReadingsTaken)
+    .OnSuccess(Content.Json<SkinReadingTaken>(), (taken, pipeline) => pipeline
+        .When(taken.Body.Read(reading => reading.Temperature).Eq(pipeline.PageUrl<SkinReading>().Read(reading => reading.Temperature)))
+        .Then(pipeline => pipeline.Element("compared").Text.Set("Matches the page"))
+        .Else(pipeline => pipeline.Element("compared").Text.Set("Differs from the page")))))
+<p>Compared: <span id="compared"></span></p>
+@Html.RenderPlan(plan)

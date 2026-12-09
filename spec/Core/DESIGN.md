@@ -267,7 +267,10 @@ Terms used throughout:
     surrounding white space (`probe:core-form-decimal-group`). On net48, it takes `NumberStyles.Float`, which
     refuses a group separator (`probe:mvc5-decimal-float-style`, `probe:mvc5-number-format-from-culture`).
     An integer refuses both separators on both hosts (`probe:core-form-int-culture`, `probe:mvc5-int-integer-style`).
-    net10's `Half` takes a fraction's shape, as a `float` does, its start the number 0 or null (M7.X51001).
+    net10's `Half` takes a fraction's shape, as a `float` does, its start the number 0 or null (M7.X51001), and net10's
+    `Int128` and `UInt128` an integer's, held to ±9007199254740991 as a `long` and a `ulong` are (M7.X62006). An integer's
+    text is trimmed of the white space `char.IsWhiteSpace` accepts before it is parsed, as both hosts' integer
+    converter trims it (M2.X62007).
     So under de-DE, `1.5` reads 15 on net10 and nothing on net48, as each server binds it. The sign before the
     number and before its exponent is the culture's, and a hyphen-minus too where the plan's `hyphen` holds, so under
     sv-SE, whose negative sign is U+2212, `−7` and `-7` both read -7 (M2.X44002). C# writes a number shape's
@@ -889,8 +892,9 @@ Terms used throughout:
     `spec/Core/conversions.md`'s Keys read it. It compares the two keys by `eq`, `neq`, `lt`, `lte`, `gt` or `gte`, a
     member with a value or two members of one type. A value the view holds is written in its partner's form (D7.7) and
     keyed as its partner. A lookup in a list the view holds (`Contains`), and `In` and `NotIn` (M3.D1), compare by keys
-    too: `or` of `eq` of the keys, one term per value, and with no value `neq` of the source's key with itself, which
-    reads nothing over nothing and fails over any other value, as `includes` over an empty list reads. A key stops the
+    too: `or` of `eq` of the keys, one term per value; with no value a lookup is `neq` of the source's key with itself,
+    and `In` is `includes` over an empty list whatever form the source holds its value in (M3.X62004), each of which
+    reads nothing over nothing and fails over any other value. A key stops the
     pipeline, naming the text, on a value outside its forms, data the framework did not produce, the boundary the root
     `CLAUDE.md` names for errors, except where C# writes the member's start for it to read in that value's place:
     a page URL member (N10.7) and an input's text (N3.3) (X6.58). Text in a form's shape that names no value, a 30th of February, reads nothing (D3.3), as the endpoint binds none, or the start where C# writes
@@ -1402,8 +1406,8 @@ Terms used throughout:
   - What a step writes into a live object (a property set, a method's or plugin's argument, a vendor's answer, an
     element's text and HTML, a render helper's start, D17.13) is in the live form. A literal is written in it, and a
     source in the live form as it is held. A source in the app's form is written as held where both forms write its
-    type alike; a number the app's form or a member's own number handling writes as text is converted to the live
-    form's number by `as` (D3.13, X7.14); an enum the two forms write otherwise is mapped by `as` too, through the
+    type alike; a number the app's form or a member's own number handling writes as text, net10's `Half`, `Int128` and
+    `UInt128` among them (M3.X62003), is converted to the live form's number by `as` (D3.13, X7.14); an enum the two forms write otherwise is mapped by `as` too, through the
     shape `enum` (D3.13, X7.20), whose rows C# writes as D9.13 writes its rows, from each form's own writing of each
     value `Enum.GetValues` lists, a read D18.1 lists since gate 1 (C37): the held form, the live form and, for an enum
     `[Flags]` marks, the value's number, the largest first, so a combination is split as D9.13 splits it and
@@ -1427,7 +1431,8 @@ Terms used throughout:
     live one by its wall time.
   - A live number is a JavaScript number, so a literal written into one that JavaScript would read as another value
     is refused where the view renders, at any depth of an object, a dictionary or a list the view writes, an `Int128`
-    and a `UInt128` as a `long` (M2.X44004), and by ALIS033 at build when it is a constant (X7.13): NaN and ±Infinity,
+    and a `UInt128` as a `long` (M2.X44004), a number under a member declared `object`, `JsonElement` or `JsonNode`,
+    whose declaration does not state its .NET type, by the digits of its JSON text as a `decimal`'s (M2.X62001), and by ALIS033 at build when it is a constant (X7.13): NaN and ±Infinity,
     which no JSON number holds (`probe:core-stj-live-nan`); a `decimal` of more than 15 significant digits, the
     digits every double carries back (`probe:js-number-fifteen-digits`); and a whole number past ±9007199254740991,
     `Number.MAX_SAFE_INTEGER` (`probe:js-number-safe-integer`). The rule refuses some longer literals JavaScript
