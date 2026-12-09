@@ -189,6 +189,7 @@ public static class Promises
         public const string M4_X47001_0 = "M4.F1 M4.X47001 0";
         public const string M4_X47002_0 = "M4.F1 M4.X47002 0";
         public const string M4_X47003_0 = "M4.F1 M4.X47003 0";
+        public const string M4_X64002_0 = "M4.F1 M4.X64002 0";
         public const string M4_X47004_0 = "M4.F1 M4.X47004 0";
         public const string M4_X47005_0 = "M4.F1 M4.X47005 0";
     }

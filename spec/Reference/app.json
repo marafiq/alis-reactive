@@ -22204,6 +22204,19 @@
     },
     {
       "feature": "M4.F1",
+      "for": "M4.X64002",
+      "index": 0,
+      "screen": "refusals",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M4.F1",
       "for": "M4.X47004",
       "index": 0,
       "screen": "residents",

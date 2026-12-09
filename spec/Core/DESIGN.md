@@ -907,7 +907,11 @@ Terms used throughout:
     a local of the other type, as `DateOnly.FromDateTime(..)` computes one. A date or a time a converter writes is
     refused, the app's options' (X6.57) and its own (X6.43).
   - A cast that narrows (`(int)d.Milligrams`) is refused: it changes the value as C# computes it, and the browser's
-    number does not.
+    number does not. A cast narrows to a whole number that does not hold every value of its operand, a fraction or a
+    whole number, and to a `float` from a `double` or from a whole number past 16 bits, which C# rounds to a float's 24
+    bits where the browser keeps its double: `(float)d.Milligrams == 7.3f` holds in .NET for a dose of
+    7.300000000000001 and fails in the browser. C# writes the conversion a `float` meets as that cast, so
+    `d.Units == 2.5f` over an `int` is refused as `(float)d.Units` (M4.X64001, M4.X64002).
   - A cast between `decimal` and `float` or `double` is refused (X6.50): .NET rounds `(decimal)0.30000000000000004` to
     0.3 and `(double)1E-28m` to 1.0000000000000001E-28, where the browser keeps the number it parsed. A whole number
     converted to `decimal` keeps its value, and the lambda reads through it (X6.51). A `char` converted to a number,

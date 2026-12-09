@@ -24,6 +24,18 @@ public sealed class WhenAListLambdaCastsANumberNarrower
     public Task a_decimal_cast_to_an_enum_is_refused_at_the_cast()
         => InAView("var any = doses.Any(d => {|#0:(Stage)d.Price|} == Stage.Open);", Narrowed(0, "(Stage)d.Price"));
 
+    [RefusedCase]
+    public Task a_double_cast_to_a_float_is_refused_at_the_cast()
+        => InAView("var any = doses.Any(d => {|#0:(float)d.Ratio|} == 7.3f);", Narrowed(0, "(float)d.Ratio"));
+
+    [RefusedCase]
+    public Task an_int_the_compiler_converts_to_a_float_is_refused_at_the_int()
+        => InAView("var any = doses.Any(d => {|#0:d.Units|} == 2.5f);", Narrowed(0, "d.Units"));
+
+    [AcceptedCase]
+    public Task a_double_compared_with_a_float_value_is_accepted()
+        => InAView("var any = doses.Any(d => d.Ratio == 7.3f);");
+
     [AcceptedCase]
     public Task the_member_itself_is_accepted()
         => InAView("var any = doses.Any(d => d.Ratio > 2);");

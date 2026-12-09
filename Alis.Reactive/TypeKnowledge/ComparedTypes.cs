@@ -5,6 +5,8 @@ namespace Alis.Reactive.TypeKnowledge;
 
 internal static class ComparedTypes
 {
+    private const int BytesOfTheWidestWholeAFloatHolds = 2;
+
     private static readonly Dictionary<Type, (int Bytes, bool Signed)> WholeNumbers = new()
     {
         [typeof(sbyte)] = (1, true),
@@ -29,6 +31,10 @@ internal static class ComparedTypes
 
     private static readonly HashSet<Type> BinaryFractions = [typeof(float), typeof(float?), typeof(double), typeof(double?)];
 
+    private static readonly HashSet<Type> Floats = [typeof(float), typeof(float?)];
+
+    private static readonly HashSet<Type> Doubles = [typeof(double), typeof(double?)];
+
     private static readonly HashSet<Type> Decimals = [typeof(decimal), typeof(decimal?)];
 
     private static readonly HashSet<Type> Chars = [typeof(char), typeof(char?)];
@@ -45,6 +51,7 @@ internal static class ComparedTypes
 
     internal static bool Narrows(Type from, Type to)
     {
+        if (Floats.Contains(to)) return Doubles.Contains(from) || (WholeNumbers.TryGetValue(from, out var rounded) && rounded.Bytes > BytesOfTheWidestWholeAFloatHolds);
         if (!WholeNumbers.TryGetValue(to, out var whole)) return false;
         if (Fractions.Contains(from)) return true;
         if (!WholeNumbers.TryGetValue(from, out var cast)) return false;

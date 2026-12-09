@@ -532,6 +532,16 @@
           "defect": "A char converted to a number in a lambda handed straight to an operation of DataLists, where the lambda takes it as a number, a Sum term, a Select's field, an order key, a choice's term, or compares it with a member that is no char or with a value the view holds as a number other than int, as Sum(d => (decimal)d.Route), d => d.Route == d.Units and d => d.Route == limit over a long limit: \"'{char}' is a char read as its number, and the browser holds a char as its text, with no number; compare the char itself, such as d => d.Route == 'I', or move the work to the server.\" At build by ALIS069, {char} the view's own text of the char, and where the view renders on code it does not follow, M4.X47003 (D6.12, D18.6). new:N18.10."
         },
         {
+          "id": "M4.X64001",
+          "rung": "analyzer",
+          "defect": "A cast to float from a double or from a whole number past 16 bits, in a lambda handed straight to an operation of DataLists, is read through, as the conversion C# writes where a float meets an int, so Count(d => (float)d.Milligrams == 7.3f) over a dose of 7.300000000000001 counts 0 where .NET, which rounds the dose to a float's 24 bits, counts 1: \"'{term}' casts a number to a narrower one, which changes the value as C# computes it and not as the browser does; compare the member itself.\" At build by ALIS065, and where the view renders on code it does not follow, M4.X64002 (D6.12, D18.6). new:N18.10."
+        },
+        {
+          "id": "M4.X64002",
+          "rung": "refusal",
+          "defect": "A cast to float from a double or from a whole number past 16 bits, on code ALIS065 does not follow (M4.X64001, D18.6), a lambda a variable holds or a method passes on, is read through where the view renders, so the page counts the dose of 7.300000000000001 as no dose of a float's 7.3 where .NET counts it; it is refused where the view renders: \"'{term}' casts a number to a narrower one, which changes the value as C# computes it and not as the browser does; compare the member itself.\" (D6.12)."
+        },
+        {
           "id": "M4.X47004",
           "rung": "behavior",
           "defect": "A sort whose key reads nothing keeps a list of one item, since JavaScript's toSorted compares nothing in a list of one, so OrderBy(r => r.Carer!.Name, StringComparer.Ordinal) over one resident whose carer is null hands that resident on, where .NET's enumeration of the order throws; every item's key is read before the sort, and one that reads nothing stops the pipeline whatever the list's length (D6.13)."
@@ -934,6 +944,14 @@
           "outcome": "The page is refused where the view renders with M4.X47003's message, naming d.Route.",
           "opposite": "The units page, the same doses summed by Sum(d => (decimal)d.Units), renders, and the total reads 5.",
           "defect": "The cast read through, so the page renders and its total keeps its dash, the sum stopped on \"I\"."
+        },
+        {
+          "for": "M4.X64002",
+          "page": "The pump check on the refusals screen: on open the page GETs two doses, one of 7.300000000000001 mg, 0.1 mg a kilogram for 73 kg as the server computes it, and one of 5 mg, and shows in the count their Count of the condition the view holds in a variable, d => (float)d.Milligrams == pumpSetting, the float 7.3 the pump runs at, which ALIS065 does not follow.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with M4.X64002's message, naming (float)d.Milligrams.",
+          "opposite": "The prescription check, the same doses counted by d => d.Milligrams == prescribed, the double 0.1 * 73 the view computes, renders, and the count reads 1.",
+          "defect": "The cast read through, so the page renders and its count reads 0, where .NET counts 1."
         },
         {
           "for": "M4.X47004",

@@ -25,6 +25,8 @@ public sealed class WhenAListLambdaOrdersOrCastsATypeTheCoreKnows
 
     private static readonly IReadOnlySet<string> ExactlyDecimal = TheCoresTables.ExactDecimalConversions();
 
+    private static readonly BigInteger EveryWholeAFloatHolds = BigInteger.Pow(2, 24);
+
     private static readonly string[] Numbers = [.. Wholes.Keys, .. Fractions];
 
     private static readonly string[] Members = [.. Numbers, .. Chars, .. Keyed.Keys, "Stage", "Stage?"];
@@ -82,7 +84,9 @@ public sealed class WhenAListLambdaOrdersOrCastsATypeTheCoreKnows
             || (Keyed.TryGetValue(one, out var key) && Keyed.TryGetValue(other, out var otherKey) && key == otherKey);
 
     private static bool Narrows(string from, string to)
-        => Wholes.TryGetValue(to, out var whole) && (Fractions.Contains(from) || (Wholes.TryGetValue(from, out var cast) && (Least(cast) < Least(whole) || Most(cast) > Most(whole))));
+        => Underlying(to) == "float"
+            ? Underlying(from) == "double" || (Wholes.TryGetValue(from, out var rounded) && (Least(rounded) < -EveryWholeAFloatHolds || Most(rounded) > EveryWholeAFloatHolds))
+            : Wholes.TryGetValue(to, out var whole) && (Fractions.Contains(from) || (Wholes.TryGetValue(from, out var cast) && (Least(cast) < Least(whole) || Most(cast) > Most(whole))));
 
     private static bool Rounds(string from, string to)
         => !Narrows(from, to) && Decimals.Contains(from) != Decimals.Contains(to) && !(Decimals.Contains(to) && ExactlyDecimal.Contains(Underlying(from)));

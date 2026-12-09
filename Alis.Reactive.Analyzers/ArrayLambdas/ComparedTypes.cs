@@ -6,6 +6,8 @@ internal static class ComparedTypes
 {
     private const string Clock = "System";
 
+    private const int BytesOfTheWidestWholeAFloatHolds = 2;
+
     internal static bool IsNumber(ITypeSymbol? type) => IsWhole(type) || IsFraction(type);
 
     internal static bool IsChar(ITypeSymbol? type) => Underlying(type)?.SpecialType == SpecialType.System_Char;
@@ -20,6 +22,8 @@ internal static class ComparedTypes
 
     internal static bool Narrows(ITypeSymbol? from, ITypeSymbol? to)
     {
+        if (Underlying(to)?.SpecialType == SpecialType.System_Single)
+            return Underlying(from)?.SpecialType == SpecialType.System_Double || Whole(from) is { Bytes: > BytesOfTheWidestWholeAFloatHolds };
         if (Whole(to) is not { } whole) return false;
         if (IsFraction(from)) return true;
         if (Whole(from) is not { } cast) return false;
