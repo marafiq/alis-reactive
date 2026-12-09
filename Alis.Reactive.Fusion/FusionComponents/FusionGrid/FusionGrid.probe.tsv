@@ -1004,8 +1004,10 @@ member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	getFilterTemplate	method	f
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	headerText	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	headerValueAccessor	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	isPrimaryKey	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	parent	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CellSaveArgs.column.parent
+member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	parserFn	method	true	false	true	function
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	showColumnMenu	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	showInColumnChooser	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.column	sortDirection	property	false	false	false	string
@@ -1044,8 +1046,10 @@ member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	getFilterTemplate	me
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	headerText	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	headerValueAccessor	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	isPrimaryKey	property	true	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	parent	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject.parent
+member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	parserFn	method	true	false	true	function
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	showColumnMenu	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	showInColumnChooser	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	sortDirection	property	false	false	false	string
@@ -1059,9 +1063,9 @@ member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	visible	property	fal
 member	@syncfusion/ej2-grids	Grid.CellSaveArgs.columnObject	width	property	false	false	false	number
 member	@syncfusion/ej2-grids	CellSaveArgs	isForeignKey	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	CellSaveArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-grids	CellSaveArgs	previousValue	property	false	false	false	string
+member	@syncfusion/ej2-grids	CellSaveArgs	previousValue	property	false	false	false	mixed:number|string
 member	@syncfusion/ej2-grids	CellSaveArgs	rowData	property	false	false	false	row
-member	@syncfusion/ej2-grids	CellSaveArgs	value	property	false	false	false	string
+member	@syncfusion/ej2-grids	CellSaveArgs	value	property	false	false	false	mixed:number|string
 plain	@syncfusion/ej2-grids	CellSelectEventArgs
 member	@syncfusion/ej2-grids	CellSelectEventArgs	cellIndex	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.CellSelectEventArgs.cellIndex

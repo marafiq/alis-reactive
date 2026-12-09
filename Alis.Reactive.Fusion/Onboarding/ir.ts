@@ -124,7 +124,12 @@ interface SawSkip extends Skipped {
   readonly observed: string;
 }
 
-export type Skip = PlainSkip | UnionSkip | HoldsSkip | ParameterSkip | ArgumentSkip | SawSkip;
+interface UnheardSkip extends Skipped {
+  readonly reason: "unheard";
+  readonly text: string;
+}
+
+export type Skip = PlainSkip | UnionSkip | HoldsSkip | ParameterSkip | ArgumentSkip | SawSkip | UnheardSkip;
 
 interface Overloads {
   readonly kind: "overloads";

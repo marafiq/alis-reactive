@@ -192,7 +192,7 @@ public sealed class FusionMenu : FusionComponent
         public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", nullable: true);
 
         /// <summary>Mirrors EJ2's isFocused.</summary>
         public Property<bool> IsFocused => Property<bool>(optional: true);
@@ -207,7 +207,7 @@ public sealed class FusionMenu : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Mirrors EJ2's parentItem.</summary>
-        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
+        public MenuItemModel ParentItem => LiveObject<MenuItemModel>(nullable: true);
 
         /// <summary>Mirrors EJ2's showSubMenuOn.</summary>
         public Property<FusionMenuMenuOpenType> ShowSubMenuOn => Property<FusionMenuMenuOpenType>(optional: true);
@@ -509,7 +509,7 @@ public sealed class FusionMenu : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Mirrors EJ2's parentItem.</summary>
-        public MenuItemModel ParentItem => LiveObject<MenuItemModel>();
+        public MenuItemModel ParentItem => LiveObject<MenuItemModel>(nullable: true);
     }
 
     /// <summary>What EJ2 passes or holds as Menu.template.</summary>

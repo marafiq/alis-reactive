@@ -19,6 +19,8 @@ export default slice(import.meta, {
     close: async (page, probe) => {
       await show(page, probe);
       await page.locator(".e-dlg-closeicon-btn").click();
+      await show(page, probe);
+      await probe.call("hide");
     },
     beforeSanitizeHtml: (_page, probe) => probe.call("setProperties", { content: "Confirm the transfer" }),
     destroyed: (_page, probe) => probe.call("destroy"),

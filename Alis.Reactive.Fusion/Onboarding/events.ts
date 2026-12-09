@@ -1,4 +1,4 @@
-import { door, nested, skip, synthetic, type ClassEntry, type Context } from "./context.ts";
+import { door, nested, skip, stated, synthetic, type ClassEntry, type Context } from "./context.ts";
 import { TEMPLATE_ANSWER, TEMPLATE_ARGUMENTS } from "./ej2.ts";
 import type { Naming } from "./enums.ts";
 import { named, type Door } from "./ir.ts";
@@ -79,6 +79,8 @@ export function callable(context: Context, member: TableMember, owner: ClassEntr
   const holds = first === undefined ? [] : holdsOf(table, first.id, "value");
   const answer = branches(context, shape(table, holdsOf(table, signature.id, "returns"), rootId).parts, "", unnamed);
   if (answer.length === 0 && owner !== context.root) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "nestedEvent" });
+  const unheard = answer.length === 0 ? stated(context, "unheard", member.name) : undefined;
+  if (unheard !== undefined) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "unheard", text: unheard });
   const mirror = context.config.root.name + "." + member.name;
   if (first !== undefined && branches(context, shape(table, holds, rootId).parts, "", unnamed).some((branch) => branch.kind === "object" && declaredTwice(table, branch.ref))) {
     return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "payloadTwin" });

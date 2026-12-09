@@ -24,12 +24,12 @@ plain	@syncfusion/ej2-lists	ListView.actionComplete
 member	@syncfusion/ej2-lists	ListView.actionComplete	data	property	false	false	false	rows
 member	@syncfusion/ej2-lists	ListView.actionComplete	name	property	false	false	false	string
 plain	@syncfusion/ej2-lists	SelectEventArgs
-member	@syncfusion/ej2-lists	SelectEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-lists	SelectEventArgs	cancel	property	true	false	false	boolean
 member	@syncfusion/ej2-lists	SelectEventArgs	data	property	false	false	false	row
-member	@syncfusion/ej2-lists	SelectEventArgs	event	property	false	false	false	event:PointerEvent
-member	@syncfusion/ej2-lists	SelectEventArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-lists	SelectEventArgs	event	property	true	false	false	event:PointerEvent
+member	@syncfusion/ej2-lists	SelectEventArgs	index	property	true	false	false	number
 member	@syncfusion/ej2-lists	SelectEventArgs	isChecked	property	false	false	false	boolean
-member	@syncfusion/ej2-lists	SelectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-lists	SelectEventArgs	isInteracted	property	true	false	false	boolean
 member	@syncfusion/ej2-lists	SelectEventArgs	item	property	false	false	false	element
 member	@syncfusion/ej2-lists	SelectEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-lists	SelectEventArgs	text	property	false	false	false	string

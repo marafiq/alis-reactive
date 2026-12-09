@@ -17,9 +17,10 @@ export default slice(import.meta, {
       await page.getByRole("menuitem", { name: "Residents" }).click();
       await page.keyboard.press("Escape");
     },
-    onClose: async (page) => {
+    onClose: async (page, probe) => {
       await page.getByRole("menuitem", { name: "Residents" }).click();
       await page.keyboard.press("Escape");
+      await probe.call("close");
     },
   },
 });

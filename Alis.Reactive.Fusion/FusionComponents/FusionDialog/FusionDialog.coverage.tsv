@@ -253,4 +253,4 @@ ButtonModel	isToggle	door	Property<bool>
 ButtonModel	locale	skip	@private
 SanitizeRemoveAttrs	attribute	door	Property<string>
 SanitizeRemoveAttrs	selector	door	Property<string>
-BeforeCloseEventArgs	event	door	ReadOnly<EventObject>
+BeforeCloseEventArgs	event	door	ReadOnly<EventObject?>

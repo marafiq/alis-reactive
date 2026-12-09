@@ -14,9 +14,6 @@ public sealed class FusionToolbar : FusionComponent
     /// <summary>When this property is set to true, it allows the keyboard interaction in toolbar.</summary>
     public Property<bool> AllowKeyboard => Property<bool>();
 
-    /// <summary>The event will be fired before the control is rendered on a page.</summary>
-    public Event<BeforeCreateArgs> BeforeCreate => Event<BeforeCreateArgs>();
-
     /// <summary>The event will be fired on clicking the Toolbar elements.</summary>
     public Event<ClickEventArgs> Clicked => Event<ClickEventArgs>();
 
@@ -130,20 +127,6 @@ public sealed class FusionToolbar : FusionComponent
 
     /// <summary>Mirrors EJ2's element.</summary>
     public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
-
-    /// <summary>An interface that holds options to control before the toolbar create.</summary>
-    [Mirrors("@syncfusion/ej2-navigations", "BeforeCreateArgs")]
-    public sealed class BeforeCreateArgs : JsObject
-    {
-        /// <summary>Enable or disable the popup collision.</summary>
-        public Property<bool> EnableCollision => Property<bool>();
-
-        /// <summary>Specifies name of the event.</summary>
-        public Property<string> Name => Property<string>(optional: true);
-
-        /// <summary>Specifies the scrolling distance in scroller.</summary>
-        public Property<double> ScrollStep => Property<double>();
-    }
 
     /// <summary>An interface that holds options to control the toolbar clicked action.</summary>
     [Mirrors("@syncfusion/ej2-navigations", "ClickEventArgs")]

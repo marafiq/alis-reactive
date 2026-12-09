@@ -153,8 +153,9 @@ export async function probeSlice(config: SliceConfig, folder: string, model: Con
     watched.map((entry) => entry.name),
     seen.map((call) => call.name),
     config.unraisable ?? {},
+    config.unheard ?? {},
   );
-  if (unraisable.length > 0) throw new Error("the probe input's unraisable differs from the run: " + unraisable.join("; "));
+  if (unraisable.length > 0) throw new Error("the probe input's unraisable or unheard differs from the run: " + unraisable.join("; "));
   const unkept = takesNullProblems(config.root.name, config.takesNull ?? [], nulls);
   if (unkept.length > 0) throw new Error(unkept.join("; "));
   const rows = recordRows({ ej2: loadedEj2, root: config.root, watched, seen, input: input?.value ?? "", reads, takesNull: config.takesNull ?? [], fluent, answersNull: [...answersNull] });

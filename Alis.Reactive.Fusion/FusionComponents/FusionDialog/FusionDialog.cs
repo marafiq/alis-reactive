@@ -210,7 +210,7 @@ public sealed class FusionDialog : FusionComponent
         public ElementObject Element => LiveObject<ElementObject>();
 
         /// <summary>Returns the original event arguments.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", nullable: true);
 
         /// <summary>Determines whether the event is triggered by interaction.</summary>
         public Property<bool> IsInteracted => Property<bool>();
@@ -228,7 +228,7 @@ public sealed class FusionDialog : FusionComponent
         public Property<string> Name => Property<string>();
 
         /// <summary>Returns the original event arguments.</summary>
-        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event");
     }
 
     /// <summary>Provides information about a BeforeOpen event.</summary>
@@ -302,7 +302,7 @@ public sealed class FusionDialog : FusionComponent
         public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Gets event, which EJ2 passes here at run time (seen by the probe).</summary>
-        public PointerEvent EventValue => LiveObject<PointerEvent>(name: "event");
+        public PointerEvent EventValue => LiveObject<PointerEvent>(name: "event", nullable: true);
 
         /// <summary>Gets isInteracted, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> IsInteracted => Property<bool>();

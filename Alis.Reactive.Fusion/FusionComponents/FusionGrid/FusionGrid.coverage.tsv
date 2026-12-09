@@ -53,7 +53,7 @@ FusionGrid	beforeOpenAdaptiveDialog	door	Event<AdaptiveDialogEventArgs>
 FusionGrid	beforeOpenColumnChooser	door	Event<ColumnChooserEventArgs>
 FusionGrid	beforePaste	door	Event<BeforePasteEventArgs>
 FusionGrid	beforePdfExport	door	Event<BeforePdfExportEventArgs>
-FusionGrid	beforePrint	door	Event<PrintEventArgs>
+FusionGrid	beforePrint	skip	a page never hears it: Print.contentReady raises it on the print copy of the grid, which takes the grid's event properties alone (print.js:277), never a listener a page adds once the grid is built
 FusionGrid	beginEdit	door	Event<BeginEditArgs>
 FusionGrid	calculatePageSizeByParentHeight	door	2 overloads
 FusionGrid	cellDeselected	door	Event<CellDeselectEventArgs>
@@ -368,7 +368,7 @@ FusionGrid	lazyLoadGroupCollapse	door	Event<LazyLoadArgs>
 FusionGrid	lazyLoadGroupExpand	door	Event<LazyLoadArgs>
 FusionGrid	lazyLoadRender	skip	@hidden
 FusionGrid	leftrightColumnWidth	skip	@hidden
-FusionGrid	load	skip	the probe's gestures did not raise it
+FusionGrid	load	skip	a page never hears it: Grid.render raises it as the grid is built (grid.js:943-962), and a page listens once the grid is built
 FusionGrid	loadingIndicator	door	LiveObject<LoadingIndicatorModel>
 FusionGrid	locale	door	Property<string>
 FusionGrid	localeObj	skip	@hidden
@@ -410,7 +410,7 @@ FusionGrid	prevPageMoving	skip	@hidden
 FusionGrid	preventAdjustColumns	skip	@hidden
 FusionGrid	preventAutoFit	skip	@hidden
 FusionGrid	print	door	1 overload
-FusionGrid	printComplete	door	Event<PrintEventArgs>
+FusionGrid	printComplete	skip	a page never hears it: Print.printGrid raises it on the print copy of the grid, which takes the grid's event properties alone (print.js:277), never a listener a page adds once the grid is built
 FusionGrid	printGridParent	skip	@hidden
 FusionGrid	printMode	door	Property<FusionGridExportType>
 FusionGrid	printModule	door	LiveObject<PrintObject>
@@ -761,12 +761,6 @@ BeforePdfExportEventArgs	gridObject	door	LiveObject<BeforePdfExportEventArgsGrid
 BeforePdfExportEventArgs	headerPageNumbers	skip	the probe saw array
 BeforePdfExportEventArgs	name	door	Property<string>
 BeforePdfExportEventArgs	requestType	door	Property<string>
-PrintEventArgs	cancel	door	Property<bool>
-PrintEventArgs	element	door	LiveObject<ElementObject>
-PrintEventArgs	hierarchyPrintMode	door	Property<FusionGridHierarchyGridPrintMode>
-PrintEventArgs	requestType	door	Property<FusionGridAction>
-PrintEventArgs	selectedRows	skip	holds other NodeListOf
-PrintEventArgs	type	door	Property<string>
 BeginEditArgs	cancel	door	Property<bool>
 BeginEditArgs	primaryKey	door	Property<IReadOnlyList<string>>
 BeginEditArgs	primaryKeyValue	door	Property<IReadOnlyList<string>>
@@ -1138,7 +1132,7 @@ ActionArgs	fromColumnUid	door	Property<IReadOnlyList<string>>
 ActionArgs	fromIndex	door	Property<int>
 ActionArgs	isMultipleReorder	door	Property<bool>
 ActionArgs	rHeight	door	Property<double>
-ActionArgs	requestType	door	Property<FusionGridAction>
+ActionArgs	requestType	door	Property<FusionGridRequestType>
 ActionArgs	startColumnIndex	door	Property<int>
 ActionArgs	toColumnUid	door	Property<string>
 ActionArgs	toIndex	door	Property<int>
@@ -3121,7 +3115,6 @@ BeforeAutoFillEventArgs	column	door	ReadOnly<Column?>
 BeforeCustomFilterOpenEventArgs	target	door	ReadOnly<ElementObject?>
 ColumnChooserEventArgs	element	door	ReadOnly<ElementObject?>
 BeforePasteEventArgs	column	door	ReadOnly<Column?>
-PrintEventArgs	element	door	ReadOnly<ElementObject?>
 BeginEditArgs	row	door	ReadOnly<ElementObject?>
 CellEditArgs	cell	door	ReadOnly<ElementObject?>
 CellEditArgs	column	door	ReadOnly<Column?>

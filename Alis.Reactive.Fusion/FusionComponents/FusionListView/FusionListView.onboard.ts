@@ -21,7 +21,10 @@ export default slice(import.meta, {
     height: "120px",
   },
   gestures: {
-    select: (page) => page.getByText("Omar Haddad").click(),
+    select: async (page, probe) => {
+      await page.getByText("Omar Haddad").click();
+      await probe.call("selectItem", { id: "ruth", text: "Ruth Kim", ward: "South" });
+    },
     actionBegin: (_page, probe) =>
       probe.call("setProperties", {
         dataSource: [
@@ -31,7 +34,9 @@ export default slice(import.meta, {
       }),
   },
   unraisable: {
-    scroll: "ListView.wireEvents adds its scroll listener only when a scroll handler is set as the list is built (list-view.js:992-994), and a page listens once the list is built",
     actionFailure: "EJ2 raises it in triggerActionFailure when a DataManager query fails, and the shared DataManager has no door on a component",
+  },
+  unheard: {
+    scroll: "ListView.wireEvents adds its scroll listener only when a scroll handler is set as the list is built (list-view.js:992-994), and a page listens once the list is built",
   },
 });

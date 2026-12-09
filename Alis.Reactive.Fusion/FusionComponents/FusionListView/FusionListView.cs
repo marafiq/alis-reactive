@@ -186,9 +186,6 @@ public sealed class FusionListView : FusionComponent
     /// <summary>Mirrors EJ2's requiredModules.</summary>
     public LiveObjects<ModuleDeclaration> RequiredModules() => ReturnedObjects<ModuleDeclaration>();
 
-    /// <summary>Triggers when scrollbar of the ListView component reaches to the top or bottom.</summary>
-    public Event<ScrolledEventArgs> Scroll => Event<ScrolledEventArgs>();
-
     /// <summary>Triggers when we select the list item in the component.</summary>
     public Event<SelectEventArgs> Select => Event<SelectEventArgs>();
 
@@ -872,23 +869,6 @@ public sealed class FusionListView : FusionComponent
 
         /// <summary>Specifies the name for module declaration.</summary>
         public Property<string> Name => Property<string>(optional: true);
-    }
-
-    /// <summary>An interface that holds scrolled event arguments.</summary>
-    [Mirrors("@syncfusion/ej2-lists", "ScrolledEventArgs")]
-    public sealed class ScrolledEventArgs : JsObject
-    {
-        /// <summary>Specifies the distance from the scrollbar to the top and bottom ends.</summary>
-        public Property<double> DistanceY => Property<double>();
-
-        /// <summary>Specifies the default scroll event arguments.</summary>
-        public EventObject OriginalEvent => LiveObject<EventObject>();
-
-        /// <summary>Specifies the direction “Top” or “Bottom” in which the scrolling occurs.</summary>
-        public Property<FusionListViewScrollDirection> ScrollDirection => Property<FusionListViewScrollDirection>();
-
-        /// <summary>Specifies the default scroll event arguments.</summary>
-        public ReadOnly<EventObject> OriginalEventSource => ReadOnly<EventObject>(name: "originalEvent");
     }
 
     /// <summary>An interface that holds selected event arguments.</summary>
@@ -1752,19 +1732,6 @@ public enum FusionListViewPosition
     /// <summary>EJ2's Right.</summary>
     [JsonStringEnumMemberName("Right")]
     Right,
-}
-
-/// <summary>The values EJ2 takes here, written by name.</summary>
-[JsonConverter(typeof(JsonStringEnumConverter<FusionListViewScrollDirection>))]
-public enum FusionListViewScrollDirection
-{
-    /// <summary>EJ2's Bottom.</summary>
-    [JsonStringEnumMemberName("Bottom")]
-    Bottom,
-
-    /// <summary>EJ2's Top.</summary>
-    [JsonStringEnumMemberName("Top")]
-    Top,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>

@@ -194,6 +194,8 @@ export default slice(import.meta, {
     loadReport: "EJ2 raises it in Toolbar.reportLoad and Toolbar.okButtonClick only for a report name the page's fetchReport listener writes into the list, and the probe's listener writes none",
     spinnerTemplate: "initialLoad hands it to ej2-popups' createSpinner, whose replaceContent writes it as markup and never calls it",
     toolbarTemplate: "Toolbar.createToolbar reads it only as a string, the selector of the element the toolbar is appended to, and never calls it",
+  },
+  unheard: {
     cellClick: "PivotView.cellClicked raises it only while its cellClick property holds a handler (pivotview.js:4536), and a page listens by addEventListener once the pivot is built",
     load: "PivotView.initialLoad raises it as the pivot is built (pivotview.js:1639), and a page listens once the pivot is built",
   },

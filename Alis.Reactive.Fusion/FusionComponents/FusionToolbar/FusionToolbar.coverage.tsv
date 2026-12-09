@@ -4,7 +4,7 @@ FusionToolbar	addItems	skip	parameter items has no usable type
 FusionToolbar	allowKeyboard	door	Property<bool>
 FusionToolbar	allowServerDataBinding	skip	EJ2 base plumbing
 FusionToolbar	appendTo	skip	EJ2 base plumbing
-FusionToolbar	beforeCreate	door	Event<BeforeCreateArgs>
+FusionToolbar	beforeCreate	skip	a page never hears it: Toolbar.preRender raises it before the toolbar renders (toolbar.js:233), and a page listens once the toolbar is built
 FusionToolbar	changeOrientation	skip	@hidden
 FusionToolbar	clicked	door	Event<ClickEventArgs>
 FusionToolbar	created	skip	EJ2 base plumbing
@@ -59,9 +59,6 @@ FusionToolbar	onPropertyChanged	skip	@private
 FusionToolbar	setProperties	skip	@private
 FusionToolbar	trigger	skip	@private
 FusionToolbar	triggerStateChange	skip	@private
-BeforeCreateArgs	enableCollision	door	Property<bool>
-BeforeCreateArgs	name	door	Property<string>
-BeforeCreateArgs	scrollStep	door	Property<double>
 ClickEventArgs	cancel	door	Property<bool>
 ClickEventArgs	item	door	LiveObject<ItemModel>
 ClickEventArgs	name	door	Property<string>

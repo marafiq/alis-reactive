@@ -19,7 +19,7 @@ argument	itemTemplate	3	element	false
 plain	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	element	property	false	false	false	element
-member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	event	property	false	false	false	event:Event
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	event	property	false	true	false	event:Event
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	isFocused	property	true	false	false	boolean
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	items	property	false	false	false	array
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	left	property	true	false	false	number

@@ -194,12 +194,21 @@ export function takesNullProblems(root: string, stated: readonly string[], kept:
   return stated.filter((name) => !kept.includes(name)).map((name) => root + "." + name + " did not keep a null the probe wrote; remove it from takesNull");
 }
 
-export function unraisedProblems(watched: readonly string[], seen: readonly string[], reasons: Readonly<Record<string, string>>): readonly string[] {
+export function unraisedProblems(watched: readonly string[], seen: readonly string[], reasons: Readonly<Record<string, string>>, unheard: Readonly<Record<string, string>>): readonly string[] {
   const unraised = watched.filter((name) => !seen.includes(name));
+  const sections = [
+    ["unraisable", reasons],
+    ["unheard", unheard],
+  ] as const;
   return [
-    ...unraised.filter((name) => !Object.hasOwn(reasons, name)).map((name) => name + " was not raised, and unraisable gives no reason"),
+    ...unraised.filter((name) => !Object.hasOwn(reasons, name) && !Object.hasOwn(unheard, name)).map((name) => name + " was not raised, and neither unraisable nor unheard gives a reason"),
     ...Object.keys(reasons)
-      .filter((name) => !unraised.includes(name))
-      .map((name) => name + (watched.includes(name) ? " was raised, so unraisable cannot name it" : " is no event or template the probe watches")),
+      .filter((name) => Object.hasOwn(unheard, name))
+      .map((name) => name + " is named under both unraisable and unheard"),
+    ...sections.flatMap(([section, named]) =>
+      Object.keys(named)
+        .filter((name) => !unraised.includes(name))
+        .map((name) => name + (watched.includes(name) ? " was raised, so " + section + " cannot name it" : " is no event or template the probe watches")),
+    ),
   ];
 }

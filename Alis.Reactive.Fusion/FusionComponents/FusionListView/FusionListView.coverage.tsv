@@ -61,7 +61,7 @@ FusionListView	removeMultipleItems	door	1 overload
 FusionListView	render	door	1 overload
 FusionListView	requiredModules	door	1 overload
 FusionListView	root	skip	EJ2 base plumbing
-FusionListView	scroll	door	Event<ScrolledEventArgs>
+FusionListView	scroll	skip	a page never hears it: ListView.wireEvents adds its scroll listener only when a scroll handler is set as the list is built (list-view.js:992-994), and a page listens once the list is built
 FusionListView	select	door	Event<SelectEventArgs>
 FusionListView	selectItem	door	3 overloads
 FusionListView	selectMultipleItems	door	1 overload
@@ -253,9 +253,6 @@ ModuleDeclaration	args	skip	untyped (any or Object), not observed by the probe
 ModuleDeclaration	isProperty	door	Property<bool>
 ModuleDeclaration	member	door	Property<string>
 ModuleDeclaration	name	door	Property<string>
-ScrolledEventArgs	distanceY	door	Property<double>
-ScrolledEventArgs	originalEvent	door	LiveObject<EventObject>
-ScrolledEventArgs	scrollDirection	door	Property<FusionListViewScrollDirection>
 SelectEventArgs	cancel	door	Property<bool>
 SelectEventArgs	data	door	Property<TRow>
 SelectEventArgs	event	door	LiveObject<EventObject>
@@ -373,7 +370,6 @@ AriaAttributesMapping	wrapperRole	door	Property<string>
 FusionListView	element	door	ReadOnly<HTMLElement>
 FusionListView	targetElement	door	ReadOnly<ElementObject>
 SelectedItem	item	door	ReadOnly<HTMLElement>
-ScrolledEventArgs	originalEvent	door	ReadOnly<EventObject>
 SelectEventArgs	event	door	ReadOnly<EventObject>
 SelectEventArgs	item	door	ReadOnly<HTMLElement>
 ItemCreatedArgs	item	door	ReadOnly<HTMLElement>

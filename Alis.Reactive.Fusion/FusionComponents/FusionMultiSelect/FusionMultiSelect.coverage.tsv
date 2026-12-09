@@ -503,13 +503,13 @@ PositionDataModel	Y	door	WriteOnly<string>
 FusionMultiSelect	element	door	ReadOnly<HTMLElement>
 FusionMultiSelect	query	door	ReadOnly<QueryObject?>
 FusionMultiSelect	ulElement	door	ReadOnly<HTMLElement>
-ISelectAllEventArgs	event	door	ReadOnly<EventObject>
-MultiSelectChangeEventArgs	e	door	ReadOnly<EventObject>
+ISelectAllEventArgs	event	door	ReadOnly<EventObject?>
+MultiSelectChangeEventArgs	e	door	ReadOnly<EventObject?>
 MultiSelectChangeEventArgs	element	door	ReadOnly<HTMLElement>
-MultiSelectChangeEventArgs	event	door	ReadOnly<EventObject>
+MultiSelectChangeEventArgs	event	door	ReadOnly<EventObject?>
 PopupEventArgs	animation	door	ReadOnly<AnimationModel?>
 PopupEventArgs	event	door	ReadOnly<EventObject?>
-RemoveEventArgs	e	door	ReadOnly<EventObject>
+RemoveEventArgs	e	door	ReadOnly<EventObject?>
 RemoveEventArgs	item	door	ReadOnly<HTMLLIElement>
 SelectEventArgs	e	door	ReadOnly<EventObject>
 SelectEventArgs	item	door	ReadOnly<HTMLLIElement>

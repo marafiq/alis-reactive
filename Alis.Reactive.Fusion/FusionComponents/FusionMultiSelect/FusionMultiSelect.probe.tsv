@@ -90,7 +90,7 @@ plain	@syncfusion/ej2-dropdowns	MultiSelect.beforeOpen
 member	@syncfusion/ej2-dropdowns	MultiSelect.beforeOpen	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	MultiSelect.beforeOpen	name	property	false	false	false	string
 plain	@syncfusion/ej2-dropdowns	ISelectAllEventArgs
-member	@syncfusion/ej2-dropdowns	ISelectAllEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-dropdowns	ISelectAllEventArgs	event	property	false	true	false	event:MouseEvent
 member	@syncfusion/ej2-dropdowns	ISelectAllEventArgs	isChecked	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	ISelectAllEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	ISelectAllEventArgs	itemData	property	false	false	false	rows
@@ -99,9 +99,9 @@ member	@syncfusion/ej2-dropdowns	ISelectAllEventArgs	name	property	false	false	f
 member	@syncfusion/ej2-dropdowns	ISelectAllEventArgs	preventSelectEvent	property	true	false	false	boolean
 type	@syncfusion/ej2-dropdowns	MultiSelect.blur
 plain	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs
-member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	e	property	false	false	false	event:Event
+member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	e	property	false	true	false	event:Event
 member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	element	property	false	false	false	element
-member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	event	property	false	false	false	event:Event
+member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	event	property	false	true	false	event:Event
 member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-dropdowns	MultiSelectChangeEventArgs	oldValue	property	false	true	false	value
@@ -169,7 +169,7 @@ member	@syncfusion/ej2-dropdowns	MultiSelect.focus	isInteracted	property	false	f
 member	@syncfusion/ej2-dropdowns	MultiSelect.focus	name	property	false	false	false	string
 plain	@syncfusion/ej2-dropdowns	RemoveEventArgs
 member	@syncfusion/ej2-dropdowns	RemoveEventArgs	cancel	property	false	false	false	boolean
-member	@syncfusion/ej2-dropdowns	RemoveEventArgs	e	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-dropdowns	RemoveEventArgs	e	property	false	true	false	event:MouseEvent
 member	@syncfusion/ej2-dropdowns	RemoveEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-dropdowns	RemoveEventArgs	item	property	false	false	false	element
 member	@syncfusion/ej2-dropdowns	RemoveEventArgs	itemData	property	false	false	false	row

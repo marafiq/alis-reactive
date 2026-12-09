@@ -19,7 +19,7 @@ argument	itemTemplate	3	element	false
 plain	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs
 member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	element	property	false	false	false	element
-member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	event	property	false	true	false	event:MouseEvent
 member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	items	property	false	false	false	array
 member	@syncfusion/ej2-splitbuttons	BeforeOpenCloseMenuEventArgs	name	property	false	false	false	string
 plain	@syncfusion/ej2-splitbuttons	MenuEventArgs

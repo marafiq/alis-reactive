@@ -167,40 +167,13 @@ leaves this file with the unit that closes it, or with the owner's decision that
    onboarded within five minutes. On 2026-12-04 FusionGrid's script alone took 465 s, and three runs of
    FusionPivotView's script alone took 1918 s, each run with its restore, probe, public API lines and build; every
    slice in one run took 1223 to 1269 s.
-24. **An event of a nested EJ2 object has no door.** The tool writes an Event door on the component alone, and an
-    event of a nested object gets a coverage line that names why (`Alis.Reactive.Fusion/Onboarding/invariants.md`).
-    At 9e30a7bb4 the slices held 738 Event doors on nested classes, each class written as a JsObject, which `Listen`
-    refuses at compile time since it takes an EventedObject. The review at 9e30a7bb4 read
-    `pivot.Reactive(p => p.GridSettings.CellSelected, ...)` compiling and stopping at boot, since the runtime asks the
-    object for addEventListener (`Alis.Reactive.Assets/runtime/Vendors/listening.ts`), which a nested class extending
-    EJ2's ChildProperty does not hold; not run. A nested object that is an EJ2 component, as FusionGrid's `DialogObj`
-    is a Dialog, holds addEventListener, and its events as doors are the owner's design: such a component written as
-    an EventedObject with its listening, or the coverage lines standing. It closes with that choice built and a
-    browser test that listens to one.
-25. **A payload's browser event is declared non-null where a public method raises the event with none.** EJ2 passes
-    null for a payload's event when a public method raises it, as Rating's reset raises valueChanged
-    (`@syncfusion/ej2-inputs/src/rating/rating.js`, 33.1.47), and the probe sees that null only where the slice's
-    gesture calls the method. FusionRating's gesture does now, and its
-    `EventValue` reads null; `LiveObject<EventObject>(name: "event")` lines with no nullable flag were 43 at
-    9e30a7bb4 and are 26 in 19 slices once a nested object's events have no door, and no slice script was read for a
-    public method that raises those events. It closes with each such event raised by its public method in its slice's
-    gesture and those slices probed again, or the owner's choice that a payload's browser event is always declared
-    nullable.
-30. **An event a page never hears keeps its door.** The probe listens as a page does, by addEventListener once the
-    component is built (M12.D2), and its slice scripts name seven events it never hears, each with EJ2's line:
-    Toolbar's beforeCreate, raised by preRender before the toolbar renders
-    (`@syncfusion/ej2-navigations/src/toolbar/toolbar.js:233`); PivotView's load, raised by initialLoad as the pivot
-    is built (`@syncfusion/ej2-pivotview/src/pivotview/base/pivotview.js:1639`), and its cellClick, raised only
-    while the cellClick property holds a handler (`pivotview.js:4536`); Grid's beforePrint and printComplete,
-    raised on the print copy, which takes the grid's event properties alone
-    (`@syncfusion/ej2-grids/src/grid/actions/print.js:277`); ListView's scroll, whose listener wireEvents adds only
-    when a scroll handler is set as the list is built (`@syncfusion/ej2-lists/src/list-view/list-view.js:992-994`);
-    and Grid's load, raised as the grid renders. Grid's load has no door, since its payload is untyped; the other six
-    keep an Event door with EJ2's declared payload (`FusionToolbar.BeforeCreate`, `FusionPivotView.Load` and
-    `CellClick`, `FusionGrid.BeforePrint` and `PrintComplete`, `FusionListView.Scroll`), so a view's listen
-    compiles and never runs. Found by the Onboarding unit's probe run at 3a6c8f52e, read at the source and not run in
-    a browser. It closes with the tool writing no Event door for an event its slice script names unraisable, a
-    coverage line that carries the reason instead, a pure test of that rule, and the six slices regenerated.
+24. **An event of a nested EJ2 component has no door.** A nested object that is an EJ2 component, as FusionGrid's
+    `DialogObj` is a Dialog, holds addEventListener, and its events are coverage lines: the tool writes an Event door
+    on the component alone and a nested class as a JsObject, which `Listen` refuses at compile time, held by
+    `Alis.Reactive.Fusion/Onboarding/generate.test.ts`'s "An event gets a door on the component alone, and an event of
+    a nested object a coverage line that names why." A door to such a component's events is a new door, the owner's
+    design: the component written as an EventedObject with its listening. Not built. It closes with that design built
+    and a browser test that listens to one.
 
 
 ## The browser tests
@@ -242,17 +215,3 @@ leaves this file with the unit that closes it, or with the owner's decision that
     writes the held day with T00:00:00 in form data and alone in a query, the recommendation, since RoundLookup's
     query sends the day alone as D3.9 keeps it; or a `DateOnly` input read as a date, so the date form takes it. It
     closes with th-TH among the app's cultures and a test that sends a `DateOnly` in a form under it.
-
-23. **A fresh onboarding run can throw on FusionGrid's batch-edit gesture.** A pointer step on the grid hands its focus
-   to `FocusStrategy.setFocusedElement` (`focus-strategy.js:884-899`), which moves it in a `setTimeout` that landed
-   23 to 32 ms later in the runs traced, so a key a gesture presses next lands where that queued focus leaves it. The
-   column-menu gesture met it: its keys reached the menu on some runs and the header on others, so the gate's fresh run
-   at 2e4a6a316 recorded a keyboard columnMenuClick, a keyboard columnMenuClose and a column width "Autofit this column"
-   wrote as text where the run before recorded none. It now picks "Autofit all columns" with the pointer, with sorting
-   off so its header click starts no refresh, and beforeCustomFilterOpen turns sorting off for the same reason; two Grid
-   probes then gave byte-equal records. beforeBatchSave still presses Escape after Add, which a traced run pressed on
-   the Add button before the focus queued for the added row's input moved; run 10 times with eight pages at once, 5 runs
-   threw "Cannot read properties of undefined (reading 'writeText')", as `Selection` answers Escape with
-   `navigator.clipboard.writeText` (`selection.js:3943-3946`), which the probe page, served over http, lacks. It
-   closes when the batch-edit gesture presses no key the queued focus can move, and the probe gives one record on every
-   run.

@@ -18,7 +18,7 @@ argument	select	0	object	false
 plain	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs
 member	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs	element	property	false	false	false	element
-member	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs	event	property	false	true	false	event:PointerEvent
 member	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs	items	property	true	false	false	array
 member	@syncfusion/ej2-inputs	BeforeOpenCloseEventArgs	name	property	false	false	false	string
 plain	@syncfusion/ej2-inputs	ModeSwitchEventArgs

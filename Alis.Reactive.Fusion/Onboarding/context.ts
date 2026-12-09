@@ -36,6 +36,7 @@ export interface EnumEntry {
 }
 
 interface Stated {
+  readonly unheard: string;
   readonly arguments: CsType;
   readonly returns: string;
   readonly fixed: string;
@@ -110,12 +111,13 @@ export function createContext(table: ContractTable, config: GenerateConfig, prob
     classNames: new Set(),
     valueTyped: new Set(config.valueTyped ?? []),
     stated: {
+      unheard: new Map(Object.entries(config.unheard ?? {})),
       arguments: config.argumentTypes ?? new Map(),
       returns: new Map(Object.entries(config.returns ?? {})),
       fixed: new Map(Object.entries(config.fixed ?? {})),
       literals: new Map(Object.entries(config.literals ?? {})),
     },
-    used: { fixed: new Set(), literals: new Set(), returns: new Set(), arguments: new Set() },
+    used: { unheard: new Set(), fixed: new Set(), literals: new Set(), returns: new Set(), arguments: new Set() },
     unions: new Map(),
     enums: new Map(),
     records: new Map(),

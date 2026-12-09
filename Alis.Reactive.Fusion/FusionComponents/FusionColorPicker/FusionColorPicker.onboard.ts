@@ -32,9 +32,11 @@ export default slice(import.meta, {
       await open(page);
       await page.locator(".e-colorpicker-popup .e-mode-switch-btn").click();
     },
-    onModeSwitch: async (page) => {
+    onModeSwitch: async (page, probe) => {
       await open(page);
       await page.locator(".e-colorpicker-popup .e-mode-switch-btn").click();
+      await probe.call("toggle");
+      await probe.call("toggle");
     },
   },
 });

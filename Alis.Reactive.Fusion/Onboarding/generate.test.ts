@@ -1727,6 +1727,34 @@ invariant("An event gets a door on the component alone, and an event of a nested
   );
 });
 
+invariant("An event the slice names under unheard, one a page never hears, gets no door and a coverage line that carries the slice's reason.", () => {
+  const build = (t: Table): void => {
+    for (const [name, payload] of [
+      ["change", "ChangeArgs"],
+      ["load", "LoadArgs"],
+    ] as const) {
+      t.type("api:" + payload, payload);
+      t.holds(t.member("api:" + payload, name + "Level"), "read", "other", "", "number");
+      const id = t.member("api:Gauge", name, "property", { callable: true });
+      t.holds(id, "read", "function", "api:Fn");
+      const signature = t.signature(id);
+      t.holds(signature, "returns", "other", "", "void");
+      t.holds(t.parameter(signature, "args", 0), "value", "object", "api:" + payload);
+    }
+  };
+  const reason = "Gauge.render raises it as the gauge is built, and a page listens once the gauge is built";
+  const unheard = gauge(build, "probe\t1\t33.1.47", { unheard: { load: reason } });
+  assert.deepEqual(lines(unheard), ["public Event<ChangeArgs> Change => Event<ChangeArgs>();", "public Property<double> ChangeLevel => Property<double>();"]);
+  assert.equal(skipped(unheard, "load"), "a page never hears it: " + reason);
+  assert.deepEqual(lines(gauge(build)), [
+    "public Event<ChangeArgs> Change => Event<ChangeArgs>();",
+    "public Event<LoadArgs> Load => Event<LoadArgs>();",
+    "public Property<double> ChangeLevel => Property<double>();",
+    "public Property<double> LoadLevel => Property<double>();",
+  ]);
+  assert.throws(() => gauge(build, "probe\t1\t33.1.47", { unheard: { loadLevel: reason } }), { message: "unheard names loadLevel, which is no event of FusionGauge" });
+});
+
 invariant("A Function is a template only beside a string or under a Template name.", () => {
   const result = gauge((t) => {
     t.row("type", "lib:Function", "lib.es5", "Function", "interface", "Function");
@@ -1765,12 +1793,18 @@ invariant("A value whose key holds value and equals a value the component held i
   assert.deepEqual([describe("apple", 1, seeded, "itemValue").type, describe("apple", 1, seeded, "text").type, describe("pear", 1, seeded, "value").type], ["value", "string", "string"]);
 });
 
-invariant("An event or template the probe saw no call of needs its reason under unraisable, and a reason for one it saw is refused.", () => {
-  assert.deepEqual(unraisedProblems(["open", "close", "drop"], ["open"], { close: "the page's code raises it", open: "a stale reason", shake: "no such event" }), [
-    "drop was not raised, and unraisable gives no reason",
+invariant("An event or template the probe saw no call of needs its reason under unraisable or unheard, and a reason for one it saw, or a name under both, is refused.", () => {
+  assert.deepEqual(unraisedProblems(["open", "close", "drop", "load"], ["open"], { close: "the page's code raises it", open: "a stale reason", shake: "no such event" }, {}), [
+    "drop was not raised, and neither unraisable nor unheard gives a reason",
+    "load was not raised, and neither unraisable nor unheard gives a reason",
     "open was raised, so unraisable cannot name it",
     "shake is no event or template the probe watches",
   ]);
+  assert.deepEqual(unraisedProblems(["open", "close", "load"], ["open"], { close: "the page's code raises it", load: "raised before the page listens" }, { load: "raised before the page listens", open: "a stale reason" }), [
+    "load is named under both unraisable and unheard",
+    "open was raised, so unheard cannot name it",
+  ]);
+  assert.deepEqual(unraisedProblems(["open", "close", "load"], ["open"], { close: "the page's code raises it" }, { load: "raised before the page listens" }), []);
 });
 
 invariant("An object deeper than two levels is recorded as an object with no members.", () => {

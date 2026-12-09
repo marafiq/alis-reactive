@@ -159,9 +159,6 @@ public sealed class FusionGrid : FusionComponent
     /// <summary>Triggers before Grid data is exported to PDF document.</summary>
     public Event<BeforePdfExportEventArgs> BeforePdfExport => Event<BeforePdfExportEventArgs>();
 
-    /// <summary>Triggers before the print action starts.</summary>
-    public Event<PrintEventArgs> BeforePrint => Event<PrintEventArgs>();
-
     /// <summary>Triggers before the record is to be edit.</summary>
     public Event<BeginEditArgs> BeginEdit => Event<BeginEditArgs>();
 
@@ -1161,9 +1158,6 @@ public sealed class FusionGrid : FusionComponent
     /// <summary>By default, prints all the pages of the Grid and hides the pager.</summary>
     public void Print() => Method();
 
-    /// <summary>Triggers after print action is completed.</summary>
-    public Event<PrintEventArgs> PrintComplete => Event<PrintEventArgs>();
-
     /// <summary>Defines the print modes.</summary>
     public Property<FusionGridExportType> PrintMode => Property<FusionGridExportType>();
 
@@ -2142,29 +2136,6 @@ public sealed class FusionGrid : FusionComponent
 
         /// <summary>Gets requestType, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> RequestType => Property<string>();
-    }
-
-    /// <summary>What EJ2 passes or holds as PrintEventArgs.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "PrintEventArgs")]
-    public sealed class PrintEventArgs : JsObject
-    {
-        /// <summary>Cancel the print action.</summary>
-        public Property<bool> Cancel => Property<bool>(optional: true);
-
-        /// <summary>Defines the Grid element.</summary>
-        public ElementObject Element => LiveObject<ElementObject>(optional: true);
-
-        /// <summary>Hierarchy Grid print mode.</summary>
-        public Property<FusionGridHierarchyGridPrintMode> HierarchyPrintMode => Property<FusionGridHierarchyGridPrintMode>(optional: true);
-
-        /// <summary>Defines the current action.</summary>
-        public Property<FusionGridAction> RequestType => Property<FusionGridAction>(optional: true);
-
-        /// <summary>Defines the type of event.</summary>
-        public Property<string> Type => Property<string>(optional: true);
-
-        /// <summary>Defines the Grid element.</summary>
-        public ReadOnly<ElementObject?> ElementSource => ReadOnly<ElementObject?>(name: "element", optional: true);
     }
 
     /// <summary>What EJ2 passes or holds as BeginEditArgs.</summary>
@@ -3179,7 +3150,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<double> RHeight => Property<double>(optional: true);
 
         /// <summary>Mirrors EJ2's requestType.</summary>
-        public Property<FusionGridAction> RequestType => Property<FusionGridAction>(optional: true);
+        public Property<FusionGridRequestType> RequestType => Property<FusionGridRequestType>(optional: true);
 
         /// <summary>Mirrors EJ2's startColumnIndex.</summary>
         public Property<int> StartColumnIndex => Property<int>(optional: true);
@@ -10098,135 +10069,6 @@ public sealed class FusionGridSelectedCell
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>
-[JsonConverter(typeof(JsonStringEnumConverter<FusionGridAction>))]
-public enum FusionGridAction
-{
-    /// <summary>EJ2's add.</summary>
-    [JsonStringEnumMemberName("add")]
-    Add,
-
-    /// <summary>EJ2's batchCancel.</summary>
-    [JsonStringEnumMemberName("batchCancel")]
-    BatchCancel,
-
-    /// <summary>EJ2's batchDelete.</summary>
-    [JsonStringEnumMemberName("batchDelete")]
-    BatchDelete,
-
-    /// <summary>EJ2's batchsave.</summary>
-    [JsonStringEnumMemberName("batchsave")]
-    Batchsave,
-
-    /// <summary>EJ2's beginEdit.</summary>
-    [JsonStringEnumMemberName("beginEdit")]
-    BeginEdit,
-
-    /// <summary>EJ2's booleanfilterrequest.</summary>
-    [JsonStringEnumMemberName("booleanfilterrequest")]
-    Booleanfilterrequest,
-
-    /// <summary>EJ2's cancel.</summary>
-    [JsonStringEnumMemberName("cancel")]
-    Cancel,
-
-    /// <summary>EJ2's columnstate.</summary>
-    [JsonStringEnumMemberName("columnstate")]
-    Columnstate,
-
-    /// <summary>EJ2's delete.</summary>
-    [JsonStringEnumMemberName("delete")]
-    Delete,
-
-    /// <summary>EJ2's filterAfterOpen.</summary>
-    [JsonStringEnumMemberName("filterAfterOpen")]
-    FilterAfterOpen,
-
-    /// <summary>EJ2's filterBeforeOpen.</summary>
-    [JsonStringEnumMemberName("filterBeforeOpen")]
-    FilterBeforeOpen,
-
-    /// <summary>EJ2's filterSearchBegin.</summary>
-    [JsonStringEnumMemberName("filterSearchBegin")]
-    FilterSearchBegin,
-
-    /// <summary>EJ2's filterchoicerequest.</summary>
-    [JsonStringEnumMemberName("filterchoicerequest")]
-    Filterchoicerequest,
-
-    /// <summary>EJ2's filtering.</summary>
-    [JsonStringEnumMemberName("filtering")]
-    Filtering,
-
-    /// <summary>EJ2's grouping.</summary>
-    [JsonStringEnumMemberName("grouping")]
-    Grouping,
-
-    /// <summary>EJ2's infiniteScroll.</summary>
-    [JsonStringEnumMemberName("infiniteScroll")]
-    InfiniteScroll,
-
-    /// <summary>EJ2's paging.</summary>
-    [JsonStringEnumMemberName("paging")]
-    Paging,
-
-    /// <summary>EJ2's pin-row.</summary>
-    [JsonStringEnumMemberName("pin-row")]
-    PinRow,
-
-    /// <summary>EJ2's print.</summary>
-    [JsonStringEnumMemberName("print")]
-    Print,
-
-    /// <summary>EJ2's refresh.</summary>
-    [JsonStringEnumMemberName("refresh")]
-    Refresh,
-
-    /// <summary>EJ2's refresh-aggregate-on-save.</summary>
-    [JsonStringEnumMemberName("refresh-aggregate-on-save")]
-    RefreshAggregateOnSave,
-
-    /// <summary>EJ2's reorder.</summary>
-    [JsonStringEnumMemberName("reorder")]
-    Reorder,
-
-    /// <summary>EJ2's rowdraganddrop.</summary>
-    [JsonStringEnumMemberName("rowdraganddrop")]
-    Rowdraganddrop,
-
-    /// <summary>EJ2's save.</summary>
-    [JsonStringEnumMemberName("save")]
-    Save,
-
-    /// <summary>EJ2's searching.</summary>
-    [JsonStringEnumMemberName("searching")]
-    Searching,
-
-    /// <summary>EJ2's selection.</summary>
-    [JsonStringEnumMemberName("selection")]
-    Selection,
-
-    /// <summary>EJ2's sorting.</summary>
-    [JsonStringEnumMemberName("sorting")]
-    Sorting,
-
-    /// <summary>EJ2's stringfilterrequest.</summary>
-    [JsonStringEnumMemberName("stringfilterrequest")]
-    Stringfilterrequest,
-
-    /// <summary>EJ2's ungrouping.</summary>
-    [JsonStringEnumMemberName("ungrouping")]
-    Ungrouping,
-
-    /// <summary>EJ2's unpin-row.</summary>
-    [JsonStringEnumMemberName("unpin-row")]
-    UnpinRow,
-
-    /// <summary>EJ2's virtualscroll.</summary>
-    [JsonStringEnumMemberName("virtualscroll")]
-    Virtualscroll,
-}
-
-/// <summary>The values EJ2 takes here, written by name.</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<FusionGridAdaptiveMode>))]
 public enum FusionGridAdaptiveMode
 {
@@ -11425,6 +11267,135 @@ public enum FusionGridPdfVAlign
     /// <summary>EJ2's Top.</summary>
     [JsonStringEnumMemberName("Top")]
     Top,
+}
+
+/// <summary>The values EJ2 takes here, written by name.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<FusionGridRequestType>))]
+public enum FusionGridRequestType
+{
+    /// <summary>EJ2's add.</summary>
+    [JsonStringEnumMemberName("add")]
+    Add,
+
+    /// <summary>EJ2's batchCancel.</summary>
+    [JsonStringEnumMemberName("batchCancel")]
+    BatchCancel,
+
+    /// <summary>EJ2's batchDelete.</summary>
+    [JsonStringEnumMemberName("batchDelete")]
+    BatchDelete,
+
+    /// <summary>EJ2's batchsave.</summary>
+    [JsonStringEnumMemberName("batchsave")]
+    Batchsave,
+
+    /// <summary>EJ2's beginEdit.</summary>
+    [JsonStringEnumMemberName("beginEdit")]
+    BeginEdit,
+
+    /// <summary>EJ2's booleanfilterrequest.</summary>
+    [JsonStringEnumMemberName("booleanfilterrequest")]
+    Booleanfilterrequest,
+
+    /// <summary>EJ2's cancel.</summary>
+    [JsonStringEnumMemberName("cancel")]
+    Cancel,
+
+    /// <summary>EJ2's columnstate.</summary>
+    [JsonStringEnumMemberName("columnstate")]
+    Columnstate,
+
+    /// <summary>EJ2's delete.</summary>
+    [JsonStringEnumMemberName("delete")]
+    Delete,
+
+    /// <summary>EJ2's filterAfterOpen.</summary>
+    [JsonStringEnumMemberName("filterAfterOpen")]
+    FilterAfterOpen,
+
+    /// <summary>EJ2's filterBeforeOpen.</summary>
+    [JsonStringEnumMemberName("filterBeforeOpen")]
+    FilterBeforeOpen,
+
+    /// <summary>EJ2's filterSearchBegin.</summary>
+    [JsonStringEnumMemberName("filterSearchBegin")]
+    FilterSearchBegin,
+
+    /// <summary>EJ2's filterchoicerequest.</summary>
+    [JsonStringEnumMemberName("filterchoicerequest")]
+    Filterchoicerequest,
+
+    /// <summary>EJ2's filtering.</summary>
+    [JsonStringEnumMemberName("filtering")]
+    Filtering,
+
+    /// <summary>EJ2's grouping.</summary>
+    [JsonStringEnumMemberName("grouping")]
+    Grouping,
+
+    /// <summary>EJ2's infiniteScroll.</summary>
+    [JsonStringEnumMemberName("infiniteScroll")]
+    InfiniteScroll,
+
+    /// <summary>EJ2's paging.</summary>
+    [JsonStringEnumMemberName("paging")]
+    Paging,
+
+    /// <summary>EJ2's pin-row.</summary>
+    [JsonStringEnumMemberName("pin-row")]
+    PinRow,
+
+    /// <summary>EJ2's print.</summary>
+    [JsonStringEnumMemberName("print")]
+    Print,
+
+    /// <summary>EJ2's refresh.</summary>
+    [JsonStringEnumMemberName("refresh")]
+    Refresh,
+
+    /// <summary>EJ2's refresh-aggregate-on-save.</summary>
+    [JsonStringEnumMemberName("refresh-aggregate-on-save")]
+    RefreshAggregateOnSave,
+
+    /// <summary>EJ2's reorder.</summary>
+    [JsonStringEnumMemberName("reorder")]
+    Reorder,
+
+    /// <summary>EJ2's rowdraganddrop.</summary>
+    [JsonStringEnumMemberName("rowdraganddrop")]
+    Rowdraganddrop,
+
+    /// <summary>EJ2's save.</summary>
+    [JsonStringEnumMemberName("save")]
+    Save,
+
+    /// <summary>EJ2's searching.</summary>
+    [JsonStringEnumMemberName("searching")]
+    Searching,
+
+    /// <summary>EJ2's selection.</summary>
+    [JsonStringEnumMemberName("selection")]
+    Selection,
+
+    /// <summary>EJ2's sorting.</summary>
+    [JsonStringEnumMemberName("sorting")]
+    Sorting,
+
+    /// <summary>EJ2's stringfilterrequest.</summary>
+    [JsonStringEnumMemberName("stringfilterrequest")]
+    Stringfilterrequest,
+
+    /// <summary>EJ2's ungrouping.</summary>
+    [JsonStringEnumMemberName("ungrouping")]
+    Ungrouping,
+
+    /// <summary>EJ2's unpin-row.</summary>
+    [JsonStringEnumMemberName("unpin-row")]
+    UnpinRow,
+
+    /// <summary>EJ2's virtualscroll.</summary>
+    [JsonStringEnumMemberName("virtualscroll")]
+    Virtualscroll,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>

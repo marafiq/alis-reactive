@@ -129,7 +129,7 @@ public sealed class FusionColorPicker : FusionComponent, IInputComponent
         public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", nullable: true);
 
         /// <summary>Specifies name of the event.</summary>
         public Property<string> Name => Property<string>(optional: true);

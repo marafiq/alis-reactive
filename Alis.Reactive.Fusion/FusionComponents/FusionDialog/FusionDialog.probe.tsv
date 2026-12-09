@@ -42,7 +42,7 @@ member	@syncfusion/ej2-popups	BeforeCloseEventArgs	cancel	property	false	false	f
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	closedBy	property	false	false	false	string
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	container	property	false	false	false	element
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	element	property	false	false	false	element
-member	@syncfusion/ej2-popups	BeforeCloseEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-popups	BeforeCloseEventArgs	event	property	false	true	false	event:PointerEvent
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-popups	BeforeCloseEventArgs	preventFocus	property	false	false	false	boolean
@@ -69,7 +69,7 @@ member	@syncfusion/ej2-popups	Dialog.close	cancel	property	false	false	false	boo
 member	@syncfusion/ej2-popups	Dialog.close	closedBy	property	false	false	false	string
 member	@syncfusion/ej2-popups	Dialog.close	container	property	false	false	false	element
 member	@syncfusion/ej2-popups	Dialog.close	element	property	false	false	false	element
-member	@syncfusion/ej2-popups	Dialog.close	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-popups	Dialog.close	event	property	false	true	false	event:PointerEvent
 member	@syncfusion/ej2-popups	Dialog.close	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-popups	Dialog.close	name	property	false	false	false	string
 member	@syncfusion/ej2-popups	Dialog.close	preventFocus	property	false	false	false	boolean

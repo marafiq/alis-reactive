@@ -150,7 +150,7 @@ public sealed class FusionDropDownButton : FusionComponent
         public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", nullable: true);
 
         /// <summary>Mirrors EJ2's items.</summary>
         public LiveObjects<ItemModel> Items => LiveObjects<ItemModel>();

@@ -52,10 +52,11 @@ export default slice(import.meta, {
     selectedAll: {
       options: { mode: "CheckBox", showSelectAll: true },
       inject: ["dropdowns.CheckBoxSelection"],
-      act: async (page) => {
+      act: async (page, probe) => {
         await page.locator(".e-multi-select-wrapper").click();
         await page.locator(".e-selectall-parent").click();
         await page.mouse.click(600, 400);
+        await probe.call("selectAll", false);
       },
     },
     destroyed: (_page, probe) => probe.call("destroy"),

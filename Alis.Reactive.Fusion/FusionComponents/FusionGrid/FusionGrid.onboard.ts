@@ -82,7 +82,6 @@ export default slice(import.meta, {
         await page.locator("#subjectname").fill("Adan");
         await page.keyboard.press("Enter");
         await page.getByRole("button", { name: "Add" }).click();
-        await page.keyboard.press("Escape");
         await page.getByRole("gridcell", { name: "Ben" }).click();
         await page.getByRole("button", { name: "Delete" }).click();
         await page.getByRole("button", { name: "Update" }).click();
@@ -236,6 +235,8 @@ export default slice(import.meta, {
   },
   unraisable: {
     actionFailure: "EJ2 raises it when a DataManager request fails or the page's code misconfigures the grid, and the shared DataManager has no door on a component",
+  },
+  unheard: {
     load: "Grid.render raises it as the grid is built (grid.js:943-962), and a page listens once the grid is built",
     beforePrint: "Print.contentReady raises it on the print copy of the grid, which takes the grid's event properties alone (print.js:277), never a listener a page adds once the grid is built",
     printComplete: "Print.printGrid raises it on the print copy of the grid, which takes the grid's event properties alone (print.js:277), never a listener a page adds once the grid is built",

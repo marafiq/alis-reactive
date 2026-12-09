@@ -92,6 +92,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - An event's payload is its named type, else what the probe saw, else no door.
 - An event door never takes optional.
 - An event gets a door on the component alone, and an event of a nested object a coverage line that names why.
+- An event the slice names under `unheard`, one a page never hears, gets no door and a coverage line that carries the slice's reason.
 - A callback that answers with a promise gets no door.
 - A function that answers a value is a callback when its argument and answer have one type each.
 - A template is text, and a callback once the probe saw it called, whose summary says EJ2 renders its answer as HTML.
@@ -103,7 +104,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - The probe fills a payload member EJ2's type lacks, and a seeded row overrides EJ2's type.
 - A payload value holding every key of a seeded row is a row, edited or not and with EJ2's own keys beside them or not, and a list of them is rows.
 - A value whose key holds value and equals a value the component held is `TValue`.
-- An event or template the probe saw no call of needs its reason under `unraisable`, and a reason for one it saw is refused.
+- An event or template the probe saw no call of needs its reason under `unraisable` or `unheard`, and a reason for one it saw, or a name under both, is refused.
 - An object deeper than two levels is recorded as an object with no members.
 - The probe marks an object plain only when its prototype is Object's or null, records each constructor along any other object's prototype chain by the name `window.ej` exports it under, else by the first path of EJ2 model properties, in the order of their keys, from the probed component to an instance of it, so the generator finds its declaration through the type that path declares, else as unexported, and records a mirror plain only when every object it saw there was, with each chain it saw there once.
 - The probe calls each method the generator declares on the root as a zero-argument MethodResult of a scalar, and no other.

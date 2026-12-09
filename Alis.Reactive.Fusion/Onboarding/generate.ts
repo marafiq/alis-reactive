@@ -10,7 +10,7 @@ import { recordList } from "./records.ts";
 import { declareSeen } from "./seen.ts";
 import { membersOf, privatesOf, type ContractTable } from "./table.ts";
 
-const sections = ["fixed", "literals", "returns", "arguments"] as const;
+const sections = ["unheard", "fixed", "literals", "returns", "arguments"] as const;
 
 function bindsValue(entry: ClassEntry, bound: ReadonlySet<string>): boolean {
   return entry.doors.some((door) => typesOf(door).some((type) => mentions(type, "TValue")) || mirrorsOf(door).some((mirror) => bound.has(mirror)));

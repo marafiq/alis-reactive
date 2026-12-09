@@ -23,9 +23,11 @@ export default slice(import.meta, {
       await open(page);
       await page.mouse.click(600, 400);
     },
-    close: async (page) => {
+    close: async (page, probe) => {
       await open(page);
       await page.mouse.click(600, 400);
+      await probe.call("toggle");
+      await probe.call("toggle");
     },
   },
 });

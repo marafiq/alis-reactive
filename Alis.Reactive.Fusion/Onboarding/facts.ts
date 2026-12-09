@@ -35,6 +35,7 @@ export interface SliceFacts {
   readonly inject?: readonly string[];
   readonly gestures: Readonly<Record<string, Gesture | OwnPage>>;
   readonly unraisable?: Readonly<Record<string, string>>;
+  readonly unheard?: Readonly<Record<string, string>>;
   readonly takesNull?: readonly string[];
   readonly valueTyped?: readonly string[];
   readonly arguments?: Readonly<Record<string, string>>;
@@ -54,6 +55,7 @@ export interface GenerateConfig {
   readonly generic: "TValue" | null;
   readonly input?: { readonly value: string; readonly committedBy: string } | null;
   readonly valueTyped?: readonly string[];
+  readonly unheard?: Readonly<Record<string, string>>;
   readonly argumentTypes?: ReadonlyMap<string, CsType>;
   readonly returns?: Readonly<Record<string, string>>;
   readonly fixed?: Readonly<Record<string, string>>;
@@ -80,6 +82,7 @@ const keys: { readonly [Key in keyof SliceFacts]-?: true } = {
   inject: true,
   gestures: true,
   unraisable: true,
+  unheard: true,
   takesNull: true,
   valueTyped: true,
   arguments: true,

@@ -449,13 +449,13 @@ public sealed class FusionMultiSelect<TValue> : FusionComponent, IInputComponent
     public sealed class MultiSelectChangeEventArgs : JsObject
     {
         /// <summary>Specifies the original event arguments.</summary>
-        public FusionMultiSelect.EventObject E => LiveObject<FusionMultiSelect.EventObject>();
+        public FusionMultiSelect.EventObject E => LiveObject<FusionMultiSelect.EventObject>(nullable: true);
 
         /// <summary>Returns the root element of the component.</summary>
         public FusionMultiSelect.HTMLElement Element => LiveObject<FusionMultiSelect.HTMLElement>();
 
         /// <summary>Specifies the original event arguments.</summary>
-        public FusionMultiSelect.EventObject EventValue => LiveObject<FusionMultiSelect.EventObject>(name: "event");
+        public FusionMultiSelect.EventObject EventValue => LiveObject<FusionMultiSelect.EventObject>(name: "event", nullable: true);
 
         /// <summary>If the event is triggered by interaction, it returns true.</summary>
         public Property<bool> IsInteracted => Property<bool>();
@@ -470,13 +470,13 @@ public sealed class FusionMultiSelect<TValue> : FusionComponent, IInputComponent
         public Property<string> Name => Property<string>();
 
         /// <summary>Specifies the original event arguments.</summary>
-        public ReadOnly<FusionMultiSelect.EventObject> ESource => ReadOnly<FusionMultiSelect.EventObject>(name: "e");
+        public ReadOnly<FusionMultiSelect.EventObject?> ESource => ReadOnly<FusionMultiSelect.EventObject?>(name: "e");
 
         /// <summary>Returns the root element of the component.</summary>
         public ReadOnly<FusionMultiSelect.HTMLElement> ElementSource => ReadOnly<FusionMultiSelect.HTMLElement>(name: "element");
 
         /// <summary>Specifies the original event arguments.</summary>
-        public ReadOnly<FusionMultiSelect.EventObject> EventValueSource => ReadOnly<FusionMultiSelect.EventObject>(name: "event");
+        public ReadOnly<FusionMultiSelect.EventObject?> EventValueSource => ReadOnly<FusionMultiSelect.EventObject?>(name: "event");
     }
 }
 
@@ -530,7 +530,7 @@ public static class FusionMultiSelect
     public sealed class ISelectAllEventArgs : JsObject
     {
         /// <summary>Specifies the original event arguments.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", nullable: true);
 
         /// <summary>Specifies whether it is selectAll or deSelectAll.</summary>
         public Property<bool> IsChecked => Property<bool>(optional: true);
@@ -551,7 +551,7 @@ public static class FusionMultiSelect
         public Property<string> Name => Property<string>();
 
         /// <summary>Specifies the original event arguments.</summary>
-        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event");
     }
 
     /// <summary>What EJ2 passes or holds as MultiSelect.blur.</summary>
@@ -1330,7 +1330,7 @@ public static class FusionMultiSelect
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>Specifies the original event arguments.</summary>
-        public EventObject E => LiveObject<EventObject>();
+        public EventObject E => LiveObject<EventObject>(nullable: true);
 
         /// <summary>If the event is triggered by interaction, it returns true.</summary>
         public Property<bool> IsInteracted => Property<bool>();
@@ -1345,7 +1345,7 @@ public static class FusionMultiSelect
         public Property<string> Name => Property<string>();
 
         /// <summary>Specifies the original event arguments.</summary>
-        public ReadOnly<EventObject> ESource => ReadOnly<EventObject>(name: "e");
+        public ReadOnly<EventObject?> ESource => ReadOnly<EventObject?>(name: "e");
 
         /// <summary>Returns the selected list item.</summary>
         public ReadOnly<HTMLLIElement> ItemSource => ReadOnly<HTMLLIElement>(name: "item");

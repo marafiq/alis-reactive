@@ -113,6 +113,7 @@ function skipText(model: SliceModel, skipped: Skip): string {
   if (skipped.reason === "parameterUnusable") return composedSkipTexts.parameterUnusable(skipped.parameter);
   if (skipped.reason === "argumentHolds") return composedSkipTexts.argumentHolds(skipped.position, skipped.observed);
   if (skipped.reason === "probeSaw") return composedSkipTexts.probeSaw(skipped.observed);
+  if (skipped.reason === "unheard") return composedSkipTexts.unheard(skipped.text);
   return skipTexts[skipped.reason];
 }
 

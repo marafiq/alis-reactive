@@ -19,12 +19,12 @@ argument	template	3	element	false
 plain	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	element	property	false	false	false	element
-member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	event	property	false	false	false	event:Event
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	event	property	false	true	false	event:Event
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	isFocused	property	true	false	false	boolean
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	items	property	false	false	false	array
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	left	property	true	false	false	number
 member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	parentItem	property	false	false	false	object
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	parentItem	property	false	true	false	object
 type	@syncfusion/ej2-navigations	Menu.BeforeOpenCloseMenuEventArgs.parentItem
 chain	@syncfusion/ej2-navigations	Menu.BeforeOpenCloseMenuEventArgs.parentItem	navigations.MenuItem base.ChildProperty
 member	@syncfusion/ej2-navigations	Menu.BeforeOpenCloseMenuEventArgs.parentItem	htmlAttributes	property	false	true	false	null
@@ -54,7 +54,7 @@ plain	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs
 member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	element	property	false	false	false	element
 member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	items	property	false	false	false	array
 member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	parentItem	property	false	false	false	object
+member	@syncfusion/ej2-navigations	OpenCloseMenuEventArgs	parentItem	property	false	true	false	object
 type	@syncfusion/ej2-navigations	Menu.OpenCloseMenuEventArgs.parentItem
 chain	@syncfusion/ej2-navigations	Menu.OpenCloseMenuEventArgs.parentItem	navigations.MenuItem base.ChildProperty
 member	@syncfusion/ej2-navigations	Menu.OpenCloseMenuEventArgs.parentItem	htmlAttributes	property	false	true	false	null

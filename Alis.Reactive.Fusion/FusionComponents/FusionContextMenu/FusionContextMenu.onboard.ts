@@ -24,10 +24,11 @@ export default slice(import.meta, {
       await open(page);
       await page.keyboard.press("Escape");
     },
-    beforeItemRender: async (page) => {
+    beforeItemRender: async (page, probe) => {
       await open(page);
       await page.getByRole("menuitem", { name: "Clean" }).hover();
       await page.getByRole("menuitem", { name: "Later" }).hover();
+      await probe.call("close");
     },
   },
 });
