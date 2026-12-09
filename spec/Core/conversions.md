@@ -33,17 +33,28 @@ date (`Alis.Reactive.Assets/runtime/grammar/shape.ts:93-94`), and a scalar read 
 |--------|--------|
 | number, finite | itself |
 | text, blank | nothing |
-| an input's text | that number, parsed as the endpoint's host binds the member's .NET type under the view's culture (D3.11); text that host refuses converts to nothing; past the double's range the shape's `overflow` states `infinity` for net10's `double` and `float`, `nothing` for integers, `decimal` and net48's numbers |
+| an input's text | that number, parsed as the endpoint's host binds the member's .NET type under the view's culture (D3.11); text that host refuses converts to nothing; past the type's range the shape's `overflow` states `infinity` for net10's `double`, `float` and `Half`, `nothing` for integers, `decimal` and net48's numbers |
 | a URL parameter's text, or a number the app's form holds as text (D7.7) | that number, parsed under the invariant culture, an integer's with `NumberStyles.Integer`, which takes no decimal point and no exponent, as both hosts bind an integer (`probe:mvc5-int-integer-style`, `probe:core-form-int-culture`, M2.X44001), and a fraction's with `NumberStyles.Float`, with the shape's `overflow` for its .NET type and host |
 | boolean | 1 or 0 |
 | date or instant | its milliseconds since 1970-01-01T00:00:00Z |
+
+NUL characters (U+0000) past a number and the white space after it end the number's text: .NET's number parsing
+reads them so on both hosts, an integer's and a fraction's, so `?beds=3%00` binds 3, and a NUL
+anywhere else refuses the text (M2.X59003).
+
+A text converts at the precision of the member's .NET type, the shape's `precision`: `single` for a `float`, `half` for
+net10's `Half`, and `double` for every other type, as JavaScript holds a number. A `single` or `half` text reads the value
+of that type nearest the text's exact digits, ties to even, as net10 parses it, held as the double of the shortest text
+.NET writes for that value, so a `Half` typed 2049 reads 2048 and one typed 36.6 reads 36.6, the text .NET writes for
+36.59375 (M2.X59002); one past the type's largest value reads as the shape's `overflow` states. net48 parses a
+`float`'s text to a double and rounds that double (gap 14). A number a component already holds keeps its value (gap 13).
 
 ## boolean
 
 | Source | Result |
 |--------|--------|
 | boolean | itself |
-| text that, with .NET white space trimmed, is `true` or `false` in any case | that boolean, as `bool.Parse` reads it |
+| text that, with .NET white space and NUL (U+0000) trimmed from both ends, is `true` or `false`, its ASCII letters in any case | that boolean, as `bool.Parse` reads it: net10 folds the case of ASCII letters alone, so `falſe`, whose long s U+017F JavaScript uppercases to `S`, reads nothing, and net48 compares by `OrdinalIgnoreCase` (read at the source and not run) (M2.X59001) |
 
 ## date
 

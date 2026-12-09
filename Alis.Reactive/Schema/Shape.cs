@@ -38,13 +38,14 @@ internal sealed class StringShape : Shape
 
 internal sealed class NumberShape : Shape
 {
-    internal NumberShape(NumberOf of, NumberCulture text, NumberOverflow overflow, string least, string most)
+    internal NumberShape(NumberOf of, NumberCulture text, NumberOverflow overflow, string least, string most, NumberPrecision precision)
     {
         Of = of;
         Text = text;
         Overflow = overflow;
         Least = least;
         Most = most;
+        Precision = precision;
     }
 
     public NumberOf Of { get; }
@@ -56,6 +57,8 @@ internal sealed class NumberShape : Shape
     public string Least { get; }
 
     public string Most { get; }
+
+    public NumberPrecision Precision { get; }
 }
 
 [JsonConverter(typeof(ChoiceConverter<NumberOf>))]
@@ -65,6 +68,21 @@ internal sealed class NumberOf : IChoice
     internal static readonly NumberOf Fraction = new("fraction");
 
     private NumberOf(string text)
+    {
+        Text = text;
+    }
+
+    public string Text { get; }
+}
+
+[JsonConverter(typeof(ChoiceConverter<NumberPrecision>))]
+internal sealed class NumberPrecision : IChoice
+{
+    internal static readonly NumberPrecision Double = new("double");
+    internal static readonly NumberPrecision Single = new("single");
+    internal static readonly NumberPrecision Half = new("half");
+
+    private NumberPrecision(string text)
     {
         Text = text;
     }

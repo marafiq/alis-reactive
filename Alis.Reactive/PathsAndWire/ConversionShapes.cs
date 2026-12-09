@@ -7,7 +7,7 @@ using Alis.Reactive.TypeKnowledge;
 
 namespace Alis.Reactive.PathsAndWire;
 
-internal static class ConversionShapes
+internal static partial class ConversionShapes
 {
     private const long LastWholeNumberJavaScriptHolds = 9007199254740991L;
     private static readonly string DoublesLeast = RoundTripped(double.MinValue);
@@ -57,10 +57,10 @@ internal static class ConversionShapes
     internal static NumberShape Number(NumberOf of, NumberCulture text, JsonTypeInfo member)
     {
         var (least, most) = RangeOf(member);
-        return new(of, text, OverflowOf(member), least, most);
+        return new(of, text, OverflowOf(member), least, most, PrecisionOf(member));
     }
 
-    internal static NumberShape Number(NumberOf of, NumberCulture text, NumberOverflow overflow) => new(of, text, overflow, DoublesLeast, DoublesMost);
+    internal static NumberShape Number(NumberOf of, NumberCulture text, NumberOverflow overflow) => new(of, text, overflow, DoublesLeast, DoublesMost, NumberPrecision.Double);
 
     internal static bool HeldToTheWholeNumbersJavaScriptHolds(JsonTypeInfo member) => member is JsonTypeInfo<long> or JsonTypeInfo<long?> or JsonTypeInfo<ulong> or JsonTypeInfo<ulong?>;
 
@@ -89,8 +89,18 @@ internal static class ConversionShapes
         {
             JsonTypeInfo<double> or JsonTypeInfo<double?> => double.TryParse("1e400", NumberStyles.Float, CultureInfo.InvariantCulture, out _),
             JsonTypeInfo<float> or JsonTypeInfo<float?> => float.TryParse("1e400", NumberStyles.Float, CultureInfo.InvariantCulture, out _),
-            _ => false,
+            _ => HostsFractionBindsPastItsRange(member),
         };
         return accepts ? NumberOverflow.Infinity : NumberOverflow.Nothing;
     }
+
+    private static NumberPrecision PrecisionOf(JsonTypeInfo member) => member switch
+    {
+        JsonTypeInfo<float> or JsonTypeInfo<float?> => NumberPrecision.Single,
+        _ => HostsPrecision(member),
+    };
+
+    private static partial bool HostsFractionBindsPastItsRange(JsonTypeInfo member);
+
+    private static partial NumberPrecision HostsPrecision(JsonTypeInfo member);
 }

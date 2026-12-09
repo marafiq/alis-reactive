@@ -655,6 +655,21 @@
           "id": "M2.X51004",
           "rung": "refusal",
           "defect": "A page URL read of a char, a Guid, a DateOnly or a TimeSpan, or the nullable form of one, takes the text shape its JSON writes, so a text the type does not parse is shown where the action binds the member's start: ?Initial=AB reads AB where MVC keeps 'Z' (Alis.Reactive/RequestsAndResponses/PageUrlReads.cs:26 at 13d541953). The browser parses none of them as .NET does (gap 16), so the read is refused where the view renders, as an enum's is: \"'{member}' reads {name}, a {type} the page's URL holds as text, which the browser does not parse as .NET parses a {type}: read a member that holds text, or read it on the server.\" (N10.7)."
+        },
+        {
+          "id": "M2.X59001",
+          "rung": "behavior",
+          "defect": "A boolean's text is compared with true and false after JavaScript's full uppercase and with white space alone trimmed (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:331-337 at 36939175c), so ?open=fal%C5%BFe, whose long s U+017F uppercases to S, reads false, and ?open=false%00 reads nothing, where bool.Parse on both hosts trims white space and NUL (U+0000) from both ends and folds the case of ASCII letters alone: the first binds the member's start and the second false. The rewrite reads a boolean's text as bool.Parse reads it (spec/Core/conversions.md, boolean)."
+        },
+        {
+          "id": "M2.X59002",
+          "rung": "behavior",
+          "defect": "A fraction's text converts to the double nearest it whatever the member's .NET type (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:193,244-247 at 36939175c), so a Half typed 2049 sends 2049 and ?temperature=36.51 reads 36.51, where net10 binds the Half nearest the text, 2048 and 36.5, and a float typed 16777217 reads 16777217 where both hosts bind 16777216. The rewrite carries the member's precision on its number shape and reads a float's and a Half's text at that precision, ties to even, held as the double of the shortest text .NET writes for the value (D3.11)."
+        },
+        {
+          "id": "M2.X59003",
+          "rung": "behavior",
+          "defect": "A number's text that ends in NUL (U+0000) reads nothing (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:218-226 at 36939175c), so ?beds=3%00 shows the member's start, 2, where .NET's number parsing on both hosts reads the NULs past the number and its trailing white space as the text's end, and the action bound 3. The rewrite reads those NULs as the end of the text, and a NUL anywhere else still refuses it (D3.11)."
         }
       ],
       "promises": [
@@ -729,6 +744,30 @@
           "outcome": "Each of the four is refused where the view renders with M2.X51004's message, naming the member and its type.",
           "opposite": "The address that reads the string Ward renders, and the read text reads East.",
           "defect": "The page renders and the read shows the text of the URL, so the heading never names the member."
+        },
+        {
+          "for": "M2.X59001",
+          "page": "The ward visiting page typed by WardVisitingPage, whose bool Open member starts as true, and whose on-load sets the visiting text from the page's URL's Open, choosing Visiting is open or Visiting is closed.",
+          "gesture": "Open the page at ?open=fal%C5%BFe, false spelled with the long s U+017F, then at ?open=false%00.",
+          "outcome": "The visiting text reads Visiting is open after the first, the start the action kept, as bool.Parse refuses the long s, and Visiting is closed after the second, as bool.Parse trims the NUL.",
+          "opposite": "Opened at ?open=FALSE, the visiting text reads Visiting is closed.",
+          "defect": "The text is uppercased in full and trimmed of white space alone, so the first reads Visiting is closed and the second Visiting is open."
+        },
+        {
+          "for": "M2.X59002",
+          "page": "The skin reading page on the round, typed by SkinReading, whose Half Temperature member starts as 0, and whose on-load sets the temperature text from the page's URL's Temperature.",
+          "gesture": "Open the page at ?temperature=36.51, then at ?temperature=2049.",
+          "outcome": "The temperature text reads 36.5, then 2048, the Half nearest each text, as net10 binds it.",
+          "opposite": "Opened at ?temperature=36.6, whose Half is 36.59375, the temperature text reads 36.6, the text .NET writes for that Half.",
+          "defect": "The text converts to the double nearest it, so the temperature text reads 36.51, then 2049, values the action never bound."
+        },
+        {
+          "for": "M2.X59003",
+          "page": "The ward page typed by WardPage, whose int Beds member starts as 2, and whose on-load sets the beds text from the page's URL's Beds.",
+          "gesture": "Open the page at ?beds=3%00, then at ?beds=3%20%00%00.",
+          "outcome": "The beds text reads 3 after each, as both hosts' number parsing reads the NULs past the number and its trailing white space as the text's end.",
+          "opposite": "Opened at ?beds=3%00x, whose NUL a letter follows, the beds text reads 2, the start.",
+          "defect": "A text that ends in NUL reads nothing, so the beds text reads 2 after each."
         }
       ],
       "verdicts": [

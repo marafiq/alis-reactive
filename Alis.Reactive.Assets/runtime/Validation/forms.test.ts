@@ -173,7 +173,7 @@ function sent(name: string, path: Entry["binding"]["path"], message = "", binder
 
 const invoice = (): Sent => sent("Invoice", ["invoice"], "", {
   before: "The value '", after: "' is not valid for Invoice.", past: "' for Invoice is past ±9007199254740991, the whole numbers a browser holds exactly.",
-}, { kind: "nullable", inner: { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-9007199254740991", most: "9007199254740991" } });
+}, { kind: "nullable", inner: { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-9007199254740991", most: "9007199254740991", precision: "double" } });
 
 function shown(name: string, path: Entry["binding"]["path"]): Sent {
   return sent(name, path, "input_" + name + "_message");

@@ -22936,6 +22936,51 @@
       ]
     },
     {
+      "feature": "M2.F2",
+      "for": "M2.X59001",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "list"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F2",
+      "for": "M2.X59002",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "doses"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F2",
+      "for": "M2.X59003",
+      "index": 0,
+      "screen": "residents",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "list"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M7.F3",
       "for": "M7.X51001",
       "index": 0,

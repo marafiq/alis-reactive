@@ -195,7 +195,7 @@ describe("when alis.model reads what a container sends", () => {
 });
 
 describe("when a check reads what a container sends", () => {
-  const typed = (text: string): Converted => ({ kind: "as", expr: literal(text), shape: { kind: "nullable", inner: { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-2147483648", most: "2147483647" } } });
+  const typed = (text: string): Converted => ({ kind: "as", expr: literal(text), shape: { kind: "nullable", inner: { kind: "number", of: "integer", text: "view", overflow: "nothing", least: "-2147483648", most: "2147483647", precision: "double" } } });
   const counted = (text: string): Inputs => ({ own: field("Count", ["count"], typed(text), literal(0)), outside: field("Name", ["name"], convertedFrom(literal("Ada"))) });
   const read = (expression: Source): unknown => {
     if (expression.kind === "lit") return expression.value;

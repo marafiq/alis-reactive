@@ -20,6 +20,7 @@ public sealed class WhenAnInputConversionKnowsItsTypes
         var plan = html.ReactivePlan<ConversionInputCard>();
         html.InputField(plan, m => m.Double).Render<IntakeBox>(HtmlString.Empty);
         html.InputField(plan, m => m.Single).Render<IntakeBox>(HtmlString.Empty);
+        html.InputField(plan, m => m.Warmth).Render<IntakeBox>(HtmlString.Empty);
         html.InputField(plan, m => m.Decimal).Render<IntakeBox>(HtmlString.Empty);
         html.InputField(plan, m => m.Integer).Render<IntakeBox>(HtmlString.Empty);
         var json = MoveInPlans.JsonOf(html.RenderPlan(plan));
@@ -27,13 +28,15 @@ public sealed class WhenAnInputConversionKnowsItsTypes
         var inputs = document.RootElement.GetProperty("objects").GetProperty("$model").GetProperty("data").GetProperty("inputs");
 
         Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__Double").GetProperty("converted").GetProperty("shape").GetRawText(),
-            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"fraction","text":"view","overflow":"infinity","least":"-1.7976931348623157E308","most":"1.7976931348623157E308"}}"""));
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"fraction","text":"view","overflow":"infinity","least":"-1.7976931348623157E308","most":"1.7976931348623157E308","precision":"double"}}"""));
         Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__Single").GetProperty("converted").GetProperty("shape").GetRawText(),
-            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"fraction","text":"view","overflow":"infinity","least":"-1.7976931348623157E308","most":"1.7976931348623157E308"}}"""));
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"fraction","text":"view","overflow":"infinity","least":"-1.7976931348623157E308","most":"1.7976931348623157E308","precision":"single"}}"""));
+        Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__Warmth").GetProperty("converted").GetProperty("shape").GetRawText(),
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"fraction","text":"view","overflow":"infinity","least":"-1.7976931348623157E308","most":"1.7976931348623157E308","precision":"half"}}"""));
         Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__Decimal").GetProperty("converted").GetProperty("shape").GetRawText(),
-            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"fraction","text":"view","overflow":"nothing","least":"-1.7976931348623157E308","most":"1.7976931348623157E308"}}"""));
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"fraction","text":"view","overflow":"nothing","least":"-1.7976931348623157E308","most":"1.7976931348623157E308","precision":"double"}}"""));
         Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__Integer").GetProperty("converted").GetProperty("shape").GetRawText(),
-            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"-2147483648","most":"2147483647"}}"""));
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"-2147483648","most":"2147483647","precision":"double"}}"""));
         Assert.That(PlanSchema.ProblemsOf(json), Is.Empty);
     }
 
@@ -50,11 +53,11 @@ public sealed class WhenAnInputConversionKnowsItsTypes
         var inputs = document.RootElement.GetProperty("objects").GetProperty("$model").GetProperty("data").GetProperty("inputs");
 
         Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__Byte").GetProperty("converted").GetProperty("shape").GetRawText(),
-            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"0","most":"255"}}"""));
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"0","most":"255","precision":"double"}}"""));
         Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__Long").GetProperty("converted").GetProperty("shape").GetRawText(),
-            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"-9007199254740991","most":"9007199254740991"}}"""));
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"-9007199254740991","most":"9007199254740991","precision":"double"}}"""));
         Assert.That(inputs.GetProperty("Alis_Reactive_ModuleTests_InputsAndIds_ConversionInputCard__UnsignedLong").GetProperty("converted").GetProperty("shape").GetRawText(),
-            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"0","most":"9007199254740991"}}"""));
+            Is.EqualTo("""{"kind":"nullable","inner":{"kind":"number","of":"integer","text":"view","overflow":"nothing","least":"0","most":"9007199254740991","precision":"double"}}"""));
         Assert.That(PlanSchema.ProblemsOf(json), Is.Empty);
     }
 
@@ -105,6 +108,7 @@ public sealed class ConversionInputCard
 {
     public double Double { get; set; }
     public float? Single { get; set; }
+    public Half? Warmth { get; set; }
     public decimal Decimal { get; set; }
     public int Integer { get; set; }
     public byte Byte { get; set; }

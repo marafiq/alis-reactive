@@ -64,7 +64,7 @@ public sealed class WhenAnAppEventIsDispatched
         html.On(plan, trigger => trigger.CustomEvent(CareEvents.Flagged, (flagged, pipeline) => pipeline.Dispatch(CareEvents.Acknowledged, flagged)));
         var json = JsonOf(html.RenderPlan(plan));
         var expected = Plan(Document, Handler("flagged", """[0,"detail"]""", "overlap", Dispatches("acknowledged",
-            """{"kind":"as","expr":""" + Payload + ""","shape":{"kind":"nullable","inner":{"kind":"object","fields":{"room":{"shape":{"kind":"number","of":"integer","text":"invariant","overflow":"nothing","least":"-2147483648","most":"2147483647"},"nothing":"omit"}}}}}""")));
+            """{"kind":"as","expr":""" + Payload + ""","shape":{"kind":"nullable","inner":{"kind":"object","fields":{"room":{"shape":{"kind":"number","of":"integer","text":"invariant","overflow":"nothing","least":"-2147483648","most":"2147483647","precision":"double"},"nothing":"omit"}}}}}""")));
         Assert.That(json, Is.EqualTo(expected));
         Assert.That(PlanSchema.ProblemsOf(expected), Is.Empty);
     }

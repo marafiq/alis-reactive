@@ -1577,6 +1577,27 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M2.F2 M2.X59001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/WardVisiting.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F2 M2.X59002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/SkinReading.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F2 M2.X59003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/WardBeds.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M2.F2 M2.X9 0": {
     "modules": [],
     "views": [

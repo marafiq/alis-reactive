@@ -271,8 +271,12 @@ Terms used throughout:
     So under de-DE, `1.5` reads 15 on net10 and nothing on net48, as each server binds it. The sign before the
     number and before its exponent is the culture's, and a hyphen-minus too where the plan's `hyphen` holds, so under
     sv-SE, whose negative sign is U+2212, `−7` and `-7` both read -7 (M2.X44002). C# writes a number shape's
-    `overflow` from that host's parsing of the member's .NET type: text past the double's range binds infinity for
-    net10's `float` and `double`, and nothing for integers, `decimal` and net48's numbers.
+    `overflow` from that host's parsing of the member's .NET type: text past the type's range binds infinity for
+    net10's `float`, `double` and `Half`, and nothing for integers, `decimal` and net48's numbers.
+    A `float`'s and net10's `Half`'s text reads the value of that type nearest it, ties to even, as net10 parses it, held
+    as the double of the shortest text .NET writes for that value: C# writes the type's precision as its number shape's
+    `precision`, so a `Half` typed 2049 reads 2048 (M2.X59002). NULs past a number and its trailing white space end its
+    text, as both hosts' number parsing reads them (M2.X59003).
     A `long`'s or `ulong`'s text past ±9007199254740991, the whole numbers a JavaScript number holds exactly
     (`probe:js-number-safe-integer`), is refused in the browser with a message of its own, as D7.7 refuses such a
     literal: C# writes those bounds as its shape's `least` and `most`, and a checked input shows "The value '{text}'

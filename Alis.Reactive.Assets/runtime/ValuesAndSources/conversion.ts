@@ -1,4 +1,4 @@
-import { assertNever, type Culture, type DateMeaning, type EnumShape, type FieldConversion, type FieldNothing, type NumberOf, type NumberOverflow, type NumberShape, type Shape, type StringShape, type TimeZone } from "../Schema/index";
+import { assertNever, type Culture, type DateMeaning, type EnumShape, type FieldConversion, type FieldNothing, type NumberOf, type NumberOverflow, type NumberPrecision, type NumberShape, type Shape, type StringShape, type TimeZone } from "../Schema/index";
 import { flagRows } from "./flags";
 import { isADate, nothing, value, type Read } from "./read";
 
@@ -36,6 +36,13 @@ interface DecimalText {
   readonly exponent: number;
 }
 
+interface BinaryFormat {
+  readonly significandBits: number;
+  readonly leastExponent: number;
+  readonly largest: number;
+  readonly digits: number;
+}
+
 const hyphenMinus = "-";
 
 const plusSign = "+";
@@ -43,6 +50,12 @@ const plusSign = "+";
 const invariantFloat: NumberStyle = { decimal: ".", group: ",", negative: hyphenMinus, positive: plusSign, hyphen: true, decimalPoint: true, thousands: false, exponent: true };
 
 const invariantInteger: NumberStyle = { decimal: ".", group: ",", negative: hyphenMinus, positive: plusSign, hyphen: true, decimalPoint: false, thousands: false, exponent: false };
+
+const single: BinaryFormat = { significandBits: 24, leastExponent: -126, largest: 3.4028234663852886e38, digits: 9 };
+
+const half: BinaryFormat = { significandBits: 11, leastExponent: -14, largest: 65504, digits: 5 };
+
+const nul = 0x00;
 
 const earliestInstant = -62_135_596_800_000;
 
@@ -190,7 +203,7 @@ function numberOf(text: string, style: NumberStyle, shape: NumberShape): Read {
     case "integer":
       return wholeNumberOf(written, shape);
     case "fraction":
-      return fractionOf(Number(written), shape);
+      return fractionOf(written, shape);
     default:
       return assertNever(shape.of);
   }
@@ -223,7 +236,7 @@ function writtenNumber(text: string, style: NumberStyle): string | undefined {
       at = power.end;
     }
   }
-  return pastNumberWhite(text, at) === text.length ? written : undefined;
+  return pastNuls(text, pastNumberWhite(text, at)) === text.length ? written : undefined;
 }
 
 function wholeNumberOf(written: string, shape: NumberShape): Read {
@@ -241,10 +254,90 @@ function sideOfBounds(exact: DecimalText, shape: NumberShape): number {
   return 0;
 }
 
-function fractionOf(read: number, shape: NumberShape): Read {
+function fractionOf(written: string, shape: NumberShape): Read {
+  const read = Number(written);
   if (read < Number(shape.least)) return overflowed(shape.overflow, Number.NEGATIVE_INFINITY);
   if (read > Number(shape.most)) return overflowed(shape.overflow, Number.POSITIVE_INFINITY);
-  return value(read);
+  const format = formatOf(shape.precision);
+  if (format === undefined) return value(read);
+  const nearest = nearestIn(read, written, format);
+  return Number.isFinite(nearest) ? value(shortestHeld(nearest, format)) : overflowed(shape.overflow, nearest);
+}
+
+function formatOf(precision: NumberPrecision): BinaryFormat | undefined {
+  switch (precision) {
+    case "double":
+      return undefined;
+    case "single":
+      return single;
+    case "half":
+      return half;
+    default:
+      return assertNever(precision);
+  }
+}
+
+function nearestIn(read: number, written: string, format: BinaryFormat): number {
+  const magnitude = Math.abs(read);
+  if (magnitude === 0) return read;
+  const quantum = 2 ** (Math.max(exponentOf(magnitude), format.leastExponent) - format.significandBits + 1);
+  const scaled = magnitude / quantum;
+  const below = Math.floor(scaled);
+  const rest = scaled - below;
+  const up = rest > 0.5 || (rest === 0.5 && breaksTheTieUp(written, magnitude, below));
+  const rounded = (up ? below + 1 : below) * quantum;
+  const signed = rounded > format.largest ? Number.POSITIVE_INFINITY : rounded;
+  return read < 0 ? -signed : signed;
+}
+
+function breaksTheTieUp(written: string, midpoint: number, below: number): boolean {
+  const side = magnitudeCompared(decimalText(written), exactly(midpoint));
+  return side === 0 ? below % 2 === 1 : side > 0;
+}
+
+function exponentOf(magnitude: number): number {
+  const estimate = Math.floor(Math.log2(magnitude));
+  if (2 ** estimate > magnitude) return estimate - 1;
+  return 2 ** (estimate + 1) <= magnitude ? estimate + 1 : estimate;
+}
+
+function exactly(magnitude: number): DecimalText {
+  let whole = magnitude;
+  let halvings = 0;
+  while (!Number.isInteger(whole)) {
+    whole *= 2;
+    halvings += 1;
+  }
+  return decimalText(String(BigInt(whole) * 5n ** BigInt(halvings)) + "e-" + String(halvings));
+}
+
+function shortestHeld(nearest: number, format: BinaryFormat): number {
+  if (nearest === 0) return nearest;
+  for (let digits = 1; digits < format.digits; digits += 1) {
+    const held = heldAt(nearest, digits, format);
+    if (held !== undefined) return held;
+  }
+  return Number(nearest.toPrecision(format.digits));
+}
+
+function heldAt(nearest: number, digits: number, format: BinaryFormat): number | undefined {
+  const written = nearest.toExponential(digits - 1);
+  const at = written.indexOf("e");
+  const mantissa = BigInt(written.slice(0, at).replace(".", ""));
+  const power = Number(written.slice(at + 1)) - digits + 1;
+  let held: number | undefined;
+  let heldDistance = Number.POSITIVE_INFINITY;
+  for (const candidate of [mantissa - 1n, mantissa, mantissa + 1n]) {
+    const text = String(candidate) + "e" + String(power);
+    const read = Number(text);
+    if (nearestIn(read, text, format) !== nearest) continue;
+    const distance = Math.abs(read - nearest);
+    if (distance < heldDistance || (distance === heldDistance && candidate % 2n === 0n)) {
+      held = read;
+      heldDistance = distance;
+    }
+  }
+  return held;
 }
 
 function overflowed(overflow: NumberOverflow, infinity: number): Read {
@@ -314,6 +407,12 @@ function startsWithSeparator(text: string, at: number, separator: string): boole
   return separator.length > 0 && text.startsWith(separator, at);
 }
 
+function pastNuls(text: string, from: number): number {
+  let at = from;
+  while (at < text.length && text.charCodeAt(at) === nul) at += 1;
+  return at;
+}
+
 function pastNumberWhite(text: string, from: number): number {
   let at = from;
   while (at < text.length && isNumberWhite(text.charCodeAt(at))) at += 1;
@@ -331,21 +430,37 @@ function isDigit(code: number): boolean {
 function asBoolean(held: unknown): Read {
   if (typeof held === "boolean") return value(held);
   if (typeof held !== "string") return nothing;
-  const word = trimmed(held).toUpperCase();
-  if (word === "TRUE") return value(true);
-  if (word === "FALSE") return value(false);
+  const word = trimmed(held, isWhiteSpaceOrNul);
+  if (sameIgnoringAsciiCase(word, "true")) return value(true);
+  if (sameIgnoringAsciiCase(word, "false")) return value(false);
   return nothing;
 }
 
-export function isBlank(held: unknown): held is string {
-  return typeof held === "string" && trimmed(held).length === 0;
+function sameIgnoringAsciiCase(word: string, lower: string): boolean {
+  if (word.length !== lower.length) return false;
+  for (let at = 0; at < word.length; at += 1) {
+    if (asciiLower(word.charCodeAt(at)) !== lower.charCodeAt(at)) return false;
+  }
+  return true;
 }
 
-function trimmed(text: string): string {
+function asciiLower(code: number): number {
+  return code >= 0x41 && code <= 0x5a ? code + 0x20 : code;
+}
+
+function isWhiteSpaceOrNul(code: number): boolean {
+  return code === nul || isDotNetWhiteSpace(code);
+}
+
+export function isBlank(held: unknown): held is string {
+  return typeof held === "string" && trimmed(held, isDotNetWhiteSpace).length === 0;
+}
+
+function trimmed(text: string, trims: (code: number) => boolean): string {
   let start = 0;
   let end = text.length;
-  while (start < end && isDotNetWhiteSpace(text.charCodeAt(start))) start += 1;
-  while (end > start && isDotNetWhiteSpace(text.charCodeAt(end - 1))) end -= 1;
+  while (start < end && trims(text.charCodeAt(start))) start += 1;
+  while (end > start && trims(text.charCodeAt(end - 1))) end -= 1;
   return text.slice(start, end);
 }
 

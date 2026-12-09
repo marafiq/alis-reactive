@@ -86,6 +86,9 @@ public static class Promises
         public const string M2_X44005_0 = "M2.F2 M2.X44005 0";
         public const string M2_X44006_0 = "M2.F2 M2.X44006 0";
         public const string M2_X51004_0 = "M2.F2 M2.X51004 0";
+        public const string M2_X59001_0 = "M2.F2 M2.X59001 0";
+        public const string M2_X59002_0 = "M2.F2 M2.X59002 0";
+        public const string M2_X59003_0 = "M2.F2 M2.X59003 0";
     }
 
     public static class M3_F1

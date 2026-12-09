@@ -64,20 +64,21 @@ leaves this file with the unit that closes it, or with the owner's decision that
     with a select door for such a member, its option values written as the plan writes the member, and a browser
     test that opens it at the row's value.
 13. **A number a component hands as a JavaScript number is held to neither its type's bounds nor wholeness.** A
-    number shape's `least` and `most` and an integer's wholeness are read from a text (D3.11); a value the component
-    already holds as a number passes as it is (`asNumber` in `Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts`).
+    number shape's `least` and `most`, an integer's wholeness and a `float`'s or `Half`'s `precision` are read from a
+    text (D3.11); a value the component already holds as a number passes as it is (`asNumber` in `Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts`).
     A numeric box bound to an `int` that hands 3000000000 or 2.5 sends it, and the endpoint's binder refuses it after
     the request goes, where a typed text past the bounds is refused in the browser. Found in IntegerRangeAndDigits,
     read at the source and not run. It closes with the number held to the shape's bounds and, for an integer, to
     wholeness, as a text is, then a browser test with a component that hands a number past an `int`.
-14. **A `decimal`'s, a `float`'s and a `Half`'s own bounds are not carried.** A fraction's shape carries the double's
-    `least` and `most`, so a `decimal` typed 1e29, past ±79228162514264337593543950335, reads a value the endpoint's
-    binder refuses, and a net10 `float` typed 1e39 reads 1e39 where the host binds infinity; a net10 `Half`, a fraction
-    since M7.X51001, typed 70000, past its largest value 65504, reads 70000. Found in IntegerRangeAndDigits,
-    read at the source and not run. The rounding at a bound differs from an integer's exact digits: a `float`'s text
-    just past its largest value rounds back to it, so its bound is the rounding edge, not the largest value. It closes
-    with each host's parse of a `decimal`, a `float` and a `Half` at their bounds probed, the bounds those probes read written
-    into the shape, and a browser test for each.
+14. **A `decimal`'s own bounds are not carried, and net48's `float` midpoints are not read as net48 reads them.** A
+    fraction's shape carries the double's `least` and `most`, so a `decimal` typed 1e29, past
+    ±79228162514264337593543950335, reads a value the endpoint's binder refuses. A `float`'s and a net10 `Half`'s text
+    reads the value of that type nearest its digits, one past the type's largest as `overflow` states (M2.X59002), as net10
+    parses it; net48 parses a `float`'s text to a double and rounds that double (`Number.ParseSingle`, read at the source
+    and not run), so there a text whose double falls on the midpoint of two floats while its digits do not reads the float
+    to even, where the browser reads the float its digits are nearer. Found in IntegerRangeAndDigits and PageReachableReads,
+    read at the source and not run. It closes with each host's parse of a `decimal` at its bounds probed, the bounds those
+    probes read written into the shape, net48's `float` midpoints read as a probe reads them, and a browser test for each.
 
 15. **A payload member of Int128, UInt128 or Half that markup raises on net10.** A handler reads a payload member
     by the shape `PayloadShapes` names for its type, its lists first and then the start the live form writes

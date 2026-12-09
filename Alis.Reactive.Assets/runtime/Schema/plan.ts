@@ -141,6 +141,7 @@ export interface NumberShape {
   readonly overflow: NumberOverflow;
   readonly least: string;
   readonly most: string;
+  readonly precision: NumberPrecision;
 }
 
 export type NumberOf = "integer" | "fraction";
@@ -148,6 +149,8 @@ export type NumberOf = "integer" | "fraction";
 export type NumberCulture = "view" | "invariant";
 
 export type NumberOverflow = "nothing" | "infinity";
+
+export type NumberPrecision = "double" | "single" | "half";
 
 export interface BooleanShape {
   readonly kind: "boolean";

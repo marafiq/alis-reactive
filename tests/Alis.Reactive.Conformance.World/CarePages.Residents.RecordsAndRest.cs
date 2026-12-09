@@ -27,6 +27,13 @@ public static partial class CarePages
     public const string WardBedsAskedAsMinusSeven = WardBeds + "?beds=-7";
     public const string WardBedsAskedAsMinusSevenUnderSwedish = WardBeds + "?beds=-7&culture=sv-SE";
     public const string WardBedsAskedAsMinusSevenUnderAmericanEnglish = WardBeds + "?beds=-7&culture=en-US";
+    public const string WardBedsAskedAsThreeEndedByANul = WardBeds + "?beds=3%00";
+    public const string WardBedsAskedAsThreeEndedByASpaceAndTwoNuls = WardBeds + "?beds=3%20%00%00";
+    public const string WardBedsAskedAsThreeThenANulAndALetter = WardBeds + "?beds=3%00x";
+    public const string WardVisiting = Residents + "ward-visiting";
+    public const string WardVisitingAskedAsFalseWithALongS = WardVisiting + "?open=fal%C5%BFe";
+    public const string WardVisitingAskedAsFalseEndedByANul = WardVisiting + "?open=false%00";
+    public const string WardVisitingAskedAsFalseInCapitals = WardVisiting + "?open=FALSE";
     public const string WardsOnFile = Residents + "wards";
     public const string WardOnFile = WardsOnFile + "/{Ward}";
     public const string TheEastWardAskedAsWest = WardsOnFile + "/East?ward=West";
