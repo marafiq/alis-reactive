@@ -224,7 +224,8 @@ leaves this file with the unit that closes it, or with the owner's decision that
     request. Found by the review at 514e36923, read at the source and not run in a browser; the `char` and `DateOnly`
     inputs by the final review at 13d541953. What 1.0 does: these inputs are left to the endpoint's message after the
     request, and a page URL read of a `char`, `Guid`, `DateOnly` or `TimeSpan`, or the nullable form of one, is
-    refused where the view renders, as an enum's is (M2.X51004). A page URL read of a `TimeOnly` is not refused:
+    refused at build by ALIS045 (M2.X60001) and where the view renders when the build does not see its type, as an
+    enum's is (M2.X51004). A page URL read of a `TimeOnly` is not refused:
     X8.27.2 and X8.27.3 compare one read from the URL in a browser, so a text that does not convert reads as itself,
     where N10.7's read takes the member's start; its refusal or its cure is the owner's call. The cure is a new
     production, the owner's call: a text shape that names its type's parser (`char`, one UTF-16 code unit after .NET's

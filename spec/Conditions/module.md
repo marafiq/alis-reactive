@@ -37,6 +37,10 @@ Each name is gate 2's; each door is the capability it carries.
   `ConditionSourceBuilder<TModel, TProp, TNext>` carry, in N8.2's form: extension methods on a typed source that return
   a `TypedSource<bool>`, which `When` and `ElseIf` take and a list's predicate returns, each operand a literal or, where
   N7.3 gives one, a source (M3.D1). They replace both lines' tests, as N8.2 replaces their comparisons.
+- `M3.N2` new: ALIS048, the ordering analyzer: `Gt`, `Gte`, `Lt` or `Lte` over a type other than a number, a
+  `char`, a `DateTime`, a `DateTimeOffset`, a `TimeSpan`, a `DateOnly` or a `TimeOnly` is refused at build at the
+  method's name (M3.X60003, D18.6); an ordering through the app's own generic helper and every ordering of an MVC 5
+  view are refused where the view renders.
 
 The redesign's other doors go to these and the core's: its staged group types (`Guard`, `AllGuard`, `AnyGuard`,
 `GroupGuard`, `GroupAll` and `GroupAny`) and `ConditionExtensions.When` to N8.2's nesting of `TypedSource<bool>`;

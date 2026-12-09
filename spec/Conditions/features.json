@@ -438,6 +438,11 @@
           "id": "M3.X50005",
           "rung": "behavior",
           "defect": "A date key reads a Date by this window's instanceof Date (Alis.Reactive.Assets/runtime/Conditions/keys.ts:97 and :101, Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:88, :129, :350 and :356 at 3a6c8f52e), so a genuine Date of a same-origin frame is outside the forms, and picker.Day.Eq(Model.Day) stops the pipeline. The rewrite reads a Date by the time value the platform keeps in it, from any window of the page."
+        },
+        {
+          "id": "M3.X60003",
+          "rung": "analyzer",
+          "defect": "An ordering of a bool, a Guid or a comparable struct of the app's compiles, since Gt, Gte, Lt and Lte take any struct that is IComparable<T> (Alis.Reactive/Conditions/Comparisons.cs:53 at 36939175c), and only the render refuses it (Alis.Reactive/Conditions/Comparisons.cs:303 at 36939175c), though the ordered type, which the compiler holds, decides it. ALIS048 refuses it at build, at the method's name, naming the type: \"A condition orders {type}, which the browser cannot order as .NET does; order numbers, a char, or a date or a time, or order on the server\", new:M3.N2. An ordering through the app's own generic helper and every ordering in an MVC 5 view are still refused where the view renders (D18.6)."
         }
       ],
       "promises": [

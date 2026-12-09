@@ -1,4 +1,8 @@
+using System;
+using System.Linq.Expressions;
 using Alis.Reactive.Conformance.World;
+using Alis.Reactive.RequestsAndResponses;
+using Alis.Reactive.ValuesAndSources;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Alis.Reactive.Conformance.App.Refusals;
@@ -45,4 +49,9 @@ public sealed class VisitAddress
     public TimeSpan Stays { get; set; } = TimeSpan.FromMinutes(45);
 
     public string Ward { get; set; } = "North";
+}
+
+public static class VisitAddressReads
+{
+    public static TypedSource<TValue> Of<TValue>(PageUrl<VisitAddress> address, Expression<Func<VisitAddress, TValue>> member) => address.Read(member);
 }

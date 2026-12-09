@@ -53,7 +53,7 @@ public abstract class SignalRHub : JsObject
     public Event Closed => Event();
 
     /// <summary>Declares a push the hub sends, with the class of its message.</summary>
-    /// <remarks>A page's handler reads the one object a push holds, so the message is a class or a dictionary the hub's JSON writes as an object.</remarks>
+    /// <remarks>A page's handler reads the one object a push holds, so the message is a class or a dictionary the hub's JSON writes as an object. ALIS046 refuses at build a message its type alone writes as a scalar or a list; one its own JSON converter writes so is refused where it is declared.</remarks>
     /// <typeparam name="TMessage">The class of the message, as the hub's JSON writes it.</typeparam>
     /// <param name="name">The push's name on the wire, when it is not the declaring member's name in camel case.</param>
     /// <param name="declaredBy">The name of the C# member that declares it, which the compiler supplies.</param>

@@ -18,7 +18,7 @@ public sealed class WhenAHubPushDeclaresAScalarMessage(string host) : Conformanc
         await refused.Page.GotoAsync(RefusalPages.NightNotes);
         await Expect(refused.Page.GetByRole(AriaRole.Heading, new PageGetByRoleOptions
         {
-            Name = "InvalidOperationException: The push 'note' declares its message as string, which the hub's JSON writes as a scalar, and a page's handler reads the one object a push holds; declare the message as a class whose members the hub writes, as Push<StatusChange>() does.",
+            Name = "InvalidOperationException: The push 'note' declares its message as NightNote, which the hub's JSON writes as a scalar, and a page's handler reads the one object a push holds; declare the message as a class whose members the hub writes, as Push<StatusChange>() does.",
             Exact = true,
         })).ToBeVisibleAsync();
     }

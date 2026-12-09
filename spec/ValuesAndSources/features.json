@@ -654,7 +654,7 @@
         {
           "id": "M2.X51004",
           "rung": "refusal",
-          "defect": "A page URL read of a char, a Guid, a DateOnly or a TimeSpan, or the nullable form of one, takes the text shape its JSON writes, so a text the type does not parse is shown where the action binds the member's start: ?Initial=AB reads AB where MVC keeps 'Z' (Alis.Reactive/RequestsAndResponses/PageUrlReads.cs:26 at 13d541953). The browser parses none of them as .NET does (gap 16), so the read is refused where the view renders, as an enum's is: \"'{member}' reads {name}, a {type} the page's URL holds as text, which the browser does not parse as .NET parses a {type}: read a member that holds text, or read it on the server.\" (N10.7)."
+          "defect": "A page URL read of a char, a Guid, a DateOnly or a TimeSpan, or the nullable form of one, takes the text shape its JSON writes, so a text the type does not parse is shown where the action binds the member's start: ?Initial=AB reads AB where MVC keeps 'Z' (Alis.Reactive/RequestsAndResponses/PageUrlReads.cs:26 at 13d541953). The browser parses none of them as .NET does (gap 16), so the read is refused where the view renders, as an enum's is: \"'{member}' reads {name}, a {type} the page's URL holds as text, which the browser does not parse as .NET parses a {type}: read a member that holds text, or read it on the server.\" (N10.7). ALIS045 refuses at build each such read whose member's type the build sees, an enum's among them (M2.X60001), and the render keeps the refusal for a read the build does not see."
         },
         {
           "id": "M2.X59001",
@@ -670,6 +670,11 @@
           "id": "M2.X59003",
           "rung": "behavior",
           "defect": "A number's text that ends in NUL (U+0000) reads nothing (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:218-226 at 36939175c), so ?beds=3%00 shows the member's start, 2, where .NET's number parsing on both hosts reads the NULs past the number and its trailing white space as the text's end, and the action bound 3. The rewrite reads those NULs as the end of the text, and a NUL anywhere else still refuses it (D3.11)."
+        },
+        {
+          "id": "M2.X60001",
+          "rung": "analyzer",
+          "defect": "A page URL read of a char, a Guid, a DateOnly, a TimeSpan or an enum, or the nullable form of one, compiles, since PageUrl<TPage>.Read takes a member of any type (Alis.Reactive/RequestsAndResponses/PageUrl.cs:38 at 36939175c), and only the render refuses it (M2.X51004), though the member's declared type, which the compiler holds, decides it. ALIS045 refuses it at build, at the member lambda, with the render's message, new:M2.N2. A read whose type the build does not see, through the app's own generic helper or a member lambda a variable holds, and every read in an MVC 5 view, which the build does not read, are still refused where the view renders (D18.6)."
         }
       ],
       "promises": [
@@ -739,7 +744,7 @@
         },
         {
           "for": "M2.X51004",
-          "page": "The visit address page on the refusals screen, one view at five addresses, whose on-load sets the read text from the page's URL's member its address names: a char Initial, a Guid? Visit, a DateOnly Day, a TimeSpan Stays or a string Ward.",
+          "page": "The visit address page on the refusals screen, one view at five addresses, whose on-load sets the read text from the page's URL's member its address names, read through the app's own generic helper VisitAddressReads.Of, whose member's type the build does not see: a char Initial, a Guid? Visit, a DateOnly Day, a TimeSpan Stays or a string Ward.",
           "gesture": "Open the page at each address that reads a char, a Guid?, a DateOnly or a TimeSpan, then at the one that reads the Ward under ?ward=East.",
           "outcome": "Each of the four is refused where the view renders with M2.X51004's message, naming the member and its type.",
           "opposite": "The address that reads the string Ward renders, and the read text reads East.",

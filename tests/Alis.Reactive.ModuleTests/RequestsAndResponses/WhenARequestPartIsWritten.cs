@@ -1,4 +1,5 @@
 using System;
+using System.Linq.Expressions;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Alis.Reactive.RequestsAndResponses;
@@ -10,6 +11,8 @@ namespace Alis.Reactive.ModuleTests.RequestsAndResponses;
 [TestFixture]
 public sealed class WhenARequestPartIsWritten
 {
+    private static readonly Expression<Func<SearchRequest, DateTime>> OnTheDay = r => r.On;
+
     [Test]
     public void query_names_are_csharp_paths_even_when_json_renames_or_ignores_them()
     {
@@ -118,8 +121,8 @@ public sealed class WhenARequestPartIsWritten
             Throws.InvalidOperationException.With.Message.EqualTo("Request member 'Name' overlaps a member already supplied; send each member once, and send either an object or its members."));
 
     [Test]
-    public void a_date_cannot_fill_a_path()
-        => Assert.That(() => RequestPage.Rendered(pipeline => pipeline.Get<SearchRequest>("/staff/{On}", request => request.Path(r => r.On, new DateTime(2026, 11, 15)))),
+    public void a_date_a_held_lambda_names_cannot_fill_a_path()
+        => Assert.That(() => RequestPage.Rendered(pipeline => pipeline.Get<SearchRequest>("/staff/{On}", request => request.Path(OnTheDay, new DateTime(2026, 11, 15)))),
             Throws.InvalidOperationException.With.Message.EqualTo("'r => r.On' is a date, and a date cannot fill the placeholder On: IIS refuses a time in a path segment. Name the member so it goes in the query."));
 
     [TestCase("/staff#card", "The URL '/staff#card' is not a page path or an absolute http or https URI with paired path placeholders and no fragment; write a URL of that form.")]

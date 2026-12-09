@@ -310,7 +310,12 @@
         {
           "id": "M10.X58008",
           "rung": "refusal",
-          "defect": "A hub push declared with a message the hub's JSON writes as a scalar or a list, HubPush<string> Note => Push<string>(), is declared, sent by its own SendAsync and handled by a view, and every push it sends is logged as one the framework did not produce and runs no handler. The rewrite refuses it where it is declared (D21.3): \"The push 'note' declares its message as string, which the hub's JSON writes as a scalar, and a page's handler reads the one object a push holds; declare the message as a class whose members the hub writes, as Push<StatusChange>() does.\""
+          "defect": "A hub push declared with a message the hub's JSON writes as a scalar or a list, HubPush<string> Note => Push<string>(), is declared, sent by its own SendAsync and handled by a view, and every push it sends is logged as one the framework did not produce and runs no handler. The rewrite refuses it where it is declared (D21.3): \"The push 'note' declares its message as string, which the hub's JSON writes as a scalar, and a page's handler reads the one object a push holds; declare the message as a class whose members the hub writes, as Push<StatusChange>() does.\" ALIS046 refuses at build each message its type alone writes so (M10.X60002), and the declaration keeps the refusal for a message its own JSON converter writes as a scalar or a list, and for one the build does not see."
+        },
+        {
+          "id": "M10.X60002",
+          "rung": "analyzer",
+          "defect": "A hub push declared with a message System.Text.Json writes by its type alone as a scalar or a list, HubPush<string> Note => Push<string>(), compiles, since Push<TMessage> takes any type (Alis.Reactive/Realtime/SignalRHub.Net10.cs:63 at 36939175c), and only the declaration's first read refuses it (M10.X58008), though TMessage, which the compiler holds, decides it. ALIS046 refuses it at build, at the type argument, with the declaration's message, new:M10.N1: text, a number, a bool, a char, an enum, a date, a time, a Guid, a Uri, a Version, a JSON element, document or node, object, a delegate, the nullable form of one, bytes, an array or another collection; a dictionary and a class or struct the hub writes by its members compile. A message whose own JSON converter decides how the hub writes it, and a push whose message is a type parameter, are still refused at the declaration's first read (D18.6)."
         }
       ],
       "promises": [
@@ -488,9 +493,9 @@
         },
         {
           "for": "M10.X58008",
-          "page": "A night notes page whose hub NightNoteLine declares HubPush<string> Note => Push<string>(), and whose plan handles trigger.SignalR(NightNoteLine.Live, line => line.Note, ..) by writing the note into Note.",
+          "page": "A night notes page whose hub NightNoteLine declares HubPush<NightNote> Note => Push<NightNote>(), NightNote a record whose own JSON converter writes it as its text, and whose plan handles trigger.SignalR(NightNoteLine.Live, line => line.Note, ..) by writing the note's text into Note.",
           "gesture": "Open the page.",
-          "outcome": "The page is refused where the view renders with \"The push 'note' declares its message as string, which the hub's JSON writes as a scalar, and a page's handler reads the one object a push holds; declare the message as a class whose members the hub writes, as Push<StatusChange>() does.\"",
+          "outcome": "The page is refused where the view renders with \"The push 'note' declares its message as NightNote, which the hub's JSON writes as a scalar, and a page's handler reads the one object a push holds; declare the message as a class whose members the hub writes, as Push<StatusChange>() does.\"",
           "opposite": "A push declared with a class, as the round's lines declare Welcome, runs its handler (M10.X45001).",
           "defect": "The scalar push is not refused, so the page renders, and each note the hub sends is logged as a push the framework did not produce and runs nothing."
         }

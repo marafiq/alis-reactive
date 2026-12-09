@@ -308,6 +308,11 @@
           "id": "M7.X10",
           "rung": "refusal",
           "defect": "An enum input whose rows hold two values in one text, the name one value's JSON converter writes and the C# name or the number of another, reads the first row's value for either, so the person's choice is sent as another value. The rewrite refuses it where its field renders (D9.13): \"Input 'Floor' holds First and Ground in one text, '1'\"."
+        },
+        {
+          "id": "M7.X60004",
+          "rung": "analyzer",
+          "defect": "Html.PartialFor(m => m.Member) over a member whose type is generic, a nullable among them, compiles (Alis.Reactive/RenderingAndDelivery/MemberPartials.Net10.cs:26 at 36939175c), and only the render refuses it, since a generic type names no partial view (Alis.Reactive/TypeKnowledge/ClassNames.cs:100 at 36939175c), though the member's type, which the compiler holds, decides it. ALIS049 refuses it at build, at the member lambda, naming the type as C# writes it: \"'{member}' renders a member of {type}, a generic type that names no partial view: pass the view name to Html.PartialFor\", new:M7.N5. A member through the app's own generic helper and every partial of an MVC 5 view are still refused where the view renders (D18.6)."
         }
       ],
       "promises": [

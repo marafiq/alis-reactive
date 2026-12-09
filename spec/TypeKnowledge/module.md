@@ -32,9 +32,14 @@ claims three doors by door: `NativeButtonBuilder<TModel>.Type`, `NativeTextBoxBu
 ## Doors
 
 Kept from the core (Q18): the typed doors of D18.5 for a button's type, a text box's type and an action link's
-attributes (N18.4), whose forms are gate 2's. This module adds no door: every door it needs is a core door. It owns no
+attributes (N18.4), whose forms are gate 2's. This module adds no door but its analyzer, M16.N1: every other door it needs is a core door. It owns no
 main-only door, so it gives no verdict. Every meaning is a core line (D18.1 to D18.3, D2.4, D2.9, D16.6), so it adds
 none.
+
+- `M16.N1` new: ALIS050, the date key analyzer: a member lambda a request's parts, `Pipeline<TModel>.Input` or
+  `Html.InputField` takes, which reaches an entry of a dictionary keyed by `DateTime` or `DateTimeOffset`, is refused
+  at build at that lambda with the render's reason (M16.X60005, D18.6); an enum key named apart by the app's JSON
+  options, a lambda the build does not see and every member of an MVC 5 view are refused where the view renders.
 
 The defects X18.1 to X18.9 are in `spec/TypeKnowledge/features.json`, on the feature they give.
 

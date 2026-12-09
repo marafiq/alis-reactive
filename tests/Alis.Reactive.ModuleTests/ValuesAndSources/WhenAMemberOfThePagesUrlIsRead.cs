@@ -1,10 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Text.Json;
 using Alis.Reactive.Conditions;
 using Alis.Reactive.Declarations;
 using Alis.Reactive.RenderingAndDelivery;
+using Alis.Reactive.RequestsAndResponses;
 using Alis.Reactive.TriggersAndPipelines;
+using Alis.Reactive.ValuesAndSources;
 using Alis.Reactive.Vendors;
 using NUnit.Framework;
 
@@ -96,8 +99,8 @@ public sealed class WhenAMemberOfThePagesUrlIsRead
                 "'page => page.Rooms' reads Rooms, which the app's JSON options write as a list: a member of the page's URL holds one value, so read a member that holds one."));
 
     [Test]
-    public void a_member_that_holds_an_enum_is_refused()
-        => Assert.That(() => Rendered("", pipeline => pipeline.PageUrl<WardOnFilePage>().Read(page => page.Shift)),
+    public void a_member_that_holds_an_enum_read_where_the_build_does_not_see_its_type_is_refused()
+        => Assert.That(() => Rendered("", pipeline => ReadThrough(pipeline.PageUrl<WardOnFilePage>(), page => page.Shift)),
             Throws.InvalidOperationException.With.Message.EqualTo(
                 "'page => page.Shift' reads Shift, an enum the page's URL holds by its name or its number, which the browser does not read as the enum's value: read a member that holds text, or read it on the server."));
 
@@ -115,6 +118,8 @@ public sealed class WhenAMemberOfThePagesUrlIsRead
     private static string Queried(string key, string shape, string start)
         => "{\"kind\":\"op\",\"op\":\"coalesce\",\"args\":[{\"kind\":\"as\",\"expr\":{\"kind\":\"call\",\"path\":[\"query\"],\"members\":\"required\",\"target\":" + Document + "," +
             "\"args\":[{\"kind\":\"lit\",\"value\":\"" + key + "\"}]},\"shape\":" + shape + "},{\"kind\":\"lit\",\"value\":" + start + "}]}";
+
+    private static TypedSource<TValue> ReadThrough<TValue>(PageUrl<WardOnFilePage> url, Expression<Func<WardOnFilePage, TValue>> member) => url.Read(member);
 
     private static WardBoard Board(Pipeline<WardOnFilePage> pipeline) => pipeline.Component<WardBoard>("board");
 

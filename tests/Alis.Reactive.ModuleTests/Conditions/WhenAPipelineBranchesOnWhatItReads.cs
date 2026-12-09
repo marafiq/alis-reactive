@@ -2,6 +2,7 @@ using System;
 using Alis.Reactive.Conditions;
 using Alis.Reactive.RenderingAndDelivery;
 using Alis.Reactive.TriggersAndPipelines;
+using Alis.Reactive.ValuesAndSources;
 using NUnit.Framework;
 
 namespace Alis.Reactive.ModuleTests.Conditions;
@@ -143,7 +144,7 @@ public sealed class WhenAPipelineBranchesOnWhatItReads
     }
 
     [Test]
-    public void an_ordering_of_true_and_false_is_refused_since_the_browser_does_not_order_them_as_dotnet_does()
+    public void an_ordering_of_true_and_false_the_build_does_not_see_is_refused_since_the_browser_does_not_order_them_as_dotnet_does()
     {
         var html = Views.Of(new Round("North"));
         var plan = html.ReactivePlan<Round>();
@@ -151,7 +152,7 @@ public sealed class WhenAPipelineBranchesOnWhatItReads
         Action theView = () =>
         {
             html.On(plan, trigger => trigger.DomReady(pipeline =>
-                pipeline.When(pipeline.Element("pain").Text.Eq("4").Gt(false)).Then(pipeline => pipeline.Element("plan").Text.Set("Call the doctor"))));
+                pipeline.When(Above(pipeline.Element("pain").Text.Eq("4"), false)).Then(pipeline => pipeline.Element("plan").Text.Set("Call the doctor"))));
             html.RenderPlan(plan);
         };
 
@@ -160,6 +161,10 @@ public sealed class WhenAPipelineBranchesOnWhatItReads
             Throws.InvalidOperationException.With.Message.EqualTo(
                 "A condition orders values the browser cannot order as .NET does; order numbers, a char, or a date or a time, or order on the server."));
     }
+
+    private static TypedSource<bool> Above<TValue>(TypedSource<TValue> left, TValue right)
+        where TValue : struct, IComparable<TValue>
+        => left.Gt(right);
 }
 
 public sealed record Round(string Ward);

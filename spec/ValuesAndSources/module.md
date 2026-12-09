@@ -17,8 +17,8 @@ the page's own URL read as a source. Module 2.
   q.A.B)` reads a placeholder member from the path and any other from the query by its C# path, as the action that
   rendered the page bound it, the member's start when the key is absent or its text does not convert, keys compared
   ignoring case (N10.7). A member of an enum, a `char`, a `Guid`, a `DateOnly` or a `TimeSpan`, or the nullable form
-  of one, is refused where the view renders: the browser does not read its text as the action binds it (M2.X51004,
-  gap 16).
+  of one, is refused at build by ALIS045 (M2.N2, M2.X60001), and where the view renders when the build does not see
+  the member's type: the browser does not read its text as the action binds it (M2.X51004, gap 16).
 
 ## Doors
 
@@ -35,6 +35,10 @@ where C# offers no widening overload (N7.5, D7.3).
   keeps a class of its own. It replaces main's `TypedComponentSource`, `TypedPluginSource`,
   `TypedPluginPropertySource` and `PayloadTypedSource`, and main's constructor, which the surface lists although no
   subclass outside the assembly compiles.
+- `M2.N2` new: ALIS045, the page URL type analyzer: a `PageUrl<TPage>.Read` whose member lambda reads a `char`, a
+  `Guid`, a `DateOnly`, a `TimeSpan` or an enum, or the nullable form of one, is refused at build at that lambda with
+  the render's message (M2.X60001, D18.6); a read whose member's type the build does not see, through the app's own
+  generic helper or a lambda a variable holds, and every read in an MVC 5 view are refused where the view renders.
 
 The page's URL needs no door of its own: N10.7's `PageUrl<TPage>()` carries it, typed by the page's own class.
 

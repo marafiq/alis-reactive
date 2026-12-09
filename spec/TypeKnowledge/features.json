@@ -283,6 +283,11 @@
         {
           "id": "X18.9",
           "rung": "analyzer"
+        },
+        {
+          "id": "M16.X60005",
+          "rung": "analyzer",
+          "defect": "A request member, a pipeline's input or an input field reached through an entry of a dictionary keyed by DateTime or DateTimeOffset compiles, and only the render refuses it (Alis.Reactive/TypeKnowledge/DictionaryKeys.cs:12-13 at 36939175c), though the key's type, which the compiler holds, decides it. ALIS050 refuses it at build, at the member lambda, with the render's reason: \"'{member}' reaches an entry of a dictionary keyed by {key}, which cannot be sent: System.Text.Json and MVC's binding name write its keys apart, as {json} and {mvc}, so a JSON body and form data name one entry two ways; key it by text or a number\", new:M16.N1. An enum key the app's JSON naming policy writes apart is decided by the app's options and stays where the view renders, as does a member lambda the build does not see and every member of an MVC 5 view (D18.6)."
         }
       ],
       "promises": [

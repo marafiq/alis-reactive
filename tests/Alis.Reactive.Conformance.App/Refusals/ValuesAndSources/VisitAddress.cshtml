@@ -16,23 +16,23 @@
         var read = pipeline.Element("read").Text;
         if (Model.Member == VisitAddressMember.Initial)
         {
-            read.Set(address.Read(page => page.Initial));
+            read.Set(VisitAddressReads.Of(address, page => page.Initial));
         }
         else if (Model.Member == VisitAddressMember.Visit)
         {
-            read.Set(address.Read(page => page.Visit));
+            read.Set(VisitAddressReads.Of(address, page => page.Visit));
         }
         else if (Model.Member == VisitAddressMember.Day)
         {
-            read.Set(address.Read(page => page.Day));
+            read.Set(VisitAddressReads.Of(address, page => page.Day));
         }
         else if (Model.Member == VisitAddressMember.Stays)
         {
-            read.Set(address.Read(page => page.Stays));
+            read.Set(VisitAddressReads.Of(address, page => page.Stays));
         }
         else
         {
-            read.Set(address.Read(page => page.Ward));
+            read.Set(VisitAddressReads.Of(address, page => page.Ward));
         }
     }));
 }

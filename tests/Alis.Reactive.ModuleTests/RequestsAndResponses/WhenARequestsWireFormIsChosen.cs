@@ -1,4 +1,5 @@
 using System;
+using System.Linq.Expressions;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Alis.Reactive.Declarations;
@@ -13,6 +14,8 @@ namespace Alis.Reactive.ModuleTests.RequestsAndResponses;
 [TestFixture]
 public sealed class WhenARequestsWireFormIsChosen
 {
+    private static readonly Expression<Func<SearchRequest, DateTime>> OnTheDay = r => r.On;
+
     [Test]
     public void flags_carry_their_numbers_largest_first()
     {
@@ -99,7 +102,7 @@ public sealed class WhenARequestsWireFormIsChosen
 
     [Test]
     public void a_dates_own_converter_does_not_make_it_a_path_value()
-        => Assert.That(() => RequestPage.Rendered(pipeline => pipeline.Get<SearchRequest>("/staff/{On}", request => request.Path(r => r.On, pipeline.Component<WirePanel>("wire").Previous.Read(item => item.On)))),
+        => Assert.That(() => RequestPage.Rendered(pipeline => pipeline.Get<SearchRequest>("/staff/{On}", request => request.Path(OnTheDay, pipeline.Component<WirePanel>("wire").Previous.Read(item => item.On)))),
             Throws.InvalidOperationException.With.Message.EqualTo("'r => r.On' is a date, and a date cannot fill the placeholder On: IIS refuses a time in a path segment. Name the member so it goes in the query."));
 
     [Test]

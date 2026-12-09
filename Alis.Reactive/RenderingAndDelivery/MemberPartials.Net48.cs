@@ -14,7 +14,7 @@ namespace Alis.Reactive.RenderingAndDelivery;
 public static class MemberPartials
 {
     /// <summary>Renders the partial view named after the member's type, with its value as the model and its full binding name as the prefix.</summary>
-    /// <remarks>A generic type names no view: pass the view name to the overload that takes one.</remarks>
+    /// <remarks>A generic type names no view: pass the view name to the overload that takes one. ALIS049 refuses a generic member's type at build, and the view refuses it where it renders when the build does not see it.</remarks>
     /// <param name="html">The view's HTML helper.</param>
     /// <param name="member">The member the partial renders, as a member path.</param>
     /// <returns>The partial's markup.</returns>

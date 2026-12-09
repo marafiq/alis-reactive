@@ -2215,7 +2215,7 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
 - `X9.5` analyzer: a placeholder no member fills: "The URL '{url}' has the placeholder {name}, and the request has no
   member named {name}; add the member, or take the placeholder out of the URL." At build by ALIS030, and where the view renders on code it does not follow (D18.6): new:N18.7.
 - `X9.6` analyzer: a date in a placeholder: "{member} is a date, and a date cannot fill the placeholder {name}: IIS
-  refuses a time in a path segment. Name the member so it goes in the query." At build by ALIS030, and where the view renders on code it does not follow (D18.6): new:N18.7.
+  refuses a time in a path segment. Name the member so it goes in the query." At build by ALIS047, and where the view renders on code it does not follow (D18.6): new:N18.19.
 - `X9.7` analyzer: `Content-Type` as a header: "Content-Type is set by the body door; write Json, UrlEncoded, Multipart,
   Text or File." At build by ALIS030, and where the view renders on code it does not follow (D18.6): new:N18.7.
 - `X9.8` behavior: a non-nullable member that reads nothing is left out of the JSON body, and the endpoint binds
@@ -4637,10 +4637,10 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
   empty, and the browser's rules count a list's items, not a dictionary's entries; mark the rule .ServerOnly()." At build by ALIS006, and where the view renders on code it does not follow (D18.6): new:N18.11.
 - `X16.30` analyzer (D16.14): an ordering of text, against a fixed value, another member or a range: "The rule of
   '{member}' orders text, which .NET orders by the culture's comparer and the browser cannot order as .NET does; mark
-  the rule .ServerOnly()." At build by ALIS006, and where the view renders on code it does not follow (D18.6): new:N18.11.
+  the rule .ServerOnly()." At build by ALIS051, and where the view renders on code it does not follow (D18.6): new:N18.20.
 - `X16.31` analyzer: a value compared by its type's own comparer, an ordering of `bool` or an ordering or an equality
   of a struct that declares no operators: "The rule of '{member}' compares a value by its type's own comparer, which
-  the browser does not have; mark the rule .ServerOnly()." At build by ALIS006, and where the view renders on code it does not follow (D18.6): new:N18.11.
+  the browser does not have; mark the rule .ServerOnly()." At build by ALIS051, and where the view renders on code it does not follow (D18.6): new:N18.20.
 - `X16.32` analyzer (M8.D1): a message the browser cannot copy. One that names what only the endpoint knows when the
   check runs, `{ComparisonValue}` of another member, `{CollectionIndex}` or `{PropertyPath}` under a list: "The message
   '{message}' names {name}, which only the endpoint knows when the check runs, so the browser's copy cannot say it;
@@ -5561,13 +5561,19 @@ plans (Q19).
   calls), but where the build's message names the view's own text, which the render never holds: there the render's
   message names what it holds, as M4.X1 states for a list's operation over a text. A line of this design that says a
   rule the build sees is refused where the view renders means both.
-  - Moved to an analyzer, by family: ALIS030, the request (X9.5, X9.6, X9.7, X9.12, X10.18, X10.25, X14.6, X20.6;
+  - Moved to an analyzer, by family: ALIS030, the request (X9.5, X9.7, X9.12, X10.18, X10.25, X14.6, X20.6;
     N18.7); ALIS031, `ShowValidationErrors` outside a route (X16.21; N18.8); ALIS032, blocks (X5.13, X5.14, X6.8, X8.5, X8.9,
     X8.16, X8.17, X8.18, X8.25, X11.1, X17.13, X17.19; N18.9); ALIS060 and ALIS061, a member lambda handed straight to an input's door (X14.13, X14.14; N18.10); ALIS062 to ALIS069, a lambda handed straight to an operation of `DataLists` (X6.2, X6.17, X6.13, X6.14, X6.49, X6.50, X6.33, M4.X61001; N18.10); ALIS033, the other lambdas, member lambdas and literals (X2.5,
     X3.11, X4.12, X6.6, X6.10, X6.18, X6.21, X6.22, X6.23, X6.25, X6.30,
     X6.31, X6.38, X8.2, X8.10, X14.3; N18.10); ALIS006, the validator (X16.11, X16.12, X16.13,
-    X16.14, X16.28 to X16.35; N18.11); ALIS034, declarations (X17.5, X17.18, X17.27; N18.12); ALIS035, a row action's link (X17.32;
-    N18.13), and ALIS038, a flags enum's values (X16.23 to X16.26; N16.5), new beside the moved ones.
+    X16.14, X16.28, X16.29, X16.32 to X16.35; N18.11); ALIS034, declarations (X17.5, X17.18, X17.27; N18.12); ALIS035, a row action's link (X17.32;
+    N18.13), ALIS038, a flags enum's values (X16.23 to X16.26; N16.5), ALIS045, a page URL read of a type the browser does not parse
+    as .NET does (M2.X60001; M2.N2), ALIS046, a hub push whose message its type writes as a scalar or a list
+    (M10.X60002; M10.N1), ALIS047, a date in a URL's placeholder (X9.6; N18.19), ALIS048, a condition's ordering of a
+    type the browser does not order (M3.X60003; M3.N2), ALIS049, a partial of a member whose type is generic, with no
+    view name (M7.X60004; M7.N5), ALIS050, a member reached through a dictionary keyed by a date (M16.X60005; M16.N1),
+    and ALIS051, a browser rule's ordering of text or comparison by a type's own comparer (X16.30, X16.31; N18.20),
+    new beside the moved ones.
   - Kept where the view renders, each by what only the render knows: the app's JSON options (X1.4, X3.12, X4.13,
     X6.12, X6.28, X6.39, X6.40, X6.41, X6.42, X6.43, X6.54, X6.57, X7.10, X7.11, X7.13, X8.19, X8.20, X8.21, X8.22, X14.15, X18.8), its culture
     (X6.36), its startup choices (X21.11), a value the view holds when it renders (X6.15, X6.24, X6.48, X14.4, and a
@@ -5616,8 +5622,8 @@ shapes, starts and the payload's path of each event.
   `Pipeline<TModel>` (D11.10), expression and `{}` lambdas both, in every file, keeping its allowed statements (a
   block, an expression, a local, a local function and the loops) and its refused ones.
 - `N18.7` new: ALIS030, the request analyzer: on a constant URL, a fragment, a brace without its pair, a placeholder no
-  member fills and a URL neither a page path nor an http or https URI (D9.4); a list, an object, a file, a date or an
-  instant member in a placeholder; a `Path` whose member names no placeholder or belongs to an object the request
+  member fills and a URL neither a page path nor an http or https URI (D9.4); a list, an object or a file member in a
+  placeholder; a `Path` whose member names no placeholder or belongs to an object the request
   holds, a placeholder only `Query` names, and a member lambda that is not a member path (D9.4); on a constant header
   name, one that is no token, one given twice, `Content-Type`, `Accept`, the antiforgery header, `traceparent`,
   `tracestate`, `baggage`, the Fetch Standard's forbidden request headers and the method overrides (D9.11), and on a
@@ -5640,8 +5646,8 @@ shapes, starts and the payload's path of each event.
   and N8.2 refuse by the types they read; a constant pattern outside D16.11's closed set (D6.15); in a pipeline condition, a constant `MinLength` below zero (M3.D1, M3.X4); a constant position below zero given to `At` (D1.1, M4.X10). Of it, ALIS060 and ALIS061 hold the input of a member an interface or `Nullable<T>` declares on a member lambda handed straight to `InputField`, `PartialFor`, `Pipeline<TModel>.Input` or `IdGenerator.For`, and ALIS062 to ALIS069 hold, on a lambda handed straight to an operation of `DataLists` and the lambdas it passes to `Any`, `All` and `Count`, a call outside the table (X6.2), a comparison by the culture (X6.17), an ordering (X6.13), a cast that narrows (X6.14), a user-defined conversion (X6.49), a cast to or from `decimal` (X6.50), a `??` that converts its left side (X6.33) and a `char` read as its number (M4.X61001); a lambda a variable holds or a method passes on is code they do not follow (D18.6).
 - `N18.11` new: ALIS006 kept as an error, the validator analyzer: a condition with no browser form outside
   `WhenOnServer` and `UnlessOnServer`, a constant pattern outside D16.11's closed set or with an option other than
-  `CultureInvariant`, a `PrecisionScale` that counts trailing zeros, an emptiness check of a dictionary, an ordering of
-  text, a comparison by a type's own comparer, a message the browser cannot copy, `DependentRules` behind a browser
+  `CultureInvariant`, a `PrecisionScale` that counts trailing zeros, an emptiness check of a dictionary, a message the
+  browser cannot copy, `DependentRules` behind a browser
   check, a rule under `CascadeMode.Stop` whose browser check is not its first or that checks each item, a rule over
   no member path, and on net48 a model type with no public parameterless constructor (D16.5, D16.6, D16.8, D16.10,
   D16.11, D16.14, M8.D1).
@@ -5679,6 +5685,16 @@ shapes, starts and the payload's path of each event.
   callback's arguments (D17.4), two constant definitions of one vendor name whose data differ in one compilation
   (M12.D1, M12.X1), a constant object path or element path with an empty step (M12.X3), and two constant declarations
   of one plugin name, each declaring an event, whose listening differs in one compilation (M13.D1, M13.X1).
+- `N18.19` new: ALIS047, the placeholder date analyzer: a `Path` of a request's parts whose member lambda names a
+  top-level member of `DateTime` or `DateTimeOffset`, or the nullable form of one, is refused at build at that lambda
+  with the render's message (X9.6, D18.6); a nested member is refused where the view renders as no top-level
+  placeholder, and a lambda the build does not see and every request of an MVC 5 view where the view renders.
+- `N18.20` new: ALIS051, the browser comparison analyzer: a rule of `RuleFor` written as one statement that orders
+  text, against a fixed value, another member or a range, or that compares by a type's own comparer, an ordering of
+  `bool` or an ordering or an equality of a struct that declares no operator for it, is refused at build at the
+  rule's name (X16.30, X16.31, D16.14, D18.6). A rule marked `ServerOnly()`, under `WhenOnServer`, `UnlessOnServer`,
+  `WhenAsync` or `UnlessAsync`, is accepted; one a variable holds, under `Cascade` or `DependentRules`, or with a
+  message built from the model is left to the render, which refuses it where the view renders when the browser checks it.
 
 **Evidence.**
 - Three item-type finders (`Alis.Reactive/Inputs/FieldReference.cs:50-58`, `Alis.Reactive/Members/ClrShape.cs:82-90`,
@@ -5950,6 +5966,8 @@ Each Schema.tla invariant is the browser's need, and each mutant drops the one r
   hub's JSON writes as one object: `Push<TMessage>` refuses, where it is declared, a message type whose JSON contract
   writes a scalar or a list, with an InvalidOperationException naming the cure, so the hub's own send and the view
   that handles the push both meet the refusal and every push the framework sends holds one object (M10.X58008).
+  ALIS046 refuses at build a message its type alone writes so (M10.X60002, M10.N1); the declaration keeps the
+  refusal for a message its own JSON converter writes as a scalar or a list and for one the build does not see (D18.6).
 - D21.4 A message is data (D5.7): a member it lacks reads its start, the value System.Text.Json binds for it under
   the app's options, as D4.2 reads data, so a pushed `{}` reads each member as a new message of its class holds it
   (M10.X45001).

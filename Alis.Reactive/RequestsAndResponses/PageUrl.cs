@@ -31,7 +31,8 @@ public sealed class PageUrl<TPage> : JsObject
     /// A key is compared ignoring case. A member whose key the URL lacks, or whose text does not convert to the
     /// member's type, reads as a new <typeparamref name="TPage"/> would hold it. A member of an enum, a
     /// <see cref="char"/>, a <see cref="Guid"/>, a <see cref="TimeSpan"/>, on .NET 10 a <c>DateOnly</c>, or the nullable
-    /// form of one, is refused where the view renders, since the browser does not read its text as the action binds it.
+    /// form of one, is refused at build by ALIS045, and where the view renders when the build does not see the member's
+    /// type, since the browser does not read its text as the action binds it.
     /// </remarks>
     /// <param name="member">The member to read, as a member path.</param>
     /// <returns>A source of the member's value.</returns>

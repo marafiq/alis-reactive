@@ -49,6 +49,10 @@ Kept from the core, each the analyzer that holds its rule:
   a header (D17.15).
 - `N17.2` the vendor contract analyzer, ALIS014 to ALIS022 and the type check ALIS037 (D17.5).
 - `N16.5` ALIS038, the flags analyzer; `M1.N6` ALIS039, the app event analyzer.
+- `M2.N2` ALIS045, the page URL type analyzer; `M10.N1` ALIS046, the hub push analyzer (D18.6).
+- `N18.19` ALIS047, the placeholder date analyzer; `M3.N2` ALIS048, the ordering analyzer; `M7.N5` ALIS049, the
+  generic partial analyzer; `M16.N1` ALIS050, the date key analyzer; `N18.20` ALIS051, the browser comparison analyzer,
+  which holds X16.30 and X16.31 where N18.11's ALIS006 named them (D18.6).
 - `N18.14` ALIS040, the nullable source analyzer: a source whose nullability differs from its argument's or operand's
   is an error in every app (D7.3).
 - `N18.15` ALIS041, the plan analyzer: a plan a view opens and never renders, renders twice, or hands to a door after
@@ -64,23 +68,11 @@ Kept from the core, each the analyzer that holds its rule:
   ALIS028, `ITypedSource<T>`'s analyzer (N6.4).
 
 - `M20.N1` kept: the redesign's `TypedDslExemptionAttribute(reason)`, public on both target frameworks, the one
-  exemption from ALIS009, on a method, a constructor or a property (M20.D1). It replaces main's internal attribute of
-  the same name (`Alis.Reactive/Components/TypedDslExemptionAttribute.cs:13` at 623dd4a27), which only the framework's
-  own packages could carry. Fusion carries it on its column rules and the core on `ComponentVendor`'s two JavaScript
-  name doors (`Alis.Reactive/Vendors/ComponentVendor.cs:77` and `:108` at 65fdf118d), and an app's brought component
-  carries it as they do. In the rewrite it is `Alis.Reactive.Declarations.TypedDslExemptionAttribute`, in the core's
-  `Declarations` folder, row 9 of its slice table: the doors that carry it take the JavaScript names of that row's
-  vocabulary, Vendors and Plugins share row 10, and a slice uses no slice of its own row (M20.D3).
+  exemption from ALIS009, on a method, a constructor or a property (M20.D1). I
 
-The meanings `M20.D1` to `M20.D7` and the defects `M20.X1` to `M20.X6` are in `spec/Analyzers/features.json`, on the
-feature they give. `M20.D2` is the slice table's whole syntax, and `M20.D3` to `M20.D6` are the four rules that read
-it, each with its messages. `M20.D7` is ALIS009 whole: what a door is, the types and the strings it refuses, where
-each is reported and each message.
+... [1215 characters truncated] ...
 
-One id, one rule. Each analyzer id of both lines and the rewrite:
-
-| Ids | Rule | Verdict |
-|-----|------|---------|
+|---------|
 | ALIS001 | a `When` given no `Then` | kept, every block and file (D18.6) |
 | ALIS002 | main's one request per action link | kept as ALIS008 on the action's block (D11.10, D18.6) |
 | ALIS003 | a second `Reactive` for one event | refused: two handlers are D11.5's meaning (D18.6) |
@@ -106,6 +98,13 @@ One id, one rule. Each analyzer id of both lines and the rewrite:
 | ALIS042 | a list's operation over a source of text | new (N18.16) |
 | ALIS043 | a source .NET makes a text of | new (N18.17) |
 | ALIS044 | a door of the framework handed `dynamic`, or a plan opened over `object` | new (N18.18) |
+| ALIS045 | a page URL read of a type the browser does not parse as .NET does | new (M2.N2) |
+| ALIS046 | a hub push whose message its type writes as a scalar or a list | new (M10.N1) |
+| ALIS047 | a date filling a URL's placeholder | new (N18.19) |
+| ALIS048 | a condition's ordering of a type the browser does not order | new (M3.N2) |
+| ALIS049 | a partial of a generic member type that names no view | new (M7.N5) |
+| ALIS050 | a member reached through a dictionary keyed by a date | new (M16.N1) |
+| ALIS051 | a browser rule that orders text or compares by a type's own comparer | new (N18.20) |
 | ALIS060, ALIS061 | an input of a member an interface or a nullable declares | new, of N18.10 |
 | ALIS062 to ALIS069 | a list's lambda's call outside the table, comparison by the culture, ordering, narrowing cast, user-defined conversion, `decimal` cast, `??` conversion and `char` read as its number | new, of N18.10 |
 

@@ -42,7 +42,13 @@ and a hub's methods declared once (N21.1); the endpoint's typed event writer (N2
 (N21.3); the lifecycle triggers (N21.4); the hub's own asset (N21.5); every realtime door on net10's surface alone
 (N21.6); the reconnect contract and `AddReactiveRealtime`'s choice (N21.7); a stream's and a hub's members (N21.8);
 a stream's reconnection wait (N21.9);
-and the hub's `invoke` and `send`, kept (Q11).
+and the hub's `invoke` and `send`, kept (Q11). It adds one rule of the build:
+
+- `M10.N1` new: ALIS046, the hub push analyzer: a `Push<TMessage>` whose message System.Text.Json writes by its type
+  alone as a scalar or a list, text, a number, a bool, an enum, a date, a Guid, a JSON element or node, `object`, a
+  delegate, the nullable form of one, bytes, an array or another collection, is refused at build at its type argument
+  with the declaration's message (D21.3, M10.X60002, D18.6). A message whose own JSON converter decides how the hub
+  writes it, and one the build does not see, a type parameter, are refused at the declaration's first read.
 
 The meanings `M10.D1` to `M10.D4` are in `spec/Realtime/features.json`, on the feature they give.
 

@@ -58,6 +58,10 @@ Each name is gate 2's; each door is the capability it carries.
   it: the read an input's binding takes (N3.3) and the event its live check runs on (D16.15). The read runs whole at
   each read, a method it calls included, and a list of objects bound to a member that holds no list reads its first
   object. It replaces main's `IInputComponent.ValueMember`, a string.
+- `M7.N5` new: ALIS049, the generic partial analyzer: `Html.PartialFor(m => m.Member)` over a member whose type is
+  generic, a nullable or a class nested in a generic one among them, is refused at build at the member lambda (M7.X60004,
+  D18.6); the overload that takes the view's name is the cure, and a member through the app's own generic helper and
+  every partial of an MVC 5 view are refused where the view renders.
 - `M7.N4` kept: the redesign's `services.AddReactiveClassNames(names => ..)` and `ReactiveClassNames`, the class names
   every field renders with, `Field`, `FieldLabel`, `FieldRequired`, `FieldMessage` and `InvalidInput`, chosen once at
   startup, each unset name its default; C# writes `InvalidInput` into each input's binding as its `invalidClass`

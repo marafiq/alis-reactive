@@ -25,6 +25,13 @@ ALIS041 | Alis.Reactive.Analyzers | Error | A view renders the plan it opens onc
 ALIS042 | Alis.Reactive.Analyzers | Error | A list's operation runs over a list
 ALIS043 | Alis.Reactive.Analyzers | Error | A text is joined with a source by pipeline.Concat
 ALIS044 | Alis.Reactive.Analyzers | Error | A door of the framework takes no dynamic
+ALIS045 | Alis.Reactive.Analyzers | Error | A page URL read takes a type the browser parses as .NET does
+ALIS046 | Alis.Reactive.Analyzers | Error | A hub push's message is one object
+ALIS047 | Alis.Reactive.Analyzers | Error | A URL's placeholder is filled by no date
+ALIS048 | Alis.Reactive.Analyzers | Error | A condition orders a type the browser orders as .NET does
+ALIS049 | Alis.Reactive.Analyzers | Error | A partial of a generic type names its view
+ALIS050 | Alis.Reactive.Analyzers | Error | A dictionary a request sends or an input binds is keyed by a type both names write alike
+ALIS051 | Alis.Reactive.Analyzers | Error | A browser rule compares values the browser compares as .NET does
 ALIS060 | Alis.Reactive.Analyzers | Error | An input binds a member a class declares
 ALIS061 | Alis.Reactive.Analyzers | Error | An input binds no member a nullable declares
 ALIS062 | Alis.Reactive.Analyzers | Error | A list's lambda calls a member the framework translates

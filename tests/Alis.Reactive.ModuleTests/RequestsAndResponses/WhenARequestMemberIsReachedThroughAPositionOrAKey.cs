@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Alis.Reactive.TriggersAndPipelines;
@@ -10,6 +11,10 @@ namespace Alis.Reactive.ModuleTests.RequestsAndResponses;
 [TestFixture]
 public sealed class WhenARequestMemberIsReachedThroughAPositionOrAKey
 {
+    private static readonly Expression<Func<WardOrder, int>> ARoundOnADay = r => r.Rounds[new DateTime(2026, 11, 17)];
+
+    private static readonly Expression<Func<WardOrder, int>> AVisitAtAnInstant = r => r.Visits[new DateTimeOffset(2026, 11, 17, 8, 30, 0, TimeSpan.Zero)];
+
     [Test]
     public void a_json_body_nests_a_member_past_a_list_position_in_an_array_at_that_position()
     {
@@ -119,14 +124,14 @@ public sealed class WhenARequestMemberIsReachedThroughAPositionOrAKey
     }
 
     [Test]
-    public void a_dictionary_keyed_by_a_date_is_refused_where_the_view_renders()
-        => Assert.That(() => RequestPage.Rendered(pipeline => pipeline.Get<WardOrder>("/orders", request => request.Query(r => r.Rounds[new DateTime(2026, 11, 17)], 2))),
+    public void a_dictionary_keyed_by_a_date_a_held_lambda_reaches_is_refused_where_the_view_renders()
+        => Assert.That(() => RequestPage.Rendered(pipeline => pipeline.Get<WardOrder>("/orders", request => request.Query(ARoundOnADay, 2))),
             Throws.InvalidOperationException.With.Message.EqualTo(
                 "A dictionary keyed by DateTime cannot be sent: System.Text.Json and MVC's binding name write its keys apart, as 2026-11-17T08:30:00 and 11/17/2026 08:30:00, so a JSON body and form data name one entry two ways; key it by text or a number."));
 
     [Test]
-    public void a_dictionary_keyed_by_an_instant_is_refused_where_the_view_renders()
-        => Assert.That(() => RequestPage.Rendered(pipeline => pipeline.Post<WardOrder>("/orders", request => request.Json(body => body.Set(r => r.Visits[new DateTimeOffset(2026, 11, 17, 8, 30, 0, TimeSpan.Zero)], 2)))),
+    public void a_dictionary_keyed_by_an_instant_a_held_lambda_reaches_is_refused_where_the_view_renders()
+        => Assert.That(() => RequestPage.Rendered(pipeline => pipeline.Post<WardOrder>("/orders", request => request.Json(body => body.Set(AVisitAtAnInstant, 2)))),
             Throws.InvalidOperationException.With.Message.EqualTo(
                 "A dictionary keyed by DateTimeOffset cannot be sent: System.Text.Json and MVC's binding name write its keys apart, as 2026-11-17T08:30:00+00:00 and 11/17/2026 08:30:00 +00:00, so a JSON body and form data name one entry two ways; key it by text or a number."));
 

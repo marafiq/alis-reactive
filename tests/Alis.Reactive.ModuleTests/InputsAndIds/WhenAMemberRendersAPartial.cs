@@ -90,7 +90,7 @@ public sealed class WhenAMemberRendersAPartial
     public async Task a_generic_type_needs_a_view_name_and_the_named_view_renders_it()
     {
         var html = Views.Of(new Family());
-        Assert.That(async () => await html.PartialFor(m => m.Chart), Throws.InvalidOperationException.With.Message.EqualTo("The member's type ChartEntry<FluidsReading> is generic and names no partial view: pass the view name to Html.PartialFor."));
+        Assert.That(async () => await PartialOf(html, m => m.Chart), Throws.InvalidOperationException.With.Message.EqualTo("The member's type ChartEntry<FluidsReading> is generic and names no partial view: pass the view name to Html.PartialFor."));
         var rendered = Views.TextOf(await html.PartialFor(m => m.Chart, "ReadingCard"));
         var scriptAt = rendered.IndexOf("<script", StringComparison.Ordinal);
         Assert.That(rendered[..scriptAt].Trim(), Is.EqualTo("""<div class="alis-field"><input id="Alis_Reactive_ModuleTests_InputsAndIds_ChartEntry_FluidsReading___Chart_Initials" name="Chart.Initials" type="text" value="AR" /><span id="Alis_Reactive_ModuleTests_InputsAndIds_ChartEntry_FluidsReading___Chart_Initials_message" class="alis-field__message" hidden></span></div>"""));
@@ -150,4 +150,6 @@ public sealed class WhenAMemberRendersAPartial
 
     private static Task<IHtmlContent> Partial<TValue>(IHtmlHelper<Family> html, Expression<Func<Family, TValue>> member)
         => html.PartialFor(member, "ValueCard");
+
+    private static Task<IHtmlContent> PartialOf<TMember>(IHtmlHelper<Family> html, Expression<Func<Family, TMember>> member) => html.PartialFor(member);
 }
