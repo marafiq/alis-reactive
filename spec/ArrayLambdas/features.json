@@ -524,7 +524,12 @@
         {
           "id": "M4.X47003",
           "rung": "refusal",
-          "defect": "A char converted to a number in a list's lambda is read as the char's text, so Sum(d => (decimal)d.Route) over a dose by route I stops on \"I\" where .NET adds 73; it is refused where the view renders wherever the lambda takes it as a number, a Sum term, a Select's field, an order key, a choice's term, and a comparison with a member that is no char or with a value the view holds as a number other than int: \"'{char}' is a char read as its number, and the browser holds a char as its text, with no number; compare the char itself, such as d => d.Route == 'I', or move the work to the server.\" (D6.12)."
+          "defect": "A char converted to a number in a list's lambda is read as the char's text, so Sum(d => (decimal)d.Route) over a dose by route I stops on \"I\" where .NET adds 73; on code ALIS069 does not follow (M4.X61001, D18.6), a lambda a variable holds or a method passes on, it is refused where the view renders wherever the lambda takes it as a number, a Sum term, a Select's field, an order key, a choice's term, and a comparison with a member that is no char or with a value the view holds as a number other than int: \"'{char}' is a char read as its number, and the browser holds a char as its text, with no number; compare the char itself, such as d => d.Route == 'I', or move the work to the server.\" (D6.12)."
+        },
+        {
+          "id": "M4.X61001",
+          "rung": "analyzer",
+          "defect": "A char converted to a number in a lambda handed straight to an operation of DataLists, where the lambda takes it as a number, a Sum term, a Select's field, an order key, a choice's term, or compares it with a member that is no char or with a value the view holds as a number other than int, as Sum(d => (decimal)d.Route), d => d.Route == d.Units and d => d.Route == limit over a long limit: \"'{char}' is a char read as its number, and the browser holds a char as its text, with no number; compare the char itself, such as d => d.Route == 'I', or move the work to the server.\" At build by ALIS069, {char} the view's own text of the char, and where the view renders on code it does not follow, M4.X47003 (D6.12, D18.6). new:N18.10."
         },
         {
           "id": "M4.X47004",
@@ -924,7 +929,7 @@
         },
         {
           "for": "M4.X47003",
-          "page": "The route codes on the refusals screen: on open the page GETs two doses, by route I with 2 units and by route O with 3, and shows their Sum(d => (decimal)d.Route) in the total.",
+          "page": "The route codes on the refusals screen: on open the page GETs two doses, by route I with 2 units and by route O with 3, and shows in the total their Sum of the term the view holds in a variable, d => (decimal)d.Route, which ALIS069 does not follow.",
           "gesture": "Open the page.",
           "outcome": "The page is refused where the view renders with M4.X47003's message, naming d.Route.",
           "opposite": "The units page, the same doses summed by Sum(d => (decimal)d.Units), renders, and the total reads 5.",

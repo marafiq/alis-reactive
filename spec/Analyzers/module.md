@@ -39,8 +39,9 @@ Kept from the core, each the analyzer that holds its rule:
   `Pipeline<TModel>` in every file.
 - `N18.7` ALIS030, the request analyzer, which carries ALIS007's second `Chained` as a request written twice.
 - `N18.8` ALIS031, `ShowValidationErrors` in a block no route encloses.
-- `N18.9` ALIS032, the block analyzer; `N18.10` ALIS033, the lambda analyzer; `N18.12` ALIS034, the declaration
-  names analyzer.
+- `N18.9` ALIS032, the block analyzer; `N18.10` ALIS033, the lambda analyzer, of which ALIS060 and ALIS061, a member
+  lambda handed straight to an input's door, and ALIS062 to ALIS069, a lambda handed straight to an operation of
+  `DataLists`, are built; `N18.12` ALIS034, the declaration names analyzer.
 - `N18.11` ALIS006, kept as an error, the validator analyzer; main reports it as a warning
   (`Alis.Reactive.Analyzers/Validation/ServerOnlyConditionAnalyzer.cs:24` at 623dd4a27).
 - `N18.13` ALIS035, the row-action analyzer: a `NativeActionLink` whose block's one request at its own level is no GET,
@@ -105,6 +106,8 @@ One id, one rule. Each analyzer id of both lines and the rewrite:
 | ALIS042 | a list's operation over a source of text | new (N18.16) |
 | ALIS043 | a source .NET makes a text of | new (N18.17) |
 | ALIS044 | a door of the framework handed `dynamic`, or a plan opened over `object` | new (N18.18) |
+| ALIS060, ALIS061 | an input of a member an interface or a nullable declares | new, of N18.10 |
+| ALIS062 to ALIS069 | a list's lambda's call outside the table, comparison by the culture, ordering, narrowing cast, user-defined conversion, `decimal` cast, `??` conversion and `char` read as its number | new, of N18.10 |
 
 ## Improvements
 

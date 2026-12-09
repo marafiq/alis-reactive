@@ -1,2 +1,2 @@
 .
-Analyzers TypeKnowledge PartialsAndSlots ValuesAndSources ArrayLambdas Vendors Validation
+Analyzers TypeKnowledge PartialsAndSlots ValuesAndSources ArrayLambdas Vendors Validation InputsAndIds

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using Alis.Reactive.ArrayLambdas;
 using Alis.Reactive.RenderingAndDelivery;
 using Alis.Reactive.TriggersAndPipelines;
@@ -31,6 +32,14 @@ public sealed class WhenAListOperationIsHandedAText
         "{\"kind\":\"get\",\"path\":[\"length\"],\"members\":\"requiredIfHeld\",\"target\":" +
         "{\"kind\":\"get\",\"path\":[\"letters\"],\"members\":\"required\",\"target\":{\"kind\":\"obj\",\"id\":\"cart\"}}}}]}]}";
 
+    private static readonly Expression<Func<char, string?>> Spelled = letter => letter.ToString();
+
+    private static readonly Expression<Func<char, int>> CodeOf = letter => letter;
+
+    private static readonly Expression<Func<char, double>> FractionOf = letter => letter;
+
+    private static readonly Expression<Func<char, decimal>> DecimalOf = letter => letter;
+
     private static readonly TestCaseData[] EachOperation =
     [
         Operation("Count", letters => _ = letters.Count()),
@@ -44,13 +53,13 @@ public sealed class WhenAListOperationIsHandedAText
         Operation("Find", letters => _ = letters.Find(letter => letter == 'a', letter => letter)),
         Operation("OrderBy", letters => _ = letters.OrderBy(letter => letter)),
         Operation("OrderBy", letters => _ = letters.OrderBy<char, int>(letter => null)),
-        Operation("OrderBy", letters => _ = letters.OrderBy(letter => letter.ToString(), StringComparer.Ordinal)),
+        Operation("OrderBy", letters => _ = letters.OrderBy(Spelled, StringComparer.Ordinal)),
         Operation("OrderByDescending", letters => _ = letters.OrderByDescending(letter => letter)),
         Operation("OrderByDescending", letters => _ = letters.OrderByDescending<char, int>(letter => null)),
-        Operation("OrderByDescending", letters => _ = letters.OrderByDescending(letter => letter.ToString(), StringComparer.Ordinal)),
-        Operation("Sum", letters => _ = letters.Sum(letter => (int)letter)),
-        Operation("Sum", letters => _ = letters.Sum(letter => (double)letter)),
-        Operation("Sum", letters => _ = letters.Sum(letter => (decimal)letter)),
+        Operation("OrderByDescending", letters => _ = letters.OrderByDescending(Spelled, StringComparer.Ordinal)),
+        Operation("Sum", letters => _ = letters.Sum(CodeOf)),
+        Operation("Sum", letters => _ = letters.Sum(FractionOf)),
+        Operation("Sum", letters => _ = letters.Sum(DecimalOf)),
     ];
 
     [TestCaseSource(nameof(EachOperation))]

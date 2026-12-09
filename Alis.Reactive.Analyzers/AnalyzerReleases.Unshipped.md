@@ -25,3 +25,13 @@ ALIS041 | Alis.Reactive.Analyzers | Error | A view renders the plan it opens onc
 ALIS042 | Alis.Reactive.Analyzers | Error | A list's operation runs over a list
 ALIS043 | Alis.Reactive.Analyzers | Error | A text is joined with a source by pipeline.Concat
 ALIS044 | Alis.Reactive.Analyzers | Error | A door of the framework takes no dynamic
+ALIS060 | Alis.Reactive.Analyzers | Error | An input binds a member a class declares
+ALIS061 | Alis.Reactive.Analyzers | Error | An input binds no member a nullable declares
+ALIS062 | Alis.Reactive.Analyzers | Error | A list's lambda calls a member the framework translates
+ALIS063 | Alis.Reactive.Analyzers | Error | A list's lambda compares text by StringComparison.Ordinal
+ALIS064 | Alis.Reactive.Analyzers | Error | A list's lambda orders two members the browser orders as .NET does
+ALIS065 | Alis.Reactive.Analyzers | Error | A list's lambda casts no number to a narrower one
+ALIS066 | Alis.Reactive.Analyzers | Error | A list's lambda converts by no conversion a type declares
+ALIS067 | Alis.Reactive.Analyzers | Error | A list's lambda casts no decimal to or from a float or a double
+ALIS068 | Alis.Reactive.Analyzers | Error | A list's lambda coalesces values of one type
+ALIS069 | Alis.Reactive.Analyzers | Error | A list's lambda reads a char as a char

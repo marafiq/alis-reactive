@@ -2,16 +2,18 @@
 @using Alis.Reactive.Conformance.App.Refusals
 @using Alis.Reactive.RenderingAndDelivery
 @using Alis.Reactive.TriggersAndPipelines
+@using System.Linq.Expressions
 @model RoutedRound
 @{
     Layout = "/Shared/_Layout.cshtml";
     ViewData["Title"] = "The round's route codes";
     var plan = Html.ReactivePlan<RoutedRound>();
+    Expression<Func<RoutedDose, decimal>> routeCode = d => (decimal)d.Route;
 }
 <h1>The @Model.Round round's route codes</h1>
 <p>Total of the route codes: <span id="total">-</span></p>
 @{
     Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Get(ArrayLambdaEndpoints.RoutedDoses)
-        .OnSuccess<List<RoutedDose>>((doses, pipeline) => pipeline.Element("total").Text.Set(doses.Body.Sum(d => (decimal)d.Route)))));
+        .OnSuccess<List<RoutedDose>>((doses, pipeline) => pipeline.Element("total").Text.Set(doses.Body.Sum(routeCode)))));
 }
 @Html.RenderPlan(plan)
