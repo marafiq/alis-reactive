@@ -14,22 +14,22 @@
       "counts": {
         "cells": 117,
         "hosts": 27,
-        "placed": 1263,
+        "placed": 1264,
         "problems": 0,
         "rewrite": 0,
         "screens": 26
       },
-      "detail": "1263 feature tests and 117 cell tests on 26 screens under 27 hosts; no core test loads Syncfusion, a placed test reaches every D17.3 vendor kind on a conformance declaration, each Native or Fusion component a test's page names is held by a part it lists, and a test that fills a field or reads what the server sends lists the part that does it",
+      "detail": "1264 feature tests and 117 cell tests on 26 screens under 27 hosts; no core test loads Syncfusion, a placed test reaches every D17.3 vendor kind on a conformance declaration, each Native or Fusion component a test's page names is held by a part it lists, and a test that fills a field or reads what the server sends lists the part that does it",
       "pass": true
     },
     "bindings": {
       "counts": {
-        "constants": 1390,
+        "constants": 1391,
         "gates": 79,
         "marks": 139,
         "problems": 0
       },
-      "detail": "Gates.g.cs holds 79 gates and Promises.g.cs 1390 constants, 139 of a held gate marked on them, each as the spec writes it",
+      "detail": "Gates.g.cs holds 79 gates and Promises.g.cs 1391 constants, 139 of a held gate marked on them, each as the spec writes it",
       "pass": true
     },
     "carriers": {
@@ -1553,9 +1553,9 @@
     "defects": {
       "counts": {
         "core_defects_unplaced": 0,
-        "defects": 1401,
+        "defects": 1402,
         "doubled": 0,
-        "features": 129,
+        "features": 130,
         "mapped": 8909,
         "rows": 8909,
         "unmapped": 0
@@ -1567,7 +1567,7 @@
       "counts": {
         "core_doors_homeless": 0,
         "doubled": 0,
-        "features": 129,
+        "features": 130,
         "mapped": 8909,
         "rows": 8909,
         "unmapped": 0
@@ -1586,7 +1586,7 @@
     "features_core": {
       "counts": {
         "doubled": 0,
-        "features": 129,
+        "features": 130,
         "mapped": 8909,
         "rows": 8909,
         "unmapped": 0
@@ -1742,7 +1742,7 @@
     },
     "module_cites": {
       "counts": {
-        "cites": 1178,
+        "cites": 1179,
         "unresolved": 0
       },
       "detail": "every cite a module.md makes resolves at the SHA it names, or at HEAD, the redesign or main, and a package's in the installed node_modules",
@@ -1804,7 +1804,7 @@
         "unrefused": 0
       },
       "detail": "271 refused plants caught and 87 accepted plants kept green; 39 of 39 checks proven both ways",
-      "digest": "fae68dacb647cebe511f40a369690292bb70c8403a55c98f14da2b48fb839db8",
+      "digest": "cbbb103925cec05403bc1010a201e72a71a15d113ef1f14da68f69e60bc0efaa",
       "pass": true
     },
     "probes": {
@@ -1821,11 +1821,11 @@
     "promises": {
       "counts": {
         "doubled": 0,
-        "features": 129,
+        "features": 130,
         "mapped": 8909,
         "matrix_promised": 117,
         "matrix_runs": 117,
-        "promises": 1263,
+        "promises": 1264,
         "rows": 8909,
         "unmapped": 0
       },
@@ -1851,21 +1851,21 @@
     },
     "rewrite_units": {
       "counts": {
-        "features": 129,
+        "features": 130,
         "problems": 0,
-        "tests": 1380,
+        "tests": 1381,
         "units": 27
       },
-      "detail": "27 units hold 129 features once; the browser tests land U1 0, U2 0, U3 1, U4 1, U5 1, U6 0, U7 0, U8 2, U9 7, U10 7, U11 23, U12 0, U13 102, U14 9, U15 44, U16 0, U17 1, U18 141, U19 25, U20 20, U21 107, U22 9, U23 339, U24 57, U25 49, U26 431, U27 4",
+      "detail": "27 units hold 130 features once; the browser tests land U1 0, U2 0, U3 1, U4 1, U5 1, U6 0, U7 0, U8 2, U9 7, U10 7, U11 23, U12 0, U13 102, U14 9, U15 44, U16 0, U17 1, U18 141, U19 25, U20 20, U21 107, U22 9, U23 339, U24 57, U25 49, U26 432, U27 4",
       "pass": true
     },
     "slice_tests": {
       "counts": {
         "problems": 0,
-        "slices": 84,
+        "slices": 85,
         "unrendered": 3
       },
-      "detail": "84 rendered slices each with a placed behavior test; M21.F2, M25.F6, M24.F1 are the bases slices declare on and render nothing",
+      "detail": "85 rendered slices each with a placed behavior test; M21.F2, M25.F6, M24.F1 are the bases slices declare on and render nothing",
       "pass": true
     },
     "survival": {
@@ -5069,13 +5069,13 @@
         "problems": 0,
         "units": 27
       },
-      "detail": "each of 27 units proves something, as browser tests (b), the nodes its core features write, which its module tests read (m), analyzer cases (a) or harness tests (h): U1 6a, U2 3h, U3 1b 53m 3h, U4 1b 18m 4a, U5 1b 21m 2a, U6 9m, U7 10m 1a, U8 2b 16m, U9 7b 17m 3a, U10 7b 16m 11a, U11 23b 22m 27a 2h, U12 15m 2a, U13 102b 17m 24a, U14 9b 15m 2a, U15 44b 12m 1a 1h, U16 13m 5a, U17 1b 21m 21a, U18 141b 17m 9a, U19 25b 15m 1a, U20 20b 20m 3a, U21 107b 14m 1a 1h, U22 9b 4m, U23 339b, U24 57b 1a, U25 49b 1a, U26 431b 35a, U27 4b",
+      "detail": "each of 27 units proves something, as browser tests (b), the nodes its core features write, which its module tests read (m), analyzer cases (a) or harness tests (h): U1 6a, U2 3h, U3 1b 53m 3h, U4 1b 18m 4a, U5 1b 21m 2a, U6 9m, U7 10m 1a, U8 2b 16m, U9 7b 17m 3a, U10 7b 16m 11a, U11 23b 22m 27a 2h, U12 15m 2a, U13 102b 17m 24a, U14 9b 15m 2a, U15 44b 12m 1a 1h, U16 13m 5a, U17 1b 21m 21a, U18 141b 17m 9a, U19 25b 15m 1a, U20 20b 20m 3a, U21 107b 14m 1a 1h, U22 9b 4m, U23 339b, U24 57b 1a, U25 49b 1a, U26 432b 35a, U27 4b",
       "pass": true
     },
     "verdicts": {
       "counts": {
         "doubled": 0,
-        "features": 129,
+        "features": 130,
         "main_only": 4156,
         "main_only_in_features": 4156,
         "mapped": 8909,
@@ -5087,7 +5087,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "d7bbe0732dda913bd213719f1a128c6ed8833477",
+  "read_at_head": "335b4d8928b6708d67820ed6d1097445ad63413c",
   "step": {
     "failing": [],
     "name": "End of session",
