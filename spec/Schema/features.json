@@ -283,6 +283,11 @@
           "id": "M14.X1",
           "rung": "behavior",
           "defect": "A refused plan script stops the page's other plans from starting, or two refused scripts show as one error, or one shows none (M14.D1)."
+        },
+        {
+          "id": "M14.X66007",
+          "rung": "type",
+          "defect": "The generated contract admitted plans no C# writes, so a runtime branch on one type-checked: an op matches whose pattern is no lit, an object, a list or null as the held value of EnumValue, FlagValue, JsonEnumValue and JsonFlagValue, and a status route of any number, 200 among them. The grammar narrows each where C# declares it, matches's arguments by ArgumentsWhen beside the sealed Operator choice (N19.1) (Alis.Reactive/Schema/Expression.cs:195), held by ScalarJson (Alis.Reactive/PathsAndWire/WireForms.cs:144, :159, :227, :242) and the status by its range, and the generator writes them, so plan.ts refuses each with TS2322 (Alis.Reactive.Assets/runtime/Schema/plan.ts:245, :493, :613, :623, :658, :668)."
         }
       ],
       "promises": [

@@ -570,6 +570,16 @@
           "id": "M6.X58003",
           "rung": "behavior",
           "defect": "A hidden input whose name .NET's ordinal ignore-case compare equates with a member the request sends, and JavaScript's lowercase does not, is sent beside it: a hidden ς beside Set(r => r.Σ, \"new\") sends ς=old&Σ=new, and the endpoint binds the first value, old; a hidden input and a framework input are compared the same way: each name is compared as both hosts bind a form's names (D9.15)."
+        },
+        {
+          "id": "M6.X66001",
+          "rung": "behavior",
+          "defect": "A container's input that sends no field, a check list that holds no value among them, leaves its list position out of a URL-encoded or multipart body while an input past it sends a field, and both hosts end the list at the missing position, so the member past it is lost: the request stops before it is sent, as it stops for a position no input writes (D9.10, M6.X48007)."
+        },
+        {
+          "id": "M6.X66002",
+          "rung": "refusal",
+          "defect": "An input bound to a one-value member no binder writes, one with no setter and no constructor parameter, renders inside a request container that a request of its plan sends: a text box for Max over a DoseCap whose Max has a getter alone sends 9 in a JSON body, and the endpoint keeps its start, 5. The view refuses the plan where it renders, with \"Input 'Max' binds a member no binder writes inside container 'dose-cap', which a request sends: it has no setter and no constructor parameter, so the endpoint keeps its start whatever the container sends; give it a setter, or render the input outside the container.\" An input in a container no request sends, one that holds a value for the page to read, or outside every container, renders as MVC renders it (D9.20)."
         }
       ],
       "promises": [
@@ -1069,6 +1079,22 @@
           "outcome": "The first POST's body is %CE%A3=new and Total sent reads Σ new; the second's is %CE%A3=14 and Total sent reads Σ 14.",
           "opposite": "A hidden input whose name no member the request sends equals, under .NET's compare, is sent beside the members (M6.X48004).",
           "defect": "The names compared by JavaScript's lowercase, which tells ς from σ, so the bodies are %CF%82=old&%CE%A3=new and %CF%82=old&%CE%A3=14 and the endpoint binds old for both."
+        },
+        {
+          "for": "M6.X66001",
+          "page": "A family allergies page whose container renders a check list for m => m.Members[0].Codes, Penicillin and Nuts, none checked, and a text box for m => m.Members[1].Name holding Ada; Save the allergies writes Sending, then POSTs the container URL-encoded and writes the answer into Saved, where the endpoint answers Saved and each member's name, or its codes when it has no name.",
+          "gesture": "Click Save the allergies with no allergy checked.",
+          "outcome": "The request stops before it is sent: Sending reads Sending, Saved keeps its dash, and the console holds one error, \"Input 'Members[1].Name' writes position 1 of a list inside container 'family-allergies', and no input inside it sends a field of position 0, so the endpoint's list would end before it on both hosts.\"",
+          "opposite": "With Penicillin checked, the body is Members%5B0%5D.Codes=PEN&Members%5B1%5D.Name=Ada and Saved reads Saved PEN and Ada.",
+          "defect": "The body Members%5B1%5D.Name=Ada is sent and the endpoint binds no member, so Saved reads Saved and no name."
+        },
+        {
+          "for": "M6.X66002",
+          "page": "A dose cap view whose container renders a text box for m => m.Max over a DoseCap whose Max has a getter alone and starts at 5, and whose Cap the dose button POSTs the container in JSON.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where it renders with \"Input 'Max' binds a member no binder writes inside container 'dose-cap', which a request sends: it has no setter and no constructor parameter, so the endpoint keeps its start whatever the container sends; give it a setter, or render the input outside the container.\"",
+          "opposite": "Over an InitDoseCap whose Max has an init setter, the page renders, and typing 9 in Max and clicking Cap the dose shows Max 9.",
+          "defect": "The page renders, Cap the dose sends 9 and the endpoint answers Max 5."
         }
       ],
       "verdicts": [
@@ -1875,6 +1901,11 @@
           "id": "M6.X58007",
           "rung": "behavior",
           "defect": "A filename* whose language field is no Language-Tag, filename*=UTF-8'not a language'June.txt, saves the download as June.txt, since the language between the quotes is never read: RFC 8187's form is read whole, its language empty or a Language-Tag of RFC 5646, so the request stops naming its address (D10.20)."
+        },
+        {
+          "id": "M6.X66009",
+          "rung": "behavior",
+          "defect": "Two raw hidden inputs a container sends under one name are both sent, and the reply reads back the last, where both hosts bind form data's first value: the reply's read of Ward shows South while the endpoint bound North. The plan records the first value of a name and keeps it, as the binder does (D10.19, D13.4)."
         }
       ],
       "promises": [
@@ -2218,6 +2249,14 @@
           "outcome": "The page reads Export ended, Exported keeps its dash, the console holds one error and the endpoint was sent one request.",
           "opposite": "Export the notes, whose language field is empty, saves the download June-notes.txt and the page reads Exported.",
           "defect": "The language field left unread, so the browser saves the file June.txt and Exported shows."
+        },
+        {
+          "for": "M6.X66009",
+          "page": "A ward transfer page whose container holds two raw hidden inputs named Ward, North then South, and whose Transfer POSTs the container URL-encoded, writing the answer, the ward the endpoint bound, into Bound and reply.Request.Read(sent => sent.Ward) into Sent.",
+          "gesture": "Click Transfer.",
+          "outcome": "The body is Ward=North&Ward=South, and Sent reads North.",
+          "opposite": "Bound, the ward the endpoint bound, reads North too.",
+          "defect": "Sent reads South, the last value, while Bound reads North."
         }
       ],
       "verdicts": [

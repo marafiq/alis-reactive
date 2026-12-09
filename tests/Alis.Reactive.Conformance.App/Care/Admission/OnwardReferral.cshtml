@@ -1,0 +1,23 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model Referral
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Onward referral";
+    var plan = Html.ReactivePlan<Referral>();
+}
+<h1>Onward referral</h1>
+@(Html.NativeButton("refer-onward", "Refer onward").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+    .Post<Referral>(CareEndpoints.OnwardReferrals, request => request.Json(body => body.Set(referral => referral.Onward!.Copies, 1)))
+    .Validate<ReferralRules>()
+    .OnSuccess(Content.Text, (referred, pipeline) => pipeline.Element("referred").Text.Set(referred.Body))))
+@(Html.NativeButton("refer-onward-as-a-draft", "Refer onward as a draft").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+    .Post<Referral>(CareEndpoints.OnwardReferrals, request => request.Json(body => body.Set(referral => referral.Onward!.Copies, 1).Set(referral => referral.Onward!.Status, "draft")))
+    .Validate<ReferralRules>()
+    .OnSuccess(Content.Text, (referred, pipeline) => pipeline.Element("referred").Text.Set(referred.Body))))
+<p>Referred: <span id="referred"></span></p>
+@Html.RenderPlan(plan)

@@ -745,6 +745,26 @@
           "id": "M2.X62007",
           "rung": "behavior",
           "defect": "An integer's text from a page's URL or an input is parsed as int.Parse reads it with NumberStyles.Integer (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:199-239 at 0716ae707), and both hosts bind an integer through Int32Converter and its siblings, which trim the text of what char.IsWhiteSpace accepts before int.Parse reads it, so ?beds=3%00%20 and 3 between no-break spaces bind 3 on the server while the browser reads nothing. The rewrite trims an integer's text of the white space char.IsWhiteSpace accepts before it parses it (D3.11)."
+        },
+        {
+          "id": "M2.X67001",
+          "rung": "behavior",
+          "defect": "A page URL member of an integer type reads a text that begins with #, 0x, 0X, &h or &H as nothing (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:199-239 at 0af654def), so ?beds=%2310 shows the member's start, 2, where both hosts bind an integer's text through its type converter, which reads those prefixes as hexadecimal through Convert.ToInt32(text, 16) and its siblings, wrapping at the type's width (spec/probes/referencesource/BaseNumberConverter.cs.txt:86-96, spec/probes/referencesource/Int32Converter.cs.txt:37-38), so the action bound 16, and #FFFFFFFF binds -1 for an int and 4294967295 for a long. C# writes the member's converter, and with it the integer's width and sign, as its number shape's binder, and the browser reads those prefixes as that converter reads them (D3.11)."
+        },
+        {
+          "id": "M2.X67002",
+          "rung": "behavior",
+          "defect": "A page URL member of a fraction type reads its text under NumberStyles.Float alone on every host (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:157-188 at 0af654def), so on net10 ?kilograms=1,000 shows the member's start, where net10's binder of a double, a float and a decimal parses with NumberStyles.Float and AllowThousands and its Half converter takes the group separator too, and the action bound 1000. The browser reads a URL's fraction with the group separator where the host's binder takes it, the culture's NumberText fact C# writes for the host (D3.11)."
+        },
+        {
+          "id": "M2.X67003",
+          "rung": "behavior",
+          "defect": "A page URL member of a fraction type reads its text untrimmed (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:199-200 at 0af654def), so on net10 ?temperature=%C2%A036.5%C2%A0 shows the Half's start, where net10's Half converter trims what char.IsWhiteSpace accepts before it parses, as BaseNumberConverter does, and the action bound 36.5, while net10's binder of a double and a decimal trims nothing and binds the start. The browser trims a fraction's text where its binder is a converter (D3.11)."
+        },
+        {
+          "id": "M2.X67004",
+          "rung": "behavior",
+          "defect": "A page URL member of a double, float or decimal on net48 reads a text that begins with 0X, &h or &H as nothing and a text between no-break spaces as nothing (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:199-239 at 0af654def), where MVC 5 binds it through DoubleConverter, SingleConverter or DecimalConverter, which trim the text and, by the precedence of AllowHex && text.StartsWith(\"0x\") || text.StartsWith(\"0X\") || ..., hand the rest past 0X, &h or &H to Convert.ToDouble, Convert.ToSingle or Convert.ToDecimal under the request's culture (spec/probes/referencesource/BaseNumberConverter.cs.txt:86-96, spec/probes/referencesource/DecimalConverter.cs.txt:90-91), so ?kilograms=0X1,001.5 binds 1001.5 and ?charge=%26h1,000.5- binds -1000.5 under en-US. The browser reads them as those converters read them (D3.11)."
         }
       ],
       "promises": [
@@ -859,6 +879,38 @@
           "outcome": "The beds text reads 3 after each, as both hosts' integer converter trims the text before it parses it.",
           "opposite": "Opened at ?beds=%E2%80%8B3, whose zero-width space is no white space, the beds text reads 2, the start.",
           "defect": "A text a NUL and a space end, or no-break spaces surround, reads nothing, so the beds text reads 2 after each."
+        },
+        {
+          "for": "M2.X67001",
+          "page": "The ward page typed by WardPage, whose int Beds member starts as 2 and whose long Line member starts as 5550100, and whose on-load sets the beds and line texts from the page's URL's Beds and Line.",
+          "gesture": "Open the page at ?beds=%2310, ?beds=0x10, ?beds=0X10, ?beds=%26h10 and ?beds=%26H10, then at ?beds=%23FFFFFFFF&line=%23FFFFFFFF.",
+          "outcome": "The beds text reads 16 after each of the first five, and -1 after the last, where the line text reads 4294967295, as each host's converter reads the prefix as hexadecimal at the member's width.",
+          "opposite": "Opened at ?beds=%23-10, which the converter refuses, the beds text reads 2, the start.",
+          "defect": "A prefixed text reads nothing, so the beds text reads 2 after each and the line text 5550100."
+        },
+        {
+          "for": "M2.X67002",
+          "page": "The supply order page on the round, typed by SupplyOrder, whose double Kilograms starts as 2.5 and whose decimal Charge starts as 10, and whose on-load sets the kilograms and charge texts from the page's URL; and the skin reading page, whose Half Temperature starts as 0.",
+          "gesture": "Open the supply order at ?kilograms=1,000&charge=1,000.5, then the skin reading at ?temperature=1,000.",
+          "outcome": "The kilograms text reads 1000 and the charge text 1000.5, and the temperature text 1000, as net10's binders read a fraction past its group separators.",
+          "opposite": "Opened at ?kilograms=,5&charge=,5, a group separator before any digit, the kilograms text reads 2.5 and the charge text 10, the starts.",
+          "defect": "A fraction's group separator refuses the text, so the kilograms text reads 2.5, the charge text 10 and the temperature text 0."
+        },
+        {
+          "for": "M2.X67003",
+          "page": "The skin reading page on the round, typed by SkinReading, whose Half Temperature starts as 0; and the supply order page, whose double Kilograms starts as 2.5 and decimal Charge as 10.",
+          "gesture": "Open the skin reading at ?temperature=%C2%A036.5%C2%A0, 36.5 between no-break spaces.",
+          "outcome": "The temperature text reads 36.5, as net10's Half converter trims the text before it parses it.",
+          "opposite": "The supply order opened at ?kilograms=%C2%A01.5%C2%A0&charge=%C2%A01.25%C2%A0 reads 2.5 and 10, the starts, as net10's binder of a double and a decimal trims nothing.",
+          "defect": "The Half's text is read untrimmed, so the temperature text reads 0, or the double's is trimmed, so the kilograms text reads 1.5."
+        },
+        {
+          "for": "M2.X67004",
+          "page": "The supply order page on the round on the MVC 5 twin, typed by SupplyOrder, whose double Kilograms starts as 2.5 and whose decimal Charge starts as 10, under en-US.",
+          "gesture": "Open the page at ?kilograms=%C2%A01.5%C2%A0&charge=%C2%A01.25%C2%A0, then at ?kilograms=0X1,001.5&charge=%26h1,000.5-.",
+          "outcome": "The kilograms and charge texts read 1.5 and 1.25 after the first, and 1001.5 and -1000.5 after the second, as MVC 5's converters trim the text and read the rest past 0X or &h under the culture.",
+          "opposite": "Opened at ?kilograms=0x1.5&charge=0x1.5, whose small x no converter of a fraction takes, the texts read 2.5 and 10, the starts.",
+          "defect": "The texts are read untrimmed and past no prefix, so they read 2.5 and 10 after each."
         }
       ],
       "verdicts": [

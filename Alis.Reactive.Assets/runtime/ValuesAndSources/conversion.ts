@@ -1,4 +1,4 @@
-import { assertNever, type Culture, type DateMeaning, type EnumShape, type FieldConversion, type FieldNothing, type NumberOf, type NumberOverflow, type NumberPrecision, type NumberShape, type Shape, type StringShape, type TimeZone } from "../Schema/index";
+import { assertNever, type Culture, type DateMeaning, type EnumShape, type FieldConversion, type FieldNothing, type NumberBinder, type NumberOf, type NumberOverflow, type NumberPrecision, type NumberShape, type Shape, type StringShape, type TimeZone } from "../Schema/index";
 import { flagRows } from "./flags";
 import { isADate, isAFile, nothing, value, type Read } from "./read";
 
@@ -28,6 +28,13 @@ interface NumberStyle {
   readonly decimalPoint: boolean;
   readonly thousands: boolean;
   readonly exponent: boolean;
+  readonly trailingSign: boolean;
+}
+
+interface HexWidth {
+  readonly bits: bigint;
+  readonly signed: boolean;
+  readonly reads: "convert" | "hexNumber";
 }
 
 interface DecimalText {
@@ -47,9 +54,13 @@ const hyphenMinus = "-";
 
 const plusSign = "+";
 
-const invariantFloat: NumberStyle = { decimal: ".", group: ",", negative: hyphenMinus, positive: plusSign, hyphen: true, decimalPoint: true, thousands: false, exponent: true };
+const invariantFloat: NumberStyle = { decimal: ".", group: ",", negative: hyphenMinus, positive: plusSign, hyphen: true, decimalPoint: true, thousands: false, exponent: true, trailingSign: false };
 
-const invariantInteger: NumberStyle = { decimal: ".", group: ",", negative: hyphenMinus, positive: plusSign, hyphen: true, decimalPoint: false, thousands: false, exponent: false };
+const invariantInteger: NumberStyle = { decimal: ".", group: ",", negative: hyphenMinus, positive: plusSign, hyphen: true, decimalPoint: false, thousands: false, exponent: false, trailingSign: false };
+
+const hexPrefixes = ["0x", "0X", "&h", "&H"] as const;
+
+const convertedPrefixes = ["0X", "&h", "&H"] as const;
 
 const single: BinaryFormat = { significandBits: 24, leastExponent: -126, largest: 3.4028234663852886e38, digits: 9 };
 
@@ -151,7 +162,7 @@ function asNumber(held: unknown, shape: NumberShape, culture: Culture): Read {
   if (typeof held === "boolean") return value(held ? 1 : 0);
   if (isADate(held)) return isMoment(held) ? value(held.getTime()) : nothing;
   if (typeof held !== "string" || isBlank(held)) return nothing;
-  return numberOf(held, styleOf(shape, culture), shape);
+  return numberOf(boundText(held, shape.binder), shape, culture);
 }
 
 function styleOf(shape: NumberShape, culture: Culture): NumberStyle {
@@ -159,9 +170,20 @@ function styleOf(shape: NumberShape, culture: Culture): NumberStyle {
     case "view":
       return viewStyle(shape.of, culture);
     case "invariant":
-      return invariantStyle(shape.of);
+      return shape.binder === "none" ? invariantStyle(shape.of) : boundInvariantStyle(shape.of, culture);
     default:
       return assertNever(shape.text);
+  }
+}
+
+function boundInvariantStyle(of: NumberOf, culture: Culture): NumberStyle {
+  switch (of) {
+    case "integer":
+      return { ...invariantInteger, thousands: culture.integer.group, exponent: culture.integer.exponent };
+    case "fraction":
+      return { ...invariantFloat, thousands: culture.fraction.group, exponent: culture.fraction.exponent };
+    default:
+      return assertNever(of);
   }
 }
 
@@ -179,9 +201,9 @@ function invariantStyle(of: NumberOf): NumberStyle {
 function viewStyle(of: NumberOf, culture: Culture): NumberStyle {
   switch (of) {
     case "integer":
-      return { decimal: culture.decimal, group: culture.group, negative: culture.negative, positive: culture.positive, hyphen: culture.hyphen, decimalPoint: false, thousands: culture.integer.group, exponent: culture.integer.exponent };
+      return { decimal: culture.decimal, group: culture.group, negative: culture.negative, positive: culture.positive, hyphen: culture.hyphen, decimalPoint: false, thousands: culture.integer.group, exponent: culture.integer.exponent, trailingSign: false };
     case "fraction":
-      return { decimal: culture.decimal, group: culture.group, negative: culture.negative, positive: culture.positive, hyphen: culture.hyphen, decimalPoint: true, thousands: culture.fraction.group, exponent: culture.fraction.exponent };
+      return { decimal: culture.decimal, group: culture.group, negative: culture.negative, positive: culture.positive, hyphen: culture.hyphen, decimalPoint: true, thousands: culture.fraction.group, exponent: culture.fraction.exponent, trailingSign: false };
     default:
       return assertNever(of);
   }
@@ -190,27 +212,153 @@ function viewStyle(of: NumberOf, culture: Culture): NumberStyle {
 export function readsAWholeNumberPastItsBounds(text: string, shape: Shape, culture: Culture): boolean {
   if (shape.kind === "nullable") return readsAWholeNumberPastItsBounds(text, shape.inner, culture);
   if (shape.kind !== "number" || shape.of !== "integer") return false;
-  const written = writtenNumber(trimmed(text, isDotNetWhiteSpace), styleOf(shape, culture));
+  const written = wholeNumberText(boundText(text, shape.binder), shape, culture);
   if (written === undefined) return false;
   const exact = decimalText(written);
   return exact.digits.length <= exact.exponent && sideOfBounds(exact, shape) !== 0;
 }
 
-function numberOf(text: string, style: NumberStyle, shape: NumberShape): Read {
-  const written = writtenNumber(shape.of === "integer" ? trimmed(text, isDotNetWhiteSpace) : text, style);
-  if (written === undefined) return nothing;
+function numberOf(text: string, shape: NumberShape, culture: Culture): Read {
   switch (shape.of) {
-    case "integer":
-      return wholeNumberOf(written, shape);
-    case "fraction":
-      return fractionOf(written, shape);
+    case "integer": {
+      const written = wholeNumberText(text, shape, culture);
+      return written === undefined ? nothing : wholeNumberOf(written, shape);
+    }
+    case "fraction": {
+      const written = fractionText(text, shape, culture);
+      return written === undefined ? nothing : fractionOf(written, shape);
+    }
     default:
       return assertNever(shape.of);
   }
 }
 
+function boundText(text: string, binder: NumberBinder): string {
+  switch (binder) {
+    case "none":
+    case "floatingPoint":
+      return text;
+    case "int8":
+    case "uint8":
+    case "int16":
+    case "uint16":
+    case "int32":
+    case "uint32":
+    case "int64":
+    case "uint64":
+    case "int128":
+    case "uint128":
+    case "half":
+    case "double":
+    case "decimal":
+      return trimmed(text, isDotNetWhiteSpace);
+    default:
+      return assertNever(binder);
+  }
+}
+
+function wholeNumberText(text: string, shape: NumberShape, culture: Culture): string | undefined {
+  const width = hexWidthOf(shape.binder);
+  const prefix = hexPrefixLength(text);
+  if (width !== undefined && prefix > 0) return hexText(text.slice(prefix), width);
+  return writtenNumber(text, styleOf(shape, culture));
+}
+
+function hexWidthOf(binder: NumberBinder): HexWidth | undefined {
+  switch (binder) {
+    case "int8":
+      return { bits: 8n, signed: true, reads: "convert" };
+    case "uint8":
+      return { bits: 8n, signed: false, reads: "convert" };
+    case "int16":
+      return { bits: 16n, signed: true, reads: "convert" };
+    case "uint16":
+      return { bits: 16n, signed: false, reads: "convert" };
+    case "int32":
+      return { bits: 32n, signed: true, reads: "convert" };
+    case "uint32":
+      return { bits: 32n, signed: false, reads: "convert" };
+    case "int64":
+      return { bits: 64n, signed: true, reads: "convert" };
+    case "uint64":
+      return { bits: 64n, signed: false, reads: "convert" };
+    case "int128":
+      return { bits: 128n, signed: true, reads: "hexNumber" };
+    case "uint128":
+      return { bits: 128n, signed: false, reads: "hexNumber" };
+    case "none":
+    case "floatingPoint":
+    case "half":
+    case "double":
+    case "decimal":
+      return undefined;
+    default:
+      return assertNever(binder);
+  }
+}
+
+function hexPrefixLength(text: string): number {
+  if (text.startsWith("#")) return 1;
+  return hexPrefixes.some((prefix) => text.startsWith(prefix)) ? 2 : 0;
+}
+
+function hexText(text: string, width: HexWidth): string | undefined {
+  const digits = width.reads === "convert" ? convertedHexDigits(text) : hexNumberDigits(text);
+  if (digits === undefined) return undefined;
+  const read = BigInt("0x" + digits);
+  if (read >= 1n << width.bits) return undefined;
+  return String(width.signed && read >= 1n << (width.bits - 1n) ? read - (1n << width.bits) : read);
+}
+
+function convertedHexDigits(text: string): string | undefined {
+  let at = text.startsWith(plusSign) ? plusSign.length : 0;
+  if (text.startsWith("0x", at) || text.startsWith("0X", at)) at += 2;
+  const start = at;
+  while (at < text.length && isHexDigit(text.charCodeAt(at))) at += 1;
+  return at > start && at === text.length ? text.slice(start) : undefined;
+}
+
+function hexNumberDigits(text: string): string | undefined {
+  const start = pastNumberWhite(text, 0);
+  let at = start;
+  while (at < text.length && isHexDigit(text.charCodeAt(at))) at += 1;
+  return at > start && pastNuls(text, pastNumberWhite(text, at)) === text.length ? text.slice(start, at) : undefined;
+}
+
+function fractionText(text: string, shape: NumberShape, culture: Culture): string | undefined {
+  const prefixed = prefixedStyleOf(shape.binder, culture);
+  if (prefixed !== undefined && convertedPrefixes.some((prefix) => text.startsWith(prefix))) return writtenNumber(text.slice(2), prefixed);
+  return writtenNumber(text, styleOf(shape, culture));
+}
+
+function prefixedStyleOf(binder: NumberBinder, culture: Culture): NumberStyle | undefined {
+  switch (binder) {
+    case "double":
+      return { decimal: culture.decimal, group: culture.group, negative: culture.negative, positive: culture.positive, hyphen: culture.hyphen, decimalPoint: true, thousands: true, exponent: true, trailingSign: false };
+    case "decimal":
+      return { decimal: culture.decimal, group: culture.group, negative: culture.negative, positive: culture.positive, hyphen: culture.hyphen, decimalPoint: true, thousands: true, exponent: false, trailingSign: true };
+    case "none":
+    case "int8":
+    case "uint8":
+    case "int16":
+    case "uint16":
+    case "int32":
+    case "uint32":
+    case "int64":
+    case "uint64":
+    case "int128":
+    case "uint128":
+    case "floatingPoint":
+    case "half":
+      return undefined;
+    default:
+      return assertNever(binder);
+  }
+}
+
 function writtenNumber(text: string, style: NumberStyle): string | undefined {
-  const sign = signAt(text, pastNumberWhite(text, 0), style);
+  const leading = pastNumberWhite(text, 0);
+  const sign = signAt(text, leading, style);
   let at = sign.end;
   let written = sign.written;
   let digits = false;
@@ -236,7 +384,18 @@ function writtenNumber(text: string, style: NumberStyle): string | undefined {
       at = power.end;
     }
   }
-  return pastNuls(text, pastNumberWhite(text, at)) === text.length ? written : undefined;
+  const trailing = trailingPart(text, at, style, sign.end > leading);
+  if (pastNuls(text, trailing.end) !== text.length) return undefined;
+  return trailing.negative ? hyphenMinus + written : written;
+}
+
+function trailingPart(text: string, from: number, style: NumberStyle, signed: boolean): { readonly negative: boolean; readonly end: number } {
+  let at = pastNumberWhite(text, from);
+  if (!style.trailingSign || signed) return { negative: false, end: at };
+  const sign = signAt(text, at, style);
+  if (sign.end === at) return { negative: false, end: at };
+  at = pastNumberWhite(text, sign.end);
+  return { negative: sign.written === hyphenMinus, end: at };
 }
 
 function wholeNumberOf(written: string, shape: NumberShape): Read {
@@ -425,6 +584,10 @@ function isNumberWhite(code: number): boolean {
 
 function isDigit(code: number): boolean {
   return code >= 0x30 && code <= 0x39;
+}
+
+function isHexDigit(code: number): boolean {
+  return isDigit(code) || (code >= 0x41 && code <= 0x46) || (code >= 0x61 && code <= 0x66);
 }
 
 function asBoolean(held: unknown): Read {

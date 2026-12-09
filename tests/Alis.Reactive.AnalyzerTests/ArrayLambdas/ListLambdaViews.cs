@@ -39,6 +39,8 @@ internal static class ListLambdaViews
             public int Units { get; set; }
             public long Count { get; set; }
             public double Ratio { get; set; }
+            public float Weight { get; set; }
+            public float? Flush { get; set; }
             public decimal Price { get; set; }
             public decimal? Cost { get; set; }
             public Money? Fee { get; set; }

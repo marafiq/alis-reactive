@@ -141,6 +141,7 @@ internal sealed class EnumValue
         Name = name;
     }
 
+    [ScalarJson]
     public JsonElement Held { get; }
 
     public string Name { get; }
@@ -155,6 +156,7 @@ internal sealed class FlagValue
         Number = number;
     }
 
+    [ScalarJson]
     public JsonElement Held { get; }
 
     public string Name { get; }
@@ -222,6 +224,7 @@ internal sealed class JsonEnumValue
         Sent = sent;
     }
 
+    [ScalarJson]
     public JsonElement Held { get; }
 
     public JsonElement Sent { get; }
@@ -236,6 +239,7 @@ internal sealed class JsonFlagValue
         Sent = sent;
     }
 
+    [ScalarJson]
     public JsonElement Held { get; }
 
     public long Number { get; }

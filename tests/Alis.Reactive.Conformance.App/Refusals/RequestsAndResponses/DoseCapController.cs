@@ -14,6 +14,12 @@ public sealed class DoseCapController : Controller
     [HttpGet(RefusalPages.DoseCapWithAnInitSetter)]
     public IActionResult WithAnInitSetter() => View("/Refusals/RequestsAndResponses/DoseCapWithAnInitSetter.cshtml", new InitDoseCap());
 
+    [HttpGet(RefusalPages.DoseCapInputWithAGetterAlone)]
+    public IActionResult InputWithAGetterAlone() => View("/Refusals/RequestsAndResponses/DoseCapInputWithAGetterAlone.cshtml", new DoseCap());
+
+    [HttpGet(RefusalPages.DoseCapInputWithAnInitSetter)]
+    public IActionResult InputWithAnInitSetter() => View("/Refusals/RequestsAndResponses/DoseCapInputWithAnInitSetter.cshtml", new InitDoseCap());
+
     [HttpPost(RequestsAndResponsesEndpoints.DoseCaps)]
     public IActionResult Capped([FromBody] DoseCap cap) => Content("Max " + cap.Max.ToString(CultureInfo.InvariantCulture), PlainText);
 

@@ -85,7 +85,11 @@ internal sealed partial class RequestPartsWriter
 
     private Expression When => _guards.Count == 0 ? Literal(true) : _guards.Peek();
 
-    internal int Sends(int stage, string containerId, string model) => Contains(stage, containerId, ModelPlugin.Sends(_writer.Content, containerId, model));
+    internal int Sends(int stage, string containerId, string model)
+    {
+        _writer.Content.SendsContainer(containerId);
+        return Contains(stage, containerId, ModelPlugin.Sends(_writer.Content, containerId, model));
+    }
 
     internal int Input<TRequest, TMember>(int stage, Expression<Func<TRequest, TMember>> member, string inputId, Func<int, int> placed)
     {

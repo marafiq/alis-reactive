@@ -542,6 +542,16 @@
           "defect": "A cast to float from a double or from a whole number past 16 bits, on code ALIS065 does not follow (M4.X64001, D18.6), a lambda a variable holds or a method passes on, is read through where the view renders, so the page counts the dose of 7.300000000000001 as no dose of a float's 7.3 where .NET counts it; it is refused where the view renders: \"'{term}' casts a number to a narrower one, which changes the value as C# computes it and not as the browser does; compare the member itself.\" (D6.12)."
         },
         {
+          "id": "M4.X68001",
+          "rung": "analyzer",
+          "defect": "A float widened to a double, an item's or a value the view holds, in a lambda handed straight to an operation of DataLists, is read through, as C# writes it where a float meets a double, in a comparison, a Sum term, a choice's arm, a cast or a ?? of a float? whose result is a double, so Count(d => d.Weight == 0.1) over a weight of 0.1f counts 1 where .NET, which widens the weight to 0.10000000149011612, counts 0, and Sum(d => d.Weight), the double sum C# binds, totals 0.30000000000000004 over 0.1f and 0.2f where .NET totals 0.30000000447034836: \"'{float}' is a float widened to a double, which .NET reads as the float's binary value, 0.10000000149011612 for 0.1f, and the browser as its text, 0.1; compare it with a float value, such as d => d.Weight == 0.1f, or declare it double or decimal.\" At build by ALIS070, {float} the view's own text of the float, and where the view renders on code it does not follow, M4.X68002 (D6.12, D18.6). new:N18.10."
+        },
+        {
+          "id": "M4.X68002",
+          "rung": "refusal",
+          "defect": "A float widened to a double, on code ALIS070 does not follow (M4.X68001, D18.6), a lambda a variable holds or a method passes on, is read through where the view renders, so the page counts an infusion of 0.1f ml as one of 0.1 ml, totals infusions of 0.1f and 0.2f ml as 0.30000000000000004 ml, and totals a flush of 0.1f ml coalesced with a double as 0.1 ml, where .NET counts none and totals 0.30000000447034836 and 0.10000000149011612; it is refused where the view renders: \"'{float}' is a float widened to a double, which .NET reads as the float's binary value, 0.10000000149011612 for 0.1f, and the browser as its text, 0.1; compare it with a float value, such as d => d.Weight == 0.1f, or declare it double or decimal.\" (D6.12)."
+        },
+        {
           "id": "M4.X47004",
           "rung": "behavior",
           "defect": "A sort whose key reads nothing keeps a list of one item, since JavaScript's toSorted compares nothing in a list of one, so OrderBy(r => r.Carer!.Name, StringComparer.Ordinal) over one resident whose carer is null hands that resident on, where .NET's enumeration of the order throws; every item's key is read before the sort, and one that reads nothing stops the pipeline whatever the list's length (D6.13)."
@@ -550,6 +560,11 @@
           "id": "M4.X47005",
           "rung": "behavior",
           "defect": "A decimal Sum adds its terms exactly past the digits a decimal holds, so refunds of 10000000000000000000000000000, 0.1 and -10000000000000000000000000000 sum to 0.1 where .NET's decimal addition drops the tenth at the second term and sums to 0; a running total past a decimal's 96 bits at its scale drops places, rounding half to even, as .NET adds decimals (D6.11)."
+        },
+        {
+          "id": "M4.X66006",
+          "rung": "refusal",
+          "defect": "ReactivePlan.RequireMembersTheBrowserOrders lets an ordering of a member against a number through: the finder that reads each side for a member of the item keeps what it found on the left, so plan.RequireMembersTheBrowserOrders<OrderedBed>(bed => bed.Beds > 2) passes as an ordering of two members. Each side is read on its own, and the view refuses it where it renders with \"'bed.Beds > 2' orders no two members of the item; pass an ordering such as m => m.Beds > m.Taken.\" (D6.7, M22.D4)."
         }
       ],
       "promises": [
@@ -954,6 +969,30 @@
           "defect": "The cast read through, so the page renders and its count reads 0, where .NET counts 1."
         },
         {
+          "for": "M4.X68002",
+          "page": "The bolus check on the refusals screen: on open the page GETs two infusions the pump logs as floats, Saline of 0.1f ml and Heparin of 0.2f ml, and shows in the count their Count of the condition the view holds in a variable, i => i.Millilitres == bolus, the double 0.1 the round's bolus is, which ALIS070 does not follow.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with M4.X68002's message, naming i.Millilitres.",
+          "opposite": "The infusion round, the same infusions counted by i => i.Millilitres == 0.1f, a float value, renders, and its count reads 1.",
+          "defect": "The float read through, so the page renders and its count reads 1, where .NET, which widens 0.1f to 0.10000000149011612, counts 0."
+        },
+        {
+          "for": "M4.X68002",
+          "page": "The volume total on the refusals screen: on open the page GETs the same two infusions and shows in the total their Sum of the term the view holds in a variable, i => i.Millilitres, which C# binds to the double sum and ALIS070 does not follow.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with M4.X68002's message, naming i.Millilitres.",
+          "opposite": "The infusion round, the same infusions' prescribed volumes, declared decimal, summed by i => i.Prescribed, render, and the total reads 0.3.",
+          "defect": "The float read through, so the page renders and its total reads 0.30000000000000004, where .NET totals 0.30000000447034836."
+        },
+        {
+          "for": "M4.X68002",
+          "page": "The flush total on the refusals screen: on open the page GETs the same two infusions, Saline flushed with 0.1f ml and Heparin with no flush, and shows in the total their Sum of the term the view holds in a variable, i => i.Flush ?? noFlush, a float? coalesced with the double 0.0, which ALIS070 does not follow.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where the view renders with M4.X68002's message, naming i.Flush.",
+          "opposite": "The infusion round, the same infusions counted by i => (i.Flush ?? 0f) == 0.1f, a float coalesced with a float, renders, and its flush count reads 1.",
+          "defect": "The float read through, so the page renders and its total reads 0.1, where .NET totals 0.10000000149011612."
+        },
+        {
           "for": "M4.X47004",
           "page": "The carer handover on the residents screen: on open the page GETs the residents, shows in first-room the Room of the first of OrderBy(r => r.Carer!.Name, StringComparer.Ordinal), then sets handover-status to Ordered; the unassigned handover holds one resident, in room 12, whose carer is null.",
           "gesture": "Open the unassigned handover.",
@@ -968,6 +1007,14 @@
           "outcome": "Past a decimal's digits the charges read 0.3, the hourly rates 0.30000000000000004, the refunds 0, the units 2147483600 and the status Summed.",
           "opposite": "Within a decimal's digits the refunds read 0.1 and the status Summed.",
           "defect": "The refunds added exactly past a decimal's digits, so they read 0.1 on the bill past a decimal's digits."
+        },
+        {
+          "for": "M4.X66006",
+          "page": "A bed ordering view that calls plan.RequireMembersTheBrowserOrders<OrderedBed>(bed => bed.Beds > 2) before it renders its plan.",
+          "gesture": "Open the page.",
+          "outcome": "The page is refused where it renders with \"'bed.Beds > 2' orders no two members of the item; pass an ordering such as m => m.Beds > m.Taken.\"",
+          "opposite": "With bed => bed.Beds > bed.Taken, the page renders and shows Beds of the North ward.",
+          "defect": "The page renders as if the ordering compared two members."
         }
       ],
       "verdicts": [

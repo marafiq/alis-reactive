@@ -192,6 +192,7 @@ internal sealed class OpExpression : Expression
 
     public Operator Op { get; }
 
+    [ArgumentsWhen(nameof(Op), "matches", typeof(Expression), typeof(LitExpression))]
     public IReadOnlyList<Expression> Args { get; }
 }
 

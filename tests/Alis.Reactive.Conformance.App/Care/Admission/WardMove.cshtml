@@ -1,0 +1,28 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Conformance.World
+@using Alis.Reactive.Native.NativeComponents
+@using Alis.Reactive.RequestsAndResponses
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model MovedWard
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Ward move";
+    var plan = Html.ReactivePlan<MovedWard>();
+}
+<h1>Ward move</h1>
+@using (var transfer = Html.BeginRequestContainer(plan, "ward-move"))
+{
+    <input type="hidden" name="Ward" value="North">
+    <input type="hidden" name="Ward" value="South">
+    @(Html.NativeButton("transfer", "Transfer").Reactive(plan, button => button.Click, (clicked, pipeline) => pipeline
+        .Post<MovedWard>(CareEndpoints.WardMoves, request => request.UrlEncoded(transfer.Container, body => { }))
+        .OnSuccess(Content.Text, (moved, pipeline) =>
+        {
+            pipeline.Element("bound-ward").Text.Set(moved.Body);
+            pipeline.Element("sent-ward").Text.Set(moved.Request.Read(sent => sent.Ward));
+        })))
+}
+<p>Bound: <span id="bound-ward">-</span></p>
+<p>Sent: <span id="sent-ward">-</span></p>
+@Html.RenderPlan(plan)

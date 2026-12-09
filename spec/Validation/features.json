@@ -1463,6 +1463,11 @@
           "id": "M8.X49007",
           "rung": "behavior",
           "defect": "An input bound to an item of a list of one-value items shows no binder message, since the registration's walk names none for an item: \"12a\" typed in Amounts[0], an item of a List<int>, reads nothing and the form sends the start, 0, which the endpoint saves with no message. The input's binding carries its host's binder message for a list's item, \"The value '12a' is not valid.\" on net10 (D16.7)."
+        },
+        {
+          "id": "M8.X66003",
+          "rung": "behavior",
+          "defect": "The registration skips a member whose type is one it walks already, so a holder of that type the body creates carries no start: Set(referral => referral.Onward!.Copies, 1) over a Referral whose Onward is a Referral that starts with Status ready fails RuleFor(referral => referral.Onward!.Status).Equal(\"ready\") in the browser, where the endpoint creates Onward with Status ready and passes it. The registration walks a repeated type along the paths the rules read, as far as they reach, and carries each holder's start there (D16.6, Validation.tla:NewHolderAgrees)."
         }
       ],
       "promises": [
@@ -1593,6 +1598,14 @@
           "outcome": "\"The value '12a' is not valid.\" shows in First dose, net10's binder's message for Amounts[0]=12a in form data, saved stays empty, and no request reaches the endpoint (D16.7).",
           "opposite": "Typing 5 in First dose's Amount and 6 in Second dose's and clicking Save shows 5, 6 in saved with no message.",
           "defect": "First dose's Amount carries no binder message, so 12a reads nothing, the form sends the start, 0, and saved shows 0, 0 with no message."
+        },
+        {
+          "for": "M8.X66003",
+          "page": "An onward referral page whose Refer onward button POSTs a Referral in JSON with Set(referral => referral.Onward!.Copies, 1), checked by ReferralRules, whose rule RuleFor(referral => referral.Onward!.Status).Equal(\"ready\").WithMessage(\"The onward referral is not ready.\") reads a member of Onward, a Referral that starts with Status ready; the endpoint checks the body and answers Onward's status and copies into Referred. Refer onward as a draft also sets Onward's Status to draft.",
+          "gesture": "Click Refer onward.",
+          "outcome": "The request is sent and Referred reads Onward ready, 1 copy.",
+          "opposite": "Refer onward as a draft is refused in the browser: nothing is sent and Referred stays empty.",
+          "defect": "The browser reads Onward's Status as missing, refuses the referral and sends nothing, so Referred stays empty."
         }
       ],
       "verdicts": [
@@ -2406,6 +2419,16 @@
           "id": "M8.X49008",
           "rung": "behavior",
           "defect": "A text of white space alone that a query or form data sends is checked as the text it holds, where net10's binder binds null for it: on a GET, Query(x => x.Name, \"   \") passes NotNull in the browser and the endpoint refuses the request the browser sent. The registration carries what such a text binds on its host, as the empty text on net10 and as itself on MVC 5, and the check reads each sent field and input by it (D16.5)."
+        },
+        {
+          "id": "M8.X66004",
+          "rung": "behavior",
+          "defect": "The endpoint's check leaves out the action's other arguments but one of the request's own type, so a refusal of that argument, filter.Count=abc under [FromQuery] FilteredNote filter beside the [FromBody] FilteredNote the check reads, fails the body's check and the endpoint answers 400 for a body its validator passes. An entry whose first name is the binding name of another argument is that argument's whatever its type (D16.4)."
+        },
+        {
+          "id": "M8.X66005",
+          "rung": "behavior",
+          "defect": "A live check of two containers reads an input once in each, and the text a read refused is kept by the input's id, so the second read replaces the first: a value that reads 12a and then 12 shows no binder's message for the check that read 12a. Each read keeps the text it refused, so each container's check shows the binder's message of what it read (D16.7)."
         }
       ],
       "promises": [
@@ -2709,6 +2732,22 @@
           "outcome": "Notices shows \"Notices: error: Name the visitor.\", found stays empty, and no request reaches the endpoint, since net10 binds null for a text of white space alone (D16.5).",
           "opposite": "Clicking Find Ruth shows Found Ruth in found.",
           "defect": "The browser checks the name as the three spaces it holds, so NotNull passes and the request reaches the endpoint, which binds null and refuses it."
+        },
+        {
+          "for": "M8.X66004",
+          "page": "A filtered notes page whose Save the note filtered by abc button POSTs a FilteredNote in JSON with Set(note => note.Text, \"Bed by the window\") to the endpoint with ?filter.Count=abc, checked by FilteredNoteRules; the action takes [FromBody] FilteredNote note and [FromQuery] FilteredNote filter, checks the note and answers its text and the filter's count, or that it refused the count, into Noted. Save the note filtered by 3 sends ?filter.Count=3.",
+          "gesture": "Click Save the note filtered by abc.",
+          "outcome": "Noted reads Bed by the window, filtered by a count it refused.",
+          "opposite": "Save the note filtered by 3 shows Bed by the window, filtered by 3.",
+          "defect": "The check adds the filter's refusal, the endpoint answers 400 and Noted stays empty."
+        },
+        {
+          "for": "M8.X66005",
+          "page": "A dose tally page whose live container dose-tally holds the live container dose-entry, which renders a text box for m => m.Dose.Count labelled Doses given under DoseTallyRules, RuleFor(tally => tally.Dose.Count).LessThan(20).WithMessage(\"Count fewer than 20 doses.\"); the page's own script cleans the box's value once it is read in a turn, so the first read in a turn answers the typed text and a later one its digits alone.",
+          "gesture": "Type 12a in Doses given and press Tab.",
+          "outcome": "\"The value '12a' is not valid for Count.\" shows beside Doses given.",
+          "opposite": "Typing 30 and pressing Tab shows \"Count fewer than 20 doses.\" in its place.",
+          "defect": "No message shows, since the check reads the second read's text, which the box held as a number."
         }
       ],
       "verdicts": []

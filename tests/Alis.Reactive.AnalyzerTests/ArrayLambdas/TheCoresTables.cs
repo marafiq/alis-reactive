@@ -44,6 +44,10 @@ internal static class TheCoresTables
 
     internal static IReadOnlySet<string> Chars() => TypesIn(FieldNamed(Parsed(ComparedTypesFile), "Chars"));
 
+    internal static IReadOnlySet<string> Floats() => TypesIn(FieldNamed(Parsed(ComparedTypesFile), "Floats"));
+
+    internal static IReadOnlySet<string> Doubles() => TypesIn(FieldNamed(Parsed(ComparedTypesFile), "Doubles"));
+
     internal static IReadOnlyDictionary<string, string> Keys()
         => TypeRows(MethodNamed(Parsed("Conditions/Keys.cs"), "Written"))
             .Concat(TypeRows(MethodNamed(Parsed("Conditions/Keys.Net10.cs"), "AddTheHostsOwn")))

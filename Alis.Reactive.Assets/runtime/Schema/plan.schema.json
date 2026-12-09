@@ -582,6 +582,9 @@
         },
         "precision": {
           "$ref": "#/$defs/NumberPrecision"
+        },
+        "binder": {
+          "$ref": "#/$defs/NumberBinder"
         }
       },
       "required": [
@@ -591,7 +594,8 @@
         "overflow",
         "least",
         "most",
-        "precision"
+        "precision",
+        "binder"
       ],
       "additionalProperties": false
     },
@@ -618,6 +622,25 @@
         "double",
         "single",
         "half"
+      ]
+    },
+    "NumberBinder": {
+      "enum": [
+        "none",
+        "int8",
+        "uint8",
+        "int16",
+        "uint16",
+        "int32",
+        "uint32",
+        "int64",
+        "uint64",
+        "int128",
+        "uint128",
+        "floatingPoint",
+        "half",
+        "double",
+        "decimal"
       ]
     },
     "BooleanShape": {
@@ -943,27 +966,72 @@
       "additionalProperties": false
     },
     "OpExpression": {
-      "type": "object",
-      "properties": {
-        "kind": {
-          "const": "op"
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "op"
+            },
+            "op": {
+              "const": "matches"
+            },
+            "args": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "$ref": "#/$defs/Expression"
+                },
+                {
+                  "$ref": "#/$defs/LitExpression"
+                }
+              ],
+              "items": false,
+              "minItems": 2
+            }
+          },
+          "required": [
+            "kind",
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
         },
-        "op": {
-          "$ref": "#/$defs/Operator"
-        },
-        "args": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/Expression"
-          }
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "op"
+            },
+            "op": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/Operator"
+                },
+                {
+                  "not": {
+                    "enum": [
+                      "matches"
+                    ]
+                  }
+                }
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Expression"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
         }
-      },
-      "required": [
-        "kind",
-        "op",
-        "args"
-      ],
-      "additionalProperties": false
+      ]
     },
     "Operator": {
       "enum": [
@@ -2409,7 +2477,13 @@
     "EnumValue": {
       "type": "object",
       "properties": {
-        "held": {},
+        "held": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
         "name": {
           "type": "string"
         }
@@ -2442,7 +2516,13 @@
     "FlagValue": {
       "type": "object",
       "properties": {
-        "held": {},
+        "held": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
         "name": {
           "type": "string"
         },
@@ -2587,7 +2667,13 @@
     "JsonEnumValue": {
       "type": "object",
       "properties": {
-        "held": {},
+        "held": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
         "sent": {}
       },
       "required": [
@@ -2618,7 +2704,13 @@
     "JsonFlagValue": {
       "type": "object",
       "properties": {
-        "held": {},
+        "held": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
         "number": {
           "type": "integer"
         },

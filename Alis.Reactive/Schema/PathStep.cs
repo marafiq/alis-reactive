@@ -47,6 +47,8 @@ internal sealed class MemberStep : PathStep
         _name = name;
     }
 
+    internal string Name => _name;
+
     internal override void Write(Utf8JsonWriter writer) => writer.WriteStringValue(_name);
 }
 

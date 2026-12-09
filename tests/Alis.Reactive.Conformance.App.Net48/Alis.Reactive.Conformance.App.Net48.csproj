@@ -52,6 +52,7 @@
     <Compile Include="$(ConformanceApp)Care/Round/LeastDoseRound.cs" Link="ConformanceApp/Care/Round/LeastDoseRound.cs" />
     <Compile Include="$(ConformanceApp)Care/Round/SupplyRestock.cs" Link="ConformanceApp/Care/Round/SupplyRestock.cs" />
     <Compile Include="$(ConformanceApp)Care/Round/SupplyInvoice.cs" Link="ConformanceApp/Care/Round/SupplyInvoice.cs" />
+    <Compile Include="$(ConformanceApp)Care/Round/SupplyOrder.cs" Link="ConformanceApp/Care/Round/SupplyOrder.cs" />
     <TwinView Include="$(ConformanceApp)**/*.Net48.cshtml" Exclude="$(ConformanceApp)bin/**;$(ConformanceApp)obj/**" />
     <TwinView Include="$(ConformanceApp)World/Ready.cshtml" />
     <TwinView Include="$(ConformanceApp)Refusals/RequestsAndResponses/RoundsBoard.cshtml" />
@@ -78,6 +79,7 @@
     <TwinView Include="$(ConformanceApp)Care/Round/LeastDoseRound.cshtml" />
     <TwinView Include="$(ConformanceApp)Care/Round/SupplyRestock.cshtml" />
     <TwinView Include="$(ConformanceApp)Care/Round/SupplyInvoice.cshtml" />
+    <TwinView Include="$(ConformanceApp)Care/Round/SupplyOrder.cshtml" />
   </ItemGroup>
 
   <Target Name="LayOutTheSite" AfterTargets="Build" DependsOnTargets="CopyAlisReactiveBrowserFiles">

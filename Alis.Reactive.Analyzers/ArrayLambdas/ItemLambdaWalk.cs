@@ -16,6 +16,7 @@ internal enum Refusal
     CastsADecimal,
     CoalescesByTheAppsConversion,
     ReadsACharAsItsNumber,
+    WidensAFloat,
 }
 
 internal sealed class Refused
@@ -252,6 +253,12 @@ internal sealed class ItemLambdaWalk
             return;
         }
 
+        if (ComparedTypes.WidensAFloat(coalesce.Value.Type, coalesce.Type))
+        {
+            Refuse(Refusal.WidensAFloat, coalesce.Value);
+            return;
+        }
+
         Term(coalesce.Value);
         Term(coalesce.WhenNull);
     }
@@ -273,6 +280,12 @@ internal sealed class ItemLambdaWalk
                     Refuse(refusal, conversion.Operand);
                     return null;
                 }
+            }
+
+            if (ComparedTypes.WidensAFloat(conversion.Operand.Type, conversion.Type))
+            {
+                Refuse(Refusal.WidensAFloat, conversion.Operand);
+                return null;
             }
 
             if (TakesTheValue(conversion) && ReadsAnItem(conversion.Operand)) return conversion;

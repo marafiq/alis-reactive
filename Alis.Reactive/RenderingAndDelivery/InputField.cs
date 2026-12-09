@@ -51,6 +51,7 @@ public sealed partial class InputField<TModel, TValue>
     private Rendered<TComponent, TModel> Registers<TComponent>(Func<Rendered<TComponent, TModel>> render)
         where TComponent : Component, IInputComponent, new()
     {
+        if (_bound.WrittenByNoBinder) _plan.Writer.Content.RendersAnInputNoBinderWrites(Name);
         if (_plan.Writer.Content.HasRendered(Id))
         {
             throw new InvalidOperationException(

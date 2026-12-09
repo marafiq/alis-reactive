@@ -42,3 +42,4 @@ ALIS066 | Alis.Reactive.Analyzers | Error | A list's lambda converts by no conve
 ALIS067 | Alis.Reactive.Analyzers | Error | A list's lambda casts no decimal to or from a float or a double
 ALIS068 | Alis.Reactive.Analyzers | Error | A list's lambda coalesces values of one type
 ALIS069 | Alis.Reactive.Analyzers | Error | A list's lambda reads a char as a char
+ALIS070 | Alis.Reactive.Analyzers | Error | A list's lambda widens no float to a double

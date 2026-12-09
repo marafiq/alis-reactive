@@ -271,6 +271,15 @@ Terms used throughout:
     `Int128` and `UInt128` an integer's, held to ±9007199254740991 as a `long` and a `ulong` are (M7.X62006). An integer's
     text is trimmed of the white space `char.IsWhiteSpace` accepts before it is parsed, as both hosts' integer
     converter trims it (M2.X62007).
+    C# writes the converter or binder the host reads the member's .NET type through as its number shape's `binder`,
+    and the browser reads the text as that one does. An integer's text from `#`, `0x`, `0X`, `&h` or `&H` reads
+    as hexadecimal, as the converter's `Convert.ToInt32(rest, 16)` and its siblings read it, wrapped at the type's
+    width, so `#10` binds 16 and `#FFFFFFFF` binds -1 for an `int` and 4294967295 for a `long` (M2.X67001).
+    net10's `Half` converter trims the text as the integer converter does, and its `double`, `float` and `decimal`
+    binders trim nothing (M2.X67003). net48's `double`, `float` and `decimal` converters trim the text and, by the
+    precedence of their prefix test, read the rest past `0X`, `&h` or `&H` with `Convert.ToDouble`,
+    `Convert.ToSingle` or `Convert.ToDecimal` under the view's culture, so under en-US `0X1,001.5` binds 1001.5
+    and `&h1,000.5-` binds -1000.5 (M2.X67004).
     So under de-DE, `1.5` reads 15 on net10 and nothing on net48, as each server binds it. The sign before the
     number and before its exponent is the culture's, and a hyphen-minus too where the plan's `hyphen` holds, so under
     sv-SE, whose negative sign is U+2212, `−7` and `-7` both read -7 (M2.X44002). C# writes a number shape's
@@ -287,7 +296,8 @@ Terms used throughout:
   - A URL parameter's text converts to a number under the invariant culture, as both hosts bind the query: an
     integer's with `NumberStyles.Integer`, which takes no decimal point and no exponent, so `?beds=7.0` binds the
     member's start (`probe:mvc5-int-integer-style`, `probe:core-form-int-culture`, M2.X44001), a fraction's with
-    `NumberStyles.Float`.
+    `NumberStyles.Float`, and on net10 with the group separator too, as its binders and its `Half` converter take
+    `AllowThousands`, so `?kilograms=1,000` binds 1000 (M2.X67002).
   - A number shows as text the way .NET writes it under the view's culture: JavaScript's shortest digits,
     the culture's decimal separator and negative sign, no group separator, so under sv-SE -7 shows `−7` (M2.X44002).
     A double below 1E-04 or from 1E+17 up is written in .NET's exponent form, `E`, the culture's sign and at least two digits (`probe:core-number-text-culture`,
@@ -802,7 +812,8 @@ Terms used throughout:
   which a component's rows hold whether its view handed them or a step set them from a reply (D7.7, X7.20), an ordering against
   a value written as text refused as a list's lambda refuses one (M22.D4; the owner, 2026-11-17). An ordering of two
   members of the item in a template condition is held to D6.12's rule for two members, through
-  `ReactivePlan.RequireMembersTheBrowserOrders` (M22.D4, M22.X11).
+  `ReactivePlan.RequireMembersTheBrowserOrders` (M22.D4, M22.X11), which reads each side for a member of the item on its
+  own, so a member ordered against a number is refused (M4.X66006).
 - D6.8 A list's lambda takes one of two forms, by what an item is. An item of `LiveObjects<T>` is a live object:
   its lambda is a delegate over the item's declaration, `bed => bed.Resident`, run once when the view renders with
   the item bound to the `fn`'s parameter, and its members are required (D4.1). An item of a list of data is a C#
@@ -915,6 +926,15 @@ Terms used throughout:
     bits where the browser keeps its double: `(float)d.Milligrams == 7.3f` holds in .NET for a dose of
     7.300000000000001 and fails in the browser. C# writes the conversion a `float` meets as that cast, so
     `d.Units == 2.5f` over an `int` is refused as `(float)d.Units` (M4.X64001, M4.X64002).
+  - A `float` widened to a `double` is refused, an item's or a value the view holds (M4.X68001, M4.X68002): .NET
+    widens the float's binary value, 0.1f to 0.10000000149011612, where the browser holds the float's text, 0.1, parsed
+    as a double. So `d.Weight == 0.1` counts a weight of 0.1f in the browser and not in .NET, and `Sum(d => d.Weight)`,
+    which C# binds to the `double` sum of each weight widened, totals 0.30000000447034836 over 0.1f and 0.2f in .NET
+    where the browser adds 0.1 and 0.2 to 0.30000000000000004. C# writes the widening wherever a `float` meets a
+    `double`: a comparison, a `Sum` term, a choice's arm, a cast, and a `??` of a `float?` whose result is a `double`.
+    A `float` compared with a `float`, and a float constant the compiler folds into its `double` (`d.Ratio == 7.3f`),
+    read as .NET reads them, since a float's shortest text parses to a double that equals and orders as the float
+    does. Arithmetic over a float has no browser form (X6.2).
   - A cast between `decimal` and `float` or `double` is refused (X6.50): .NET rounds `(decimal)0.30000000000000004` to
     0.3 and `(double)1E-28m` to 1.0000000000000001E-28, where the browser keeps the number it parsed. A whole number
     converted to `decimal` keeps its value, and the lambda reads through it (X6.51). A `char` converted to a number,
@@ -1889,7 +1909,7 @@ Terms used throughout:
   | a nullable value type | an empty field, which binds a null item (`probe:core-query-nullable-enum-items`, `probe:mvc5-empty-list-item-null`) |
   | text | an empty field, which binds a null item on .NET 10 (`probe:core-query-text-items`, `probe:core-form-text-items`) and an empty text on MVC 5 (`probe:mvc5-empty-text-item`), as the check reads it (D16.5) |
   | a non-nullable value type | the request stops, since no field binds back as nothing |
-  | an object | the request stops: an empty field ends the list at that item on net10 (`probe:core-query-list-of-objects-empty-item`) and binds a null item on MVC 5, and an item left out ends the list there on both hosts (`probe:core-query-list-of-objects-gap`, `probe:mvc5-list-ends-at-missing-index`) |
+  | an object | the request stops: an empty field ends the list at that item on net10 (`probe:core-query-list-of-objects-empty-item`) and binds a null item on MVC 5, and an item left out ends the list there on both hosts (`probe:core-query-list-of-objects-gap`, `probe:mvc5-list-ends-at-missing-index`); an item is left out when no input inside the container sends a field of it, a list input that holds no value among them, so the request stops before it sends a field past it (M6.X66001) |
   | an object that sends no field, each of its fields left out where it holds a start its form cannot write or reads nothing | the request stops, since an item left out ends the list there on both hosts; a request's member that can be left out, with no member of its item always sent, is refused where the view renders |
 
   An input bound to a list position whose item is itself a list is refused where the view renders, since a list that
@@ -2052,7 +2072,10 @@ Terms used throughout:
     setter and no constructor parameter, is refused where the view renders (M6.X49004): the endpoint keeps its start
     whatever the request sends, so the browser would check a value the endpoint never binds. A path member fills its
     URL and is not refused, and neither is a member the app's JSON options leave out: their contract holds no setter
-    for it, and MVC's binder writes it by its C# setter in a query or form.
+    for it, and MVC's binder writes it by its C# setter in a query or form. An input bound to such a member inside a
+    request container that a request of its plan sends is refused where the view renders (M6.X66002), since the
+    container sends what it holds and the binder keeps the start; one in a container no request sends, or outside every
+    container, renders as MVC renders it.
   - The keys carry no parameter prefix. A parameter with no binding name binds them when no key is named like it
     (`probe:core-query-parameter-prefix`, `probe:mvc5-prefix-exact-key`); a parameter that names a prefix
     (`[Bind(Prefix)]`, net10's `[FromQuery(Name)]`) binds only prefixed keys (`probe:core-query-bind-prefix`,
@@ -2550,7 +2573,8 @@ contract `HttpSend`, which is no node kind, and its wire forms, `enum` and `flag
   every block inside them (D8.8); the steps after the request do not read it, since no door hands them the reply
   (`ReplyOutsideItsRoute`, `Schema.tla:RefsReadTheirBlock`).
   The reply reads back a member the request sent in its path, query or form data, under the steps the plan sent it
-  by: a dictionary key of digits stays its text, so an input bound to `Codes["007"]` reads back under `"007"`. The
+  by: a dictionary key of digits stays its text, so an input bound to `Codes["007"]` reads back under `"007"`. A name
+  two hidden inputs share reads back its first value, as form data binds it (D13.4, M6.X66009). The
   plan keeps no sent JSON body, so
   a read of a member the request sent in its JSON body, or of the request whole when that body sends a member, is
   refused where the view renders; the cure is the value read from its source, or the member sent in the path, query
@@ -4191,7 +4215,7 @@ and a request's state, which no node holds: it is its `request` statement's, in 
   - It adds the binder's refusal of a text a member's type cannot hold, under the member's binding name with the
     message of D16.7, and runs no rule of that member.
   - It adds no refusal of another of the action's arguments (M8.X49005): on net10 an entry whose first name is the
-    binding name of another argument, or of a member of another object argument that the request type does not hold,
+    binding name of another argument, one of the request's own type among them (M8.X66004), or of a member of another object argument that the request type does not hold,
     is that argument's, by its binder or by MVC's validation of its attributes, and the action reads it from its
     `ModelState`. MVC 5 hands the controller no argument of its action, so on net48 the door adds only an entry whose
     first name is a member MVC 5's own metadata binds on the request's type (gap 29): the framework sends each of
@@ -4285,7 +4309,9 @@ and a request's state, which no node holds: it is its `request` statement's, in 
     start of each member a check reads, where the view renders, from the binding of the path down to it, as D4.2 reads
     data: a populated member's start hangs on its holder's, so one start per type cannot hold it (`spec/NOTES.md`, the
     second start probe). The model's path starts at the validator's `T`, an item's at `RuleForEach`'s `TElement`. The
-    plan carries each in the registration.
+    plan carries each in the registration. A type that holds a member of its own type is walked along the paths the
+    rules read, as far as they reach, so a holder of that type the body creates carries its start as any other does
+    (M8.X66003, `Validation.tla:NewHolderAgrees`).
   - No hand reflection builds a start: the `Activator`, `GetConstructors` and `GetValue` reads of
     `ModelDefaults` leave (B11).
   - A type the endpoint's binder cannot create is refused where the view renders: on net48, a type with no
@@ -4294,6 +4320,8 @@ and a request's state, which no node holds: it is its `request` statement's, in 
   binder's message, "The value '{text}' is not valid for {name}." (`probe:core-form-value-messages`,
   `probe:mvc5-value-invalid-message`), and the request is not sent.
   - {name} is the member's name as the validator names it, and the door writes the same text.
+  - Each read of a container keeps the text it refused: a check of two containers that each read one input shows the
+    binder's message of what its own read held, since a getter answers each read on its own (M8.X66005).
   - The member's other readers read its start, as the endpoint binds it.
   - Each input's binding carries the message for its member, and an `Input` sent under a request member carries
     that member's, which C# writes, so every bound path holds it whatever the validator's walk reaches: a member at any
@@ -5589,7 +5617,7 @@ plans (Q19).
   rule the build sees is refused where the view renders means both.
   - Moved to an analyzer, by family: ALIS030, the request (X9.5, X9.7, X9.12, X10.18, X10.25, X14.6, X20.6;
     N18.7); ALIS031, `ShowValidationErrors` outside a route (X16.21; N18.8); ALIS032, blocks (X5.13, X5.14, X6.8, X8.5, X8.9,
-    X8.16, X8.17, X8.18, X8.25, X11.1, X17.13, X17.19; N18.9); ALIS060 and ALIS061, a member lambda handed straight to an input's door (X14.13, X14.14; N18.10); ALIS062 to ALIS069, a lambda handed straight to an operation of `DataLists` (X6.2, X6.17, X6.13, X6.14, X6.49, X6.50, X6.33, M4.X61001; N18.10); ALIS033, the other lambdas, member lambdas and literals (X2.5,
+    X8.16, X8.17, X8.18, X8.25, X11.1, X17.13, X17.19; N18.9); ALIS060 and ALIS061, a member lambda handed straight to an input's door (X14.13, X14.14; N18.10); ALIS062 to ALIS070, a lambda handed straight to an operation of `DataLists` (X6.2, X6.17, X6.13, X6.14, X6.49, X6.50, X6.33, M4.X61001, M4.X68001; N18.10); ALIS033, the other lambdas, member lambdas and literals (X2.5,
     X3.11, X4.12, X6.6, X6.10, X6.18, X6.21, X6.22, X6.23, X6.25, X6.30,
     X6.31, X6.38, X8.2, X8.10, X14.3; N18.10); ALIS006, the validator (X16.11, X16.12, X16.13,
     X16.14, X16.28, X16.29, X16.32 to X16.35; N18.11); ALIS034, declarations (X17.5, X17.18, X17.27; N18.12); ALIS035, a row action's link (X17.32;
@@ -5669,7 +5697,7 @@ shapes, starts and the payload's path of each event.
   an interface or `Nullable<T>` declares (D14.3); a dictionary of dates
   written into a live member (D3.13); a constant literal no live number holds (D7.7, X7.13); in a list's lambda and a pipeline condition, a term outside the identity table
   (D6.5), a view value that computes (D6.7), and each comparison, ordering, cast, coalesce and lookup D6.12 to D6.14
-  and N8.2 refuse by the types they read; a constant pattern outside D16.11's closed set (D6.15); in a pipeline condition, a constant `MinLength` below zero (M3.D1, M3.X4); a constant position below zero given to `At` (D1.1, M4.X10). Of it, ALIS060 and ALIS061 hold the input of a member an interface or `Nullable<T>` declares on a member lambda handed straight to `InputField`, `PartialFor`, `Pipeline<TModel>.Input` or `IdGenerator.For`, and ALIS062 to ALIS069 hold, on a lambda handed straight to an operation of `DataLists` and the lambdas it passes to `Any`, `All` and `Count`, a call outside the table (X6.2), a comparison by the culture (X6.17), an ordering (X6.13), a cast that narrows (X6.14), a user-defined conversion (X6.49), a cast to or from `decimal` (X6.50), a `??` that converts its left side (X6.33) and a `char` read as its number (M4.X61001); a lambda a variable holds or a method passes on is code they do not follow (D18.6).
+  and N8.2 refuse by the types they read; a constant pattern outside D16.11's closed set (D6.15); in a pipeline condition, a constant `MinLength` below zero (M3.D1, M3.X4); a constant position below zero given to `At` (D1.1, M4.X10). Of it, ALIS060 and ALIS061 hold the input of a member an interface or `Nullable<T>` declares on a member lambda handed straight to `InputField`, `PartialFor`, `Pipeline<TModel>.Input` or `IdGenerator.For`, and ALIS062 to ALIS070 hold, on a lambda handed straight to an operation of `DataLists` and the lambdas it passes to `Any`, `All` and `Count`, a call outside the table (X6.2), a comparison by the culture (X6.17), an ordering (X6.13), a cast that narrows (X6.14), a user-defined conversion (X6.49), a cast to or from `decimal` (X6.50), a `??` that converts its left side (X6.33), a `char` read as its number (M4.X61001) and a `float` widened to a `double` (M4.X68001); a lambda a variable holds or a method passes on is code they do not follow (D18.6).
 - `N18.11` new: ALIS006 kept as an error, the validator analyzer: a condition with no browser form outside
   `WhenOnServer` and `UnlessOnServer`, a constant pattern outside D16.11's closed set or with an option other than
   `CultureInvariant`, a `PrecisionScale` that counts trailing zeros, an emptiness check of a dictionary, a message the

@@ -201,10 +201,9 @@ public sealed class PlanContract
         var name = Reserve(type);
         if (!type.IsSealed) throw new GrammarRefusedException($"{name} is a node of the plan and is not sealed.");
 
-        var typeScript = new StringBuilder("export interface ").Append(name).Append(" {\n");
-        var properties = new JsonObject();
-        var required = new JsonArray();
-        if (kind is { IsProperty: false }) Member(kind.Member, Constant(kind.Text));
+        var members = new List<(string Name, Reference Reference)>();
+        var cases = new List<Case>();
+        if (kind is { IsProperty: false }) members.Add((kind.Member, Constant(kind.Text)));
 
         foreach (var property in info.Properties)
         {
@@ -213,22 +212,78 @@ public sealed class PlanContract
                 throw new GrammarRefusedException($"{member} is nullable; every field of a node is required and none holds null as a state.");
             var isThePlansVersion = type == _root && property.Name == VersionMember;
             var isTheContractsKind = kind is { IsProperty: true } && property.Name == kind.Member;
-            Member(property.Name, isTheContractsKind ? Constant(kind!.Text)
-                : isThePlansVersion ? Constant(property.Get!(RuntimeHelpers.GetUninitializedObject(type))!) : Limited(Visit(property.PropertyType, member), property, member));
+            members.Add((property.Name, isTheContractsKind ? Constant(kind!.Text)
+                : isThePlansVersion ? Constant(property.Get!(RuntimeHelpers.GetUninitializedObject(type))!) : Limited(Visit(property.PropertyType, member), property, member)));
+            cases.AddRange(CasesOf(property, info, member));
         }
 
-        typeScript.Append('}');
-        _declarations[name] = new Declaration(
-            typeScript.ToString(),
-            new JsonObject { ["type"] = "object", ["properties"] = properties, ["required"] = required, ["additionalProperties"] = false });
+        _declarations[name] = cases.Count == 0
+            ? new Declaration("export interface " + name + " " + Body(members), ObjectSchema(members))
+            : ByCase(name, members, cases);
         return name;
+    }
 
-        void Member(string member, Reference reference)
+    private IEnumerable<Case> CasesOf(JsonPropertyInfo property, JsonTypeInfo info, string member)
+    {
+        if (property.AttributeProvider is not MemberInfo declared) yield break;
+        foreach (var limit in declared.GetCustomAttributes(inherit: false).Where(limit => limit.GetType().FullName == "Alis.Reactive.Schema.ArgumentsWhenAttribute"))
         {
-            typeScript.Append("  readonly ").Append(member).Append(": ").Append(reference.TypeScript).Append(";\n");
-            properties[member] = reference.Schema;
+            var on = (string)LimitOf(limit, "On");
+            var chosen = info.Properties.SingleOrDefault(candidate => candidate.AttributeProvider is MemberInfo candidateMember && candidateMember.Name == on)
+                ?? throw new GrammarRefusedException($"{member} takes its arguments by {on}, which its node does not hold.");
+            var arguments = ((Type[])LimitOf(limit, "Arguments")).Select(argument => Visit(argument, member)).ToList();
+            yield return new Case(chosen.Name, (string)LimitOf(limit, "Chosen"), property.Name, arguments);
+        }
+    }
+
+    private Declaration ByCase(string name, IReadOnlyList<(string Name, Reference Reference)> members, IReadOnlyList<Case> cases)
+    {
+        var on = cases[0].On;
+        var chosen = members.Single(member => member.Name == on).Reference;
+        var texts = cases.Select(@case => @case.Chosen).ToList();
+        if (_declarations.TryGetValue(chosen.TypeScript, out var choice) && choice.Schema["enum"] is JsonArray written)
+        {
+            var missing = texts.FirstOrDefault(text => !written.Any(case_ => case_?.GetValue<string>() == text));
+            if (missing is not null) throw new GrammarRefusedException($"{name}.{on} has no case '{missing}' to take its arguments by.");
+        }
+
+        var variants = cases.Select(@case => (IReadOnlyList<(string Name, Reference Reference)>)members.Select(member =>
+            member.Name == on ? (member.Name, Constant(@case.Chosen)) : member.Name == @case.Arguments ? (member.Name, Tuple(@case.Types)) : member).ToList()).ToList();
+        var other = new Reference("Exclude<" + chosen.TypeScript + ", " + string.Join(" | ", texts.Select(text => JsonSerializer.Serialize(text))) + ">",
+            new JsonObject { ["allOf"] = new JsonArray(chosen.Schema.DeepClone(), new JsonObject { ["not"] = new JsonObject { ["enum"] = new JsonArray(texts.Select(text => (JsonNode)text).ToArray()) } }) });
+        variants.Add(members.Select(member => member.Name == on ? (member.Name, other) : member).ToList());
+        return new Declaration(
+            "export type " + name + " = " + string.Join(" | ", variants.Select(Body)) + ";",
+            new JsonObject { ["oneOf"] = new JsonArray(variants.Select(variant => (JsonNode)ObjectSchema(variant)).ToArray()) });
+    }
+
+    private static Reference Tuple(IReadOnlyList<Reference> items)
+        => new("readonly [" + string.Join(", ", items.Select(item => item.TypeScript)) + "]", new JsonObject
+        {
+            ["type"] = "array",
+            ["prefixItems"] = new JsonArray(items.Select(item => item.Schema.DeepClone()).ToArray()),
+            ["items"] = false,
+            ["minItems"] = items.Count,
+        });
+
+    private static string Body(IReadOnlyList<(string Name, Reference Reference)> members)
+    {
+        var body = new StringBuilder("{\n");
+        foreach (var (member, reference) in members) body.Append("  readonly ").Append(member).Append(": ").Append(reference.TypeScript).Append(";\n");
+        return body.Append('}').ToString();
+    }
+
+    private static JsonObject ObjectSchema(IReadOnlyList<(string Name, Reference Reference)> members)
+    {
+        var properties = new JsonObject();
+        var required = new JsonArray();
+        foreach (var (member, reference) in members)
+        {
+            properties[member] = reference.Schema.DeepClone();
             required.Add(member);
         }
+
+        return new JsonObject { ["type"] = "object", ["properties"] = properties, ["required"] = required, ["additionalProperties"] = false };
     }
 
     private Reference Limited(Reference reference, JsonPropertyInfo property, string member)
@@ -239,7 +294,8 @@ public sealed class PlanContract
             reference = limit.GetType().FullName switch
             {
                 "Alis.Reactive.Schema.NotOfKindAttribute" => NotOfKind(reference, (Type)LimitOf(limit, "Kind"), member),
-                "Alis.Reactive.Schema.WholeNumberFromAttribute" => new Reference(reference.TypeScript,
+                "Alis.Reactive.Schema.WholeNumberFromAttribute" => new Reference(
+                    string.Join(" | ", Enumerable.Range((int)LimitOf(limit, "Least"), (int)LimitOf(limit, "Most") - (int)LimitOf(limit, "Least") + 1)),
                     new JsonObject { ["type"] = "integer", ["minimum"] = (int)LimitOf(limit, "Least"), ["maximum"] = (int)LimitOf(limit, "Most") }),
                 "Alis.Reactive.Schema.AtMostOneAttribute" => AtMostOne(Visit(_options.GetTypeInfo(property.PropertyType).ElementType
                     ?? throw new GrammarRefusedException($"{member} holds at most one item and is no list."), member)),
@@ -330,6 +386,8 @@ public sealed class PlanContract
     }
 
     private sealed record Kind(string Member, string Text, bool IsProperty);
+
+    private sealed record Case(string On, string Chosen, string Arguments, IReadOnlyList<Reference> Types);
 
     private sealed record Reference(string TypeScript, JsonNode Schema);
 

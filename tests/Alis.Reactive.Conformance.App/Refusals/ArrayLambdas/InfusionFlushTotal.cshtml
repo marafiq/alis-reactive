@@ -1,0 +1,20 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System.Linq.Expressions
+@model InfusionRound
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "The flush total";
+    var plan = Html.ReactivePlan<InfusionRound>();
+    var noFlush = 0.0;
+    Expression<Func<Infusion, double>> flushed = i => i.Flush ?? noFlush;
+}
+<h1>The @Model.Round round's flush total</h1>
+<p>Flushed: <span id="total">-</span> ml</p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Get(ArrayLambdaEndpoints.Infusions)
+        .OnSuccess<List<Infusion>>((infusions, pipeline) => pipeline.Element("total").Text.Set(infusions.Body.Sum(flushed)))));
+}
+@Html.RenderPlan(plan)

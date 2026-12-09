@@ -20,6 +20,9 @@ internal static class ComparedTypes
 
     internal static bool IsWhole(ITypeSymbol? type) => Whole(type) is not null;
 
+    internal static bool WidensAFloat(ITypeSymbol? from, ITypeSymbol? to)
+        => Underlying(from)?.SpecialType == SpecialType.System_Single && Underlying(to)?.SpecialType == SpecialType.System_Double;
+
     internal static bool Narrows(ITypeSymbol? from, ITypeSymbol? to)
     {
         if (Underlying(to)?.SpecialType == SpecialType.System_Single)

@@ -34,7 +34,7 @@ date (`Alis.Reactive.Assets/runtime/grammar/shape.ts:93-94`), and a scalar read 
 | number, finite | itself |
 | text, blank | nothing |
 | an input's text | that number, parsed as the endpoint's host binds the member's .NET type under the view's culture (D3.11); text that host refuses converts to nothing; past the type's range the shape's `overflow` states `infinity` for net10's `double`, `float` and `Half`, `nothing` for integers, `decimal` and net48's numbers |
-| a URL parameter's text, or a number the app's form holds as text (D7.7) | that number, parsed under the invariant culture, an integer's with `NumberStyles.Integer`, which takes no decimal point and no exponent, as both hosts bind an integer (`probe:mvc5-int-integer-style`, `probe:core-form-int-culture`, M2.X44001), and a fraction's with `NumberStyles.Float`, with the shape's `overflow` for its .NET type and host |
+| a URL parameter's text, or a number the app's form holds as text (D7.7) | that number, parsed under the invariant culture, an integer's with `NumberStyles.Integer`, which takes no decimal point and no exponent, as both hosts bind an integer (`probe:mvc5-int-integer-style`, `probe:core-form-int-culture`, M2.X44001), and a fraction's with `NumberStyles.Float`, on net10 with the group separator too, as its binders and its `Half` converter take `AllowThousands`, so `?kilograms=1,000` binds 1000 (M2.X67002), with the shape's `overflow` for its .NET type and host |
 | boolean | 1 or 0 |
 | date or instant | its milliseconds since 1970-01-01T00:00:00Z |
 
@@ -46,6 +46,24 @@ An integer's text, an input's or a URL parameter's, is first trimmed of the char
 accepts, as the integer converter both hosts bind it through (`Int32Converter` and its siblings) trims it before
 `int.Parse` reads it, so `?beds=3%00%20` and 3 between no-break spaces bind 3, and a zero-width space, which is no
 white space, refuses the text (M2.X62007).
+
+The shape's `binder` names the converter or binder the host reads a URL parameter's or an input's text of the
+member's .NET type through, and `none` a text System.Text.Json wrote, which is read untrimmed and past no prefix. An
+integer's trimmed text that begins with `#`, `0x`, `0X`, `&h` or `&H` reads as hexadecimal, as the converter's
+`Convert.ToInt32(rest, 16)` and its siblings read the rest: an optional `+`, an optional `0x` or `0X`, then
+hexadecimal digits to its end, less than 2 to the type's width, a signed type's wrapped into its range, so
+`?beds=%2310`, `0x10` and `&H10` bind 16, `#FFFFFFFF` binds -1 for an `int` and 4294967295 for a `long`, and
+`#-10` refuses the text. net10's `Int128` and `UInt128` read the rest as `NumberStyles.HexNumber` reads it, white
+space around the digits and NULs after them, no sign and no second prefix, wrapped at 128 bits; the number is then
+held to the shape's `least` and `most` (M2.X67001).
+
+A fraction's text is trimmed as its binder trims it: net10's `Half` converter and net48's `double`, `float` and
+`decimal` converters trim what `char.IsWhiteSpace` accepts, and net10's `double`, `float` and `decimal` binders trim
+nothing, so 36.5 between no-break spaces binds 36.5 for a `Half` and the member's start for a `double` (M2.X67003).
+net48's fraction converters then read the rest past `0X`, `&h` or `&H`, and never past `#` or `0x`, by the
+precedence of their prefix test, with `Convert.ToDouble` or `Convert.ToSingle`, `NumberStyles.Float` with the
+group separator, or `Convert.ToDecimal`, `NumberStyles.Number`, which takes a trailing sign and no exponent, under
+the view's culture, so under en-US `0X1,001.5` binds 1001.5 and `&h1,000.5-` binds -1000.5 (M2.X67004).
 
 A text converts at the precision of the member's .NET type, the shape's `precision`: `single` for a `float`, `half` for
 net10's `Half`, and `double` for every other type, as JavaScript holds a number. A `single` or `half` text reads the value

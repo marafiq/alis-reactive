@@ -74,6 +74,7 @@ export class PageInputs {
   readonly #inputs = new Map<string, Input>();
   readonly #containers = new Map<string, Map<Contribution, Container>>();
   readonly #refused = new Map<string, string | null>();
+  readonly #typed = new WeakMap<SentInput, { readonly text: string | null }>();
   #held: { readonly id: string; readonly model: string; readonly capture: CapturedContainer } | null = null;
 
   constructor(inside: Inside, hiddenOf: HiddenOf) {
@@ -141,6 +142,7 @@ export class PageInputs {
     const written: SentInput[] = [];
     for (const { input, sent } of read) {
       const bound = this.#bound(sent.entry.id, input);
+      this.#typed.set(sent, { text: bound.refused });
       const whenBlank = bound.blank ? whenBlankOf(input.sent) : "send";
       if (whenBlank === "leaveUnlessAlone") leftUnlessAlone.push(sent);
       if (whenBlank !== "send") continue;
@@ -240,7 +242,8 @@ export class PageInputs {
   }
 
   typedText(sent: SentInput): string | null {
-    const refused = this.#refused.get(sent.entry.id);
+    const typed = this.#typed.get(sent);
+    const refused = typed === undefined ? this.#refused.get(sent.entry.id) : typed.text;
     if (refused === undefined || this.#inputs.get(sent.entry.id)?.binding !== sent.entry.binding) {
       throw new Stop("Input '" + sent.entry.id + "' left the page before its check read it.");
     }

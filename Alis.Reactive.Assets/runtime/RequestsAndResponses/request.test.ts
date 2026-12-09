@@ -381,7 +381,7 @@ const bound = (name: string, path: Binding["path"], shape: Extract<Binding["conv
   binderMessage: notValidFor(name),
 });
 const ward = bound("Ward", ["ward"], { kind: "string", date: "none", negativeZero: "0" }, asField({ kind: "text" }));
-const beds = bound("Beds", ["beds"], { kind: "number", of: "integer", text: "invariant", overflow: "nothing", least: "-2147483648", most: "2147483647", precision: "double" }, asField({ kind: "number" }));
+const beds = bound("Beds", ["beds"], { kind: "number", of: "integer", text: "invariant", overflow: "nothing", least: "-2147483648", most: "2147483647", precision: "double", binder: "int32" }, asField({ kind: "number" }));
 const shiftRows = [{ held: 0, live: 0, number: 0 }, { held: 1, live: 1, number: 0 }] as const;
 const shift = bound("Shift", ["shift"], { kind: "enum", flags: false, values: shiftRows }, {
   kind: "enum", form: { kind: "enum", values: [{ held: 0, name: "Day" }, { held: 1, name: "Night" }] },

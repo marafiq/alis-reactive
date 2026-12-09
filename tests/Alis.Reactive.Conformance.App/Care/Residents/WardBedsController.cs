@@ -12,4 +12,6 @@ public sealed class WardBedsController : Controller
 public sealed class WardPage
 {
     public int Beds { get; set; } = 2;
+
+    public long Line { get; set; } = 5550100;
 }

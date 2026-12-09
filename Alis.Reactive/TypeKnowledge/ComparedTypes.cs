@@ -49,6 +49,8 @@ internal static class ComparedTypes
 
     internal static bool IsBinaryFraction(Type type) => BinaryFractions.Contains(type);
 
+    internal static bool WidensAFloat(Type from, Type to) => Floats.Contains(from) && Doubles.Contains(to);
+
     internal static bool Narrows(Type from, Type to)
     {
         if (Floats.Contains(to)) return Doubles.Contains(from) || (WholeNumbers.TryGetValue(from, out var rounded) && rounded.Bytes > BytesOfTheWidestWholeAFloatHolds);

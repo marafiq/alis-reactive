@@ -33,4 +33,6 @@ public static class ArrayLambdaEndpoints
     public const string RoutedDoses = Root + "routed-doses/doses";
 
     public const string PumpDoses = Root + "pump-doses/doses";
+
+    public const string Infusions = Root + "infusions/infusions";
 }

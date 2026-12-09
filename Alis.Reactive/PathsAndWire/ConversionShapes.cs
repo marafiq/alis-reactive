@@ -54,16 +54,33 @@ internal static partial class ConversionShapes
         }
     }
 
-    internal static NumberShape Number(NumberOf of, NumberCulture text, JsonTypeInfo member)
-    {
-        var (least, most) = RangeOf(member);
-        return new(of, text, OverflowOf(member), least, most, PrecisionOf(member));
-    }
+    internal static NumberShape Number(NumberOf of, NumberCulture text, JsonTypeInfo member) => Number(of, text, member, NumberBinder.None);
 
-    internal static NumberShape Number(NumberOf of, NumberCulture text, NumberOverflow overflow) => new(of, text, overflow, DoublesLeast, DoublesMost, NumberPrecision.Double);
+    internal static NumberShape BoundNumber(NumberOf of, NumberCulture text, JsonTypeInfo member) => Number(of, text, member, BinderOf(member));
+
+    internal static NumberShape Number(NumberOf of, NumberCulture text, NumberOverflow overflow) => new(of, text, overflow, DoublesLeast, DoublesMost, NumberPrecision.Double, NumberBinder.None);
 
     internal static bool HeldToTheWholeNumbersJavaScriptHolds(JsonTypeInfo member)
         => member is JsonTypeInfo<long> or JsonTypeInfo<long?> or JsonTypeInfo<ulong> or JsonTypeInfo<ulong?> || IsAHostsWideInteger(member) || IsAHostsWideNatural(member);
+
+    private static NumberShape Number(NumberOf of, NumberCulture text, JsonTypeInfo member, NumberBinder binder)
+    {
+        var (least, most) = RangeOf(member);
+        return new(of, text, OverflowOf(member), least, most, PrecisionOf(member), binder);
+    }
+
+    private static NumberBinder BinderOf(JsonTypeInfo member) => member switch
+    {
+        JsonTypeInfo<sbyte> or JsonTypeInfo<sbyte?> => NumberBinder.Int8,
+        JsonTypeInfo<byte> or JsonTypeInfo<byte?> => NumberBinder.UInt8,
+        JsonTypeInfo<short> or JsonTypeInfo<short?> => NumberBinder.Int16,
+        JsonTypeInfo<ushort> or JsonTypeInfo<ushort?> => NumberBinder.UInt16,
+        JsonTypeInfo<int> or JsonTypeInfo<int?> => NumberBinder.Int32,
+        JsonTypeInfo<uint> or JsonTypeInfo<uint?> => NumberBinder.UInt32,
+        JsonTypeInfo<long> or JsonTypeInfo<long?> => NumberBinder.Int64,
+        JsonTypeInfo<ulong> or JsonTypeInfo<ulong?> => NumberBinder.UInt64,
+        _ => HostsBinder(member),
+    };
 
     private static (string Least, string Most) RangeOf(JsonTypeInfo member) => member switch
     {
@@ -106,6 +123,8 @@ internal static partial class ConversionShapes
     private static partial bool HostsFractionBindsPastItsRange(JsonTypeInfo member);
 
     private static partial NumberPrecision HostsPrecision(JsonTypeInfo member);
+
+    private static partial NumberBinder HostsBinder(JsonTypeInfo member);
 
     private static partial bool IsAHostsWideInteger(JsonTypeInfo member);
 

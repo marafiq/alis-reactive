@@ -38,7 +38,7 @@ internal sealed class StringShape : Shape
 
 internal sealed class NumberShape : Shape
 {
-    internal NumberShape(NumberOf of, NumberCulture text, NumberOverflow overflow, string least, string most, NumberPrecision precision)
+    internal NumberShape(NumberOf of, NumberCulture text, NumberOverflow overflow, string least, string most, NumberPrecision precision, NumberBinder binder)
     {
         Of = of;
         Text = text;
@@ -46,6 +46,7 @@ internal sealed class NumberShape : Shape
         Least = least;
         Most = most;
         Precision = precision;
+        Binder = binder;
     }
 
     public NumberOf Of { get; }
@@ -59,6 +60,8 @@ internal sealed class NumberShape : Shape
     public string Most { get; }
 
     public NumberPrecision Precision { get; }
+
+    public NumberBinder Binder { get; }
 }
 
 [JsonConverter(typeof(ChoiceConverter<NumberOf>))]
@@ -83,6 +86,33 @@ internal sealed class NumberPrecision : IChoice
     internal static readonly NumberPrecision Half = new("half");
 
     private NumberPrecision(string text)
+    {
+        Text = text;
+    }
+
+    public string Text { get; }
+}
+
+[JsonConverter(typeof(ChoiceConverter<NumberBinder>))]
+internal sealed class NumberBinder : IChoice
+{
+    internal static readonly NumberBinder None = new("none");
+    internal static readonly NumberBinder Int8 = new("int8");
+    internal static readonly NumberBinder UInt8 = new("uint8");
+    internal static readonly NumberBinder Int16 = new("int16");
+    internal static readonly NumberBinder UInt16 = new("uint16");
+    internal static readonly NumberBinder Int32 = new("int32");
+    internal static readonly NumberBinder UInt32 = new("uint32");
+    internal static readonly NumberBinder Int64 = new("int64");
+    internal static readonly NumberBinder UInt64 = new("uint64");
+    internal static readonly NumberBinder Int128 = new("int128");
+    internal static readonly NumberBinder UInt128 = new("uint128");
+    internal static readonly NumberBinder FloatingPoint = new("floatingPoint");
+    internal static readonly NumberBinder Half = new("half");
+    internal static readonly NumberBinder Double = new("double");
+    internal static readonly NumberBinder Decimal = new("decimal");
+
+    private NumberBinder(string text)
     {
         Text = text;
     }

@@ -27,6 +27,10 @@ public sealed class WhenAListLambdaOrdersOrCastsATypeTheCoreKnows
 
     private static readonly BigInteger EveryWholeAFloatHolds = BigInteger.Pow(2, 24);
 
+    private static readonly IReadOnlySet<string> Floats = TheCoresTables.Floats();
+
+    private static readonly IReadOnlySet<string> Doubles = TheCoresTables.Doubles();
+
     private static readonly string[] Numbers = [.. Wholes.Keys, .. Fractions];
 
     private static readonly string[] Members = [.. Numbers, .. Chars, .. Keyed.Keys, "Stage", "Stage?"];
@@ -38,7 +42,7 @@ public sealed class WhenAListLambdaOrdersOrCastsATypeTheCoreKnows
 
     [Test]
     public void the_cores_tables_name_whole_numbers_fractions_decimals_chars_keys_and_exact_conversions()
-        => Assert.That(new[] { Wholes.Count, Fractions.Count, Decimals.Count, Chars.Count, Keyed.Count, ExactlyDecimal.Count }, Is.All.Positive);
+        => Assert.That(new[] { Wholes.Count, Fractions.Count, Decimals.Count, Chars.Count, Keyed.Count, ExactlyDecimal.Count, Floats.Count, Doubles.Count }, Is.All.Positive);
 
     [TestCaseSource(nameof(EachKindOfValue))]
     public Task two_members_of_one_type_are_ordered_only_where_the_core_orders_them(string underlying)
@@ -51,6 +55,10 @@ public sealed class WhenAListLambdaOrdersOrCastsATypeTheCoreKnows
     [TestCaseSource(nameof(EachNumber))]
     public Task a_number_is_cast_to_each_number_and_refused_where_a_decimal_rounds(string number)
         => InAView<ALIS067ListLambdaCastsNoDecimalToAFraction>(Casts(number, aroundTheCast: false), Rounded(number));
+
+    [TestCaseSource(nameof(EachNumber))]
+    public Task a_number_is_cast_to_each_number_and_refused_where_a_float_widens(string number)
+        => InAView<ALIS070ListLambdaWidensNoFloat>(Casts(number, aroundTheCast: false), Widened(number));
 
     private static string[] Of(string kind) => [.. Members.Where(member => Underlying(member) == kind)];
 
@@ -74,6 +82,10 @@ public sealed class WhenAListLambdaOrdersOrCastsATypeTheCoreKnows
         => [.. Numbers.Select((cast, at) => (cast, at)).Where(row => Rounds(number, row.cast))
             .Select(row => ListLambdaViews.Refused(ALIS067ListLambdaCastsNoDecimalToAFraction.Id, row.at, $"'d.A{Array.IndexOf(Members, number)}' is cast to or from decimal, which rounds as C# computes it and not as the browser does; keep the member's own type, or move the work to the server"))];
 
+    private static DiagnosticResult[] Widened(string number)
+        => [.. Numbers.Select((cast, at) => (cast, at)).Where(row => Widens(number, row.cast))
+            .Select(row => ListLambdaViews.Refused(ALIS070ListLambdaWidensNoFloat.Id, row.at, $"'d.A{Array.IndexOf(Members, number)}' is a float widened to a double, which .NET reads as the float's binary value, 0.10000000149011612 for 0.1f, and the browser as its text, 0.1; compare it with a float value, such as d => d.Weight == 0.1f, or declare it double or decimal"))];
+
     private static string Properties()
         => string.Join("\n", Members.Select((member, at) => $"    public {member} A{at} {{ get; set; }}\n    public {member} B{at} {{ get; set; }}"));
 
@@ -90,6 +102,8 @@ public sealed class WhenAListLambdaOrdersOrCastsATypeTheCoreKnows
 
     private static bool Rounds(string from, string to)
         => !Narrows(from, to) && Decimals.Contains(from) != Decimals.Contains(to) && !(Decimals.Contains(to) && ExactlyDecimal.Contains(Underlying(from)));
+
+    private static bool Widens(string from, string to) => Floats.Contains(from) && Doubles.Contains(to);
 
     private static BigInteger Least((int Bytes, bool Signed) whole) => whole.Signed ? -BigInteger.Pow(2, (whole.Bytes * 8) - 1) : BigInteger.Zero;
 

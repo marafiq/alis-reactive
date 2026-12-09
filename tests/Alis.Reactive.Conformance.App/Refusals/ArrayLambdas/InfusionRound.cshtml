@@ -1,0 +1,24 @@
+@using Alis.Reactive.ArrayLambdas
+@using Alis.Reactive.Conformance.App.Refusals
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model InfusionRound
+@{
+    Layout = "/Shared/_Layout.cshtml";
+    ViewData["Title"] = "The infusion round";
+    var plan = Html.ReactivePlan<InfusionRound>();
+}
+<h1>The @Model.Round infusion round</h1>
+<p>Infusions at the bolus: <span id="count">-</span></p>
+<p>Volume prescribed: <span id="total">-</span> ml</p>
+<p>Flushes at the bolus: <span id="flushes">-</span></p>
+@{
+    Html.On(plan, trigger => trigger.DomReady(pipeline => pipeline.Get(ArrayLambdaEndpoints.Infusions)
+        .OnSuccess<List<Infusion>>((infusions, pipeline) =>
+        {
+            pipeline.Element("count").Text.Set(infusions.Body.Count(i => i.Millilitres == 0.1f));
+            pipeline.Element("total").Text.Set(infusions.Body.Sum(i => i.Prescribed));
+            pipeline.Element("flushes").Text.Set(infusions.Body.Count(i => (i.Flush ?? 0f) == 0.1f));
+        })));
+}
+@Html.RenderPlan(plan)

@@ -79,7 +79,7 @@ public sealed class WhenARequestSendsABody
             pipeline.Post<NoteRequest>("/notes", request => request.Json(body => body.Set(r => r.Id, desk.Count).Set(r => r.Beds, desk.OptionalCount).Set(r => r.Rooms, desk.Rooms)));
         });
         Assert.That(RequestPage.Field(RequestPage.Send(plan, "body"), "value").GetRawText(), Is.EqualTo(
-            """{"kind":"as","expr":{"kind":"record","fields":[{"name":"id","value":{"kind":"ref","name":"requestValue1"}},{"name":"beds","value":{"kind":"ref","name":"requestValue2"}},{"name":"rooms","value":{"kind":"ref","name":"requestValue3"}}]},"shape":{"kind":"object","fields":{"id":{"shape":{"kind":"number","of":"fraction","text":"invariant","overflow":"nothing","least":"-1.7976931348623157E308","most":"1.7976931348623157E308","precision":"double"},"nothing":"omit"},"rooms":{"shape":{"kind":"array","item":{"kind":"number","of":"fraction","text":"invariant","overflow":"nothing","least":"-1.7976931348623157E308","most":"1.7976931348623157E308","precision":"double"}},"nothing":"omit"}}}}"""));
+            """{"kind":"as","expr":{"kind":"record","fields":[{"name":"id","value":{"kind":"ref","name":"requestValue1"}},{"name":"beds","value":{"kind":"ref","name":"requestValue2"}},{"name":"rooms","value":{"kind":"ref","name":"requestValue3"}}]},"shape":{"kind":"object","fields":{"id":{"shape":{"kind":"number","of":"fraction","text":"invariant","overflow":"nothing","least":"-1.7976931348623157E308","most":"1.7976931348623157E308","precision":"double","binder":"none"},"nothing":"omit"},"rooms":{"shape":{"kind":"array","item":{"kind":"number","of":"fraction","text":"invariant","overflow":"nothing","least":"-1.7976931348623157E308","most":"1.7976931348623157E308","precision":"double","binder":"none"}},"nothing":"omit"}}}}"""));
         Assert.That(PlanSchema.ProblemsOf(plan), Is.Empty);
     }
 
@@ -88,7 +88,7 @@ public sealed class WhenARequestSendsABody
     {
         var plan = RequestPage.Rendered(pipeline => pipeline.Post<SearchRequest>("/notes", request => request.Json(body => body.Set(r => r.Ids, (int[])null!).Set(r => r.Name, (string?)null))));
         Assert.That(RequestPage.Field(RequestPage.Send(plan, "body"), "value").GetRawText(), Is.EqualTo(
-            """{"kind":"as","expr":{"kind":"record","fields":[{"name":"ids","value":{"kind":"lit","value":null}},{"name":"not.the.binding","value":{"kind":"lit","value":null}}]},"shape":{"kind":"object","fields":{"ids":{"shape":{"kind":"array","item":{"kind":"number","of":"fraction","text":"invariant","overflow":"nothing","least":"-1.7976931348623157E308","most":"1.7976931348623157E308","precision":"double"}},"nothing":"omit"}}}}"""));
+            """{"kind":"as","expr":{"kind":"record","fields":[{"name":"ids","value":{"kind":"lit","value":null}},{"name":"not.the.binding","value":{"kind":"lit","value":null}}]},"shape":{"kind":"object","fields":{"ids":{"shape":{"kind":"array","item":{"kind":"number","of":"fraction","text":"invariant","overflow":"nothing","least":"-1.7976931348623157E308","most":"1.7976931348623157E308","precision":"double","binder":"none"}},"nothing":"omit"}}}}"""));
         Assert.That(PlanSchema.ProblemsOf(plan), Is.Empty);
     }
 

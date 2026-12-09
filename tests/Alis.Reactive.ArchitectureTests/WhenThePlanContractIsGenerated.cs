@@ -266,7 +266,7 @@ public class WhenThePlanContractIsGenerated
             EnumInputSent={"type":"object","properties":{"kind":{"const":"enum"},"form":{"$ref":"#/$defs/WireForm"},"json":{"$ref":"#/$defs/JsonForm"},"whenNothing":{"$ref":"#/$defs/WhenNothing"},"whenBlank":{"$ref":"#/$defs/WhenBlank"}},"required":["kind","form","json","whenNothing","whenBlank"],"additionalProperties":false}
             EnumJsonForm={"type":"object","properties":{"kind":{"const":"enum"},"values":{"type":"array","items":{"$ref":"#/$defs/JsonEnumValue"}}},"required":["kind","values"],"additionalProperties":false}
             EnumScalarWireForm={"type":"object","properties":{"kind":{"const":"enum"},"values":{"type":"array","items":{"$ref":"#/$defs/EnumValue"}}},"required":["kind","values"],"additionalProperties":false}
-            EnumValue={"type":"object","properties":{"held":{},"name":{"type":"string"}},"required":["held","name"],"additionalProperties":false}
+            EnumValue={"type":"object","properties":{"held":{"type":["string","number","boolean"]},"name":{"type":"string"}},"required":["held","name"],"additionalProperties":false}
             EvaluatedValue={}
             FieldInputSent={"type":"object","properties":{"kind":{"const":"field"},"form":{"$ref":"#/$defs/WireForm"},"whenNothing":{"$ref":"#/$defs/WhenNothing"},"whenBlank":{"$ref":"#/$defs/WhenBlank"}},"required":["kind","form","whenNothing","whenBlank"],"additionalProperties":false}
             FieldMultipartPart={"type":"object","properties":{"kind":{"const":"field"},"field":{"$ref":"#/$defs/SentField"}},"required":["kind","field"],"additionalProperties":false}
@@ -275,7 +275,7 @@ public class WhenThePlanContractIsGenerated
             FileResponseBody={"type":"object","properties":{"kind":{"const":"file"},"value":{"$ref":"#/$defs/ResponseFile"}},"required":["kind","value"],"additionalProperties":false}
             FileSentBody={"type":"object","properties":{"kind":{"const":"file"},"value":{"$ref":"#/$defs/ValueRead"},"inputs":{"$ref":"#/$defs/SentInputs"}},"required":["kind","value","inputs"],"additionalProperties":false}
             FilesInputSent={"type":"object","properties":{"kind":{"const":"files"}},"required":["kind"],"additionalProperties":false}
-            FlagValue={"type":"object","properties":{"held":{},"name":{"type":"string"},"number":{"type":"integer"}},"required":["held","name","number"],"additionalProperties":false}
+            FlagValue={"type":"object","properties":{"held":{"type":["string","number","boolean"]},"name":{"type":"string"},"number":{"type":"integer"}},"required":["held","name","number"],"additionalProperties":false}
             FlagsJsonForm={"type":"object","properties":{"kind":{"const":"flags"},"values":{"type":"array","items":{"$ref":"#/$defs/JsonFlagValue"}}},"required":["kind","values"],"additionalProperties":false}
             FlagsScalarWireForm={"type":"object","properties":{"kind":{"const":"flags"},"values":{"type":"array","items":{"$ref":"#/$defs/FlagValue"}}},"required":["kind","values"],"additionalProperties":false}
             FormCheck={"type":"object","properties":{"registration":{"type":"string"},"body":{"$ref":"#/$defs/CheckedBody"},"inputs":{"type":"array","items":{"$ref":"#/$defs/SentInput"}},"place":{"$ref":"#/$defs/FormPlace"}},"required":["registration","body","inputs","place"],"additionalProperties":false}
@@ -293,8 +293,8 @@ public class WhenThePlanContractIsGenerated
             InputSent={"oneOf":[{"$ref":"#/$defs/FieldInputSent"},{"$ref":"#/$defs/EnumInputSent"},{"$ref":"#/$defs/FilesInputSent"}]}
             InstantScalarWireForm={"type":"object","properties":{"kind":{"const":"instant"}},"required":["kind"],"additionalProperties":false}
             ItemWhenNothing={"enum":["empty","stop"]}
-            JsonEnumValue={"type":"object","properties":{"held":{},"sent":{}},"required":["held","sent"],"additionalProperties":false}
-            JsonFlagValue={"type":"object","properties":{"held":{},"number":{"type":"integer"},"sent":{}},"required":["held","number","sent"],"additionalProperties":false}
+            JsonEnumValue={"type":"object","properties":{"held":{"type":["string","number","boolean"]},"sent":{}},"required":["held","sent"],"additionalProperties":false}
+            JsonFlagValue={"type":"object","properties":{"held":{"type":["string","number","boolean"]},"number":{"type":"integer"},"sent":{}},"required":["held","number","sent"],"additionalProperties":false}
             JsonForm={"oneOf":[{"$ref":"#/$defs/EnumJsonForm"},{"$ref":"#/$defs/FlagsJsonForm"},{"$ref":"#/$defs/ListJsonForm"}]}
             JsonResponseBody={"type":"object","properties":{"kind":{"const":"json"},"value":{"$ref":"#/$defs/EvaluatedValue"}},"required":["kind","value"],"additionalProperties":false}
             JsonSentBody={"type":"object","properties":{"kind":{"const":"json"},"value":{"$ref":"#/$defs/EvaluatedValue"},"guarded":{"type":"array","items":{"$ref":"#/$defs/GuardedMember"}},"enums":{"type":"array","items":{"$ref":"#/$defs/SentEnum"}},"inputs":{"$ref":"#/$defs/SentInputs"}},"required":["kind","value","guarded","enums","inputs"],"additionalProperties":false}

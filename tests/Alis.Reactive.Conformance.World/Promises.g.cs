@@ -96,6 +96,10 @@ public static class Promises
         public const string M2_X59003_0 = "M2.F2 M2.X59003 0";
         public const string M2_X62005_0 = "M2.F2 M2.X62005 0";
         public const string M2_X62007_0 = "M2.F2 M2.X62007 0";
+        public const string M2_X67001_0 = "M2.F2 M2.X67001 0";
+        public const string M2_X67002_0 = "M2.F2 M2.X67002 0";
+        public const string M2_X67003_0 = "M2.F2 M2.X67003 0";
+        public const string M2_X67004_0 = "M2.F2 M2.X67004 0";
     }
 
     public static class M3_F1
@@ -193,8 +197,12 @@ public static class Promises
         public const string M4_X47002_0 = "M4.F1 M4.X47002 0";
         public const string M4_X47003_0 = "M4.F1 M4.X47003 0";
         public const string M4_X64002_0 = "M4.F1 M4.X64002 0";
+        public const string M4_X68002_0 = "M4.F1 M4.X68002 0";
+        public const string M4_X68002_1 = "M4.F1 M4.X68002 1";
+        public const string M4_X68002_2 = "M4.F1 M4.X68002 2";
         public const string M4_X47004_0 = "M4.F1 M4.X47004 0";
         public const string M4_X47005_0 = "M4.F1 M4.X47005 0";
+        public const string M4_X66006_0 = "M4.F1 M4.X66006 0";
     }
 
     public static class M4_F2
@@ -291,6 +299,8 @@ public static class Promises
         public const string M6_X58001_0 = "M6.F1 M6.X58001 0";
         public const string M6_X58002_0 = "M6.F1 M6.X58002 0";
         public const string M6_X58003_0 = "M6.F1 M6.X58003 0";
+        public const string M6_X66001_0 = "M6.F1 M6.X66001 0";
+        public const string M6_X66002_0 = "M6.F1 M6.X66002 0";
     }
 
     public static class M6_F2
@@ -342,6 +352,7 @@ public static class Promises
         public const string M6_X48005_0 = "M6.F2 M6.X48005 0";
         public const string M6_X58006_0 = "M6.F2 M6.X58006 0";
         public const string M6_X58007_0 = "M6.F2 M6.X58007 0";
+        public const string M6_X66009_0 = "M6.F2 M6.X66009 0";
     }
 
     public static class M7_F1
@@ -419,6 +430,7 @@ public static class Promises
         public const string M8_X49003_0 = "M8.F3 M8.X49003 0";
         public const string M8_X49006_0 = "M8.F3 M8.X49006 0";
         public const string M8_X49007_0 = "M8.F3 M8.X49007 0";
+        public const string M8_X66003_0 = "M8.F3 M8.X66003 0";
     }
 
     public static class M8_F4
@@ -461,6 +473,8 @@ public static class Promises
         public const string M8_X3_0 = "M8.F4 M8.X3 0";
         public const string M8_X49005_0 = "M8.F4 M8.X49005 0";
         public const string M8_X49008_0 = "M8.F4 M8.X49008 0";
+        public const string M8_X66004_0 = "M8.F4 M8.X66004 0";
+        public const string M8_X66005_0 = "M8.F4 M8.X66005 0";
     }
 
     public static class M9_F2

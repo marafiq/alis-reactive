@@ -26,4 +26,8 @@ public static partial class RefusalPages
     public const string RoutedUnitsSummed = Area + "array-lambdas/routed-doses/units";
     public const string PumpSettingMatched = Area + "array-lambdas/pump-doses/pump-setting";
     public const string PrescriptionMatched = Area + "array-lambdas/pump-doses/prescription";
+    public const string InfusionsAtTheBolus = Area + "array-lambdas/infusions/bolus";
+    public const string InfusionVolumesTotalled = Area + "array-lambdas/infusions/volume";
+    public const string InfusionFlushesTotalled = Area + "array-lambdas/infusions/flushes";
+    public const string TheInfusionRound = Area + "array-lambdas/infusions/round";
 }

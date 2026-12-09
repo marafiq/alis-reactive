@@ -1670,6 +1670,36 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M2.F2 M2.X67001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Residents/WardBeds.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F2 M2.X67002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/SkinReading.cshtml",
+      "/Care/Round/SupplyOrder.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F2 M2.X67003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/SkinReading.cshtml",
+      "/Care/Round/SupplyOrder.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F2 M2.X67004 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/SupplyOrder.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M2.F2 M2.X9 0": {
     "modules": [],
     "views": [
@@ -5580,6 +5610,37 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M4.F1 M4.X66006 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/ArrayLambdas/BedOrdering.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M4.F1 M4.X68002 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/ArrayLambdas/InfusionBolusCheck.cshtml",
+      "/Refusals/ArrayLambdas/InfusionRound.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M4.F1 M4.X68002 1": {
+    "modules": [],
+    "views": [
+      "/Refusals/ArrayLambdas/InfusionRound.cshtml",
+      "/Refusals/ArrayLambdas/InfusionVolumeTotal.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M4.F1 M4.X68002 2": {
+    "modules": [],
+    "views": [
+      "/Refusals/ArrayLambdas/InfusionFlushTotal.cshtml",
+      "/Refusals/ArrayLambdas/InfusionRound.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M4.F1 X6.11 0": {
     "modules": [],
     "views": [
@@ -6111,6 +6172,21 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M6.F1 M6.X66001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/FamilyAllergies.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F1 M6.X66002 0": {
+    "modules": [],
+    "views": [
+      "/Refusals/RequestsAndResponses/DoseCapInputWithAGetterAlone.cshtml",
+      "/Refusals/RequestsAndResponses/DoseCapInputWithAnInitSetter.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M6.F1 X10.10 0": {
     "modules": [],
     "views": [
@@ -6548,6 +6624,13 @@
     "modules": [],
     "views": [
       "/Care/Residents/NotesExport.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M6.F2 M6.X66009 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/WardMove.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },
@@ -7110,6 +7193,13 @@
       "/Shared/_Layout.cshtml"
     ]
   },
+  "M8.F3 M8.X66003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/OnwardReferral.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
   "M8.F3 X16.2 0": {
     "modules": [],
     "views": [
@@ -7193,6 +7283,20 @@
     "modules": [],
     "views": [
       "/Care/Admission/VisitorLookup.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M8.F4 M8.X66004 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/FilteredNotes.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M8.F4 M8.X66005 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/DoseTally.cshtml",
       "/Shared/_Layout.cshtml"
     ]
   },

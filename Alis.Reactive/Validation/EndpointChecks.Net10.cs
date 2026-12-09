@@ -112,12 +112,13 @@ public static class EndpointChecks
     private static HashSet<string> OtherArguments<TRequest>(ControllerBase controller)
     {
         var others = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var arguments = controller.ControllerContext.ActionDescriptor.Parameters.Where(argument => argument.ParameterType != typeof(TRequest)).ToArray();
-        if (arguments.Length == 0) return others;
+        var arguments = controller.ControllerContext.ActionDescriptor.Parameters;
+        if (arguments.Count == 0) return others;
         var metadata = controller.MetadataProvider;
         foreach (var argument in arguments)
         {
             others.Add(argument.BindingInfo?.BinderModelName ?? argument.Name);
+            if (argument.ParameterType == typeof(TRequest)) continue;
             var type = metadata.GetMetadataForType(argument.ParameterType);
             if (type.IsComplexType && !type.IsEnumerableType) others.UnionWith(type.Properties.Select(BindingName));
         }

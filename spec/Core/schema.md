@@ -260,7 +260,7 @@ A request's parts are closed (D10.23, S2):
 |------|---------|-------|
 | layer | | `whileLoading`, `finally`: blocks |
 | route | `kind`: the body kind it decodes, none, JSON, text, HTML or file for a success, none, JSON, text or HTML for an error (D10.6) | `do`: a block |
-| status route | `status`: a number from 300 to 599 (D10.13); `kind`, as a route's | `do`: a block |
+| status route | `status`: a number from 300 to 599 (D10.13), which the generated contract types as those numbers alone (M14.X66007); `kind`, as a route's | `do`: a block |
 | otherwise route | `kind`: none, its reply a `Failure`, or JSON, its reply a `Failure<TError>` whose `Body` reads the body of a status outcome (N10.7) | `do`: a block |
 
 A request that takes no defaults has one layer, its own. A route the view wrote no block for has kind none and an empty
@@ -314,7 +314,7 @@ The operators are closed: `eq`, `neq`, `lt`, `lte`, `gt`, `gte`, `and`, `or`, `n
 "After 1.0" of `spec/NOTES.md` (the owner, 2026-11-17 and 2026-11-23).
 `toNumber`,
 `toDate`, `toBoolean` and `toText` leave: `as` converts (D3.2, N3.1). The pattern of `matches` is a `lit` (D7.5,
-D16.11). The text operators carry .NET's meaning (`spec/Core/translated-members.md`) where JavaScript's own methods
+D16.11), and the generated contract types the arguments of `matches` as an expression and a `lit` (M14.X66007). The text operators carry .NET's meaning (`spec/Core/translated-members.md`) where JavaScript's own methods
 differ: `trim` removes another set of characters, `toUpperCase` turns `ß` into two letters, and `includes` reads an
 argument that is nothing as the text "null". `includes` looks for an item in a list the view supplies, written as a
 `lit`, and reads nothing when the item reads nothing, where a `call` of JavaScript's `includes` would pass null.
@@ -378,7 +378,7 @@ and nothing where it holds null (D6.14).
 | Kind | Carries | Holds | Converts |
 |------|---------|-------|----------|
 | `string` | `date`: `none`, `date` or `instant`; `negativeZero`: text | | yes: C# states the source's declared date type and the text its number type writes for negative zero on this host under the view's culture; a list takes its leaf item's facts (D3.4, D3.11) |
-| `number` | `of`: `integer` or `fraction`; `text`: `view` or `invariant`; `overflow`: `nothing` or `infinity`; `least` and `most`: texts; `precision`: `double`, `single` or `half` | | yes: C# states whether this host binds text past the type's range for the member's .NET type; a text under the view's culture with the culture's number text for `of`, or under the invariant culture, an integer's text trimmed of the white space `char.IsWhiteSpace` accepts and then read with `NumberStyles.Integer`, as the integer converter trims it and `int.Parse` reads it, and a fraction's with `NumberStyles.Float`, NULs past the number and its trailing white space ending the text (D3.11); `least` and `most` are an integer type's least and most value in invariant digits, a `long`'s, a `ulong`'s and net10's `Int128`'s and `UInt128`'s held to ±9007199254740991, else the double's, and a text whose number lies past them reads as `overflow` states, an integer's held to them at its exact digits (D3.11); `precision` is `single` for a `float`, `half` for net10's `Half` and `double` for every other type, and a `single` or `half` text reads the value of that type nearest its exact digits, ties to even, held as the double of the shortest text .NET writes for it, one past the type's largest value as `overflow` states (D3.11) |
+| `number` | `of`: `integer` or `fraction`; `text`: `view` or `invariant`; `overflow`: `nothing` or `infinity`; `least` and `most`: texts; `precision`: `double`, `single` or `half`; `binder`: `none`, `int8`, `uint8`, `int16`, `uint16`, `int32`, `uint32`, `int64`, `uint64`, `int128`, `uint128`, `floatingPoint`, `half`, `double` or `decimal` | | yes: C# states whether this host binds text past the type's range for the member's .NET type; a text under the view's culture with the culture's number text for `of`, or under the invariant culture, an integer's text, where its `binder` is a converter's, trimmed of the white space `char.IsWhiteSpace` accepts and then read with `NumberStyles.Integer`, as the integer converter trims it and `int.Parse` reads it, and a fraction's with `NumberStyles.Float` and, where its `binder` takes it, the culture's group separator, NULs past the number and its trailing white space ending the text (D3.11); `least` and `most` are an integer type's least and most value in invariant digits, a `long`'s, a `ulong`'s and net10's `Int128`'s and `UInt128`'s held to ±9007199254740991, else the double's, and a text whose number lies past them reads as `overflow` states, an integer's held to them at its exact digits (D3.11); `precision` is `single` for a `float`, `half` for net10's `Half` and `double` for every other type, and a `single` or `half` text reads the value of that type nearest its exact digits, ties to even, held as the double of the shortest text .NET writes for it, one past the type's largest value as `overflow` states (D3.11); `binder` is the converter or binder the host reads a URL parameter's or an input's text of the member's .NET type through, `none` for a text System.Text.Json wrote, and states the text's trim, an integer's hexadecimal prefixes at its width, the group separator of an invariant text and net48's fraction prefixes (D3.11) |
 | `boolean` | | | yes |
 | `date` | | | yes |
 | `instant` | `from`: `none`, `date` or `instant` | | yes: the source's declared date type; `none` admits text alone, `date` reads a Date's wall at the view's zone, and `instant` keeps its moment (D3.12) |
@@ -444,8 +444,9 @@ no argument type of its own (D9.1).
   A scalar form is every form but `list`. `EnumValue` carries `held`, the JSON text, number or boolean System.Text.Json
   writes for one value of the enum, at the source's type under the source's held form (D4.2), and `name`, that value's
   C# name. A value written as anything else, and two values the browser reads as one `held`, are refused where the view
-  renders, so every `held` is a `lit` of a scalar. A value that holds nothing, or null, reads nothing, and the member is
-  sent by D9.10's `whenNothing`: `leave` or `empty`. `FlagValue` carries `held` and `name` as `EnumValue` does, and
+  renders, so every `held` is a `lit` of a scalar, and the generated contract types the `held` of `EnumValue`,
+  `FlagValue`, `JsonEnumValue` and `JsonFlagValue` as a text, a number or a boolean (M14.X66007). A value that holds
+  nothing, or null, reads nothing, and the member is sent by D9.10's `whenNothing`: `leave` or `empty`. `FlagValue` carries `held` and `name` as `EnumValue` does, and
   `number`, the value's number, an integer from 0 to 9,007,199,254,740,991 (N16.5); `flags` is written only for an
   enum `[Flags]` marks (N16.4), and `inFlags` carries the same rows in its `lit` (D16.10).
 
@@ -633,7 +634,7 @@ The diff beyond the kinds, each with the decision that makes it:
   `live` move to `model`'s `containers` as `Container`; and `FormField`'s `items` and `value` functions leave (D16.2,
   D14.8, D16.14);
 - `PlanDocument` gains `culture` (N3.4), `timeZone` (N3.5) and `trace` (Q20), and `version` becomes 7;
-- `number` gains `of`, `text`, `overflow`, `least`, `most` and `precision` (D3.11);
+- `number` gains `of`, `text`, `overflow`, `least`, `most`, `precision` and `binder` (D3.11);
 - `BoundScalar` gains `past`, the message's end for a whole number past its shape's bounds (D3.11), and leaves the
   `Registration` as `BinderMessage`, which `InputBinding` and `SentInput` carry, so every bound path holds its message
   (D16.7);

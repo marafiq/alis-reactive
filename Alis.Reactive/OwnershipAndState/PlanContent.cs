@@ -26,6 +26,9 @@ internal sealed class PlanContent
     private readonly Dictionary<string, (string Listening, string Event, string HeardBy)> _heardPlugins = new(StringComparer.Ordinal);
     private readonly SortedDictionary<string, InputBinding> _inputs = new(StringComparer.Ordinal);
     private readonly SortedDictionary<string, Container> _containers = new(StringComparer.Ordinal);
+    private readonly Stack<string> _openRequestContainers = new();
+    private readonly List<(string Container, string Input)> _inputsNoBinderWrites = [];
+    private readonly HashSet<string> _sentContainers = new(StringComparer.Ordinal);
     private readonly HashSet<string> _slots = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> _contentSets = new(StringComparer.Ordinal);
     private readonly Func<string, (string Prefix, string Name, string Id)> _nameInput;
@@ -65,6 +68,14 @@ internal sealed class PlanContent
     internal (string Prefix, string Name, string Id) NameInput(string text) => _nameInput(text);
 
     internal ModelPluginData ModelData => new(_inputs, _containers);
+
+    internal void OpensARequestContainer(string id) => _openRequestContainers.Push(id);
+
+    internal void ClosesARequestContainer() => _openRequestContainers.Pop();
+
+    internal void RendersAnInputNoBinderWrites(string input) => _inputsNoBinderWrites.AddRange(_openRequestContainers.Select(container => (container, input)));
+
+    internal void SendsContainer(string id) => _sentContainers.Add(id);
 
     internal void RendersContainer(string id, Container container)
     {
@@ -188,7 +199,19 @@ internal sealed class PlanContent
         }
 
         _rendered = true;
-        return new(_planId, _culture, _timeZone, traceOf(_calls), _vendors, _objects, _handlers.Select(handler => handler()).ToArray());
+        var trace = traceOf(_calls);
+        var handlers = _handlers.Select(handler => handler()).ToArray();
+        RefuseASentContainerWithAnInputNoBinderWrites();
+        return new(_planId, _culture, _timeZone, trace, _vendors, _objects, handlers);
+    }
+
+    private void RefuseASentContainerWithAnInputNoBinderWrites()
+    {
+        foreach (var (container, input) in _inputsNoBinderWrites.Where(held => _sentContainers.Contains(held.Container)))
+        {
+            throw new InvalidOperationException(
+                $"Input '{input}' binds a member no binder writes inside container '{container}', which a request sends: it has no setter and no constructor parameter, so the endpoint keeps its start whatever the container sends; give it a setter, or render the input outside the container.");
+        }
     }
 
     private static InvalidOperationException ContentOfASlot(string elementId, string content)

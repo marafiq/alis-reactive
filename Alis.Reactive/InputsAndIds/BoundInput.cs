@@ -25,7 +25,7 @@ internal sealed partial class BoundInput
     private readonly BinderMessage _binderMessage;
 
     private BoundInput(string id, string name, IReadOnlyList<PathStep> path, Shape shape, LitExpression blank, Type member, PlanContent content, bool joinsTheBody,
-        BinderMessage binderMessage)
+        BinderMessage binderMessage, bool writtenByNoBinder)
     {
         Id = id;
         Name = name;
@@ -36,6 +36,7 @@ internal sealed partial class BoundInput
         _content = content;
         JoinsTheBody = joinsTheBody;
         _binderMessage = binderMessage;
+        WrittenByNoBinder = writtenByNoBinder;
     }
 
     internal string Id { get; }
@@ -47,6 +48,8 @@ internal sealed partial class BoundInput
     internal bool BindsAList => _shape is ArrayShape;
 
     internal bool JoinsTheBody { get; }
+
+    internal bool WrittenByNoBinder { get; }
 
     internal static BoundInput Of(MemberLambda lambda, MvcNames names, PlanContent content, Func<JsonElement> positionStart)
     {
@@ -84,8 +87,10 @@ internal sealed partial class BoundInput
             blank = number.RootElement.Clone();
         }
 
+        var last = lambda.Steps[lambda.Steps.Count - 1];
+        var writtenByNoBinder = !last.IsPosition && WrittenMember.WrittenByNoBinder((MemberExpression)last.Node, app);
         return new BoundInput(lambda.Scope + "__" + names.IdOfTheName, names.Name, path, shape, new LitExpression(blank), lambda.Lambda.Body.Type, content, true,
-            BinderMessageOf(lambda, names.Name, app, contract));
+            BinderMessageOf(lambda, names.Name, app, contract), writtenByNoBinder);
     }
 
     private static BoundInput InNoBody(MemberLambda lambda, MvcNames names, PlanContent content, JsonElement blank)
@@ -94,7 +99,7 @@ internal sealed partial class BoundInput
         var contract = content.Json.LiveForm.GetTypeInfo(member);
         var shape = InputShapes.Of(contract, blank, names.Name, content.Json);
         return new(lambda.Scope + "__" + names.IdOfTheName, names.Name, [], shape, new LitExpression(blank), member, content, false,
-            BinderMessageOf(lambda, names.Name, content.Json.App, contract));
+            BinderMessageOf(lambda, names.Name, content.Json.App, contract), false);
     }
 
     private static BinderMessage BinderMessageOf(MemberLambda lambda, string name, JsonSerializerOptions app, JsonTypeInfo contract)

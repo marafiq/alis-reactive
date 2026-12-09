@@ -211,7 +211,21 @@ function appendFields(form: URLSearchParams | FormData, fields: readonly SentFie
 function appendInputs(form: URLSearchParams | FormData, inputs: SentInputs, zone: TimeZone, place: TextPlace, request: object): void {
   const container = inputs.container;
   if (container.kind !== "captured") return;
-  for (const input of container.inputs) setInput(form, input, containerBody(container).members, zone, place, request);
+  const fielded = container.inputs.filter(input => setInput(form, input, containerBody(container).members, zone, place, request));
+  for (const input of fielded) refuseAPositionPastAFieldlessOne(fielded, input, container.id);
+}
+
+function refuseAPositionPastAFieldlessOne(fielded: readonly SentInput[], input: SentInput, containerId: string): void {
+  input.path.forEach((step, at) => {
+    if (typeof step !== "number") return;
+    const list = input.path.slice(0, at);
+    for (let position = 0; position < step; position += 1) {
+      const item = [...list, position];
+      if (fielded.some(other => item.every((held, index) => other.path[index] === held))) continue;
+      throw new Stop("Input '" + input.entry.binding.name + "' writes position " + String(step) + " of a list inside container '" + containerId +
+        "', and no input inside it sends a field of position " + String(position) + ", so the endpoint's list would end before it on both hosts.");
+    }
+  });
 }
 
 function appendHidden(form: URLSearchParams | FormData, inputs: SentInputs, sentNames: readonly string[], request: object): void {
@@ -221,7 +235,8 @@ function appendHidden(form: URLSearchParams | FormData, inputs: SentInputs, sent
   for (const hidden of containerBody(container).hidden) {
     if (sent.has(ordinalUpper(hidden.name))) continue;
     form.append(hidden.name, hidden.value);
-    write(request, namedSteps(hidden.name), hidden.value);
+    const path = namedSteps(hidden.name);
+    if (!holds(request, path)) write(request, path, hidden.value);
   }
 }
 
@@ -244,28 +259,28 @@ function containerBody(container: CapturedContainerCapture): ContainerBody {
   return container.body as ContainerBody;
 }
 
-function setInput(form: URLSearchParams | FormData, input: SentInput, members: unknown, zone: TimeZone, place: TextPlace, request: object): void {
+function setInput(form: URLSearchParams | FormData, input: SentInput, members: unknown, zone: TimeZone, place: TextPlace, request: object): boolean {
   const path = input.path;
   form.delete(input.name);
   if (!holds(members, path)) {
     leaveOut(request, recordPath(input));
-    return;
+    return false;
   }
   const value = readAt(members, path);
   const sent = input.sent;
   switch (sent.kind) {
     case "files":
-      appendFiles(form, input.name, value);
-      return;
+      return appendFiles(form, input.name, value) > 0;
     case "field":
     case "enum": {
       const field: SentField = { name: input.name, path: [], value: { kind: "held", value }, form: sent.form, whenNothing: sent.whenNothing, when: true };
-      for (const text of fieldTexts(field, zone, place)) form.append(input.name, text);
+      const texts = fieldTexts(field, zone, place);
+      for (const text of texts) form.append(input.name, text);
       write(request, recordPath(input), recorded(value, sent.form, input.name, zone));
-      return;
+      return texts.length > 0;
     }
     default:
-      assertNever(sent);
+      return assertNever(sent);
   }
 }
 
@@ -298,14 +313,15 @@ function endsStep(character: string, position: boolean): boolean {
   return position ? character === "]" : character === "." || character === "[";
 }
 
-function appendFiles(form: URLSearchParams | FormData, name: string, value: unknown): void {
-  if (value === undefined || value === null) return;
+function appendFiles(form: URLSearchParams | FormData, name: string, value: unknown): number {
+  if (value === undefined || value === null) return 0;
   const files = Array.isArray(value) ? value as readonly unknown[] : [value];
   for (const file of files) {
     if (!isAFile(file)) throw new Stop("The request's file input '" + name + "' must hold a file in each item.");
     if (form instanceof URLSearchParams) throw new Stop("The request's file input '" + name + "' holds a file, which is sent only in multipart form data.");
     form.append(name, file);
   }
+  return files.length;
 }
 
 function withContainer(value: unknown, inputs: SentInputs, zone: TimeZone): unknown {

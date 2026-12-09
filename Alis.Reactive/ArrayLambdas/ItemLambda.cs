@@ -289,6 +289,7 @@ internal sealed class ItemLambda
     {
         if (coalesce.Conversion is not null)
             throw Refused(coalesce, "converts its left side by a user-defined conversion, which the browser does not have; coalesce values of one type, or move the work to the server.");
+        if (ComparedTypes.WidensAFloat(coalesce.Left.Type, coalesce.Type)) throw AFloatWidened(coalesce.Left);
         return new OpExpression(Operator.Coalesce, InOneForm(coalesce.Left, coalesce.Right));
     }
 
@@ -408,6 +409,7 @@ internal sealed class ItemLambda
             if (ComparedTypes.Narrows(conversion.Operand.Type, conversion.Type))
                 throw Refused(conversion, "casts a number to a narrower one, which changes the value as C# computes it and not as the browser does; compare the member itself.");
             if (conversion.Method is not null && !TranslatedMembers.IsAnExactDecimalConversion(conversion)) throw ConvertedUnlikeTheBrowser(conversion);
+            if (ComparedTypes.WidensAFloat(conversion.Operand.Type, conversion.Type)) throw AFloatWidened(conversion.Operand);
             var takesTheValue = conversion is { IsLifted: true, IsLiftedToNull: false, Method: null };
             if (takesTheValue && ReadsAnItem(conversion.Operand)) return conversion;
             if (takesTheValue && ViewValues.Of(conversion.Operand) is null)
@@ -430,6 +432,9 @@ internal sealed class ItemLambda
             node = conversion.Operand;
         }
     }
+
+    private static InvalidOperationException AFloatWidened(LinqExpression read)
+        => Refused(read, "is a float widened to a double, which .NET reads as the float's binary value, 0.10000000149011612 for 0.1f, and the browser as its text, 0.1; compare it with a float value, such as d => d.Weight == 0.1f, or declare it double or decimal.");
 
     private static InvalidOperationException ACharReadAsItsNumber(LinqExpression read)
         => Refused(read, "is a char read as its number, and the browser holds a char as its text, with no number; compare the char itself, such as d => d.Route == 'I', or move the work to the server.");
@@ -461,6 +466,7 @@ internal sealed class ItemLambda
 
         internal bool Finds(LinqExpression node)
         {
+            _found = false;
             Visit(node);
             return _found;
         }
