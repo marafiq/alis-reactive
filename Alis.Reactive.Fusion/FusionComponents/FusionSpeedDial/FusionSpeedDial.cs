@@ -172,7 +172,7 @@ public sealed class FusionSpeedDial : FusionComponent
         public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Provides the original event.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
 
         /// <summary>Provides speed dial item.</summary>
         public SpeedDialItemModel Item => LiveObject<SpeedDialItemModel>();

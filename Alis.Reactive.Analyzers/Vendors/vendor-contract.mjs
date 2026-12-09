@@ -304,7 +304,7 @@ const yields = (memberId, signatures, context) => {
     emitHolds("signature", memberId + "/s" + ordinal, "yields", yielded, context);
   }
 };
-const memberName = (symbol) => symbol.getName().startsWith("__@iterator@") ? "[Symbol.iterator]" : symbol.getName();
+const memberName = (symbol) => symbol.getName().replace(/^__@(.+)@\d+$/, "[Symbol.$1]");
 const writeAccess = ts.createSourceFile("vendor-write.ts", 'object["member"] = value;', ts.ScriptTarget.Latest, true).statements[0].expression.left.argumentExpression;
 const memberTypes = (symbol, node, resolved) => {
   const type = !resolved && node.type !== undefined ? checker.getTypeFromTypeNode(node.type) : checker.getTypeOfSymbolAtLocation(symbol, node);

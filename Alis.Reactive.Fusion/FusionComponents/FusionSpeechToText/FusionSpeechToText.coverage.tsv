@@ -1,0 +1,109 @@
+coverage	1
+FusionSpeechToText	addEventListener	skip	EJ2 base plumbing
+FusionSpeechToText	allowInterimResults	door	Property<bool>
+FusionSpeechToText	allowServerDataBinding	skip	EJ2 base plumbing
+FusionSpeechToText	appendTo	skip	EJ2 base plumbing
+FusionSpeechToText	buttonSettings	door	LiveObject<ButtonSettingsModel>
+FusionSpeechToText	created	skip	EJ2 base plumbing
+FusionSpeechToText	cssClass	door	Property<string>
+FusionSpeechToText	currentContext	skip	EJ2 base plumbing
+FusionSpeechToText	dataBind	door	1 overload
+FusionSpeechToText	destroy	door	1 overload
+FusionSpeechToText	disabled	door	Property<bool>
+FusionSpeechToText	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionSpeechToText	element	door	LiveObject<HTMLElement>
+FusionSpeechToText	enablePersistence	door	Property<bool>
+FusionSpeechToText	enableRtl	door	Property<bool>
+FusionSpeechToText	getRootElement	door	1 overload
+FusionSpeechToText	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
+FusionSpeechToText	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionSpeechToText	isAngular	skip	EJ2 base plumbing
+FusionSpeechToText	isDestroyed	door	Property<bool>
+FusionSpeechToText	isReact	skip	EJ2 base plumbing
+FusionSpeechToText	isServerRendered	skip	EJ2 base plumbing
+FusionSpeechToText	isVue	skip	EJ2 base plumbing
+FusionSpeechToText	lang	door	Property<string>
+FusionSpeechToText	listeningState	door	Property<FusionSpeechToTextSpeechToTextState>
+FusionSpeechToText	locale	door	Property<string>
+FusionSpeechToText	onError	door	Event<ErrorEventArgs>
+FusionSpeechToText	onStart	door	Event<StartListeningEventArgs>
+FusionSpeechToText	onStop	door	Event<StopListeningEventArgs>
+FusionSpeechToText	portals	skip	EJ2 base plumbing
+FusionSpeechToText	refresh	door	1 overload
+FusionSpeechToText	removeEventListener	skip	EJ2 base plumbing
+FusionSpeechToText	root	skip	EJ2 base plumbing
+FusionSpeechToText	serverDataBind	skip	EJ2 base plumbing
+FusionSpeechToText	showTooltip	door	Property<bool>
+FusionSpeechToText	startListening	door	1 overload
+FusionSpeechToText	stopListening	door	1 overload
+FusionSpeechToText	tooltipSettings	door	LiveObject<TooltipSettingsModel>
+FusionSpeechToText	transcript	door	Property<string>
+FusionSpeechToText	transcriptChanged	door	Event<TranscriptChangedEventArgs>
+FusionSpeechToText	attachUnloadEvent	skip	@private
+FusionSpeechToText	createElement	skip	@private
+FusionSpeechToText	detachUnloadEvent	skip	@private
+FusionSpeechToText	getInjectedModules	skip	@private
+FusionSpeechToText	getLocalData	skip	@private
+FusionSpeechToText	getModuleName	skip	@private
+FusionSpeechToText	handleUnload	skip	@private
+FusionSpeechToText	isStringTemplate	skip	@private
+FusionSpeechToText	notify	skip	@private
+FusionSpeechToText	off	skip	@private
+FusionSpeechToText	on	skip	@private
+FusionSpeechToText	onPropertyChanged	skip	@private
+FusionSpeechToText	setProperties	skip	@private
+FusionSpeechToText	trigger	skip	@private
+FusionSpeechToText	triggerStateChange	skip	@private
+ButtonSettingsModel	content	door	Property<string>
+ButtonSettingsModel	iconCss	door	Property<string>
+ButtonSettingsModel	iconPosition	door	Property<FusionSpeechToTextIconPosition>
+ButtonSettingsModel	isPrimary	door	Property<bool>
+ButtonSettingsModel	stopContent	door	Property<string>
+ButtonSettingsModel	stopIconCss	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+ErrorEventArgs	error	door	Property<string>
+ErrorEventArgs	errorMessage	door	Property<string>
+ErrorEventArgs	event	door	LiveObject<EventObject>
+ErrorEventArgs	name	door	Property<string>
+StartListeningEventArgs	cancel	door	Property<bool>
+StartListeningEventArgs	event	door	LiveObject<EventObject>
+StartListeningEventArgs	isInteracted	door	Property<bool>
+StartListeningEventArgs	listeningState	door	Property<FusionSpeechToTextSpeechToTextState>
+StartListeningEventArgs	name	door	Property<string>
+StopListeningEventArgs	event	door	LiveObject<EventObject>
+StopListeningEventArgs	isInteracted	door	Property<bool>
+StopListeningEventArgs	listeningState	door	Property<FusionSpeechToTextSpeechToTextState>
+StopListeningEventArgs	name	door	Property<string>
+TooltipSettingsModel	content	door	Property<string>
+TooltipSettingsModel	position	door	Property<FusionSpeechToTextTooltipPosition>
+TooltipSettingsModel	stopContent	door	Property<string>
+TranscriptChangedEventArgs	event	door	LiveObject<EventObject>
+TranscriptChangedEventArgs	isInterimResult	door	Property<bool>
+TranscriptChangedEventArgs	name	door	Property<string>
+TranscriptChangedEventArgs	transcript	door	Property<string>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>

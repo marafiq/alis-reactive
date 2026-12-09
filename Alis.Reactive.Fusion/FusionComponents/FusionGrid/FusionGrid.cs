@@ -1993,7 +1993,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Defines the query for data.</summary>
-        public QueryObject Query => LiveObject<QueryObject>(optional: true);
+        public QueryObject Query => LiveObject<QueryObject>(optional: true, nullable: true);
 
         /// <summary>Defines the request type.</summary>
         public Property<string> Request => Property<string>(optional: true);
@@ -3393,7 +3393,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>Defines the child grid of the current row.</summary>
-        public GridModel ChildGrid => LiveObject<GridModel>(optional: true);
+        public GridModel ChildGrid => LiveObject<GridModel>(optional: true, nullable: true);
 
         /// <summary>Defines the detail row element.</summary>
         public ElementObject DetailRow => LiveObject<ElementObject>(optional: true, nullable: true);
@@ -4756,13 +4756,13 @@ public sealed class FusionGrid : FusionComponent
     public sealed class RecordClickEventArgs : JsObject
     {
         /// <summary>Defines the cell element.</summary>
-        public ElementObject Cell => LiveObject<ElementObject>(optional: true);
+        public ElementObject Cell => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Defines the cell index.</summary>
         public Property<int> CellIndex => Property<int>(optional: true);
 
         /// <summary>Defines the column object.</summary>
-        public Column Column => LiveObject<Column>(optional: true);
+        public Column Column => LiveObject<Column>(optional: true, nullable: true);
 
         /// <summary>Specifies mouse or touch event.</summary>
         public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
@@ -4771,7 +4771,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Defines the row element.</summary>
-        public ElementObject Row => LiveObject<ElementObject>(optional: true);
+        public ElementObject Row => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Gets rowData, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<TRow> RowData<TRow>() => Property<TRow>(optional: true);
@@ -4780,7 +4780,7 @@ public sealed class FusionGrid : FusionComponent
         public Property<int> RowIndex => Property<int>(optional: true);
 
         /// <summary>Defines the target element.</summary>
-        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+        public ElementObject Target => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Gets cancel, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<bool> Cancel => Property<bool>();
@@ -5018,10 +5018,10 @@ public sealed class FusionGrid : FusionComponent
         public RowDragEventArgsOriginalEvent OriginalEvent => LiveObject<RowDragEventArgsOriginalEvent>(optional: true);
 
         /// <summary>Defines the selected row's element.</summary>
-        public LiveObjects<ElementObject> Rows => LiveObjects<ElementObject>(optional: true);
+        public LiveObjects<ElementObject> Rows => LiveObjects<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Defines the target element from which drag starts.</summary>
-        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+        public ElementObject Target => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Gets cloneElement, which EJ2 passes here at run time (seen by the probe).</summary>
         public HTMLElement CloneElement => LiveObject<HTMLElement>(optional: true);

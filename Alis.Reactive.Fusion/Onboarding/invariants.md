@@ -62,6 +62,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A root whose EJ2 module the vendor contract does not import is refused, naming the import line that adds it.
 - An input value EJ2 types as a union of scalars takes the type the probe read.
 - A member the probe saw hold null reads null, though EJ2 types it without null.
+- A live object member EJ2 declares that the probe saw absent from an object it recorded reads nullable, as one the probe saw hold null does, and a value member it saw absent keeps its type.
 - A row that reads null and refuses a null write is read-only, like a value.
 - An EJ2 model object is read by its properties, never by EJ2's plumbing around them.
 - Two members of one class never share a C# name: the generator stops and names both.
@@ -115,6 +116,9 @@ when a line here and a test there differ. The lines under the last heading are h
 - A run refuses each of its slices while the EJ2 installed is not the pinned one, naming both.
 - A gesture that throws ends the page that probes one event or template alone, and fails the probe anywhere else, naming the slice and the gesture.
 - A call the page raises from a timer after a gesture is recorded: a gesture ends once the calls the probe saw have not grown for 1000 ms, read every 50 ms, and a page whose calls still grow 10000 ms after it is refused by their names.
+- The probe page answers an upload sent to the held address through the network after a hold, so the browser reports its progress and a gesture acts on it in flight, and refuses every request but its own page, a stylesheet and that upload.
+- A slice that states animated runs its gestures with EJ2's animation on, and any other slice with it off.
+- A slice that states speech gets a scripted SpeechRecognition before EJ2 builds, which starts, hears those words as one final result, ends when stopped and errs as aborted when aborted, and any other slice the browser's own.
 - Void events share one page, a gesture with its own options or modules runs on a page of its own, and a slice with an input, generic or not, runs the shared gestures again on a page without its start value.
 - A template is an option the component is built with, and a callback that answers a value is assigned once it is built, each probed alone; an event is listened to by addEventListener once the component is built, as a page listens.
 - The seeded rows are the page's `dataSource` or `eventSettings.dataSource`, or its `result` where the page binds one page of rows.
@@ -126,5 +130,6 @@ when a line here and a test there differ. The lines under the last heading are h
 ## What does a probe run hold?
 
 - Every onboarded slice is what the generator writes from its committed probe: `slices.test.ts`.
+- A slice's coverage names a member by what EJ2 declares, a symbol-keyed one as `[Symbol.name]`, never by a number the TypeScript checker assigns, so a contract that gains an import leaves every other slice's coverage as it was: `slices.test.ts`.
 - Two runs of the probe write the same file: probe the slice twice and compare the files.
 - A run restores `Alis.Reactive.Fusion` from its lock before it probes or writes a file, so a fresh checkout onboards as a built one does: `scripts/onboard-fresh.sh`.

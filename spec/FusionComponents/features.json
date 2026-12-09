@@ -29434,6 +29434,80 @@
     }
    ],
    "verdicts": []
+  },
+  {
+   "id": "M21.F70",
+   "summary": "FusionProgressBar: one declaration of the Syncfusion ProgressBar by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one, its twelve events each raised by a gesture on a probe page that runs EJ2's animation; and the render helper Html.FusionProgressBar(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionProgressBar declares the EJ2 ProgressBar by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-progressbar/src/progressbar/progressbar.d.ts:18), and Html.FusionProgressBar(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionProgressBar>(id) reaches it from any block.",
+     "doors": [
+      "M21.N70",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's ProgressBar as its TypeScript declares it (@syncfusion/ej2-progressbar/src/progressbar/progressbar.d.ts, class ProgressBar at :18), read member by member by the onboarding tool, the probe's record of what EJ2 raised; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X72001",
+     "rung": "behavior",
+     "defect": "EJ2 raises animationComplete only when an animation of the bar ends (@syncfusion/ej2-progressbar/src/progressbar/utils/progress-animation.js:88, :246), and only the view's build turns the animation on. A render helper that renders the bar without the view's build leaves the animation off, so a page's listen to AnimationComplete never runs and the page never shows where the bar ended."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X72001",
+     "page": "The medication round, Html.FusionProgressBar(plan, \"round-progress\", build => ..) at 40 with EJ2's animation on, a listen to AnimationComplete that sets the output round-done to the payload's Value, and a Record the next dose button that sets the bar's Value to 75; round-done starts as a dash.",
+     "gesture": "Click Record the next dose.",
+     "outcome": "round-done reads 75 once the bar has moved.",
+     "opposite": "Without the click round-done never reads 75.",
+     "defect": "The bar is rendered without the view's build, so the animation stays off, AnimationComplete never fires and round-done keeps what it held."
+    }
+   ],
+   "verdicts": []
   }
  ]
 }

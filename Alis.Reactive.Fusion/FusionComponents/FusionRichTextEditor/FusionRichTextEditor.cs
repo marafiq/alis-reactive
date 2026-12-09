@@ -584,7 +584,7 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Specifies the event that initiated the action, such as mouse, keyboard, or drag events.</summary>
-        public EventObject OriginalEvent => LiveObject<EventObject>(optional: true);
+        public EventObject OriginalEvent => LiveObject<EventObject>(optional: true, nullable: true);
 
         /// <summary>Specifies the type of the current action.</summary>
         public Property<string> RequestType => Property<string>(optional: true);
@@ -604,7 +604,7 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public Property<string> EditorMode => Property<string>(optional: true);
 
         /// <summary>Specifies the event associated with the action, such as a mouse or keyboard event.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
 
         /// <summary>Specifies the name of the event.</summary>
         public Property<string> Name => Property<string>(optional: true);
@@ -1596,7 +1596,7 @@ public sealed class FusionRichTextEditor : FusionComponent, IInputComponent
         public PointerEvent EventValue => LiveObject<PointerEvent>(name: "event");
 
         /// <summary>Returns the list of files’ details that will be removed.</summary>
-        public LiveObjects<FileInfo> FilesData => LiveObjects<FileInfo>();
+        public LiveObjects<FileInfo> FilesData => LiveObjects<FileInfo>(nullable: true);
 
         /// <summary>Defines whether the selected raw file send to server remove action.</summary>
         public Property<bool> PostRawFile => Property<bool>(optional: true);

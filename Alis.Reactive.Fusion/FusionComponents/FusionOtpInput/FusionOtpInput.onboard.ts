@@ -10,9 +10,10 @@ export default slice(import.meta, {
   gestures: {
     focus: (page) => page.locator(".e-otp-input-field").nth(2).click(),
     input: (page) => page.locator(".e-otp-input-field").nth(2).pressSequentially("3"),
-    valueChanged: async (page) => {
+    valueChanged: async (page, probe) => {
       await page.locator(".e-otp-input-field").nth(3).pressSequentially("4");
       await page.locator(".e-otp-input-field").nth(3).blur();
+      await probe.call("setProperties", { value: "5678" });
     },
     blur: (page) => page.locator(".e-otp-input-field").nth(0).blur(),
   },

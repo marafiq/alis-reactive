@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
@@ -11,8 +12,8 @@ import type { Owner, SliceModel } from "./ir.ts";
 import { identifier } from "./names.ts";
 import { pinnedEj2 } from "./onboard.ts";
 import { readRecord, type ProbeRecord } from "./record.ts";
-import { components, fusion, repository } from "./repository.ts";
-import { membersOf, type ContractTable } from "./table.ts";
+import { components, fusion, repository, work } from "./repository.ts";
+import { membersOf, parseTable, type ContractTable } from "./table.ts";
 
 const model = contractTable();
 const pinned = pinnedEj2();
@@ -23,13 +24,13 @@ const folders = readdirSync(components, { withFileTypes: true })
 
 const scripted = folders.filter((name) => existsSync(path.join(components, name, name + scriptEnding)));
 
-async function recordedOf(folder: string): Promise<{ readonly record: ProbeRecord; readonly result: SliceModel }> {
+async function recordedOf(folder: string, table: ContractTable = model): Promise<{ readonly record: ProbeRecord; readonly result: SliceModel }> {
   const script = path.join(components, folder, folder + scriptEnding);
   const loaded: unknown = await import(pathToFileURL(script).href);
   const slice = sliceOf(script, (loaded as { readonly default: SliceFacts }).default);
   if (slice.kind === "refused") assert.fail(slice.reason);
   const record = readRecord(readFileSync(path.join(slice.folder, slice.name + ".probe.tsv"), "utf8"), pinned);
-  return { record, result: generate(model, slice.config, record) };
+  return { record, result: generate(table, slice.config, record) };
 }
 
 async function modelOf(folder: string): Promise<SliceModel> {
@@ -43,6 +44,20 @@ for (const folder of scripted) {
     assert.equal(coverage(result), readFileSync(path.join(components, folder, folder + ".coverage.tsv"), "utf8"));
   });
 }
+
+test("a contract that gains an import leaves every slice's coverage as it was", async () => {
+  mkdirSync(work, { recursive: true });
+  const grown = mkdtempSync(path.join(work, "grown-"));
+  try {
+    writeFileSync(path.join(grown, "tsconfig.json"), readFileSync(path.join(fusion, "vendor-contract.tsconfig.json"), "utf8"));
+    writeFileSync(path.join(grown, "vendor-contract.d.ts"), 'import "@syncfusion/ej2-heatmap";\n' + readFileSync(path.join(fusion, "vendor-contract.d.ts"), "utf8"));
+    execFileSync(process.execPath, [path.join(repository, "Alis.Reactive.Analyzers", "Vendors", "vendor-contract.mjs"), path.join(grown, "tsconfig.json"), path.join(grown, "contract.tsv"), "--onboarding"]);
+    const table = parseTable(readFileSync(path.join(grown, "contract.tsv"), "utf8"));
+    for (const folder of scripted) assert.equal(coverage((await recordedOf(folder, table)).result), readFileSync(path.join(components, folder, folder + ".coverage.tsv"), "utf8"), folder);
+  } finally {
+    rmSync(grown, { recursive: true, force: true });
+  }
+});
 
 test("over every slice's model each type and parameter is named by an identifier, and no field of a door but its doc holds <, ( or a space", async () => {
   const strings = (value: unknown): readonly string[] => (typeof value === "string" ? [value] : typeof value === "object" && value !== null ? Object.values(value).flatMap(strings) : []);

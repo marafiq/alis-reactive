@@ -23,7 +23,7 @@ member	@syncfusion/ej2-inputs	OtpInputEventArgs	previousValue	property	false	fal
 member	@syncfusion/ej2-inputs	OtpInputEventArgs	value	property	false	false	false	string
 plain	@syncfusion/ej2-inputs	OtpChangedEventArgs
 member	@syncfusion/ej2-inputs	OtpChangedEventArgs	element	property	false	false	false	element
-member	@syncfusion/ej2-inputs	OtpChangedEventArgs	event	property	false	false	false	event:InputEvent
+member	@syncfusion/ej2-inputs	OtpChangedEventArgs	event	property	false	true	false	event:InputEvent
 member	@syncfusion/ej2-inputs	OtpChangedEventArgs	isInteracted	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	OtpChangedEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-inputs	OtpChangedEventArgs	previousValue	property	false	false	false	string

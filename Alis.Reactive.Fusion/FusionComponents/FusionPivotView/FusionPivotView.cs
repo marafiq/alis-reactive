@@ -521,10 +521,10 @@ public sealed class FusionPivotView : FusionComponent
         public Property<FusionPivotViewExportView> CurrentExportView => Property<FusionPivotViewExportView>(optional: true);
 
         /// <summary>Defines pivot table cell collections.</summary>
-        public LiveObjects<IAxisSet> DataCollections => LiveObjects<IAxisSet>(optional: true);
+        public LiveObjects<IAxisSet> DataCollections => LiveObjects<IAxisSet>(optional: true, nullable: true);
 
         /// <summary>Defines the additional settings for excel export such as multiple export, header, footer, etc.</summary>
-        public ExcelExportProperties ExcelExportProperties => LiveObject<ExcelExportProperties>(optional: true);
+        public ExcelExportProperties ExcelExportProperties => LiveObject<ExcelExportProperties>(optional: true, nullable: true);
 
         /// <summary>Defines exported field name.</summary>
         public Property<string> FileName => Property<string>(optional: true);
@@ -548,10 +548,10 @@ public sealed class FusionPivotView : FusionComponent
         public Property<FusionPivotViewPdfPageOrientation> Orientation => Property<FusionPivotViewPdfPageOrientation>(optional: true);
 
         /// <summary>Defines the additional settings for PDF export such as page size, orientation, header, footer, etc.</summary>
-        public PdfExportProperties PdfExportProperties => LiveObject<PdfExportProperties>(optional: true);
+        public PdfExportProperties PdfExportProperties => LiveObject<PdfExportProperties>(optional: true, nullable: true);
 
         /// <summary>Specifies the margins of a PDF document when exporting a pivot table or pivot chart.</summary>
-        public PdfMargins PdfMargins => LiveObject<PdfMargins>(optional: true);
+        public PdfMargins PdfMargins => LiveObject<PdfMargins>(optional: true, nullable: true);
 
         /// <summary>Defines the theme style for PDF.</summary>
         public PdfTheme Style => LiveObject<PdfTheme>(optional: true);
@@ -691,7 +691,7 @@ public sealed class FusionPivotView : FusionComponent
         public ElementObject CurrentTarget => LiveObject<ElementObject>(optional: true);
 
         /// <summary>Defines the current cell item.</summary>
-        public IAxisSet Data => LiveObject<IAxisSet>(optional: true);
+        public IAxisSet Data => LiveObject<IAxisSet>(optional: true, nullable: true);
 
         /// <summary>Defines the whether the current cell is clicked of not.</summary>
         public Property<bool> IsCellClick => Property<bool>(optional: true);
@@ -703,7 +703,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<bool> IsShiftPressed => Property<bool>(optional: true);
 
         /// <summary>Defines pivot table cell collections.</summary>
-        public LiveObjects<IAxisSet> PivotValues => LiveObjects<IAxisSet>(optional: true);
+        public LiveObjects<IAxisSet> PivotValues => LiveObjects<IAxisSet>(optional: true, nullable: true);
 
         /// <summary>Defines the previously selected cell element.</summary>
         public ElementObject PreviousRowCell => LiveObject<ElementObject>(optional: true);
@@ -712,7 +712,7 @@ public sealed class FusionPivotView : FusionComponent
         public Property<int> PreviousRowCellIndex => Property<int>(optional: true);
 
         /// <summary>Defines the collection of selected cells item.</summary>
-        public LiveObjects<CellSelectedObject> SelectedCellsInfo => LiveObjects<CellSelectedObject>(optional: true);
+        public LiveObjects<CellSelectedObject> SelectedCellsInfo => LiveObjects<CellSelectedObject>(optional: true, nullable: true);
 
         /// <summary>Defines the cell element that is selected.</summary>
         public ElementObject Target => LiveObject<ElementObject>(optional: true);
@@ -1295,10 +1295,10 @@ public sealed class FusionPivotView : FusionComponent
     public sealed class EnginePopulatedEventArgs : JsObject
     {
         /// <summary>Defines the updated report to get updated pivot table cell collection and field list information.</summary>
-        public IDataOptions DataSourceSettings => LiveObject<IDataOptions>(optional: true);
+        public IDataOptions DataSourceSettings => LiveObject<IDataOptions>(optional: true, nullable: true);
 
         /// <summary>Defines the updated field list information from the populated engine to update the field list.</summary>
-        public IFieldListOptions PivotFieldList => LiveObject<IFieldListOptions>(optional: true);
+        public IFieldListOptions PivotFieldList => LiveObject<IFieldListOptions>(optional: true, nullable: true);
 
         /// <summary>Defines the updated pivot table cell information from the populated engine to update the pivot table.</summary>
         public LiveObjects<IAxisSet> PivotValues => LiveObjects<IAxisSet>(optional: true);

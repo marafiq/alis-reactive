@@ -16,6 +16,7 @@ import "@syncfusion/ej2-multicolumn-combobox";
 import "@syncfusion/ej2-navigations";
 import "@syncfusion/ej2-notifications";
 import "@syncfusion/ej2-pivotview";
+import "@syncfusion/ej2-progressbar";
 import "@syncfusion/ej2-popups";
 import "@syncfusion/ej2-progressbar";
 import "@syncfusion/ej2-richtexteditor";

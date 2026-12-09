@@ -1,5 +1,5 @@
 import { slice } from "../../Onboarding/slice.ts";
-import type { Gesture, OwnPage } from "../../Onboarding/facts.ts";
+import { heldUpload, type Gesture, type OwnPage } from "../../Onboarding/facts.ts";
 
 const choose: Gesture = (page) => page.locator("#subject").setInputFiles({ name: "care-plan.txt", mimeType: "text/plain", buffer: Buffer.from("Care plan for the morning round") });
 
@@ -34,6 +34,21 @@ const failed: OwnPage = {
     await choose(page, probe);
     await page.getByRole("button", { name: "Upload", exact: true }).click();
     await probe.seen("failure");
+  },
+};
+
+const paused: OwnPage = {
+  options: { asyncSettings: { saveUrl: heldUpload, chunkSize: 64 } },
+  act: async (page, probe) => {
+    await page.locator("#subject").setInputFiles({ name: "chart.txt", mimeType: "text/plain", buffer: Buffer.alloc(128, "a") });
+    await page.getByRole("button", { name: "Upload", exact: true }).click();
+    await page.getByTitle("Pause").waitFor();
+    await probe.call("pause");
+    await probe.seen("pausing");
+    await probe.seen("chunkSuccess");
+    await probe.call("resume");
+    await probe.seen("resuming");
+    await probe.seen("success");
   },
 };
 
@@ -73,11 +88,11 @@ export default slice(import.meta, {
         await probe.seen("chunkFailure");
       },
     },
+    pausing: paused,
+    resuming: paused,
   },
   unraisable: {
     progress: "EJ2 raises it in uploadInProgress, the handler of the upload request's progress event, " + unanswered,
-    pausing: "EJ2 raises it in abortUpload, from pauseUpload, which the pause icon and pause() reach only for a file chunkUploadInProgress marked in progress, the handler of the chunk request's progress event, " + unanswered,
-    resuming: "EJ2 raises it in resumeUpload, which the resume icon and resume() reach only for a file pauseUpload paused, and pausing needs the chunk request's progress event, " + unanswered,
     canceling: "EJ2 raises it in cancelUploadingFile and chunkUploadComplete for a file the abort icon or cancel() marked canceled, and both reach only a file uploadInProgress or chunkUploadInProgress marked in progress, " + unanswered,
   },
 });

@@ -783,6 +783,10 @@ Each name is gate 2's; each door is the capability it carries.
   tool by its JavaScript names, each EJ2 33.1.47's public member
   (`@syncfusion/ej2-layouts/src/dashboard-layout/dashboard-layout.d.ts:114`); and the render helper
   `Html.FusionDashboardLayout(plan, elementId, build => ..)`.
+- `M21.N70` new: `FusionProgressBar`, the ProgressBar of `@syncfusion/ej2-progressbar`, declared by the onboarding
+  tool by its JavaScript names, each EJ2 33.1.47's public member
+  (`@syncfusion/ej2-progressbar/src/progressbar/progressbar.d.ts:18`); and the render helper
+  `Html.FusionProgressBar(plan, elementId, build => ..)`.
 
 The meaning `M21.D1` and the defects `M21.X1` to `M21.X4` are in `spec/FusionComponents/features.json`, on the
 features they give.

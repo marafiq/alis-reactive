@@ -2370,7 +2370,7 @@ ReturnTypeQuery	queries	skip	@hidden
 ReturnTypeQuery	sortedColumns	skip	@hidden
 ReturnTypeQuery	subQuery	skip	@hidden
 ReturnTypeQuery	subQuerySelector	skip	@hidden
-CallbackFunction	__@hasInstance@5410	skip	not a C# identifier
+CallbackFunction	[Symbol.hasInstance]	skip	not a C# identifier
 CallbackFunction	apply	skip	parameter thisArg has no usable type
 CallbackFunction	arguments	skip	untyped (any or Object), not observed by the probe
 CallbackFunction	bind	skip	parameter thisArgs has no usable type
@@ -2881,7 +2881,7 @@ Dialog	setProperties	skip	@private
 Dialog	trigger	skip	@private
 Dialog	triggerStateChange	skip	@private
 Worksheets	[Symbol.iterator]	skip	not a C# identifier
-Worksheets	__@unscopables@7947	skip	not a C# identifier
+Worksheets	[Symbol.unscopables]	skip	not a C# identifier
 Worksheets	at	door	1 overload
 Worksheets	concat	skip	parameter items has no usable type
 Worksheets	concat	skip	parameter items has no usable type

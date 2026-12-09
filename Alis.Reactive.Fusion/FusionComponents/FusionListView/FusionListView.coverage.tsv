@@ -370,6 +370,6 @@ AriaAttributesMapping	wrapperRole	door	Property<string>
 FusionListView	element	door	ReadOnly<HTMLElement>
 FusionListView	targetElement	door	ReadOnly<ElementObject>
 SelectedItem	item	door	ReadOnly<HTMLElement>
-SelectEventArgs	event	door	ReadOnly<EventObject>
+SelectEventArgs	event	door	ReadOnly<EventObject?>
 SelectEventArgs	item	door	ReadOnly<HTMLElement>
 ItemCreatedArgs	item	door	ReadOnly<HTMLElement>

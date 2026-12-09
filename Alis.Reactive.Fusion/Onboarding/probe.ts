@@ -56,8 +56,17 @@ function probeOf(page: Page): Probe {
   };
 }
 
-function setupOf(config: SliceConfig, scene: Pick<Scene, "options" | "inject">, watching: readonly WatchEntry[]): PageSetup {
-  return { html: config.html, global: config.root.global, generic: config.generic, options: scene.options, inject: scene.inject, watching: watching.map((entry) => ({ name: entry.name, hearing: entry.hearing })) };
+export function setupOf(config: SliceConfig, scene: Pick<Scene, "options" | "inject">, watching: readonly WatchEntry[]): PageSetup {
+  return {
+    html: config.html,
+    global: config.root.global,
+    generic: config.generic,
+    options: scene.options,
+    inject: scene.inject,
+    watching: watching.map((entry) => ({ name: entry.name, hearing: entry.hearing })),
+    animated: config.animated === true,
+    speech: config.speech ?? null,
+  };
 }
 
 export async function performed(slice: string, gesture: string, act: () => Promise<unknown>, alone: boolean): Promise<boolean> {

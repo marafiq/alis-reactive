@@ -1693,6 +1693,11 @@ public static class Promises
         public const string M21_X70017_0 = "M21.F69 M21.X70017 0";
     }
 
+    public static class M21_F70
+    {
+        public const string M21_X72001_0 = "M21.F70 M21.X72001 0";
+    }
+
     public static class M22_F1
     {
         public const string X15_1_0 = "M22.F1 X15.1 0";

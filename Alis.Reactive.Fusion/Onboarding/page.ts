@@ -1,11 +1,14 @@
+import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { chromium, type Browser, type Page } from "playwright-core";
 import { answeredNothing, describe, exportedNames, licenseNotice, missingLiterals, seededRows, templateAnswer, type Described, type Seeded } from "./describe.ts";
 import { ROW_OPTIONS } from "./ej2.ts";
+import { heldUpload } from "./facts.ts";
 import type { Call } from "./record.ts";
 import { repository } from "./repository.ts";
 import { SETTLE, settled } from "./settle.ts";
+import { scriptedSpeech } from "./speech.ts";
 
 declare global {
   interface Window {
@@ -21,6 +24,7 @@ declare global {
     probeTemplateAnswer: typeof templateAnswer;
     probeAnsweredNothing: typeof answeredNothing;
     probeMissingLiterals: typeof missingLiterals;
+    probeSpeech: typeof scriptedSpeech;
   }
 }
 
@@ -38,6 +42,8 @@ export interface PageSetup {
   readonly options: Readonly<Record<string, unknown>>;
   readonly inject: readonly string[];
   readonly watching: readonly Watching[];
+  readonly animated: boolean;
+  readonly speech: string | null;
 }
 
 interface ProbePage {
@@ -49,11 +55,40 @@ const require = createRequire(path.join(repository, "package.json"));
 const styles = require.resolve("@syncfusion/ej2/material.css");
 const script = require.resolve("@syncfusion/ej2/dist/ej2.min.js");
 const address = "http://probe.test/";
+const hold = 1000;
+const loopback = new WeakMap<Browser, string>();
+
+type Answer = "page" | "held" | "style" | "refused";
+
+export function answerOf(url: string, resourceType: string): Answer {
+  if (url === address) return "page";
+  if (url === heldUpload) return "held";
+  return resourceType === "stylesheet" ? "style" : "refused";
+}
 
 export const loadedEj2 = (require("@syncfusion/ej2/package.json") as { readonly version: string }).version;
 
-export function launch(): Promise<Browser> {
-  return chromium.launch();
+export async function launch(): Promise<Browser> {
+  const server = createServer((request, response) => {
+    request.resume();
+    request.on("end", () => {
+      setTimeout(() => {
+        response.writeHead(200, { "Content-Type": "text/plain" });
+        response.end();
+      }, hold);
+    });
+  });
+  await new Promise<void>((resolve) => {
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  const bound = server.address();
+  if (bound === null || typeof bound === "string") throw new Error("the probe's upload server bound no port");
+  const browser = await chromium.launch({ args: ["--disable-features=LocalNetworkAccessChecks"] });
+  browser.on("disconnected", () => {
+    server.close();
+  });
+  loopback.set(browser, "http://127.0.0.1:" + String(bound.port) + "/");
+  return browser;
 }
 
 export async function openPage(browser: Browser, setup: PageSetup, errors: string[]): Promise<ProbePage> {
@@ -62,9 +97,19 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
   page.on("pageerror", (error) => {
     errors.push(error.message);
   });
+  const held = loopback.get(browser);
+  if (held === undefined) throw new Error("the probe page opens in a browser launch() started");
   await page.route("**/*", (route) => {
-    if (route.request().url() === address) return route.fulfill({ contentType: "text/html", body: "<!doctype html><html><body>" + setup.html + "</body></html>" });
-    return route.request().resourceType() === "stylesheet" ? route.fulfill({ contentType: "text/css", body: "" }) : route.abort();
+    switch (answerOf(route.request().url(), route.request().resourceType())) {
+      case "page":
+        return route.fulfill({ contentType: "text/html", body: "<!doctype html><html><body>" + setup.html + "</body></html>" });
+      case "held":
+        return route.continue({ url: held });
+      case "style":
+        return route.fulfill({ contentType: "text/css", body: "" });
+      case "refused":
+        return route.abort();
+    }
   });
   await page.goto(address);
   await page.addStyleTag({ path: styles });
@@ -78,9 +123,10 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
     ["probeTemplateAnswer", templateAnswer],
     ["probeAnsweredNothing", answeredNothing],
     ["probeMissingLiterals", missingLiterals],
+    ["probeSpeech", scriptedSpeech],
   ];
   await page.addScriptTag({ content: injected.map(([name, injectedFunction]) => "window." + name + " = " + injectedFunction.toString() + ";").join("\n") });
-  await page.evaluate(({ global, generic, options, watching, inject, rowOptions }) => {
+  await page.evaluate(({ global, generic, options, watching, inject, rowOptions, animated, speech }) => {
     const at = (scope: unknown, name: string): unknown => (scope as Record<string, unknown>)[name];
     const ej = at(window, "ej");
     const seeded: Seeded = { held: generic === "TValue" && options["value"] !== undefined ? [options["value"]] : [], rows: window.probeSeededRows(options, rowOptions), exported: window.probeExportedNames(ej as Readonly<Record<string, unknown>>), component: () => window.probeInstance };
@@ -103,7 +149,8 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
       },
     }));
     for (const { entry, handler } of heard) if (entry.hearing === "option") built[entry.name] = handler;
-    (at(ej, "base") as { readonly setGlobalAnimation: (mode: string) => void }).setGlobalAnimation("Disable");
+    if (!animated) (at(ej, "base") as { readonly setGlobalAnimation: (mode: string) => void }).setGlobalAnimation("Disable");
+    if (speech !== null) Reflect.set(window, "SpeechRecognition", window.probeSpeech(speech));
     const Type = global.split(".").reduce(at, window) as (new (built: Record<string, unknown>) => Record<string, unknown>) & { readonly Inject: (module: unknown) => void };
     for (const module of inject) Type.Inject(module.split(".").reduce(at, ej));
     const instance = new Type(built);

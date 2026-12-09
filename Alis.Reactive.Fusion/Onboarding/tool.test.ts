@@ -32,7 +32,7 @@ const sliceScripts = scriptsIn(components, (file) => file.endsWith(scriptEnding)
 const modules = readdirSync(folder)
   .filter((file) => file.endsWith(".ts"))
   .toSorted();
-const effects = new Set(["node:fs", "node:child_process", "node:module", "playwright-core"]);
+const effects = new Set(["node:fs", "node:child_process", "node:module", "node:http", "playwright-core"]);
 const regularExpressionExceptions: readonly (readonly [string, string])[] = [
   ["Alis.Reactive.Fusion/Onboarding/docs.ts", String.raw`/\{@link\s+([^}\s]+)[^}]*\}/g`],
   ["Alis.Reactive.Fusion/Onboarding/docs.ts", "/<[^>]+>/g"],
@@ -238,7 +238,7 @@ test("every export of a module is imported by a module, a test, a fixture or a s
   assert.deepEqual(unimported, []);
 });
 
-test("only the modules that build, write, spawn or open a browser reach node:fs, node:child_process, node:module, playwright-core or process, directly or through an import", () => {
+test("only the modules that build, write, spawn or open a browser reach node:fs, node:child_process, node:module, node:http, playwright-core or process, directly or through an import", () => {
   const reaching = modules
     .filter((module) => !module.endsWith(".test.ts"))
     .filter((module) => [...reached(path.join(folder, module), true)].some((file) => parsed(file).process || parsed(file).imports.some((each) => each.runtime && effects.has(each.target))));

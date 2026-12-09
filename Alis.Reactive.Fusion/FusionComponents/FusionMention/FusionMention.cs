@@ -301,13 +301,13 @@ public static class FusionMention
     public sealed class PopupEventArgs : JsObject
     {
         /// <summary>Specifies the animation Object.</summary>
-        public AnimationModel Animation => LiveObject<AnimationModel>(optional: true);
+        public AnimationModel Animation => LiveObject<AnimationModel>(optional: true, nullable: true);
 
         /// <summary>Illustrates whether the current action needs to be prevented or not.</summary>
         public Property<bool> Cancel => Property<bool>(optional: true);
 
         /// <summary>Specifies the popup Object.</summary>
-        public Popup Popup => LiveObject<Popup>();
+        public Popup Popup => LiveObject<Popup>(nullable: true);
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();

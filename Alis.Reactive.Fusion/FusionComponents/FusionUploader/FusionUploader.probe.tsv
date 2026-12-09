@@ -20,13 +20,15 @@ observed	failure
 argument	failure	0	object	false
 observed	fileListRendering
 argument	fileListRendering	0	object	false
-unraised	pausing
+observed	pausing
+argument	pausing	0	object	false
 unraised	progress
 observed	removing
 argument	removing	0	object	false
 observed	rendering
 argument	rendering	0	object	false
-unraised	resuming
+observed	resuming
+argument	resuming	0	object	false
 observed	selected
 argument	selected	0	object	false
 observed	success
@@ -179,6 +181,24 @@ type	@syncfusion/ej2-inputs	Uploader.FileListRenderingEventArgs.fileInfo.validat
 member	@syncfusion/ej2-inputs	FileListRenderingEventArgs	index	property	false	false	false	number
 member	@syncfusion/ej2-inputs	FileListRenderingEventArgs	isPreload	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	FileListRenderingEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-inputs	PauseResumeEventArgs
+member	@syncfusion/ej2-inputs	PauseResumeEventArgs	chunkCount	property	false	false	false	number
+member	@syncfusion/ej2-inputs	PauseResumeEventArgs	chunkIndex	property	false	false	false	number
+member	@syncfusion/ej2-inputs	PauseResumeEventArgs	chunkSize	property	false	false	false	number
+member	@syncfusion/ej2-inputs	PauseResumeEventArgs	event	property	false	true	false	null
+member	@syncfusion/ej2-inputs	PauseResumeEventArgs	file	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.PauseResumeEventArgs.file
+plain	@syncfusion/ej2-inputs	Uploader.PauseResumeEventArgs.file
+member	@syncfusion/ej2-inputs	Uploader.PauseResumeEventArgs.file	id	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.PauseResumeEventArgs.file	name	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.PauseResumeEventArgs.file	rawFile	property	false	false	false	file
+member	@syncfusion/ej2-inputs	Uploader.PauseResumeEventArgs.file	size	property	false	false	false	number
+member	@syncfusion/ej2-inputs	Uploader.PauseResumeEventArgs.file	status	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.PauseResumeEventArgs.file	statusCode	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.PauseResumeEventArgs.file	type	property	false	false	false	string
+member	@syncfusion/ej2-inputs	Uploader.PauseResumeEventArgs.file	validationMessages	property	false	false	false	object
+type	@syncfusion/ej2-inputs	Uploader.PauseResumeEventArgs.file.validationMessages
+member	@syncfusion/ej2-inputs	PauseResumeEventArgs	name	property	false	false	false	string
 plain	@syncfusion/ej2-inputs	RemovingEventArgs
 member	@syncfusion/ej2-inputs	RemovingEventArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-inputs	RemovingEventArgs	currentRequest	property	false	true	false	object

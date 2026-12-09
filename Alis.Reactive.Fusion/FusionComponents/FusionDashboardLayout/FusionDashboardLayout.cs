@@ -347,7 +347,7 @@ public sealed class FusionDashboardLayout : FusionComponent
         public Property<bool> IsInteracted => Property<bool>();
 
         /// <summary>Represents the model values of panels that have been modified.</summary>
-        public LiveObjects<PanelModel> Panels => LiveObjects<PanelModel>(optional: true);
+        public LiveObjects<PanelModel> Panels => LiveObjects<PanelModel>(optional: true, nullable: true);
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();

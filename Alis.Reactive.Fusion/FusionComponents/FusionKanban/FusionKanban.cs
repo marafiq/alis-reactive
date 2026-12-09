@@ -730,7 +730,7 @@ public sealed class FusionKanban : FusionComponent
         public Property<FusionKanbanCurrentAction> RequestType => Property<FusionKanbanCurrentAction>(optional: true);
 
         /// <summary>Returns the target element on which the popup is getting opened.</summary>
-        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+        public ElementObject Target => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Returns the popup wrapper element.</summary>
         public ReadOnly<ElementObject?> ElementSource => ReadOnly<ElementObject?>(name: "element", optional: true);

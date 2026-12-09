@@ -194,6 +194,7 @@ export function declare(context: Context, member: TableMember, owner: ClassEntry
   if (seenDecides) return declareSeen(context, { ...seen, optional: member.optional, refusesNull: !member.writesNull }, owner);
   const takesNull = owner === root && probe.takesNull.has(config.root.module + "|" + config.root.name + "|" + member.name);
   const nullable = heldNull || takesNull || seen?.readsNull === true;
+  const liveNullable = (branch: Branch): boolean => nullable || (seen?.optional === true && ["object", "objects", "element", "elements"].includes(branch.kind));
   const access: Access = nullable && !member.writesNull && !takesNull && declaredKind === "Property" ? "ReadOnly" : declaredKind;
   const rowList = named("IReadOnlyList", [named("TRow")]);
   const plain = { owner: owner.name, js: member.name, doc, optional: member.optional };
@@ -235,12 +236,12 @@ export function declare(context: Context, member: TableMember, owner: ClassEntry
     const matched = [pair.first, pair.second].filter((branch) => observedForm(branch) === kind);
     const read = observed.size === 1 && matched.length === 1 ? matched[0] : undefined;
     const written = (branch: Branch, name: string): readonly Door[] =>
-      read === undefined || kind === undefined || branch === read ? form(context, member, owner, branch, name, doc, declaredKind, access, nullable, writesNull) : unread(context, member, owner, branch, name, doc, writesNull, kind);
+      read === undefined || kind === undefined || branch === read ? form(context, member, owner, branch, name, doc, declaredKind, access, liveNullable(branch), writesNull) : unread(context, member, owner, branch, name, doc, writesNull, kind);
     return [...written(pair.first, cs), ...written(pair.second, second)];
   }
   const [only] = found;
   if (found.length !== 1 || only === undefined) {
     return found.length === 0 ? skipped("noValue") : skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "union", branches: found });
   }
-  return single(context, member, owner, only, cs, doc, declaredKind, access, nullable);
+  return single(context, member, owner, only, cs, doc, declaredKind, access, liveNullable(only));
 }

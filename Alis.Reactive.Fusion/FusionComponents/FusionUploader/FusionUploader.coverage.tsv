@@ -224,6 +224,7 @@ PauseResumeEventArgs	chunkIndex	door	Property<int>
 PauseResumeEventArgs	chunkSize	door	Property<double>
 PauseResumeEventArgs	event	door	LiveObject<EventObject>
 PauseResumeEventArgs	file	door	LiveObject<FileInfo>
+PauseResumeEventArgs	name	door	Property<string>
 KeyboardEventArgs	AT_TARGET	skip	not a C# identifier
 KeyboardEventArgs	BUBBLING_PHASE	skip	not a C# identifier
 KeyboardEventArgs	CAPTURING_PHASE	skip	not a C# identifier
@@ -384,7 +385,7 @@ TemplateArgsValidationMessages	minSize	door	Property<string>
 CancelEventArgs	fileData	door	ReadOnly<FileInfo>
 UploadingEventArgs	fileData	door	ReadOnly<FileInfo>
 FileListRenderingEventArgs	fileInfo	door	ReadOnly<FileInfo>
-PauseResumeEventArgs	event	door	ReadOnly<EventObject>
+PauseResumeEventArgs	event	door	ReadOnly<EventObject?>
 PauseResumeEventArgs	file	door	ReadOnly<FileInfo>
 RenderingEventArgs	fileInfo	door	ReadOnly<FileInfo>
 SelectedEventArgs	event	door	ReadOnly<EventObject>

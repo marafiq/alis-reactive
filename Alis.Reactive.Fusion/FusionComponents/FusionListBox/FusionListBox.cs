@@ -551,10 +551,10 @@ public static class FusionListBox
         public Property<int> PreviousIndex => Property<int>(optional: true);
 
         /// <summary>Returns the previous and current list items of the source list box.</summary>
-        public SourceDestinationModel Source => LiveObject<SourceDestinationModel>(optional: true);
+        public SourceDestinationModel Source => LiveObject<SourceDestinationModel>(optional: true, nullable: true);
 
         /// <summary>Returns the target list element where the selected list element to be dropped.</summary>
-        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+        public ElementObject Target => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();

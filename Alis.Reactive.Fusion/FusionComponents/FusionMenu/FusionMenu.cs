@@ -224,7 +224,7 @@ public sealed class FusionMenu : FusionComponent
         public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Mirrors EJ2's event.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
 
         /// <summary>Mirrors EJ2's item.</summary>
         public MenuItemModel Item => LiveObject<MenuItemModel>();

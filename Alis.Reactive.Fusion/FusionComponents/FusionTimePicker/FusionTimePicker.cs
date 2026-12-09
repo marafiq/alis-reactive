@@ -228,7 +228,7 @@ public static class FusionTimePicker
     public sealed class PopupEventArgs : JsObject
     {
         /// <summary>Specifies the node to which the popup element to be appended.</summary>
-        public HTMLElement AppendTo => LiveObject<HTMLElement>(optional: true);
+        public HTMLElement AppendTo => LiveObject<HTMLElement>(optional: true, nullable: true);
 
         /// <summary>Illustrates whether the current action needs to be prevented or not.</summary>
         public Property<bool> Cancel => Property<bool>(optional: true);

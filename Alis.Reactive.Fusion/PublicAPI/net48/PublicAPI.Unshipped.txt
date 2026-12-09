@@ -14283,7 +14283,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionListView.SelectEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionListView.SelectEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionListView.SelectEventArgs.Data<TRow>() -> Alis.Reactive.Declarations.Property<TRow>!
 Alis.Reactive.Fusion.FusionComponents.FusionListView.SelectEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionListView.EventObject!
-Alis.Reactive.Fusion.FusionComponents.FusionListView.SelectEventArgs.EventValueSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionListView.EventObject!>!
+Alis.Reactive.Fusion.FusionComponents.FusionListView.SelectEventArgs.EventValueSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionListView.EventObject?>!
 Alis.Reactive.Fusion.FusionComponents.FusionListView.SelectEventArgs.Index.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionListView.SelectEventArgs.IsChecked.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionListView.SelectEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
@@ -22103,6 +22103,322 @@ Alis.Reactive.Fusion.FusionComponents.FusionPivotViewZoomMode
 Alis.Reactive.Fusion.FusionComponents.FusionPivotViewZoomMode.X = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionPivotViewZoomMode
 Alis.Reactive.Fusion.FusionComponents.FusionPivotViewZoomMode.XY = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionPivotViewZoomMode
 Alis.Reactive.Fusion.FusionComponents.FusionPivotViewZoomMode.Y = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionPivotViewZoomMode
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Animation.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.AnimationModel!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.AnimationComplete.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IProgressValueEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.AnimationModel
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.AnimationModel.AnimationModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.AnimationModel.Delay.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.AnimationModel.Duration.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.AnimationModel.Enable.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Annotations.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettingsModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.BorderModel
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.BorderModel.BorderModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.BorderModel.Color.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.BorderModel.Width.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.CalculateProgressRange(Alis.Reactive.ValuesAndSources.Arg<double>! value) -> Alis.Reactive.Declarations.MethodResult<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.CalculateProgressRange(Alis.Reactive.ValuesAndSources.Arg<double>! value, Alis.Reactive.ValuesAndSources.Arg<double>! minimum) -> Alis.Reactive.Declarations.MethodResult<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.CalculateProgressRange(Alis.Reactive.ValuesAndSources.Arg<double>! value, Alis.Reactive.ValuesAndSources.Arg<double>! minimum, Alis.Reactive.ValuesAndSources.Arg<double>! maximum) -> Alis.Reactive.Declarations.MethodResult<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.CalculateSegmentSize(Alis.Reactive.ValuesAndSources.Arg<double>! width, Alis.Reactive.ValuesAndSources.Arg<double>! thickness) -> Alis.Reactive.Declarations.MethodResult<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.CornerRadius.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionProgressBarCornerType>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.CreateClipPath() -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.CreateClipPath(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject?>! clipPath) -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.CreateClipPath(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject?>! clipPath, Alis.Reactive.ValuesAndSources.Arg<double>! range) -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.CreateClipPath(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject?>! clipPath, Alis.Reactive.ValuesAndSources.Arg<double>! range, Alis.Reactive.ValuesAndSources.Arg<string!>! d) -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.CreateClipPath(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject?>! clipPath, Alis.Reactive.ValuesAndSources.Arg<double>! range, Alis.Reactive.ValuesAndSources.Arg<string!>! d, Alis.Reactive.ValuesAndSources.Arg<bool>! refresh) -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.CreateClipPath(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject?>! clipPath, Alis.Reactive.ValuesAndSources.Arg<double>! range, Alis.Reactive.ValuesAndSources.Arg<string!>! d, Alis.Reactive.ValuesAndSources.Arg<bool>! refresh, Alis.Reactive.ValuesAndSources.Arg<double>! thickness) -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.CreateClipPath(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject?>! clipPath, Alis.Reactive.ValuesAndSources.Arg<double>! range, Alis.Reactive.ValuesAndSources.Arg<string!>! d, Alis.Reactive.ValuesAndSources.Arg<bool>! refresh, Alis.Reactive.ValuesAndSources.Arg<double>! thickness, Alis.Reactive.ValuesAndSources.Arg<bool>! isLabel) -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.CreateClipPath(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject?>! clipPath, Alis.Reactive.ValuesAndSources.Arg<double>! range, Alis.Reactive.ValuesAndSources.Arg<string!>! d, Alis.Reactive.ValuesAndSources.Arg<bool>! refresh, Alis.Reactive.ValuesAndSources.Arg<double>! thickness, Alis.Reactive.ValuesAndSources.Arg<bool>! isLabel, Alis.Reactive.ValuesAndSources.Arg<bool>! isMaximum) -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.DataBind() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Destroy() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.ElementObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.NodeName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.NodeType.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementObject.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ElementSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.EnablePersistence.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.EnablePieProgress.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.EnableProgressSegments.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.EnableRtl.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.EndAngle.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.EventObject
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.EventObject.EventObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.EventObject.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.EventObject.PreventDefault() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.EventObject.StopPropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.EventObject.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FontModel
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FontModel.Color.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FontModel.FontFamily.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FontModel.FontModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FontModel.FontStyle.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FontModel.FontWeight.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FontModel.Opacity.get -> Alis.Reactive.Declarations.Property<double?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FontModel.Size.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FontModel.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FontModel.TextAlignment.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionProgressBarTextAlignmentType>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FusionProgressBar() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.GapWidth.get -> Alis.Reactive.Declarations.Property<double?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.GetModuleName() -> Alis.Reactive.Declarations.MethodResult<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.GetPathLine(Alis.Reactive.ValuesAndSources.Arg<double>! x, Alis.Reactive.ValuesAndSources.Arg<double>! width, Alis.Reactive.ValuesAndSources.Arg<double>! thickness) -> Alis.Reactive.Declarations.MethodResult<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.GetPersistData() -> Alis.Reactive.Declarations.MethodResult<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.GetRootElement() -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Height.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Hide() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.Blur() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.Focus() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.HTMLElement() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.InnerText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.NodeName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.NodeType.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.OffsetHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.OffsetLeft.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.OffsetTop.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.OffsetWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ILoadedEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ILoadedEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ILoadedEventArgs.ILoadedEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ILoadedEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IMouseEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IMouseEventArgs.IMouseEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IMouseEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IMouseEventArgs.Target.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.InnerRadius.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IProgressValueEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IProgressValueEventArgs.IProgressValueEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IProgressValueEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IProgressValueEventArgs.ProgressColor.get -> Alis.Reactive.Declarations.ReadOnly<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IProgressValueEventArgs.TrackColor.get -> Alis.Reactive.Declarations.ReadOnly<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IProgressValueEventArgs.Value.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IsActive.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IsDestroyed.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IsGradient.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IsIndeterminate.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IsStriped.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ITextRenderEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ITextRenderEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ITextRenderEventArgs.Color.get -> Alis.Reactive.Declarations.ReadOnly<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ITextRenderEventArgs.ITextRenderEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ITextRenderEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ITextRenderEventArgs.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ITooltipRenderEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ITooltipRenderEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ITooltipRenderEventArgs.ITooltipRenderEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ITooltipRenderEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ITooltipRenderEventArgs.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.LabelOnTrack.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.LabelStyle.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FontModel!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Load.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ILoadedEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Loaded.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ILoadedEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Locale.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Margin.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.MarginModel!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.MarginModel
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.MarginModel.Bottom.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.MarginModel.Left.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.MarginModel.MarginModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.MarginModel.Right.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.MarginModel.Top.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Maximum.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Minimum.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ModuleDeclaration
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ModuleDeclaration.IsProperty.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ModuleDeclaration.Member.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ModuleDeclaration.ModuleDeclaration() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ModuleDeclaration.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.MouseClick.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IMouseEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.MouseDown.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IMouseEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.MouseLeave.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IMouseEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.MouseMove.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IMouseEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.MouseUp.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IMouseEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.OnPropertyChanged(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel!>! newProp, Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel!>! oldProp) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotation
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotation.ParentElement.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotation.ParentElementSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotation.ProcessAnnotation(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettings!>! annotation, Alis.Reactive.ValuesAndSources.Arg<int>! index, Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement!>! parentElement) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotation.ProgressAnnotation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotation.Render(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettings!>! annotation, Alis.Reactive.ValuesAndSources.Arg<int>! index) -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotation.SetElementStyle(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressLocation!>! location, Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement!>! element, Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.HTMLElement!>! parentElement) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationModule.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotation!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettings
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettings.AnnotationAngle.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettings.AnnotationRadius.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettings.Content.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettings.ProgressAnnotationSettings() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettingsModel
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettingsModel.AnnotationAngle.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettingsModel.AnnotationRadius.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettingsModel.Content.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettingsModel.ProgressAnnotationSettingsModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Animation.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.AnimationModel!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Annotations.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressAnnotationSettingsModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.CornerRadius.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionProgressBarCornerType>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.EnablePersistence.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.EnablePieProgress.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.EnableProgressSegments.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.EnableRtl.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.EndAngle.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.GapWidth.get -> Alis.Reactive.Declarations.Property<double?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Height.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.InnerRadius.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.IsActive.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.IsGradient.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.IsIndeterminate.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.IsStriped.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.LabelOnTrack.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.LabelStyle.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FontModel!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Locale.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Margin.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.MarginModel!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Maximum.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Minimum.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.ProgressBarModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.ProgressColor.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.ProgressThickness.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Radius.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.RangeColors.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.RangeColorModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Role.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionProgressBarModeType?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.SecondaryProgress.get -> Alis.Reactive.Declarations.Property<double?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.SecondaryProgressColor.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.SecondaryProgressThickness.get -> Alis.Reactive.Declarations.Property<double?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.SegmentColor.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<string!>?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.SegmentCount.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.ShowProgressValue.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.StartAngle.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Theme.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Tooltip.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TooltipSettingsModel!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.TrackColor.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.TrackThickness.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Type.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressType>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Value.get -> Alis.Reactive.Declarations.Property<double?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressBarModel.Width.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressColor.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressCompleted.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IProgressValueEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressLocation
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressLocation.ProgressLocation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressLocation.X.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressLocation.Y.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressThickness.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressTooltip
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressTooltip.IsRendered.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressTooltip.ProgressTooltip() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressTooltip.RemoveTooltip(Alis.Reactive.ValuesAndSources.Arg<double>! duration) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressTooltip.Tooltip() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressTooltip.Tooltip(Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.EventObject?>! e) -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressTooltipModule.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ProgressTooltip!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Radius.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.RangeColorModel
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.RangeColorModel.Color.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.RangeColorModel.End.get -> Alis.Reactive.Declarations.Property<double?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.RangeColorModel.RangeColorModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.RangeColorModel.Start.get -> Alis.Reactive.Declarations.Property<double?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.RangeColors.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.RangeColorModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Refresh() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.RemoveSvg() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.RequiredModules() -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ModuleDeclaration!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Role.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionProgressBarModeType?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.SecondaryProgress.get -> Alis.Reactive.Declarations.Property<double?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.SecondaryProgressColor.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.SecondaryProgressThickness.get -> Alis.Reactive.Declarations.Property<double?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.SegmentColor.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<string!>?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.SegmentCount.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Show() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ShowProgressValue.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.StartAngle.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TextRender.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ITextRenderEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Theme.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Tooltip.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TooltipSettingsModel!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TooltipRender.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ITooltipRenderEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TooltipSettingsModel
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TooltipSettingsModel.Border.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.BorderModel!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TooltipSettingsModel.Enable.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TooltipSettingsModel.Fill.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TooltipSettingsModel.Format.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TooltipSettingsModel.ShowTooltipOnHover.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TooltipSettingsModel.TextStyle.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.FontModel!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TooltipSettingsModel.TooltipSettingsModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TrackColor.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.TrackThickness.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Type.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressType>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Value.get -> Alis.Reactive.Declarations.Property<double?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.ValueChanged.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.IProgressValueEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBar.Width.get -> Alis.Reactive.Declarations.Property<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarAnimationModel
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarAnimationModel.Delay.get -> double?
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarAnimationModel.Delay.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarAnimationModel.Duration.get -> double?
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarAnimationModel.Duration.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarAnimationModel.Enable.get -> bool?
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarAnimationModel.Enable.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarAnimationModel.FusionProgressBarAnimationModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarCornerType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarCornerType.Auto = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarCornerType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarCornerType.Round = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarCornerType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarCornerType.Round4px = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarCornerType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarCornerType.Square = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarCornerType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarHtml
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarModeType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarModeType.Auto = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarModeType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarModeType.Danger = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarModeType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarModeType.Info = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarModeType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarModeType.Success = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarModeType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarModeType.Warning = 4 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarModeType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Bootstrap = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Bootstrap4 = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Bootstrap5 = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Bootstrap5Dark = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.BootstrapDark = 4 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Fabric = 5 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.FabricDark = 6 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Fluent = 7 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Fluent2 = 8 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Fluent2Dark = 9 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Fluent2HighContrast = 10 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.FluentDark = 11 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.HighContrast = 12 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Material = 13 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Material3 = 14 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Material3Dark = 15 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.MaterialDark = 16 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Tailwind = 17 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Tailwind3 = 18 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.Tailwind3Dark = 19 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme.TailwindDark = 20 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressTheme
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressType.Circular = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressType.Linear = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarProgressType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarTextAlignmentType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarTextAlignmentType.Center = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarTextAlignmentType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarTextAlignmentType.Far = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarTextAlignmentType
+Alis.Reactive.Fusion.FusionComponents.FusionProgressBarTextAlignmentType.Near = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionProgressBarTextAlignmentType
 Alis.Reactive.Fusion.FusionComponents.FusionProgressButton
 Alis.Reactive.Fusion.FusionComponents.FusionProgressButton.AnimationSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionProgressButton.AnimationSettingsModel!
 Alis.Reactive.Fusion.FusionComponents.FusionProgressButton.AnimationSettingsModel
@@ -29142,6 +29458,125 @@ Alis.Reactive.Fusion.FusionComponents.FusionSmartTextAreaSuggestionMode
 Alis.Reactive.Fusion.FusionComponents.FusionSmartTextAreaSuggestionMode.Disable = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionSmartTextAreaSuggestionMode
 Alis.Reactive.Fusion.FusionComponents.FusionSmartTextAreaSuggestionMode.Enable = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionSmartTextAreaSuggestionMode
 Alis.Reactive.Fusion.FusionComponents.FusionSmartTextAreaSuggestionMode.None = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionSmartTextAreaSuggestionMode
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.AllowInterimResults.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ButtonSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ButtonSettingsModel!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ButtonSettingsModel
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ButtonSettingsModel.ButtonSettingsModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ButtonSettingsModel.Content.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ButtonSettingsModel.IconCss.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ButtonSettingsModel.IconPosition.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextIconPosition>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ButtonSettingsModel.IsPrimary.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ButtonSettingsModel.StopContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ButtonSettingsModel.StopIconCss.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.CssClass.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.DataBind() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.Destroy() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.Disabled.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.EnablePersistence.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.EnableRtl.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ErrorEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ErrorEventArgs.Error.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ErrorEventArgs.ErrorEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ErrorEventArgs.ErrorMessage.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ErrorEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.EventObject!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ErrorEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.EventObject
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.EventObject.EventObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.EventObject.IsTrusted.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.EventObject.PreventDefault() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.EventObject.StopPropagation() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.EventObject.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.FusionSpeechToText() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.GetRootElement() -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HtmlAttributes.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyDictionary<string!, string!>?>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.Blur() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.ClassName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.Click() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.ClientHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.ClientWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.Focus() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.GetAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<string?>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.HasAttribute(Alis.Reactive.ValuesAndSources.Arg<string!>! qualifiedName) -> Alis.Reactive.Declarations.MethodResult<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.HTMLElement() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.Id.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.InnerText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.NodeName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.NodeType.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.OffsetHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.OffsetLeft.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.OffsetTop.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.OffsetWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.ScrollHeight.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.ScrollLeft.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.ScrollTop.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.ScrollWidth.get -> Alis.Reactive.Declarations.ReadOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.HTMLElement.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.IsDestroyed.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.Lang.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ListeningState.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextSpeechToTextState>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.Locale.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.OnError.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ErrorEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.OnStart.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StartListeningEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.OnStop.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StopListeningEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.Refresh() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.ShowTooltip.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StartListening() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StartListeningEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StartListeningEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StartListeningEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.EventObject!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StartListeningEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StartListeningEventArgs.ListeningState.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextSpeechToTextState>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StartListeningEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StartListeningEventArgs.StartListeningEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StopListening() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StopListeningEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StopListeningEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.EventObject!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StopListeningEventArgs.IsInteracted.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StopListeningEventArgs.ListeningState.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextSpeechToTextState>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StopListeningEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.StopListeningEventArgs.StopListeningEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TooltipSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TooltipSettingsModel!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TooltipSettingsModel
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TooltipSettingsModel.Content.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TooltipSettingsModel.Position.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TooltipSettingsModel.StopContent.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TooltipSettingsModel.TooltipSettingsModel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.Transcript.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TranscriptChanged.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TranscriptChangedEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TranscriptChangedEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TranscriptChangedEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.EventObject!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TranscriptChangedEventArgs.IsInterimResult.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TranscriptChangedEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TranscriptChangedEventArgs.Transcript.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText.TranscriptChangedEventArgs.TranscriptChangedEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextHtml
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextIconPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextIconPosition.Bottom = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextIconPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextIconPosition.Left = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextIconPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextIconPosition.Right = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextIconPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextIconPosition.Top = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextIconPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextSpeechToTextState
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextSpeechToTextState.Inactive = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextSpeechToTextState
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextSpeechToTextState.Listening = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextSpeechToTextState
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextSpeechToTextState.Stopped = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextSpeechToTextState
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition.BottomCenter = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition.BottomLeft = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition.BottomRight = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition.LeftBottom = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition.LeftCenter = 4 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition.LeftTop = 5 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition.RightBottom = 6 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition.RightCenter = 7 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition.RightTop = 8 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition.TopCenter = 9 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition.TopLeft = 10 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition
+Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition.TopRight = 11 -> Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextTooltipPosition
 Alis.Reactive.Fusion.FusionComponents.FusionSpeedDial
 Alis.Reactive.Fusion.FusionComponents.FusionSpeedDial.Animation.get -> Alis.Reactive.Fusion.FusionComponents.FusionSpeedDial.SpeedDialAnimationSettingsModel!
 Alis.Reactive.Fusion.FusionComponents.FusionSpeedDial.BeforeClose.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionSpeedDial.SpeedDialBeforeOpenCloseEventArgs!>!
@@ -32457,9 +32892,10 @@ Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.ChunkC
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.ChunkIndex.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.ChunkSize.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.EventValue.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject!
-Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.EventValueSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.EventValueSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionUploader.EventObject?>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.File.get -> Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.FileSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionUploader.FileInfo!>!
+Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs.PauseResumeEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.Pausing.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionUploader.PauseResumeEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionUploader.PointerEvent
@@ -32740,6 +33176,7 @@ static Alis.Reactive.Fusion.FusionComponents.FusionOtpInputHtml.FusionOtpInput<T
 static Alis.Reactive.Fusion.FusionComponents.FusionPagerHtml.FusionPager<TModel>(this System.Web.Mvc.HtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! elementId, System.Action<Syncfusion.EJ2.Grids.PagerBuilder!>! build) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.Fusion.FusionComponents.FusionPager!, TModel>!
 static Alis.Reactive.Fusion.FusionComponents.FusionPivotViewFields.Of<TRow>() -> Alis.Reactive.Fusion.FusionComponents.FusionPivotViewFields<TRow>!
 static Alis.Reactive.Fusion.FusionComponents.FusionPivotViewHtml.FusionPivotView<TModel>(this System.Web.Mvc.HtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! elementId, System.Action<Syncfusion.EJ2.PivotView.PivotViewBuilder!>! build) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.Fusion.FusionComponents.FusionPivotView!, TModel>!
+static Alis.Reactive.Fusion.FusionComponents.FusionProgressBarHtml.FusionProgressBar<TModel>(this System.Web.Mvc.HtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! elementId, System.Action<Syncfusion.EJ2.ProgressBar.ProgressBarBuilder!>! build) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.Fusion.FusionComponents.FusionProgressBar!, TModel>!
 static Alis.Reactive.Fusion.FusionComponents.FusionProgressButtonHtml.FusionProgressButton<TModel>(this System.Web.Mvc.HtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! elementId, System.Action<Syncfusion.EJ2.SplitButtons.ProgressButtonBuilder!>! build) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.Fusion.FusionComponents.FusionProgressButton!, TModel>!
 static Alis.Reactive.Fusion.FusionComponents.FusionQRCodeGeneratorHtml.FusionQRCodeGenerator<TModel>(this System.Web.Mvc.HtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! elementId, System.Action<Syncfusion.EJ2.BarcodeGenerator.QRCodeGeneratorBuilder!>! build) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.Fusion.FusionComponents.FusionQRCodeGenerator!, TModel>!
 static Alis.Reactive.Fusion.FusionComponents.FusionRadioButtonHtml.FusionRadioButton<TModel>(this System.Web.Mvc.HtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! elementId, System.Action<Syncfusion.EJ2.Buttons.RadioButtonBuilder!>! build) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.Fusion.FusionComponents.FusionRadioButton!, TModel>!
@@ -32759,6 +33196,7 @@ static Alis.Reactive.Fusion.FusionComponents.FusionSliderHtml.FusionSlider<TMode
 static Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonHtml.FusionSmartPasteButton<TModel>(this System.Web.Mvc.HtmlHelper<TModel>! html, string! elementId, System.Action<Alis.Reactive.Fusion.FusionComponents.FusionSmartPasteButtonOptions!>! options) -> System.Web.IHtmlString!
 static Alis.Reactive.Fusion.FusionComponents.FusionSmartTextAreaHtml.FusionSmartTextArea<TModel, TValue>(this Alis.Reactive.RenderingAndDelivery.InputField<TModel, TValue>! field) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.Fusion.FusionComponents.FusionSmartTextArea!, TModel>!
 static Alis.Reactive.Fusion.FusionComponents.FusionSmartTextAreaHtml.FusionSmartTextArea<TModel, TValue>(this Alis.Reactive.RenderingAndDelivery.InputField<TModel, TValue>! field, System.Action<Alis.Reactive.Fusion.FusionComponents.FusionSmartTextAreaOptions!>! options) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.Fusion.FusionComponents.FusionSmartTextArea!, TModel>!
+static Alis.Reactive.Fusion.FusionComponents.FusionSpeechToTextHtml.FusionSpeechToText<TModel>(this System.Web.Mvc.HtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! elementId, System.Action<Syncfusion.EJ2.Inputs.SpeechToTextBuilder!>! build) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.Fusion.FusionComponents.FusionSpeechToText!, TModel>!
 static Alis.Reactive.Fusion.FusionComponents.FusionSpeedDialHtml.FusionSpeedDial<TModel>(this System.Web.Mvc.HtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! elementId, System.Action<Syncfusion.EJ2.Buttons.SpeedDialBuilder!>! build) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.Fusion.FusionComponents.FusionSpeedDial!, TModel>!
 static Alis.Reactive.Fusion.FusionComponents.FusionSplitButtonHtml.FusionSplitButton<TModel>(this System.Web.Mvc.HtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! elementId, System.Action<Syncfusion.EJ2.SplitButtons.SplitButtonBuilder!>! build) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.Fusion.FusionComponents.FusionSplitButton!, TModel>!
 static Alis.Reactive.Fusion.FusionComponents.FusionSplitterHtml.FusionSplitter<TModel>(this System.Web.Mvc.HtmlHelper<TModel>! html, Alis.Reactive.RenderingAndDelivery.ReactivePlan<TModel>! plan, string! elementId, System.Action<Syncfusion.EJ2.Layouts.SplitterBuilder!>! build) -> Alis.Reactive.RenderingAndDelivery.Rendered<Alis.Reactive.Fusion.FusionComponents.FusionSplitter!, TModel>!

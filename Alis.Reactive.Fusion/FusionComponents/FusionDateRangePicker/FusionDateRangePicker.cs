@@ -664,7 +664,7 @@ public sealed class FusionDateRangePicker : FusionComponent, IInputComponent
         public Property<DateTime> Date => Property<DateTime>(optional: true);
 
         /// <summary>Specifies the day cell element.</summary>
-        public HTMLElement Element => LiveObject<HTMLElement>(optional: true);
+        public HTMLElement Element => LiveObject<HTMLElement>(optional: true, nullable: true);
 
         /// <summary>Specifies whether to disable the current date or not.</summary>
         public Property<bool> IsDisabled => Property<bool>(optional: true);

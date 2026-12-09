@@ -882,7 +882,7 @@ public sealed class FusionListView : FusionComponent
         public Property<TRow> Data<TRow>() => Property<TRow>();
 
         /// <summary>Specifies that event argument when event raised by other event.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", nullable: true);
 
         /// <summary>It is used to denote the index of the selected element.</summary>
         public Property<int> Index => Property<int>();
@@ -903,7 +903,7 @@ public sealed class FusionListView : FusionComponent
         public Property<string> Text => Property<string>();
 
         /// <summary>Specifies that event argument when event raised by other event.</summary>
-        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event");
 
         /// <summary>It denotes the selected item list element.</summary>
         public ReadOnly<HTMLElement> ItemSource => ReadOnly<HTMLElement>(name: "item");

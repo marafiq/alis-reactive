@@ -44,6 +44,8 @@ export interface SliceFacts {
   readonly literals?: Readonly<Record<string, Literal>>;
   readonly files?: readonly string[];
   readonly handPart?: string;
+  readonly animated?: boolean;
+  readonly speech?: string;
 }
 
 export type SliceConfig = SliceFacts & { readonly slice: string; readonly argumentTypes: ReadonlyMap<string, CsType> };
@@ -91,11 +93,15 @@ const keys: { readonly [Key in keyof SliceFacts]-?: true } = {
   literals: true,
   files: true,
   handPart: true,
+  animated: true,
+  speech: true,
 };
 
 const factKeys: readonly string[] = Object.keys(keys);
 
 export const scriptEnding = ".onboard.ts";
+
+export const heldUpload = "http://probe.test/held";
 
 const nameCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 

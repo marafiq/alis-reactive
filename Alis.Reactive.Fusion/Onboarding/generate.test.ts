@@ -8,18 +8,20 @@ import { answeredNothing, describe, exportedNames, licenseNotice, missingLiteral
 import { summary } from "./docs.ts";
 import { ROW_OPTIONS, TWIN } from "./ej2.ts";
 import { coverage, declaration } from "./emit.ts";
-import { scriptEnding, sliceOf, type GenerateConfig, type SliceConfig } from "./facts.ts";
+import { heldUpload, scriptEnding, sliceOf, type GenerateConfig, type SliceConfig, type SliceFacts } from "./facts.ts";
 import { generate } from "./generate.ts";
 import type { SliceModel } from "./ir.ts";
 import { camel, enumMember } from "./names.ts";
 import { unpinnedOutcomes } from "./onboard.ts";
-import { performed, watchedOf } from "./probe.ts";
+import { answerOf } from "./page.ts";
+import { performed, setupOf, watchedOf } from "./probe.ts";
 import { skipTexts } from "./reasons.ts";
 import { filesProblems, readRecord, recordRows, takesNullProblems, unraisedProblems, type Call, type RecordInput } from "./record.ts";
 import { components, repository, work } from "./repository.ts";
 import { scenesOf, type Scene } from "./scenes.ts";
 import { SETTLE, settled } from "./settle.ts";
 import { integer } from "./shapes.ts";
+import { scriptedSpeech } from "./speech.ts";
 import { parseTable } from "./table.ts";
 
 type Cell = string | number | boolean;
@@ -1202,6 +1204,26 @@ invariant("A member the probe saw hold null reads null, though EJ2 types it with
   assert.deepEqual(lines(gauge(build, row(true))).slice(1), ["public ReadOnly<TRow?> Data<TRow>() => ReadOnly<TRow?>();", "public ReadOnly<string?> Value => ReadOnly<string?>();"]);
 });
 
+invariant("A live object member EJ2 declares that the probe saw absent from an object it recorded reads nullable, as one the probe saw hold null does, and a value member it saw absent keeps its type.", () => {
+  const build = (t: Table): void => {
+    t.type("api:SelectArgs", "SelectArgs");
+    t.type("api:Item", "Item");
+    t.holds(t.member("api:Item", "label"), "read", "other", "", "string");
+    t.holds(t.member("api:SelectArgs", "index"), "read", "other", "", "number");
+    t.holds(t.member("api:SelectArgs", "item"), "read", "object", "api:Item");
+    const id = t.member("api:Gauge", "select", "property", { callable: true });
+    t.holds(id, "read", "function", "api:Fn");
+    const signature = t.signature(id);
+    t.holds(signature, "returns", "other", "", "void");
+    t.holds(t.parameter(signature, "args", 0), "value", "object", "api:SelectArgs");
+  };
+  const row = (absent: boolean): string =>
+    "probe\t1\t33.1.47\nobserved\tselect\nmember\tapi\tSelectArgs\tindex\tproperty\t" + String(absent) + "\tfalse\tfalse\tnumber\nmember\tapi\tSelectArgs\titem\tproperty\t" + String(absent) + "\tfalse\tfalse\tobject";
+  const doors = (absent: boolean): readonly string[] => lines(gauge(build, row(absent))).filter((line) => line.includes(" Index ") || line.includes(" Item "));
+  assert.deepEqual(doors(false), ["public Property<int> Index => Property<int>();", "public Item Item => LiveObject<Item>();"]);
+  assert.deepEqual(doors(true), ["public Property<int> Index => Property<int>();", "public Item Item => LiveObject<Item>(nullable: true);"]);
+});
+
 invariant("A row that reads null and refuses a null write is read-only, like a value.", () => {
   const result = gauge((t) => {
     t.row("type", "lib:Object", "lib.es5", "Object", "interface", "Object");
@@ -2045,6 +2067,59 @@ invariant("A root whose EJ2 module the vendor contract does not import is refuse
     message: "@syncfusion/ej2-layouts Splitter names no type, as the vendor contract imports nothing of @syncfusion/ej2-layouts; add import \"@syncfusion/ej2-layouts\"; to Alis.Reactive.Fusion/vendor-contract.d.ts",
   });
   assert.throws(() => gauge(() => undefined, "probe\t1\t33.1.47", { root: { module: "api", name: "Meter" } }), { id: "typeCount", message: "api Meter names 0 types in the vendor contract" });
+});
+
+const gaugeSlice = (facts: Partial<SliceFacts>): SliceConfig => ({
+  slice: "FusionGauge",
+  argumentTypes: new Map(),
+  root: { module: "api", name: "Gauge", global: "ej.api.Gauge" },
+  summary: "A gauge.",
+  generic: null,
+  html: "",
+  options: {},
+  gestures: {},
+  ...facts,
+});
+
+invariant("The probe page answers an upload sent to the held address through the network after a hold, so the browser reports its progress and a gesture acts on it in flight, and refuses every request but its own page, a stylesheet and that upload.", () => {
+  assert.deepEqual(
+    ["http://probe.test/", heldUpload, "http://probe.test/upload", "http://probe.test/theme.css", "http://127.0.0.1:5000/"].map((url) => answerOf(url, url.endsWith(".css") ? "stylesheet" : "xhr")),
+    ["page", "held", "refused", "style", "refused"],
+  );
+});
+
+invariant("A slice that states animated runs its gestures with EJ2's animation on, and any other slice with it off.", () => {
+  const scene = { options: {}, inject: [] };
+  assert.deepEqual([setupOf(gaugeSlice({ animated: true }), scene, []).animated, setupOf(gaugeSlice({}), scene, []).animated], [true, false]);
+});
+
+invariant("A slice that states speech gets a scripted SpeechRecognition before EJ2 builds, which starts, hears those words as one final result, ends when stopped and errs as aborted when aborted, and any other slice the browser's own.", async () => {
+  const scene = { options: {}, inject: [] };
+  assert.deepEqual([setupOf(gaugeSlice({ speech: "tea at four" }), scene, []).speech, setupOf(gaugeSlice({}), scene, []).speech], ["tea at four", null]);
+  const Recognition = scriptedSpeech("tea at four");
+  const heard: string[] = [];
+  const recognition = new Recognition() as Record<string, unknown> & { readonly start: () => void; readonly stop: () => void; readonly abort: () => void };
+  const listen = (name: string) => (event: Event): void => {
+    const said = (event as Event & { readonly results?: readonly (readonly { readonly transcript: string }[] & { readonly isFinal: boolean })[] }).results?.[0];
+    const error = (event as Event & { readonly error?: string }).error;
+    heard.push(name + (said === undefined ? "" : ":" + (said[0]?.transcript ?? "") + ":" + String(said.isFinal)) + (error === undefined ? "" : ":" + error));
+  };
+  for (const name of ["onstart", "onresult", "onerror", "onend"]) recognition[name] = listen(name);
+  const tick = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
+  recognition.start();
+  assert.throws(() => {
+    recognition.start();
+  }, { name: "InvalidStateError" });
+  await tick();
+  recognition.stop();
+  await tick();
+  recognition.start();
+  await tick();
+  recognition.abort();
+  await tick();
+  recognition.stop();
+  await tick();
+  assert.deepEqual(heard, ["onstart", "onresult:tea at four:true", "onend", "onstart", "onresult:tea at four:true", "onerror:aborted", "onend"]);
 });
 
 invariant("Void events share one page, a gesture with its own options or modules runs on a page of its own, and a slice with an input, generic or not, runs the shared gestures again on a page without its start value.", () => {

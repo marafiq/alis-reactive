@@ -699,13 +699,16 @@ public sealed partial class FusionUploader : FusionComponent
         public Property<double> ChunkSize => Property<double>();
 
         /// <summary>Returns the original event arguments.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event");
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", nullable: true);
 
         /// <summary>Returns the file data that is Paused or Resumed.</summary>
         public FileInfo File => LiveObject<FileInfo>();
 
+        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Name => Property<string>();
+
         /// <summary>Returns the original event arguments.</summary>
-        public ReadOnly<EventObject> EventValueSource => ReadOnly<EventObject>(name: "event");
+        public ReadOnly<EventObject?> EventValueSource => ReadOnly<EventObject?>(name: "event");
 
         /// <summary>Returns the file data that is Paused or Resumed.</summary>
         public ReadOnly<FileInfo> FileSource => ReadOnly<FileInfo>(name: "file");

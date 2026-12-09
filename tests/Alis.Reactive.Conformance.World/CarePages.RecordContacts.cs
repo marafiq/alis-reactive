@@ -10,6 +10,8 @@ public static partial class CarePages
 
     public const string LunchRatedTwo = RecordContacts + "lunch-feedback/two";
 
+    public const string MedicationRound = RecordContacts + "medication-round";
+
     public const string RotaWeek = RecordContacts + "rota-week";
 
     public const string RotaWeekBefore = RecordContacts + "rota-week-before";

@@ -1091,6 +1091,11 @@
           "id": "recordBar",
           "kind": "fusion",
           "role": "the record's app bar, FusionAppBar"
+        },
+        {
+          "id": "roundProgress",
+          "kind": "fusion",
+          "role": "the medication round, FusionProgressBar"
         }
       ]
     },
@@ -23846,6 +23851,21 @@
       ],
       "parts": [
         "wardDashboard"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F70",
+      "for": "M21.X72001",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "roundProgress"
       ],
       "harness": [
         "seed"

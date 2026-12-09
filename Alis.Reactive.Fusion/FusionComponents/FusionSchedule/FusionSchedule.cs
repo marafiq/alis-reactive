@@ -839,13 +839,13 @@ public sealed class FusionSchedule : FusionComponent
         public Property<IReadOnlyList<TRow>> DataRows<TRow>() => Property<IReadOnlyList<TRow>>(name: "data", optional: true);
 
         /// <summary>Defines the type of the event.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
 
         /// <summary>Returns the clicked resource row index.</summary>
         public Property<int> GroupIndex => Property<int>(optional: true);
 
         /// <summary>Returns the toolbar items present in the Schedule header bar.</summary>
-        public LiveObjects<ItemModel> Items => LiveObjects<ItemModel>(optional: true);
+        public LiveObjects<ItemModel> Items => LiveObjects<ItemModel>(optional: true, nullable: true);
 
         /// <summary>Specifies name of the event.</summary>
         public Property<string> Name => Property<string>(optional: true);
@@ -2171,16 +2171,16 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Defines the date range navigation action while dragging.</summary>
-        public NavigateOptions Navigation => LiveObject<NavigateOptions>(optional: true);
+        public NavigateOptions Navigation => LiveObject<NavigateOptions>(optional: true, nullable: true);
 
         /// <summary>Allows to define the scroll related actions while dragging to the edges of scheduler.</summary>
-        public ScrollOptions Scroll => LiveObject<ScrollOptions>(optional: true);
+        public ScrollOptions Scroll => LiveObject<ScrollOptions>(optional: true, nullable: true);
 
         /// <summary>Returns the start time of the clone element.</summary>
         public Property<DateTime> StartTime => Property<DateTime>(optional: true);
 
         /// <summary>Returns the target element on which the event is dropped.</summary>
-        public HTMLElement Target => LiveObject<HTMLElement>(optional: true);
+        public HTMLElement Target => LiveObject<HTMLElement>(optional: true, nullable: true);
 
         /// <summary>Returns the drag element.</summary>
         public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
@@ -3903,7 +3903,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Returns the target element on which the popup is getting opened.</summary>
-        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+        public ElementObject Target => LiveObject<ElementObject>(optional: true, nullable: true);
 
         /// <summary>Returns the type of the popup which is currently being opted to open.</summary>
         public Property<FusionSchedulePopupType> Type => Property<FusionSchedulePopupType>();
@@ -4482,7 +4482,7 @@ public sealed class FusionSchedule : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
 
         /// <summary>Allows to define the scroll related actions while resizing to the edges of scheduler.</summary>
-        public ScrollOptions Scroll => LiveObject<ScrollOptions>(optional: true);
+        public ScrollOptions Scroll => LiveObject<ScrollOptions>(optional: true, nullable: true);
 
         /// <summary>Returns the start time of the clone element.</summary>
         public Property<DateTime> StartTime => Property<DateTime>(optional: true);
@@ -4723,7 +4723,7 @@ public sealed class FusionSchedule : FusionComponent
         public HTMLElement Element => LiveObject<HTMLElement>();
 
         /// <summary>Defines the type of the event.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
 
         /// <summary>Returns the clicked resource row index.</summary>
         public Property<int> GroupIndex => Property<int>(optional: true);

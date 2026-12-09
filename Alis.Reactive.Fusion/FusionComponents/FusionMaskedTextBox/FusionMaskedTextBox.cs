@@ -143,7 +143,7 @@ public sealed class FusionMaskedTextBox : FusionComponent, IInputComponent
     public sealed class MaskChangeEventArgs : JsObject
     {
         /// <summary>Returns the original event arguments.</summary>
-        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true);
+        public EventObject EventValue => LiveObject<EventObject>(name: "event", optional: true, nullable: true);
 
         /// <summary>Returns true when the value of MaskedTextBox is changed by user interaction.</summary>
         public Property<bool> IsInteracted => Property<bool>(optional: true);
