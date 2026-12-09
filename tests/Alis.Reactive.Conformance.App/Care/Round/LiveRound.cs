@@ -13,6 +13,13 @@ public sealed class LiveAdmission
     public string? Ward { get; set; }
 }
 
+public sealed class PairedAdmission
+{
+    public string? Bed { get; set; }
+
+    public bool ParentRendersTheBed { get; init; }
+}
+
 public sealed record GivenDose(string Name);
 
 public sealed record SavedItem(string Name);
@@ -157,4 +164,10 @@ public static class LiveRoundButtons
     public static readonly AppEvent OpenTheRefusedCard = AppEvent.Declare();
 
     public static readonly AppEvent ReadTheWard = AppEvent.Declare();
+
+    public static readonly AppEvent OpenThePairedCard = AppEvent.Declare();
+
+    public static readonly AppEvent OpenTheLoneCard = AppEvent.Declare();
+
+    public static readonly AppEvent ReadTheChildBed = AppEvent.Declare();
 }

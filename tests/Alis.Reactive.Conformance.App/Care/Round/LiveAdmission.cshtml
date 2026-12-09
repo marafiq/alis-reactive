@@ -24,12 +24,21 @@
 <button type="button" @Html.Raises(plan, LiveRoundButtons.OpenTheBedCard)>Open the bed card</button>
 <button type="button" @Html.Raises(plan, LiveRoundButtons.CloseTheBedCard)>Close the bed card</button>
 <div id="bed-slot"></div>
+<section id="paired-slot" aria-label="Paired admission"></section>
+<p>Paired card: <span id="paired-card-status">Not opened</span></p>
+<p>Child bed read: <span id="child-bed-read">-</span></p>
+<button type="button" @Html.Raises(plan, LiveRoundButtons.OpenThePairedCard)>Open the paired card</button>
+<button type="button" @Html.Raises(plan, LiveRoundButtons.OpenTheLoneCard)>Open the lone card</button>
+<button type="button" @Html.Raises(plan, LiveRoundButtons.ReadTheChildBed)>Read the child bed</button>
 @{
     Html.On(plan, trigger => trigger
         .ServerPush(Switchboard.Live, lines => lines.Lines, (lines, pipeline) => pipeline.Element("board-lines").Text.Set(lines.Read(l => l.Open)))
         .CustomEvent(LiveRoundButtons.OpenTheRefusedCard, pipeline => pipeline.Get(CareEndpoints.RefusedWardCard).Into("refused-slot")
             .Finally(pipeline => pipeline.Element("second-form-status").Text.Set("Answered")))
         .CustomEvent(LiveRoundButtons.OpenTheBedCard, pipeline => pipeline.Get(CareEndpoints.BoardCard).Into("bed-slot"))
-        .CustomEvent(LiveRoundButtons.CloseTheBedCard, pipeline => pipeline.Unload("bed-slot")));
+        .CustomEvent(LiveRoundButtons.CloseTheBedCard, pipeline => pipeline.Unload("bed-slot"))
+        .CustomEvent(LiveRoundButtons.OpenThePairedCard, pipeline => pipeline.Get(CareEndpoints.PairedWardCard).Into("paired-slot")
+            .Finally(pipeline => pipeline.Element("paired-card-status").Text.Set("Answered")))
+        .CustomEvent(LiveRoundButtons.OpenTheLoneCard, pipeline => pipeline.Get(CareEndpoints.LoneWardCard).Into("paired-slot")));
 }
 @Html.RenderPlan(plan)

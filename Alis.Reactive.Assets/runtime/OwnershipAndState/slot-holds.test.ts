@@ -2,7 +2,8 @@ import { describe, expect, test, vi } from "vitest";
 
 async function aPage() {
   vi.resetModules();
-  return import("./index");
+  const ownership = await import("./index");
+  return { ...ownership, page: ownership.ownerAround({ id: "", parentElement: null }, new Set(), () => undefined) };
 }
 
 const body = { id: "", parentElement: null };

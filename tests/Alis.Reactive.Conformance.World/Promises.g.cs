@@ -703,6 +703,10 @@ public static class Promises
         public const string M9_X272_0 = "M9.F2 M9.X272 0";
         public const string M9_X46001_0 = "M9.F2 M9.X46001 0";
         public const string M9_X46002_0 = "M9.F2 M9.X46002 0";
+        public const string M9_X63001_0 = "M9.F2 M9.X63001 0";
+        public const string M9_X63002_0 = "M9.F2 M9.X63002 0";
+        public const string M9_X63003_0 = "M9.F2 M9.X63003 0";
+        public const string M9_X63005_0 = "M9.F2 M9.X63005 0";
     }
 
     public static class M10_F1
@@ -923,6 +927,7 @@ public static class Promises
         public const string M18_X1_0 = "M18.F1 M18.X1 0";
         public const string M18_X1_1 = "M18.F1 M18.X1 1";
         public const string M18_X46003_0 = "M18.F1 M18.X46003 0";
+        public const string M18_X63004_0 = "M18.F1 M18.X63004 0";
         public const string M18_X46005_0 = "M18.F1 M18.X46005 0";
     }
 

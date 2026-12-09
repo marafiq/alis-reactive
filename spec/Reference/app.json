@@ -7664,6 +7664,24 @@
     },
     {
       "feature": "M18.F1",
+      "for": "M18.X63004",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabSlot",
+        "notes",
+        "radio",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M18.F1",
       "for": "M18.X46005",
       "index": 0,
       "screen": "record",
@@ -20592,6 +20610,75 @@
     {
       "feature": "M9.F2",
       "for": "M9.X46002",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabSlot",
+        "notes",
+        "radio",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X63001",
+      "index": 0,
+      "screen": "round",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "doseInputs",
+        "cardSlot",
+        "roundEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X63002",
+      "index": 0,
+      "screen": "record",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "tabSlot",
+        "notes",
+        "radio",
+        "recordEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X63003",
+      "index": 0,
+      "screen": "bench",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "plugins",
+        "benchSlot"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M9.F2",
+      "for": "M9.X63005",
       "index": 0,
       "screen": "record",
       "hosts": [

@@ -3366,7 +3366,10 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
     content belongs to that slot from boot, so the slot's first load or unload releases it. The browser learns a slot
     when a plan first names it, at boot or at a later load, and what the page held there at boot that the slot still
     holds then belongs to the slot from that moment, so a card that first names the slot and closes leaves it held;
-    what a step added there belongs to no one (D12.9, M18.X46003).
+    what a step added there belongs to no one (D12.9, M18.X46003). A plan the server rendered there starts with an
+    owner of its own, and that owner belongs to the slot from the same moment: the slot's release ends its runs and
+    removes its listeners, holds and registrations, each step beside the slot's own, so the slot's unload leaves none
+    of them listening (`Partials.tla:ServedPlanLeavesWithItsSlot`, M18.X63004).
 - D12.4 A slot's load replaces its content, and its unload empties it. Before either, the slot releases every
   owner whose container is inside its content, innermost first, then itself. An owner's release runs in a
   closed order, and what each step calls is closed:
@@ -3392,12 +3395,19 @@ the reply and `call` of `get` on its `headers`, the contract `HttpSend` and the 
   owner and its step. Then the content is replaced, which throws to no one: a custom element's callbacks are reactions
   the HTML Standard invokes with "report" (HTML Standard 4.13.6), and `alis:mount` is a dispatch, as in step 2. A load
   mounts the content and starts its new owner, which subscribes once, so no listener piles up across loads, a throwing
-  release's included. A load whose owner a release ended while its content mounted (a component's mount raised an
-  event whose handler unloaded or loaded the slot, or the slot around it) starts none of the content's plans, since
-  their scripts left with that owner (M9.X46002). A plan whose own start ended its owner, a handler that a raise its
-  subscribe delivered ran unloading the slot, starts none of its later handlers (M12.X57001). A replacement that
-  throws all the same, a container's own method,
-  ends the placement with one error naming the slot, which stops the step that asked for it, a step waiting on the
+  release's included. A load gives the slot its new owner before it inserts the content, so a release that the
+  insertion, the content's scripts or its mount start (a custom element's connected callback or a component's mount
+  raised an event whose handler unloaded or loaded the slot, or the slot around it) ends that owner, and the load
+  starts none of the content's plans, since their scripts left with it (M9.X46002, M9.X63002). Before each plan the
+  load checks again that the slot still holds that owner and that the owner has not ended, so a plan whose start
+  released the slot, or ended its owner with the release waiting on the run around the load, leaves every later plan
+  of the load unstarted, and none of them joins an input, holds a connection or subscribes a handler for an ended
+  owner (`Partials.tla:ACardsPlanListensOnlyUnderItsCard`, `Partials.tla:AnEndedOwnerAcquiresNothing`, M9.X63003).
+  A plan whose own start ended its owner, a handler that a raise its subscribe delivered ran unloading the slot,
+  starts none of its later handlers (M12.X57001). A replacement that throws all the same, a container's own method,
+  ends the placement with one error naming the slot and, after it, each owner and step the release before it threw
+  at, whether the placement went on at once or waited on the release (M9.X63005). That error stops the step that
+  asked for it, a step waiting on the
   release included, or is logged when that step's run has ended, so no step waits on a placement that never comes. Then the step that loaded or unloaded stops its pipeline with one error that names each owner
   and the step that threw, and each `Finally` of the requests the step is inside runs, as any stop runs them. The page
   is consistent, every owner released and the new one started, and the pipeline does not go on as if the release had
@@ -3881,7 +3891,10 @@ and a request's state, which no node holds: it is its `request` statement's, in 
       and two plans of one model share an id. A slot's content that renders an input id a live plan holds is the same
       case, checked before the load releases or replaces anything: an id held by a plan the load does not release
       stops the load with that one error, and the slot keeps what it held, so the page never holds two elements of
-      one id and its reads find its own input (`Partials.tla:PageReadFindsEachAttachedInput`, M9.X46001).
+      one id and its reads find its own input (`Partials.tla:PageReadFindsEachAttachedInput`, M9.X46001). The plans
+      one load brings are checked against each other the same way, before anything is released: two of them that
+      render one input id, a partial and a partial it renders of the same model, stop the load with one error naming
+      the id and both plans, and the slot keeps what it held (M9.X63001).
     - R14.7 a step that sets the text or HTML of an element that is or holds a held slot, one a live plan names or
       whose content has a live owner (D12.9), stops, with one error naming the first held slot at or inside the
       element in document order (X12.12).

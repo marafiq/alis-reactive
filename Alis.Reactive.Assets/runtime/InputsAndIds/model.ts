@@ -56,6 +56,11 @@ export interface LiveCheck {
   readonly inputs: readonly SentInput[];
 }
 
+export interface Arrival {
+  readonly plan: PlanDocument;
+  readonly place: string;
+}
+
 export interface CapturedContainer {
   readonly kind: "captured";
   readonly id: string;
@@ -76,20 +81,23 @@ export class PageInputs {
     this.#hiddenOf = hiddenOf;
   }
 
-  admits(plan: PlanDocument, place: string, leaving: readonly Owner[]): void {
-    for (const model of modelsOf(plan)) {
-      for (const id of Object.keys(model.inputs)) {
-        const first = this.#inputs.get(id);
-        if (first !== undefined && !leaving.includes(first.contribution.owner)) {
-          throw new Stop("Input '" + id + "' is already held by plan '" + first.contribution.plan.planId + "' " + first.contribution.place +
-            "; plan '" + plan.planId + "' " + place + " did not start.");
+  admits(arriving: readonly Arrival[], leaving: readonly Owner[]): void {
+    const before = new Map<string, Arrival>();
+    for (const arrival of arriving) {
+      for (const model of modelsOf(arrival.plan)) {
+        for (const id of Object.keys(model.inputs)) {
+          const first = this.#inputs.get(id);
+          if (first !== undefined && !leaving.includes(first.contribution.owner)) throw new Stop(heldAlready(id, first.contribution, arrival));
+          const earlier = before.get(id);
+          if (earlier !== undefined && earlier.plan !== arrival.plan) throw new Stop(heldTogether(id, earlier, arrival));
+          before.set(id, earlier ?? arrival);
         }
       }
     }
   }
 
   join(plan: PlanDocument, owner: Owner, place: string, read: ReadValue): void {
-    this.admits(plan, place, []);
+    this.admits([{ plan, place }], []);
     for (const model of modelsOf(plan)) {
       const contribution: Contribution = { plan, owner, place, data: model, read };
       for (const [id, binding] of Object.entries(model.inputs)) this.#inputs.set(id, { binding, sent: read(binding.sent) as InputSent, contribution });
@@ -273,6 +281,15 @@ export class PageInputs {
       if (renderings?.size === 0) this.#containers.delete(id);
     }
   }
+}
+
+function heldAlready(id: string, holder: Arrival, arrival: Arrival): string {
+  return "Input '" + id + "' is already held by plan '" + holder.plan.planId + "' " + holder.place + "; plan '" + arrival.plan.planId + "' " + arrival.place + " did not start.";
+}
+
+function heldTogether(id: string, earlier: Arrival, arrival: Arrival): string {
+  return "Input '" + id + "' is held by plan '" + earlier.plan.planId + "' " + earlier.place + " and by plan '" + arrival.plan.planId + "' " + arrival.place +
+    ", which arrive together; neither plan started.";
 }
 
 function modelsOf(plan: PlanDocument): ModelPluginData[] {

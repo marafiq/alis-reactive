@@ -206,7 +206,8 @@
         "SlotHolds.tla:AStepOverContentInASlotNoPlanNamesStops",
         "SlotHolds.tla:AStepOverAnElementHoldingAHeldSlotStops",
         "SlotHolds.tla:OnlyAHeldSlotStopsAStep",
-        "SlotHolds.tla:AStepOverWhatAStepAddedWrites"
+        "SlotHolds.tla:AStepOverWhatAStepAddedWrites",
+        "Partials.tla:ServedPlanLeavesWithItsSlot"
       ],
       "defects": [
         {
@@ -227,6 +228,11 @@
           "id": "M18.X46005",
           "rung": "behavior",
           "defect": "An element whose id the view wrote as `$slot:` and a slot's container id takes the object id of that slot's plugin in the plan, so the later declaration replaces the earlier: the slot's unload then calls unload on the element and stops its pipeline, or the element's write reaches the slot plugin (D12.9, D17.14)."
+        },
+        {
+          "id": "M18.X63004",
+          "rung": "behavior",
+          "defect": "A plan the server rendered in a slot no boot plan names starts under the page, so when a card loaded later first names the slot and unloads it, the plan's listeners stay with the page and its handlers still run for content the slot no longer shows (D12.3, `Partials.tla:ServedPlanLeavesWithItsSlot`)."
         }
       ],
       "promises": [
@@ -269,6 +275,14 @@
           "outcome": "The card region is empty and Desk clearing reads Desk cleared, with no console error.",
           "opposite": "At the desk with no desk clearing, Hand back the card, whose page handler unloads the same slot, empties the card and shows 0 in Left on the desk, with no console error.",
           "defect": "The element's declaration takes the slot plugin's object id, so the unload calls unload on the output, the step stops, the card stays and Desk clearing keeps Not cleared."
+        },
+        {
+          "for": "M18.X63004",
+          "page": "The handback desk with its card out and listening notes: the card slot is empty at boot and Bring the card loads the night card into it, the notes slot holds the night notes the server rendered with a notes bell, a partial whose own plan writes The notes heard the ring into the desk's notes bell on the app event RingTheDesk, and no plan of the page names the notes slot; the card's File the notes unloads the notes, and the page's Ring the desk raises RingTheDesk, which the page answers by writing Rang into the desk bell.",
+          "gesture": "Click Bring the card, File the notes, then Ring the desk.",
+          "outcome": "The notes are empty, the desk bell reads Rang and the notes bell keeps -, with no console error.",
+          "opposite": "Click Bring the card, then Ring the desk: the desk bell reads Rang and the notes bell reads The notes heard the ring.",
+          "defect": "The notes bell's plan stays with the page when the notes unload, so its handler hears the ring and the notes bell reads The notes heard the ring."
         }
       ]
     }

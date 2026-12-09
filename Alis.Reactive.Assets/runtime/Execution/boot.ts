@@ -119,8 +119,8 @@ export function boot(): void {
     holdsContent: holdsServedContent(served),
     parsed,
     plansIn: planReadsWithin,
-    admits: (plan, place, leaving) => {
-      pageInputs.admits(plan, place, leaving);
+    admits: (arriving, leaving) => {
+      pageInputs.admits(arriving, leaving);
     },
     replaces: (container, content) => {
       container.replaceChildren(content);

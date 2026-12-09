@@ -4,7 +4,8 @@ EXTENDS Naturals, Sequences, FiniteSets
 CONSTANTS Mutant, Candidate
 
 Mutants == {"none", "NoLatePrefixRefusal", "IdWithoutPrefix", "NameWithoutPrefix", "NoCompositionRefusal",
-            "NoDuplicateStop", "KinPrefixKept"}
+            "NoDuplicateStop", "KinPrefixKept", "OwnerAfterInsertion", "NoCheckBeforeEachPlan", "AcquiresWhenEnded",
+            "ServedStaysWithThePage"}
 
 Candidates == {"none", "OwnPlanStops"}
 
@@ -32,7 +33,11 @@ Plans == {Page} \cup {KinPlan(k) : k \in Members} \cup {AddressPlan(k) : k \in M
 
 VARIABLES host, door, nested, ownAt, phase, loaded, live
 
-vars == <<host, door, nested, ownAt, phase, loaded, live>>
+VARIABLES unloadAt, at, mine, slotOwner, ended, left, unloaded, listening, lateAcquire, notes, served
+
+lifetime == <<unloadAt, at, mine, slotOwner, ended, left, unloaded, listening, lateAcquire, notes, served>>
+
+vars == <<host, door, nested, ownAt, phase, loaded, live, lifetime>>
 
 Range(s) == {s[i] : i \in DOMAIN s}
 
@@ -121,12 +126,23 @@ Init ==
     /\ phase = "rendering"
     /\ loaded = {}
     /\ live = <<>>
+    /\ unloadAt \in {"none", "insertion", "mount", "first", "around"}
+    /\ at = "placing"
+    /\ mine = 0
+    /\ slotOwner = 0
+    /\ ended = {}
+    /\ left = FALSE
+    /\ unloaded = FALSE
+    /\ listening = {}
+    /\ lateAcquire = FALSE
+    /\ notes = "unnamed"
+    /\ served = TRUE
 
 Render ==
     /\ phase = "rendering"
     /\ phase' = IF PageRefused THEN "refused" ELSE "rendered"
     /\ live' = IF PageRefused THEN <<>> ELSE StartIn(RenderOrder, <<>>)
-    /\ UNCHANGED <<host, door, nested, ownAt, loaded>>
+    /\ UNCHANGED <<host, door, nested, ownAt, loaded, lifetime>>
 
 LoadSlot(k) ==
     /\ phase = "rendered"
@@ -134,9 +150,99 @@ LoadSlot(k) ==
     /\ k \notin loaded
     /\ loaded' = loaded \cup {k}
     /\ live' = StartIn(ViewPlans(k), live)
-    /\ UNCHANGED <<host, door, nested, ownAt, phase>>
+    /\ UNCHANGED <<host, door, nested, ownAt, phase, lifetime>>
 
-Next == Render \/ \E k \in Members : LoadSlot(k)
+Waits(point) == unloadAt = point /\ ~unloaded
+
+Insert ==
+    /\ at = "placing"
+    /\ mine' = IF Mutant = "OwnerAfterInsertion" THEN 0 ELSE 1
+    /\ slotOwner' = mine'
+    /\ at' = "inserted"
+    /\ UNCHANGED <<unloadAt, ended, left, unloaded, listening, lateAcquire, notes, served>>
+
+Mount ==
+    /\ at = "inserted"
+    /\ ~Waits("insertion")
+    /\ IF Mutant = "OwnerAfterInsertion" /\ slotOwner = 0
+         THEN mine' = 1 /\ slotOwner' = 1
+         ELSE UNCHANGED <<mine, slotOwner>>
+    /\ at' = "mounted"
+    /\ UNCHANGED <<unloadAt, ended, left, unloaded, listening, lateAcquire, notes, served>>
+
+StartsPlan(p) ==
+    LET owner == IF left THEN 0 ELSE slotOwner
+        over == owner # 0 /\ owner \in ended
+    IN /\ lateAcquire' = (lateAcquire \/ over)
+       /\ listening' = IF over THEN listening ELSE listening \cup {<<p, owner>>}
+
+PlacesStill == slotOwner = mine /\ (mine \notin ended \/ Mutant = "AcquiresWhenEnded")
+
+StartFirst ==
+    /\ at = "mounted"
+    /\ ~Waits("mount")
+    /\ IF PlacesStill
+         THEN StartsPlan("first") /\ at' = "firstStarted"
+         ELSE UNCHANGED <<listening, lateAcquire>> /\ at' = "returned"
+    /\ UNCHANGED <<unloadAt, mine, slotOwner, ended, left, unloaded, notes, served>>
+
+StartSecond ==
+    /\ at = "firstStarted"
+    /\ ~Waits("first")
+    /\ ~Waits("around")
+    /\ IF Mutant = "NoCheckBeforeEachPlan" \/ PlacesStill
+         THEN StartsPlan("second")
+         ELSE UNCHANGED <<listening, lateAcquire>>
+    /\ at' = "returned"
+    /\ UNCHANGED <<unloadAt, mine, slotOwner, ended, left, unloaded, notes, served>>
+
+UnloadTheCard ==
+    /\ Waits(unloadAt)
+    /\ \/ unloadAt = "insertion" /\ at = "inserted"
+       \/ unloadAt = "mount" /\ at = "mounted"
+       \/ unloadAt = "first" /\ at = "firstStarted"
+    /\ unloaded' = TRUE
+    /\ ended' = ended \cup ({slotOwner} \ {0})
+    /\ listening' = {l \in listening : l[2] # slotOwner \/ slotOwner = 0}
+    /\ slotOwner' = 0
+    /\ left' = TRUE
+    /\ UNCHANGED <<unloadAt, at, mine, lateAcquire, notes, served>>
+
+UnloadTheDesk ==
+    /\ Waits("around")
+    /\ at = "firstStarted"
+    /\ unloaded' = TRUE
+    /\ ended' = ended \cup ({slotOwner} \ {0})
+    /\ UNCHANGED <<unloadAt, at, mine, slotOwner, left, listening, lateAcquire, notes, served>>
+
+Return ==
+    /\ at = "returned"
+    /\ at' = "done"
+    /\ IF unloadAt = "around"
+         THEN /\ listening' = {l \in listening : l[2] \notin ended}
+              /\ slotOwner' = 0
+              /\ left' = TRUE
+         ELSE UNCHANGED <<listening, slotOwner, left>>
+    /\ UNCHANGED <<unloadAt, mine, ended, unloaded, lateAcquire, notes, served>>
+
+NameNotes ==
+    /\ at = "done"
+    /\ unloadAt = "none"
+    /\ notes = "unnamed"
+    /\ notes' = "named"
+    /\ UNCHANGED <<unloadAt, at, mine, slotOwner, ended, left, unloaded, listening, lateAcquire, served>>
+
+UnloadNotes ==
+    /\ notes = "named"
+    /\ notes' = "unloaded"
+    /\ served' = (served /\ Mutant = "ServedStaysWithThePage")
+    /\ UNCHANGED <<unloadAt, at, mine, slotOwner, ended, left, unloaded, listening, lateAcquire>>
+
+Lifetime ==
+    /\ \/ Insert \/ Mount \/ StartFirst \/ StartSecond \/ UnloadTheCard \/ UnloadTheDesk \/ Return \/ NameNotes \/ UnloadNotes
+    /\ UNCHANGED <<host, door, nested, ownAt, phase, loaded, live>>
+
+Next == Render \/ (\E k \in Members : LoadSlot(k)) \/ Lifetime
 
 Spec == Init /\ [][Next]_vars
 
@@ -226,6 +332,16 @@ KinContainerBindsItsAttachedMembers ==
 ReachKinBoundUnderItsPrefix ==
     ~(\E k \in Members : KinSent(k) /\ KinPrefix(k) # <<>> /\ AddressPlan(k) \in KinElement(k)
         /\ nested # "PartialWithModel" /\ KinLandsIn(k, AddressPlan(k)) = {<<"Address", "Street">>})
+
+ACardsPlanListensOnlyUnderItsCard == \A l \in listening : l[2] # 0
+
+AnEndedOwnerAcquiresNothing == ~lateAcquire
+
+ServedPlanLeavesWithItsSlot == notes = "unloaded" => ~served
+
+ReachCardClosedAsItArrives == ~(unloadAt = "insertion" /\ at = "done" /\ listening = {})
+
+ReachSecondPlanUnderAnEndedCard == ~(unloadAt = "around" /\ at = "done" /\ listening = {} /\ ended = {1})
 
 ReachKinSendStopsOnNet48 ==
     ~(phase = "rendered" /\ host = "net48" /\ \E k \in Members : KinPlan(k) \in Carried /\ KinSendStops(k))

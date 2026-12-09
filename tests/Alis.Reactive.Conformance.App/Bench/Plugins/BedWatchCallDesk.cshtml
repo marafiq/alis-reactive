@@ -1,0 +1,12 @@
+@using Alis.Reactive.Conformance.App.Bench
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model BedWatchCallDesk
+@{
+    var plan = Html.ReactivePlan<BedWatchCallDesk>();
+}
+<p>@Model.Name</p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(BedWatchButtons.CallTheWard, pipeline => pipeline.Element("call-desk").Text.Set("The call desk heard the call")));
+}
+@Html.RenderPlan(plan)

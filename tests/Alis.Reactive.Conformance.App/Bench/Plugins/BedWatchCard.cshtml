@@ -18,3 +18,7 @@
     Html.On(plan, trigger => trigger.CustomEvent(BedWatchButtons.CallTheWard, pipeline => pipeline.Element("card-call").Text.Set("The bed card heard the call")));
 }
 @Html.RenderPlan(plan)
+@if (Model.WithItsCallDesk)
+{
+    @await Html.PartialAsync("/Bench/Plugins/BedWatchCallDesk.cshtml", new BedWatchCallDesk("Call desk"))
+}

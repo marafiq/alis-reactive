@@ -18,6 +18,7 @@ public static partial class CarePages
     public const string HandbackDeskWithNoNotes = Record + "handback-desk/no-notes";
     public const string HandbackDeskWithALateCard = Record + "handback-desk/late-card";
     public const string HandbackDeskWithALateCardAndNoNotes = Record + "handback-desk/late-card/no-notes";
+    public const string HandbackDeskWithALateCardAndListeningNotes = Record + "handback-desk/late-card/listening-notes";
     public const string HandbackDeskWithAClearing = Record + "handback-desk/clearing";
     public const string CheckRound = Record + "check-round";
     public const string CheckRoundWithAStuckRadio = Record + "check-round/stuck-radio";

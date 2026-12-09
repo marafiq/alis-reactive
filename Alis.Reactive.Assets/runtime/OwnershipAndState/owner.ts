@@ -44,8 +44,12 @@ export class Holdings implements Owner {
     return this.#takes("runs");
   }
 
+  static releaseTogether(owners: readonly Holdings[]): ThrownAtAStep[] {
+    return releaseOrder.flatMap((step) => owners.flatMap((owner) => owner.#takes(step)));
+  }
+
   release(): ThrownAtAStep[] {
-    return releaseOrder.flatMap((step) => this.#takes(step));
+    return Holdings.releaseTogether([this]);
   }
 
   #takes(step: ReleaseStep): ThrownAtAStep[] {

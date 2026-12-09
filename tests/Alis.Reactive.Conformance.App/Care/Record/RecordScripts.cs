@@ -31,4 +31,8 @@ public static class RecordScripts
     public const string TallyBoard = Root + "tally-board.js";
 
     public const string RecallNotice = Root + "recall-notice.js";
+
+    public const string DeskRecall = Root + "desk-recall.js";
+
+    public const string DeskLock = Root + "desk-lock.js";
 }

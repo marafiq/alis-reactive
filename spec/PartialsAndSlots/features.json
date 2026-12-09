@@ -430,7 +430,9 @@
         "SlotHolds.tla:AStepOverContentInASlotNoPlanNamesStops",
         "SlotHolds.tla:AStepOverAnElementHoldingAHeldSlotStops",
         "SlotHolds.tla:OnlyAHeldSlotStopsAStep",
-        "SlotHolds.tla:AStepOverWhatAStepAddedWrites"
+        "SlotHolds.tla:AStepOverWhatAStepAddedWrites",
+        "Partials.tla:ACardsPlanListensOnlyUnderItsCard",
+        "Partials.tla:AnEndedOwnerAcquiresNothing"
       ],
       "defects": [
         {
@@ -1368,6 +1370,26 @@
           "id": "M9.X46002",
           "rung": "behavior",
           "defect": "A load whose content's mount raises an event a page handler answers by unloading the same slot starts the content's plans once the mount returns, under the page, since their scripts left the slot with the unload: the closed card's handlers keep listening and a later event runs them (D12.2, D12.4, `Ownership.tla:ListenersDoNotAccumulate`, `Ownership.tla:ListenLeavesWithItsOwner`)."
+        },
+        {
+          "id": "M9.X63001",
+          "rung": "behavior",
+          "defect": "A slot's load whose content brings two plans of one model that render one input id, a partial and a partial it renders, admits each plan against the page alone, so both elements land: the plan whose script comes first starts and its reads find the other's element, the first of that id in the document, and the other plan is refused only as it starts (R14.6, D13.3)."
+        },
+        {
+          "id": "M9.X63002",
+          "rung": "behavior",
+          "defect": "A load gives the slot its owner only after it inserts the content, so a custom element in the content whose connected callback raises an event a page handler answers by unloading the slot finds no owner to end: the load then gives the emptied slot a new owner and starts the content's plans under the page, so the closed card's handlers keep listening (D12.4, `Partials.tla:ACardsPlanListensOnlyUnderItsCard`)."
+        },
+        {
+          "id": "M9.X63003",
+          "rung": "behavior",
+          "defect": "A load starts each plan of its content without checking that the slot still holds the owner it gave it, so a card whose first plan's start unloads the card, on the bed its store hands as the plan subscribes, still starts the card's next plan, whose script left with the unload, under the page, and that plan's handler hears the ward's call after the card closed (D12.4, `Partials.tla:ACardsPlanListensOnlyUnderItsCard`)."
+        },
+        {
+          "id": "M9.X63005",
+          "rung": "behavior",
+          "defect": "A placement that goes on at once lets a container's own replacement throw past it, so the step's one error is the container's message alone: it names no slot, and the errors the release before it kept, a stuck radio's among them, are lost (D12.4)."
         }
       ],
       "promises": [
@@ -2905,6 +2927,38 @@
           "outcome": "The desk's status reads Recalled, the desk slot is empty, the desk's call reads Called and the card heard stays empty.",
           "opposite": "Open the desk card, whose card raises nothing as it mounts, and Call the ward show The desk card heard the call in the card heard and Called in the desk's call.",
           "defect": "The recalled card's plan starts after the unload that emptied its slot, under the page, so its handler hears the radio and the card heard reads The desk card heard the call."
+        },
+        {
+          "for": "M9.X63001",
+          "page": "The medication round's admission page, whose paired slot is empty; Open the paired card loads into it a paired admission card whose own plan renders an input of Bed of the paired admission model and then renders a child partial of the same model, whose own plan renders its own input of Bed, labelled Child bed, so both take one id and the child's plan script comes first; the request's Finally writes Answered into the paired card's status. Open the lone card loads the same card without the parent's Bed, and Read the child bed writes the child's container read of Bed into the child bed read.",
+          "gesture": "Click Open the paired card.",
+          "outcome": "The paired card's status reads Answered, no paired admission card shows, and the console's one error reads: Input 'Alis_Reactive_Conformance_App_Care_PairedAdmission__Bed' is held by plan 'Alis.Reactive.Conformance.App.Care.PairedAdmission' in slot 'paired-slot' and by plan 'Alis.Reactive.Conformance.App.Care.PairedAdmission' in slot 'paired-slot', which arrive together; neither plan started.",
+          "opposite": "Open the lone card, type Bed 4 into Child bed and click Read the child bed: the child bed read shows Bed 4, with no console error.",
+          "defect": "Each plan is admitted against the page alone, so the paired card shows, the child's plan starts reading the parent's Bed, and the parent's plan is refused only as it starts."
+        },
+        {
+          "for": "M9.X63002",
+          "page": "The ward radio desk, whose page plan answers the app event DeskCardRecalled by unloading the desk slot and writing Recalled into the desk's status, and whose Call the ward makes the card radio transmit and then writes Called into the desk's call; Open the desk card recalled on arrival loads into the desk slot a desk card holding a desk recall, a custom element an app script defines whose connected callback raises DeskCardRecalled as the card is inserted, and whose plan writes The desk card heard the call into the page's card heard on each call of the radio.",
+          "gesture": "Click Open the desk card recalled on arrival, then Call the ward.",
+          "outcome": "The desk's status reads Recalled, the desk slot is empty, the desk's call reads Called and the card heard stays empty, with no console error.",
+          "opposite": "Open the desk card, whose card holds no desk recall, and Call the ward show The desk card heard the call in the card heard and Called in the desk's call.",
+          "defect": "The recalled card's plan starts after the unload that emptied its slot, under the page, so its handler hears the radio and the card heard reads The desk card heard the call."
+        },
+        {
+          "for": "M9.X63003",
+          "page": "The bed watch, whose bed store hands bed 7 freed to each listener as it subscribes and whose Call the ward raises CallTheWard; Open the bed card with its call desk loads into the bed card slot a bed card whose plan appends the bed to the card log and unloads the bed card on each freed bed, followed by a call desk partial whose own plan, its script after the card's, writes The call desk heard the call into the page's call desk on CallTheWard.",
+          "gesture": "Click Open the bed card with its call desk, then Call the ward.",
+          "outcome": "The card log reads 7, no bed card shows and the call desk stays empty, with no console error.",
+          "opposite": "At the bed watch whose store lets its listeners go late, the same clicks show the bed card and The call desk heard the call in the call desk.",
+          "defect": "The call desk's plan starts after the card closed, under the page, so its handler hears the call and the call desk reads The call desk heard the call."
+        },
+        {
+          "for": "M9.X63005",
+          "page": "The ward radio desk with a locked desk slot, a custom element an app script defines whose replaceChildren throws The desk is locked. when it is handed nothing to place, and a card radio whose removal of a listener throws; Open the desk card loads the night desk card, whose plan listens to the radio, and Recall the desk card raises DeskCardRecalled, which the page answers by unloading the desk slot and writing Recalled into the desk's status.",
+          "gesture": "Click Open the desk card, Recall the desk card, then Call the ward.",
+          "outcome": "The night desk card still shows, the desk's status keeps Open, the desk's call reads Called and the card heard stays empty, and the console's one error reads: The slot 'desk-slot' threw while its content was placed: The desk is locked.; Releasing the slot 'desk-slot' threw, and every owner was released past it: the slot 'desk-slot' threw while removing its listeners (The card radio is stuck, so its listener of 'call' stays.)",
+          "opposite": "Click Open the desk card twice, then Call the ward: the card heard reads The desk card heard the call, and the console's one error reads: Releasing the slot 'desk-slot' threw, and every owner was released past it: the slot 'desk-slot' threw while removing its listeners (The card radio is stuck, so its listener of 'call' stays.)",
+          "defect": "The container's throw escapes the placement, so the console's one error reads The desk is locked., naming no slot, and the radio's error is lost."
         }
       ],
       "verdicts": []

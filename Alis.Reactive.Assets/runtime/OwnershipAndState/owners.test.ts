@@ -3,7 +3,8 @@ import type { AnnouncesUnmount } from "./index";
 
 async function aPage() {
   vi.resetModules();
-  return import("./index");
+  const ownership = await import("./index");
+  return { ...ownership, page: ownership.ownerAround({ id: "", parentElement: null }, new Set(), () => undefined) };
 }
 
 function leaves(left: string[], what: string): () => void {
@@ -115,6 +116,37 @@ describe("when a plan's owner is found", () => {
     releaseSlot(card);
 
     expect(heard).toStrictEqual(["the unmount of 'bed-list' announced", "the unmount of 'card' announced"]);
+  });
+});
+
+describe("when a plan the server rendered sits in a slot no plan named at boot (D12.3, Partials.tla's ServedPlanLeavesWithItsSlot)", () => {
+  test("M18.X63004: its owner is the page's until a plan names the slot, then leaves with the slot, step by step beside the slot's own", async () => {
+    const { ownerAround, placeOf, releaseSlot, slotOwner } = await aPage();
+    const left: string[] = [];
+    const served = ownerAround(aScriptInTheCard, new Set(), unheard);
+    served.runs(leaves(left, "the served plan's runs"));
+    served.listens(leaves(left, "the served plan's listener"));
+    const placedAtBoot = placeOf(served);
+    slotOwner(card, () => {
+      left.push("the unmount of 'card' announced");
+    }).listens(leaves(left, "the card's listener"));
+
+    const placedOnceNamed = placeOf(served);
+    releaseSlot(card);
+
+    expect([placedAtBoot, placedOnceNamed]).toStrictEqual(["on the page", "in slot 'card'"]);
+    expect(left).toStrictEqual(["the served plan's runs", "the unmount of 'card' announced", "the card's listener", "the served plan's listener"]);
+  });
+
+  test("a plan the server rendered beside every slot stays with the page through a slot's release", async () => {
+    const { ownerAround, releaseSlot, slotOwner } = await aPage();
+    const left: string[] = [];
+    ownerAround(aScriptOfThePage, new Set(), unheard).listens(leaves(left, "the page's listener"));
+    slotOwner(card, unheard);
+
+    releaseSlot(card);
+
+    expect(left).toStrictEqual([]);
   });
 });
 

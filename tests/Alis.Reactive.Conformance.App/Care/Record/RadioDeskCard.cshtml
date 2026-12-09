@@ -11,6 +11,10 @@
 {
     <p data-recall-notice>Recalled to the office</p>
 }
+@if (Model.RecalledOnArrival)
+{
+    <desk-recall>Recalled as it arrived</desk-recall>
+}
 <button type="button" @Html.Raises(plan, RadioDeskButtons.CountAtTheDesk)>Count</button>
 <p>Tally: <span id="desk-tally">0</span></p>
 @{

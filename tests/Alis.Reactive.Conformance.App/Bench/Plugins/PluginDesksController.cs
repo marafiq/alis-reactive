@@ -40,7 +40,10 @@ public sealed class PluginDesksController : Controller
     public IActionResult BedWatchLettingGoLate() => View("/Bench/Plugins/BedWatch.cshtml", new BedWatchBoard([DeskScripts.FreedBedsLettingGoLate]));
 
     [HttpGet(BedWatchEndpoints.Card)]
-    public IActionResult BedWatchCard() => PartialView("/Bench/Plugins/BedWatchCard.cshtml", new BedWatchCard("Bed card"));
+    public IActionResult BedWatchCard() => PartialView("/Bench/Plugins/BedWatchCard.cshtml", new BedWatchCard("Bed card", WithItsCallDesk: false));
+
+    [HttpGet(BedWatchEndpoints.CardWithItsCallDesk)]
+    public IActionResult BedWatchCardWithItsCallDesk() => PartialView("/Bench/Plugins/BedWatchCard.cshtml", new BedWatchCard("Bed card", WithItsCallDesk: true));
 }
 
 public interface IScriptedPage
@@ -60,11 +63,15 @@ public sealed record FreedBedsBoard(IReadOnlyList<string> Scripts) : IScriptedPa
 
 public sealed record BedWatchBoard(IReadOnlyList<string> Scripts) : IScriptedPage;
 
-public sealed record BedWatchCard(string Name);
+public sealed record BedWatchCard(string Name, bool WithItsCallDesk);
+
+public sealed record BedWatchCallDesk(string Name);
 
 public static class BedWatchEndpoints
 {
     public const string Card = BenchPages.Area + "plugins/bed-watch/card";
+
+    public const string CardWithItsCallDesk = BenchPages.Area + "plugins/bed-watch/card-with-its-call-desk";
 }
 
 public static class DeskScripts
@@ -118,6 +125,8 @@ public static class NightDeskButtons
 public static class BedWatchButtons
 {
     public static readonly AppEvent OpenTheBedCard = AppEvent.Declare();
+
+    public static readonly AppEvent OpenTheBedCardWithItsCallDesk = AppEvent.Declare();
 
     public static readonly AppEvent CloseTheBedCard = AppEvent.Declare();
 

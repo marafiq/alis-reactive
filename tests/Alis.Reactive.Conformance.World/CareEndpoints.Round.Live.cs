@@ -26,5 +26,7 @@ public static partial class CareEndpoints
     public const string BedLineCard = Live + "bed-line-card";
     public const string LineCard = Live + "line-card";
     public const string RefusedWardCard = Live + "refused-ward-card";
+    public const string PairedWardCard = Live + "paired-ward-card";
+    public const string LoneWardCard = Live + "lone-ward-card";
     public const string BulletinCard = Live + "bulletin-card";
 }

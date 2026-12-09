@@ -546,6 +546,7 @@
     "modules": [],
     "views": [
       "/Bench/Plugins/BedWatch.cshtml",
+      "/Bench/Plugins/BedWatchCallDesk.cshtml",
       "/Bench/Plugins/BedWatchCard.cshtml",
       "/Bench/Plugins/_ScriptedLayout.cshtml"
     ]
@@ -554,6 +555,7 @@
     "modules": [],
     "views": [
       "/Bench/Plugins/BedWatch.cshtml",
+      "/Bench/Plugins/BedWatchCallDesk.cshtml",
       "/Bench/Plugins/BedWatchCard.cshtml",
       "/Bench/Plugins/_ScriptedLayout.cshtml"
     ]
@@ -562,6 +564,7 @@
     "modules": [],
     "views": [
       "/Bench/Plugins/BedWatch.cshtml",
+      "/Bench/Plugins/BedWatchCallDesk.cshtml",
       "/Bench/Plugins/BedWatchCard.cshtml",
       "/Bench/Plugins/_ScriptedLayout.cshtml"
     ]
@@ -1260,6 +1263,7 @@
     "views": [
       "/Care/Record/HandbackCard.cshtml",
       "/Care/Record/HandbackDesk.cshtml",
+      "/Care/Record/HandbackNotesBell.cshtml",
       "/Care/Record/_ScriptedLayout.cshtml"
     ]
   },
@@ -1268,6 +1272,16 @@
     "views": [
       "/Care/Record/HandbackCard.cshtml",
       "/Care/Record/HandbackDesk.cshtml",
+      "/Care/Record/HandbackNotesBell.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M18.F1 M18.X63004 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/HandbackCard.cshtml",
+      "/Care/Record/HandbackDesk.cshtml",
+      "/Care/Record/HandbackNotesBell.cshtml",
       "/Care/Record/_ScriptedLayout.cshtml"
     ]
   },
@@ -5928,6 +5942,7 @@
     "views": [
       "/Care/Record/HandbackCard.cshtml",
       "/Care/Record/HandbackDesk.cshtml",
+      "/Care/Record/HandbackNotesBell.cshtml",
       "/Care/Record/_ScriptedLayout.cshtml"
     ]
   },
@@ -6799,6 +6814,8 @@
     "modules": [],
     "views": [
       "/Care/Round/LiveAdmission.cshtml",
+      "/Care/Round/LivePairedBedCard.cshtml",
+      "/Care/Round/LivePairedWardCard.cshtml",
       "/Care/Round/LiveRefusedWardCard.cshtml",
       "/Care/Round/LiveWardCard.cshtml",
       "/Care/Round/_LiveLayout.cshtml"
@@ -16806,6 +16823,7 @@
     "views": [
       "/Care/Record/HandbackCard.cshtml",
       "/Care/Record/HandbackDesk.cshtml",
+      "/Care/Record/HandbackNotesBell.cshtml",
       "/Care/Record/_ScriptedLayout.cshtml"
     ]
   },
@@ -17559,6 +17577,8 @@
     "modules": [],
     "views": [
       "/Care/Round/LiveAdmission.cshtml",
+      "/Care/Round/LivePairedBedCard.cshtml",
+      "/Care/Round/LivePairedWardCard.cshtml",
       "/Care/Round/LiveRefusedWardCard.cshtml",
       "/Care/Round/LiveWardCard.cshtml",
       "/Care/Round/_LiveLayout.cshtml"
@@ -18230,6 +18250,42 @@
       "/Care/Admission/ArrivalDeskKin.cshtml",
       "/Care/Admission/ArrivalDeskRooms.cshtml",
       "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M9.F2 M9.X63001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Round/LiveAdmission.cshtml",
+      "/Care/Round/LivePairedBedCard.cshtml",
+      "/Care/Round/LivePairedWardCard.cshtml",
+      "/Care/Round/LiveRefusedWardCard.cshtml",
+      "/Care/Round/LiveWardCard.cshtml",
+      "/Care/Round/_LiveLayout.cshtml"
+    ]
+  },
+  "M9.F2 M9.X63002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/RadioDesk.cshtml",
+      "/Care/Record/RadioDeskCard.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M9.F2 M9.X63003 0": {
+    "modules": [],
+    "views": [
+      "/Bench/Plugins/BedWatch.cshtml",
+      "/Bench/Plugins/BedWatchCallDesk.cshtml",
+      "/Bench/Plugins/BedWatchCard.cshtml",
+      "/Bench/Plugins/_ScriptedLayout.cshtml"
+    ]
+  },
+  "M9.F2 M9.X63005 0": {
+    "modules": [],
+    "views": [
+      "/Care/Record/RadioDesk.cshtml",
+      "/Care/Record/RadioDeskCard.cshtml",
+      "/Care/Record/_ScriptedLayout.cshtml"
     ]
   },
   "M9.F2 M9.X65 0": {

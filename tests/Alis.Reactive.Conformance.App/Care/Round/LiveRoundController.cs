@@ -70,6 +70,12 @@ public sealed class LiveRoundController : Controller
     [HttpGet(CareEndpoints.RefusedWardCard)]
     public IActionResult RefusedWardCard() => PartialView("/Care/Round/LiveRefusedWardCard.cshtml", new LiveAdmission());
 
+    [HttpGet(CareEndpoints.PairedWardCard)]
+    public IActionResult PairedWardCard() => PartialView("/Care/Round/LivePairedWardCard.cshtml", new PairedAdmission { ParentRendersTheBed = true });
+
+    [HttpGet(CareEndpoints.LoneWardCard)]
+    public IActionResult LoneWardCard() => PartialView("/Care/Round/LivePairedWardCard.cshtml", new PairedAdmission { ParentRendersTheBed = false });
+
     [HttpGet(CareEndpoints.BulletinCard)]
     public IActionResult BulletinCard() => PartialView("/Care/Round/LiveBulletinCard.cshtml", new BedCard("Bed 4"));
 

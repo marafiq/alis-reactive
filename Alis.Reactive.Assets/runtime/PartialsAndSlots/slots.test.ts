@@ -63,6 +63,8 @@ class Hall implements Page {
   readonly body = new Box("", null);
   readonly stuck = new Set<string>();
   readonly torn = new Set<string>();
+  readonly onInsert = new Map<string, () => void>();
+  readonly onStart = new Map<string, () => void>();
   readonly holding = new Map<string, string>();
   asker: Asker = "goes on";
   readonly #boxes: Box[] = [];
@@ -98,9 +100,11 @@ class Hall implements Page {
 
   readonly plansIn = (content: Content): readonly PlanScript[] => content.plans;
 
-  readonly admits = (plan: Plan, place: string): void => {
-    const holder = this.holding.get(plan.planId);
-    if (holder !== undefined) throw new Error("Input 'ward' is already held by plan '" + holder + "' on the page; plan '" + plan.planId + "' " + place + " did not start.");
+  readonly admits = (arriving: readonly { readonly plan: Plan; readonly place: string }[]): void => {
+    for (const { plan, place } of arriving) {
+      const holder = this.holding.get(plan.planId);
+      if (holder !== undefined) throw new Error("Input 'ward' is already held by plan '" + holder + "' on the page; plan '" + plan.planId + "' " + place + " did not start.");
+    }
   };
 
   readonly replaces = (container: Box, content: Content): void => {
@@ -109,6 +113,7 @@ class Hall implements Page {
     for (const node of content.nodes) node.parentElement = container;
     this.#inside.set(container, content);
     this.chart.push("'" + container.id + "' shows " + content.name);
+    this.onInsert.get(content.name)?.();
   };
 
   readonly empties = (container: Box): void => {
@@ -138,6 +143,7 @@ class Hall implements Page {
       if (this.stuck.has(plan.planId)) throw new Error("The radio is stuck.");
       this.chart.push(plan.planId + "'s listeners removed");
     });
+    this.onStart.get(plan.planId)?.();
   };
 
   readonly started = (): void => {
@@ -426,6 +432,112 @@ describe("when a release meets a throw (D12.4, X12.15)", () => {
       "Ben's card started",
       "the on loads ran",
     ]);
+  });
+});
+
+describe("when a load's own steps end its placement (D12.4, Partials.tla's ACardsPlanListensOnlyUnderItsCard)", () => {
+  test("M9.X63002: a load whose insertion unloads the slot, as a custom element's connected callback does, starts none of the content's plans", async () => {
+    const { Slots } = await theSlots();
+    const hall = new Hall();
+    hall.box("card-slot", hall.body);
+    const slots = new Slots(hall);
+    const card = aNote(hall, "the recalled card");
+    hall.onInsert.set("the recalled card", () => {
+      void slots.of("card-slot").unload();
+    });
+
+    void slots.of("card-slot").load(card);
+
+    expect(hall.chart).toStrictEqual([
+      "the unmount of 'card-slot' announced",
+      "'card-slot' shows the recalled card",
+      "the unmount of 'card-slot' announced",
+      "'card-slot' emptied",
+    ]);
+  });
+
+  test("M9.X63003: a load whose first plan's start unloads the slot starts none of its later plans", async () => {
+    const { Slots } = await theSlots();
+    const hall = new Hall();
+    hall.box("card-slot", hall.body);
+    const slots = new Slots(hall);
+    const first = hall.box("", null);
+    const second = hall.box("", null);
+    const card = hall.writes({
+      name: "the bed card",
+      nodes: [first, second],
+      plans: [itsScript(aPlan("the bed card", []), first), itsScript(aPlan("the call desk", []), second)],
+      scripts: [],
+    });
+    hall.onStart.set("the bed card", () => {
+      void slots.of("card-slot").unload();
+    });
+
+    void slots.of("card-slot").load(card);
+
+    expect(hall.chart).toStrictEqual([
+      "the unmount of 'card-slot' announced",
+      "'card-slot' shows the bed card",
+      "the mount of 'card-slot' announced",
+      "the bed card started",
+      "the bed card's runs ended",
+      "the unmount of 'card-slot' announced",
+      "the bed card's listeners removed",
+      "'card-slot' emptied",
+    ]);
+  });
+
+  test("a load whose first plan's start ends the slot's owner, its release waiting on the run around the load, starts none of its later plans", async () => {
+    const { Slots } = await theSlots();
+    const hall = new Hall();
+    hall.box("card-slot", hall.body);
+    const slots = new Slots(hall);
+    const first = hall.box("", null);
+    const second = hall.box("", null);
+    const card = hall.writes({
+      name: "the inner card",
+      nodes: [first, second],
+      plans: [itsScript(aPlan("the inner card", []), first), itsScript(aPlan("the inner desk", []), second)],
+      scripts: [],
+    });
+    hall.onStart.set("the inner card", () => {
+      hall.asker = "ends";
+      void slots.of("card-slot").unload();
+      hall.asker = "goes on";
+    });
+
+    void slots.of("card-slot").load(card);
+    hall.returns();
+
+    expect(hall.chart).toStrictEqual([
+      "the unmount of 'card-slot' announced",
+      "'card-slot' shows the inner card",
+      "the mount of 'card-slot' announced",
+      "the inner card started",
+      "the release waits for the run in its step",
+      "the inner card's runs ended",
+      "the run in its step returned",
+      "the unmount of 'card-slot' announced",
+      "the inner card's listeners removed",
+      "'card-slot' emptied",
+    ]);
+  });
+
+  test("M9.X63005: a placement that goes on at once and whose replacement throws stops the step with one error naming the slot and then each owner its release threw at", async () => {
+    const { Slots } = await theSlots();
+    const hall = new Hall();
+    hall.box("card-slot", hall.body);
+    const slots = new Slots(hall);
+    void slots.of("card-slot").load(aNote(hall, "Ada's card"));
+    hall.stuck.add("Ada's card");
+    hall.torn.add("the torn card");
+    const torn = aNote(hall, "the torn card");
+
+    expect(() => {
+      void slots.of("card-slot").load(torn);
+    }).toThrow(
+      "The slot 'card-slot' threw while its content was placed: The markup of the torn card is torn.; Releasing the slot 'card-slot' threw, and every owner was released past it: the slot 'card-slot' threw while removing its listeners (The radio is stuck.)",
+    );
   });
 });
 
