@@ -1553,7 +1553,7 @@
     "defects": {
       "counts": {
         "core_defects_unplaced": 0,
-        "defects": 1348,
+        "defects": 1353,
         "doubled": 0,
         "features": 112,
         "mapped": 8909,
@@ -1742,7 +1742,7 @@
     },
     "module_cites": {
       "counts": {
-        "cites": 1164,
+        "cites": 1161,
         "unresolved": 0
       },
       "detail": "every cite a module.md makes resolves at the SHA it names, or at HEAD, the redesign or main, and a package's in the installed node_modules",
@@ -1804,7 +1804,7 @@
         "unrefused": 0
       },
       "detail": "271 refused plants caught and 87 accepted plants kept green; 39 of 39 checks proven both ways",
-      "digest": "5506bcdd065077a255f862bc33595fe9d1725606f8e346d1d1f048d1fe330df7",
+      "digest": "86a57e99188680e025648bd651c9038e6c5f8b7b37a2aaab582f0792db5e56ff",
       "pass": true
     },
     "probes": {
@@ -5015,7 +5015,7 @@
         "problems": 0,
         "units": 27
       },
-      "detail": "each of 27 units proves something, as browser tests (b), the nodes its core features write, which its module tests read (m), analyzer cases (a) or harness tests (h): U1 6a, U2 3h, U3 1b 53m 3h, U4 1b 18m 3a, U5 1b 21m 2a, U6 9m, U7 10m 1a, U8 2b 16m, U9 6b 17m 2a, U10 7b 16m 10a, U11 18b 22m 25a 2h, U12 15m 2a, U13 100b 17m 24a, U14 8b 15m 2a, U15 39b 12m 1a 1h, U16 13m 4a, U17 1b 21m 21a, U18 134b 17m 9a, U19 25b 15m, U20 20b 20m 3a, U21 103b 14m 1a 1h, U22 9b 4m, U23 333b, U24 57b 1a, U25 49b 1a, U26 414b 35a, U27 4b",
+      "detail": "each of 27 units proves something, as browser tests (b), the nodes its core features write, which its module tests read (m), analyzer cases (a) or harness tests (h): U1 6a, U2 3h, U3 1b 53m 3h, U4 1b 18m 4a, U5 1b 21m 2a, U6 9m, U7 10m 1a, U8 2b 16m, U9 6b 17m 3a, U10 7b 16m 11a, U11 18b 22m 25a 2h, U12 15m 2a, U13 100b 17m 24a, U14 8b 15m 2a, U15 39b 12m 1a 1h, U16 13m 5a, U17 1b 21m 21a, U18 134b 17m 9a, U19 25b 15m 1a, U20 20b 20m 3a, U21 103b 14m 1a 1h, U22 9b 4m, U23 333b, U24 57b 1a, U25 49b 1a, U26 414b 35a, U27 4b",
       "pass": true
     },
     "verdicts": {
@@ -5033,7 +5033,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "ff3dc8d0d0c5ad0a20ad37d9ba535fa2a79ef007",
+  "read_at_head": "1149c17e06a550d4b317241ec4edcb26e769826c",
   "step": {
     "failing": [],
     "name": "End of session",
