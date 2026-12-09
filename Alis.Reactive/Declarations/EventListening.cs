@@ -24,6 +24,8 @@ public sealed class EventListening
     /// <remarks>
     /// The framework assigns one function to the property at its first listener. The function calls what the
     /// property held before, then each listener in the order it was added, and the last release puts that value back.
+    /// A call the property's setter makes as the function is assigned, its current reading, reaches the first listener
+    /// once the listener is in place.
     /// </remarks>
     public static EventListening CallbackProperties { get; } = new(AssignmentListening.Instance, "EventListening.CallbackProperties");
 

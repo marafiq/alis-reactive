@@ -468,10 +468,13 @@ Terms used throughout:
   a member the options do not write. A start is written as its member is written, in the member's own form (D6.12),
   so a `Charted` omitted at `Due` starts "Due" where its own converter writes "Due" and the app's options "due".
 - D4.3 A read that yields a promise where a value is declared stops the pipeline. A promise is one the platform made,
-  of any class and from any window, whatever its `Symbol.toStringTag` names (M2.X50004). A method declared
+  of any class and from any window, whatever its `Symbol.toStringTag` names (M2.X50004) and whatever its own `then`
+  holds: the runtime tells a promise, awaits it and observes its rejection by the platform's own `then`, and reads no
+  object's `then`, so a promise whose own `then` is `undefined` stops a read that declares a value, and an object
+  whose `then` getter throws reads as itself (M2.X65001). A method declared
   `MethodAsync` is awaited, and its settled value is its result. A rejected promise stops the pipeline. A
-  `MethodAsync` whose vendor returns a value that is not a promise is awaited as that value, since the declaration
-  decides (D11.3). The result binds at its line (D5.11); an async method called inside a list's lambda, whose
+  `MethodAsync` whose vendor returns a value that is not a promise, an object with a `then` method among them, is
+  awaited as that value, since the declaration decides (D11.3). The result binds at its line (D5.11); an async method called inside a list's lambda, whose
   operation reads every item in one turn, is refused where the view renders (X4.12).
 - D4.4 A call of a method declared to return nothing that returns a promise stops the pipeline after the call,
   naming `MethodAsync`. There is no call whose promise nobody awaits: the stop follows it, and a later rejection of
@@ -4809,11 +4812,12 @@ calls, each with the request's sent inputs and summary place. The grammar gains 
     that promise settles; an unsubscribe that returns a promise, a method pair's or the unsubscriber a returned
     subscribe gave, is that listener's release error (D12.5, M12.X57004); neither promise's rejection adds a second
     error (D4.4), and ALIS017 refuses at build a pair whose vendor signatures return a promise (M12.X50001,
-    M12.X50002). A raise the vendor makes while its subscribe runs, a store's current value among them, reaches the
+    M12.X50002). A raise the vendor makes while its subscribe runs, a store's current value among them and a callback
+    property's setter calling the function it is assigned with its current reading (M12.X65002), reaches the
     listener once the subscribe has returned and the owner holds the listener's removal and its lane, in the order
     raised, a raise made while they are delivered waiting behind them, so a handler such a raise runs that ends its
     own owner leaves no listener and no lane behind (M12.X50003, M12.X57001); a subscribe that throws or returns no
-    unsubscriber delivers none, and a raise that reaches a released listener is dropped (D12.5). A callback property's listeners chain, gate 1's P4
+    unsubscriber, and a callback property that refuses the framework's function, delivers none, and a raise that reaches a released listener is dropped (D12.5). A callback property's listeners chain, gate 1's P4
     (`spec/Vendors/CallbackProperty.tla`):
     - The first listener of an object's property, a handler's or a `listen` step's (D12.8), assigns the framework's
       function, which keeps the value it replaced; every later listener joins that function's list, and the property

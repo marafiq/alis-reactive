@@ -540,6 +540,11 @@
           "id": "M12.X57004",
           "rung": "behavior",
           "defect": "The unsubscriber a returned subscribe gave is called and its result dropped (Alis.Reactive.Assets/runtime/Vendors/listening.ts:86-91 at d863075aa), so one that returns a promise passes as a removal: the release reports nothing while the listener is not gone, and a rejection of that promise is never observed. The rewrite holds it to a method pair's unsubscribe: the promise is that listener's release error, named in the release's one error, and its rejection adds no second error (D4.4, D12.5)."
+        },
+        {
+          "id": "M12.X65002",
+          "rung": "behavior",
+          "defect": "A callback property's first listener joins the framework's function after that function is assigned (Alis.Reactive.Assets/runtime/Vendors/callback-properties.ts:17-19 and :36-47 at 0cbebac6c), so a setter that calls the function it is assigned with its current reading, as a store's callback property does, raises into a list that holds no listener, and the reading is lost. The rewrite puts the first listener in the list before it assigns, so the raise is held and reaches the listener once the subscribe returns, and a refused assignment drops what it held (D17.3)."
         }
       ],
       "promises": [
@@ -777,6 +782,14 @@
           "outcome": "The card's heading is gone, and the console's one error names the promise once for each of the card's two listeners: Releasing the slot 'bed-card' threw, and every owner was released past it: the slot 'bed-card' threw while removing its listeners (The unsubscriber of the method 'subscribe' returned a promise, so the listener it removes is not gone when it returns; an unsubscriber removes its listener before it returns.); the slot 'bed-card' threw while removing its listeners (The unsubscriber of the method 'subscribe' returned a promise, so the listener it removes is not gone when it returns; an unsubscriber removes its listener before it returns.)",
           "opposite": "With the store whose unsubscriber returns nothing, the bed card that hears bed 7 as it opens closes itself, and the console holds no error.",
           "defect": "The promise passes as a removal: the release reports nothing, so the console holds no error, and the rejection is never observed."
+        },
+        {
+          "for": "M12.X65002",
+          "page": "A freed bed board whose page provides the plugin bedboard, heard through its callback property onFreed, whose setter calls the function it is assigned with the bed it last freed, bed 7, as a store hands its current value; the page's plan listens to the board's Freed and writes the bed into bed-freed; Free bed 4 makes the board free bed 4.",
+          "gesture": "Open the page, then click Free bed 4.",
+          "outcome": "bed-freed reads 7 once the page opens, then 4 after the click.",
+          "opposite": "The freed beds desk's bedstore, whose returned subscribe hands bed 7 as it subscribes, reads 7 once its page opens too (M12.X50003).",
+          "defect": "The bed the setter hands as the framework's function is assigned is dropped, so bed-freed stays empty until a bed is freed."
         }
       ],
       "verdicts": []

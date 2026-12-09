@@ -7,4 +7,5 @@ public enum ComponentVersion
     Promised,
     Tasked,
     Framed,
+    Unthenable,
 }

@@ -592,6 +592,10 @@ describe("as(expr, file)", () => {
     expect(as(new Blob(["admitted"]), file)).toStrictEqual(none);
     expect(as("chart.pdf", file)).toStrictEqual(none);
   });
+
+  test("an object made on File's prototype is no File, so it converts to nothing", () => {
+    expect(as(Object.create(File.prototype), file)).toStrictEqual(none);
+  });
 });
 
 describe("as(expr, array(item))", () => {

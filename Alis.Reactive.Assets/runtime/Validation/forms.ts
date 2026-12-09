@@ -4,7 +4,7 @@ import {
   assertNever, type BoundListEmptyField, type CheckedBody, type Culture, type FnExpression, type FormCheck, type FormPlace, type InputEntry, type PathStep, type PlanDocument,
   type Registration, type RegistrationStep, type RuleGroup, type SentInput,
 } from "../Schema/index";
-import { called, isADate, isBlank, readsAWholeNumberPastItsBounds, Stop, value } from "../ValuesAndSources/index";
+import { called, isABlob, isADate, isBlank, readsAWholeNumberPastItsBounds, Stop, value } from "../ValuesAndSources/index";
 
 type Apply = (fn: FnExpression, args: readonly unknown[]) => unknown;
 type TypedText = (input: SentInput) => string | null;
@@ -305,5 +305,5 @@ function isHolder(value: unknown): value is object {
 }
 
 function isAWholeValue(value: object): boolean {
-  return isADate(value) || value instanceof Blob;
+  return isADate(value) || isABlob(value);
 }

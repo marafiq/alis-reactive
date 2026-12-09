@@ -26,24 +26,45 @@ const thenOfAPromise = Reflect.get(Promise.prototype, "then") as (this: unknown,
 
 const timeOfADate: (this: unknown) => number = Reflect.get(Date.prototype, "getTime");
 
+const nameOfAFile = getterOf(File.prototype, "name");
+
+const sizeOfABlob = getterOf(Blob.prototype, "size");
+
 export function isAPromise(held: unknown): held is PromiseLike<unknown> {
-  if (!isAnObject(held) || typeof Reflect.get(held, "then") !== "function") return false;
+  return isAnObject(held) && answers(thenOfAPromise, held, [unheard, unheard]);
+}
+
+export function settledOf(promise: PromiseLike<unknown>): Promise<unknown> {
+  return new Promise((fulfilled, rejected) => {
+    void Reflect.apply(thenOfAPromise, promise, [fulfilled, rejected]);
+  });
+}
+
+export function isADate(held: unknown): held is Date {
+  return isAnObject(held) && answers(timeOfADate, held, []);
+}
+
+export function isAFile(held: unknown): held is File {
+  return isAnObject(held) && answers(nameOfAFile, held, []);
+}
+
+export function isABlob(held: unknown): held is Blob {
+  return isAnObject(held) && answers(sizeOfABlob, held, []);
+}
+
+function answers(member: (this: unknown, ...args: unknown[]) => unknown, held: object, args: readonly unknown[]): boolean {
   try {
-    void Reflect.apply(thenOfAPromise, held, [unheard, unheard]);
+    void Reflect.apply(member, held, args);
     return true;
   } catch {
     return false;
   }
 }
 
-export function isADate(held: unknown): held is Date {
-  if (!isAnObject(held)) return false;
-  try {
-    Reflect.apply(timeOfADate, held, []);
-    return true;
-  } catch {
-    return false;
-  }
+function getterOf(prototype: object, name: string): (this: unknown) => unknown {
+  const getter = Reflect.getOwnPropertyDescriptor(prototype, name)?.get;
+  if (getter === undefined) throw new Error("The platform's " + name + " is read by no getter.");
+  return getter;
 }
 
 function isAnObject(held: unknown): held is object {
@@ -51,7 +72,7 @@ function isAnObject(held: unknown): held is object {
 }
 
 export function stoppedAt(promise: PromiseLike<unknown>, reason: string): Stop {
-  void Promise.resolve(promise).catch(unheard);
+  void Reflect.apply(thenOfAPromise, promise, [unheard, unheard]);
   return new Stop(reason);
 }
 

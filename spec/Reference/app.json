@@ -403,6 +403,12 @@
           "kind": "plugin",
           "module": "RequestsAndResponses",
           "role": "the page's notice, the conformance library's ConformanceNotice, which the layout renders: it provides the plugin notice and shows each notice the core passes it in its status Notices"
+        },
+        {
+          "id": "scanner",
+          "kind": "native",
+          "module": "ValuesAndSources",
+          "role": "the admission scans page's scanner and scan tray, hand-written controls: a same-origin frame whose Scan button makes a File in the frame's own window and hands it to the tray, the component the view declares for the form's Scan"
         }
       ]
     },
@@ -23229,6 +23235,67 @@
       "parts": [
         "doseInputs",
         "roundEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F1",
+      "for": "M2.X65001",
+      "index": 0,
+      "screen": "bench",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "conformance"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F1",
+      "for": "M2.X65001",
+      "index": 1,
+      "screen": "bench",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "conformance"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M2.F1",
+      "for": "M2.X65003",
+      "index": 0,
+      "screen": "admission",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "scanner",
+        "intakeEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M12.F1",
+      "for": "M12.X65002",
+      "index": 0,
+      "screen": "bench",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "plugins"
       ],
       "harness": [
         "seed"

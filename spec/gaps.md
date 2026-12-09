@@ -131,8 +131,8 @@ leaves this file with the unit that closes it, or with the owner's decision that
     reaches the listener once the subscribe has returned and the owner holds the listener's removal and its lane, in
     the order raised, that a subscribe that throws or returns no unsubscriber delivers none, and that a method pair's
     unsubscribe takes the listener back once a subscribe's promise settles; D12.8 states that a listen step takes its
-    object before it subscribes (M12.X50001, M12.X50003, M12.X57001, M12.X57003,
-    `Alis.Reactive.Assets/runtime/Vendors/listening.ts`). The browser tests of these defects prove it, each caught on
+    object before it subscribes (M12.X50001, M12.X50003, M12.X57001, M12.X57003, M12.X65002,
+    `Alis.Reactive.Assets/runtime/Vendors/listening.ts`, `Alis.Reactive.Assets/runtime/Vendors/callback-properties.ts`). The browser tests of these defects prove it, each caught on
     its plant, and no spec under `spec/` models a subscribe: `Ownership.tla`'s ListenA adds a listener in one step
     and `CallbackProperty.tla` models a callback property alone. It closes with a spec of the method pair whose
     subscribe holds a raise, with mutants that deliver a held raise before the return or before the owner holds the

@@ -549,6 +549,30 @@ describe("when a step is one C# marked awaited (D11.2, D11.3, D4.3)", () => {
     expect(chart.lines).toStrictEqual([125]);
   });
 
+  test("a let that awaits a method's call binds what a promise whose own then is undefined resolves to", async () => {
+    const chart = new Chart();
+    const record = gate();
+    const lane = new Lane("overlap", [{ kind: "let", name: "count", await: true, binds: "line", expr: calls("record", "count") }, charts(named("count"))], aRoundsOwner);
+    lane.raise(raisedWith({ chart, record: { count: () => Object.defineProperty(record.held, "then", { value: undefined }) } }));
+
+    record.opens(125);
+    await everyPromiseJobRan();
+
+    expect(chart.lines).toStrictEqual([125]);
+  });
+
+  test("a do that awaits a method's call that returns an object with a then method runs the step after it and calls no then", async () => {
+    const chart = new Chart();
+    const booking = { then: vi.fn() };
+    const lane = new Lane("overlap", [{ kind: "do", await: true, expr: calls("desk", "book") }, charts(text("Booked"))], aRoundsOwner);
+    lane.raise(raisedWith({ chart, desk: { book: () => booking } }));
+
+    await everyPromiseJobRan();
+
+    expect(chart.lines).toStrictEqual(["Booked"]);
+    expect(booking.then).not.toHaveBeenCalled();
+  });
+
   test("a do that awaits a method's call runs the step after it once the promise the method returns resolves", async () => {
     const chart = new Chart();
     const settle = gate();

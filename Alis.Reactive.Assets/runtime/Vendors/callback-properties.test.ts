@@ -468,6 +468,46 @@ describe("when listeners share a callback property", () => {
   });
 });
 
+describe("when a callback property's setter calls the function it is assigned (D17.3)", () => {
+  test("the reading the setter hands reaches the listener once the subscribe returns, and each later raise after it", () => {
+    const heard: unknown[] = [];
+    let assigned: unknown = null;
+    const board = {
+      get onFreed(): unknown {
+        return assigned;
+      },
+      set onFreed(listener: unknown) {
+        assigned = listener;
+        if (typeof listener === "function") Reflect.apply(listener, board, ["7"]);
+      },
+    };
+
+    subscribe(board, { kind: "assignment" }, "onFreed", (bed) => { heard.push(bed); });
+    expect(heard).toStrictEqual(["7"]);
+
+    if (typeof assigned === "function") Reflect.apply(assigned, board, ["4"]);
+    expect(heard).toStrictEqual(["7", "4"]);
+  });
+
+  test("ARefusedAssignmentStartsNoHandler: a setter that calls the function and then refuses it delivers nothing", () => {
+    const heard: unknown[] = [];
+    const board = {
+      get onFreed(): unknown {
+        return null;
+      },
+      set onFreed(listener: unknown) {
+        if (typeof listener === "function") Reflect.apply(listener, board, ["7"]);
+      },
+    };
+
+    expect(() => subscribe(board, { kind: "assignment" }, "onFreed", (bed) => {
+      heard.push(bed);
+    })).toThrow(expect.objectContaining({ name: "Stop", message: "The object refused the callback property 'onFreed'." }));
+
+    expect(heard).toStrictEqual([]);
+  });
+});
+
 describe("when the last listener of a callback a script replaced leaves (D12.5)", () => {
   function replacedAndReleased(bell: { onRaised: unknown }, scripts: () => string): WeakRef<object> {
     const own = { chart: new Array<string>(1000).fill("Ada's chart") };

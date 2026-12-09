@@ -1,5 +1,6 @@
 import { assertNever, type Locator } from "../Schema/index";
 import type { Attributes } from "../Tracing/index";
+import { isAPromise, settledOf } from "../ValuesAndSources/index";
 
 export const streamPlugin = "alis.stream";
 export const hubPlugin = "alis.hub";
@@ -60,8 +61,8 @@ export class ReconnectOffer {
       this.#logs("The plugin 'reconnect' threw from " + member + ": " + messageOf(error));
       return;
     }
-    if (!isThenable(returned)) return;
-    Promise.resolve(returned).then(runsNothing, (error: unknown) => {
+    if (!isAPromise(returned)) return;
+    settledOf(returned).then(runsNothing, (error: unknown) => {
       this.#logs("The plugin 'reconnect' rejected from " + member + ": " + messageOf(error));
     });
   }
@@ -103,10 +104,6 @@ export function reconnectContract(found: unknown): ReconnectContract {
     show: (retry): unknown => Reflect.apply(show, found, [retry]),
     hide: (): unknown => Reflect.apply(hide, found, []),
   };
-}
-
-function isThenable(value: unknown): value is PromiseLike<unknown> {
-  return typeof value === "object" && value !== null && typeof Reflect.get(value, "then") === "function";
 }
 
 function runsNothing(): void {

@@ -225,6 +225,16 @@
           "id": "M2.X62002",
           "rung": "refusal",
           "defect": "An enum's rows are keyed by the raw text of each value's JSON (Alis.Reactive/ValuesAndSources/EnumRows.cs:63-68 at 0716ae707), so a member's own converter that writes Early as \"early\" and Dawn as \"\\u0065arly\", which JSON.parse reads as the same text, keeps a row for each that the browser cannot tell apart, and a reply's Dawn is read as Early. The rewrite keys a text by the text it decodes to and a number by its value, each with its JSON kind, and refuses where the view renders with the message for two values in one form (X9.20). The message: \"'r => r.Part' holds Early and Dawn in one form, \\\"early\\\", under the app's options, so the browser cannot tell which one it holds; give one of them a JsonStringEnumMemberName of its own.\""
+        },
+        {
+          "id": "M2.X65001",
+          "rung": "behavior",
+          "defect": "A promise is told by the then the object holds (Alis.Reactive.Assets/runtime/ValuesAndSources/read.ts:29-35 at 0cbebac6c), so a genuine promise whose own then is undefined passes as a value where the declaration reads one, and the pipeline goes on with it, and a read past an object whose then getter throws, as Outer.Name past an Outer holding one, runs that getter and stops before Name. The rewrite tells a promise and observes its rejection by the platform's own then, of any class and from any window, and reads no object's then (D4.3)."
+        },
+        {
+          "id": "M2.X65003",
+          "rung": "behavior",
+          "defect": "A File is told by this window's instanceof File, and a Blob by this window's instanceof Blob (Alis.Reactive.Assets/runtime/ValuesAndSources/conversion.ts:83, Alis.Reactive.Assets/runtime/RequestsAndResponses/request.ts:195, :305, :409 and :420, Alis.Reactive.Assets/runtime/Validation/forms.ts:308 at 0cbebac6c), so a genuine File a same-origin frame made, handed to a component a form binds, converts to nothing, and a request refuses it as no file in a part, a file input or the whole body. The rewrite tells a File and a Blob by the state the platform keeps in it, from any window of the page."
         }
       ],
       "promises": [
@@ -507,6 +517,30 @@
           "outcome": "The page is refused where the view renders with InvalidOperationException naming Early and Dawn in one form, \"early\".",
           "opposite": "The page over ShiftPartWrittenApart renders, and Find beds sends Part=Dawn and shows Beds of Dawn.",
           "defect": "Early and Dawn keep a row each, so the page renders and a reply's Dawn is read as whichever row the browser meets first."
+        },
+        {
+          "for": "M2.X65001",
+          "page": "The bench page renders the ConformanceComponent at the id conformance in the version the harness seeds, with a count of 3; Show writes the component's Total() into shown and then after into done. In the unthenable version Total returns a genuine promise of the count whose own then is undefined.",
+          "gesture": "Seed the unthenable version and click Show.",
+          "outcome": "The console's one error is The method 'total' returned a promise where its declaration reads a value; a method that returns one is declared with MethodAsync., and neither shown nor done is written.",
+          "opposite": "In the current version, whose Total returns the count, Show writes 3 into shown and after into done.",
+          "defect": "The promise passes as a value: done reads after, and the console holds no error."
+        },
+        {
+          "for": "M2.X65001",
+          "page": "The same bench page; Name the outer writes the component's Outer.Name into named. In the unthenable version the component's outer object holds a then getter that throws The outer is no promise.",
+          "gesture": "Seed the unthenable version and click Name the outer.",
+          "outcome": "named reads Outer, and the console holds no error.",
+          "opposite": "In the current version, whose outer holds no then, Name the outer writes Outer into named as well.",
+          "defect": "The read runs the outer's then getter: named stays empty, and the console's one error is The outer is no promise."
+        },
+        {
+          "for": "M2.X65003",
+          "page": "An admission scans page whose form binds Scan, an IFormFile, to a scan tray, the app's component whose value is the first file of the FileList its scans property holds, and holds a scanner, a same-origin frame whose Scan button makes scan.pdf, a File of 1024 bytes, in the frame's own window and hands it to the tray; Save posts the form's inputs and writes what the endpoint bound into saved.",
+          "gesture": "Click Scan in the scanner, then click Save.",
+          "outcome": "saved reads scan.pdf 1024.",
+          "opposite": "With nothing scanned, Save writes No scan into saved.",
+          "defect": "The frame's File converts to nothing, so the tray reads as blank and the endpoint binds no scan."
         }
       ],
       "verdicts": [

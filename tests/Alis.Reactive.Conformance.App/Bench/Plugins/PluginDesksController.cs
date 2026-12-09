@@ -33,6 +33,9 @@ public sealed class PluginDesksController : Controller
     [HttpGet(BenchPages.PluginsFreedBeds)]
     public IActionResult FreedBeds() => View("/Bench/Plugins/FreedBeds.cshtml", new FreedBedsBoard([DeskScripts.FreedBeds]));
 
+    [HttpGet(BenchPages.PluginsFreedBedBoard)]
+    public IActionResult FreedBedBoard() => View("/Bench/Plugins/FreedBedBoard.cshtml", new FreedBedBoardDesk([DeskScripts.BedBoard]));
+
     [HttpGet(BenchPages.PluginsBedWatch)]
     public IActionResult BedWatch() => View("/Bench/Plugins/BedWatch.cshtml", new BedWatchBoard([DeskScripts.BedWatch]));
 
@@ -60,6 +63,8 @@ public sealed record NightDeskBoard(IReadOnlyList<string> Scripts) : IScriptedPa
 public sealed record ShiftLogDeskBoard(IReadOnlyList<string> Scripts, IReadOnlyList<ItemStart> Residents) : IScriptedPage;
 
 public sealed record FreedBedsBoard(IReadOnlyList<string> Scripts) : IScriptedPage;
+
+public sealed record FreedBedBoardDesk(IReadOnlyList<string> Scripts) : IScriptedPage;
 
 public sealed record BedWatchBoard(IReadOnlyList<string> Scripts) : IScriptedPage;
 
@@ -97,6 +102,8 @@ public static class DeskScripts
     public const string FreedBeds = Root + "freed-beds.js";
 
     public const string FreedBedsLettingGoLate = Root + "freed-beds-letting-go-late.js";
+
+    public const string BedBoard = Root + "bed-board.js";
 
     public const string BedWatch = Root + "bed-watch.js";
 }

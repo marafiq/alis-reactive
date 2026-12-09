@@ -1,5 +1,5 @@
 import { assertNever, type Listening } from "../Schema/index";
-import { isAPromise, Stop, stoppedAt } from "../ValuesAndSources/index";
+import { isAPromise, settledOf, Stop, stoppedAt } from "../ValuesAndSources/index";
 import { assignListener } from "./callback-properties";
 
 export type Listener = (...args: unknown[]) => void;
@@ -97,7 +97,7 @@ function methodPair(raiser: object, subscribe: string, unsubscribe: string, even
   }
   if (isAPromise(added)) {
     const takeBack = (): unknown => remove(event, listener);
-    throw stoppedAt(Promise.resolve(added).then(takeBack, takeBack), "The method '" + subscribe + "' returned a promise, so the listener it adds is not in place when it returns; a method pair adds its listener before it returns.");
+    throw stoppedAt(settledOf(added).then(takeBack, takeBack), "The method '" + subscribe + "' returned a promise, so the listener it adds is not in place when it returns; a method pair adds its listener before it returns.");
   }
   return removes;
 }

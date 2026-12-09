@@ -4,7 +4,7 @@ import {
 } from "../Schema/index";
 import type { ContainerBody } from "../InputsAndIds/index";
 import { plugin } from "../Plugins/index";
-import { ordinalUpper, Stop } from "../ValuesAndSources/index";
+import { isABlob, isAFile, ordinalUpper, Stop } from "../ValuesAndSources/index";
 import type { CapturedBusy } from "./busy";
 import { enumJson, fieldTexts, formDataPlace, held, invariantPlace, scalarText, type TextPlace } from "./wire";
 
@@ -192,7 +192,7 @@ function bodyOf(body: SentBody, headers: Headers, writing: FormWriting): BodyIni
     }
     case "file": {
       const file = held(body.value);
-      if (!(file instanceof Blob)) throw new Stop("The request's file body must hold a file.");
+      if (!isABlob(file)) throw new Stop("The request's file body must hold a file.");
       return file;
     }
     default:
@@ -302,7 +302,7 @@ function appendFiles(form: URLSearchParams | FormData, name: string, value: unkn
   if (value === undefined || value === null) return;
   const files = Array.isArray(value) ? value as readonly unknown[] : [value];
   for (const file of files) {
-    if (!(file instanceof File)) throw new Stop("The request's file input '" + name + "' must hold a file in each item.");
+    if (!isAFile(file)) throw new Stop("The request's file input '" + name + "' must hold a file in each item.");
     if (form instanceof URLSearchParams) throw new Stop("The request's file input '" + name + "' holds a file, which is sent only in multipart form data.");
     form.append(name, file);
   }
@@ -406,7 +406,7 @@ function appendPart(form: FormData, part: MultipartPart, writing: FormWriting): 
       const files = held(part.value);
       if (files === undefined || files === null) return;
       for (const file of files as readonly unknown[]) {
-        if (!(file instanceof File)) throw new Stop("The request's file part '" + part.name + "' must hold a file in each item.");
+        if (!isAFile(file)) throw new Stop("The request's file part '" + part.name + "' must hold a file in each item.");
         form.append(part.name, file);
       }
       return;
@@ -417,7 +417,7 @@ function appendPart(form: FormData, part: MultipartPart, writing: FormWriting): 
 }
 
 function refuseFiles(value: unknown): void {
-  if (value instanceof Blob) throw new Stop("The request's JSON body holds a file, which is sent only in form data or as the whole body.");
+  if (isABlob(value)) throw new Stop("The request's JSON body holds a file, which is sent only in form data or as the whole body.");
   if (Array.isArray(value)) {
     for (const item of value as readonly unknown[]) refuseFiles(item);
     return;

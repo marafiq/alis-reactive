@@ -339,6 +339,13 @@ describe("when a request sends a body, D9.7 to D9.10, D9.16, D9.19, D9.21 and D9
     expect(await sent(prepare(post(json({ items: [{ shift: 1 }, { shift: 2 }] }, [shift])), clock, enUs).body)).toBe('{"items":[{"shift":1},{"shift":"night"}]}');
   });
 
+  test("an object made on File's or Blob's prototype is no file, so a part, a file body and a JSON body tell it from one", () => {
+    const madeUp: unknown = Object.create(File.prototype);
+    expect(() => prepare(post(multipart([{ kind: "file", name: "Photo", value: { kind: "held", value: [madeUp] }, when: true }])), clock, enUs)).toThrow("The request's file part 'Photo' must hold a file in each item.");
+    expect(() => prepare(post({ kind: "file", value: { kind: "held", value: Object.create(Blob.prototype) }, inputs: emptyInputs }), clock, enUs)).toThrow("The request's file body must hold a file.");
+    expect(prepare(post(json({ resident: { photo: { name: "photo.png" } } })), clock, enUs).body).toBe('{"resident":{"photo":{"name":"photo.png"}}}');
+  });
+
   test("FileBodyHoldsAFile: a file body that reads nothing or holds null stops the request, as one that holds no file does", () => {
     expect(() => prepare(post({ kind: "file", value: { kind: "nothing" }, inputs: emptyInputs }), clock, enUs)).toThrow("The request's file body must hold a file.");
     expect(() => prepare(post({ kind: "file", value: { kind: "held", value: null }, inputs: emptyInputs }), clock, enUs)).toThrow("The request's file body must hold a file.");

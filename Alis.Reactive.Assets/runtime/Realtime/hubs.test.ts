@@ -345,3 +345,30 @@ describe("a SignalR hub", () => {
     expect(line.errors).toEqual([]);
   });
 });
+
+describe("the reconnect plugin's answers (D4.3)", () => {
+  function offered(show: () => unknown): string[] {
+    const errors: string[] = [];
+    const offer = new ReconnectOffer(() => ({ show, hide: () => undefined }), (error) => {
+      errors.push(error);
+    });
+    offer.counts({ retries: () => undefined }, true);
+    return errors;
+  }
+
+  test("an answer whose then getter throws is no promise, so the offer runs no then and logs nothing", async () => {
+    const errors = offered(() => ({
+      get then(): never {
+        throw new Error("The banner is no promise.");
+      },
+    }));
+    await settles();
+    expect(errors).toEqual([]);
+  });
+
+  test("a rejected promise whose own then is undefined is logged naming the member", async () => {
+    const errors = offered(() => Object.defineProperty(Promise.reject(new Error("The banner failed.")), "then", { value: undefined }));
+    await settles();
+    expect(errors).toEqual(["The plugin 'reconnect' rejected from show(retry): The banner failed."]);
+  });
+});

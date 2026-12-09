@@ -83,7 +83,7 @@ of that type nearest the text's exact digits, ties to even, as net10 parses it, 
 
 | Source | Result |
 |--------|--------|
-| a `File` | itself |
+| a `File` of any window of the page, a same-origin frame's included, told by the name the platform keeps in it (M2.X65003) | itself |
 
 ## array(item)
 

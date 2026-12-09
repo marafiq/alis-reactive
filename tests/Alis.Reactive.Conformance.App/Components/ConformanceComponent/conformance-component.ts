@@ -462,6 +462,12 @@ export class ConformanceComponent extends ComponentEvents {
                 this.heldDay = new FramedDate(2026, 10, 9, 9);
                 return;
             }
+            case 5:
+                Object.defineProperties(this, {
+                    total: { value: () => { this.called(); return Object.defineProperty(Promise.resolve(this.count), "then", { value: undefined }); } },
+                });
+                Object.defineProperty(this.outer, "then", { get: () => { throw new Error("The outer is no promise."); } });
+                return;
         }
     }
     private showPing(): void { this.view.status("Ping", "Pinged " + String(++this.pings) + (this.pings === 1 ? " time" : " times")); }

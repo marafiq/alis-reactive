@@ -14,7 +14,7 @@ import {
 } from "../Schema/index";
 import { callsAHub } from "../Realtime/index";
 import type { Attributes, SpanName, Traced } from "../Tracing/index";
-import { got, heldOrNull, Stop, type Read } from "../ValuesAndSources/index";
+import { got, heldOrNull, isAPromise, settledOf, Stop, value, type Read } from "../ValuesAndSources/index";
 import { bind, isAnObject, type Context } from "./context";
 import { awaited, evaluate } from "./expressions";
 import { listenTo } from "./listen";
@@ -60,7 +60,7 @@ function done(statement: DoStatement, context: Context): Step {
     return { kind: "completed", context };
   }
   const method = spanOf(statement.expr, context);
-  return { kind: "wait", on: endsOnSettle(Promise.resolve(heldOrNull(awaited(statement.expr, context))), method), settled: () => context };
+  return waitsFor(heldOrNull(awaited(statement.expr, context)), method, () => context);
 }
 
 function bound(statement: LetStatement, context: Context): Step {
@@ -68,11 +68,7 @@ function bound(statement: LetStatement, context: Context): Step {
     case "line": {
       if (!statement.await) return { kind: "completed", context: bind(context, statement.name, evaluate(statement.expr, context)) };
       const method = spanOf(statement.expr, context);
-      return {
-        kind: "wait",
-        on: endsOnSettle(Promise.resolve(heldOrNull(awaited(statement.expr, context))), method),
-        settled: (settled) => bind(context, statement.name, settled),
-      };
+      return waitsFor(heldOrNull(awaited(statement.expr, context)), method, (settled) => bind(context, statement.name, settled));
     }
     case "read":
       return { kind: "completed", context: bind(context, statement.name, () => evaluate(statement.expr, context)) };
@@ -120,6 +116,11 @@ function methodOf(expr: Expression): Attributes {
   if (expr.kind !== "call") return {};
   const name = expr.path.at(-1);
   return typeof name === "string" ? { "alis.method": name } : {};
+}
+
+function waitsFor(held: unknown, method: Traced, settled: (read: Read) => Context): Step {
+  if (isAPromise(held)) return { kind: "wait", on: endsOnSettle(settledOf(held), method), settled };
+  return { kind: "wait", on: endsOnSettle(Promise.resolve(), method), settled: () => settled(value(held)) };
 }
 
 function endsOnSettle(on: Promise<unknown>, method: Traced): Promise<unknown> {

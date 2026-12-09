@@ -75,6 +75,9 @@ public static class Promises
         public const string M2_X50004_0 = "M2.F1 M2.X50004 0";
         public const string M2_X62001_0 = "M2.F1 M2.X62001 0";
         public const string M2_X62002_0 = "M2.F1 M2.X62002 0";
+        public const string M2_X65001_0 = "M2.F1 M2.X65001 0";
+        public const string M2_X65001_1 = "M2.F1 M2.X65001 1";
+        public const string M2_X65003_0 = "M2.F1 M2.X65003 0";
     }
 
     public static class M2_F2
@@ -815,6 +818,7 @@ public static class Promises
         public const string M12_X57001_0 = "M12.F1 M12.X57001 0";
         public const string M12_X57003_0 = "M12.F1 M12.X57003 0";
         public const string M12_X57004_0 = "M12.F1 M12.X57004 0";
+        public const string M12_X65002_0 = "M12.F1 M12.X65002 0";
     }
 
     public static class M12_F2

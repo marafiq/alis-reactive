@@ -1,6 +1,6 @@
 import { assertNever, type Culture, type DateMeaning, type EnumShape, type FieldConversion, type FieldNothing, type NumberOf, type NumberOverflow, type NumberPrecision, type NumberShape, type Shape, type StringShape, type TimeZone } from "../Schema/index";
 import { flagRows } from "./flags";
-import { isADate, nothing, value, type Read } from "./read";
+import { isADate, isAFile, nothing, value, type Read } from "./read";
 
 interface WallTime {
   readonly year: number;
@@ -80,7 +80,7 @@ export function converted(read: Read, shape: Shape, culture: Culture, timeZone: 
     case "instant":
       return asInstant(held, shape.from, timeZone);
     case "file":
-      return held instanceof File ? read : nothing;
+      return isAFile(held) ? read : nothing;
     case "any":
       return read;
     case "array":

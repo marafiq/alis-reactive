@@ -67,6 +67,23 @@ function stopsLogged() {
   return vi.spyOn(console, "error").mockImplementation(() => undefined);
 }
 
+async function rejectionsLeftUnheard(act: () => void): Promise<unknown[]> {
+  const host = Reflect.get(globalThis, "process") as {
+    on(event: "unhandledRejection", listener: (reason: unknown) => void): void;
+    off(event: "unhandledRejection", listener: (reason: unknown) => void): void;
+  };
+  const unheard: unknown[] = [];
+  const hears = (reason: unknown): void => { unheard.push(reason); };
+  host.on("unhandledRejection", hears);
+  try {
+    act();
+    await new Promise((settled) => { setTimeout(settled, 20); });
+  } finally {
+    host.off("unhandledRejection", hears);
+  }
+  return unheard;
+}
+
 const record: Source = { kind: "ref", name: "record" };
 const charts = (value: Source): Step => ({ kind: "set", path: ["line"], members: "required", content: false, target: { kind: "ref", name: "chart" }, value });
 const before: Step = charts({ kind: "lit", value: "before" });
@@ -147,14 +164,16 @@ describe("when a data read meets its record, it keeps Absence.tla's reads", () =
     expect(logged).toHaveBeenCalledOnce();
   });
 
-  test("PromiseWhereValueStops: a member that holds a rejected promise stops the pipeline and observes the rejection", () => {
+  test("PromiseWhereValueStops: a member that holds a rejected promise stops the pipeline and observes the rejection", async () => {
     const logged = stopsLogged();
     const rejected = Promise.reject(new Error("The shift was not read."));
-    const observed = vi.spyOn(rejected, "catch");
 
-    expect(charted({ shift: rejected }, step("shift", starts("night")))).toStrictEqual(["before"]);
+    const unheard = await rejectionsLeftUnheard(() => {
+      expect(charted({ shift: rejected }, step("shift", starts("night")))).toStrictEqual(["before"]);
+    });
+
     expect(logged).toHaveBeenCalledOnce();
-    expect(observed).toHaveBeenCalledOnce();
+    expect(unheard).toStrictEqual([]);
   });
 
   test("PromiseWhereValueStops: a member that holds another realm's promise stops the pipeline", () => {

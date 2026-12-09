@@ -1,4 +1,4 @@
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 import { called, got, heldOrNull, nothing, Stop, value } from "./index";
 
 class Pump {
@@ -69,12 +69,14 @@ describe("when a get reads a declared member, it reads as the member's mark says
     expect(() => got(value({ ward: Promise.resolve("North") }), ["ward"], "required")).toThrow(Stop);
   });
 
-  test("PromiseWhereValueStops: a member that holds a rejected promise stops the pipeline and observes the rejection", () => {
+  test("PromiseWhereValueStops: a member that holds a rejected promise stops the pipeline and observes the rejection", async () => {
     const rejected = Promise.reject(new Error("The ward was not read."));
-    const observed = vi.spyOn(rejected, "catch");
 
-    expect(() => got(value({ ward: rejected }), ["ward"], "required")).toThrow(Stop);
-    expect(observed).toHaveBeenCalledOnce();
+    const unheard = await rejectionsLeftUnheard(() => {
+      expect(() => got(value({ ward: rejected }), ["ward"], "required")).toThrow(Stop);
+    });
+
+    expect(unheard).toStrictEqual([]);
   });
 
   test("an optional member the holder lacks reads nothing", () => {
@@ -260,6 +262,35 @@ describe("when a read meets a promise where a value is declared (D4.3, D4.4)", (
     });
 
     expect(unheard).toStrictEqual([]);
+  });
+
+  test("PromiseWhereValueStops: a method that returns a promise whose own then is undefined stops the pipeline, and its rejection adds no second error", async () => {
+    const counter = { total: (): unknown => Object.defineProperty(Promise.reject(new Error("The count is out of order.")), "then", { value: undefined }) };
+
+    const unheard = await rejectionsLeftUnheard(() => {
+      expect(() => called(value(counter), ["total"], "required", () => [], "value")).toThrow(
+        new Stop("The method 'total' returned a promise where its declaration reads a value; a method that returns one is declared with MethodAsync."),
+      );
+    });
+
+    expect(unheard).toStrictEqual([]);
+  });
+
+  test("PromiseWhereValueStops: a member that holds a promise whose own then is undefined stops the pipeline", () => {
+    const ward = Object.defineProperty(Promise.resolve("North"), "then", { value: undefined });
+
+    expect(() => got(value({ ward }), ["ward"], "required")).toThrow(new Stop("The member 'ward' holds a promise where its declaration reads a value."));
+  });
+
+  test("a read past an object whose then getter throws reads the member past it and runs no then", () => {
+    const outer = {
+      name: "Outer",
+      get then(): never {
+        throw new Error("The outer is no promise.");
+      },
+    };
+
+    expect(got(value({ outer }), ["outer", "name"], "required")).toStrictEqual(value("Outer"));
   });
 
   test("an object that holds no promise reads as its value though its Symbol.toStringTag names Promise", () => {

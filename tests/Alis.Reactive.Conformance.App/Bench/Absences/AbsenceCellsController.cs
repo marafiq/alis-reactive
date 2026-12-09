@@ -47,6 +47,8 @@ public static class AbsenceCells
 {
     public static readonly AppEvent Show = AppEvent.Declare();
 
+    public static readonly AppEvent NameTheOuter = AppEvent.Declare();
+
     public static readonly AppEvent CheckTheDay = AppEvent.Declare();
 
     public static readonly AppEvent CheckTheNextDay = AppEvent.Declare();

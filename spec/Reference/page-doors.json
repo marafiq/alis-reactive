@@ -569,6 +569,14 @@
       "/Bench/Plugins/_ScriptedLayout.cshtml"
     ]
   },
+  "M12.F1 M12.X65002 0": {
+    "modules": [],
+    "views": [
+      "/Bench/Plugins/FreedBedBoard.cshtml",
+      "/Bench/Plugins/FreedBeds.cshtml",
+      "/Bench/Plugins/_ScriptedLayout.cshtml"
+    ]
+  },
   "M12.F1 X12.10 0": {
     "modules": [],
     "views": [
@@ -1348,6 +1356,27 @@
       "/Refusals/ValuesAndSources/ShiftBedsOfPartsWrittenApart.cshtml",
       "/Refusals/ValuesAndSources/ShiftBedsOfPartsWrittenAsOneText.cshtml",
       "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F1 M2.X65001 0": {
+    "modules": [],
+    "views": [
+      "/Bench/Absences/AbsencePromise.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F1 M2.X65001 1": {
+    "modules": [],
+    "views": [
+      "/Bench/Absences/AbsencePromise.cshtml",
+      "/Shared/_Layout.cshtml"
+    ]
+  },
+  "M2.F1 M2.X65003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Admission/IntakeScans.cshtml",
+      "/Care/Admission/_ScriptedLayout.cshtml"
     ]
   },
   "M2.F1 M2.X7 0": {

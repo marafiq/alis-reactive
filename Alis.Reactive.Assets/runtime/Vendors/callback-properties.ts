@@ -14,7 +14,7 @@ export function assignListener(raiser: object, property: string, listener: Liste
   const held: unknown = Reflect.get(raiser, property);
   const properties = chainsOf(raiser);
   const current = properties.get(property);
-  const chain = current !== undefined && current.invoke === held ? current : install(raiser, property, held);
+  const chain = current !== undefined && current.invoke === held ? current : install(raiser, property, held, listener);
   properties.set(property, chain);
   chain.listeners.add(listener);
   return () => {
@@ -33,8 +33,8 @@ function chainsOf(raiser: object): Map<string, Chain> {
   return properties;
 }
 
-function install(raiser: object, property: string, held: unknown): Chain {
-  const listeners = new Set<Listener>();
+function install(raiser: object, property: string, held: unknown, first: Listener): Chain {
+  const listeners = new Set<Listener>([first]);
   const invoke = function (this: unknown, ...args: unknown[]): unknown {
     const hearers = [...listeners];
     try {
