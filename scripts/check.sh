@@ -20,12 +20,14 @@ Runs every check that needs no browser, in order, and stops at the first that fa
      written by scripts/page-doors.cs and compared with the tracked spec/Reference/page-doors.json
   7. dotnet format --verify-no-changes over the solution, loaded in the Release configuration step 6 built, so its
      analyzers and their files are the ones the build just wrote
-  8. the architecture tests but WhenAConsumerAppIsBuilt, which scripts/delivery.sh runs on the packs,
+  8. the architecture tests but WhenAConsumerAppIsBuilt, which step 9 runs on the packs,
      the analyzer cases, the test rules' cases and the module tests
-  9. python3 spec/tools/check.py --ci, with recorded TLC outcomes from spec/STATE.json
+  9. scripts/delivery.sh --no-browser: the six packages packed, the net48 twin built on them with
+     warnings as errors, and WhenAConsumerAppIsBuilt on them
+ 10. python3 spec/tools/check.py --ci, with recorded TLC outcomes from spec/STATE.json
 
 Options:
-  --no-spec   Leave step 9 out: CI runs it as a job of its own.
+  --no-spec   Leave step 10 out: scripts/full-check.sh runs it before a push.
   -h, --help  Show this help.
 USAGE
 }
@@ -61,6 +63,7 @@ if ! git diff --exit-code -- "$zones"; then
 fi
 
 step "npm audit"
+[ ! -L node_modules ] || { echo "check not run: node_modules is a link, and npm ci would empty the folder it points to; remove the link first"; exit 1; }
 { [ -d node_modules ] && npm ls --all > /dev/null 2>&1; } || npm ci
 node scripts/npm-audit.mjs
 
@@ -109,6 +112,9 @@ for project in tests/Alis.Reactive.AnalyzerTests tests/Alis.Reactive.TestRules.A
   step "dotnet test $project"
   dotnet test "$project" -c Release --no-build
 done
+
+step "scripts/delivery.sh --no-browser"
+scripts/delivery.sh --no-browser
 
 if [ "$spec" -eq 1 ]; then
   step "check.py --ci"

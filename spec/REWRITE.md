@@ -552,8 +552,9 @@ and `scripts/playwright-result.mjs`, which list the built tests, select a run's 
 `scripts/playwright-windows.ps1` launches IIS Express for an MVC 5 selection and checks the servers the Windows run started;
 `scripts/test.sh` (both, its browser leg every test or, with `--through`, the tests landed through a unit); `scripts/build.sh`,
 `scripts/run.sh`, `scripts/pack.sh` (the six packages at one version, each read back from its nuspec),
-`scripts/delivery.sh` (`scripts/pack.sh` at a version of its own, then WhenAConsumerAppIsBuilt over the small apps its
-cases write on those packs and the fresh net10 app, then the browser tests under consumerNet10 on that app),
+`scripts/delivery.sh` (`scripts/pack.sh` at a version of its own, then the net48 twin built on those packs with warnings
+as errors, then WhenAConsumerAppIsBuilt over the small apps its cases write on those packs and the fresh net10 app, then
+the browser tests under consumerNet10 on that app, left out by `--no-browser`, the form `scripts/check.sh` runs on every land),
 `scripts/doctor.sh` (every pin against what the machine runs: the SDK, Node,
 Python, Java from `JAVA_HOME`, the TLC jar by its SHA-256 and `node_modules` by the lock, exit 1 on a difference),
 `scripts/plant-defect.sh`, which runs its one test, refuses a verdict unless it passes, then plants one defect and
