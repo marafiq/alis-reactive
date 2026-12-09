@@ -1,0 +1,16 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Layouts
+@model WardSplitView
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Ward panes";
+    var plan = Html.ReactivePlan<WardSplitView>();
+}
+<h1>Ward panes</h1>
+@(Html.FusionSplitter(plan, "ward-split", build => build.Height("200px").Width("600px").PaneSettings(new List<SplitterPane> { new() { Content = Model.Left, Collapsible = true }, new() { Content = Model.Right, Collapsible = true } }))
+    .Reactive(splitter => splitter.ResizeStop, (_, pipeline) => pipeline.Element("pane-state").Text.Set("Panes resized")))
+<p>Panes: <output id="pane-state">Not resized</output></p>
+@Html.RenderPlan(plan)

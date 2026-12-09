@@ -4646,11 +4646,130 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F53 M21.X70001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Handover/HandoverNoteButton.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F54 M21.X70002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Handover/RoundActionDial.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F55 M21.X70003 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/VisitDayCalendar.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F56 M21.X70004 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/CensusPager.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F57 M21.X70005 0": {
+    "modules": [],
+    "views": [
+      "/Care/Handover/HandoverSignOff.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F58 M21.X70006 0": {
+    "modules": [],
+    "views": [
+      "/Care/Handover/DischargeNotice.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F59 M21.X70007 0": {
+    "modules": [],
+    "views": [
+      "/Care/Handover/MedicationReminder.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F6 M21.X1002 0": {
     "modules": [],
     "views": [
       "/Care/Shell/FusionWardTrail.cshtml",
       "/Care/Shell/_FusionShellLayout.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F60 M21.X70008 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/WardSplitView.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F61 M21.X70009 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/CareTimelineView.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F62 M21.X70010 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/RoomBarcode.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F63 M21.X70011 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/RoomQrCode.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F64 M21.X70012 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/WristbandCode.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F65 M21.X70013 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/VisitRepeat.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F66 M21.X70014 0": {
+    "modules": [],
+    "views": [
+      "/Care/Handover/CensusLoading.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F67 M21.X70015 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/RecordBar.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F68 M21.X70016 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/WingTree.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F69 M21.X70017 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/WardDashboard.cshtml",
       "/Shared/_FusionLayout.cshtml"
     ]
   },

@@ -1,0 +1,16 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Buttons
+@model RoundActionDial
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Round actions";
+    var plan = Html.ReactivePlan<RoundActionDial>();
+}
+<h1>Round actions</h1>
+@(Html.FusionSpeedDial(plan, "round-actions", build => build.Content("Round actions").OpenIconCss("e-icons e-plus").CloseIconCss("e-icons e-close").Items(new List<SpeedDialItem> { new() { Text = Model.First }, new() { Text = Model.Second } }))
+    .Reactive(dial => dial.Clicked, (picked, pipeline) => pipeline.Element("round-action").Text.Set(picked.Item.Text)))
+<p>Chosen: <output id="round-action">Nothing chosen</output></p>
+@Html.RenderPlan(plan)

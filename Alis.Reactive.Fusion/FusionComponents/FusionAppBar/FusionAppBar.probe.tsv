@@ -1,0 +1,7 @@
+probe	1	33.1.47
+observed	destroyed
+argument	destroyed	0	object	false
+type	@syncfusion/ej2-navigations	AppBar.destroyed
+plain	@syncfusion/ej2-navigations	AppBar.destroyed
+member	@syncfusion/ej2-navigations	AppBar.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	AppBar.destroyed	name	property	false	false	false	string

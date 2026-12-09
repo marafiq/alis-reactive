@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Navigations
+@model RecordBar
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Resident record";
+    var plan = Html.ReactivePlan<RecordBar>();
+}
+<h1>Resident record</h1>
+@(Html.FusionAppBar(plan, "record-bar", build => build.ColorMode(AppBarColor.Primary)))
+<button type="button" @Html.Raises(plan, RecordBarReads.Read)>Read bar colour</button>
+<p>Bar colour: <output id="bar-colour">-</output></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(RecordBarReads.Read, pipeline => pipeline
+        .Element("bar-colour").Text.Set(pipeline.Component<FusionAppBar>("record-bar").ColorMode)));
+}
+@Html.RenderPlan(plan)

@@ -1,0 +1,15 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model VisitRepeat
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Visit repeat";
+    var plan = Html.ReactivePlan<VisitRepeat>();
+}
+<h1>Visit repeat</h1>
+@(Html.InputField(plan, m => m.Rule, options => options.Label("Visits repeat")).FusionRecurrenceEditor()
+    .Reactive(editor => editor.Change, (changed, pipeline) => pipeline.Element("visit-rule").Text.Set(changed.Value)))
+<p>Rule: <output id="visit-rule">FREQ=DAILY;INTERVAL=1</output></p>
+@Html.RenderPlan(plan)

@@ -317,6 +317,41 @@
           "id": "linenEndpoint",
           "kind": "endpoint",
           "role": "the ward stocktake endpoints that file a count and archive its recovery copy"
+        },
+        {
+          "id": "censusPager",
+          "kind": "fusion",
+          "role": "the census pages, FusionPager"
+        },
+        {
+          "id": "wardSplit",
+          "kind": "fusion",
+          "role": "the ward residents and notes panes, FusionSplitter"
+        },
+        {
+          "id": "roomBarcode",
+          "kind": "fusion",
+          "role": "the room label, FusionBarcodeGenerator"
+        },
+        {
+          "id": "roomQrCode",
+          "kind": "fusion",
+          "role": "the room QR code, FusionQRCodeGenerator"
+        },
+        {
+          "id": "wristbandCode",
+          "kind": "fusion",
+          "role": "the wristband code, FusionDataMatrixGenerator"
+        },
+        {
+          "id": "wingTree",
+          "kind": "fusion",
+          "role": "the home's wings and wards, FusionTreeView"
+        },
+        {
+          "id": "wardDashboard",
+          "kind": "fusion",
+          "role": "the ward dashboard, FusionDashboardLayout"
         }
       ]
     },
@@ -1036,6 +1071,26 @@
           "id": "alertPreferencesSave",
           "kind": "endpoint",
           "role": "saves the registered night-alert preference"
+        },
+        {
+          "id": "visitDay",
+          "kind": "fusion",
+          "role": "the visit day, FusionCalendar"
+        },
+        {
+          "id": "careTimeline",
+          "kind": "fusion",
+          "role": "the resident's care timeline, FusionTimeline"
+        },
+        {
+          "id": "visitRepeat",
+          "kind": "fusion",
+          "role": "how visits repeat, FusionRecurrenceEditor"
+        },
+        {
+          "id": "recordBar",
+          "kind": "fusion",
+          "role": "the record's app bar, FusionAppBar"
         }
       ]
     },
@@ -1173,6 +1228,36 @@
           "id": "handoverSummary",
           "kind": "fusion",
           "role": "the handover summary, FusionRichTextEditor"
+        },
+        {
+          "id": "noteButton",
+          "kind": "fusion",
+          "role": "the handover note button, FusionFab"
+        },
+        {
+          "id": "roundActions",
+          "kind": "fusion",
+          "role": "the round actions, FusionSpeedDial"
+        },
+        {
+          "id": "signOff",
+          "kind": "fusion",
+          "role": "the handover sign-off, FusionSignature"
+        },
+        {
+          "id": "dischargeNotice",
+          "kind": "fusion",
+          "role": "the discharge notice, FusionMessage"
+        },
+        {
+          "id": "medicationReminder",
+          "kind": "fusion",
+          "role": "the medication reminder, FusionToast"
+        },
+        {
+          "id": "censusLoading",
+          "kind": "fusion",
+          "role": "the census placeholder, FusionSkeleton"
         }
       ]
     },
@@ -23506,6 +23591,261 @@
       "parts": [
         "intakeForm",
         "intakeEndpoint"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F53",
+      "for": "M21.X70001",
+      "index": 0,
+      "screen": "handover",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "noteButton"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F54",
+      "for": "M21.X70002",
+      "index": 0,
+      "screen": "handover",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "roundActions"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F55",
+      "for": "M21.X70003",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "visitDay"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F56",
+      "for": "M21.X70004",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "censusPager"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F57",
+      "for": "M21.X70005",
+      "index": 0,
+      "screen": "handover",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "signOff"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F58",
+      "for": "M21.X70006",
+      "index": 0,
+      "screen": "handover",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "dischargeNotice"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F59",
+      "for": "M21.X70007",
+      "index": 0,
+      "screen": "handover",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "medicationReminder"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F60",
+      "for": "M21.X70008",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "wardSplit"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F61",
+      "for": "M21.X70009",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "careTimeline"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F62",
+      "for": "M21.X70010",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "roomBarcode"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F63",
+      "for": "M21.X70011",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "roomQrCode"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F64",
+      "for": "M21.X70012",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "wristbandCode"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F65",
+      "for": "M21.X70013",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "visitRepeat"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F66",
+      "for": "M21.X70014",
+      "index": 0,
+      "screen": "handover",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "censusLoading"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F67",
+      "for": "M21.X70015",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "recordBar"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F68",
+      "for": "M21.X70016",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "wingTree"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F69",
+      "for": "M21.X70017",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "wardDashboard"
       ],
       "harness": [
         "seed"

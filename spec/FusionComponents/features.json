@@ -28174,6 +28174,1266 @@
      ]
     }
    ]
+  },
+  {
+   "id": "M21.F53",
+   "summary": "FusionFab: one declaration of the Syncfusion Fab by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionFab(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a Fab slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionFab declares the EJ2 Fab by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-buttons/src/floating-action-button/floating-action-button.d.ts:49), and Html.FusionFab(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionFab>(id) reaches it from any block.",
+     "doors": [
+      "M21.N53",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Fab as its TypeScript declares it (@syncfusion/ej2-buttons/src/floating-action-button/floating-action-button.d.ts, class Fab at :49), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70001",
+     "rung": "behavior",
+     "defect": "The render helper renders the Fab by EJ2's builder under the view's id with the view's options, EJS().Fab(elementId) (@syncfusion/ej2-buttons/src/floating-action-button/floating-action-button.d.ts:49): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Content read nothing to reach, against D17.13. The rewrite's render helper renders the Fab under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70001",
+     "page": "A shift handover page whose FusionFab is rendered by Html.FusionFab(plan, \"add-note\", b => ..) with the view's Content, Add note, beside a Read action button whose custom event sets the element note-action's text to the Fab's Content read at its id; note-action starts as -.",
+     "gesture": "Click Read action.",
+     "outcome": "note-action reads Add note.",
+     "opposite": "Before Read action is clicked, note-action reads -.",
+     "defect": "The helper drops the view's options, so the Fab's Content is EJ2's default; or it renders the Fab at an id the plan does not name, so the read reaches no component and note-action keeps -."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F54",
+   "summary": "FusionSpeedDial: one declaration of the Syncfusion SpeedDial by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionSpeedDial(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a SpeedDial slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionSpeedDial declares the EJ2 SpeedDial by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-buttons/src/speed-dial/speed-dial.d.ts:283), and Html.FusionSpeedDial(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionSpeedDial>(id) reaches it from any block.",
+     "doors": [
+      "M21.N54",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's SpeedDial as its TypeScript declares it (@syncfusion/ej2-buttons/src/speed-dial/speed-dial.d.ts, class SpeedDial at :283), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70002",
+     "rung": "behavior",
+     "defect": "The render helper renders the SpeedDial by EJ2's builder under the view's id with the view's options, EJS().SpeedDial(elementId) (@syncfusion/ej2-buttons/src/speed-dial/speed-dial.d.ts:283): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Clicked handler nothing to reach, against D17.13. The rewrite's render helper renders the SpeedDial under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70002",
+     "page": "A shift handover page whose FusionSpeedDial is rendered by Html.FusionSpeedDial(plan, \"round-actions\", b => ..) with a Clicked handler that sets the element round-action's text to the payload's Item.Text; round-action starts as Nothing chosen.",
+     "gesture": "Click Round actions, then Print chart.",
+     "outcome": "round-action reads Print chart.",
+     "opposite": "Before an item is clicked, round-action reads Nothing chosen.",
+     "defect": "The helper drops the view's options, so the dial opens no Print chart item to click; or it renders the SpeedDial at an id the plan does not name, so the handler never runs and round-action keeps Nothing chosen."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F55",
+   "summary": "FusionCalendar: one declaration of the Syncfusion Calendar by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper field.FusionCalendar() and field.FusionCalendar(build => ..), which renders it on EJ2's builder for the field's member. Neither main nor the redesign holds a Calendar slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionCalendar declares the EJ2 Calendar by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-calendars/src/calendar/calendar.d.ts:522), and field.FusionCalendar() and field.FusionCalendar(build => ..) renders it on EJ2's builder under the field's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Input(m => m.Member).Component<FusionCalendar<TValue>>() reaches it from any block.",
+     "doors": [
+      "M21.N55",
+      "M12.N3",
+      "M12.N2",
+      "M7.N3"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Calendar as its TypeScript declares it (@syncfusion/ej2-calendars/src/calendar/calendar.d.ts, class Calendar at :522), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70003",
+     "rung": "behavior",
+     "defect": "The render helper renders the Calendar by EJ2's builder under the field's id with the view's options, EJS().Calendar(field.Id) (@syncfusion/ej2-calendars/src/calendar/calendar.d.ts:522): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Change handler nothing to reach, against D17.13. The rewrite's render helper renders the Calendar under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70003",
+     "page": "A resident's record page whose FusionCalendar is rendered by Html.InputField(plan, m => m.VisitDay, ..).FusionCalendar() with a Change handler that sets the element visit-day-chosen's text to Visit day chosen; visit-day-chosen starts as No day chosen.",
+     "gesture": "Click 15 on the calendar.",
+     "outcome": "visit-day-chosen reads Visit day chosen.",
+     "opposite": "Before a day is clicked, visit-day-chosen reads No day chosen.",
+     "defect": "The helper renders the Calendar at an id the plan does not name, so the handler never runs and visit-day-chosen keeps No day chosen."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F56",
+   "summary": "FusionPager: one declaration of the Syncfusion Pager by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionPager(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a Pager slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionPager declares the EJ2 Pager by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-grids/src/pager/pager.d.ts:31), and Html.FusionPager(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionPager>(id) reaches it from any block.",
+     "doors": [
+      "M21.N56",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Pager as its TypeScript declares it (@syncfusion/ej2-grids/src/pager/pager.d.ts, class Pager at :31), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70004",
+     "rung": "behavior",
+     "defect": "The render helper renders the Pager by EJ2's builder under the view's id with the view's options, EJS().Pager(elementId) (@syncfusion/ej2-grids/src/pager/pager.d.ts:31): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Click handler nothing to reach, against D17.13. The rewrite's render helper renders the Pager under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70004",
+     "page": "A bed board page whose FusionPager is rendered by Html.FusionPager(plan, \"census-pager\", b => ..) with a Click handler that sets the element census-page's text to the payload's CurrentPage; census-page starts as 1.",
+     "gesture": "Click page 2 on the pager.",
+     "outcome": "census-page reads 2.",
+     "opposite": "Before a page is clicked, census-page reads 1.",
+     "defect": "The helper drops the view's options, so the pager holds one page and no page 2 to click; or it renders the Pager at an id the plan does not name, so the handler never runs and census-page keeps 1."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F57",
+   "summary": "FusionSignature: one declaration of the Syncfusion Signature by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionSignature(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a Signature slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionSignature declares the EJ2 Signature by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-inputs/src/signature/signature.d.ts:19), and Html.FusionSignature(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionSignature>(id) reaches it from any block.",
+     "doors": [
+      "M21.N57",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Signature as its TypeScript declares it (@syncfusion/ej2-inputs/src/signature/signature.d.ts, class Signature at :19), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70005",
+     "rung": "behavior",
+     "defect": "The render helper renders the Signature by EJ2's builder under the view's id with the view's options, EJS().Signature(elementId) (@syncfusion/ej2-inputs/src/signature/signature.d.ts:19): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Change handler nothing to reach, against D17.13. The rewrite's render helper renders the Signature under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70005",
+     "page": "A shift handover page whose FusionSignature is rendered by Html.FusionSignature(plan, \"handover-signature\", b => ..) with a Change handler that sets the element sign-off's text to Signed; sign-off starts as Not signed.",
+     "gesture": "Draw a stroke across the signature pad.",
+     "outcome": "sign-off reads Signed.",
+     "opposite": "Before a stroke is drawn, sign-off reads Not signed.",
+     "defect": "The helper renders the Signature at an id the plan does not name, so the handler never runs and sign-off keeps Not signed."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F58",
+   "summary": "FusionMessage: one declaration of the Syncfusion Message by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionMessage(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a Message slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionMessage declares the EJ2 Message by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-notifications/src/message/message.d.ts:77), and Html.FusionMessage(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionMessage>(id) reaches it from any block.",
+     "doors": [
+      "M21.N58",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Message as its TypeScript declares it (@syncfusion/ej2-notifications/src/message/message.d.ts, class Message at :77), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70006",
+     "rung": "behavior",
+     "defect": "The render helper renders the Message by EJ2's builder under the view's id with the view's options, EJS().Message(elementId) (@syncfusion/ej2-notifications/src/message/message.d.ts:77): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Closed handler nothing to reach, against D17.13. The rewrite's render helper renders the Message under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70006",
+     "page": "A shift handover page whose FusionMessage is rendered by Html.FusionMessage(plan, \"discharge-saved\", b => ..) with a Closed handler that sets the element notice-state's text to Dismissed; notice-state starts as Showing.",
+     "gesture": "Click Close on the notice.",
+     "outcome": "notice-state reads Dismissed.",
+     "opposite": "Before Close is clicked, notice-state reads Showing.",
+     "defect": "The helper drops the view's options, so the notice shows no Close button to click; or it renders the Message at an id the plan does not name, so the handler never runs and notice-state keeps Showing."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F59",
+   "summary": "FusionToast: one declaration of the Syncfusion Toast by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionToast(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a Toast slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionToast declares the EJ2 Toast by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-notifications/src/toast/toast.d.ts:250), and Html.FusionToast(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionToast>(id) reaches it from any block.",
+     "doors": [
+      "M21.N59",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Toast as its TypeScript declares it (@syncfusion/ej2-notifications/src/toast/toast.d.ts, class Toast at :250), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70007",
+     "rung": "behavior",
+     "defect": "The render helper renders the Toast by EJ2's builder under the view's id with the view's options, EJS().Toast(elementId) (@syncfusion/ej2-notifications/src/toast/toast.d.ts:250): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Click handler nothing to reach, against D17.13. The rewrite's render helper renders the Toast under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70007",
+     "page": "A shift handover page whose FusionToast is rendered by Html.FusionToast(plan, \"medication-due\", b => ..), shown by a Remind me button whose custom event calls its Show, with a Click handler that sets the element reminder-state's text to Reminder opened; reminder-state starts as Not opened.",
+     "gesture": "Click Remind me, then click the reminder Room 12 at 14:00.",
+     "outcome": "reminder-state reads Reminder opened.",
+     "opposite": "Before the reminder is clicked, reminder-state reads Not opened.",
+     "defect": "The helper drops the view's options, so the reminder shows no Room 12 at 14:00 to click; or it renders the Toast at an id the plan does not name, so the handler never runs and reminder-state keeps Not opened."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F60",
+   "summary": "FusionSplitter: one declaration of the Syncfusion Splitter by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionSplitter(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a Splitter slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionSplitter declares the EJ2 Splitter by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-layouts/src/splitter/splitter.d.ts:126), and Html.FusionSplitter(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionSplitter>(id) reaches it from any block.",
+     "doors": [
+      "M21.N60",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Splitter as its TypeScript declares it (@syncfusion/ej2-layouts/src/splitter/splitter.d.ts, class Splitter at :126), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70008",
+     "rung": "behavior",
+     "defect": "The render helper renders the Splitter by EJ2's builder under the view's id with the view's options, EJS().Splitter(elementId) (@syncfusion/ej2-layouts/src/splitter/splitter.d.ts:126): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's ResizeStop handler nothing to reach, against D17.13. The rewrite's render helper renders the Splitter under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70008",
+     "page": "A bed board page whose FusionSplitter is rendered by Html.FusionSplitter(plan, \"ward-split\", b => ..) with a ResizeStop handler that sets the element pane-state's text to Panes resized; pane-state starts as Not resized.",
+     "gesture": "Drag the bar between Residents and Notes onto Residents.",
+     "outcome": "pane-state reads Panes resized.",
+     "opposite": "Before the bar is dragged, pane-state reads Not resized.",
+     "defect": "The helper drops the view's options, so the splitter holds no panes and no bar to drag; or it renders the Splitter at an id the plan does not name, so the handler never runs and pane-state keeps Not resized."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F61",
+   "summary": "FusionTimeline: one declaration of the Syncfusion Timeline by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionTimeline(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a Timeline slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionTimeline declares the EJ2 Timeline by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-layouts/src/timeline/timeline.d.ts:106), and Html.FusionTimeline(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionTimeline>(id) reaches it from any block.",
+     "doors": [
+      "M21.N61",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Timeline as its TypeScript declares it (@syncfusion/ej2-layouts/src/timeline/timeline.d.ts, class Timeline at :106), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70009",
+     "rung": "behavior",
+     "defect": "The render helper renders the Timeline by EJ2's builder under the view's id with the view's options, EJS().Timeline(elementId) (@syncfusion/ej2-layouts/src/timeline/timeline.d.ts:106): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Orientation read nothing to reach, against D17.13. The rewrite's render helper renders the Timeline under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70009",
+     "page": "A resident's record page whose FusionTimeline is rendered by Html.FusionTimeline(plan, \"care-timeline\", b => ..) with the view's Orientation, Horizontal, beside a Read layout button whose custom event sets the element timeline-layout's text to the timeline's Orientation read at its id; timeline-layout starts as -.",
+     "gesture": "Click Read layout.",
+     "outcome": "timeline-layout reads Horizontal.",
+     "opposite": "Before Read layout is clicked, timeline-layout reads -.",
+     "defect": "The helper drops the view's options, so the timeline's Orientation is EJ2's default; or it renders the timeline at an id the plan does not name, so the read reaches no component and timeline-layout keeps -."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F62",
+   "summary": "FusionBarcodeGenerator: one declaration of the Syncfusion BarcodeGenerator by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionBarcodeGenerator(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a BarcodeGenerator slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionBarcodeGenerator declares the EJ2 BarcodeGenerator by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-barcode-generator/src/barcode/barcode.d.ts:18), and Html.FusionBarcodeGenerator(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionBarcodeGenerator>(id) reaches it from any block.",
+     "doors": [
+      "M21.N62",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's BarcodeGenerator as its TypeScript declares it (@syncfusion/ej2-barcode-generator/src/barcode/barcode.d.ts, class BarcodeGenerator at :18), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70010",
+     "rung": "behavior",
+     "defect": "The render helper renders the BarcodeGenerator by EJ2's builder under the view's id with the view's options, EJS().BarcodeGenerator(elementId) (@syncfusion/ej2-barcode-generator/src/barcode/barcode.d.ts:18): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Value read nothing to reach, against D17.13. The rewrite's render helper renders the BarcodeGenerator under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70010",
+     "page": "A bed board page whose FusionBarcodeGenerator is rendered by Html.FusionBarcodeGenerator(plan, \"room-barcode\", b => ..) with the view's Value, ROOM12, beside a Read code button whose custom event sets the element room-code's text to the barcode's Value read at its id; room-code starts as -.",
+     "gesture": "Click Read code.",
+     "outcome": "room-code reads ROOM12.",
+     "opposite": "Before Read code is clicked, room-code reads -.",
+     "defect": "The helper drops the view's options, so the barcode's Value is EJ2's default; or it renders the barcode at an id the plan does not name, so the read reaches no component and room-code keeps -."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F63",
+   "summary": "FusionQRCodeGenerator: one declaration of the Syncfusion QRCodeGenerator by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionQRCodeGenerator(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a QRCodeGenerator slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionQRCodeGenerator declares the EJ2 QRCodeGenerator by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-barcode-generator/src/qrcode/qrcode.d.ts:11), and Html.FusionQRCodeGenerator(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionQRCodeGenerator>(id) reaches it from any block.",
+     "doors": [
+      "M21.N63",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's QRCodeGenerator as its TypeScript declares it (@syncfusion/ej2-barcode-generator/src/qrcode/qrcode.d.ts, class QRCodeGenerator at :11), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70011",
+     "rung": "behavior",
+     "defect": "The render helper renders the QRCodeGenerator by EJ2's builder under the view's id with the view's options, EJS().QRCodeGenerator(elementId) (@syncfusion/ej2-barcode-generator/src/qrcode/qrcode.d.ts:11): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Value read nothing to reach, against D17.13. The rewrite's render helper renders the QRCodeGenerator under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70011",
+     "page": "A bed board page whose FusionQRCodeGenerator is rendered by Html.FusionQRCodeGenerator(plan, \"room-qr-code\", b => ..) with the view's Value, Room 12, Rose wing, beside a Read code button whose custom event sets the element room-qr's text to the QR code's Value read at its id; room-qr starts as -.",
+     "gesture": "Click Read code.",
+     "outcome": "room-qr reads Room 12, Rose wing.",
+     "opposite": "Before Read code is clicked, room-qr reads -.",
+     "defect": "The helper drops the view's options, so the QR code's Value is EJ2's default; or it renders the QR code at an id the plan does not name, so the read reaches no component and room-qr keeps -."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F64",
+   "summary": "FusionDataMatrixGenerator: one declaration of the Syncfusion DataMatrixGenerator by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionDataMatrixGenerator(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a DataMatrixGenerator slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionDataMatrixGenerator declares the EJ2 DataMatrixGenerator by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-barcode-generator/src/datamatrix/datamatrix.d.ts:11), and Html.FusionDataMatrixGenerator(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionDataMatrixGenerator>(id) reaches it from any block.",
+     "doors": [
+      "M21.N64",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's DataMatrixGenerator as its TypeScript declares it (@syncfusion/ej2-barcode-generator/src/datamatrix/datamatrix.d.ts, class DataMatrixGenerator at :11), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70012",
+     "rung": "behavior",
+     "defect": "The render helper renders the DataMatrixGenerator by EJ2's builder under the view's id with the view's options, EJS().DataMatrixGenerator(elementId) (@syncfusion/ej2-barcode-generator/src/datamatrix/datamatrix.d.ts:11): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Value read nothing to reach, against D17.13. The rewrite's render helper renders the DataMatrixGenerator under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70012",
+     "page": "A bed board page whose FusionDataMatrixGenerator is rendered by Html.FusionDataMatrixGenerator(plan, \"wristband-code\", b => ..) with the view's Value, R12-0042, beside a Read code button whose custom event sets the element wristband-read's text to the Data Matrix code's Value read at its id; wristband-read starts as -.",
+     "gesture": "Click Read code.",
+     "outcome": "wristband-read reads R12-0042.",
+     "opposite": "Before Read code is clicked, wristband-read reads -.",
+     "defect": "The helper drops the view's options, so the Data Matrix code's Value is EJ2's default; or it renders the Data Matrix code at an id the plan does not name, so the read reaches no component and wristband-read keeps -."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F65",
+   "summary": "FusionRecurrenceEditor: one declaration of the Syncfusion RecurrenceEditor by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper field.FusionRecurrenceEditor() and field.FusionRecurrenceEditor(build => ..), which renders it on EJ2's builder for the field's member. Neither main nor the redesign holds a RecurrenceEditor slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionRecurrenceEditor declares the EJ2 RecurrenceEditor by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-schedule/src/recurrence-editor/recurrence-editor.d.ts:17), and field.FusionRecurrenceEditor() and field.FusionRecurrenceEditor(build => ..) renders it on EJ2's builder under the field's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Input(m => m.Member).Component<FusionRecurrenceEditor>() reaches it from any block.",
+     "doors": [
+      "M21.N65",
+      "M12.N3",
+      "M12.N2",
+      "M7.N3"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's RecurrenceEditor as its TypeScript declares it (@syncfusion/ej2-schedule/src/recurrence-editor/recurrence-editor.d.ts, class RecurrenceEditor at :17), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70013",
+     "rung": "behavior",
+     "defect": "The render helper renders the RecurrenceEditor by EJ2's builder under the field's id with the view's options, EJS().RecurrenceEditor(field.Id) (@syncfusion/ej2-schedule/src/recurrence-editor/recurrence-editor.d.ts:17): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Change handler nothing to reach, against D17.13. The rewrite's render helper renders the RecurrenceEditor under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70013",
+     "page": "A resident's record page whose FusionRecurrenceEditor is rendered by Html.InputField(plan, m => m.Rule, ..).FusionRecurrenceEditor() with a Change handler that sets the element visit-rule's text to the payload's Value; visit-rule starts as FREQ=DAILY;INTERVAL=1.",
+     "gesture": "Fill Repeat every with 2 and press Enter.",
+     "outcome": "visit-rule reads FREQ=DAILY;INTERVAL=2;, the rule EJ2 writes with its closing semicolon.",
+     "opposite": "Before Repeat every is changed, visit-rule reads FREQ=DAILY;INTERVAL=1.",
+     "defect": "The helper renders the RecurrenceEditor at an id the plan does not name, so the handler never runs and visit-rule keeps FREQ=DAILY;INTERVAL=1."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F66",
+   "summary": "FusionSkeleton: one declaration of the Syncfusion Skeleton by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionSkeleton(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a Skeleton slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionSkeleton declares the EJ2 Skeleton by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-notifications/src/skeleton/skeleton.d.ts:58), and Html.FusionSkeleton(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionSkeleton>(id) reaches it from any block.",
+     "doors": [
+      "M21.N66",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Skeleton as its TypeScript declares it (@syncfusion/ej2-notifications/src/skeleton/skeleton.d.ts, class Skeleton at :58), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70014",
+     "rung": "behavior",
+     "defect": "The render helper renders the Skeleton by EJ2's builder under the view's id with the view's options, EJS().Skeleton(elementId) (@syncfusion/ej2-notifications/src/skeleton/skeleton.d.ts:58): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Label read nothing to reach, against D17.13. The rewrite's render helper renders the Skeleton under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70014",
+     "page": "A shift handover page whose FusionSkeleton is rendered by Html.FusionSkeleton(plan, \"census-loading\", b => ..) with the view's Label, Loading the census, beside a Read status button whose custom event sets the element census-status's text to the skeleton's Label read at its id; census-status starts as -.",
+     "gesture": "Click Read status.",
+     "outcome": "census-status reads Loading the census.",
+     "opposite": "Before Read status is clicked, census-status reads -.",
+     "defect": "The helper drops the view's options, so the skeleton's Label is EJ2's default; or it renders the skeleton at an id the plan does not name, so the read reaches no component and census-status keeps -."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F67",
+   "summary": "FusionAppBar: one declaration of the Syncfusion AppBar by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionAppBar(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a AppBar slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionAppBar declares the EJ2 AppBar by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-navigations/src/appbar/appbar.d.ts:35), and Html.FusionAppBar(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionAppBar>(id) reaches it from any block.",
+     "doors": [
+      "M21.N67",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's AppBar as its TypeScript declares it (@syncfusion/ej2-navigations/src/appbar/appbar.d.ts, class AppBar at :35), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70015",
+     "rung": "behavior",
+     "defect": "The render helper renders the AppBar by EJ2's builder under the view's id with the view's options, EJS().AppBar(elementId) (@syncfusion/ej2-navigations/src/appbar/appbar.d.ts:35): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's ColorMode read nothing to reach, against D17.13. The rewrite's render helper renders the AppBar under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70015",
+     "page": "A resident's record page whose FusionAppBar is rendered by Html.FusionAppBar(plan, \"record-bar\", b => ..) with the view's ColorMode, Primary, beside a Read bar colour button whose custom event sets the element bar-colour's text to the app bar's ColorMode read at its id; bar-colour starts as -.",
+     "gesture": "Click Read bar colour.",
+     "outcome": "bar-colour reads Primary.",
+     "opposite": "Before Read bar colour is clicked, bar-colour reads -.",
+     "defect": "The helper drops the view's options, so the app bar's ColorMode is EJ2's default; or it renders the app bar at an id the plan does not name, so the read reaches no component and bar-colour keeps -."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F68",
+   "summary": "FusionTreeView: one declaration of the Syncfusion TreeView by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionTreeView(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a TreeView slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionTreeView declares the EJ2 TreeView by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-navigations/src/treeview/treeview.d.ts:484), and Html.FusionTreeView(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionTreeView>(id) reaches it from any block.",
+     "doors": [
+      "M21.N68",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's TreeView as its TypeScript declares it (@syncfusion/ej2-navigations/src/treeview/treeview.d.ts, class TreeView at :484), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70016",
+     "rung": "behavior",
+     "defect": "The render helper renders the TreeView by EJ2's builder under the view's id with the view's options, EJS().TreeView(elementId) (@syncfusion/ej2-navigations/src/treeview/treeview.d.ts:484): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's NodeSelected handler nothing to reach, against D17.13. The rewrite's render helper renders the TreeView under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70016",
+     "page": "A bed board page whose FusionTreeView is rendered by Html.FusionTreeView(plan, \"wing-tree\", b => ..) with a NodeSelected handler that sets the element wing-chosen's text to the payload's NodeData.Text; wing-chosen starts as No wing chosen.",
+     "gesture": "Click Lily wing in the tree.",
+     "outcome": "wing-chosen reads Lily wing.",
+     "opposite": "Before a node is clicked, wing-chosen reads No wing chosen.",
+     "defect": "The helper drops the view's options, so the tree shows no Lily wing to click; or it renders the TreeView at an id the plan does not name, so the handler never runs and wing-chosen keeps No wing chosen."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F69",
+   "summary": "FusionDashboardLayout: one declaration of the Syncfusion DashboardLayout by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionDashboardLayout(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a DashboardLayout slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionDashboardLayout declares the EJ2 DashboardLayout by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-layouts/src/dashboard-layout/dashboard-layout.d.ts:114), and Html.FusionDashboardLayout(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionDashboardLayout>(id) reaches it from any block.",
+     "doors": [
+      "M21.N69",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's DashboardLayout as its TypeScript declares it (@syncfusion/ej2-layouts/src/dashboard-layout/dashboard-layout.d.ts, class DashboardLayout at :114), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X70017",
+     "rung": "behavior",
+     "defect": "The render helper renders the DashboardLayout by EJ2's builder under the view's id with the view's options, EJS().DashboardLayout(elementId) (@syncfusion/ej2-layouts/src/dashboard-layout/dashboard-layout.d.ts:114): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's DragStop handler nothing to reach, against D17.13. The rewrite's render helper renders the DashboardLayout under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X70017",
+     "page": "A bed board page whose FusionDashboardLayout is rendered by Html.FusionDashboardLayout(plan, \"ward-dashboard\", b => ..) with a DragStop handler that sets the element dashboard-state's text to Panel moved; dashboard-state starts as Not moved.",
+     "gesture": "Drag the Census panel by its header onto the Falls header.",
+     "outcome": "dashboard-state reads Panel moved.",
+     "opposite": "Before a panel is dragged, dashboard-state reads Not moved.",
+     "defect": "The helper drops the view's options, so the dashboard holds no Census panel to drag; or it renders the DashboardLayout at an id the plan does not name, so the handler never runs and dashboard-state keeps Not moved."
+    }
+   ],
+   "verdicts": []
   }
  ]
 }

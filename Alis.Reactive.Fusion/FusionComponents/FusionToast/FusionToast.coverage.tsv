@@ -1,0 +1,242 @@
+coverage	1
+FusionToast	addEventListener	skip	EJ2 base plumbing
+FusionToast	allowServerDataBinding	skip	EJ2 base plumbing
+FusionToast	animation	door	LiveObject<ToastAnimationSettingsModel>
+FusionToast	appendTo	skip	EJ2 base plumbing
+FusionToast	beforeClose	door	Event<ToastBeforeCloseArgs>
+FusionToast	beforeOpen	door	Event<ToastBeforeOpenArgs>
+FusionToast	beforeSanitizeHtml	door	Event<BeforeSanitizeHtmlArgs>
+FusionToast	buttons	door	LiveObjects<ButtonModelPropsModel>
+FusionToast	click	door	Event<ToastClickEventArgs>
+FusionToast	close	door	Event<ToastCloseArgs>
+FusionToast	content	door	WriteOnly<string>
+ContentArgs	propName	door	Argument
+ContentArgs	data	door	Argument
+FusionToast	content	door	Callback<ContentArgs, string>
+FusionToast	created	skip	EJ2 base plumbing
+FusionToast	cssClass	door	Property<string?>
+FusionToast	currentContext	skip	EJ2 base plumbing
+FusionToast	dataBind	door	1 overload
+FusionToast	destroy	door	1 overload
+FusionToast	destroyed	door	Event<EventObject>
+FusionToast	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionToast	element	door	LiveObject<HTMLElement>
+FusionToast	enableHtmlSanitizer	door	Property<bool>
+FusionToast	enablePersistence	door	Property<bool>
+FusionToast	enableRtl	door	Property<bool>
+FusionToast	extendedTimeout	door	Property<double>
+FusionToast	getRootElement	door	1 overload
+FusionToast	height	door	WriteOnly<double>
+FusionToast	height	door	WriteOnly<string>
+FusionToast	hide	door	4 overloads
+FusionToast	icon	door	Property<string?>
+FusionToast	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionToast	isAngular	skip	EJ2 base plumbing
+FusionToast	isDestroyed	door	Property<bool>
+FusionToast	isReact	skip	EJ2 base plumbing
+FusionToast	isServerRendered	skip	EJ2 base plumbing
+FusionToast	isVue	skip	EJ2 base plumbing
+FusionToast	locale	door	Property<string>
+FusionToast	needsID	door	Property<bool>
+FusionToast	newestOnTop	door	Property<bool>
+FusionToast	open	door	Event<ToastOpenArgs>
+FusionToast	portals	skip	EJ2 base plumbing
+FusionToast	position	door	LiveObject<ToastPositionModel>
+FusionToast	progressDirection	door	Property<FusionToastProgressDirectionType>
+FusionToast	refresh	door	1 overload
+FusionToast	removeEventListener	skip	EJ2 base plumbing
+FusionToast	root	skip	EJ2 base plumbing
+FusionToast	sanitizeHelper	skip	@hidden
+FusionToast	serverDataBind	skip	EJ2 base plumbing
+FusionToast	show	door	2 overloads
+FusionToast	showCloseButton	door	Property<bool>
+FusionToast	showProgressBar	door	Property<bool>
+FusionToast	showToast	skip	@hidden
+FusionToast	target	skip	a union of element lib.dom:Element@1, element lib.dom:HTMLElement@1, value string
+FusionToast	template	door	WriteOnly<string>
+TemplateArgs	propName	door	Argument
+TemplateArgs	data	door	Argument
+FusionToast	template	door	Callback<TemplateArgs, string>
+FusionToast	timeOut	door	Property<double>
+FusionToast	title	door	WriteOnly<string>
+TitleArgs	propName	door	Argument
+TitleArgs	data	door	Argument
+FusionToast	title	door	Callback<TitleArgs, string>
+FusionToast	width	door	WriteOnly<double>
+FusionToast	width	door	WriteOnly<string>
+FusionToast	attachUnloadEvent	skip	@private
+FusionToast	createElement	skip	@private
+FusionToast	detachUnloadEvent	skip	@private
+FusionToast	getInjectedModules	skip	@private
+FusionToast	getLocalData	skip	@private
+FusionToast	getModuleName	skip	@private
+FusionToast	handleUnload	skip	@private
+FusionToast	isStringTemplate	skip	@private
+FusionToast	notify	skip	@private
+FusionToast	off	skip	@private
+FusionToast	on	skip	@private
+FusionToast	onPropertyChanged	skip	@private
+FusionToast	render	skip	@private
+FusionToast	setProperties	skip	@private
+FusionToast	trigger	skip	@private
+FusionToast	triggerStateChange	skip	@private
+ToastAnimationSettingsModel	hide	door	LiveObject<ToastAnimationsModel>
+ToastAnimationSettingsModel	show	door	LiveObject<ToastAnimationsModel>
+ToastBeforeCloseArgs	cancel	door	Property<bool>
+ToastBeforeCloseArgs	element	door	LiveObject<HTMLElement>
+ToastBeforeCloseArgs	name	door	Property<string>
+ToastBeforeCloseArgs	options	door	LiveObject<ToastModel>
+ToastBeforeCloseArgs	toastContainer	door	LiveObject<HTMLElement>
+ToastBeforeCloseArgs	type	door	Property<string>
+ToastBeforeOpenArgs	cancel	door	Property<bool>
+ToastBeforeOpenArgs	element	door	LiveObject<HTMLElement>
+ToastBeforeOpenArgs	name	door	Property<string>
+ToastBeforeOpenArgs	options	door	LiveObject<ToastModel>
+ToastBeforeOpenArgs	toastObj	skip	the component itself
+BeforeSanitizeHtmlArgs	cancel	door	Property<bool>
+BeforeSanitizeHtmlArgs	helper	skip	a Function EJ2 gives no signature
+BeforeSanitizeHtmlArgs	selectors	door	LiveObject<SanitizeSelectors>
+BeforeSanitizeHtmlArgs	name	door	Property<string>
+ButtonModelPropsModel	click	skip	an event of a nested object: only the component's own events are listened to
+ButtonModelPropsModel	model	door	LiveObject<ButtonModel>
+ToastClickEventArgs	cancel	door	Property<bool>
+ToastClickEventArgs	clickToClose	door	Property<bool>
+ToastClickEventArgs	element	door	LiveObject<HTMLElement>
+ToastClickEventArgs	name	door	Property<string>
+ToastClickEventArgs	originalEvent	door	LiveObject<EventObject>
+ToastClickEventArgs	toastObj	skip	the component itself
+ToastCloseArgs	name	door	Property<string>
+ToastCloseArgs	options	door	LiveObject<ToastModel>
+ToastCloseArgs	toastContainer	door	LiveObject<HTMLElement>
+ToastCloseArgs	toastObj	skip	the component itself
+EventObject	AT_TARGET	skip	not a C# identifier
+EventObject	BUBBLING_PHASE	skip	not a C# identifier
+EventObject	CAPTURING_PHASE	skip	not a C# identifier
+EventObject	NONE	door	ReadOnly<double>
+EventObject	bubbles	door	ReadOnly<bool>
+EventObject	cancelBubble	skip	@deprecated
+EventObject	cancelable	door	ReadOnly<bool>
+EventObject	composed	door	ReadOnly<bool>
+EventObject	composedPath	door	1 overload
+EventObject	currentTarget	door	LiveObject<EventTarget>
+EventObject	defaultPrevented	door	ReadOnly<bool>
+EventObject	eventPhase	door	ReadOnly<double>
+EventObject	initEvent	skip	@deprecated
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	returnValue	skip	@deprecated
+EventObject	srcElement	skip	@deprecated
+EventObject	stopImmediatePropagation	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	target	door	LiveObject<EventTarget>
+EventObject	timeStamp	door	ReadOnly<double>
+EventObject	type	door	ReadOnly<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+ToastOpenArgs	element	door	LiveObject<HTMLElement>
+ToastOpenArgs	name	door	Property<string>
+ToastOpenArgs	options	door	LiveObject<ToastModel>
+ToastOpenArgs	toastObj	skip	the component itself
+ToastPositionModel	X	door	WriteOnly<double>
+ToastPositionModel	X	door	WriteOnly<string>
+ToastPositionModel	Y	door	WriteOnly<double>
+ToastPositionModel	Y	door	WriteOnly<string>
+ToastModel	animation	door	LiveObject<ToastAnimationSettingsModel>
+ToastModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
+ToastModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+ToastModel	beforeSanitizeHtml	skip	an event of a nested object: only the component's own events are listened to
+ToastModel	buttons	door	LiveObjects<ButtonModelPropsModel>
+ToastModel	click	skip	an event of a nested object: only the component's own events are listened to
+ToastModel	close	skip	an event of a nested object: only the component's own events are listened to
+ToastModel	content	door	WriteOnly<string>
+ToastModel	content	door	Callback<ContentArgs, string>
+ToastModel	created	skip	an event of a nested object: only the component's own events are listened to
+ToastModel	cssClass	door	Property<string?>
+ToastModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+ToastModel	enableHtmlSanitizer	door	Property<bool>
+ToastModel	enablePersistence	door	Property<bool>
+ToastModel	enableRtl	door	Property<bool>
+ToastModel	extendedTimeout	door	Property<double>
+ToastModel	height	door	WriteOnly<double>
+ToastModel	height	door	WriteOnly<string>
+ToastModel	icon	door	Property<string?>
+ToastModel	locale	door	Property<string>
+ToastModel	newestOnTop	door	Property<bool>
+ToastModel	open	skip	an event of a nested object: only the component's own events are listened to
+ToastModel	position	door	LiveObject<ToastPositionModel>
+ToastModel	progressDirection	door	Property<FusionToastProgressDirectionType>
+ToastModel	showCloseButton	door	Property<bool>
+ToastModel	showProgressBar	door	Property<bool>
+ToastModel	target	skip	a union of element lib.dom:Element@1, element lib.dom:HTMLElement@1, value string
+ToastModel	template	door	WriteOnly<string>
+ToastModel	template	door	Callback<TemplateArgs, string>
+ToastModel	timeOut	door	Property<double>
+ToastModel	title	door	WriteOnly<string>
+ToastModel	title	door	Callback<TitleArgs, string>
+ToastModel	width	door	WriteOnly<double>
+ToastModel	width	door	WriteOnly<string>
+ToastAnimationsModel	duration	door	Property<double>
+ToastAnimationsModel	easing	door	Property<string>
+ToastAnimationsModel	effect	door	Property<FusionToastEffect>
+SanitizeSelectors	attributes	door	LiveObjects<SanitizeRemoveAttrs>
+SanitizeSelectors	tags	door	Property<IReadOnlyList<string>>
+ButtonModel	content	door	Property<string>
+ButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
+ButtonModel	cssClass	door	Property<string>
+ButtonModel	disabled	door	Property<bool>
+ButtonModel	enableHtmlSanitizer	door	Property<bool>
+ButtonModel	enablePersistence	door	Property<bool>
+ButtonModel	enableRtl	door	Property<bool>
+ButtonModel	iconCss	door	Property<string>
+ButtonModel	iconPosition	door	Property<FusionToastIconPosition>
+ButtonModel	isPrimary	door	Property<bool>
+ButtonModel	isToggle	door	Property<bool>
+ButtonModel	locale	skip	@private
+SanitizeRemoveAttrs	attribute	door	Property<string>
+SanitizeRemoveAttrs	selector	door	Property<string>
+FusionToast	element	door	ReadOnly<HTMLElement>
+ToastBeforeCloseArgs	element	door	ReadOnly<HTMLElement>
+ToastBeforeCloseArgs	options	door	ReadOnly<ToastModel?>
+ToastBeforeCloseArgs	toastContainer	door	ReadOnly<HTMLElement>
+ToastBeforeOpenArgs	element	door	ReadOnly<HTMLElement>
+ToastBeforeOpenArgs	options	door	ReadOnly<ToastModel?>
+ToastClickEventArgs	element	door	ReadOnly<HTMLElement>
+ToastCloseArgs	options	door	ReadOnly<ToastModel?>
+ToastCloseArgs	toastContainer	door	ReadOnly<HTMLElement>
+ToastOpenArgs	element	door	ReadOnly<HTMLElement>
+ToastOpenArgs	options	door	ReadOnly<ToastModel?>

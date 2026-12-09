@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Notifications
+@model MedicationReminder
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Medication reminder";
+    var plan = Html.ReactivePlan<MedicationReminder>();
+}
+<h1>Medication reminder</h1>
+@(Html.FusionToast(plan, "medication-due", build => build.Title(Model.Title).Content(Model.Detail).TimeOut(0))
+    .Reactive(toast => toast.Click, (_, pipeline) => pipeline.Element("reminder-state").Text.Set("Reminder opened")))
+<button type="button" @Html.Raises(plan, MedicationReminderReads.Remind)>Remind me</button>
+<p>Reminder: <output id="reminder-state">Not opened</output></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(MedicationReminderReads.Remind, pipeline => pipeline.Component<FusionToast>("medication-due").Show()));
+}
+@Html.RenderPlan(plan)

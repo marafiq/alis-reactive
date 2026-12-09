@@ -1,0 +1,19 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model HandoverNoteButton
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Handover notes";
+    var plan = Html.ReactivePlan<HandoverNoteButton>();
+}
+<h1>Handover notes</h1>
+@(Html.FusionFab(plan, "add-note", build => build.Content(Model.Caption).IconCss("e-icons e-edit")))
+<button type="button" @Html.Raises(plan, HandoverNoteButtonReads.Read)>Read action</button>
+<p>Action: <output id="note-action">-</output></p>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(HandoverNoteButtonReads.Read, pipeline => pipeline
+        .Element("note-action").Text.Set(pipeline.Component<FusionFab>("add-note").Content)));
+}
+@Html.RenderPlan(plan)

@@ -1608,6 +1608,91 @@ public static class Promises
         public const string M21_X1033_0 = "M21.F52 M21.X1033 0";
     }
 
+    public static class M21_F53
+    {
+        public const string M21_X70001_0 = "M21.F53 M21.X70001 0";
+    }
+
+    public static class M21_F54
+    {
+        public const string M21_X70002_0 = "M21.F54 M21.X70002 0";
+    }
+
+    public static class M21_F55
+    {
+        public const string M21_X70003_0 = "M21.F55 M21.X70003 0";
+    }
+
+    public static class M21_F56
+    {
+        public const string M21_X70004_0 = "M21.F56 M21.X70004 0";
+    }
+
+    public static class M21_F57
+    {
+        public const string M21_X70005_0 = "M21.F57 M21.X70005 0";
+    }
+
+    public static class M21_F58
+    {
+        public const string M21_X70006_0 = "M21.F58 M21.X70006 0";
+    }
+
+    public static class M21_F59
+    {
+        public const string M21_X70007_0 = "M21.F59 M21.X70007 0";
+    }
+
+    public static class M21_F60
+    {
+        public const string M21_X70008_0 = "M21.F60 M21.X70008 0";
+    }
+
+    public static class M21_F61
+    {
+        public const string M21_X70009_0 = "M21.F61 M21.X70009 0";
+    }
+
+    public static class M21_F62
+    {
+        public const string M21_X70010_0 = "M21.F62 M21.X70010 0";
+    }
+
+    public static class M21_F63
+    {
+        public const string M21_X70011_0 = "M21.F63 M21.X70011 0";
+    }
+
+    public static class M21_F64
+    {
+        public const string M21_X70012_0 = "M21.F64 M21.X70012 0";
+    }
+
+    public static class M21_F65
+    {
+        public const string M21_X70013_0 = "M21.F65 M21.X70013 0";
+    }
+
+    public static class M21_F66
+    {
+        public const string M21_X70014_0 = "M21.F66 M21.X70014 0";
+    }
+
+    public static class M21_F67
+    {
+        public const string M21_X70015_0 = "M21.F67 M21.X70015 0";
+    }
+
+    public static class M21_F68
+    {
+        public const string M21_X70016_0 = "M21.F68 M21.X70016 0";
+    }
+
+    public static class M21_F69
+    {
+        public const string M21_X70017_0 = "M21.F69 M21.X70017 0";
+    }
+
     public static class M22_F1
     {
         public const string X15_1_0 = "M22.F1 X15.1 0";

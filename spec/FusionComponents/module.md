@@ -720,6 +720,69 @@ Each name is gate 2's; each door is the capability it carries.
   623dd4a27), whose doors carry their verdicts in `spec/FusionComponents/features.json`. Each JavaScript name is EJ2
   33.1.47's public member (`@syncfusion/ej2-popups/src/tooltip/tooltip.d.ts:541`, `:548`, `:555`, `:350`, `:361`,
   `:369`, `:377`, `:385`, `:76`, `:96`).
+- `M21.N53` new: `FusionFab`, the Fab of `@syncfusion/ej2-buttons`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member
+  (`@syncfusion/ej2-buttons/src/floating-action-button/floating-action-button.d.ts:49`); and the render helper
+  `Html.FusionFab(plan, elementId, build => ..)`.
+- `M21.N54` new: `FusionSpeedDial`, the SpeedDial of `@syncfusion/ej2-buttons`, declared by the onboarding tool by its
+  JavaScript names, each EJ2 33.1.47's public member (`@syncfusion/ej2-buttons/src/speed-dial/speed-dial.d.ts:283`);
+  and the render helper `Html.FusionSpeedDial(plan, elementId, build => ..)`.
+- `M21.N55` new: `FusionCalendar<TValue>`, the Calendar of `@syncfusion/ej2-calendars`, declared by the onboarding
+  tool by its JavaScript names, each EJ2 33.1.47's public member
+  (`@syncfusion/ej2-calendars/src/calendar/calendar.d.ts:522`); and the render helpers `field.FusionCalendar()` and
+  `field.FusionCalendar(build => ..)`, which render it for the field's member, a `DateTime`, a `DateTimeOffset` or the
+  nullable form of either, which the render helper holds where the view renders.
+- `M21.N56` new: `FusionPager`, the Pager of `@syncfusion/ej2-grids`, declared by the onboarding tool by its
+  JavaScript names, each EJ2 33.1.47's public member (`@syncfusion/ej2-grids/src/pager/pager.d.ts:31`); and the render
+  helper `Html.FusionPager(plan, elementId, build => ..)`.
+- `M21.N57` new: `FusionSignature`, the Signature of `@syncfusion/ej2-inputs`, declared by the onboarding tool by its
+  JavaScript names, each EJ2 33.1.47's public member (`@syncfusion/ej2-inputs/src/signature/signature.d.ts:19`); and
+  the render helper `Html.FusionSignature(plan, elementId, build => ..)`.
+- `M21.N58` new: `FusionMessage`, the Message of `@syncfusion/ej2-notifications`, declared by the onboarding tool by
+  its JavaScript names, each EJ2 33.1.47's public member
+  (`@syncfusion/ej2-notifications/src/message/message.d.ts:77`); and the render helper `Html.FusionMessage(plan,
+  elementId, build => ..)`.
+- `M21.N59` new: `FusionToast`, the Toast of `@syncfusion/ej2-notifications`, declared by the onboarding tool by its
+  JavaScript names, each EJ2 33.1.47's public member (`@syncfusion/ej2-notifications/src/toast/toast.d.ts:250`); and
+  the render helper `Html.FusionToast(plan, elementId, build => ..)`.
+- `M21.N60` new: `FusionSplitter`, the Splitter of `@syncfusion/ej2-layouts`, declared by the onboarding tool by its
+  JavaScript names, each EJ2 33.1.47's public member (`@syncfusion/ej2-layouts/src/splitter/splitter.d.ts:126`); and
+  the render helper `Html.FusionSplitter(plan, elementId, build => ..)`.
+- `M21.N61` new: `FusionTimeline`, the Timeline of `@syncfusion/ej2-layouts`, declared by the onboarding tool by its
+  JavaScript names, each EJ2 33.1.47's public member (`@syncfusion/ej2-layouts/src/timeline/timeline.d.ts:106`); and
+  the render helper `Html.FusionTimeline(plan, elementId, build => ..)`.
+- `M21.N62` new: `FusionBarcodeGenerator`, the BarcodeGenerator of `@syncfusion/ej2-barcode-generator`, declared by
+  the onboarding tool by its JavaScript names, each EJ2 33.1.47's public member
+  (`@syncfusion/ej2-barcode-generator/src/barcode/barcode.d.ts:18`); and the render helper
+  `Html.FusionBarcodeGenerator(plan, elementId, build => ..)`.
+- `M21.N63` new: `FusionQRCodeGenerator`, the QRCodeGenerator of `@syncfusion/ej2-barcode-generator`, declared by the
+  onboarding tool by its JavaScript names, each EJ2 33.1.47's public member
+  (`@syncfusion/ej2-barcode-generator/src/qrcode/qrcode.d.ts:11`); and the render helper
+  `Html.FusionQRCodeGenerator(plan, elementId, build => ..)`.
+- `M21.N64` new: `FusionDataMatrixGenerator`, the DataMatrixGenerator of `@syncfusion/ej2-barcode-generator`, declared
+  by the onboarding tool by its JavaScript names, each EJ2 33.1.47's public member
+  (`@syncfusion/ej2-barcode-generator/src/datamatrix/datamatrix.d.ts:11`); and the render helper
+  `Html.FusionDataMatrixGenerator(plan, elementId, build => ..)`.
+- `M21.N65` new: `FusionRecurrenceEditor`, the RecurrenceEditor of `@syncfusion/ej2-schedule`, declared by the
+  onboarding tool by its JavaScript names, each EJ2 33.1.47's public member
+  (`@syncfusion/ej2-schedule/src/recurrence-editor/recurrence-editor.d.ts:17`); and the render helpers
+  `field.FusionRecurrenceEditor()` and `field.FusionRecurrenceEditor(build => ..)`, which render it for the field's
+  member, a `string` holding the recurrence rule.
+- `M21.N66` new: `FusionSkeleton`, the Skeleton of `@syncfusion/ej2-notifications`, declared by the onboarding tool by
+  its JavaScript names, each EJ2 33.1.47's public member
+  (`@syncfusion/ej2-notifications/src/skeleton/skeleton.d.ts:58`); and the render helper `Html.FusionSkeleton(plan,
+  elementId, build => ..)`.
+- `M21.N67` new: `FusionAppBar`, the AppBar of `@syncfusion/ej2-navigations`, declared by the onboarding tool by its
+  JavaScript names, each EJ2 33.1.47's public member (`@syncfusion/ej2-navigations/src/appbar/appbar.d.ts:35`); and
+  the render helper `Html.FusionAppBar(plan, elementId, build => ..)`.
+- `M21.N68` new: `FusionTreeView`, the TreeView of `@syncfusion/ej2-navigations`, declared by the onboarding tool by
+  its JavaScript names, each EJ2 33.1.47's public member
+  (`@syncfusion/ej2-navigations/src/treeview/treeview.d.ts:484`); and the render helper `Html.FusionTreeView(plan,
+  elementId, build => ..)`.
+- `M21.N69` new: `FusionDashboardLayout`, the DashboardLayout of `@syncfusion/ej2-layouts`, declared by the onboarding
+  tool by its JavaScript names, each EJ2 33.1.47's public member
+  (`@syncfusion/ej2-layouts/src/dashboard-layout/dashboard-layout.d.ts:114`); and the render helper
+  `Html.FusionDashboardLayout(plan, elementId, build => ..)`.
 
 The meaning `M21.D1` and the defects `M21.X1` to `M21.X4` are in `spec/FusionComponents/features.json`, on the
 features they give.

@@ -1,0 +1,16 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Notifications
+@model DischargeNotice
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Discharge notice";
+    var plan = Html.ReactivePlan<DischargeNotice>();
+}
+<h1>Discharge notice</h1>
+@(Html.FusionMessage(plan, "discharge-saved", build => build.Content(Model.Notice).Severity(Syncfusion.EJ2.Notifications.Severity.Success).ShowCloseIcon(true))
+    .Reactive(message => message.Closed, (_, pipeline) => pipeline.Element("notice-state").Text.Set("Dismissed")))
+<p>Notice: <output id="notice-state">Showing</output></p>
+@Html.RenderPlan(plan)
