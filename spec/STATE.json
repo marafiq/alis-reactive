@@ -14,22 +14,22 @@
       "counts": {
         "cells": 117,
         "hosts": 27,
-        "placed": 1215,
+        "placed": 1220,
         "problems": 0,
         "rewrite": 0,
         "screens": 26
       },
-      "detail": "1215 feature tests and 117 cell tests on 26 screens under 27 hosts; no core test loads Syncfusion, a placed test reaches every D17.3 vendor kind on a conformance declaration, each Native or Fusion component a test's page names is held by a part it lists, and a test that fills a field or reads what the server sends lists the part that does it",
+      "detail": "1220 feature tests and 117 cell tests on 26 screens under 27 hosts; no core test loads Syncfusion, a placed test reaches every D17.3 vendor kind on a conformance declaration, each Native or Fusion component a test's page names is held by a part it lists, and a test that fills a field or reads what the server sends lists the part that does it",
       "pass": true
     },
     "bindings": {
       "counts": {
-        "constants": 1342,
+        "constants": 1347,
         "gates": 79,
         "marks": 139,
         "problems": 0
       },
-      "detail": "Gates.g.cs holds 79 gates and Promises.g.cs 1342 constants, 139 of a held gate marked on them, each as the spec writes it",
+      "detail": "Gates.g.cs holds 79 gates and Promises.g.cs 1347 constants, 139 of a held gate marked on them, each as the spec writes it",
       "pass": true
     },
     "carriers": {
@@ -39,7 +39,7 @@
         "d_lines": 243,
         "defect": 255,
         "delivery": 1,
-        "invariant": 37,
+        "invariant": 38,
         "meanings": 57,
         "probe": 77,
         "uncarried": 0
@@ -1553,7 +1553,7 @@
     "defects": {
       "counts": {
         "core_defects_unplaced": 0,
-        "defects": 1353,
+        "defects": 1358,
         "doubled": 0,
         "features": 112,
         "mapped": 8909,
@@ -1804,7 +1804,7 @@
         "unrefused": 0
       },
       "detail": "271 refused plants caught and 87 accepted plants kept green; 39 of 39 checks proven both ways",
-      "digest": "86a57e99188680e025648bd651c9038e6c5f8b7b37a2aaab582f0792db5e56ff",
+      "digest": "30498b41c6bae11783e5740ffc5e6505ed7177425b3b5b22f9b293eb4a3cd6e8",
       "pass": true
     },
     "probes": {
@@ -1825,7 +1825,7 @@
         "mapped": 8909,
         "matrix_promised": 117,
         "matrix_runs": 117,
-        "promises": 1215,
+        "promises": 1220,
         "rows": 8909,
         "unmapped": 0
       },
@@ -1853,10 +1853,10 @@
       "counts": {
         "features": 112,
         "problems": 0,
-        "tests": 1332,
+        "tests": 1337,
         "units": 27
       },
-      "detail": "27 units hold 112 features once; the browser tests land U1 0, U2 0, U3 1, U4 1, U5 1, U6 0, U7 0, U8 2, U9 6, U10 7, U11 18, U12 0, U13 100, U14 8, U15 39, U16 0, U17 1, U18 134, U19 25, U20 20, U21 103, U22 9, U23 333, U24 57, U25 49, U26 414, U27 4",
+      "detail": "27 units hold 112 features once; the browser tests land U1 0, U2 0, U3 1, U4 1, U5 1, U6 0, U7 0, U8 2, U9 6, U10 7, U11 18, U12 0, U13 100, U14 8, U15 39, U16 0, U17 1, U18 134, U19 25, U20 20, U21 107, U22 9, U23 334, U24 57, U25 49, U26 414, U27 4",
       "pass": true
     },
     "slice_tests": {
@@ -3282,48 +3282,75 @@
         "Partials": {
           "Partials.cfg": {
             "green": true,
-            "hash": "6e74ce23c976acfc74d8d8bd8f5ddd22dba8ad8888765953010848a83035176b",
+            "hash": "ffe014cf737130afb875a4869eb0587017d2659e7ce943910bf3fe7f5bf49175",
             "line": "Model checking completed. No error has been found.",
-            "states": "2106 states generated, 2106 distinct states found, 0 states left on queue.",
+            "states": "110493 states generated, 71604 distinct states found, 0 states left on queue.",
             "violated": []
           },
           "Partials.holds.OwnPlanStops.cfg": {
             "green": true,
-            "hash": "450fc1773ea34da523a244ff83eb446fdce46d5e6ae08b21f3865901cd169c52",
+            "hash": "1e82de6ddcc99d54402493dba2511e0452a9b34943856bfc210c570e2eedce4c",
             "line": "Model checking completed. No error has been found.",
-            "states": "2106 states generated, 2106 distinct states found, 0 states left on queue.",
+            "states": "110493 states generated, 71604 distinct states found, 0 states left on queue.",
             "violated": []
+          },
+          "Partials.violates.ACardsPlanListensOnlyUnderItsCard.NoCheckBeforeEachPlan.cfg": {
+            "green": false,
+            "hash": "aff0c45386e844478c8da3c0b282fbaea9bc1f8cbbfed04f12119bb1eeeeaf11",
+            "line": "violated: ACardsPlanListensOnlyUnderItsCard",
+            "states": "58956 states generated, 42413 distinct states found, 10530 states left on queue.",
+            "violated": [
+              "ACardsPlanListensOnlyUnderItsCard"
+            ]
+          },
+          "Partials.violates.ACardsPlanListensOnlyUnderItsCard.OwnerAfterInsertion.cfg": {
+            "green": false,
+            "hash": "cc5144b2dc834a143864eebfe8c89170b889a9a37d121db4ae3e36ab710d33cd",
+            "line": "violated: ACardsPlanListensOnlyUnderItsCard",
+            "states": "41722 states generated, 31883 distinct states found, 10522 states left on queue.",
+            "violated": [
+              "ACardsPlanListensOnlyUnderItsCard"
+            ]
+          },
+          "Partials.violates.AnEndedOwnerAcquiresNothing.cfg": {
+            "green": false,
+            "hash": "778ef3f517d7ad28313925feae6e34de97ec1a0420e5b983937f9889627a5927",
+            "line": "violated: AnEndedOwnerAcquiresNothing",
+            "states": "59039 states generated, 42469 distinct states found, 10522 states left on queue.",
+            "violated": [
+              "AnEndedOwnerAcquiresNothing"
+            ]
           },
           "Partials.violates.AttachedInputBindsItsMember.cfg": {
             "green": false,
-            "hash": "11d5217f001fe4afd97ed135d9ab2afc86a03cdad241f7ffb6813c7e25cdb563",
+            "hash": "436900d6579a77f1a6dfd4e1d478926e9af380a09689d4192e64a2498feb0106",
             "line": "violated: AttachedInputBindsItsMember",
-            "states": "810 states generated, 810 distinct states found, 762 states left on queue.",
+            "states": "4202 states generated, 4202 distinct states found, 4006 states left on queue.",
             "violated": [
               "AttachedInputBindsItsMember"
             ]
           },
           "Partials.violates.EverySentValueIsTheOneBound.cfg": {
             "green": false,
-            "hash": "93a94573c4d10394c22f802f0eeb0a7890371f4c0fac396584d608cc27188551",
+            "hash": "8bdb6eb09e21e0116e5453d249c418af0185cd6ae017a7229c908b2b38358d77",
             "line": "violated: EverySentValueIsTheOneBound",
-            "states": "823 states generated, 823 distinct states found, 759 states left on queue.",
+            "states": "4295 states generated, 4295 distinct states found, 4045 states left on queue.",
             "violated": [
               "EverySentValueIsTheOneBound"
             ]
           },
           "Partials.violates.KinContainerBindsItsAttachedMembers.cfg": {
             "green": false,
-            "hash": "e1f0da0844bb960a0b3d1b759f6e4bbf46d3fbf28b94a443304f6347ece90b5d",
+            "hash": "1c85e22d4a3a0abc9b46eabdaa98ddf39e512ac0ba6f86871ed916cad77f84aa",
             "line": "violated: KinContainerBindsItsAttachedMembers",
-            "states": "777 states generated, 777 distinct states found, 753 states left on queue.",
+            "states": "3837 states generated, 3837 distinct states found, 3813 states left on queue.",
             "violated": [
               "KinContainerBindsItsAttachedMembers"
             ]
           },
           "Partials.violates.OneIdPerMember.cfg": {
             "green": false,
-            "hash": "f76e9f6e852ae3d9efa66559b750d121652e87f405fa474645bb543a1d0b92c6",
+            "hash": "87e757e6bac56f22683ea812b61c629ccd7ecace59a259e9d8b6fed9376cff81",
             "line": "violated: OneIdPerMember",
             "states": "",
             "violated": [
@@ -3332,83 +3359,110 @@
           },
           "Partials.violates.PageReadFindsEachAttachedInput.cfg": {
             "green": false,
-            "hash": "bb33b7422c43824b20961e898ac64c612400dfc73b2bc5ffe1c929fa9387c813",
+            "hash": "503e0a855ed7a3a0711129e21c2a5383c23006825d1b1bbf4b8f48dd03c0508b",
             "line": "violated: PageReadFindsEachAttachedInput",
-            "states": "1234 states generated, 1234 distinct states found, 762 states left on queue.",
+            "states": "8434 states generated, 8434 distinct states found, 6122 states left on queue.",
             "violated": [
               "PageReadFindsEachAttachedInput"
             ]
           },
+          "Partials.violates.ReachCardClosedAsItArrives.cfg": {
+            "green": false,
+            "hash": "9b453f8abf6740513117ac14027dcef9048bd56ea7b5decc63ebc01d6d2a345b",
+            "line": "violated: ReachCardClosedAsItArrives",
+            "states": "59022 states generated, 42458 distinct states found, 10524 states left on queue.",
+            "violated": [
+              "ReachCardClosedAsItArrives"
+            ]
+          },
           "Partials.violates.ReachInheritedPrefixMisnames.cfg": {
             "green": false,
-            "hash": "59e96a95087afd74db8e1ca3dac27055efc769d9010e802dd045511f53f43233",
+            "hash": "b420b8af0b6a16c2396968a4ed1c6d125b6f11aaa724fb4fb61789834ae6bd11",
             "line": "violated: ReachInheritedPrefixMisnames",
-            "states": "776 states generated, 776 distinct states found, 762 states left on queue.",
+            "states": "3893 states generated, 3893 distinct states found, 3847 states left on queue.",
             "violated": [
               "ReachInheritedPrefixMisnames"
             ]
           },
           "Partials.violates.ReachKinBoundUnderItsPrefix.cfg": {
             "green": false,
-            "hash": "d6f69cd7869e0ef90ef504309a9bdce388c7c0023cfdacb139947b2108b606ad",
+            "hash": "87456632b2b40aeb5bdc4de970150125e7b89221bd50126db8809644152196ae",
             "line": "violated: ReachKinBoundUnderItsPrefix",
-            "states": "777 states generated, 777 distinct states found, 756 states left on queue.",
+            "states": "3837 states generated, 3837 distinct states found, 3813 states left on queue.",
             "violated": [
               "ReachKinBoundUnderItsPrefix"
             ]
           },
           "Partials.violates.ReachKinSendStopsOnNet48.cfg": {
             "green": false,
-            "hash": "36cb5c59a76616d34056a2ee424ed9475214cf8997ac5345e3d8c173acfbfbcf",
+            "hash": "c1ecaef13729ebd8eebef07049f8f6f8891d8e26ad5ad3dc8229c6cb609d47f6",
             "line": "violated: ReachKinSendStopsOnNet48",
-            "states": "1251 states generated, 1251 distinct states found, 753 states left on queue.",
+            "states": "8307 states generated, 8307 distinct states found, 6048 states left on queue.",
             "violated": [
               "ReachKinSendStopsOnNet48"
             ]
           },
           "Partials.violates.ReachNestedChainBoundOnNet48.cfg": {
             "green": false,
-            "hash": "155da027042ec00fc84f8dfb95409036dacd5a5aeccc217cc317c4cedd2d3e1b",
+            "hash": "43d68cc81715d579b095a1e89ee88038feca27a41131c1df08e7fc300fff0960",
             "line": "violated: ReachNestedChainBoundOnNet48",
-            "states": "1221 states generated, 1221 distinct states found, 753 states left on queue.",
+            "states": "8247 states generated, 8247 distinct states found, 6018 states left on queue.",
             "violated": [
               "ReachNestedChainBoundOnNet48"
             ]
           },
           "Partials.violates.ReachNet48CopyRefused.cfg": {
             "green": false,
-            "hash": "8e5bba227f6dd622441182a41bea8472509e01e0dec9874d6baadb9e42f343f1",
+            "hash": "dac1a7b8c8405b26c0427eb3bcdf0d64a4ae5b684a5c9cd07016c874e500ef8d",
             "line": "violated: ReachNet48CopyRefused",
-            "states": "1268 states generated, 1268 distinct states found, 756 states left on queue.",
+            "states": "8427 states generated, 8427 distinct states found, 6108 states left on queue.",
             "violated": [
               "ReachNet48CopyRefused"
             ]
           },
           "Partials.violates.ReachOwnPlansValueLandsInAnotherMember.cfg": {
             "green": false,
-            "hash": "78394da85a2fd2ca2b41038dd9f3d8d59ddc5e44347f0cf40a9d50287afd72f1",
+            "hash": "20ce5e15bcf36fe3417c300c17df0dcee64bc18fe636676d912ac953106aacfb",
             "line": "violated: ReachOwnPlansValueLandsInAnotherMember",
-            "states": "835 states generated, 835 distinct states found, 762 states left on queue.",
+            "states": "4307 states generated, 4307 distinct states found, 4051 states left on queue.",
             "violated": [
               "ReachOwnPlansValueLandsInAnotherMember"
             ]
           },
+          "Partials.violates.ReachSecondPlanUnderAnEndedCard.cfg": {
+            "green": false,
+            "hash": "d0860c933fbd9514d0a76b3e9d9d9155d5491f5598f8eb8cd47436ab09dd62b0",
+            "line": "violated: ReachSecondPlanUnderAnEndedCard",
+            "states": "76253 states generated, 52974 distinct states found, 10494 states left on queue.",
+            "violated": [
+              "ReachSecondPlanUnderAnEndedCard"
+            ]
+          },
           "Partials.violates.ReachSlotUnderItsPrefixBound.cfg": {
             "green": false,
-            "hash": "fbffa28d2244db81f35009bc7d010900f00e5aa71ebc7aeb0719a43d60c5c730",
+            "hash": "85efe73e09a1a17c300f2ea404ca0e611da676f4fb9186141268cc5edca5cbf4",
             "line": "violated: ReachSlotUnderItsPrefixBound",
-            "states": "1551 states generated, 1551 distinct states found, 677 states left on queue.",
+            "states": "12041 states generated, 11862 distinct states found, 7646 states left on queue.",
             "violated": [
               "ReachSlotUnderItsPrefixBound"
             ]
           },
           "Partials.violates.ReadNeverFindsAnotherMember.cfg": {
             "green": false,
-            "hash": "f64ef23e8012a8ed75ba82dabba42960be7f0b7a416ffc389a764c62524b904f",
+            "hash": "e8744a94b8d25cf838e2ec0b68fd625a3f6ae8b2eeb8bb3fc47c6d281a7de821",
             "line": "violated: ReadNeverFindsAnotherMember",
-            "states": "1134 states generated, 1134 distinct states found, 756 states left on queue.",
+            "states": "7435 states generated, 7435 distinct states found, 5615 states left on queue.",
             "violated": [
               "ReadNeverFindsAnotherMember"
+            ]
+          },
+          "Partials.violates.ServedPlanLeavesWithItsSlot.cfg": {
+            "green": false,
+            "hash": "b3e9fb817c3f64e62cd2a67bf5082db0bb5f683a13a9f48606addcffb93527be",
+            "line": "violated: ServedPlanLeavesWithItsSlot",
+            "states": "91890 states generated, 61930 distinct states found, 8936 states left on queue.",
+            "violated": [
+              "ServedPlanLeavesWithItsSlot"
             ]
           }
         },
@@ -5015,7 +5069,7 @@
         "problems": 0,
         "units": 27
       },
-      "detail": "each of 27 units proves something, as browser tests (b), the nodes its core features write, which its module tests read (m), analyzer cases (a) or harness tests (h): U1 6a, U2 3h, U3 1b 53m 3h, U4 1b 18m 4a, U5 1b 21m 2a, U6 9m, U7 10m 1a, U8 2b 16m, U9 6b 17m 3a, U10 7b 16m 11a, U11 18b 22m 25a 2h, U12 15m 2a, U13 100b 17m 24a, U14 8b 15m 2a, U15 39b 12m 1a 1h, U16 13m 5a, U17 1b 21m 21a, U18 134b 17m 9a, U19 25b 15m 1a, U20 20b 20m 3a, U21 103b 14m 1a 1h, U22 9b 4m, U23 333b, U24 57b 1a, U25 49b 1a, U26 414b 35a, U27 4b",
+      "detail": "each of 27 units proves something, as browser tests (b), the nodes its core features write, which its module tests read (m), analyzer cases (a) or harness tests (h): U1 6a, U2 3h, U3 1b 53m 3h, U4 1b 18m 4a, U5 1b 21m 2a, U6 9m, U7 10m 1a, U8 2b 16m, U9 6b 17m 3a, U10 7b 16m 11a, U11 18b 22m 25a 2h, U12 15m 2a, U13 100b 17m 24a, U14 8b 15m 2a, U15 39b 12m 1a 1h, U16 13m 5a, U17 1b 21m 21a, U18 134b 17m 9a, U19 25b 15m 1a, U20 20b 20m 3a, U21 107b 14m 1a 1h, U22 9b 4m, U23 334b, U24 57b 1a, U25 49b 1a, U26 414b 35a, U27 4b",
       "pass": true
     },
     "verdicts": {
@@ -5033,7 +5087,7 @@
     }
   },
   "passed": 40,
-  "read_at_head": "1149c17e06a550d4b317241ec4edcb26e769826c",
+  "read_at_head": "cb074f15130b73238e87ac22e8887485bf2fe832",
   "step": {
     "failing": [],
     "name": "End of session",
