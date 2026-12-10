@@ -97,7 +97,7 @@ Directory.Build.targets               a project with AlisSliceTree on hands its 
 Directory.Packages.props              central package management: one exact version per package and framework, but
                                       Roslyn's second (2.7), which the projects that host the compiler take by
                                       VersionOverride; each project it manages holds a packages.lock.json
-global.json                           SDK 11.0.100, rollForward disable
+global.json                           SDK 11.0.101, rollForward disable
 nuget.config                          nuget.org alone, every other source cleared
 .node-version .python-version .java-version
 package.json  package-lock.json  eslint.config.js   npm workspaces, locked; the lint, its import order generated from
@@ -457,8 +457,8 @@ actions its tests will observe. A change to an async lane is a spec change first
 
 | Tool | Pin | One job |
 |---|---|---|
-| .NET SDK | 11.0.100 (`global.json`, rollForward disable) | compile, test, pack, for net48 and net10.0; the net10 hosts run on the 10.0 runtime, 10.0.15, which CI installs with SDK 10.0.404, that line's latest, beside the pinned one |
-| NuGet | the SDK's, 11.0.100's; `Directory.Packages.props`, lock files restored locked in CI, `nuget.config` with nuget.org alone | restore; a finding of its audit fails the restore, and so does a second source on a machine, which central package management refuses (NU1507) |
+| .NET SDK | 11.0.101 (`global.json`, rollForward disable) | compile, test, pack, for net48 and net10.0; the net10 hosts run on the 10.0 runtime, 10.0.16, which CI installs with SDK 10.0.405, that line's latest, beside the pinned one |
+| NuGet | the SDK's, 11.0.101's; `Directory.Packages.props`, lock files restored locked in CI, `nuget.config` with nuget.org alone | restore; a finding of its audit fails the restore, and so does a second source on a machine, which central package management refuses (NU1507) |
 | net48 references | System.Text.Json 10.0.16, Microsoft.Extensions.DependencyInjection.Abstractions 10.0.16, System.Diagnostics.DiagnosticSource 10.0.16, Microsoft.AspNet.Mvc 5.3.0 | the core's net48 dependencies (2.9), restored together at these exact versions; net10 takes the first three from the framework reference; held on the 10.0 line, the net10 host's, so both hosts run one line of System.Text.Json (each one's latest is 11.0.1) |
 | net48 twin | Microsoft.Extensions.DependencyInjection 10.0.16, Microsoft.CodeDom.Providers.DotNetCompilerPlatform 4.1.0 | the twin's container, which MVC's resolver is set over, held on the 10.0 line with the net48 references (the latest is 11.0.1); and the compiler MVC 5 compiles the twin's views with when IIS serves them |
 | net48 build | PolySharp 1.17.0, Microsoft.NETFramework.ReferenceAssemblies 1.0.3, both private | the attributes C# 14's features need on net48, written as source, and the reference assemblies a build on any OS compiles against |
