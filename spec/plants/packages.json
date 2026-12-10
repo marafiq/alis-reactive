@@ -59,7 +59,7 @@
   "edits": [
    {
     "file": "spec/REWRITE.md",
-    "old": ", System.Diagnostics.DiagnosticSource 10.0.15 (D20.8), Microsoft.AspNet.Mvc 5.3.0; net10",
+    "old": ", System.Diagnostics.DiagnosticSource 10.0.16 (D20.8), Microsoft.AspNet.Mvc 5.3.0; net10",
     "new": ", Microsoft.AspNet.Mvc 5.3.0; net10"
    }
   ],

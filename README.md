@@ -203,7 +203,7 @@ Then add the package, and the container your startup builds, in the Package Mana
 
 ```text
 Install-Package AlisReactive
-Install-Package Microsoft.Extensions.DependencyInjection -Version 10.0.15
+Install-Package Microsoft.Extensions.DependencyInjection -Version 10.0.16
 ```
 
 Visual Studio builds the project, and so does its MSBuild with `msbuild /restore`. The .NET SDK's `dotnet build`
