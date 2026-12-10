@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 cd "$(dirname "$0")/.." || exit 1
 set -u
+. scripts/toolchain-env.sh || exit 1
 test "$#" -ge 4 || { echo 'usage: land-unit.sh <worktree> <base sha> "<title>" <landing folder>...'; exit 1; }
 P="$1"; BASE="$2"; title="$3"; shift 3
 W=.work/logs

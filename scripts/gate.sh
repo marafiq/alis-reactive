@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 cd "$(dirname "$0")/.." || exit 1
 set -u
+. scripts/toolchain-env.sh || exit 1
+echo "[gate] toolchain: dotnet $(dotnet --version), node $(node --version), $(python3 --version 2>&1)"
 test "$#" -eq 2 || { echo "usage: gate.sh <name> <full, fusion or markdown>"; exit 1; }
 n="$1"; path="$2"; W=.work/logs
 test "$path" = full || test "$path" = fusion || test "$path" = markdown || { echo "usage: gate.sh <name> <full, fusion or markdown>"; exit 1; }
