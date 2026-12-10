@@ -41,14 +41,56 @@ export function unpinnedOutcomes(loaded: readonly (Slice | Refused)[], installed
   return loaded.map((entry): Outcome => (entry.kind === "slice" ? { kind: "refused", slice: entry.name, reason } : entry));
 }
 
-async function onboardSlice(slice: Slice, mode: Mode, model: ContractTable, pinned: string): Promise<Outcome> {
-  const config = slice.config;
-  const record = path.join(slice.folder, slice.name + ".probe.tsv");
-  if (config.handPart !== undefined && !existsSync(path.join(slice.folder, config.handPart))) return { kind: "refused", slice: slice.name, reason: "its hand part " + config.handPart + " is no file of its folder" };
+const SIDE_BY_SIDE = 8;
+
+function reasonOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function secondsSince(start: number): string {
+  return ((performance.now() - start) / 1000).toFixed(1) + " s";
+}
+
+async function timed<T>(step: string, work: () => T | Promise<T>): Promise<T> {
+  const start = performance.now();
+  const result = await work();
+  console.error(step + ": " + secondsSince(start));
+  return result;
+}
+
+export async function sideBySide<T, R>(items: readonly T[], width: number, work: (item: T) => Promise<R>): Promise<readonly R[]> {
+  const queue = items.map((item, index) => ({ item, index }));
+  const results: R[] = [];
+  const lane = async (): Promise<void> => {
+    for (let next = queue.shift(); next !== undefined; next = queue.shift()) results[next.index] = await work(next.item);
+  };
+  await Promise.all(Array.from({ length: Math.min(width, items.length) }, lane));
+  return results;
+}
+
+function handPartRefusal(slice: Slice): Refused | null {
+  const part = slice.config.handPart;
+  if (part === undefined || existsSync(path.join(slice.folder, part))) return null;
+  return { kind: "refused", slice: slice.name, reason: "its hand part " + part + " is no file of its folder" };
+}
+
+async function probed(slice: Slice, model: ContractTable): Promise<Refused | null> {
+  const start = performance.now();
   try {
-    if (mode === "probe") await probeSlice(config, slice.folder, model);
-    if (!existsSync(record)) return { kind: "refused", slice: slice.name, reason: "it has no record; run its slice script to probe it" };
-    const result = generate(model, config, readRecord(readFileSync(record, "utf8"), pinned));
+    await probeSlice(slice.config, slice.folder, model);
+    return null;
+  } catch (error) {
+    return { kind: "refused", slice: slice.name, reason: reasonOf(error) };
+  } finally {
+    console.error("probe " + slice.name + ": " + secondsSince(start));
+  }
+}
+
+function generated(slice: Slice, model: ContractTable, pinned: string): Outcome {
+  const record = path.join(slice.folder, slice.name + ".probe.tsv");
+  if (!existsSync(record)) return { kind: "refused", slice: slice.name, reason: "it has no record; run its slice script to probe it" };
+  try {
+    const result = generate(model, slice.config, readRecord(readFileSync(record, "utf8"), pinned));
     writeDeclaration(slice, declaration(result), coverage(result));
     const doors = result.verdicts.filter((verdict) => verdict.kind !== "skip").length;
     const skipped = result.verdicts.filter((verdict) => verdict.kind === "skip").length;
@@ -58,8 +100,16 @@ async function onboardSlice(slice: Slice, mode: Mode, model: ContractTable, pinn
       summary: slice.name + ": " + String(doors) + " doors, " + String(skipped) + " skipped, " + String(result.classes.length) + " nested classes, " + String(result.enums.length) + " enums",
     };
   } catch (error) {
-    return { kind: "refused", slice: slice.name, reason: error instanceof Error ? error.message : String(error) };
+    return { kind: "refused", slice: slice.name, reason: reasonOf(error) };
   }
+}
+
+async function probeRefusals(slices: readonly Slice[], mode: Mode, model: ContractTable): Promise<ReadonlyMap<string, Refused>> {
+  if (mode === "records") return new Map();
+  const order = slices.toSorted((left, right) => Object.keys(right.config.gestures).length - Object.keys(left.config.gestures).length);
+  console.error("probe: " + String(slices.length) + " slices, at most " + String(SIDE_BY_SIDE) + " side by side, the slice with the most gestures first");
+  const refusals = await timed("probe", () => sideBySide(order, SIDE_BY_SIDE, (slice) => probed(slice, model)));
+  return new Map(refusals.filter((refusal) => refusal !== null).map((refusal) => [refusal.slice, refusal]));
 }
 
 async function outcomesOf(scripts: readonly Script[], mode: Mode): Promise<Placed> {
@@ -69,18 +119,25 @@ async function outcomesOf(scripts: readonly Script[], mode: Mode): Promise<Place
   const pinned = pinnedEj2();
   const unpinned = unpinnedOutcomes(loaded, loadedEj2, pinned);
   if (unpinned !== null) return { outcomes: unpinned, unplaced: [] };
-  restoreFusion();
-  const model = contractTable();
-  const outcomes: Outcome[] = [];
-  for (const entry of loaded) outcomes.push(entry.kind === "slice" ? await onboardSlice(entry, mode, model, pinned) : entry);
+  await timed("restore", restoreFusion);
+  const model = await timed("contract", contractTable);
+  const ready = loaded.map((entry) => (entry.kind === "slice" ? (handPartRefusal(entry) ?? entry) : entry));
+  const refused = await probeRefusals(
+    ready.filter((entry) => entry.kind === "slice"),
+    mode,
+    model,
+  );
+  const outcomes = await timed("generation", () => ready.map((entry): Outcome => (entry.kind === "slice" ? (refused.get(entry.name) ?? generated(entry, model, pinned)) : entry)));
   const onboarded = slices.filter((slice) => outcomes.some((outcome) => outcome.kind === "onboarded" && outcome.slice === slice.name));
   if (onboarded.length === 0) return { outcomes, unplaced: [] };
-  takeOffUnenforced(onboarded.map((slice) => slice.name));
-  const silent = publishPublicApi(onboarded);
+  const silent = await timed("public API", () => {
+    takeOffUnenforced(onboarded.map((slice) => slice.name));
+    return publishPublicApi(onboarded);
+  });
   const published = outcomes.map((outcome): Outcome =>
     outcome.kind === "onboarded" && silent.includes(outcome.slice) ? { kind: "refused", slice: outcome.slice, reason: "dotnet format wrote no public API line for it" } : outcome,
   );
-  return placeBuildErrors(published, buildFusion());
+  return placeBuildErrors(published, await timed("build", buildFusion));
 }
 
 export async function onboard(scripts: readonly Script[], mode: Mode, census: Census): Promise<void> {

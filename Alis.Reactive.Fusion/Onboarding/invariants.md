@@ -128,6 +128,8 @@ when a line here and a test there differ. The lines under the last heading are h
 - The probe refuses a stated literal EJ2's table lacks, and a stated return that answers no member on any page it opens or a member its type does not hold.
 - A member in `takesNull` is declared nullable only when the probe saw EJ2 keep the null it wrote.
 - A method the probe calls with no argument answers null when it returns null or undefined, and nothing when it throws.
+- A run probes its slices in their order, as many at once as the width it is given and no more, and keeps each slice's outcome in its place.
+- A slice's record does not depend on which slices were probed beside it.
 
 ## What does a probe run hold?
 
@@ -135,3 +137,4 @@ when a line here and a test there differ. The lines under the last heading are h
 - A slice's coverage names a member by what EJ2 declares, a symbol-keyed one as `[Symbol.name]`, never by a number the TypeScript checker assigns, so a contract that gains an import leaves every other slice's coverage as it was: `slices.test.ts`.
 - Two runs of the probe write the same file: probe the slice twice and compare the files.
 - A run restores `Alis.Reactive.Fusion` from its lock before it probes or writes a file, so a fresh checkout onboards as a built one does: `scripts/onboard-fresh.sh`.
+- A run probes `SIDE_BY_SIDE` slices side by side, the slice whose script names the most gestures first, prints each step's seconds to standard error, each slice's probe among them, and its outcomes to standard output in the order of its folders: `scripts/onboard-fresh.sh`'s log.

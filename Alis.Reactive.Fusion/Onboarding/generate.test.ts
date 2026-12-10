@@ -3,18 +3,20 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
+import { pathToFileURL } from "node:url";
 import { returnsProblems, scalarCalls } from "./checks.ts";
 import { answeredNothing, describe, exportedNames, licenseNotice, missingLiterals, seededRows, templateAnswer } from "./describe.ts";
 import { summary } from "./docs.ts";
 import { ROW_OPTIONS, TWIN } from "./ej2.ts";
+import { contractTable } from "./contract.ts";
 import { coverage, declaration } from "./emit.ts";
 import { heldUpload, scriptEnding, sliceOf, type GenerateConfig, type SliceConfig, type SliceFacts } from "./facts.ts";
 import { generate } from "./generate.ts";
 import type { SliceModel } from "./ir.ts";
 import { camel, enumMember } from "./names.ts";
-import { unpinnedOutcomes } from "./onboard.ts";
+import { sideBySide, unpinnedOutcomes } from "./onboard.ts";
 import { answerOf, launch, openPage } from "./page.ts";
-import { ended, performed, probeOf, setupOf, watchedOf } from "./probe.ts";
+import { ended, performed, probeOf, probeSlice, setupOf, watchedOf } from "./probe.ts";
 import { skipTexts } from "./reasons.ts";
 import { filesProblems, readRecord, recordRows, takesNullProblems, unraisedProblems, type Call, type RecordInput } from "./record.ts";
 import { components, repository, work } from "./repository.ts";
@@ -2256,6 +2258,45 @@ invariant("A method the probe calls with no argument answers null when it return
     ],
     [true, true, false, false],
   );
+});
+
+invariant("A run probes its slices in their order, as many at once as the width it is given and no more, and keeps each slice's outcome in its place.", async () => {
+  const started: number[] = [];
+  const counts = { running: 0, most: 0 };
+  const outcomes = await sideBySide([60, 10, 40, 0, 20], 2, async (wait) => {
+    started.push(wait);
+    counts.running += 1;
+    counts.most = Math.max(counts.most, counts.running);
+    await new Promise((resolve) => setTimeout(resolve, wait));
+    counts.running -= 1;
+    return wait * 2;
+  });
+  assert.deepEqual({ outcomes, started, most: counts.most }, { outcomes: [120, 20, 80, 0, 40], started: [60, 10, 40, 0, 20], most: 2 });
+});
+
+invariant("A slice's record does not depend on which slices were probed beside it.", async () => {
+  const model = contractTable();
+  const slices = await Promise.all(
+    ["FusionCheckBox", "FusionNumericTextBox"].map(async (name) => {
+      const script = path.join(components, name, name + scriptEnding);
+      const loaded = (await import(pathToFileURL(script).href)) as { readonly default: SliceFacts };
+      const slice = sliceOf(script, loaded.default);
+      if (slice.kind === "refused") assert.fail(slice.reason);
+      return slice;
+    }),
+  );
+  mkdirSync(work, { recursive: true });
+  const alone = mkdtempSync(path.join(work, "alone-"));
+  const beside = mkdtempSync(path.join(work, "beside-"));
+  try {
+    for (const slice of slices) await probeSlice(slice.config, alone, model);
+    await sideBySide(slices, slices.length, (slice) => probeSlice(slice.config, beside, model));
+    const records = (folder: string): readonly string[] => slices.map((slice) => readFileSync(path.join(folder, slice.name + ".probe.tsv"), "utf8"));
+    assert.deepEqual(records(beside), records(alone));
+  } finally {
+    rmSync(alone, { recursive: true, force: true });
+    rmSync(beside, { recursive: true, force: true });
+  }
 });
 
 test("every line of invariants.md is a test here, and every test a line", () => {

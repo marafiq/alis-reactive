@@ -163,10 +163,14 @@ leaves this file with the unit that closes it, or with the owner's decision that
    installed is not the pinned one. The pin script moves `Directory.Packages.props` and not the NuGet lock files, and
    a run restores `Alis.Reactive.Fusion` in locked mode, so the lock files take the new pin by
    `dotnet restore Alis.Reactive.slnx --force-evaluate` before the run. None of these has run on a second version.
-6. **A complex component takes more than five minutes.** The owner's direction of 2026-12-01 asks for one component
-   onboarded within five minutes. On 2026-12-04 FusionGrid's script alone took 465 s, and three runs of
-   FusionPivotView's script alone took 1918 s, each run with its restore, probe, public API lines and build; every
-   slice in one run took 1223 to 1269 s.
+6. **A complex component's script alone takes more than five minutes.** The owner's direction of 2026-12-01 asks for
+   one component onboarded within five minutes. On 2026-12-10 FusionPivotView's script alone took 1004 to 1152 s and
+   FusionGrid's 509 to 549 s, each run with its restore, probe, public API lines and build. FusionPivotView's probe
+   alone, 461 to 462 s in a run of every slice, is over five minutes. The public API step, `dotnet format
+   analyzers --diagnostics RS0016` over the project in `publicapi.ts`, took 191 to 527 s for FusionChart,
+   FusionRangeNavigator or FusionMaps alone. A run of every slice probes eight side by side, the slice whose script names
+   the most gestures first, and took 655 and 658 s, its probe 462.5 and 461.5 s, where one after another took 3203 s;
+   its probe step lasts as long as FusionPivotView's probe. It closes with a script under five minutes for each slice.
 24. **An event of a nested EJ2 component has no door.** A nested object that is an EJ2 component, as FusionGrid's
     `DialogObj` is a Dialog, holds addEventListener, and its events are coverage lines: the tool writes an Event door
     on the component alone and a nested class as a JsObject, which `Listen` refuses at compile time, held by
