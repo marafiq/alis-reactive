@@ -1,0 +1,957 @@
+probe	1	33.1.47
+observed	beforePrint
+argument	beforePrint	0	object	false
+observed	click
+argument	click	0	object	false
+observed	doubleClick
+argument	doubleClick	0	object	false
+observed	drillEnd
+argument	drillEnd	0	object	false
+observed	drillStart
+argument	drillStart	0	object	false
+observed	itemClick
+argument	itemClick	0	object	false
+observed	itemHighlight
+argument	itemHighlight	0	object	false
+observed	itemMove
+argument	itemMove	0	object	false
+observed	itemRendering
+argument	itemRendering	0	object	false
+observed	itemSelected
+argument	itemSelected	0	object	false
+observed	legendItemRendering
+argument	legendItemRendering	0	object	false
+observed	legendRendering
+argument	legendRendering	0	object	false
+observed	load
+argument	load	0	object	false
+observed	loaded
+argument	loaded	0	object	false
+observed	mouseMove
+argument	mouseMove	0	object	false
+observed	resize
+argument	resize	0	object	false
+observed	rightClick
+argument	rightClick	0	object	false
+observed	tooltipRendering
+argument	tooltipRendering	0	object	false
+plain	@syncfusion/ej2-treemap	IPrintEventArgs
+member	@syncfusion/ej2-treemap	IPrintEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	IPrintEventArgs	htmlContent	property	false	false	false	element
+member	@syncfusion/ej2-treemap	IPrintEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	IItemClickEventArgs
+member	@syncfusion/ej2-treemap	IItemClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	IItemClickEventArgs	contentItemTemplate	property	true	false	false	string
+member	@syncfusion/ej2-treemap	IItemClickEventArgs	groupIndex	property	true	false	false	number
+member	@syncfusion/ej2-treemap	IItemClickEventArgs	groupName	property	true	false	false	string
+member	@syncfusion/ej2-treemap	IItemClickEventArgs	item	property	true	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item
+plain	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item	data	property	false	false	false	row
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item	groupIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item	groupName	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item	isDrilled	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item	isLeafItem	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item	itemArea	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item	levelOrderName	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item	options	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item.options
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item	parent	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item.parent
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item	rect	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item.rect
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.item	weight	property	false	false	false	number
+member	@syncfusion/ej2-treemap	IItemClickEventArgs	mouseEvent	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-treemap	IItemClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IItemClickEventArgs	text	property	true	false	false	string
+member	@syncfusion/ej2-treemap	IItemClickEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	doubleClick	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	format	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	IDoubleClickEventArgs
+member	@syncfusion/ej2-treemap	IDoubleClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	IDoubleClickEventArgs	mouseEvent	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-treemap	IDoubleClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IDoubleClickEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	doubleClick	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	format	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	IDrillEndEventArgs
+member	@syncfusion/ej2-treemap	IDrillEndEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	IDrillEndEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IDrillEndEventArgs	renderItems	property	false	false	false	array
+member	@syncfusion/ej2-treemap	IDrillEndEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	format	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillEndEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	IDrillStartEventArgs
+member	@syncfusion/ej2-treemap	IDrillStartEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	IDrillStartEventArgs	childItems	property	false	true	false	null
+member	@syncfusion/ej2-treemap	IDrillStartEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-treemap	IDrillStartEventArgs	groupIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	IDrillStartEventArgs	groupName	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IDrillStartEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.item
+plain	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.item
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.item	ward	property	false	false	false	array
+member	@syncfusion/ej2-treemap	IDrillStartEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IDrillStartEventArgs	rightClick	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	IDrillStartEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	format	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IDrillStartEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	IItemHighlightEventArgs
+member	@syncfusion/ej2-treemap	IItemHighlightEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	IItemHighlightEventArgs	elements	property	false	false	false	elements
+member	@syncfusion/ej2-treemap	IItemHighlightEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-treemap	IItemHighlightEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IItemHighlightEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	format	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemHighlightEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	IItemMoveEventArgs
+member	@syncfusion/ej2-treemap	IItemMoveEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	IItemMoveEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item
+plain	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item	bed	property	true	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item	data	property	false	false	false	row
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item	groupIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item	groupName	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item	isDrilled	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item	isLeafItem	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item	itemArea	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item	levelOrderName	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item	options	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item.options
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item	parent	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item.parent
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item	rect	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item.rect
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.item	weight	property	false	false	false	number
+member	@syncfusion/ej2-treemap	IItemMoveEventArgs	mouseEvent	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-treemap	IItemMoveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IItemMoveEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	doubleClick	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	format	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	IItemRenderingEventArgs
+member	@syncfusion/ej2-treemap	IItemRenderingEventArgs	RenderItems	property	false	false	false	array
+member	@syncfusion/ej2-treemap	IItemRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	IItemRenderingEventArgs	currentItem	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem
+plain	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem	bed	property	true	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem	data	property	false	false	false	row
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem	groupIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem	groupName	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem	isDrilled	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem	isLeafItem	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem	itemArea	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem	levelOrderName	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem	options	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem.options
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem	parent	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem.parent
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem	rect	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem.rect
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.currentItem	weight	property	false	false	false	number
+member	@syncfusion/ej2-treemap	IItemRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IItemRenderingEventArgs	options	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.options
+plain	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.options
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.options	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.options.border
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.options	fill	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.options	opacity	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-treemap	IItemRenderingEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IItemRenderingEventArgs	textColor	property	false	true	false	null
+member	@syncfusion/ej2-treemap	IItemRenderingEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	doubleClick	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	format	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	IItemSelectedEventArgs
+member	@syncfusion/ej2-treemap	IItemSelectedEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	IItemSelectedEventArgs	contentItemTemplate	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IItemSelectedEventArgs	elements	property	false	false	false	elements
+member	@syncfusion/ej2-treemap	IItemSelectedEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-treemap	IItemSelectedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IItemSelectedEventArgs	text	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IItemSelectedEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	doubleClick	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	format	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	ILegendItemRenderingEventArgs
+member	@syncfusion/ej2-treemap	ILegendItemRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	ILegendItemRenderingEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-treemap	ILegendItemRenderingEventArgs	imageUrl	property	false	true	false	null
+member	@syncfusion/ej2-treemap	ILegendItemRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	ILegendItemRenderingEventArgs	shape	property	false	false	false	string
+member	@syncfusion/ej2-treemap	ILegendItemRenderingEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	doubleClick	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	format	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	ILegendRenderingEventArgs
+member	@syncfusion/ej2-treemap	ILegendRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	ILegendRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	ILegendRenderingEventArgs	position	property	false	false	false	string
+member	@syncfusion/ej2-treemap	ILegendRenderingEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	doubleClick	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	format	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	ILoadEventArgs
+member	@syncfusion/ej2-treemap	ILoadEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	ILoadEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	ILoadedEventArgs
+member	@syncfusion/ej2-treemap	ILoadedEventArgs	isResized	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	ILoadedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	ILoadedEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	doubleClick	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	format	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	IMouseMoveEventArgs
+member	@syncfusion/ej2-treemap	IMouseMoveEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	IMouseMoveEventArgs	mouseEvent	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-treemap	IMouseMoveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IMouseMoveEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	doubleClick	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	format	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	IResizeEventArgs
+member	@syncfusion/ej2-treemap	IResizeEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	IResizeEventArgs	currentSize	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.currentSize
+chain	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.currentSize	treemap.Size
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.currentSize	height	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.currentSize	width	property	false	false	false	number
+member	@syncfusion/ej2-treemap	IResizeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	IResizeEventArgs	previousSize	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.previousSize
+chain	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.previousSize	treemap.Size
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.previousSize	height	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.previousSize	width	property	false	false	false	number
+member	@syncfusion/ej2-treemap	IResizeEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	doubleClick	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	format	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	width	property	false	false	false	string
+plain	@syncfusion/ej2-treemap	ITreeMapTooltipRenderEventArgs
+member	@syncfusion/ej2-treemap	ITreeMapTooltipRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	ITreeMapTooltipRenderEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-treemap	ITreeMapTooltipRenderEventArgs	eventArgs	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-treemap	ITreeMapTooltipRenderEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item
+plain	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item	bed	property	true	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item	data	property	false	false	false	row
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item	groupIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item	groupName	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item	isDrilled	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item	isLeafItem	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item	itemArea	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item	levelOrderName	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item	options	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item.options
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item	parent	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item.parent
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item	rect	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item.rect
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.item	weight	property	false	false	false	number
+member	@syncfusion/ej2-treemap	ITreeMapTooltipRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treemap	ITreeMapTooltipRenderEventArgs	options	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.options
+plain	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.options
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.options	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.options.border
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.options	data	property	false	false	false	row
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.options	location	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.options.location
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.options	template	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.options	text	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.options	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.options.textStyle
+member	@syncfusion/ej2-treemap	ITreeMapTooltipRenderEventArgs	treemap	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap
+chain	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	treemap.TreeMap base.Component base.Base
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	background	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	border	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap.border
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	description	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	doubleClick	property	true	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	drillDownView	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	equalColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	format	property	false	true	false	null
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	height	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap.highlightSettings
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	initialDrillDown	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap.initialDrillDown
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	leafItemSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap.leafItemSettings
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap.legendSettings
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	levels	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	locale	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	margin	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap.margin
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	palette	property	false	false	false	array
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	rangeColorValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	renderDirection	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap.selectionSettings
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	theme	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap.titleSettings
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap.tooltipSettings
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	weightValuePath	property	false	false	false	string
+member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	width	property	false	false	false	string
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

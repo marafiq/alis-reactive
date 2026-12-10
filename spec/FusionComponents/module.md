@@ -787,6 +787,57 @@ Each name is gate 2's; each door is the capability it carries.
   tool by its JavaScript names, each EJ2 33.1.47's public member
   (`@syncfusion/ej2-progressbar/src/progressbar/progressbar.d.ts:18`); and the render helper
   `Html.FusionProgressBar(plan, elementId, build => ..)`.
+- `M21.N71001` new: `FusionChart`, the Chart of `@syncfusion/ej2-charts`, declared in `FusionChart.onboard.ts` and
+  written by the onboarding tool: its members, its events by EJ2's names, `ChartMouseClick` among them, and their
+  payloads; and the render helper `Html.FusionChart(plan, elementId, build => ..)`, which renders it under the
+  developer's id and writes a list handed to a DataSource as the plan writes it, refusing one that is no list
+  (M21.X43013). Each JavaScript name is EJ2 33.1.47's public member
+  (`@syncfusion/ej2-charts/src/chart/chart.d.ts:1123`).
+- `M21.N71002` new: `FusionRangeNavigator`, the RangeNavigator of `@syncfusion/ej2-charts`, declared in
+  `FusionRangeNavigator.onboard.ts` and written by the onboarding tool: its members, its events by EJ2's names,
+  `Changed` among them, and their payloads; and the render helper
+  `Html.FusionRangeNavigator(plan, elementId, build => ..)`, which renders it under the developer's id and writes a
+  list handed to a DataSource as the plan writes it, refusing one that is no list (M21.X43013). Each JavaScript name
+  is EJ2 33.1.47's public member (`@syncfusion/ej2-charts/src/range-navigator/range-navigator.d.ts:358`).
+- `M21.N71003` new: `FusionSmithchart`, the Smithchart of `@syncfusion/ej2-charts`, declared in
+  `FusionSmithchart.onboard.ts` and written by the onboarding tool: its members, its events by EJ2's names,
+  `BeforePrint` among them, and their payloads; and the render helper
+  `Html.FusionSmithchart(plan, elementId, build => ..)`, which renders it under the developer's id and writes a list
+  handed to a DataSource as the plan writes it, refusing one that is no list (M21.X43013). Each JavaScript name is EJ2
+  33.1.47's public member (`@syncfusion/ej2-charts/src/smithchart/smithchart.d.ts:160`).
+- `M21.N71004` new: `FusionSparkline`, the Sparkline of `@syncfusion/ej2-charts`, declared in
+  `FusionSparkline.onboard.ts` and written by the onboarding tool: its members, its events by EJ2's names,
+  `SparklineMouseClick` among them, and their payloads; and the render helper
+  `Html.FusionSparkline(plan, elementId, build => ..)`, which renders it under the developer's id and writes a list
+  handed to a DataSource as the plan writes it, refusing one that is no list (M21.X43013). Each JavaScript name is EJ2
+  33.1.47's public member (`@syncfusion/ej2-charts/src/sparkline/sparkline.d.ts:248`).
+- `M21.N71005` new: `FusionCircularGauge`, the CircularGauge of `@syncfusion/ej2-circulargauge`, declared in
+  `FusionCircularGauge.onboard.ts` and written by the onboarding tool: its members, its events by EJ2's names,
+  `GaugeMouseDown` among them, and their payloads; and the render helper
+  `Html.FusionCircularGauge(plan, elementId, build => ..)`, which renders it under the developer's id. Each JavaScript
+  name is EJ2 33.1.47's public member (`@syncfusion/ej2-circulargauge/src/circular-gauge/circular-gauge.d.ts:309`).
+- `M21.N71006` new: `FusionLinearGauge`, the LinearGauge of `@syncfusion/ej2-lineargauge`, declared in
+  `FusionLinearGauge.onboard.ts` and written by the onboarding tool: its members, its events by EJ2's names,
+  `GaugeMouseDown` among them, and their payloads; and the render helper
+  `Html.FusionLinearGauge(plan, elementId, build => ..)`, which renders it under the developer's id. Each JavaScript
+  name is EJ2 33.1.47's public member (`@syncfusion/ej2-lineargauge/src/linear-gauge/linear-gauge.d.ts:280`).
+- `M21.N71007` new: `FusionHeatMap`, the HeatMap of `@syncfusion/ej2-heatmap`, declared in `FusionHeatMap.onboard.ts`
+  and written by the onboarding tool: its members, its events by EJ2's names, `CellClick` among them, and their
+  payloads; and the render helper `Html.FusionHeatMap(plan, elementId, build => ..)`, which renders it under the
+  developer's id and writes a list handed to a DataSource as the plan writes it, refusing one that is no list
+  (M21.X43013). Each JavaScript name is EJ2 33.1.47's public member
+  (`@syncfusion/ej2-heatmap/src/heatmap/heatmap.d.ts:204`).
+- `M21.N71008` new: `FusionTreeMap`, the TreeMap of `@syncfusion/ej2-treemap`, declared in `FusionTreeMap.onboard.ts`
+  and written by the onboarding tool: its members, its events by EJ2's names, `ItemClick` among them, and their
+  payloads; and the render helper `Html.FusionTreeMap(plan, elementId, build => ..)`, which renders it under the
+  developer's id and writes a list handed to a DataSource as the plan writes it, refusing one that is no list
+  (M21.X43013). Each JavaScript name is EJ2 33.1.47's public member
+  (`@syncfusion/ej2-treemap/src/treemap/treemap.d.ts:338`).
+- `M21.N71009` new: `FusionMaps`, the Maps of `@syncfusion/ej2-maps`, declared in `FusionMaps.onboard.ts` and written
+  by the onboarding tool: its members, its events by EJ2's names, `Click` among them, and their payloads; and the
+  render helper `Html.FusionMaps(plan, elementId, build => ..)`, which renders it under the developer's id and writes
+  a list handed to a DataSource as the plan writes it, refusing one that is no list (M21.X43013). Each JavaScript name
+  is EJ2 33.1.47's public member (`@syncfusion/ej2-maps/src/maps/maps.d.ts:290`).
 
 The meaning `M21.D1` and the defects `M21.X1` to `M21.X4` are in `spec/FusionComponents/features.json`, on the
 features they give.

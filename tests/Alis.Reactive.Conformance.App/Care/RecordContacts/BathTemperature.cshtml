@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System.Collections.Generic
+@using Syncfusion.EJ2.LinearGauge
+@model CareDisplay
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = Model.Title;
+    var plan = Html.ReactivePlan<CareDisplay>();
+}
+<h1>@Model.Title</h1>
+@(Html.FusionLinearGauge(plan, "bath-temperature", build => build.Title(Model.Title).Width("400px").Height("300px").Axes(new List<LinearGaugeAxis> { new LinearGaugeAxis { Minimum = 30, Maximum = 45, Pointers = new List<LinearGaugePointer> { new LinearGaugePointer { Value = 38 } } } }))
+    .Reactive(gauge => gauge.GaugeMouseDown, (_, pipeline) => pipeline.Element("bath-temperature-note").Text.Set("Bath read")))
+<p id="bath-temperature-note">-</p>
+@Html.RenderPlan(plan)

@@ -163,7 +163,11 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
     }
   }, { ...setup, rowOptions: ROW_OPTIONS });
   await page.evaluate(() => {
-    for (const child of Array.from(document.body.children)) if (child instanceof HTMLElement && window.probeLicenseNotice(child)) child.remove();
+    const removeNotice = (): void => {
+      for (const child of Array.from(document.body.children)) if (child instanceof HTMLElement && window.probeLicenseNotice(child)) child.remove();
+    };
+    removeNotice();
+    new MutationObserver(removeNotice).observe(document.body, { childList: true });
   });
   const settle = async (): Promise<void> => {
     await page.evaluate((timing) => window.probeSettled(() => window.probeSeen, timing), SETTLE);

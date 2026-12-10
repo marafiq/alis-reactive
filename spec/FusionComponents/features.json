@@ -29508,6 +29508,647 @@
     }
    ],
    "verdicts": []
+  },
+  {
+   "id": "M21.F71001",
+   "summary": "FusionChart: one declaration of the Syncfusion Chart by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionChart(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan, and writes a list handed to a DataSource as the plan writes it, refusing one that is no list. Neither main nor the redesign holds a Chart slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionChart declares the EJ2 Chart by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-charts/src/chart/chart.d.ts:311), and Html.FusionChart(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionChart>(id) reaches it from any block.",
+     "doors": [
+      "M21.N71001",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "on",
+    "set",
+    "lit"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Chart as its TypeScript declares it (@syncfusion/ej2-charts/src/chart/chart.d.ts, class Chart at :311), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X71001",
+     "rung": "behavior",
+     "defect": "The render helper renders the Chart by EJ2's builder under the view's id with the view's options, EJS().Chart(elementId) (@syncfusion/ej2-charts/src/chart/chart.d.ts:311): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's ChartMouseClick listen nothing to reach, against D17.13. The rewrite's render helper renders the Chart under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X71001",
+     "page": "A ward page whose fluid intake FusionChart is rendered by Html.FusionChart(plan, \"intake-columns\", b => b.Title(\"Fluid intake by hour\").Series(..)), a line of the millilitres taken at 8, 12 and 16 o'clock, and whose ChartMouseClick sets the note under it to Chart read.",
+     "gesture": "Click the chart.",
+     "outcome": "The note under the chart reads Chart read.",
+     "opposite": "Before the gesture the note reads -, and it reads Chart read only once the chart raises chartMouseClick.",
+     "defect": "The helper renders the chart at an id the plan does not name, so the plan's listen to ChartMouseClick reaches no chart and the note keeps its dash."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F71002",
+   "summary": "FusionRangeNavigator: one declaration of the Syncfusion RangeNavigator by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionRangeNavigator(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan, and writes a list handed to a DataSource as the plan writes it, refusing one that is no list. Neither main nor the redesign holds a RangeNavigator slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionRangeNavigator declares the EJ2 RangeNavigator by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-charts/src/range-navigator/range-navigator.d.ts:40), and Html.FusionRangeNavigator(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionRangeNavigator>(id) reaches it from any block.",
+     "doors": [
+      "M21.N71002",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "on",
+    "set",
+    "lit"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's RangeNavigator as its TypeScript declares it (@syncfusion/ej2-charts/src/range-navigator/range-navigator.d.ts, class RangeNavigator at :40), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X71002",
+     "rung": "behavior",
+     "defect": "The render helper renders the RangeNavigator by EJ2's builder under the view's id with the view's options, EJS().RangeNavigator(elementId) (@syncfusion/ej2-charts/src/range-navigator/range-navigator.d.ts:40): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Changed listen nothing to reach, against D17.13. The rewrite's render helper renders the RangeNavigator under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X71002",
+     "page": "A ward page whose weight FusionRangeNavigator is rendered by Html.FusionRangeNavigator(plan, \"weight-range\", b => b.XName(\"day\").YName(\"kilograms\").DataSource(..)) over four weighings of the month, and whose Changed sets the note under it to Range chosen.",
+     "gesture": "Drag the navigator's right thumb to the left.",
+     "outcome": "The note under the range navigator reads Range chosen.",
+     "opposite": "Before the gesture the note reads -, and it reads Range chosen only once the range navigator raises changed.",
+     "defect": "The helper renders the range navigator at an id the plan does not name, so the plan's listen to Changed reaches no range navigator and the note keeps its dash."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F71003",
+   "summary": "FusionSmithchart: one declaration of the Syncfusion Smithchart by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionSmithchart(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan, and writes a list handed to a DataSource as the plan writes it, refusing one that is no list. Neither main nor the redesign holds a Smithchart slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionSmithchart declares the EJ2 Smithchart by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-charts/src/smithchart/smithchart.d.ts:33), and Html.FusionSmithchart(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionSmithchart>(id) reaches it from any block.",
+     "doors": [
+      "M21.N71003",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "on",
+    "set",
+    "do",
+    "call",
+    "lit"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Smithchart as its TypeScript declares it (@syncfusion/ej2-charts/src/smithchart/smithchart.d.ts, class Smithchart at :33), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X71003",
+     "rung": "behavior",
+     "defect": "The render helper renders the Smithchart by EJ2's builder under the view's id with the view's options, EJS().Smithchart(elementId) (@syncfusion/ej2-charts/src/smithchart/smithchart.d.ts:33): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's BeforePrint listen nothing to reach, against D17.13. The rewrite's render helper renders the Smithchart under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X71003",
+     "page": "A maintenance page whose FusionSmithchart is rendered by Html.FusionSmithchart(plan, \"nurse-call-aerial\", b => b.Title(new SmithchartTitle { Text = \"Nurse call aerial check\" }).Series(..)), four impedance readings of the aerial, with a Print the check button whose click calls the chart's Print(), and whose BeforePrint sets the note under it to Check printed.",
+     "gesture": "Click Print the check.",
+     "outcome": "The note under the Smith chart reads Check printed.",
+     "opposite": "Before the gesture the note reads -, and it reads Check printed only once the Smith chart raises beforePrint.",
+     "defect": "The helper renders the Smith chart at an id the plan does not name, so the plan's listen to BeforePrint reaches no Smith chart and the note keeps its dash."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F71004",
+   "summary": "FusionSparkline: one declaration of the Syncfusion Sparkline by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionSparkline(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan, and writes a list handed to a DataSource as the plan writes it, refusing one that is no list. Neither main nor the redesign holds a Sparkline slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionSparkline declares the EJ2 Sparkline by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-charts/src/sparkline/sparkline.d.ts:26), and Html.FusionSparkline(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionSparkline>(id) reaches it from any block.",
+     "doors": [
+      "M21.N71004",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "on",
+    "set",
+    "lit"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Sparkline as its TypeScript declares it (@syncfusion/ej2-charts/src/sparkline/sparkline.d.ts, class Sparkline at :26), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X71004",
+     "rung": "behavior",
+     "defect": "The render helper renders the Sparkline by EJ2's builder under the view's id with the view's options, EJS().Sparkline(elementId) (@syncfusion/ej2-charts/src/sparkline/sparkline.d.ts:26): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's SparklineMouseClick listen nothing to reach, against D17.13. The rewrite's render helper renders the Sparkline under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X71004",
+     "page": "A night round page whose pulse FusionSparkline is rendered by Html.FusionSparkline(plan, \"pulse-trend\", b => b.XName(\"hour\").YName(\"pulse\").DataSource(..)) over three hourly pulses, and whose SparklineMouseClick sets the note under it to Pulse read.",
+     "gesture": "Click the sparkline.",
+     "outcome": "The note under the sparkline reads Pulse read.",
+     "opposite": "Before the gesture the note reads -, and it reads Pulse read only once the sparkline raises sparklineMouseClick.",
+     "defect": "The helper renders the sparkline at an id the plan does not name, so the plan's listen to SparklineMouseClick reaches no sparkline and the note keeps its dash."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F71005",
+   "summary": "FusionCircularGauge: one declaration of the Syncfusion CircularGauge by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionCircularGauge(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a CircularGauge slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionCircularGauge declares the EJ2 CircularGauge by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-circulargauge/src/circular-gauge/circular-gauge.d.ts:39), and Html.FusionCircularGauge(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionCircularGauge>(id) reaches it from any block.",
+     "doors": [
+      "M21.N71005",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "on",
+    "set",
+    "lit"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's CircularGauge as its TypeScript declares it (@syncfusion/ej2-circulargauge/src/circular-gauge/circular-gauge.d.ts, class CircularGauge at :39), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X71005",
+     "rung": "behavior",
+     "defect": "The render helper renders the CircularGauge by EJ2's builder under the view's id with the view's options, EJS().CircularGauge(elementId) (@syncfusion/ej2-circulargauge/src/circular-gauge/circular-gauge.d.ts:39): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's GaugeMouseDown listen nothing to reach, against D17.13. The rewrite's render helper renders the CircularGauge under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X71005",
+     "page": "A room page whose FusionCircularGauge is rendered by Html.FusionCircularGauge(plan, \"room-temperature\", b => b.Title(\"Room temperature\").Axes(..)), a dial from 10 to 30 with its needle at 21, and whose GaugeMouseDown sets the note under it to Temperature read.",
+     "gesture": "Press the gauge.",
+     "outcome": "The note under the circular gauge reads Temperature read.",
+     "opposite": "Before the gesture the note reads -, and it reads Temperature read only once the circular gauge raises gaugeMouseDown.",
+     "defect": "The helper renders the circular gauge at an id the plan does not name, so the plan's listen to GaugeMouseDown reaches no circular gauge and the note keeps its dash."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F71006",
+   "summary": "FusionLinearGauge: one declaration of the Syncfusion LinearGauge by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionLinearGauge(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a LinearGauge slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionLinearGauge declares the EJ2 LinearGauge by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-lineargauge/src/linear-gauge/linear-gauge.d.ts:34), and Html.FusionLinearGauge(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionLinearGauge>(id) reaches it from any block.",
+     "doors": [
+      "M21.N71006",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "on",
+    "set",
+    "lit"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's LinearGauge as its TypeScript declares it (@syncfusion/ej2-lineargauge/src/linear-gauge/linear-gauge.d.ts, class LinearGauge at :34), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X71006",
+     "rung": "behavior",
+     "defect": "The render helper renders the LinearGauge by EJ2's builder under the view's id with the view's options, EJS().LinearGauge(elementId) (@syncfusion/ej2-lineargauge/src/linear-gauge/linear-gauge.d.ts:34): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's GaugeMouseDown listen nothing to reach, against D17.13. The rewrite's render helper renders the LinearGauge under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X71006",
+     "page": "A bathing page whose FusionLinearGauge is rendered by Html.FusionLinearGauge(plan, \"bath-temperature\", b => b.Title(\"Bath temperature\").Axes(..)), a scale from 30 to 45 with its pointer at 38, and whose GaugeMouseDown sets the note under it to Bath read.",
+     "gesture": "Press the gauge.",
+     "outcome": "The note under the linear gauge reads Bath read.",
+     "opposite": "Before the gesture the note reads -, and it reads Bath read only once the linear gauge raises gaugeMouseDown.",
+     "defect": "The helper renders the linear gauge at an id the plan does not name, so the plan's listen to GaugeMouseDown reaches no linear gauge and the note keeps its dash."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F71007",
+   "summary": "FusionHeatMap: one declaration of the Syncfusion HeatMap by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionHeatMap(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan, and writes a list handed to a DataSource as the plan writes it, refusing one that is no list. Neither main nor the redesign holds a HeatMap slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionHeatMap declares the EJ2 HeatMap by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-heatmap/src/heatmap/heatmap.d.ts:42), and Html.FusionHeatMap(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionHeatMap>(id) reaches it from any block.",
+     "doors": [
+      "M21.N71007",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "on",
+    "set",
+    "lit"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's HeatMap as its TypeScript declares it (@syncfusion/ej2-heatmap/src/heatmap/heatmap.d.ts, class HeatMap at :42), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X71007",
+     "rung": "behavior",
+     "defect": "The render helper renders the HeatMap by EJ2's builder under the view's id with the view's options, EJS().HeatMap(elementId) (@syncfusion/ej2-heatmap/src/heatmap/heatmap.d.ts:42): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's CellClick listen nothing to reach, against D17.13. The rewrite's render helper renders the HeatMap under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X71007",
+     "page": "A visits page whose FusionHeatMap is rendered by Html.FusionHeatMap(plan, \"visit-hours\", b => b.TitleSettings(new HeatMapTitle { Text = \"Visits by day\" }).DataSource(..)), two rows of three counts, and whose CellClick sets the note under it to Visits read.",
+     "gesture": "Click the heat map's second cell.",
+     "outcome": "The note under the heat map reads Visits read.",
+     "opposite": "Before the gesture the note reads -, and it reads Visits read only once the heat map raises cellClick.",
+     "defect": "The helper renders the heat map at an id the plan does not name, so the plan's listen to CellClick reaches no heat map and the note keeps its dash."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F71008",
+   "summary": "FusionTreeMap: one declaration of the Syncfusion TreeMap by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionTreeMap(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan, and writes a list handed to a DataSource as the plan writes it, refusing one that is no list. Neither main nor the redesign holds a TreeMap slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionTreeMap declares the EJ2 TreeMap by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-treemap/src/treemap/treemap.d.ts:41), and Html.FusionTreeMap(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionTreeMap>(id) reaches it from any block.",
+     "doors": [
+      "M21.N71008",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "on",
+    "set",
+    "lit"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's TreeMap as its TypeScript declares it (@syncfusion/ej2-treemap/src/treemap/treemap.d.ts, class TreeMap at :41), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X71008",
+     "rung": "behavior",
+     "defect": "The render helper renders the TreeMap by EJ2's builder under the view's id with the view's options, EJS().TreeMap(elementId) (@syncfusion/ej2-treemap/src/treemap/treemap.d.ts:41): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's ItemClick listen nothing to reach, against D17.13. The rewrite's render helper renders the TreeMap under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X71008",
+     "page": "A bed board page whose FusionTreeMap is rendered by Html.FusionTreeMap(plan, \"beds-by-ward\", b => b.WeightValuePath(\"beds\").LeafItemSettings(new TreeMapLeafItemSettings { LabelPath = \"ward\" }).DataSource(..)), North with five beds and South with three, and whose ItemClick sets the note under it to Ward read.",
+     "gesture": "Click North's tile.",
+     "outcome": "The note under the tree map reads Ward read.",
+     "opposite": "Before the gesture the note reads -, and it reads Ward read only once the tree map raises itemClick.",
+     "defect": "The helper renders the tree map at an id the plan does not name, so the plan's listen to ItemClick reaches no tree map and the note keeps its dash."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F71009",
+   "summary": "FusionMaps: one declaration of the Syncfusion Maps by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionMaps(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan, and writes a list handed to a DataSource as the plan writes it, refusing one that is no list. Neither main nor the redesign holds a Maps slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionMaps declares the EJ2 Maps by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-maps/src/maps/maps.d.ts:53), and Html.FusionMaps(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionMaps>(id) reaches it from any block.",
+     "doors": [
+      "M21.N71009",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "on",
+    "set",
+    "lit"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Maps as its TypeScript declares it (@syncfusion/ej2-maps/src/maps/maps.d.ts, class Maps at :53), read member by member by the onboarding tool; and the browser.",
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "defects": [
+    {
+     "id": "M21.X71009",
+     "rung": "behavior",
+     "defect": "The render helper renders the Maps by EJ2's builder under the view's id with the view's options, EJS().Maps(elementId) (@syncfusion/ej2-maps/src/maps/maps.d.ts:53): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's Click listen nothing to reach, against D17.13. The rewrite's render helper renders the Maps under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X71009",
+     "page": "A floor plan page whose FusionMaps is rendered by Html.FusionMaps(plan, \"wing-map\", b => b.TitleSettings(new MapsTitleSettings { Text = \"Wings of the home\" }).Layers(..)), one layer of two wing shapes, North and South, and whose Click sets the note under it to Wing read.",
+     "gesture": "Click the map.",
+     "outcome": "The note under the map reads Wing read.",
+     "opposite": "Before the gesture the note reads -, and it reads Wing read only once the map raises click.",
+     "defect": "The helper renders the map at an id the plan does not name, so the plan's listen to Click reaches no map and the note keeps its dash."
+    }
+   ],
+   "verdicts": []
   }
  ]
 }

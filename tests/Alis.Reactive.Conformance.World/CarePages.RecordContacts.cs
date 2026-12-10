@@ -71,6 +71,24 @@ public static partial class CarePages
     public const string ContactEmails = RecordContacts + "contact-emails";
 
     public const string ContactLinks = RecordContacts + "contact-links";
+
+    public const string IntakeColumns = RecordContacts + "intake-columns";
+
+    public const string WeightRange = RecordContacts + "weight-range";
+
+    public const string NurseCallAerial = RecordContacts + "nurse-call-aerial";
+
+    public const string PulseTrend = RecordContacts + "pulse-trend";
+
+    public const string RoomTemperature = RecordContacts + "room-temperature";
+
+    public const string BathTemperature = RecordContacts + "bath-temperature";
+
+    public const string VisitHours = RecordContacts + "visit-hours";
+
+    public const string BedsByWard = RecordContacts + "beds-by-ward";
+
+    public const string WingMap = RecordContacts + "wing-map";
 }
 
 public static partial class CareEndpoints

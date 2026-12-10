@@ -13,8 +13,8 @@ import { generate } from "./generate.ts";
 import type { SliceModel } from "./ir.ts";
 import { camel, enumMember } from "./names.ts";
 import { unpinnedOutcomes } from "./onboard.ts";
-import { answerOf } from "./page.ts";
-import { performed, setupOf, watchedOf } from "./probe.ts";
+import { answerOf, launch, openPage } from "./page.ts";
+import { ended, performed, probeOf, setupOf, watchedOf } from "./probe.ts";
 import { skipTexts } from "./reasons.ts";
 import { filesProblems, readRecord, recordRows, takesNullProblems, unraisedProblems, type Call, type RecordInput } from "./record.ts";
 import { components, repository, work } from "./repository.ts";
@@ -1952,6 +1952,52 @@ invariant("A call the page raises from a timer after a gesture is recorded: a ge
     await assert.rejects(settled(() => growing, SETTLE), { message: "the calls the probe saw still grew 10000 ms after a gesture: progress" });
   } finally {
     clearInterval(progress);
+  }
+});
+
+invariant("A gesture reads an element's box once the element shows, for at most 5000 ms, and ends once the event it is named for is recorded, for at most 10000 ms, and then once the calls the probe saw stop growing, so an event its gesture raises after more than 1000 ms of quiet is recorded.", async () => {
+  const browser = await launch();
+  try {
+    const page = await browser.newPage();
+    await page.setContent('<div id="late" style="display: none">Late</div><button id="raise">Raise</button>');
+    await page.addScriptTag({ content: "window.probeSettled = " + settled.toString() + ";" });
+    await page.evaluate(() => {
+      window.probeSeen = [];
+      window.probeWatching = ["raised"];
+      setTimeout(() => {
+        document.getElementById("late")?.style.setProperty("display", "block");
+      }, 300);
+      document.getElementById("raise")?.addEventListener("click", () => {
+        setTimeout(() => {
+          window.probeSeen.push({ name: "raised", value: { type: "object", members: {} }, rest: [] });
+        }, 1500);
+      });
+    });
+    const box = await probeOf(page).box(page.locator("#late"));
+    assert.ok(box.width > 0 && box.height > 0);
+    await page.locator("#raise").click();
+    await ended(page, "raised", () => page.evaluate((timing) => window.probeSettled(() => window.probeSeen, timing), SETTLE));
+    assert.deepEqual(await page.evaluate(() => window.probeSeen.map((call) => call.name)), ["raised"]);
+  } finally {
+    await browser.close();
+  }
+});
+
+invariant("The probe page removes EJ2's license notice each time EJ2 adds it, for the page's whole life, so a notice a later component adds never takes the pointer from the subject.", async () => {
+  const browser = await launch();
+  try {
+    const errors: string[] = [];
+    const { page } = await openPage(browser, { html: '<button id="subject">Send</button>', global: "ej.buttons.Button", generic: null, options: { content: "Send" }, inject: [], watching: [], animated: false, speech: null }, errors);
+    await page.evaluate(() => {
+      const notice = document.createElement("div");
+      notice.setAttribute("style", "position: fixed; inset: 0; z-index: 999999999; background: #EEF2FF;");
+      document.body.appendChild(notice);
+    });
+    await page.locator("#subject").click();
+    assert.equal(await page.locator("body > div").count(), 0);
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
   }
 });
 

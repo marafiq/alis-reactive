@@ -4795,6 +4795,69 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F71001 M21.X71001 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/IntakeColumns.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F71002 M21.X71002 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/WeightRange.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F71003 M21.X71003 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/NurseCallAerial.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F71004 M21.X71004 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/PulseTrend.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F71005 M21.X71005 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/RoomTemperature.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F71006 M21.X71006 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/BathTemperature.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F71007 M21.X71007 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/VisitHours.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F71008 M21.X71008 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/BedsByWard.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F71009 M21.X71009 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/WingMap.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F8 M21.X1004 0": {
     "modules": [],
     "views": [

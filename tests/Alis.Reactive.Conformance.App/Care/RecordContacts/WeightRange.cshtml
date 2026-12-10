@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System.Collections.Generic
+@using Syncfusion.EJ2.Charts
+@model CareDisplay
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = Model.Title;
+    var plan = Html.ReactivePlan<CareDisplay>();
+}
+<h1>@Model.Title</h1>
+@(Html.FusionRangeNavigator(plan, "weight-range", build => build.Width("600px").ValueType(RangeValueType.Double).XName("day").YName("kilograms").DataSource(new[] { new { day = 1, kilograms = 70 }, new { day = 10, kilograms = 71 }, new { day = 20, kilograms = 69 }, new { day = 30, kilograms = 70 } }))
+    .Reactive(range => range.Changed, (_, pipeline) => pipeline.Element("weight-range-note").Text.Set("Range chosen")))
+<p id="weight-range-note">-</p>
+@Html.RenderPlan(plan)

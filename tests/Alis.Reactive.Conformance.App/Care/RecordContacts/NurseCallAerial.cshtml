@@ -1,0 +1,21 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System.Collections.Generic
+@using Syncfusion.EJ2.Charts
+@model CareDisplay
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = Model.Title;
+    var plan = Html.ReactivePlan<CareDisplay>();
+}
+<h1>@Model.Title</h1>
+@(Html.FusionSmithchart(plan, "nurse-call-aerial", build => build.Width("600px").Height("400px").Title(new SmithchartTitle { Text = Model.Title }).Series(new List<SmithchartSmithchartSeries> { new SmithchartSmithchartSeries { Name = "Aerial", Resistance = "resistance", Reactance = "reactance", DataSource = new[] { new { resistance = 0.0, reactance = 0.05 }, new { resistance = 0.3, reactance = 0.1 }, new { resistance = 0.5, reactance = 0.2 }, new { resistance = 1.0, reactance = 0.4 } }, Marker = new SmithchartSeriesMarker { Visible = true } } }))
+    .Reactive(chart => chart.BeforePrint, (_, pipeline) => pipeline.Element("nurse-call-aerial-note").Text.Set("Check printed")))
+<button type="button" @Html.Raises(plan, CareDisplays.PrintTheCheck)>Print the check</button>
+@{
+    Html.On(plan, trigger => trigger.CustomEvent(CareDisplays.PrintTheCheck, pipeline => pipeline.Component<FusionSmithchart>("nurse-call-aerial").Print()));
+}
+<p id="nurse-call-aerial-note">-</p>
+@Html.RenderPlan(plan)

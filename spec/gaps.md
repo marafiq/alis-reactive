@@ -188,6 +188,24 @@ leaves this file with the unit that closes it, or with the owner's decision that
     SpeechRecognition in for the conformance page's browser (the owner's decision), and a browser test that presses
     the button and reads what a listen shows.
 
+35. **StockChart has no slice.** Its slice script was probed at 3cb195b40 and refused: legendClick, onZooming,
+    pointClick, tooltipRender and noDataTemplate were not raised by its gestures, and it named no reason for them.
+    StockChart raises tooltipRender and onZooming only from handlers it sets on the Chart it builds inside it
+    (`@syncfusion/ej2-charts/src/stock-chart/renderer/cartesian-chart.js:62-63`, `:87`); why the probe's hover and zoom
+    raised neither is not found. The slice script is not kept. It closes with a slice script whose gestures raise each
+    of the five, or that names EJ2's line for each a page never hears, and the slice onboarded.
+36. **Sankey has no slice.** In Chromium at 3cb195b40, on a page that builds a Sankey of three nodes and two links as
+    the probe builds a component, document.elementFromPoint at a node's centre and at a link's centre returns the
+    chart's border rect, `<id>_border`, so no pointer gesture raises nodeClick, nodeEnter, nodeLeave, linkClick,
+    linkEnter, linkLeave or tooltipRendering; and exportCompleted is declared
+    (`@syncfusion/ej2-charts/src/sankey/sankey.d.ts:209`) and raised by no line of sankey.js. The cause is not found,
+    and no slice script was written. It closes with the cause found and a slice script whose gestures reach the nodes
+    and links.
+37. **AccumulationChart has no slice.** Its slice script was refused on both of its runs at 3cb195b40: the first
+    because noDataTemplate was not raised and named no reason, the second because a page whose one series holds no
+    points and a noDataTemplate threw in EJ2's renderNoDataTemplate as it compiled the template. The slice script is
+    not kept. It closes with a slice script whose own page raises noDataTemplate with a template EJ2 compiles, and
+    the slice onboarded.
 
 ## The browser tests
 

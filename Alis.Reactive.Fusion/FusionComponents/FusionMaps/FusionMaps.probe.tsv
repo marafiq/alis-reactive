@@ -1,0 +1,1421 @@
+probe	1	33.1.47
+observed	animationComplete
+argument	animationComplete	0	object	false
+observed	annotationRendering
+argument	annotationRendering	0	object	false
+observed	beforePrint
+argument	beforePrint	0	object	false
+observed	bubbleClick
+argument	bubbleClick	0	object	false
+observed	bubbleMouseMove
+argument	bubbleMouseMove	0	object	false
+observed	bubbleRendering
+argument	bubbleRendering	0	object	false
+observed	click
+argument	click	0	object	false
+observed	dataLabelRendering
+argument	dataLabelRendering	0	object	false
+observed	doubleClick
+argument	doubleClick	0	object	false
+observed	itemHighlight
+argument	itemHighlight	0	object	false
+observed	itemSelection
+argument	itemSelection	0	object	false
+observed	layerRendering
+argument	layerRendering	0	object	false
+observed	legendRendering
+argument	legendRendering	0	object	false
+observed	load
+argument	load	0	object	false
+observed	loaded
+argument	loaded	0	object	false
+observed	markerClick
+argument	markerClick	0	object	false
+observed	markerClusterClick
+argument	markerClusterClick	0	object	false
+observed	markerClusterMouseMove
+argument	markerClusterMouseMove	0	object	false
+observed	markerClusterRendering
+argument	markerClusterRendering	0	object	false
+observed	markerDragEnd
+argument	markerDragEnd	0	object	false
+observed	markerDragStart
+argument	markerDragStart	0	object	false
+observed	markerMouseMove
+argument	markerMouseMove	0	object	false
+observed	markerRendering
+argument	markerRendering	0	object	false
+observed	mouseMove
+argument	mouseMove	0	object	false
+unraised	onclick
+observed	pan
+argument	pan	0	object	false
+observed	panComplete
+argument	panComplete	0	object	false
+observed	resize
+argument	resize	0	object	false
+observed	rightClick
+argument	rightClick	0	object	false
+observed	shapeHighlight
+argument	shapeHighlight	0	object	false
+observed	shapeRendering
+argument	shapeRendering	0	object	false
+observed	shapeSelected
+argument	shapeSelected	0	object	false
+observed	tooltipRender
+argument	tooltipRender	0	object	false
+observed	tooltipRenderComplete
+argument	tooltipRenderComplete	0	object	false
+observed	zoom
+argument	zoom	0	object	false
+observed	zoomComplete
+argument	zoomComplete	0	object	false
+plain	@syncfusion/ej2-maps	IAnimationCompleteEventArgs
+member	@syncfusion/ej2-maps	IAnimationCompleteEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IAnimationCompleteEventArgs	element	property	false	false	false	string
+member	@syncfusion/ej2-maps	IAnimationCompleteEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	format	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	tooltipDisplayMode	property	true	false	false	string
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IAnimationCompleteEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-maps	IAnnotationRenderingEventArgs
+member	@syncfusion/ej2-maps	IAnnotationRenderingEventArgs	annotation	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IAnnotationRenderingEventArgs.annotation
+chain	@syncfusion/ej2-maps	Maps.IAnnotationRenderingEventArgs.annotation	maps.Annotation base.ChildProperty
+member	@syncfusion/ej2-maps	Maps.IAnnotationRenderingEventArgs.annotation	content	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IAnnotationRenderingEventArgs.annotation	horizontalAlignment	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IAnnotationRenderingEventArgs.annotation	verticalAlignment	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IAnnotationRenderingEventArgs.annotation	x	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IAnnotationRenderingEventArgs.annotation	y	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IAnnotationRenderingEventArgs.annotation	zIndex	property	false	false	false	string
+member	@syncfusion/ej2-maps	IAnnotationRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IAnnotationRenderingEventArgs	content	property	false	false	false	string
+member	@syncfusion/ej2-maps	IAnnotationRenderingEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-maps	IPrintEventArgs
+member	@syncfusion/ej2-maps	IPrintEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IPrintEventArgs	htmlContent	property	false	false	false	element
+member	@syncfusion/ej2-maps	IPrintEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-maps	IBubbleClickEventArgs
+member	@syncfusion/ej2-maps	IBubbleClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IBubbleClickEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.data
+plain	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.data
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.data	taken	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.data	ward	property	false	false	false	string
+member	@syncfusion/ej2-maps	IBubbleClickEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	format	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	onclick	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	shapeSelected	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	tooltipDisplayMode	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IBubbleClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IBubbleClickEventArgs	target	property	false	false	false	string
+member	@syncfusion/ej2-maps	IBubbleClickEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-maps	IBubbleClickEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-maps	IBubbleMoveEventArgs
+member	@syncfusion/ej2-maps	IBubbleMoveEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IBubbleMoveEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.data
+plain	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.data
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.data	taken	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.data	ward	property	false	false	false	string
+member	@syncfusion/ej2-maps	IBubbleMoveEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	format	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	onclick	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	shapeSelected	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	tooltipDisplayMode	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IBubbleMoveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IBubbleMoveEventArgs	target	property	false	false	false	string
+member	@syncfusion/ej2-maps	IBubbleMoveEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-maps	IBubbleMoveEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-maps	IBubbleRenderingEventArgs
+member	@syncfusion/ej2-maps	IBubbleRenderingEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.border
+plain	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.border
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.border	color	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.border	opacity	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.border	width	property	false	false	false	number
+member	@syncfusion/ej2-maps	IBubbleRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IBubbleRenderingEventArgs	cx	property	false	false	false	number
+member	@syncfusion/ej2-maps	IBubbleRenderingEventArgs	cy	property	false	false	false	number
+member	@syncfusion/ej2-maps	IBubbleRenderingEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.data
+plain	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.data
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.data	taken	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.data	ward	property	false	false	false	string
+member	@syncfusion/ej2-maps	IBubbleRenderingEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-maps	IBubbleRenderingEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	format	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	tooltipDisplayMode	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IBubbleRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IBubbleRenderingEventArgs	radius	property	false	false	false	number
+plain	@syncfusion/ej2-maps	IMouseEventArgs
+member	@syncfusion/ej2-maps	IMouseEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IMouseEventArgs	isShapeSelected	property	false	true	false	boolean
+member	@syncfusion/ej2-maps	IMouseEventArgs	latitude	property	false	true	false	number
+member	@syncfusion/ej2-maps	IMouseEventArgs	longitude	property	false	true	false	number
+member	@syncfusion/ej2-maps	IMouseEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMouseEventArgs	target	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMouseEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMouseEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-maps	ILabelRenderingEventArgs
+member	@syncfusion/ej2-maps	ILabelRenderingEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.border
+plain	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.border
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.border	color	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.border	opacity	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.border	width	property	false	false	false	number
+member	@syncfusion/ej2-maps	ILabelRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	ILabelRenderingEventArgs	datalabel	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.datalabel
+chain	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.datalabel	maps.DataLabelSettings base.ChildProperty
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.datalabel	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.datalabel	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.datalabel.border
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.datalabel	fill	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.datalabel	intersectionAction	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.datalabel	labelPath	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.datalabel	smartLabelMode	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.datalabel	template	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.datalabel	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.datalabel.textStyle
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.datalabel	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	ILabelRenderingEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-maps	ILabelRenderingEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	format	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	tooltipDisplayMode	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	ILabelRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	ILabelRenderingEventArgs	offsetX	property	false	false	false	number
+member	@syncfusion/ej2-maps	ILabelRenderingEventArgs	offsetY	property	false	false	false	number
+member	@syncfusion/ej2-maps	ILabelRenderingEventArgs	template	property	false	false	false	string
+member	@syncfusion/ej2-maps	ILabelRenderingEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-maps	ISelectionEventArgs
+member	@syncfusion/ej2-maps	ISelectionEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.border
+plain	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.border
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.border	color	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.border	opacity	property	false	true	false	number
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.border	width	property	false	false	false	number
+member	@syncfusion/ej2-maps	ISelectionEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	ISelectionEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.data
+plain	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.data
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.data	taken	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.data	ward	property	false	false	false	string
+member	@syncfusion/ej2-maps	ISelectionEventArgs	fill	property	false	true	false	string
+member	@syncfusion/ej2-maps	ISelectionEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	format	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	tooltipDisplayMode	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	ISelectionEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	ISelectionEventArgs	opacity	property	false	false	false	number
+member	@syncfusion/ej2-maps	ISelectionEventArgs	shapeData	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.shapeData
+plain	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.shapeData
+member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.shapeData	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	ISelectionEventArgs	target	property	false	false	false	string
+plain	@syncfusion/ej2-maps	ILayerRenderingEventArgs
+member	@syncfusion/ej2-maps	ILayerRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	ILayerRenderingEventArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-maps	ILayerRenderingEventArgs	layer	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer
+chain	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	maps.LayerSettings base.ChildProperty
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	bubbleSettings	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	dataLabelSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer.dataLabelSettings
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	geometryType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer.highlightSettings
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	initialShapeSelection	property	true	false	false	array
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	markerClusterSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer.markerClusterSettings
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	markerSettings	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	navigationLineSettings	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	polygonSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer.polygonSettings
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer.selectionSettings
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	shapeData	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer.shapeData
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	shapeDataPath	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	shapePropertyPath	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	shapeSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer.shapeSettings
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer.tooltipSettings
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	type	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	urlTemplate	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.layer	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	ILayerRenderingEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	format	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	tooltipDisplayMode	property	true	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	ILayerRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	ILayerRenderingEventArgs	visible	property	false	false	false	boolean
+plain	@syncfusion/ej2-maps	ILegendRenderingEventArgs
+member	@syncfusion/ej2-maps	ILegendRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	ILegendRenderingEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-maps	ILegendRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	ILegendRenderingEventArgs	shape	property	false	false	false	string
+member	@syncfusion/ej2-maps	ILegendRenderingEventArgs	shapeBorder	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILegendRenderingEventArgs.shapeBorder
+chain	@syncfusion/ej2-maps	Maps.ILegendRenderingEventArgs.shapeBorder	maps.Border base.ChildProperty
+member	@syncfusion/ej2-maps	Maps.ILegendRenderingEventArgs.shapeBorder	color	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILegendRenderingEventArgs.shapeBorder	opacity	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILegendRenderingEventArgs.shapeBorder	width	property	false	false	false	number
+member	@syncfusion/ej2-maps	ILegendRenderingEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-maps	ILoadEventArgs
+member	@syncfusion/ej2-maps	ILoadEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	format	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	tooltipDisplayMode	property	true	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	ILoadEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-maps	ILoadedEventArgs
+member	@syncfusion/ej2-maps	ILoadedEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	ILoadedEventArgs	isResized	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	ILoadedEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	format	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	tooltipDisplayMode	property	true	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	ILoadedEventArgs	maxLatitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	ILoadedEventArgs	maxLongitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	ILoadedEventArgs	minLatitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	ILoadedEventArgs	minLongitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	ILoadedEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-maps	IMarkerClickEventArgs
+member	@syncfusion/ej2-maps	IMarkerClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IMarkerClickEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.data
+plain	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.data
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.data	latitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.data	longitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.data	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerClickEventArgs	latitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerClickEventArgs	longitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerClickEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	format	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	tooltipDisplayMode	property	true	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IMarkerClickEventArgs	marker	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker
+chain	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	maps.MarkerSettings maps.MarkerBase base.ChildProperty
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	animationDelay	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker.border
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	clusterSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker.clusterSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	dashArray	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	enableDrag	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	fill	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	height	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	heightValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker.highlightSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	imageUrl	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	imageUrlValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	latitudeValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	longitudeValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	offset	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker.offset
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	opacity	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker.selectionSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	shape	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	shapeValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	template	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker.tooltipSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	width	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.marker	widthValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	IMarkerClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerClickEventArgs	target	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerClickEventArgs	value	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerClickEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerClickEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-maps	IMarkerClusterClickEventArgs
+member	@syncfusion/ej2-maps	IMarkerClusterClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IMarkerClusterClickEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.data
+plain	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.data
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.data	clusterCollection	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.data	data	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.data.data
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.data	markCollection	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.data	marker	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.data.marker
+member	@syncfusion/ej2-maps	IMarkerClusterClickEventArgs	latitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerClusterClickEventArgs	longitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerClusterClickEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterClickEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IMarkerClusterClickEventArgs	markerClusterCollection	property	false	false	false	array
+member	@syncfusion/ej2-maps	IMarkerClusterClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerClusterClickEventArgs	target	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerClusterClickEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerClusterClickEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-maps	IMarkerClusterMoveEventArgs
+member	@syncfusion/ej2-maps	IMarkerClusterMoveEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IMarkerClusterMoveEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.data
+plain	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.data
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.data	latitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.data	longitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.data	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerClusterMoveEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterMoveEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IMarkerClusterMoveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerClusterMoveEventArgs	target	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerClusterMoveEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerClusterMoveEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-maps	IMarkerClusterRenderingEventArgs
+member	@syncfusion/ej2-maps	IMarkerClusterRenderingEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.border
+chain	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.border	maps.Border base.ChildProperty
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.border	color	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.border	opacity	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.border	width	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerClusterRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IMarkerClusterRenderingEventArgs	cluster	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster
+chain	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster	maps.MarkerClusterSettings base.ChildProperty
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster	allowClustering	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster	allowDeepClustering	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster.border
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster	fill	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster	height	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster	imageUrl	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster	labelStyle	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster.labelStyle
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster	opacity	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster	shape	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.cluster	width	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerClusterRenderingEventArgs	data	property	false	true	false	null
+member	@syncfusion/ej2-maps	IMarkerClusterRenderingEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerClusterRenderingEventArgs	height	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerClusterRenderingEventArgs	imageUrl	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerClusterRenderingEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerClusterRenderingEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IMarkerClusterRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerClusterRenderingEventArgs	shape	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerClusterRenderingEventArgs	width	property	false	false	false	number
+plain	@syncfusion/ej2-maps	IMarkerDragEventArgs
+member	@syncfusion/ej2-maps	IMarkerDragEventArgs	dataIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerDragEventArgs	latitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerDragEventArgs	layerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerDragEventArgs	longitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerDragEventArgs	markerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerDragEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerDragEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerDragEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-maps	IMarkerMoveEventArgs
+member	@syncfusion/ej2-maps	IMarkerMoveEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IMarkerMoveEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.data
+plain	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.data
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.data	latitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.data	longitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.data	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerMoveEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	format	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	tooltipDisplayMode	property	true	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IMarkerMoveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerMoveEventArgs	target	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerMoveEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerMoveEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-maps	IMarkerRenderingEventArgs
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.border
+chain	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.border	maps.Border base.ChildProperty
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.border	color	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.border	opacity	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.border	width	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.data
+plain	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.data
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.data	latitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.data	longitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.data	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	height	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	imageUrl	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	imageUrlValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	format	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	tooltipDisplayMode	property	true	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	marker	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker
+chain	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	maps.MarkerSettings maps.MarkerBase base.ChildProperty
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	animationDelay	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	animationDuration	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker.border
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	clusterSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker.clusterSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	colorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	dashArray	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	enableDrag	property	true	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	fill	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	height	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	heightValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	highlightSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker.highlightSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	imageUrl	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	imageUrlValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	initialMarkerSelection	property	true	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	latitudeValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	longitudeValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	offset	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker.offset
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	opacity	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker.selectionSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	shape	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	shapeValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	template	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker.tooltipSettings
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	width	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.marker	widthValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	shape	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	shapeValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	template	property	false	true	false	null
+member	@syncfusion/ej2-maps	IMarkerRenderingEventArgs	width	property	false	false	false	number
+plain	@syncfusion/ej2-maps	IMouseMoveEventArgs
+member	@syncfusion/ej2-maps	IMouseMoveEventArgs	latitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMouseMoveEventArgs	longitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMouseMoveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMouseMoveEventArgs	target	property	false	false	false	element
+member	@syncfusion/ej2-maps	IMouseMoveEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMouseMoveEventArgs	y	property	false	false	false	number
+plain	@syncfusion/ej2-maps	IMapPanEventArgs
+member	@syncfusion/ej2-maps	IMapPanEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IMapPanEventArgs	latitude	property	true	false	false	number
+member	@syncfusion/ej2-maps	IMapPanEventArgs	longitude	property	true	false	false	number
+member	@syncfusion/ej2-maps	IMapPanEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	format	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	onclick	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	shapeSelected	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	tooltipDisplayMode	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IMapPanEventArgs	maxLatitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMapPanEventArgs	maxLongitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMapPanEventArgs	minLatitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMapPanEventArgs	minLongitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMapPanEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMapPanEventArgs	scale	property	false	false	false	mixed:number|object
+member	@syncfusion/ej2-maps	IMapPanEventArgs	tileTranslatePoint	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.tileTranslatePoint
+plain	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.tileTranslatePoint
+member	@syncfusion/ej2-maps	IMapPanEventArgs	tileZoomLevel	property	false	true	false	object
+type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.tileZoomLevel
+plain	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.tileZoomLevel
+member	@syncfusion/ej2-maps	IMapPanEventArgs	translatePoint	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.translatePoint
+plain	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.translatePoint
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.translatePoint	current	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.translatePoint.current
+member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.translatePoint	previous	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.translatePoint.previous
+member	@syncfusion/ej2-maps	IMapPanEventArgs	type	property	true	false	false	string
+plain	@syncfusion/ej2-maps	IResizeEventArgs
+member	@syncfusion/ej2-maps	IResizeEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IResizeEventArgs	currentSize	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IResizeEventArgs.currentSize
+chain	@syncfusion/ej2-maps	Maps.IResizeEventArgs.currentSize	maps.Size
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.currentSize	height	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.currentSize	width	property	false	false	false	number
+member	@syncfusion/ej2-maps	IResizeEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	format	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	onclick	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	shapeSelected	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	tooltipDisplayMode	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IResizeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IResizeEventArgs	previousSize	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IResizeEventArgs.previousSize
+chain	@syncfusion/ej2-maps	Maps.IResizeEventArgs.previousSize	maps.Size
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.previousSize	height	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.previousSize	width	property	false	false	false	number
+plain	@syncfusion/ej2-maps	IShapeSelectedEventArgs
+member	@syncfusion/ej2-maps	IShapeSelectedEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.border
+plain	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.border
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.border	color	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.border	opacity	property	false	true	false	number
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.border	width	property	false	false	false	number
+member	@syncfusion/ej2-maps	IShapeSelectedEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IShapeSelectedEventArgs	data	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.data
+plain	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.data
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.data	taken	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.data	ward	property	false	false	false	string
+member	@syncfusion/ej2-maps	IShapeSelectedEventArgs	fill	property	false	true	false	string
+member	@syncfusion/ej2-maps	IShapeSelectedEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	format	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	tooltipDisplayMode	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IShapeSelectedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IShapeSelectedEventArgs	opacity	property	false	false	false	number
+member	@syncfusion/ej2-maps	IShapeSelectedEventArgs	shapeData	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.shapeData
+plain	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.shapeData
+member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.shapeData	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IShapeSelectedEventArgs	target	property	false	false	false	string
+plain	@syncfusion/ej2-maps	IShapeRenderingEventArgs
+member	@syncfusion/ej2-maps	IShapeRenderingEventArgs	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.border
+plain	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.border
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.border	color	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.border	opacity	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.border	width	property	false	true	false	null
+member	@syncfusion/ej2-maps	IShapeRenderingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IShapeRenderingEventArgs	data	property	false	true	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.data
+plain	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.data
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.data	taken	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.data	ward	property	false	false	false	string
+member	@syncfusion/ej2-maps	IShapeRenderingEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-maps	IShapeRenderingEventArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-maps	IShapeRenderingEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	format	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	tooltipDisplayMode	property	true	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IShapeRenderingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IShapeRenderingEventArgs	shape	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape
+chain	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape	maps.ShapeSettings base.ChildProperty
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape	autofill	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape.border
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape	borderColorValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape	borderWidthValuePath	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape	circleRadius	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape	colorMapping	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape	colorValuePath	property	false	true	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape	dashArray	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape	fill	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape	opacity	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.shape	palette	property	false	false	false	array
+plain	@syncfusion/ej2-maps	ITooltipRenderEventArgs
+member	@syncfusion/ej2-maps	ITooltipRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	ITooltipRenderEventArgs	content	property	false	false	false	string
+member	@syncfusion/ej2-maps	ITooltipRenderEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-maps	ITooltipRenderEventArgs	eventArgs	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-maps	ITooltipRenderEventArgs	fill	property	false	false	false	string
+member	@syncfusion/ej2-maps	ITooltipRenderEventArgs	latitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	ITooltipRenderEventArgs	longitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	ITooltipRenderEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	format	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	tooltipDisplayMode	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	ITooltipRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	ITooltipRenderEventArgs	options	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.options
+plain	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.options
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.options	data	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.options.data
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.options	location	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.options.location
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.options	template	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.options	text	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.options	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.options.textStyle
+plain	@syncfusion/ej2-maps	ITooltipRenderCompleteEventArgs
+member	@syncfusion/ej2-maps	ITooltipRenderCompleteEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	ITooltipRenderCompleteEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-maps	ITooltipRenderCompleteEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	format	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	onclick	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	shapeSelected	property	true	true	false	null
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	tooltipDisplayMode	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	ITooltipRenderCompleteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	ITooltipRenderCompleteEventArgs	options	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.options
+plain	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.options
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.options	data	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.options.data
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.options	location	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.options.location
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.options	template	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.options	text	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.options	textStyle	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.options.textStyle
+plain	@syncfusion/ej2-maps	IMapZoomEventArgs
+member	@syncfusion/ej2-maps	IMapZoomEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	IMapZoomEventArgs	maps	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps
+chain	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	maps.Maps base.Component base.Base
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	allowImageExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	allowPrint	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	annotations	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	background	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	baseLayerIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	border	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps.border
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	centerPosition	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps.centerPosition
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	description	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	format	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	height	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	layers	property	false	false	false	array
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps.legendSettings
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	locale	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	mapsArea	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps.mapsArea
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	margin	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps.margin
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	onclick	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	projectionType	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	shapeSelected	property	false	true	false	null
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	theme	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps.titleSettings
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	tooltipDisplayMode	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	width	property	false	false	false	string
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	zoomSettings	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps.zoomSettings
+member	@syncfusion/ej2-maps	IMapZoomEventArgs	maxLatitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMapZoomEventArgs	maxLongitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMapZoomEventArgs	minLatitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMapZoomEventArgs	minLongitude	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMapZoomEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-maps	IMapZoomEventArgs	scale	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.scale
+plain	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.scale
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.scale	current	property	false	false	false	number
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.scale	previous	property	false	false	false	number
+member	@syncfusion/ej2-maps	IMapZoomEventArgs	tileTranslatePoint	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.tileTranslatePoint
+plain	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.tileTranslatePoint
+member	@syncfusion/ej2-maps	IMapZoomEventArgs	tileZoomLevel	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.tileZoomLevel
+plain	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.tileZoomLevel
+member	@syncfusion/ej2-maps	IMapZoomEventArgs	translatePoint	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.translatePoint
+plain	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.translatePoint
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.translatePoint	current	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.translatePoint.current
+member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.translatePoint	previous	property	false	false	false	object
+type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.translatePoint.previous
+member	@syncfusion/ej2-maps	IMapZoomEventArgs	type	property	false	false	false	string
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

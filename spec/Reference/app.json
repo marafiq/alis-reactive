@@ -1096,6 +1096,51 @@
           "id": "roundProgress",
           "kind": "fusion",
           "role": "the medication round, FusionProgressBar"
+        },
+        {
+          "id": "intakeLine",
+          "kind": "fusion",
+          "role": "the fluid a resident took by the hour, FusionChart"
+        },
+        {
+          "id": "weightRange",
+          "kind": "fusion",
+          "role": "the month's weights whose days the nurse narrows, FusionRangeNavigator"
+        },
+        {
+          "id": "aerialCheck",
+          "kind": "fusion",
+          "role": "the nurse call aerial's impedance readings, FusionSmithchart"
+        },
+        {
+          "id": "pulseTrend",
+          "kind": "fusion",
+          "role": "a resident's pulse through the night, FusionSparkline"
+        },
+        {
+          "id": "roomTemperature",
+          "kind": "fusion",
+          "role": "the room's temperature on a dial, FusionCircularGauge"
+        },
+        {
+          "id": "bathTemperature",
+          "kind": "fusion",
+          "role": "the bath water's temperature on a scale, FusionLinearGauge"
+        },
+        {
+          "id": "visitHours",
+          "kind": "fusion",
+          "role": "the visits each day brought, FusionHeatMap"
+        },
+        {
+          "id": "bedOccupancy",
+          "kind": "fusion",
+          "role": "the beds each ward holds, FusionTreeMap"
+        },
+        {
+          "id": "wingMap",
+          "kind": "fusion",
+          "role": "the home's wings drawn as shapes, FusionMaps"
         }
       ]
     },
@@ -23866,6 +23911,141 @@
       ],
       "parts": [
         "roundProgress"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F71001",
+      "for": "M21.X71001",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "intakeLine"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F71002",
+      "for": "M21.X71002",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "weightRange"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F71003",
+      "for": "M21.X71003",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "aerialCheck"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F71004",
+      "for": "M21.X71004",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "pulseTrend"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F71005",
+      "for": "M21.X71005",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "roomTemperature"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F71006",
+      "for": "M21.X71006",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "bathTemperature"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F71007",
+      "for": "M21.X71007",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "visitHours"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F71008",
+      "for": "M21.X71008",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "bedOccupancy"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F71009",
+      "for": "M21.X71009",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "wingMap"
       ],
       "harness": [
         "seed"

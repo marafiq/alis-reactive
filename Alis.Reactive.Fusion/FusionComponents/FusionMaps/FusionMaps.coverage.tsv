@@ -1,0 +1,970 @@
+coverage	1
+FusionMaps	addEventListener	skip	EJ2 base plumbing
+FusionMaps	addLayer	skip	parameter layer has no usable type
+FusionMapsMarkerClusterSettingsModel	offset	skip	holds object %40syncfusion%2Fej2-maps:Point@1
+FusionMaps	addMarker	door	2 overloads
+FusionMaps	allowImageExport	door	Property<bool>
+FusionMaps	allowPdfExport	door	Property<bool>
+FusionMaps	allowPrint	door	Property<bool>
+FusionMaps	allowServerDataBinding	skip	EJ2 base plumbing
+FusionMaps	animationComplete	door	Event<IAnimationCompleteEventArgs>
+FusionMaps	annotationRendering	door	Event<IAnnotationRenderingEventArgs>
+FusionMaps	annotations	door	LiveObjects<AnnotationModel>
+FusionMaps	appendTo	skip	EJ2 base plumbing
+FusionMaps	background	door	Property<string?>
+FusionMaps	baseLayerIndex	door	Property<int>
+FusionMaps	beforePrint	door	Event<IPrintEventArgs>
+FusionMaps	border	door	LiveObject<BorderModel>
+FusionMaps	bubbleClick	door	Event<IBubbleClickEventArgs>
+FusionMaps	bubbleMouseMove	door	Event<IBubbleMoveEventArgs>
+FusionMaps	bubbleRendering	door	Event<IBubbleRenderingEventArgs>
+FusionMaps	centerPosition	door	LiveObject<CenterPositionModel>
+FusionMaps	click	door	Event<IMouseEventArgs>
+FusionMaps	currentContext	skip	EJ2 base plumbing
+FusionMaps	dataBind	door	1 overload
+FusionMaps	dataLabel	door	LiveObject<DataLabelObject>
+FusionMaps	dataLabelRendering	door	Event<ILabelRenderingEventArgs>
+FusionMaps	dataLabelShape	door	Property<IReadOnlyList<double>>
+FusionMaps	description	door	Property<string?>
+FusionMaps	destroy	door	1 overload
+FusionMaps	doubleClick	door	Event<IMouseEventArgs>
+FusionMaps	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionMaps	element	door	LiveObject<HTMLElement>
+FusionMaps	enablePersistence	door	Property<bool>
+FusionMaps	enableRtl	door	Property<bool>
+FusionMaps	export	door	3 overloads
+FusionMaps	format	door	Property<string?>
+FusionMaps	getBingUrlTemplate	door	1 overload
+FusionMaps	getGeoLocation	door	1 overload
+FusionMaps	getMinMaxLatitudeLongitude	door	1 overload
+FusionMaps	getRootElement	door	1 overload
+FusionMaps	getTileGeoLocation	door	1 overload
+FusionMaps	height	door	Property<string?>
+FusionMaps	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionMaps	isAngular	skip	EJ2 base plumbing
+FusionMaps	isDestroyed	door	Property<bool>
+FusionMaps	isReact	skip	EJ2 base plumbing
+FusionMaps	isServerRendered	skip	EJ2 base plumbing
+FusionMaps	isShapeSelected	door	ReadOnly<bool>
+FusionMaps	isVue	skip	EJ2 base plumbing
+FusionMaps	itemHighlight	door	Event<ISelectionEventArgs>
+FusionMaps	itemSelection	door	Event<ISelectionEventArgs>
+FusionMaps	layerRendering	door	Event<ILayerRenderingEventArgs>
+FusionMaps	layers	door	LiveObjects<LayerSettingsModel>
+FusionMaps	legendRendering	door	Event<ILegendRenderingEventArgs>
+FusionMaps	legendSettings	door	LiveObject<LegendSettingsModel>
+FusionMaps	load	door	Event<ILoadEventArgs>
+FusionMaps	loaded	door	Event<ILoadedEventArgs>
+FusionMaps	locale	door	Property<string>
+FusionMaps	mapScaleValue	door	Property<double>
+FusionMaps	mapsArea	door	LiveObject<MapsAreaSettingsModel>
+FusionMaps	mapsOnResize	door	1 overload
+FusionMaps	margin	door	LiveObject<MarginModel>
+FusionMaps	markerClick	door	Event<IMarkerClickEventArgs>
+FusionMaps	markerClusterClick	door	Event<IMarkerClusterClickEventArgs>
+FusionMaps	markerClusterMouseMove	door	Event<IMarkerClusterMoveEventArgs>
+FusionMaps	markerClusterRendering	door	Event<IMarkerClusterRenderingEventArgs>
+FusionMaps	markerDragEnd	door	Event<IMarkerDragEventArgs>
+FusionMaps	markerDragStart	door	Event<IMarkerDragEventArgs>
+FusionMaps	markerMouseMove	door	Event<IMarkerMoveEventArgs>
+FusionMaps	markerRendering	door	Event<IMarkerRenderingEventArgs>
+FusionMaps	mouseClickEvent	skip	untyped (any or Object), not observed by the probe
+FusionMaps	mouseDownEvent	skip	untyped (any or Object), not observed by the probe
+FusionMaps	mouseMove	door	Event<IMouseMoveEventArgs>
+FusionMaps	onclick	skip	a page never hears it: Maps.mapsOnClick raises it only while its onclick property holds a handler (maps.js:1131), and a page listens by addEventListener once the map is built
+FusionMaps	pan	door	Event<IMapPanEventArgs>
+FusionMaps	panByDirection	door	2 overloads
+FusionMaps	panComplete	door	Event<IMapPanEventArgs>
+FusionMaps	pointToLatLong	door	1 overload
+FusionMaps	portals	skip	EJ2 base plumbing
+FusionMaps	previousProjection	skip	holds other String
+FusionMaps	print	door	4 overloads
+FusionMaps	projectionType	door	Property<FusionMapsProjectionType>
+FusionMaps	refresh	door	1 overload
+FusionMaps	removeEventListener	skip	EJ2 base plumbing
+FusionMaps	removeLayer	door	1 overload
+FusionMaps	resize	door	Event<IResizeEventArgs>
+FusionMaps	rightClick	door	Event<IMouseEventArgs>
+FusionMaps	root	skip	EJ2 base plumbing
+FusionMaps	serverDataBind	skip	EJ2 base plumbing
+FusionMaps	shapeHighlight	door	Event<IShapeSelectedEventArgs>
+FusionMaps	shapeRendering	door	Event<IShapeRenderingEventArgs>
+FusionMaps	shapeSelected	door	Event<IShapeSelectedEventArgs>
+FusionMaps	shapeSelection	door	4 overloads
+FusionMaps	tabIndex	door	Property<int>
+FusionMaps	theme	door	Property<FusionMapsMapsTheme>
+FusionMaps	titleSettings	door	LiveObject<TitleSettingsModel>
+FusionMaps	tooltipDisplayMode	door	Property<FusionMapsTooltipGesture>
+FusionMaps	tooltipRender	door	Event<ITooltipRenderEventArgs>
+FusionMaps	tooltipRenderComplete	door	Event<ITooltipRenderCompleteEventArgs>
+FusionMaps	translatePoint	door	LiveObject<Point>
+FusionMaps	useGroupingSeparator	door	Property<bool>
+FusionMaps	width	door	Property<string?>
+FusionMaps	zoom	door	Event<IMapZoomEventArgs>
+FusionMaps	zoomByPosition	skip	parameter centerPosition has no usable type
+FusionMaps	zoomComplete	door	Event<IMapPanEventArgs>
+FusionMaps	zoomLabelPositions	skip	untyped (any or Object), not observed by the probe
+FusionMaps	zoomSettings	door	LiveObject<ZoomSettingsModel>
+FusionMaps	zoomShapeCollection	door	Property<IReadOnlyList<string>>
+FusionMaps	zoomToCoordinates	door	1 overload
+FusionMaps	zoomTranslatePoint	door	LiveObject<Point>
+FusionMaps	SelectedElement	skip	@private
+FusionMaps	annotationsModule	skip	@private
+FusionMaps	applyZoomReset	skip	@private
+FusionMaps	arrangeTemplate	skip	@private
+FusionMaps	attachUnloadEvent	skip	@private
+FusionMaps	availableSize	skip	@private
+FusionMaps	baseMapBounds	skip	@private
+FusionMaps	baseMapRectBounds	skip	@private
+FusionMaps	baseScale	skip	@private
+FusionMaps	baseSize	skip	@private
+FusionMaps	baseTileTranslatePoint	skip	@private
+FusionMaps	baseTranslatePoint	skip	@private
+FusionMaps	bingMap	skip	@private
+FusionMaps	bubbleModule	skip	@private
+FusionMaps	bubbleSelectionClass	skip	@private
+FusionMaps	centerLatOfGivenLocation	skip	@private
+FusionMaps	centerLongOfGivenLocation	skip	@private
+FusionMaps	centerPositionChanged	skip	@private
+FusionMaps	checkInitialRender	skip	@private
+FusionMaps	createElement	skip	@private
+FusionMaps	currentShapeDataLength	skip	@private
+FusionMaps	currentTiles	skip	@private
+FusionMaps	dataLabelModule	skip	@private
+FusionMaps	defaultState	skip	@private
+FusionMaps	detachUnloadEvent	skip	@private
+FusionMaps	formatFunction	skip	@private
+FusionMaps	getBubbleVisible	skip	@private
+FusionMaps	getClickLocation	skip	@private
+FusionMaps	getInjectedModules	skip	@private
+FusionMaps	getLocalData	skip	@private
+FusionMaps	getLocalizedLabel	skip	@private
+FusionMaps	getModuleName	skip	@private
+FusionMaps	getPersistData	skip	@private
+FusionMaps	handleUnload	skip	@private
+FusionMaps	heightBeforeRefresh	skip	@private
+FusionMaps	highlightModule	skip	@private
+FusionMaps	imageExportModule	skip	@private
+FusionMaps	initialCheck	skip	@private
+FusionMaps	initialTileTranslate	skip	@private
+FusionMaps	initialZoomLevel	skip	@private
+FusionMaps	intl	skip	@private
+FusionMaps	isAddLayer	skip	@private
+FusionMaps	isDevice	skip	@private
+FusionMaps	isExportInitialTileMap	skip	@private
+FusionMaps	isMarkerZoomCompleted	skip	@private
+FusionMaps	isReset	skip	@private
+FusionMaps	isResize	skip	@private
+FusionMaps	isStringTemplate	skip	@private
+FusionMaps	isTileMap	skip	@private
+FusionMaps	isTouch	skip	@private
+FusionMaps	isZoomByPosition	skip	@private
+FusionMaps	keyDownHandler	skip	@private
+FusionMaps	keyUpHandler	skip	@private
+FusionMaps	layersCollection	skip	@private
+FusionMaps	legendModule	skip	@private
+FusionMaps	legendSelection	skip	@private
+FusionMaps	legendSelectionClass	skip	@private
+FusionMaps	legendSelectionCollection	skip	@private
+FusionMaps	localeObject	skip	@private
+FusionMaps	mapAreaRect	skip	@private
+FusionMaps	mapLayerPanel	skip	@private
+FusionMaps	mapSelect	skip	@private
+FusionMaps	mapsOnClick	skip	@private
+FusionMaps	mapsOnDoubleClick	skip	@private
+FusionMaps	mapsOnRightClick	skip	@private
+FusionMaps	mapsTooltipModule	skip	@private
+FusionMaps	markerCenterLatitude	skip	@private
+FusionMaps	markerCenterLongitude	skip	@private
+FusionMaps	markerClusterExpand	skip	@private
+FusionMaps	markerClusterExpandCheck	skip	@private
+FusionMaps	markerDragArgument	skip	@private
+FusionMaps	markerDragId	skip	@private
+FusionMaps	markerInitialSelection	skip	@private
+FusionMaps	markerModule	skip	@private
+FusionMaps	markerNullCount	skip	@private
+FusionMaps	markerSelection	skip	@private
+FusionMaps	markerSelectionClass	skip	@private
+FusionMaps	markerZoomCenterPoint	skip	@private
+FusionMaps	markerZoomFactor	skip	@private
+FusionMaps	markerZoomedState	skip	@private
+FusionMaps	maxLatOfGivenLocation	skip	@private
+FusionMaps	maxLongOfGivenLocation	skip	@private
+FusionMaps	mergeCluster	skip	@private
+FusionMaps	minLatOfGivenLocation	skip	@private
+FusionMaps	minLongOfGivenLocation	skip	@private
+FusionMaps	mouseDownOnMap	skip	@private
+FusionMaps	mouseEndOnMap	skip	@private
+FusionMaps	mouseLeaveOnMap	skip	@private
+FusionMaps	mouseMoveId	skip	@private
+FusionMaps	mouseMoveOnMap	skip	@private
+FusionMaps	navigationLineModule	skip	@private
+FusionMaps	navigationSelectionClass	skip	@private
+FusionMaps	notify	skip	@private
+FusionMaps	off	skip	@private
+FusionMaps	on	skip	@private
+FusionMaps	onMouseMove	skip	@private
+FusionMaps	onPropertyChanged	skip	@private
+FusionMaps	pdfExportModule	skip	@private
+FusionMaps	polygonModule	skip	@private
+FusionMaps	polygonSelectionClass	skip	@private
+FusionMaps	previousCenterLatitude	skip	@private
+FusionMaps	previousCenterLongitude	skip	@private
+FusionMaps	previousPoint	skip	@private
+FusionMaps	previousScale	skip	@private
+FusionMaps	previousTileHeight	skip	@private
+FusionMaps	previousTileWidth	skip	@private
+FusionMaps	previousTranslate	skip	@private
+FusionMaps	previousZoomFactor	skip	@private
+FusionMaps	printModule	skip	@private
+FusionMaps	processResponseJsonData	skip	@private
+FusionMaps	renderer	skip	@private
+FusionMaps	requiredModules	skip	@private
+FusionMaps	scale	skip	@private
+FusionMaps	scaleOfGivenLocation	skip	@private
+FusionMaps	selectedBubbleElementId	skip	@private
+FusionMaps	selectedElementId	skip	@private
+FusionMaps	selectedLegendElementId	skip	@private
+FusionMaps	selectedMarkerElementId	skip	@private
+FusionMaps	selectedNavigationElementId	skip	@private
+FusionMaps	selectedPolygonElementId	skip	@private
+FusionMaps	selectionModule	skip	@private
+FusionMaps	serverProcess	skip	@private
+FusionMaps	setProperties	skip	@private
+FusionMaps	shapeSelectionClass	skip	@private
+FusionMaps	shapeSelectionItem	skip	@private
+FusionMaps	shapeSelections	skip	@private
+FusionMaps	shouldZoomCurrentFactor	skip	@private
+FusionMaps	shouldZoomPreviousFactor	skip	@private
+FusionMaps	staticMapZoom	skip	@private
+FusionMaps	svgObject	skip	@private
+FusionMaps	themeStyle	skip	@private
+FusionMaps	tileTranslatePoint	skip	@private
+FusionMaps	tileZoomLevel	skip	@private
+FusionMaps	tileZoomScale	skip	@private
+FusionMaps	toggledElementId	skip	@private
+FusionMaps	toggledLegendId	skip	@private
+FusionMaps	toolbarProperties	skip	@private
+FusionMaps	totalRect	skip	@private
+FusionMaps	translateType	skip	@private
+FusionMaps	trigger	skip	@private
+FusionMaps	triggerStateChange	skip	@private
+FusionMaps	widthBeforeRefresh	skip	@private
+FusionMaps	zoomModule	skip	@private
+FusionMaps	zoomNotApplied	skip	@private
+FusionMaps	zoomPersistence	skip	@private
+IAnimationCompleteEventArgs	cancel	door	Property<bool>
+IAnimationCompleteEventArgs	element	door	Property<string>
+IAnimationCompleteEventArgs	maps	skip	the component itself
+IAnimationCompleteEventArgs	name	door	Property<string>
+IAnnotationRenderingEventArgs	annotation	door	LiveObject<Annotation>
+IAnnotationRenderingEventArgs	cancel	door	Property<bool>
+IAnnotationRenderingEventArgs	content	door	WriteOnly<string>
+IAnnotationRenderingEventArgs	content as a function	skip	a template the probe never saw called
+IAnnotationRenderingEventArgs	maps	skip	the component itself
+IAnnotationRenderingEventArgs	name	door	Property<string>
+AnnotationModel	content	door	WriteOnly<string>
+AnnotationModel	content as a function	skip	a template the probe never saw called
+AnnotationModel	horizontalAlignment	door	Property<FusionMapsAnnotationAlignment>
+AnnotationModel	verticalAlignment	door	Property<FusionMapsAnnotationAlignment>
+AnnotationModel	x	door	Property<string>
+AnnotationModel	y	door	Property<string>
+AnnotationModel	zIndex	door	Property<string>
+IPrintEventArgs	cancel	door	Property<bool>
+IPrintEventArgs	htmlContent	door	LiveObject<ElementObject>
+IPrintEventArgs	name	door	Property<string>
+BorderModel	color	door	Property<string>
+BorderModel	opacity	door	Property<double>
+BorderModel	width	door	Property<double>
+IBubbleClickEventArgs	cancel	door	Property<bool>
+IBubbleClickEventArgs	data	door	LiveObject<IBubbleClickEventArgsData>
+IBubbleClickEventArgs	isShapeSelected	door	Property<bool>
+IBubbleClickEventArgs	latitude	door	Property<double>
+IBubbleClickEventArgs	longitude	door	Property<double>
+IBubbleClickEventArgs	maps	skip	the component itself
+IBubbleClickEventArgs	name	door	Property<string>
+IBubbleClickEventArgs	target	door	Property<string>
+IBubbleClickEventArgs	x	door	Property<double>
+IBubbleClickEventArgs	y	door	Property<double>
+IBubbleMoveEventArgs	cancel	door	Property<bool>
+IBubbleMoveEventArgs	data	door	LiveObject<IBubbleMoveEventArgsData>
+IBubbleMoveEventArgs	isShapeSelected	door	Property<bool>
+IBubbleMoveEventArgs	latitude	door	Property<double>
+IBubbleMoveEventArgs	longitude	door	Property<double>
+IBubbleMoveEventArgs	maps	skip	the component itself
+IBubbleMoveEventArgs	name	door	Property<string>
+IBubbleMoveEventArgs	target	door	Property<string>
+IBubbleMoveEventArgs	x	door	Property<double>
+IBubbleMoveEventArgs	y	door	Property<double>
+IBubbleRenderingEventArgs	border	door	LiveObject<BorderModel>
+IBubbleRenderingEventArgs	cancel	door	Property<bool>
+IBubbleRenderingEventArgs	cx	door	Property<double>
+IBubbleRenderingEventArgs	cy	door	Property<double>
+IBubbleRenderingEventArgs	data	door	LiveObject<IBubbleRenderingEventArgsData>
+IBubbleRenderingEventArgs	fill	door	Property<string>
+IBubbleRenderingEventArgs	maps	skip	the component itself
+IBubbleRenderingEventArgs	name	door	Property<string>
+IBubbleRenderingEventArgs	radius	door	Property<double>
+CenterPositionModel	latitude	door	Property<double?>
+CenterPositionModel	longitude	door	Property<double?>
+IMouseEventArgs	cancel	door	Property<bool>
+IMouseEventArgs	isShapeSelected	door	ReadOnly<bool?>
+IMouseEventArgs	latitude	door	ReadOnly<double?>
+IMouseEventArgs	longitude	door	ReadOnly<double?>
+IMouseEventArgs	name	door	Property<string>
+IMouseEventArgs	target	door	Property<string>
+IMouseEventArgs	x	door	Property<double>
+IMouseEventArgs	y	door	Property<double>
+DataLabelObject	dataLabelCollections	skip	@private
+DataLabelObject	destroy	skip	@private
+DataLabelObject	renderLabel	skip	@private
+ILabelRenderingEventArgs	border	door	LiveObject<BorderModel>
+ILabelRenderingEventArgs	cancel	door	Property<bool>
+ILabelRenderingEventArgs	datalabel	door	LiveObject<DataLabelSettingsModel>
+ILabelRenderingEventArgs	fill	door	Property<string>
+ILabelRenderingEventArgs	maps	skip	the component itself
+ILabelRenderingEventArgs	name	door	Property<string>
+ILabelRenderingEventArgs	offsetX	door	Property<double>
+ILabelRenderingEventArgs	offsetY	door	Property<double>
+ILabelRenderingEventArgs	template	door	WriteOnly<string>
+ILabelRenderingEventArgs	template as a function	skip	a template the probe never saw called
+ILabelRenderingEventArgs	text	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+ISelectionEventArgs	border	door	LiveObject<BorderModel>
+ISelectionEventArgs	cancel	door	Property<bool>
+ISelectionEventArgs	data	door	LiveObject<ISelectionEventArgsData>
+ISelectionEventArgs	fill	door	ReadOnly<string?>
+ISelectionEventArgs	maps	skip	the component itself
+ISelectionEventArgs	name	door	Property<string>
+ISelectionEventArgs	opacity	door	Property<double>
+ISelectionEventArgs	shapeData	door	LiveObject<ISelectionEventArgsShapeData>
+ISelectionEventArgs	target	door	Property<string>
+ILayerRenderingEventArgs	cancel	door	Property<bool>
+ILayerRenderingEventArgs	index	door	Property<int>
+ILayerRenderingEventArgs	layer	door	LiveObject<LayerSettingsModel>
+ILayerRenderingEventArgs	maps	skip	the component itself
+ILayerRenderingEventArgs	name	door	Property<string>
+ILayerRenderingEventArgs	visible	door	Property<bool>
+LayerSettingsModel	animationDuration	door	Property<double>
+LayerSettingsModel	bubbleSettings	door	LiveObjects<BubbleSettingsModel>
+LayerSettingsModel	dataLabelSettings	door	LiveObject<DataLabelSettingsModel>
+LayerSettingsModel	dataSource	door	Property<IReadOnlyList<TRow>>
+LayerSettingsModel	geometryType	door	Property<FusionMapsGeometryType>
+LayerSettingsModel	highlightSettings	door	LiveObject<HighlightSettingsModel>
+LayerSettingsModel	initialShapeSelection	door	LiveObjects<InitialShapeSelectionSettingsModel>
+LayerSettingsModel	markerClusterSettings	door	LiveObject<MarkerClusterSettingsModel>
+LayerSettingsModel	markerSettings	door	LiveObjects<MarkerSettingsModel>
+LayerSettingsModel	navigationLineSettings	door	LiveObjects<NavigationLineSettingsModel>
+LayerSettingsModel	polygonSettings	door	LiveObject<PolygonSettingsModel>
+LayerSettingsModel	query	door	LiveObject<Query>
+LayerSettingsModel	selectionSettings	door	LiveObject<SelectionSettingsModel>
+LayerSettingsModel	shapeData	skip	a union of object %40syncfusion%2Fej2-maps:MapAjax@1, weak
+LayerSettingsModel	shapeDataPath	door	Property<string>
+LayerSettingsModel	shapePropertyPath	door	Property<string>
+LayerSettingsModel	shapePropertyPath	door	WriteOnly<IReadOnlyList<string>>
+LayerSettingsModel	shapeSettings	door	LiveObject<ShapeSettingsModel>
+LayerSettingsModel	toggleLegendSettings	door	LiveObject<ToggleLegendSettingsModel>
+LayerSettingsModel	tooltipSettings	door	LiveObject<TooltipSettingsModel>
+LayerSettingsModel	type	door	Property<FusionMapsType>
+LayerSettingsModel	urlTemplate	door	Property<string>
+LayerSettingsModel	visible	door	Property<bool>
+ILegendRenderingEventArgs	cancel	door	Property<bool>
+ILegendRenderingEventArgs	fill	door	Property<string>
+ILegendRenderingEventArgs	maps	skip	the component itself
+ILegendRenderingEventArgs	name	door	Property<string>
+ILegendRenderingEventArgs	shape	door	Property<FusionMapsLegendShape>
+ILegendRenderingEventArgs	shapeBorder	door	LiveObject<BorderModel>
+ILegendRenderingEventArgs	text	door	Property<string>
+ILegendRenderingEventArgs	text	door	WriteOnly<IReadOnlyList<string>>
+LegendSettingsModel	alignment	door	Property<FusionMapsAlignment>
+LegendSettingsModel	background	door	Property<string>
+LegendSettingsModel	border	door	LiveObject<BorderModel>
+LegendSettingsModel	fill	door	Property<string?>
+LegendSettingsModel	height	door	Property<string>
+LegendSettingsModel	invertedPointer	door	Property<bool>
+LegendSettingsModel	labelDisplayMode	door	Property<FusionMapsIntersectAction>
+LegendSettingsModel	labelPosition	door	Property<FusionMapsLabelPosition>
+LegendSettingsModel	location	skip	a union of object %40syncfusion%2Fej2-maps:Point@1, object %40syncfusion%2Fej2-maps:RelativePoint@1
+LegendSettingsModel	mode	door	Property<FusionMapsLegendMode>
+LegendSettingsModel	opacity	door	Property<double>
+LegendSettingsModel	orientation	door	Property<FusionMapsLegendArrangement>
+LegendSettingsModel	position	door	Property<FusionMapsLegendPosition>
+LegendSettingsModel	removeDuplicateLegend	door	Property<bool>
+LegendSettingsModel	shape	door	Property<FusionMapsLegendShape>
+LegendSettingsModel	shapeBorder	door	LiveObject<BorderModel>
+LegendSettingsModel	shapeHeight	door	Property<double>
+LegendSettingsModel	shapePadding	door	Property<double>
+LegendSettingsModel	shapeWidth	door	Property<double>
+LegendSettingsModel	showLegendPath	door	Property<string?>
+LegendSettingsModel	textStyle	door	LiveObject<FontModel>
+LegendSettingsModel	title	door	LiveObject<CommonTitleSettingsModel>
+LegendSettingsModel	titleStyle	door	LiveObject<FontModel>
+LegendSettingsModel	toggleLegendSettings	door	LiveObject<ToggleLegendSettingsModel>
+LegendSettingsModel	toggleVisibility	door	Property<bool>
+LegendSettingsModel	type	door	Property<FusionMapsLegendType>
+LegendSettingsModel	useMarkerShape	door	Property<bool>
+LegendSettingsModel	valuePath	door	Property<string?>
+LegendSettingsModel	visible	door	Property<bool>
+LegendSettingsModel	width	door	Property<string>
+ILoadEventArgs	cancel	door	Property<bool>
+ILoadEventArgs	maps	skip	the component itself
+ILoadEventArgs	name	door	Property<string>
+ILoadedEventArgs	cancel	door	Property<bool>
+ILoadedEventArgs	isResized	door	Property<bool>
+ILoadedEventArgs	maps	skip	the component itself
+ILoadedEventArgs	maxLatitude	door	Property<double>
+ILoadedEventArgs	maxLongitude	door	Property<double>
+ILoadedEventArgs	minLatitude	door	Property<double>
+ILoadedEventArgs	minLongitude	door	Property<double>
+ILoadedEventArgs	name	door	Property<string>
+MapsAreaSettingsModel	background	door	Property<string?>
+MapsAreaSettingsModel	border	door	LiveObject<BorderModel>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+MarginModel	bottom	door	Property<double>
+MarginModel	left	door	Property<double>
+MarginModel	right	door	Property<double>
+MarginModel	top	door	Property<double>
+IMarkerClickEventArgs	cancel	door	Property<bool>
+IMarkerClickEventArgs	data	door	LiveObject<IMarkerClickEventArgsData>
+IMarkerClickEventArgs	isShapeSelected	door	Property<bool>
+IMarkerClickEventArgs	latitude	door	Property<double>
+IMarkerClickEventArgs	longitude	door	Property<double>
+IMarkerClickEventArgs	maps	skip	the component itself
+IMarkerClickEventArgs	marker	door	LiveObject<MarkerSettingsModel>
+IMarkerClickEventArgs	name	door	Property<string>
+IMarkerClickEventArgs	target	door	Property<string>
+IMarkerClickEventArgs	value	door	Property<string>
+IMarkerClickEventArgs	x	door	Property<double>
+IMarkerClickEventArgs	y	door	Property<double>
+IMarkerClusterClickEventArgs	cancel	door	Property<bool>
+IMarkerClusterClickEventArgs	data	door	LiveObject<IMarkerClusterClickEventArgsData>
+IMarkerClusterClickEventArgs	isShapeSelected	door	Property<bool>
+IMarkerClusterClickEventArgs	latitude	door	Property<double>
+IMarkerClusterClickEventArgs	longitude	door	Property<double>
+IMarkerClusterClickEventArgs	maps	skip	the component itself
+IMarkerClusterClickEventArgs	markerClusterCollection	skip	the probe saw array
+IMarkerClusterClickEventArgs	name	door	Property<string>
+IMarkerClusterClickEventArgs	target	door	Property<string>
+IMarkerClusterClickEventArgs	x	door	Property<double>
+IMarkerClusterClickEventArgs	y	door	Property<double>
+IMarkerClusterMoveEventArgs	cancel	door	Property<bool>
+IMarkerClusterMoveEventArgs	data	door	LiveObject<IMarkerClusterMoveEventArgsData>
+IMarkerClusterMoveEventArgs	isShapeSelected	door	Property<bool>
+IMarkerClusterMoveEventArgs	latitude	door	Property<double>
+IMarkerClusterMoveEventArgs	longitude	door	Property<double>
+IMarkerClusterMoveEventArgs	maps	skip	the component itself
+IMarkerClusterMoveEventArgs	name	door	Property<string>
+IMarkerClusterMoveEventArgs	target	door	Property<string>
+IMarkerClusterMoveEventArgs	x	door	Property<double>
+IMarkerClusterMoveEventArgs	y	door	Property<double>
+IMarkerClusterRenderingEventArgs	border	door	LiveObject<BorderModel>
+IMarkerClusterRenderingEventArgs	cancel	door	Property<bool>
+IMarkerClusterRenderingEventArgs	cluster	door	LiveObject<MarkerClusterSettingsModel>
+IMarkerClusterRenderingEventArgs	data	skip	the probe saw null
+IMarkerClusterRenderingEventArgs	fill	door	Property<string>
+IMarkerClusterRenderingEventArgs	height	door	Property<double>
+IMarkerClusterRenderingEventArgs	imageUrl	door	Property<string>
+IMarkerClusterRenderingEventArgs	maps	skip	the component itself
+IMarkerClusterRenderingEventArgs	name	door	Property<string>
+IMarkerClusterRenderingEventArgs	shape	door	Property<FusionMapsMarkerType>
+IMarkerClusterRenderingEventArgs	width	door	Property<double>
+IMarkerDragEventArgs	dataIndex	door	Property<int>
+IMarkerDragEventArgs	latitude	door	Property<double>
+IMarkerDragEventArgs	layerIndex	door	Property<int>
+IMarkerDragEventArgs	longitude	door	Property<double>
+IMarkerDragEventArgs	markerIndex	door	Property<int>
+IMarkerDragEventArgs	name	door	Property<string>
+IMarkerDragEventArgs	x	door	Property<double>
+IMarkerDragEventArgs	y	door	Property<double>
+IMarkerMoveEventArgs	cancel	door	Property<bool>
+IMarkerMoveEventArgs	data	door	LiveObject<IMarkerMoveEventArgsData>
+IMarkerMoveEventArgs	isShapeSelected	door	Property<bool>
+IMarkerMoveEventArgs	latitude	door	Property<double>
+IMarkerMoveEventArgs	longitude	door	Property<double>
+IMarkerMoveEventArgs	maps	skip	the component itself
+IMarkerMoveEventArgs	name	door	Property<string>
+IMarkerMoveEventArgs	target	door	Property<string>
+IMarkerMoveEventArgs	x	door	Property<double>
+IMarkerMoveEventArgs	y	door	Property<double>
+IMarkerRenderingEventArgs	border	door	LiveObject<BorderModel>
+IMarkerRenderingEventArgs	cancel	door	Property<bool>
+IMarkerRenderingEventArgs	colorValuePath	door	ReadOnly<string?>
+IMarkerRenderingEventArgs	data	door	LiveObject<IMarkerRenderingEventArgsData>
+IMarkerRenderingEventArgs	fill	door	Property<string>
+IMarkerRenderingEventArgs	height	door	Property<double>
+IMarkerRenderingEventArgs	imageUrl	door	Property<string>
+IMarkerRenderingEventArgs	imageUrlValuePath	door	ReadOnly<string?>
+IMarkerRenderingEventArgs	maps	skip	the component itself
+IMarkerRenderingEventArgs	marker	door	LiveObject<MarkerSettingsModel>
+IMarkerRenderingEventArgs	name	door	Property<string>
+IMarkerRenderingEventArgs	shape	door	Property<FusionMapsMarkerType>
+IMarkerRenderingEventArgs	shapeValuePath	door	ReadOnly<string?>
+IMarkerRenderingEventArgs	template	door	WriteOnly<string>
+IMarkerRenderingEventArgs	template as a function	skip	a template the probe never saw called
+IMarkerRenderingEventArgs	width	door	Property<double>
+IMouseMoveEventArgs	latitude	door	Property<double>
+IMouseMoveEventArgs	longitude	door	Property<double>
+IMouseMoveEventArgs	target	door	LiveObject<ElementObject>
+IMouseMoveEventArgs	x	door	Property<double>
+IMouseMoveEventArgs	y	door	Property<double>
+IMouseMoveEventArgs	name	door	Property<string>
+IMapPanEventArgs	cancel	door	Property<bool>
+IMapPanEventArgs	latitude	door	Property<double>
+IMapPanEventArgs	longitude	door	Property<double>
+IMapPanEventArgs	maps	skip	the component itself
+IMapPanEventArgs	maxLatitude	door	Property<double>
+IMapPanEventArgs	maxLongitude	door	Property<double>
+IMapPanEventArgs	minLatitude	door	Property<double>
+IMapPanEventArgs	minLongitude	door	Property<double>
+IMapPanEventArgs	name	door	Property<string>
+IMapPanEventArgs	scale	door	Property<double>
+IMapPanEventArgs	tileTranslatePoint	door	LiveObject<IMapPanEventArgsTileTranslatePoint>
+IMapPanEventArgs	tileZoomLevel	door	LiveObject<IMapPanEventArgsTileZoomLevel>
+IMapPanEventArgs	translatePoint	door	LiveObject<IMapPanEventArgsTranslatePoint>
+IMapPanEventArgs	type	door	Property<string>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+IResizeEventArgs	cancel	door	Property<bool>
+IResizeEventArgs	currentSize	door	LiveObject<Size>
+IResizeEventArgs	maps	skip	the component itself
+IResizeEventArgs	name	door	Property<string>
+IResizeEventArgs	previousSize	door	LiveObject<Size>
+IShapeSelectedEventArgs	border	door	LiveObject<BorderModel>
+IShapeSelectedEventArgs	cancel	door	Property<bool>
+IShapeSelectedEventArgs	data	door	LiveObject<IShapeSelectedEventArgsData>
+IShapeSelectedEventArgs	fill	door	ReadOnly<string?>
+IShapeSelectedEventArgs	maps	skip	the component itself
+IShapeSelectedEventArgs	name	door	Property<string>
+IShapeSelectedEventArgs	opacity	door	Property<double>
+IShapeSelectedEventArgs	shapeData	door	LiveObject<IShapeSelectedEventArgsShapeData>
+IShapeSelectedEventArgs	shapeDataCollection	skip	untyped (any or Object), not observed by the probe
+IShapeSelectedEventArgs	target	door	Property<string>
+IShapeRenderingEventArgs	border	door	LiveObject<BorderModel>
+IShapeRenderingEventArgs	cancel	door	Property<bool>
+IShapeRenderingEventArgs	data	door	LiveObject<IShapeRenderingEventArgsData>
+IShapeRenderingEventArgs	fill	door	Property<string>
+IShapeRenderingEventArgs	index	door	Property<int>
+IShapeRenderingEventArgs	maps	skip	the component itself
+IShapeRenderingEventArgs	name	door	Property<string>
+IShapeRenderingEventArgs	shape	door	LiveObject<ShapeSettingsModel>
+TitleSettingsModel	alignment	door	Property<FusionMapsAlignment>
+TitleSettingsModel	description	door	Property<string>
+TitleSettingsModel	subtitleSettings	door	LiveObject<SubTitleSettingsModel>
+TitleSettingsModel	text	door	Property<string>
+TitleSettingsModel	textStyle	door	LiveObject<FontModel>
+ITooltipRenderEventArgs	border	door	LiveObject<BorderModel>
+ITooltipRenderEventArgs	cancel	door	Property<bool>
+ITooltipRenderEventArgs	content	door	Property<string>
+ITooltipRenderEventArgs	content	skip	the probe saw string
+ITooltipRenderEventArgs	data	door	Property<TRow>
+ITooltipRenderEventArgs	element	door	LiveObject<ElementObject>
+ITooltipRenderEventArgs	eventArgs	door	LiveObject<PointerEvent>
+ITooltipRenderEventArgs	fill	door	Property<string>
+ITooltipRenderEventArgs	latitude	door	Property<double>
+ITooltipRenderEventArgs	longitude	door	Property<double>
+ITooltipRenderEventArgs	maps	skip	the component itself
+ITooltipRenderEventArgs	name	door	Property<string>
+ITooltipRenderEventArgs	options	door	LiveObject<ITooltipRenderEventArgsOptions>
+ITooltipRenderEventArgs	textStyle	door	LiveObject<FontModel>
+ITooltipRenderCompleteEventArgs	cancel	door	Property<bool>
+ITooltipRenderCompleteEventArgs	element	door	LiveObject<ElementObject>
+ITooltipRenderCompleteEventArgs	maps	skip	the component itself
+ITooltipRenderCompleteEventArgs	name	door	Property<string>
+ITooltipRenderCompleteEventArgs	options	door	LiveObject<ITooltipRenderCompleteEventArgsOptions>
+Point	x	door	Property<double>
+Point	y	door	Property<double>
+IMapZoomEventArgs	cancel	door	Property<bool>
+IMapZoomEventArgs	maps	skip	the component itself
+IMapZoomEventArgs	maxLatitude	door	Property<double>
+IMapZoomEventArgs	maxLongitude	door	Property<double>
+IMapZoomEventArgs	minLatitude	door	Property<double>
+IMapZoomEventArgs	minLongitude	door	Property<double>
+IMapZoomEventArgs	name	door	Property<string>
+IMapZoomEventArgs	scale	door	LiveObject<IMapZoomEventArgsScale>
+IMapZoomEventArgs	tileTranslatePoint	door	LiveObject<IMapZoomEventArgsTileTranslatePoint>
+IMapZoomEventArgs	tileZoomLevel	door	LiveObject<IMapZoomEventArgsTileZoomLevel>
+IMapZoomEventArgs	translatePoint	door	LiveObject<IMapZoomEventArgsTranslatePoint>
+IMapZoomEventArgs	type	door	Property<string>
+ZoomSettingsModel	doubleClickZoom	door	Property<bool>
+ZoomSettingsModel	enable	door	Property<bool>
+ZoomSettingsModel	enablePanning	door	Property<bool>
+ZoomSettingsModel	enableSelectionZooming	door	Property<bool>
+ZoomSettingsModel	maxZoom	door	Property<double>
+ZoomSettingsModel	minZoom	door	Property<double>
+ZoomSettingsModel	mouseWheelZoom	door	Property<bool>
+ZoomSettingsModel	pinchZooming	door	Property<bool>
+ZoomSettingsModel	resetToInitial	door	Property<bool>
+ZoomSettingsModel	shouldZoomInitially	door	Property<bool>
+ZoomSettingsModel	toolbarSettings	door	LiveObject<ZoomToolbarSettingsModel>
+ZoomSettingsModel	zoomFactor	door	Property<double>
+ZoomSettingsModel	zoomOnClick	door	Property<bool>
+Annotation	content	door	WriteOnly<string>
+Annotation	content as a function	skip	a template the probe never saw called
+Annotation	horizontalAlignment	door	Property<FusionMapsAnnotationAlignment>
+Annotation	verticalAlignment	door	Property<FusionMapsAnnotationAlignment>
+Annotation	x	door	Property<string>
+Annotation	y	door	Property<string>
+Annotation	zIndex	door	Property<string>
+IBubbleClickEventArgsData	taken	door	Property<double>
+IBubbleClickEventArgsData	ward	door	Property<string>
+IBubbleMoveEventArgsData	taken	door	Property<double>
+IBubbleMoveEventArgsData	ward	door	Property<string>
+IBubbleRenderingEventArgsData	taken	door	Property<double>
+IBubbleRenderingEventArgsData	ward	door	Property<string>
+DataLabelSettingsModel	animationDuration	door	Property<double>
+DataLabelSettingsModel	border	door	LiveObject<BorderModel>
+DataLabelSettingsModel	fill	door	Property<string>
+DataLabelSettingsModel	intersectionAction	door	Property<FusionMapsIntersectAction>
+DataLabelSettingsModel	labelPath	door	Property<string>
+DataLabelSettingsModel	opacity	door	Property<double>
+DataLabelSettingsModel	rx	door	Property<double>
+DataLabelSettingsModel	ry	door	Property<double>
+DataLabelSettingsModel	smartLabelMode	door	Property<FusionMapsIntersectAction>
+DataLabelSettingsModel	template	door	WriteOnly<string>
+DataLabelSettingsModel	template as a function	skip	a template the probe never saw called
+DataLabelSettingsModel	textStyle	door	LiveObject<FontModel>
+DataLabelSettingsModel	visible	door	Property<bool>
+ISelectionEventArgsData	taken	door	Property<double>
+ISelectionEventArgsData	ward	door	Property<string>
+ISelectionEventArgsShapeData	name	door	Property<string>
+BubbleSettingsModel	animationDelay	door	Property<double>
+BubbleSettingsModel	animationDuration	door	Property<double>
+BubbleSettingsModel	border	door	LiveObject<BorderModel>
+BubbleSettingsModel	bubbleType	door	Property<FusionMapsBubbleType>
+BubbleSettingsModel	colorMapping	door	LiveObjects<ColorMappingSettingsModel>
+BubbleSettingsModel	colorValuePath	door	Property<string?>
+BubbleSettingsModel	dataSource	door	Property<IReadOnlyList<TRow>>
+BubbleSettingsModel	fill	door	Property<string>
+BubbleSettingsModel	highlightSettings	door	LiveObject<HighlightSettingsModel>
+BubbleSettingsModel	maxRadius	door	Property<double>
+BubbleSettingsModel	minRadius	door	Property<double>
+BubbleSettingsModel	opacity	door	Property<double>
+BubbleSettingsModel	query	door	LiveObject<Query>
+BubbleSettingsModel	selectionSettings	door	LiveObject<SelectionSettingsModel>
+BubbleSettingsModel	tooltipSettings	door	LiveObject<TooltipSettingsModel>
+BubbleSettingsModel	valuePath	door	Property<string?>
+BubbleSettingsModel	visible	door	Property<bool>
+HighlightSettingsModel	border	door	LiveObject<BorderModel>
+HighlightSettingsModel	enable	door	Property<bool>
+HighlightSettingsModel	fill	door	Property<string?>
+HighlightSettingsModel	opacity	door	Property<double>
+InitialShapeSelectionSettingsModel	shapePath	door	Property<string?>
+InitialShapeSelectionSettingsModel	shapeValue	door	Property<string?>
+MarkerClusterSettingsModel	allowClusterExpand	door	Property<bool>
+MarkerClusterSettingsModel	allowClustering	door	Property<bool>
+MarkerClusterSettingsModel	allowDeepClustering	door	Property<bool>
+MarkerClusterSettingsModel	border	door	LiveObject<BorderModel>
+MarkerClusterSettingsModel	connectorLineSettings	door	LiveObject<ConnectorLineSettingsModel>
+MarkerClusterSettingsModel	dashArray	door	Property<string>
+MarkerClusterSettingsModel	fill	door	Property<string>
+MarkerClusterSettingsModel	height	door	Property<double>
+MarkerClusterSettingsModel	imageUrl	door	Property<string>
+MarkerClusterSettingsModel	labelStyle	door	LiveObject<FontModel>
+MarkerClusterSettingsModel	offset	door	LiveObject<Point>
+MarkerClusterSettingsModel	opacity	door	Property<double>
+MarkerClusterSettingsModel	shape	door	Property<FusionMapsMarkerType>
+MarkerClusterSettingsModel	width	door	Property<double>
+MarkerSettingsModel	animationDelay	door	Property<double>
+MarkerSettingsModel	animationDuration	door	Property<double>
+MarkerSettingsModel	border	door	LiveObject<BorderModel>
+MarkerSettingsModel	clusterSettings	door	LiveObject<MarkerClusterSettingsModel>
+MarkerSettingsModel	colorValuePath	door	Property<string?>
+MarkerSettingsModel	dashArray	door	Property<string>
+MarkerSettingsModel	dataSource	door	Property<IReadOnlyList<TRow>>
+MarkerSettingsModel	enableDrag	door	Property<bool>
+MarkerSettingsModel	fill	door	Property<string>
+MarkerSettingsModel	height	door	Property<double>
+MarkerSettingsModel	heightValuePath	door	Property<string?>
+MarkerSettingsModel	highlightSettings	door	LiveObject<HighlightSettingsModel>
+MarkerSettingsModel	imageUrl	door	Property<string>
+MarkerSettingsModel	imageUrlValuePath	door	Property<string?>
+MarkerSettingsModel	initialMarkerSelection	door	LiveObjects<InitialMarkerSelectionSettingsModel>
+MarkerSettingsModel	latitudeValuePath	door	Property<string>
+MarkerSettingsModel	legendText	door	Property<string>
+MarkerSettingsModel	longitudeValuePath	door	Property<string>
+MarkerSettingsModel	offset	door	LiveObject<Point>
+MarkerSettingsModel	opacity	door	Property<double>
+MarkerSettingsModel	query	door	LiveObject<Query>
+MarkerSettingsModel	selectionSettings	door	LiveObject<SelectionSettingsModel>
+MarkerSettingsModel	shape	door	Property<FusionMapsMarkerType>
+MarkerSettingsModel	shapeValuePath	door	Property<string?>
+MarkerSettingsModel	template	door	WriteOnly<string>
+MarkerSettingsModel	template as a function	skip	a template the probe never saw called
+MarkerSettingsModel	tooltipSettings	door	LiveObject<TooltipSettingsModel>
+MarkerSettingsModel	visible	door	Property<bool>
+MarkerSettingsModel	width	door	Property<double>
+MarkerSettingsModel	widthValuePath	door	Property<string?>
+NavigationLineSettingsModel	angle	door	Property<double>
+NavigationLineSettingsModel	arrowSettings	door	LiveObject<ArrowModel>
+NavigationLineSettingsModel	color	door	Property<string>
+NavigationLineSettingsModel	dashArray	door	Property<string>
+NavigationLineSettingsModel	highlightSettings	door	LiveObject<HighlightSettingsModel>
+NavigationLineSettingsModel	latitude	door	Property<IReadOnlyList<double>>
+NavigationLineSettingsModel	longitude	door	Property<IReadOnlyList<double>>
+NavigationLineSettingsModel	selectionSettings	door	LiveObject<SelectionSettingsModel>
+NavigationLineSettingsModel	visible	door	Property<bool>
+NavigationLineSettingsModel	width	door	Property<double>
+PolygonSettingsModel	highlightSettings	door	LiveObject<HighlightSettingsModel>
+PolygonSettingsModel	polygons	door	LiveObjects<PolygonSettingModel>
+PolygonSettingsModel	selectionSettings	door	LiveObject<SelectionSettingsModel>
+PolygonSettingsModel	tooltipSettings	door	LiveObject<PolygonTooltipSettingsModel>
+Query	addParams	door	1 overload
+Query	aggregate	door	1 overload
+Query	clone	door	1 overload
+Query	dataManager	skip	@hidden
+Query	distinct	skip	@hidden
+Query	distincts	skip	@hidden
+Query	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	expand	door	1 overload
+Query	expands	skip	@hidden
+Query	fKey	skip	@hidden
+Query	foreignKey	door	1 overload
+Query	from	door	1 overload
+Query	fromTable	skip	@hidden
+Query	group	door	1 overload
+Query	groupedColumns	skip	@hidden
+Query	hierarchy	skip	parameter selectorFn has no usable type
+Query	isChild	skip	@hidden
+Query	isCountRequired	skip	@hidden
+Query	key	skip	@hidden
+Query	lazyLoad	skip	@hidden
+Query	lookups	skip	@hidden
+Query	moduleName	skip	@hidden
+Query	page	door	1 overload
+Query	params	skip	@hidden
+Query	queries	skip	@hidden
+Query	range	door	1 overload
+Query	requiresCount	door	1 overload
+Query	search	door	15 overloads
+Query	select	door	1 overload
+Query	setKey	door	1 overload
+Query	skip	door	1 overload
+Query	sortBy	door	3 overloads
+Query	sortByDesc	door	1 overload
+Query	sortByForeignKey	door	5 overloads
+Query	sortedColumns	skip	@hidden
+Query	subQuery	skip	@hidden
+Query	subQuerySelector	skip	@hidden
+Query	take	door	1 overload
+Query	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	where	door	36 overloads
+SelectionSettingsModel	border	door	LiveObject<BorderModel>
+SelectionSettingsModel	enable	door	Property<bool>
+SelectionSettingsModel	enableMultiSelect	door	Property<bool>
+SelectionSettingsModel	fill	door	Property<string?>
+SelectionSettingsModel	opacity	door	Property<double>
+ShapeSettingsModel	autofill	door	Property<bool>
+ShapeSettingsModel	border	door	LiveObject<BorderModel>
+ShapeSettingsModel	borderColorValuePath	door	Property<string?>
+ShapeSettingsModel	borderWidthValuePath	door	Property<string?>
+ShapeSettingsModel	circleRadius	door	Property<double>
+ShapeSettingsModel	colorMapping	door	LiveObjects<ColorMappingSettingsModel>
+ShapeSettingsModel	colorValuePath	door	Property<string?>
+ShapeSettingsModel	dashArray	door	Property<string>
+ShapeSettingsModel	fill	door	Property<string?>
+ShapeSettingsModel	opacity	door	Property<double>
+ShapeSettingsModel	palette	door	Property<IReadOnlyList<string>>
+ShapeSettingsModel	valuePath	door	Property<string?>
+ToggleLegendSettingsModel	applyShapeSettings	door	Property<bool>
+ToggleLegendSettingsModel	border	door	LiveObject<BorderModel>
+ToggleLegendSettingsModel	enable	door	Property<bool>
+ToggleLegendSettingsModel	fill	door	Property<string>
+ToggleLegendSettingsModel	opacity	door	Property<double>
+TooltipSettingsModel	border	door	LiveObject<BorderModel>
+TooltipSettingsModel	duration	door	Property<double>
+TooltipSettingsModel	fill	door	Property<string>
+TooltipSettingsModel	format	door	Property<string?>
+TooltipSettingsModel	template	door	WriteOnly<string>
+TooltipSettingsModel	template as a function	skip	a template the probe never saw called
+TooltipSettingsModel	textStyle	door	LiveObject<FontModel>
+TooltipSettingsModel	valuePath	door	Property<string?>
+TooltipSettingsModel	visible	door	Property<bool>
+FontModel	color	door	Property<string>
+FontModel	fontFamily	door	Property<string>
+FontModel	fontStyle	door	Property<string>
+FontModel	fontWeight	door	Property<string>
+FontModel	opacity	door	Property<double>
+FontModel	size	door	Property<string>
+CommonTitleSettingsModel	description	door	Property<string>
+CommonTitleSettingsModel	text	door	Property<string>
+IMarkerClickEventArgsData	latitude	door	Property<double>
+IMarkerClickEventArgsData	longitude	door	Property<double>
+IMarkerClickEventArgsData	name	door	Property<string>
+IMarkerClusterClickEventArgsData	clusterCollection	skip	the probe saw array
+IMarkerClusterClickEventArgsData	data	door	LiveObject<IMarkerClusterClickEventArgsDataData>
+IMarkerClusterClickEventArgsData	markCollection	skip	the probe saw array
+IMarkerClusterClickEventArgsData	marker	door	LiveObject<IMarkerClusterClickEventArgsDataMarker>
+IMarkerClusterMoveEventArgsData	latitude	door	Property<double>
+IMarkerClusterMoveEventArgsData	longitude	door	Property<double>
+IMarkerClusterMoveEventArgsData	name	door	Property<string>
+IMarkerMoveEventArgsData	latitude	door	Property<double>
+IMarkerMoveEventArgsData	longitude	door	Property<double>
+IMarkerMoveEventArgsData	name	door	Property<string>
+IMarkerRenderingEventArgsData	latitude	door	Property<double>
+IMarkerRenderingEventArgsData	longitude	door	Property<double>
+IMarkerRenderingEventArgsData	name	door	Property<string>
+IMapPanEventArgsTranslatePoint	current	door	LiveObject<IMapPanEventArgsTranslatePointCurrent>
+IMapPanEventArgsTranslatePoint	previous	door	LiveObject<IMapPanEventArgsTranslatePointPrevious>
+Size	height	door	Property<double>
+Size	width	door	Property<double>
+IShapeSelectedEventArgsData	taken	door	Property<double>
+IShapeSelectedEventArgsData	ward	door	Property<string>
+IShapeSelectedEventArgsShapeData	name	door	Property<string>
+IShapeRenderingEventArgsData	taken	door	Property<double>
+IShapeRenderingEventArgsData	ward	door	Property<string>
+SubTitleSettingsModel	alignment	door	Property<FusionMapsAlignment>
+SubTitleSettingsModel	description	door	Property<string>
+SubTitleSettingsModel	text	door	Property<string>
+SubTitleSettingsModel	textStyle	door	LiveObject<FontModel>
+PointerEvent	altKey	door	ReadOnly<bool>
+PointerEvent	button	door	ReadOnly<double>
+PointerEvent	clientX	door	ReadOnly<double>
+PointerEvent	clientY	door	ReadOnly<double>
+PointerEvent	ctrlKey	door	ReadOnly<bool>
+PointerEvent	isTrusted	door	ReadOnly<bool>
+PointerEvent	metaKey	door	ReadOnly<bool>
+PointerEvent	pageX	door	ReadOnly<double>
+PointerEvent	pageY	door	ReadOnly<double>
+PointerEvent	preventDefault	door	1 overload
+PointerEvent	shiftKey	door	ReadOnly<bool>
+PointerEvent	stopPropagation	door	1 overload
+PointerEvent	type	door	ReadOnly<string>
+ITooltipRenderEventArgsOptions	data	door	LiveObject<ITooltipRenderEventArgsOptionsData>
+ITooltipRenderEventArgsOptions	location	door	LiveObject<ITooltipRenderEventArgsOptionsLocation>
+ITooltipRenderEventArgsOptions	template	door	Property<string>
+ITooltipRenderEventArgsOptions	text	skip	the probe saw array
+ITooltipRenderEventArgsOptions	textStyle	door	LiveObject<ITooltipRenderEventArgsOptionsTextStyle>
+ITooltipRenderCompleteEventArgsOptions	data	door	LiveObject<ITooltipRenderCompleteEventArgsOptionsData>
+ITooltipRenderCompleteEventArgsOptions	location	door	LiveObject<ITooltipRenderCompleteEventArgsOptionsLocation>
+ITooltipRenderCompleteEventArgsOptions	template	door	Property<string>
+ITooltipRenderCompleteEventArgsOptions	text	skip	the probe saw array
+ITooltipRenderCompleteEventArgsOptions	textStyle	door	LiveObject<ITooltipRenderCompleteEventArgsOptionsTextStyle>
+IMapZoomEventArgsScale	current	door	Property<double>
+IMapZoomEventArgsScale	previous	door	Property<double>
+IMapZoomEventArgsTranslatePoint	current	door	LiveObject<IMapZoomEventArgsTranslatePointCurrent>
+IMapZoomEventArgsTranslatePoint	previous	door	LiveObject<IMapZoomEventArgsTranslatePointPrevious>
+ZoomToolbarSettingsModel	backgroundColor	door	Property<string>
+ZoomToolbarSettingsModel	borderColor	door	Property<string>
+ZoomToolbarSettingsModel	borderOpacity	door	Property<double>
+ZoomToolbarSettingsModel	borderWidth	door	Property<double>
+ZoomToolbarSettingsModel	buttonSettings	door	LiveObject<ZoomToolbarButtonSettingsModel>
+ZoomToolbarSettingsModel	horizontalAlignment	door	Property<FusionMapsAlignment>
+ZoomToolbarSettingsModel	orientation	door	Property<FusionMapsOrientation>
+ZoomToolbarSettingsModel	tooltipSettings	door	LiveObject<ZoomToolbarTooltipSettingsModel>
+ZoomToolbarSettingsModel	verticalAlignment	door	Property<FusionMapsAlignment>
+ColorMappingSettingsModel	color	door	Property<string?>
+ColorMappingSettingsModel	color	door	Property<IReadOnlyList<string>?>
+ColorMappingSettingsModel	from	door	Property<double?>
+ColorMappingSettingsModel	label	door	Property<string?>
+ColorMappingSettingsModel	maxOpacity	door	Property<double?>
+ColorMappingSettingsModel	minOpacity	door	Property<double?>
+ColorMappingSettingsModel	showLegend	door	Property<bool>
+ColorMappingSettingsModel	to	door	Property<double?>
+ColorMappingSettingsModel	value	door	Property<string?>
+ConnectorLineSettingsModel	color	door	Property<string>
+ConnectorLineSettingsModel	opacity	door	Property<double>
+ConnectorLineSettingsModel	width	door	Property<double>
+InitialMarkerSelectionSettingsModel	latitude	door	Property<double?>
+InitialMarkerSelectionSettingsModel	longitude	door	Property<double?>
+ArrowModel	color	door	Property<string>
+ArrowModel	offSet	door	Property<double>
+ArrowModel	position	door	Property<string>
+ArrowModel	showArrow	door	Property<bool>
+ArrowModel	size	door	Property<double>
+PolygonSettingModel	borderColor	door	Property<string>
+PolygonSettingModel	borderOpacity	door	Property<double>
+PolygonSettingModel	borderWidth	door	Property<double>
+PolygonSettingModel	fill	door	Property<string>
+PolygonSettingModel	opacity	door	Property<double>
+PolygonSettingModel	points	door	LiveObjects<Coordinate>
+PolygonSettingModel	tooltipTemplate	door	WriteOnly<string>
+PolygonSettingModel	tooltipTemplate as a function	skip	a template the probe never saw called
+PolygonSettingModel	tooltipText	door	Property<string>
+PolygonTooltipSettingsModel	border	door	LiveObject<BorderModel>
+PolygonTooltipSettingsModel	duration	door	Property<double>
+PolygonTooltipSettingsModel	fill	door	Property<string>
+PolygonTooltipSettingsModel	textStyle	door	LiveObject<FontModel>
+PolygonTooltipSettingsModel	visible	door	Property<bool>
+Predicate	[index]	skip	not a C# identifier
+Predicate	and	door	28 overloads
+Predicate	andnot	door	28 overloads
+Predicate	comparer	skip	@hidden
+Predicate	condition	skip	@hidden
+Predicate	field	skip	@hidden
+Predicate	ignoreAccent	skip	@hidden
+Predicate	ignoreCase	skip	@hidden
+Predicate	isComplex	skip	@hidden
+Predicate	matchCase	skip	@hidden
+Predicate	operator	skip	@hidden
+Predicate	or	door	28 overloads
+Predicate	ornot	door	28 overloads
+Predicate	predicates	skip	@hidden
+Predicate	toJson	door	1 overload
+Predicate	validate	door	1 overload
+Predicate	value	skip	@hidden
+ZoomToolbarButtonSettingsModel	borderColor	door	Property<string?>
+ZoomToolbarButtonSettingsModel	borderOpacity	door	Property<double>
+ZoomToolbarButtonSettingsModel	borderWidth	door	Property<double>
+ZoomToolbarButtonSettingsModel	color	door	Property<string?>
+ZoomToolbarButtonSettingsModel	fill	door	Property<string>
+ZoomToolbarButtonSettingsModel	highlightColor	door	Property<string?>
+ZoomToolbarButtonSettingsModel	opacity	door	Property<double>
+ZoomToolbarButtonSettingsModel	padding	door	Property<double>
+ZoomToolbarButtonSettingsModel	radius	door	Property<double?>
+ZoomToolbarButtonSettingsModel	selectionColor	door	Property<string?>
+ZoomToolbarButtonSettingsModel	toolbarItems	door	Property<IReadOnlyList<FusionMapsToolbarItems>>
+ZoomToolbarTooltipSettingsModel	borderColor	door	Property<string>
+ZoomToolbarTooltipSettingsModel	borderOpacity	door	Property<double>
+ZoomToolbarTooltipSettingsModel	borderWidth	door	Property<double>
+ZoomToolbarTooltipSettingsModel	fill	door	Property<string>
+ZoomToolbarTooltipSettingsModel	fontColor	door	Property<string>
+ZoomToolbarTooltipSettingsModel	fontFamily	door	Property<string>
+ZoomToolbarTooltipSettingsModel	fontOpacity	door	Property<double>
+ZoomToolbarTooltipSettingsModel	fontSize	door	Property<string>
+ZoomToolbarTooltipSettingsModel	fontStyle	door	Property<string>
+ZoomToolbarTooltipSettingsModel	fontWeight	door	Property<string>
+ZoomToolbarTooltipSettingsModel	visible	door	Property<bool>
+Coordinate	latitude	door	Property<double>
+Coordinate	longitude	door	Property<double>
+IPrintEventArgs	htmlContent	door	ReadOnly<ElementObject>
+IMouseMoveEventArgs	target	door	ReadOnly<ElementObject?>
+ITooltipRenderEventArgs	element	door	ReadOnly<ElementObject>
+ITooltipRenderCompleteEventArgs	element	door	ReadOnly<ElementObject>

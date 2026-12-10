@@ -1,0 +1,26 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using System.Collections.Generic
+@using Syncfusion.EJ2.Maps
+@model CareDisplay
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = Model.Title;
+    var plan = Html.ReactivePlan<CareDisplay>();
+    var Wings = new
+    {
+        type = "FeatureCollection",
+        features = new[]
+        {
+            new { type = "Feature", properties = new { name = "North" }, geometry = new { type = "Polygon", coordinates = new[] { new[] { new[] { 0.0, 10.0 }, new[] { 20.0, 10.0 }, new[] { 20.0, 30.0 }, new[] { 0.0, 30.0 }, new[] { 0.0, 10.0 } } } } },
+            new { type = "Feature", properties = new { name = "South" }, geometry = new { type = "Polygon", coordinates = new[] { new[] { new[] { 0.0, -30.0 }, new[] { 20.0, -30.0 }, new[] { 20.0, -10.0 }, new[] { 0.0, -10.0 }, new[] { 0.0, -30.0 } } } } },
+        },
+    };
+}
+<h1>@Model.Title</h1>
+@(Html.FusionMaps(plan, "wing-map", build => build.Width("500px").Height("400px").TitleSettings(new MapsTitleSettings { Text = Model.Title }).Layers(new List<MapsLayer> { new MapsLayer { ShapeData = Wings } }))
+    .Reactive(map => map.Click, (_, pipeline) => pipeline.Element("wing-map-note").Text.Set("Wing read")))
+<p id="wing-map-note">-</p>
+@Html.RenderPlan(plan)

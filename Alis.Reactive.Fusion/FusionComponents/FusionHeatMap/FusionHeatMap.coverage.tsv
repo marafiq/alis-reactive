@@ -1,0 +1,403 @@
+coverage	1
+FusionHeatMap	addEventListener	skip	EJ2 base plumbing
+FusionHeatMap	allowSelection	door	Property<bool>
+FusionHeatMap	allowServerDataBinding	skip	EJ2 base plumbing
+FusionHeatMap	appendTo	skip	EJ2 base plumbing
+FusionHeatMap	axisCollections	skip	@hidden
+FusionHeatMap	backgroundColor	door	Property<string?>
+FusionHeatMap	cellClick	door	Event<ICellClickEventArgs>
+FusionHeatMap	cellDoubleClick	door	Event<ICellClickEventArgs>
+FusionHeatMap	cellRender	skip	a page never hears it: Series.renderRectSeries raises it only while its cellRender property holds a handler (series.js:154), and a page listens by addEventListener once the heat map is built
+FusionHeatMap	cellSelected	door	Event<ISelectedEventArgs>
+FusionHeatMap	cellSettings	door	LiveObject<CellSettingsModel>
+FusionHeatMap	clearSelection	door	1 overload
+FusionHeatMap	created	skip	EJ2 base plumbing
+FusionHeatMap	currentContext	skip	EJ2 base plumbing
+FusionHeatMap	dataBind	door	1 overload
+FusionHeatMap	dataSource	door	Property<IReadOnlyList<TRow>?>
+FusionHeatMap	dataSourceSettings	door	LiveObject<DataModel>
+FusionHeatMap	destroy	door	1 overload
+FusionHeatMap	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionHeatMap	element	door	LiveObject<HTMLElement>
+FusionHeatMap	enableHtmlSanitizer	door	Property<bool>
+FusionHeatMap	enableMultiSelect	door	Property<bool>
+FusionHeatMap	enablePersistence	door	Property<bool>
+FusionHeatMap	enableRtl	door	Property<bool>
+FusionHeatMap	export	door	2 overloads
+FusionHeatMap	getRootElement	door	1 overload
+FusionHeatMap	heatMapAxis	door	LiveObject<AxisHelper>
+FusionHeatMap	heatMapSeries	door	LiveObject<Series>
+FusionHeatMap	height	door	Property<string?>
+FusionHeatMap	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionHeatMap	isAngular	skip	EJ2 base plumbing
+FusionHeatMap	isDestroyed	door	Property<bool>
+FusionHeatMap	isReact	skip	EJ2 base plumbing
+FusionHeatMap	isServerRendered	skip	EJ2 base plumbing
+FusionHeatMap	isVue	skip	EJ2 base plumbing
+FusionHeatMap	legendRender	door	Event<ILegendRenderEventArgs>
+FusionHeatMap	legendSettings	door	LiveObject<LegendSettingsModel>
+FusionHeatMap	load	door	Event<ILoadedEventArgs>
+FusionHeatMap	loaded	door	Event<ILoadedEventArgs>
+FusionHeatMap	locale	door	Property<string>
+FusionHeatMap	margin	door	LiveObject<MarginModel>
+FusionHeatMap	paletteSettings	door	LiveObject<PaletteSettingsModel>
+FusionHeatMap	portals	skip	EJ2 base plumbing
+FusionHeatMap	print	door	1 overload
+FusionHeatMap	refresh	door	1 overload
+FusionHeatMap	refreshBound	door	1 overload
+FusionHeatMap	removeEventListener	skip	EJ2 base plumbing
+FusionHeatMap	renderingMode	door	Property<FusionHeatMapDrawType>
+FusionHeatMap	resized	door	Event<IResizeEventArgs>
+FusionHeatMap	root	skip	EJ2 base plumbing
+FusionHeatMap	serverDataBind	skip	EJ2 base plumbing
+FusionHeatMap	showTooltip	door	Property<bool>
+FusionHeatMap	theme	door	Property<FusionHeatMapHeatMapTheme>
+FusionHeatMap	titleSettings	door	LiveObject<TitleModel>
+FusionHeatMap	tooltipRender	skip	a page never hears it: Tooltip.renderTooltip raises it only while its tooltipRender property holds a handler (tooltip.js:274), and a page listens by addEventListener once the heat map is built
+FusionHeatMap	tooltipSettings	door	LiveObject<TooltipSettingsModel>
+FusionHeatMap	width	door	Property<string?>
+FusionHeatMap	xAxis	door	LiveObject<AxisModel>
+FusionHeatMap	yAxis	door	LiveObject<AxisModel>
+FusionHeatMap	adaptorModule	skip	@private
+FusionHeatMap	addSvgClass	skip	@private
+FusionHeatMap	attachUnloadEvent	skip	@private
+FusionHeatMap	availableSize	skip	@private
+FusionHeatMap	bubbleSizeWithColor	skip	@private
+FusionHeatMap	canvasRenderer	skip	@private
+FusionHeatMap	canvasSelectedCells	skip	@private
+FusionHeatMap	clonedDataSource	skip	@private
+FusionHeatMap	colorCollection	skip	@private
+FusionHeatMap	colorGradientMode	skip	@private
+FusionHeatMap	completeAdaptDataSource	skip	@private
+FusionHeatMap	createElement	skip	@private
+FusionHeatMap	createMultiCellDiv	skip	@private
+FusionHeatMap	createSvg	skip	@private
+FusionHeatMap	currentRect	skip	@private
+FusionHeatMap	dataMax	skip	@private
+FusionHeatMap	dataMin	skip	@private
+FusionHeatMap	dataSourceMaxValue	skip	@private
+FusionHeatMap	dataSourceMinValue	skip	@private
+FusionHeatMap	detachUnloadEvent	skip	@private
+FusionHeatMap	emptyPointColor	skip	@private
+FusionHeatMap	enableCanvasRendering	skip	@private
+FusionHeatMap	getInjectedModules	skip	@private
+FusionHeatMap	getLocalData	skip	@private
+FusionHeatMap	getModuleName	skip	@private
+FusionHeatMap	getPersistData	skip	@private
+FusionHeatMap	gradientTimer	skip	@private
+FusionHeatMap	handleUnload	skip	@private
+FusionHeatMap	heatMapKeyDown	skip	@private
+FusionHeatMap	heatMapKeyUp	skip	@private
+FusionHeatMap	heatMapMouseClick	skip	@private
+FusionHeatMap	heatMapMouseLeave	skip	@private
+FusionHeatMap	heatMapMouseMove	skip	@private
+FusionHeatMap	heatMapResize	skip	@private
+FusionHeatMap	horizontalGradient	skip	@private
+FusionHeatMap	initialCellX	skip	@private
+FusionHeatMap	initialCellY	skip	@private
+FusionHeatMap	initialClipRect	skip	@private
+FusionHeatMap	intl	skip	@private
+FusionHeatMap	isCellData	skip	@private
+FusionHeatMap	isCellTapHold	skip	@private
+FusionHeatMap	isColorRange	skip	@private
+FusionHeatMap	isColorValueExist	skip	@private
+FusionHeatMap	isRectBoundary	skip	@private
+FusionHeatMap	isStringTemplate	skip	@private
+FusionHeatMap	isTouch	skip	@private
+FusionHeatMap	legendColorCollection	skip	@private
+FusionHeatMap	legendModule	skip	@private
+FusionHeatMap	legendOnLoad	skip	@private
+FusionHeatMap	legendTooltipTimer	skip	@private
+FusionHeatMap	legendVisibilityByCellType	skip	@private
+FusionHeatMap	maxColorValue	skip	@private
+FusionHeatMap	minColorValue	skip	@private
+FusionHeatMap	mouseX	skip	@private
+FusionHeatMap	mouseY	skip	@private
+FusionHeatMap	multiCellCollection	skip	@private
+FusionHeatMap	multiSelection	skip	@private
+FusionHeatMap	notify	skip	@private
+FusionHeatMap	off	skip	@private
+FusionHeatMap	on	skip	@private
+FusionHeatMap	onPropertyChanged	skip	@private
+FusionHeatMap	previousRect	skip	@private
+FusionHeatMap	previousSelectedCellsRect	skip	@private
+FusionHeatMap	rangeSelection	skip	@private
+FusionHeatMap	rectSelected	skip	@private
+FusionHeatMap	removeSvg	skip	@private
+FusionHeatMap	removeSvgClass	skip	@private
+FusionHeatMap	renderer	skip	@private
+FusionHeatMap	rendering	skip	@private
+FusionHeatMap	requiredModules	skip	@private
+FusionHeatMap	resizeTimer	skip	@private
+FusionHeatMap	resizing	skip	@private
+FusionHeatMap	secondaryCanvasRenderer	skip	@private
+FusionHeatMap	selectedCellCount	skip	@private
+FusionHeatMap	selectedCellsRect	skip	@private
+FusionHeatMap	selectedMultiCellCollection	skip	@private
+FusionHeatMap	setProperties	skip	@private
+FusionHeatMap	svgObject	skip	@private
+FusionHeatMap	tempMultiCellCollection	skip	@private
+FusionHeatMap	tempRectHoverClass	skip	@private
+FusionHeatMap	tempTooltipRectId	skip	@private
+FusionHeatMap	themeStyle	skip	@private
+FusionHeatMap	titleRect	skip	@private
+FusionHeatMap	toggleValue	skip	@private
+FusionHeatMap	tooltipCollection	skip	@private
+FusionHeatMap	tooltipModule	skip	@private
+FusionHeatMap	tooltipTimer	skip	@private
+FusionHeatMap	trigger	skip	@private
+FusionHeatMap	triggerStateChange	skip	@private
+FusionHeatMap	xLength	skip	@private
+FusionHeatMap	yLength	skip	@private
+ICellClickEventArgs	cancel	door	Property<bool>
+ICellClickEventArgs	cellElement	door	LiveObject<ElementObject>
+ICellClickEventArgs	event	door	LiveObject<PointerEvent>
+ICellClickEventArgs	hasRightClicked	door	Property<bool>
+ICellClickEventArgs	heatmap	skip	the component itself
+ICellClickEventArgs	name	door	Property<string>
+ICellClickEventArgs	value	door	Property<double>
+ICellClickEventArgs	xLabel	door	Property<string>
+ICellClickEventArgs	xValue	door	Property<string>
+ICellClickEventArgs	yLabel	door	Property<string>
+ICellClickEventArgs	yValue	door	Property<string>
+ICellClickEventArgs	x	door	Property<double>
+ICellClickEventArgs	y	door	Property<double>
+ISelectedEventArgs	cancel	door	Property<bool>
+ISelectedEventArgs	data	door	LiveObjects<SelectedCellDetails>
+ISelectedEventArgs	heatmap	skip	the component itself
+ISelectedEventArgs	name	door	Property<string>
+CellSettingsModel	border	door	LiveObject<BorderModel>
+CellSettingsModel	bubbleSize	door	LiveObject<BubbleSizeModel>
+CellSettingsModel	bubbleType	door	Property<FusionHeatMapBubbleType>
+CellSettingsModel	enableCellHighlighting	door	Property<bool>
+CellSettingsModel	format	door	Property<string>
+CellSettingsModel	isInversedBubbleSize	door	Property<bool>
+CellSettingsModel	labelTemplate	door	WriteOnly<string>
+CellSettingsModel	labelTemplate as a function	skip	a template the probe never saw called
+CellSettingsModel	showLabel	door	Property<bool>
+CellSettingsModel	textStyle	door	LiveObject<FontModel>
+CellSettingsModel	tileType	door	Property<FusionHeatMapCellType>
+DataModel	adaptorType	door	Property<FusionHeatMapAdaptorType>
+DataModel	bubbleDataMapping	door	LiveObject<BubbleDataModel>
+DataModel	isJsonData	door	Property<bool>
+DataModel	valueMapping	door	Property<string>
+DataModel	xDataMapping	door	Property<string>
+DataModel	yDataMapping	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+AxisHelper	calculateAxisSize	skip	@private
+AxisHelper	calculateLeftPosition	skip	@private
+AxisHelper	calculateVisibleLabels	skip	@private
+AxisHelper	calculateWidth	skip	@private
+AxisHelper	createBorderElement	skip	@private
+AxisHelper	destroy	skip	@private
+AxisHelper	measureAxis	skip	@private
+AxisHelper	renderAxes	skip	@private
+AxisHelper	renderXAxisMultiLevelLabels	skip	@private
+AxisHelper	renderYAxisMultiLevelLabels	skip	@private
+Series	checkLabelXDisplay	door	Property<bool>
+Series	checkLabelYDisplay	door	Property<bool>
+Series	hoverXAxisLabel	door	WriteOnly<double>
+Series	hoverXAxisLabel	door	WriteOnly<string>
+Series	hoverXAxisValue	door	WriteOnly<DateTime>
+Series	hoverXAxisValue	door	WriteOnly<double>
+Series	hoverXAxisValue	door	WriteOnly<string>
+Series	hoverYAxisLabel	door	WriteOnly<double>
+Series	hoverYAxisLabel	door	WriteOnly<string>
+Series	hoverYAxisValue	door	WriteOnly<DateTime>
+Series	hoverYAxisValue	door	WriteOnly<double>
+Series	hoverYAxisValue	door	WriteOnly<string>
+Series	rectPositionCollection	door	LiveObjects<CurrentRect>
+Series	cellRendering	skip	@private
+Series	containerRectObject	skip	@private
+Series	containerTextObject	skip	@private
+Series	destroy	skip	@private
+Series	format	skip	@private
+Series	getCurrentRect	skip	@private
+Series	getFormatedText	skip	@private
+Series	highlightSvgRect	skip	@private
+Series	renderRectSeries	skip	@private
+ILegendRenderEventArgs	cancel	door	Property<bool>
+ILegendRenderEventArgs	name	door	Property<string>
+ILegendRenderEventArgs	text	door	Property<string>
+LegendSettingsModel	alignment	door	Property<FusionHeatMapAlignment>
+LegendSettingsModel	enableSmartLegend	door	Property<bool>
+LegendSettingsModel	height	door	Property<string>
+LegendSettingsModel	labelDisplayType	door	Property<FusionHeatMapLabelDisplayType>
+LegendSettingsModel	labelFormat	door	Property<string>
+LegendSettingsModel	position	door	Property<FusionHeatMapLegendPosition>
+LegendSettingsModel	showGradientPointer	door	Property<bool>
+LegendSettingsModel	showLabel	door	Property<bool>
+LegendSettingsModel	textStyle	door	LiveObject<FontModel>
+LegendSettingsModel	title	door	LiveObject<TitleModel>
+LegendSettingsModel	toggleVisibility	door	Property<bool>
+LegendSettingsModel	visible	door	Property<bool>
+LegendSettingsModel	width	door	Property<string>
+ILoadedEventArgs	cancel	door	Property<bool>
+ILoadedEventArgs	heatmap	skip	the component itself
+ILoadedEventArgs	name	door	Property<string>
+MarginModel	bottom	door	Property<double>
+MarginModel	left	door	Property<double>
+MarginModel	right	door	Property<double>
+MarginModel	top	door	Property<double>
+PaletteSettingsModel	colorGradientMode	door	Property<FusionHeatMapColorGradientMode>
+PaletteSettingsModel	emptyPointColor	door	Property<string>
+PaletteSettingsModel	fillColor	door	LiveObject<FillColorModel>
+PaletteSettingsModel	palette	door	LiveObjects<PaletteCollectionModel>
+PaletteSettingsModel	type	door	Property<FusionHeatMapPaletteType>
+IResizeEventArgs	cancel	door	Property<bool>
+IResizeEventArgs	currentSize	door	LiveObject<Size>
+IResizeEventArgs	heatmap	skip	the component itself
+IResizeEventArgs	name	door	Property<string>
+IResizeEventArgs	previousSize	door	LiveObject<Size>
+TitleModel	text	door	Property<string>
+TitleModel	textStyle	door	LiveObject<FontModel>
+TooltipSettingsModel	border	door	LiveObject<TooltipBorderModel>
+TooltipSettingsModel	fill	door	Property<string>
+TooltipSettingsModel	template	door	Property<string>
+TooltipSettingsModel	textStyle	door	LiveObject<FontModel>
+AxisModel	border	door	LiveObject<AxisLabelBorderModel>
+AxisModel	enableTrim	door	Property<bool>
+AxisModel	increment	door	Property<double>
+AxisModel	interval	door	Property<double?>
+AxisModel	intervalType	door	Property<FusionHeatMapIntervalType>
+AxisModel	isInversed	door	Property<bool>
+AxisModel	labelFormat	door	Property<string>
+AxisModel	labelIntersectAction	door	Property<FusionHeatMapLabelIntersectAction>
+AxisModel	labelRotation	door	Property<double>
+AxisModel	labels	door	Property<IReadOnlyList<string>?>
+AxisModel	maxLabelLength	door	Property<double>
+AxisModel	maximum	skip	untyped (any or Object), not observed by the probe
+AxisModel	minimum	skip	untyped (any or Object), not observed by the probe
+AxisModel	multiLevelLabels	door	LiveObjects<MultiLevelLabelsModel>
+AxisModel	opposedPosition	door	Property<bool>
+AxisModel	showLabelOn	door	Property<FusionHeatMapLabelType>
+AxisModel	textStyle	door	LiveObject<FontModel>
+AxisModel	title	door	LiveObject<TitleModel>
+AxisModel	valueType	door	Property<FusionHeatMapValueType>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+PointerEvent	altKey	door	ReadOnly<bool>
+PointerEvent	button	door	ReadOnly<double>
+PointerEvent	clientX	door	ReadOnly<double>
+PointerEvent	clientY	door	ReadOnly<double>
+PointerEvent	ctrlKey	door	ReadOnly<bool>
+PointerEvent	isTrusted	door	ReadOnly<bool>
+PointerEvent	metaKey	door	ReadOnly<bool>
+PointerEvent	pageX	door	ReadOnly<double>
+PointerEvent	pageY	door	ReadOnly<double>
+PointerEvent	preventDefault	door	1 overload
+PointerEvent	shiftKey	door	ReadOnly<bool>
+PointerEvent	stopPropagation	door	1 overload
+PointerEvent	type	door	ReadOnly<string>
+SelectedCellDetails	cellElement	door	LiveObject<ElementObject>
+SelectedCellDetails	value	door	Property<double>
+SelectedCellDetails	value	door	LiveObjects<BubbleTooltipData>
+SelectedCellDetails	xLabel	door	Property<string>
+SelectedCellDetails	xValue	door	WriteOnly<DateTime>
+SelectedCellDetails	xValue	door	WriteOnly<double>
+SelectedCellDetails	xValue	door	WriteOnly<string>
+SelectedCellDetails	yLabel	door	Property<string>
+SelectedCellDetails	yValue	door	WriteOnly<DateTime>
+SelectedCellDetails	yValue	door	WriteOnly<double>
+SelectedCellDetails	yValue	door	WriteOnly<string>
+SelectedCellDetails	height	skip	@private
+SelectedCellDetails	width	skip	@private
+SelectedCellDetails	x	skip	@private
+SelectedCellDetails	xPosition	skip	@private
+SelectedCellDetails	y	skip	@private
+SelectedCellDetails	yPosition	skip	@private
+BorderModel	color	door	Property<string>
+BorderModel	radius	door	Property<double>
+BorderModel	width	door	Property<double>
+BubbleSizeModel	maximum	door	Property<string>
+BubbleSizeModel	minimum	door	Property<string>
+FontModel	color	door	Property<string>
+FontModel	fontFamily	door	Property<string>
+FontModel	fontStyle	door	Property<string>
+FontModel	fontWeight	door	Property<string>
+FontModel	size	door	Property<string>
+FontModel	textAlignment	door	Property<FusionHeatMapAlignment>
+FontModel	textOverflow	door	Property<FusionHeatMapTextOverflow>
+BubbleDataModel	color	door	Property<string?>
+BubbleDataModel	size	door	Property<string?>
+CurrentRect	allowCollection	door	Property<bool>
+CurrentRect	displayText	door	Property<string>
+CurrentRect	height	door	Property<double>
+CurrentRect	id	door	Property<string>
+CurrentRect	textId	door	Property<string>
+CurrentRect	value	door	Property<double>
+CurrentRect	value	door	LiveObjects<BubbleTooltipData>
+CurrentRect	visible	door	Property<bool>
+CurrentRect	width	door	Property<double>
+CurrentRect	x	door	Property<double>
+CurrentRect	xIndex	door	Property<int>
+CurrentRect	xValue	door	Property<double>
+CurrentRect	y	door	Property<double>
+CurrentRect	yIndex	door	Property<int>
+CurrentRect	yValue	door	Property<double>
+FillColorModel	maxColor	door	Property<string>
+FillColorModel	minColor	door	Property<string>
+PaletteCollectionModel	color	door	Property<string>
+PaletteCollectionModel	endValue	door	Property<double?>
+PaletteCollectionModel	label	door	Property<string>
+PaletteCollectionModel	maxColor	door	Property<string?>
+PaletteCollectionModel	minColor	door	Property<string?>
+PaletteCollectionModel	startValue	door	Property<double?>
+PaletteCollectionModel	value	door	Property<double?>
+Size	height	door	Property<double>
+Size	width	door	Property<double>
+TooltipBorderModel	color	door	Property<string>
+TooltipBorderModel	width	door	Property<double>
+AxisLabelBorderModel	color	door	Property<string>
+AxisLabelBorderModel	type	door	Property<FusionHeatMapBorderType>
+AxisLabelBorderModel	width	door	Property<double>
+MultiLevelLabelsModel	alignment	door	Property<FusionHeatMapAlignment>
+MultiLevelLabelsModel	border	door	LiveObject<AxisLabelBorderModel>
+MultiLevelLabelsModel	categories	door	LiveObjects<MultiLevelCategoriesModel>
+MultiLevelLabelsModel	overflow	door	Property<FusionHeatMapTextOverflow>
+MultiLevelLabelsModel	textStyle	door	LiveObject<FontModel>
+BubbleTooltipData	bubbleData	door	Property<double>
+BubbleTooltipData	mappingName	door	Property<string>
+BubbleTooltipData	valueType	door	Property<string>
+MultiLevelCategoriesModel	end	door	WriteOnly<DateTime>
+MultiLevelCategoriesModel	end	door	WriteOnly<double>
+MultiLevelCategoriesModel	end	door	WriteOnly<string>
+MultiLevelCategoriesModel	maximumTextWidth	door	Property<double?>
+MultiLevelCategoriesModel	start	door	WriteOnly<DateTime>
+MultiLevelCategoriesModel	start	door	WriteOnly<double>
+MultiLevelCategoriesModel	start	door	WriteOnly<string>
+MultiLevelCategoriesModel	text	door	Property<string>

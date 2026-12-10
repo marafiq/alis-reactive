@@ -1,0 +1,200 @@
+probe	1	33.1.47
+observed	cellClick
+argument	cellClick	0	object	false
+observed	cellDoubleClick
+argument	cellDoubleClick	0	object	false
+unraised	cellRender
+observed	cellSelected
+argument	cellSelected	0	object	false
+observed	legendRender
+argument	legendRender	0	object	false
+observed	load
+argument	load	0	object	false
+observed	loaded
+argument	loaded	0	object	false
+observed	resized
+argument	resized	0	object	false
+unraised	tooltipRender
+plain	@syncfusion/ej2-heatmap	ICellClickEventArgs
+member	@syncfusion/ej2-heatmap	ICellClickEventArgs	cellElement	property	false	false	false	element
+member	@syncfusion/ej2-heatmap	ICellClickEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-heatmap	ICellClickEventArgs	hasRightClicked	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	ICellClickEventArgs	heatmap	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap
+chain	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	heatmap.HeatMap base.Component base.Base
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	allowSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	backgroundColor	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	cellRender	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	cellSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap.cellSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	dataSourceSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap.dataSourceSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	enableMultiSelect	property	true	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	height	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	legendRender	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap.legendSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	locale	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	margin	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap.margin
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	paletteSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap.paletteSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	renderingMode	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	showTooltip	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	theme	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap.titleSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	tooltipRender	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap.tooltipSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	width	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	xAxis	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap.xAxis
+member	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap	yAxis	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ICellClickEventArgs.heatmap.yAxis
+member	@syncfusion/ej2-heatmap	ICellClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	ICellClickEventArgs	value	property	false	false	false	number
+member	@syncfusion/ej2-heatmap	ICellClickEventArgs	x	property	false	false	false	number
+member	@syncfusion/ej2-heatmap	ICellClickEventArgs	xLabel	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	ICellClickEventArgs	xValue	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	ICellClickEventArgs	y	property	false	false	false	number
+member	@syncfusion/ej2-heatmap	ICellClickEventArgs	yLabel	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	ICellClickEventArgs	yValue	property	false	false	false	string
+plain	@syncfusion/ej2-heatmap	ISelectedEventArgs
+member	@syncfusion/ej2-heatmap	ISelectedEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	ISelectedEventArgs	data	property	false	false	false	array
+member	@syncfusion/ej2-heatmap	ISelectedEventArgs	heatmap	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap
+chain	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	heatmap.HeatMap base.Component base.Base
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	allowSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	backgroundColor	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	cellRender	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	cellSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap.cellSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	dataSourceSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap.dataSourceSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	enableMultiSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	height	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	legendRender	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap.legendSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	locale	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	margin	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap.margin
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	paletteSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap.paletteSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	renderingMode	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	showTooltip	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	theme	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap.titleSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	tooltipRender	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap.tooltipSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	width	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	xAxis	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap.xAxis
+member	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap	yAxis	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ISelectedEventArgs.heatmap.yAxis
+member	@syncfusion/ej2-heatmap	ISelectedEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-heatmap	ILegendRenderEventArgs
+member	@syncfusion/ej2-heatmap	ILegendRenderEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	ILegendRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	ILegendRenderEventArgs	text	property	false	false	false	string
+plain	@syncfusion/ej2-heatmap	ILoadedEventArgs
+member	@syncfusion/ej2-heatmap	ILoadedEventArgs	heatmap	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap
+chain	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	heatmap.HeatMap base.Component base.Base
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	allowSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	backgroundColor	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	cellRender	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	cellSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap.cellSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	dataSourceSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap.dataSourceSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	enableMultiSelect	property	true	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	height	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	legendRender	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap.legendSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	locale	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	margin	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap.margin
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	paletteSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap.paletteSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	renderingMode	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	showTooltip	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	theme	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap.titleSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	tooltipRender	property	true	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	tooltipSettings	property	true	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap.tooltipSettings
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	width	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	xAxis	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap.xAxis
+member	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap	yAxis	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.ILoadedEventArgs.heatmap.yAxis
+member	@syncfusion/ej2-heatmap	ILoadedEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-heatmap	IResizeEventArgs
+member	@syncfusion/ej2-heatmap	IResizeEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	IResizeEventArgs	currentSize	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.currentSize
+chain	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.currentSize	heatmap.Size
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.currentSize	height	property	false	false	false	number
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.currentSize	width	property	false	false	false	number
+member	@syncfusion/ej2-heatmap	IResizeEventArgs	heatmap	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap
+chain	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	heatmap.HeatMap base.Component base.Base
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	allowSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	backgroundColor	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	cellRender	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	cellSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap.cellSettings
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	dataSource	property	false	false	false	array
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	dataSourceSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap.dataSourceSettings
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	enableMultiSelect	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	height	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	legendRender	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	legendSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap.legendSettings
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	locale	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	margin	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap.margin
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	paletteSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap.paletteSettings
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	renderingMode	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	showTooltip	property	false	false	false	boolean
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	theme	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	titleSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap.titleSettings
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	tooltipRender	property	false	true	false	null
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap.tooltipSettings
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	width	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	xAxis	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap.xAxis
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap	yAxis	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.heatmap.yAxis
+member	@syncfusion/ej2-heatmap	IResizeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-heatmap	IResizeEventArgs	previousSize	property	false	false	false	object
+type	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.previousSize
+chain	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.previousSize	heatmap.Size
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.previousSize	height	property	false	false	false	number
+member	@syncfusion/ej2-heatmap	HeatMap.IResizeEventArgs.previousSize	width	property	false	false	false	number

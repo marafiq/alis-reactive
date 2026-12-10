@@ -67,6 +67,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - An EJ2 model object is read by its properties, never by EJ2's plumbing around them.
 - Two members of one class never share a C# name: the generator stops and names both.
 - The probe removes EJ2's license notice alone, never an element EJ2 renders, a fixed one among them.
+- The probe page removes EJ2's license notice each time EJ2 adds it, for the page's whole life, so a notice a later component adds never takes the pointer from the subject.
 - A DOM element is a mirror of its DOM type holding only the closed list.
 - A member EJ2 types as a union of DOM elements is one mirror of HTMLElement holding the closed list.
 - A class name that clashes takes `Object`, then its EJ2 module, never a number.
@@ -116,6 +117,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A run refuses each of its slices while the EJ2 installed is not the pinned one, naming both.
 - A gesture that throws ends the page that probes one event or template alone, and fails the probe anywhere else, naming the slice and the gesture.
 - A call the page raises from a timer after a gesture is recorded: a gesture ends once the calls the probe saw have not grown for 1000 ms, read every 50 ms, and a page whose calls still grow 10000 ms after it is refused by their names.
+- A gesture reads an element's box once the element shows, for at most 5000 ms, and ends once the event it is named for is recorded, for at most 10000 ms, and then once the calls the probe saw stop growing, so an event its gesture raises after more than 1000 ms of quiet is recorded.
 - The probe page answers an upload sent to the held address through the network after a hold, so the browser reports its progress and a gesture acts on it in flight, and refuses every request but its own page, a stylesheet and that upload.
 - A slice that states animated runs its gestures with EJ2's animation on, and any other slice with it off.
 - A slice that states speech gets a scripted SpeechRecognition before EJ2 builds, which starts, hears those words as one final result, ends when stopped and errs as aborted when aborted, and any other slice the browser's own.

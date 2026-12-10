@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
-import type { Browser, Page } from "playwright-core";
+import { errors, type Browser, type Page } from "playwright-core";
 import { answeredKeys, answeredNulls, fluentAnswers, fluentChecks, misstatedLiterals, returnedMembers, returnsProblems, scalarCalls, takenNulls } from "./checks.ts";
 import type { Described } from "./describe.ts";
 import type { Probe, SliceConfig } from "./facts.ts";
@@ -8,6 +8,7 @@ import { generate } from "./generate.ts";
 import { launch, loadedEj2, openPage, type Hearing, type PageSetup } from "./page.ts";
 import { filesProblems, recordRows, takesNullProblems, unraisedProblems, type Call, type Target, type Watched } from "./record.ts";
 import { listened, scenesOf, type Scene } from "./scenes.ts";
+import { SETTLE } from "./settle.ts";
 import { membersOf, typeId, type ContractTable } from "./table.ts";
 
 interface WatchEntry extends Watched {
@@ -34,7 +35,9 @@ interface Run {
   readonly answersNull: readonly string[];
 }
 
-function probeOf(page: Page): Probe {
+const notShown = "a gesture asked the box of an element the page does not show";
+
+export function probeOf(page: Page): Probe {
   return {
     seen: (event) => page.waitForFunction((wanted) => !window.probeWatching.includes(wanted) || window.probeSeen.some((call) => call.name === wanted), event),
     call: async (method, ...values) => {
@@ -49,11 +52,26 @@ function probeOf(page: Page): Probe {
       );
     },
     box: async (locator) => {
+      try {
+        await locator.waitFor({ state: "visible" });
+      } catch (error) {
+        if (error instanceof errors.TimeoutError) throw new Error(notShown, { cause: error });
+        throw error;
+      }
       const box = await locator.boundingBox();
-      if (box === null) throw new Error("a gesture asked the box of an element the page does not show");
+      if (box === null) throw new Error(notShown);
       return box;
     },
   };
+}
+
+export async function ended(page: Page, gesture: string, settle: () => Promise<void>): Promise<void> {
+  try {
+    await page.waitForFunction((wanted) => !window.probeWatching.includes(wanted) || window.probeSeen.some((call) => call.name === wanted), gesture, { timeout: SETTLE.bound, polling: SETTLE.poll });
+  } catch (error) {
+    if (!(error instanceof errors.TimeoutError)) throw error;
+  }
+  await settle();
 }
 
 export function setupOf(config: SliceConfig, scene: Pick<Scene, "options" | "inject">, watching: readonly WatchEntry[]): PageSetup {
@@ -87,7 +105,7 @@ async function run(browser: Browser, config: SliceConfig, errors: string[], watc
   for (const { name, act } of scene.acts) {
     if (stopWhenSeen && (await page.evaluate(() => window.probeSeen.length)) > 0) break;
     if (!(await performed(config.slice, name, () => act(page, probe), stopWhenSeen))) break;
-    await settle();
+    await ended(page, name, settle);
     if (!stopWhenSeen) answersNull.push(...(await answeredNulls(page, scalars)));
   }
   const reads: Described[] = [];
