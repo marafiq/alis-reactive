@@ -1,0 +1,90 @@
+coverage	1
+FusionOverview	addEventListener	skip	EJ2 base plumbing
+FusionOverview	allowServerDataBinding	skip	EJ2 base plumbing
+FusionOverview	appendTo	skip	EJ2 base plumbing
+FusionOverview	created	skip	EJ2 base plumbing
+FusionOverview	currentContext	skip	EJ2 base plumbing
+FusionOverview	dataBind	door	1 overload
+FusionOverview	destroy	door	1 overload
+FusionOverview	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionOverview	element	door	LiveObject<HTMLElement>
+FusionOverview	enablePersistence	door	Property<bool>
+FusionOverview	enableRtl	door	Property<bool>
+FusionOverview	getPersistData	door	1 overload
+FusionOverview	getRootElement	door	1 overload
+FusionOverview	height	door	WriteOnly<double>
+FusionOverview	height	door	WriteOnly<string>
+FusionOverview	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionOverview	isAngular	skip	EJ2 base plumbing
+FusionOverview	isDestroyed	door	Property<bool>
+FusionOverview	isReact	skip	EJ2 base plumbing
+FusionOverview	isServerRendered	skip	EJ2 base plumbing
+FusionOverview	isVue	skip	EJ2 base plumbing
+FusionOverview	locale	door	Property<string>
+FusionOverview	onPropertyChanged	door	1 overload
+FusionOverview	portals	skip	EJ2 base plumbing
+FusionOverview	refresh	door	1 overload
+FusionOverview	removeEventListener	skip	EJ2 base plumbing
+FusionOverview	root	skip	EJ2 base plumbing
+FusionOverview	serverDataBind	skip	EJ2 base plumbing
+FusionOverview	sourceID	door	Property<string>
+FusionOverview	updateHtmlLayer	skip	parameter view has no usable type
+FusionOverview	width	door	WriteOnly<double>
+FusionOverview	width	door	WriteOnly<string>
+FusionOverview	attachUnloadEvent	skip	@private
+FusionOverview	contentHeight	skip	@private
+FusionOverview	contentWidth	skip	@private
+FusionOverview	createElement	skip	@private
+FusionOverview	detachUnloadEvent	skip	@private
+FusionOverview	diagramLayer	skip	@private
+FusionOverview	diagramRenderer	skip	@private
+FusionOverview	getInjectedModules	skip	@private
+FusionOverview	getLocalData	skip	@private
+FusionOverview	handleUnload	skip	@private
+FusionOverview	id	skip	@private
+FusionOverview	initializeOverviewLayers	skip	@private
+FusionOverview	isStringTemplate	skip	@private
+FusionOverview	mode	skip	@private
+FusionOverview	mouseDown	skip	@private
+FusionOverview	notify	skip	@private
+FusionOverview	off	skip	@private
+FusionOverview	on	skip	@private
+FusionOverview	removeDocument	skip	@private
+FusionOverview	renderDocument	skip	@private
+FusionOverview	setParent	skip	@private
+FusionOverview	setProperties	skip	@private
+FusionOverview	trigger	skip	@private
+FusionOverview	triggerStateChange	skip	@private
+FusionOverview	updateView	skip	@private
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+OverviewModel	created	skip	an event of a nested object: only the component's own events are listened to
+OverviewModel	enablePersistence	door	Property<bool>
+OverviewModel	enableRtl	door	Property<bool>
+OverviewModel	height	door	WriteOnly<double>
+OverviewModel	height	door	WriteOnly<string>
+OverviewModel	locale	door	Property<string>
+OverviewModel	sourceID	door	Property<string>
+OverviewModel	width	door	WriteOnly<double>
+OverviewModel	width	door	WriteOnly<string>

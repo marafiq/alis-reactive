@@ -1380,6 +1380,45 @@
       ]
     },
     {
+      "id": "care-planning",
+      "area": "care",
+      "under": "record",
+      "title": "Care planning",
+      "user": "renames a step of a resident's care pathway, reads which diagram its map shows, picks a room shape from the palette, renames a resident on the ward sheet, and writes in a care plan document and a visit note",
+      "parts": [
+        {
+          "id": "carePathway",
+          "kind": "fusion",
+          "role": "the care pathway, FusionDiagram"
+        },
+        {
+          "id": "roomShapes",
+          "kind": "fusion",
+          "role": "the room shapes, FusionSymbolPalette"
+        },
+        {
+          "id": "pathwayMap",
+          "kind": "fusion",
+          "role": "the map of the care pathway, FusionOverview"
+        },
+        {
+          "id": "wardSheet",
+          "kind": "fusion",
+          "role": "the ward sheet, FusionSpreadsheet"
+        },
+        {
+          "id": "carePlanDocument",
+          "kind": "fusion",
+          "role": "the care plan document, FusionDocumentEditorContainer"
+        },
+        {
+          "id": "visitNote",
+          "kind": "fusion",
+          "role": "the visit note, FusionDocumentEditor"
+        }
+      ]
+    },
+    {
       "id": "shell",
       "area": "care",
       "title": "App shell",
@@ -24309,6 +24348,97 @@
       ],
       "parts": [
         "wardPhoto"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F75001",
+      "for": "M21.X75001",
+      "index": 0,
+      "screen": "care-planning",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "carePathway"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F75002",
+      "for": "M21.X75002",
+      "index": 0,
+      "screen": "care-planning",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "roomShapes"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F75003",
+      "for": "M21.X75003",
+      "index": 0,
+      "screen": "care-planning",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "carePathway",
+        "pathwayMap"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F75004",
+      "for": "M21.X75004",
+      "index": 0,
+      "screen": "care-planning",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "wardSheet"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F75005",
+      "for": "M21.X75005",
+      "index": 0,
+      "screen": "care-planning",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "carePlanDocument"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F75006",
+      "for": "M21.X75006",
+      "index": 0,
+      "screen": "care-planning",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "visitNote"
       ],
       "harness": [
         "seed"

@@ -1,0 +1,82 @@
+probe	1	33.1.47
+observed	paletteExpanding
+argument	paletteExpanding	0	object	false
+observed	paletteSelectionChange
+argument	paletteSelectionChange	0	object	false
+unraised	filterSymbols
+unraised	getConnectorDefaults
+unraised	getNodeDefaults
+unraised	getSymbolInfo
+unraised	getSymbolTemplate
+observed	nodeTemplate
+argument	nodeTemplate	0	object	false
+argument	nodeTemplate	1	object	false
+argument	nodeTemplate	2	string	false
+plain	@syncfusion/ej2-diagrams	IPaletteExpandArgs
+member	@syncfusion/ej2-diagrams	IPaletteExpandArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-diagrams	IPaletteExpandArgs	content	property	false	false	false	element
+member	@syncfusion/ej2-diagrams	IPaletteExpandArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-diagrams	IPaletteExpandArgs	index	property	false	false	false	number
+member	@syncfusion/ej2-diagrams	IPaletteExpandArgs	isExpanded	property	false	false	false	boolean
+member	@syncfusion/ej2-diagrams	IPaletteExpandArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-diagrams	IPaletteExpandArgs	palette	property	false	false	false	object
+type	@syncfusion/ej2-diagrams	SymbolPalette.IPaletteExpandArgs.palette
+chain	@syncfusion/ej2-diagrams	SymbolPalette.IPaletteExpandArgs.palette	diagrams.Palette base.ChildProperty
+member	@syncfusion/ej2-diagrams	SymbolPalette.IPaletteExpandArgs.palette	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-diagrams	SymbolPalette.IPaletteExpandArgs.palette	height	property	false	true	false	null
+member	@syncfusion/ej2-diagrams	SymbolPalette.IPaletteExpandArgs.palette	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-diagrams	SymbolPalette.IPaletteExpandArgs.palette	id	property	false	false	false	string
+member	@syncfusion/ej2-diagrams	SymbolPalette.IPaletteExpandArgs.palette	symbols	property	false	false	false	array
+member	@syncfusion/ej2-diagrams	SymbolPalette.IPaletteExpandArgs.palette	title	property	false	false	false	string
+plain	@syncfusion/ej2-diagrams	IPaletteSelectionChangeArgs
+member	@syncfusion/ej2-diagrams	IPaletteSelectionChangeArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-diagrams	IPaletteSelectionChangeArgs	newValue	property	false	false	false	string
+member	@syncfusion/ej2-diagrams	IPaletteSelectionChangeArgs	oldValue	property	false	true	false	null
+type	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate
+plain	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	backgroundColor	property	false	false	false	string
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	borderColor	property	false	false	false	string
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	borderWidth	property	false	false	false	number
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	children	property	false	true	false	null
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	container	property	false	true	false	null
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	flip	property	false	false	false	number
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	flipMode	property	false	false	false	string
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	height	property	false	false	false	number
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	horizontalAlignment	property	false	false	false	string
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	id	property	false	false	false	string
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	margin	property	false	false	false	object
+type	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.margin
+plain	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.margin
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.margin	version	property	false	true	false	null
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	maxHeight	property	false	true	false	null
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	maxWidth	property	false	true	false	null
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	minHeight	property	false	true	false	null
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	minWidth	property	false	true	false	null
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	offsetX	property	false	false	false	number
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	offsetY	property	false	false	false	number
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	pivot	property	false	false	false	object
+type	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.pivot
+plain	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.pivot
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.pivot	version	property	false	true	false	null
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.pivot	x	property	false	false	false	number
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.pivot	y	property	false	false	false	number
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	ports	property	false	false	false	array
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	rotateAngle	property	false	false	false	number
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	shape	property	false	false	false	object
+type	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.shape
+plain	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.shape
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.shape	content	property	false	false	false	string
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.shape	hasHeader	property	false	true	false	null
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.shape	type	property	false	false	false	string
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.shape	version	property	false	true	false	null
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	version	property	false	true	false	null
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	verticalAlignment	property	false	false	false	string
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	width	property	false	false	false	number
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate	wrapper	property	false	false	false	object
+type	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.wrapper
+plain	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.wrapper
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.wrapper	actualSize	property	false	false	false	object
+type	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.wrapper.actualSize
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.wrapper	offsetX	property	false	false	false	number
+member	@syncfusion/ej2-diagrams	SymbolPalette.nodeTemplate.wrapper	offsetY	property	false	false	false	number

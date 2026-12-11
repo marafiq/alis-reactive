@@ -1,0 +1,21 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.Diagrams
+@model RoomShapes
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Room shapes";
+    var plan = Html.ReactivePlan<RoomShapes>();
+}
+<h1>Room shapes</h1>
+@(Html.FusionSymbolPalette(plan, "room-shapes", build => build
+        .Width("240px")
+        .Height("300px")
+        .SymbolHeight(60)
+        .SymbolWidth(60)
+        .Palettes([new SymbolPalettePalette { Id = "rooms", Title = "Rooms", Expanded = true, Symbols = Model.Rooms }]))
+    .Reactive(palette => palette.PaletteSelectionChange, (picked, pipeline) => pipeline.Element("picked-room").Text.Set(picked.NewValue)))
+<p>Picked room: <output id="picked-room" aria-label="Picked room">None</output></p>
+@Html.RenderPlan(plan)

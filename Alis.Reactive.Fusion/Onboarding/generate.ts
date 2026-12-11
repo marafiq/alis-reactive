@@ -22,6 +22,11 @@ function privates(context: Context, entry: ClassEntry): readonly string[] {
   return names;
 }
 
+function camelCased(js: string): boolean {
+  const first = js.charAt(0);
+  return first === first.toLowerCase();
+}
+
 export function generate(table: ContractTable, config: GenerateConfig, probe: ProbeRecord = emptyRecord()): SliceModel {
   const context = createContext(table, config, probe);
   for (const member of membersOf(table, context.rootId)) context.root.doors.push(...declare(context, member, context.root));
@@ -46,6 +51,12 @@ export function generate(table: ContractTable, config: GenerateConfig, probe: Pr
   for (const entry of owners) {
     const sources = entry.doors.flatMap((each) => (each.kind === "LiveObject" && taken.has(each.mirror) ? door(context, { kind: "LiveSource", owner: each.owner, js: each.js, cs: each.cs + "Source", doc: each.doc, mirror: each.mirror, optional: each.optional, nullable: each.nullable || each.optional }) : []));
     entry.doors.push(...sources);
+  }
+  for (const entry of owners) {
+    const camel = new Set(entry.doors.filter((each) => camelCased(each.js)).map((each) => each.cs));
+    const twins = entry.doors.filter((each) => !camelCased(each.js) && camel.has(each.cs));
+    for (const twin of new Set(twins.map((each) => each.js))) skip(context, { kind: "skip", owner: entry.name, js: twin, reason: "caseTwin" });
+    entry.doors.splice(0, entry.doors.length, ...entry.doors.filter((each) => !twins.includes(each)));
   }
   const input = config.input === undefined || config.input === null ? null : inputOf(config.slice, context.verdicts, config.input);
   for (const name of context.valueTyped) throw refusal("valueTypedUnheld", name, config.slice);

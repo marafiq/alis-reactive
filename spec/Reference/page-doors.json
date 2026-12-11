@@ -4949,6 +4949,48 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F75001 M21.X75001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Planning/CarePathway.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F75002 M21.X75002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Planning/RoomShapes.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F75003 M21.X75003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Planning/CarePathway.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F75004 M21.X75004 0": {
+    "modules": [],
+    "views": [
+      "/Care/Planning/WardSheet.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F75005 M21.X75005 0": {
+    "modules": [],
+    "views": [
+      "/Care/Planning/CarePlanDocument.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F75006 M21.X75006 0": {
+    "modules": [],
+    "views": [
+      "/Care/Planning/VisitNote.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F8 M21.X1004 0": {
     "modules": [],
     "views": [

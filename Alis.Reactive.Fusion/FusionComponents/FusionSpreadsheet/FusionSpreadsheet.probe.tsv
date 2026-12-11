@@ -1,0 +1,323 @@
+probe	1	33.1.47
+observed	actionBegin
+argument	actionBegin	0	object	false
+observed	actionComplete
+argument	actionComplete	0	object	false
+observed	afterHyperlinkClick
+argument	afterHyperlinkClick	0	object	false
+observed	afterHyperlinkCreate
+argument	afterHyperlinkCreate	0	object	false
+observed	beforeCellFormat
+argument	beforeCellFormat	0	object	false
+observed	beforeCellRender
+argument	beforeCellRender	0	object	false
+observed	beforeCellSave
+argument	beforeCellSave	0	object	false
+observed	beforeCellUpdate
+argument	beforeCellUpdate	0	object	false
+observed	beforeConditionalFormat
+argument	beforeConditionalFormat	0	object	false
+observed	beforeDataBound
+argument	beforeDataBound	0	object	false
+observed	beforeHyperlinkClick
+argument	beforeHyperlinkClick	0	object	false
+observed	beforeHyperlinkCreate
+argument	beforeHyperlinkCreate	0	object	false
+observed	beforeOpen
+argument	beforeOpen	0	object	false
+unraised	beforeSave
+observed	beforeSelect
+argument	beforeSelect	0	object	false
+observed	beforeSort
+argument	beforeSort	0	object	false
+observed	cellEdit
+argument	cellEdit	0	object	false
+observed	cellEdited
+argument	cellEdited	0	object	false
+observed	cellEditing
+argument	cellEditing	0	object	false
+observed	cellSave
+argument	cellSave	0	object	false
+observed	contextMenuBeforeClose
+argument	contextMenuBeforeClose	0	object	false
+observed	contextMenuBeforeOpen
+argument	contextMenuBeforeOpen	0	object	false
+observed	contextMenuItemSelect
+argument	contextMenuItemSelect	0	object	false
+observed	dataBound
+argument	dataBound	0	object	false
+observed	dataSourceChanged
+argument	dataSourceChanged	0	object	false
+observed	dialogBeforeOpen
+argument	dialogBeforeOpen	0	object	false
+observed	fileMenuBeforeClose
+argument	fileMenuBeforeClose	0	object	false
+observed	fileMenuBeforeOpen
+argument	fileMenuBeforeOpen	0	object	false
+observed	fileMenuItemSelect
+argument	fileMenuItemSelect	0	object	false
+unraised	openComplete
+observed	openFailure
+argument	openFailure	0	object	false
+observed	queryCellInfo
+argument	queryCellInfo	0	object	false
+unraised	saveComplete
+observed	select
+argument	select	0	object	false
+observed	sortComplete
+argument	sortComplete	0	object	false
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.actionBegin
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.actionBegin
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionBegin	action	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionBegin	args	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.actionBegin.args
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.actionBegin.args
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionBegin.args	action	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionBegin.args	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionBegin.args	copiedRange	property	true	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionBegin.args	eventArgs	property	true	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.actionBegin.args.eventArgs
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionBegin.args	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionBegin	name	property	false	false	false	string
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete	action	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete	eventArgs	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	address	property	true	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	displayText	property	true	true	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	element	property	true	false	false	element
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	hyperlink	property	true	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs.hyperlink
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	oldValue	property	true	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	originalEvent	property	true	false	false	event:KeyboardEvent
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	previousFormulaValue	property	true	true	false	null
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	previousSort	property	true	false	false	array
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	range	property	true	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	requestType	property	true	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	sortOptions	property	true	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs.sortOptions
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	style	property	true	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs.style
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete.eventArgs	value	property	true	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.actionComplete	name	property	false	false	false	string
+plain	@syncfusion/ej2-spreadsheet	AfterHyperlinkArgs
+member	@syncfusion/ej2-spreadsheet	AfterHyperlinkArgs	address	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	AfterHyperlinkArgs	displayText	property	true	true	false	null
+member	@syncfusion/ej2-spreadsheet	AfterHyperlinkArgs	hyperlink	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.AfterHyperlinkArgs.hyperlink
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.AfterHyperlinkArgs.hyperlink
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.AfterHyperlinkArgs.hyperlink	address	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	AfterHyperlinkArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-spreadsheet	BeforeCellFormatArgs
+member	@syncfusion/ej2-spreadsheet	BeforeCellFormatArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeCellFormatArgs	range	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeCellFormatArgs	requestType	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeCellFormatArgs	style	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeCellFormatArgs.style
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeCellFormatArgs.style
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeCellFormatArgs.style	fontWeight	property	false	false	false	string
+plain	@syncfusion/ej2-spreadsheet	CellRenderEventArgs
+member	@syncfusion/ej2-spreadsheet	CellRenderEventArgs	address	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	CellRenderEventArgs	cell	property	false	true	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.CellRenderEventArgs.cell
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.CellRenderEventArgs.cell
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.CellRenderEventArgs.cell	hyperlink	property	true	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.CellRenderEventArgs.cell.hyperlink
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.CellRenderEventArgs.cell	style	property	true	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.CellRenderEventArgs.cell.style
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.CellRenderEventArgs.cell	value	property	true	false	false	mixed:number|string
+member	@syncfusion/ej2-spreadsheet	CellRenderEventArgs	colIndex	property	true	false	false	number
+member	@syncfusion/ej2-spreadsheet	CellRenderEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-spreadsheet	CellRenderEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	CellRenderEventArgs	needHeightCheck	property	true	false	false	boolean
+member	@syncfusion/ej2-spreadsheet	CellRenderEventArgs	row	property	true	false	false	element
+member	@syncfusion/ej2-spreadsheet	CellRenderEventArgs	rowIndex	property	true	false	false	number
+plain	@syncfusion/ej2-spreadsheet	CellEditEventArgs
+member	@syncfusion/ej2-spreadsheet	CellEditEventArgs	address	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	CellEditEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-spreadsheet	CellEditEventArgs	displayText	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	CellEditEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-spreadsheet	CellEditEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	CellEditEventArgs	oldValue	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	CellEditEventArgs	previousFormulaValue	property	false	true	false	null
+member	@syncfusion/ej2-spreadsheet	CellEditEventArgs	value	property	false	false	false	string
+plain	@syncfusion/ej2-spreadsheet	BeforeCellUpdateArgs
+member	@syncfusion/ej2-spreadsheet	BeforeCellUpdateArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-spreadsheet	BeforeCellUpdateArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeCellUpdateArgs.cell
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeCellUpdateArgs.cell
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeCellUpdateArgs.cell	hyperlink	property	true	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeCellUpdateArgs.cell.hyperlink
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeCellUpdateArgs.cell	style	property	true	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeCellUpdateArgs.cell.style
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeCellUpdateArgs.cell	value	property	true	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeCellUpdateArgs	colIndex	property	false	false	false	number
+member	@syncfusion/ej2-spreadsheet	BeforeCellUpdateArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeCellUpdateArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-spreadsheet	BeforeCellUpdateArgs	sheet	property	false	false	false	string
+plain	@syncfusion/ej2-spreadsheet	ConditionalFormatEventArgs
+member	@syncfusion/ej2-spreadsheet	ConditionalFormatEventArgs	address	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	ConditionalFormatEventArgs	apply	property	false	false	false	boolean
+member	@syncfusion/ej2-spreadsheet	ConditionalFormatEventArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.ConditionalFormatEventArgs.cell
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.ConditionalFormatEventArgs.cell
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.ConditionalFormatEventArgs.cell	value	property	false	false	false	number
+member	@syncfusion/ej2-spreadsheet	ConditionalFormatEventArgs	conditionalFormat	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.ConditionalFormatEventArgs.conditionalFormat
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.ConditionalFormatEventArgs.conditionalFormat
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.ConditionalFormatEventArgs.conditionalFormat	cFColor	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.ConditionalFormatEventArgs.conditionalFormat	range	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.ConditionalFormatEventArgs.conditionalFormat	type	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.ConditionalFormatEventArgs.conditionalFormat	value	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	ConditionalFormatEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-spreadsheet	ConditionalFormatEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.beforeDataBound
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.beforeDataBound
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.beforeDataBound	name	property	false	false	false	string
+plain	@syncfusion/ej2-spreadsheet	BeforeHyperlinkArgs
+member	@syncfusion/ej2-spreadsheet	BeforeHyperlinkArgs	address	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeHyperlinkArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-spreadsheet	BeforeHyperlinkArgs	displayText	property	true	true	false	null
+member	@syncfusion/ej2-spreadsheet	BeforeHyperlinkArgs	hyperlink	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeHyperlinkArgs.hyperlink
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeHyperlinkArgs.hyperlink
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeHyperlinkArgs.hyperlink	address	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeHyperlinkArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeHyperlinkArgs	target	property	true	false	false	string
+plain	@syncfusion/ej2-spreadsheet	BeforeOpenEventArgs
+member	@syncfusion/ej2-spreadsheet	BeforeOpenEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-spreadsheet	BeforeOpenEventArgs	file	property	false	false	false	file
+member	@syncfusion/ej2-spreadsheet	BeforeOpenEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeOpenEventArgs	password	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeOpenEventArgs	requestData	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeOpenEventArgs.requestData
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeOpenEventArgs.requestData
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeOpenEventArgs.requestData	body	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeOpenEventArgs.requestData.body
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeOpenEventArgs.requestData	method	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeOpenEventArgs	requestType	property	false	false	false	string
+plain	@syncfusion/ej2-spreadsheet	BeforeSelectEventArgs
+member	@syncfusion/ej2-spreadsheet	BeforeSelectEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-spreadsheet	BeforeSelectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeSelectEventArgs	range	property	false	false	false	string
+plain	@syncfusion/ej2-spreadsheet	BeforeSortEventArgs
+member	@syncfusion/ej2-spreadsheet	BeforeSortEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-spreadsheet	BeforeSortEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeSortEventArgs	range	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	BeforeSortEventArgs	sortOptions	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeSortEventArgs.sortOptions
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeSortEventArgs.sortOptions
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeSortEventArgs.sortOptions	sortDescriptors	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.BeforeSortEventArgs.sortOptions.sortDescriptors
+plain	@syncfusion/ej2-spreadsheet	CellSaveEventArgs
+member	@syncfusion/ej2-spreadsheet	CellSaveEventArgs	address	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	CellSaveEventArgs	displayText	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	CellSaveEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-spreadsheet	CellSaveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	CellSaveEventArgs	oldValue	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	CellSaveEventArgs	previousFormulaValue	property	false	true	false	null
+member	@syncfusion/ej2-spreadsheet	CellSaveEventArgs	value	property	false	false	false	string
+plain	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	isFocused	property	true	false	false	boolean
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	left	property	true	false	false	number
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	parentItem	property	false	true	false	object
+type	@syncfusion/ej2-navigations	Spreadsheet.BeforeOpenCloseMenuEventArgs.parentItem
+chain	@syncfusion/ej2-navigations	Spreadsheet.BeforeOpenCloseMenuEventArgs.parentItem	navigations.MenuItem base.ChildProperty
+member	@syncfusion/ej2-navigations	Spreadsheet.BeforeOpenCloseMenuEventArgs.parentItem	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-navigations	Spreadsheet.BeforeOpenCloseMenuEventArgs.parentItem	iconCss	property	false	true	false	null
+member	@syncfusion/ej2-navigations	Spreadsheet.BeforeOpenCloseMenuEventArgs.parentItem	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Spreadsheet.BeforeOpenCloseMenuEventArgs.parentItem	items	property	false	false	false	array
+member	@syncfusion/ej2-navigations	Spreadsheet.BeforeOpenCloseMenuEventArgs.parentItem	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Spreadsheet.BeforeOpenCloseMenuEventArgs.parentItem	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Spreadsheet.BeforeOpenCloseMenuEventArgs.parentItem	url	property	false	false	false	string
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	showSubMenuOn	property	true	false	false	string
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	target	property	true	false	false	string
+member	@syncfusion/ej2-navigations	BeforeOpenCloseMenuEventArgs	top	property	true	false	false	number
+plain	@syncfusion/ej2-spreadsheet	MenuSelectEventArgs
+member	@syncfusion/ej2-spreadsheet	MenuSelectEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-spreadsheet	MenuSelectEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-spreadsheet	MenuSelectEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-spreadsheet	MenuSelectEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.MenuSelectEventArgs.item
+chain	@syncfusion/ej2-spreadsheet	Spreadsheet.MenuSelectEventArgs.item	navigations.MenuItem base.ChildProperty
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.MenuSelectEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.MenuSelectEventArgs.item	iconCss	property	false	true	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.MenuSelectEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.MenuSelectEventArgs.item	items	property	false	false	false	array
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.MenuSelectEventArgs.item	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.MenuSelectEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.MenuSelectEventArgs.item	url	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	MenuSelectEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.dataBound
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.dataBound
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.dataBound	name	property	false	false	false	string
+plain	@syncfusion/ej2-spreadsheet	DataSourceChangedEventArgs
+member	@syncfusion/ej2-spreadsheet	DataSourceChangedEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	DataSourceChangedEventArgs	data	property	false	false	false	array
+member	@syncfusion/ej2-spreadsheet	DataSourceChangedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	DataSourceChangedEventArgs	rangeIndex	property	false	false	false	number
+member	@syncfusion/ej2-spreadsheet	DataSourceChangedEventArgs	sheetIndex	property	false	false	false	number
+plain	@syncfusion/ej2-spreadsheet	DialogBeforeOpenEventArgs
+member	@syncfusion/ej2-spreadsheet	DialogBeforeOpenEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-spreadsheet	DialogBeforeOpenEventArgs	dialogName	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	DialogBeforeOpenEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-spreadsheet	DialogBeforeOpenEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	DialogBeforeOpenEventArgs	target	property	false	false	false	element
+chain	@syncfusion/ej2-spreadsheet	OpenFailureArgs	unexported unexported
+member	@syncfusion/ej2-spreadsheet	OpenFailureArgs	message	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	OpenFailureArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	OpenFailureArgs	statusText	property	false	false	false	string
+plain	@syncfusion/ej2-spreadsheet	CellInfoEventArgs
+member	@syncfusion/ej2-spreadsheet	CellInfoEventArgs	address	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	CellInfoEventArgs	cell	property	false	true	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.CellInfoEventArgs.cell
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.CellInfoEventArgs.cell
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.CellInfoEventArgs.cell	hyperlink	property	true	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.CellInfoEventArgs.cell.hyperlink
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.CellInfoEventArgs.cell	style	property	true	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.CellInfoEventArgs.cell.style
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.CellInfoEventArgs.cell	value	property	true	false	false	mixed:number|string
+member	@syncfusion/ej2-spreadsheet	CellInfoEventArgs	colIndex	property	false	false	false	number
+member	@syncfusion/ej2-spreadsheet	CellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	CellInfoEventArgs	rowIndex	property	false	false	false	number
+plain	@syncfusion/ej2-spreadsheet	SelectEventArgs
+member	@syncfusion/ej2-spreadsheet	SelectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	SelectEventArgs	range	property	false	false	false	string
+plain	@syncfusion/ej2-spreadsheet	SortEventArgs
+member	@syncfusion/ej2-spreadsheet	SortEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	SortEventArgs	previousSort	property	false	false	false	array
+member	@syncfusion/ej2-spreadsheet	SortEventArgs	range	property	false	false	false	string
+member	@syncfusion/ej2-spreadsheet	SortEventArgs	sortOptions	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.SortEventArgs.sortOptions
+plain	@syncfusion/ej2-spreadsheet	Spreadsheet.SortEventArgs.sortOptions
+member	@syncfusion/ej2-spreadsheet	Spreadsheet.SortEventArgs.sortOptions	sortDescriptors	property	false	false	false	object
+type	@syncfusion/ej2-spreadsheet	Spreadsheet.SortEventArgs.sortOptions.sortDescriptors
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

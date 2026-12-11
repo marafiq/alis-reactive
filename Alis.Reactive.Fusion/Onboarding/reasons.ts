@@ -31,6 +31,7 @@ export const skipTexts = {
   unusableSignature: "no usable signature",
   noTValue: "a value with no TValue",
   undescribed: "an object the probe did not describe",
+  caseTwin: "differs from a member EJ2 names in camelCase only by its capital, and a door reaches the camelCase of its C# name",
 } as const;
 
 export type SkipReason = keyof typeof skipTexts;

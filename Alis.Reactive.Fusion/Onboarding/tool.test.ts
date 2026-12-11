@@ -207,11 +207,25 @@ test("a public API line belongs to the slice its type's name begins with, unless
   assert.equal(ownerOf("Alis.Reactive.Fusion.FusionComponents.FusionSlider.Value.get -> int", owners), "");
 });
 
+test("a public API line belongs to the slice of the repository whose name is the longest its type's name begins with, and the format's lines merge for the slices of the run alone", () => {
+  const owners: readonly Owner[] = [
+    { slice: "FusionDocumentEditor", handWritten: ["FusionDocumentEditorHtml"] },
+    { slice: "FusionDocumentEditorContainer", handWritten: ["FusionDocumentEditorContainerHtml"] },
+  ];
+  const container = "Alis.Reactive.Fusion.FusionComponents.FusionDocumentEditorContainer.ContentChange.get -> int";
+  const helper = "static Alis.Reactive.Fusion.FusionComponents.FusionDocumentEditorContainerHtml.FusionDocumentEditorContainer<TModel>(this System.Web.Mvc.HtmlHelper<TModel>! html) -> void";
+  const editor = "Alis.Reactive.Fusion.FusionComponents.FusionDocumentEditor.ContentChange.get -> int";
+  assert.equal(ownerOf(container, owners), "FusionDocumentEditorContainer");
+  assert.equal(ownerOf(helper, owners), "");
+  assert.equal(ownerOf(editor, owners), "FusionDocumentEditor");
+  assert.deepEqual(merged(["A", container, helper, editor], ["A"], owners, ["FusionDocumentEditor"]), ["A", editor]);
+});
+
 test("a line the format wrote for a slice enters the other host's file after the nearest line both files hold", () => {
   const owners: readonly Owner[] = [{ slice: "FusionRating", handWritten: [] }];
   const line = "Alis.Reactive.Fusion.FusionComponents.FusionRating.Value.get -> int";
-  assert.deepEqual(merged(["A", "B", line, "C"], ["A", "C"], owners), ["A", line, "C"]);
-  assert.deepEqual(merged([line, "C"], ["C"], owners), [line, "C"]);
+  assert.deepEqual(merged(["A", "B", line, "C"], ["A", "C"], owners, ["FusionRating"]), ["A", line, "C"]);
+  assert.deepEqual(merged([line, "C"], ["C"], owners, ["FusionRating"]), [line, "C"]);
 });
 
 test("a regular expression is found in a TypeScript file by its syntax, and a string that looks like one is not", () => {

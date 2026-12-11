@@ -1,0 +1,24 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model VisitNote
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Visit note";
+    var plan = Html.ReactivePlan<VisitNote>();
+}
+<style>
+    #visit-note { display: block; }
+</style>
+<h1>Visit note</h1>
+<p>Resident: @Model.Resident</p>
+@(Html.FusionDocumentEditor(plan, "visit-note", build => build
+        .Height("360px")
+        .IsReadOnly(false)
+        .EnableSelection(true)
+        .EnableEditor(true)
+        .EnableEditorHistory(true))
+    .Reactive(editor => editor.ContentChange, (_, pipeline) => pipeline.Element("note-state").Text.Set("Edited")))
+<p>Note: <output id="note-state" aria-label="Note state">Unchanged</output></p>
+@Html.RenderPlan(plan)

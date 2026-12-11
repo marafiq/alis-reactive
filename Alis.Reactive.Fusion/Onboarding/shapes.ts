@@ -2,7 +2,7 @@ import type { Context } from "./context.ts";
 import { FIELD_MODELS, INTEGERS, ROWS, SHARED } from "./ej2.ts";
 import { enumOf, enumOfType, type Naming } from "./enums.ts";
 import { named, sameType, type Branch, type CsType } from "./ir.ts";
-import { documentedOf, holdsOf, membersOf, type ContractTable, type TableHold } from "./table.ts";
+import { documentedOf, holdsOf, membersOf, namedOf, type ContractTable, type TableHold } from "./table.ts";
 
 export type Part =
   | { readonly kind: "self" | "weak" | "promise" | "template" | "shared"; readonly items: boolean }
@@ -229,7 +229,7 @@ export function branches(context: Context, parts: readonly Part[], name: string,
   return found;
 }
 
-export function widened(table: ContractTable, parts: readonly Part[], typeText: string, module: string): readonly Part[] {
+export function widened(table: ContractTable, parts: readonly Part[], typeText: string, declared: readonly string[]): readonly Part[] {
   const [only] = parts;
   if (parts.length !== 1 || only?.kind !== "scalar" || only.text !== "string" || only.items) return parts;
   const joined = typeText.split("|").map((text) => text.trim());
@@ -238,15 +238,14 @@ export function widened(table: ContractTable, parts: readonly Part[], typeText: 
   if (named.length > 1 && named.every(quoted)) return named.map((text) => ({ kind: "literal", text: text.slice(1, -1), items: false }));
   const [name = ""] = named;
   if (named.length > 1 || !lettersOnly(name)) return parts;
-  const enums = [...table.types.values()].filter((type) => type.kind === "enum" && type.bare === name);
-  const [single] = enums;
-  const declaredEnum = enums.find((type) => type.module === module) ?? (enums.length === 1 ? single : undefined);
-  if (declaredEnum !== undefined) return [{ kind: "enum", ref: declaredEnum.id, items: false }];
+  const union = declared.map((id) => table.types.get(id)).find((type) => type?.bare === name);
+  if (union === undefined) return parts;
+  if (union.kind === "enum") return [{ kind: "enum", ref: union.id, items: false }];
   const sets = new Set<string>();
   for (const type of table.types.values()) {
     if (type.module.startsWith("lib.")) continue;
     for (const member of membersOf(table, type.id)) {
-      if (documentedOf(table, member.id).typeText !== name) continue;
+      if (documentedOf(table, member.id).typeText !== name || !namedOf(table, member.id).includes(union.id)) continue;
       const held = holdsOf(table, member.id, "read").filter((hold) => hold.kind !== "null" && hold.kind !== "undefined");
       const literals = held.flatMap((hold) => (hold.kind === "other" && quoted(hold.text) ? [hold.text.slice(1, -1)] : []));
       if (literals.length > 1 && literals.length === held.length) sets.add(literals.toSorted().join("|"));

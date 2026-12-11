@@ -4,7 +4,7 @@ import path from "node:path";
 import { chromium, type Browser, type Page } from "playwright-core";
 import { answeredNothing, describe, exportedNames, licenseNotice, missingLiterals, seededRows, templateAnswer, type Described, type Seeded } from "./describe.ts";
 import { ROW_OPTIONS } from "./ej2.ts";
-import { heldUpload } from "./facts.ts";
+import { heldUpload, type Resources, type Source } from "./facts.ts";
 import type { Call } from "./record.ts";
 import { repository } from "./repository.ts";
 import { SETTLE, settled } from "./settle.ts";
@@ -44,6 +44,8 @@ export interface PageSetup {
   readonly watching: readonly Watching[];
   readonly animated: boolean;
   readonly speech: string | null;
+  readonly resources: Resources | null;
+  readonly source: Source | null;
 }
 
 interface ProbePage {
@@ -58,12 +60,21 @@ const address = "http://probe.test/";
 const hold = 1000;
 const loopback = new WeakMap<Browser, string>();
 
-type Answer = "page" | "uploaded" | "held" | "style" | "refused";
+type Answer = "page" | "uploaded" | "held" | "style" | "resource" | "refused";
 
-export function answerOf(url: string, resourceType: string, contentType: string): Answer {
+export function answerOf(url: string, resourceType: string, contentType: string, resources: string | null = null): Answer {
   if (url === address) return contentType.startsWith("multipart/form-data") ? "uploaded" : "page";
   if (url === heldUpload) return "held";
+  if (resources !== null && url.startsWith(resources)) return "resource";
   return resourceType === "stylesheet" ? "style" : "refused";
+}
+
+function resourceFile(resources: Resources, url: string): string {
+  const [scope = "", name = "", ...rest] = resources.folder.split("/");
+  const folder = path.join(path.dirname(require.resolve(scope + "/" + name + "/package.json")), ...rest);
+  const file = path.join(folder, url.slice(resources.url.length));
+  if (!file.startsWith(folder + path.sep)) throw new Error("the probe page serves " + url + " from no file of " + resources.folder);
+  return file;
 }
 
 export const loadedEj2 = (require("@syncfusion/ej2/package.json") as { readonly version: string }).version;
@@ -93,14 +104,14 @@ export async function launch(): Promise<Browser> {
 
 export async function openPage(browser: Browser, setup: PageSetup, errors: string[]): Promise<ProbePage> {
   const page = await browser.newPage();
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(SETTLE.bound);
   page.on("pageerror", (error) => {
     errors.push(error.message);
   });
   const held = loopback.get(browser);
   if (held === undefined) throw new Error("the probe page opens in a browser launch() started");
   await page.route("**/*", (route) => {
-    switch (answerOf(route.request().url(), route.request().resourceType(), route.request().headers()["content-type"] ?? "")) {
+    switch (answerOf(route.request().url(), route.request().resourceType(), route.request().headers()["content-type"] ?? "", setup.resources?.url ?? null)) {
       case "page":
         return route.fulfill({ contentType: "text/html", body: "<!doctype html><html><body>" + setup.html + "</body></html>" });
       case "uploaded":
@@ -109,6 +120,9 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
         return route.continue({ url: held });
       case "style":
         return route.fulfill({ contentType: "text/css", body: "" });
+      case "resource":
+        if (setup.resources === null) return route.abort();
+        return route.fulfill({ path: resourceFile(setup.resources, route.request().url()) });
       case "refused":
         return route.abort();
     }
@@ -128,7 +142,7 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
     ["probeSpeech", scriptedSpeech],
   ];
   await page.addScriptTag({ content: injected.map(([name, injectedFunction]) => "window." + name + " = " + injectedFunction.toString() + ";").join("\n") });
-  await page.evaluate(({ global, generic, options, watching, inject, rowOptions, animated, speech }) => {
+  await page.evaluate(({ global, generic, options, watching, inject, rowOptions, animated, speech, source }) => {
     const at = (scope: unknown, name: string): unknown => (scope as Record<string, unknown>)[name];
     const ej = at(window, "ej");
     const seeded: Seeded = { held: generic === "TValue" && options["value"] !== undefined ? [options["value"]] : [], rows: window.probeSeededRows(options, rowOptions), exported: window.probeExportedNames(ej as Readonly<Record<string, unknown>>), component: () => window.probeInstance };
@@ -153,6 +167,11 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
     for (const { entry, handler } of heard) if (entry.hearing === "option") built[entry.name] = handler;
     if (!animated) (at(ej, "base") as { readonly setGlobalAnimation: (mode: string) => void }).setGlobalAnimation("Disable");
     if (speech !== null) Reflect.set(window, "SpeechRecognition", window.probeSpeech(speech));
+    if (source !== null) {
+      const Source = source.root.global.split(".").reduce(at, window) as (new (built: Readonly<Record<string, unknown>>) => { readonly appendTo: (selector: string) => void }) & { readonly Inject: (module: unknown) => void };
+      for (const module of source.inject ?? []) Source.Inject(module.split(".").reduce(at, ej));
+      new Source(source.options).appendTo("#" + source.id);
+    }
     const Type = global.split(".").reduce(at, window) as (new (built: Record<string, unknown>) => Record<string, unknown>) & { readonly Inject: (module: unknown) => void };
     for (const module of inject) Type.Inject(module.split(".").reduce(at, ej));
     const instance = new Type(built);

@@ -1,0 +1,19 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model WrittenCarePlan
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Care plan document";
+    var plan = Html.ReactivePlan<WrittenCarePlan>();
+}
+<h1>Care plan document</h1>
+<p>Resident: @Model.Resident</p>
+@(Html.FusionDocumentEditorContainer(plan, "care-plan-document", build => build
+        .Height("420px")
+        .EnableToolbar(true)
+        .ShowPropertiesPane(false))
+    .Reactive(container => container.ContentChange, (_, pipeline) => pipeline.Element("plan-state").Text.Set("Edited")))
+<p>Plan: <output id="plan-state" aria-label="Plan state">Unchanged</output></p>
+@Html.RenderPlan(plan)

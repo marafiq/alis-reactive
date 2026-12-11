@@ -9,7 +9,7 @@ import { refusal } from "./reasons.ts";
 import { recordOf } from "./records.ts";
 import { declareSeen } from "./seen.ts";
 import { branches, isTemplate, shape, sharedOnly, untypedFunction, widened, type Part } from "./shapes.ts";
-import { documentedOf, hiddenWithBehavior, holdsOf, typeId, type TableMember } from "./table.ts";
+import { documentedOf, hiddenWithBehavior, holdsOf, namedOf, typeId, type TableMember } from "./table.ts";
 
 type Access = "Property" | "ReadOnly" | "WriteOnly";
 
@@ -169,7 +169,7 @@ export function declare(context: Context, member: TableMember, owner: ClassEntry
   if (input !== null && owner === root && member.name === input.value && config.generic === "TValue") {
     return door(context, { kind: "Property", owner: owner.name, js: member.name, cs, doc, type: named("TValue", [], heldNull), rowGeneric: false, optional: member.optional });
   }
-  const branched = branches(context, widened(table, value.parts, documented.typeText, owner.module), member.name, { alias: alias(documented.typeText), owner: owner.bare });
+  const branched = branches(context, widened(table, value.parts, documented.typeText, namedOf(table, member.id)), member.name, { alias: alias(documented.typeText), owner: owner.bare });
   const found: readonly Branch[] =
     branched.length > 1 && branched.every((branch) => branch.kind === "element")
       ? [{ kind: "element", ref: typeId(table, "lib.dom", "HTMLElement") }]

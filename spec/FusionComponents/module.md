@@ -869,6 +869,24 @@ Each name is gate 2's; each door is the capability it carries.
 - `M21.N73010` new: `FusionImageEditor`, the ImageEditor of `@syncfusion/ej2-image-editor`, declared by the onboarding tool by its JavaScript
   names, each EJ2 33.1.47's public member (`@syncfusion/ej2-image-editor/src/image-editor/base/image-editor.d.ts:241`); and the render helper
   `Html.FusionImageEditor(plan, elementId, build => ..)`.
+- `M21.N75001` new: `FusionDiagram`, the Diagram of `@syncfusion/ej2-diagrams`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-diagrams/src/diagram/diagram.d.ts:102`); and the render helper
+  `Html.FusionDiagram(plan, elementId, build => ..)`.
+- `M21.N75002` new: `FusionSymbolPalette`, the SymbolPalette of `@syncfusion/ej2-diagrams`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-diagrams/src/symbol-palette/symbol-palette.d.ts:115`); and the render helper
+  `Html.FusionSymbolPalette(plan, elementId, build => ..)`.
+- `M21.N75003` new: `FusionOverview`, the Overview of `@syncfusion/ej2-diagrams`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-diagrams/src/overview/overview.d.ts:26`); and the render helper
+  `Html.FusionOverview(plan, elementId, build => ..)`.
+- `M21.N75004` new: `FusionSpreadsheet`, the Spreadsheet of `@syncfusion/ej2-spreadsheet`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-spreadsheet/src/spreadsheet/base/spreadsheet.d.ts:44`); and the render helper
+  `Html.FusionSpreadsheet(plan, elementId, build => ..)`.
+- `M21.N75005` new: `FusionDocumentEditorContainer`, the DocumentEditorContainer of `@syncfusion/ej2-documenteditor`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-documenteditor/src/document-editor-container/document-editor-container.d.ts:21`); and the render helper
+  `Html.FusionDocumentEditorContainer(plan, elementId, build => ..)`.
+- `M21.N75006` new: `FusionDocumentEditor`, the DocumentEditor of `@syncfusion/ej2-documenteditor`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-documenteditor/src/document-editor/document-editor.d.ts:314`); and the render helper
+  `Html.FusionDocumentEditor(plan, elementId, build => ..)`.
 
 The meaning `M21.D1` and the defects `M21.X1` to `M21.X4` are in `spec/FusionComponents/features.json`, on the
 features they give.

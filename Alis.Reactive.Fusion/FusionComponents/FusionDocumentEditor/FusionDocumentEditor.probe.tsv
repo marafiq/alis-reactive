@@ -1,0 +1,545 @@
+probe	1	33.1.47
+unraised	actionComplete
+observed	afterFormFieldFill
+argument	afterFormFieldFill	0	object	false
+observed	beforeAcceptRejectChanges
+argument	beforeAcceptRejectChanges	0	object	false
+observed	beforeCommentAction
+argument	beforeCommentAction	0	object	false
+unraised	beforeFileOpen
+observed	beforeFormFieldFill
+argument	beforeFormFieldFill	0	object	false
+observed	beforePaneSwitch
+argument	beforePaneSwitch	0	object	false
+observed	beforePaste
+argument	beforePaste	0	object	false
+observed	beforeXmlHttpRequestSend
+argument	beforeXmlHttpRequestSend	0	object	false
+observed	commentBegin
+observed	commentDelete
+argument	commentDelete	0	object	false
+observed	commentEnd
+observed	contentChange
+argument	contentChange	0	object	false
+observed	contentControl
+observed	customContextMenuBeforeOpen
+argument	customContextMenuBeforeOpen	0	object	false
+unraised	customContextMenuSelect
+observed	destroyed
+argument	destroyed	0	object	false
+observed	documentChange
+argument	documentChange	0	object	false
+unraised	documentLoadFailed
+observed	keyDown
+argument	keyDown	0	object	false
+observed	requestNavigate
+argument	requestNavigate	0	object	false
+observed	searchResultsChange
+argument	searchResultsChange	0	object	false
+observed	selectionChange
+argument	selectionChange	0	object	false
+observed	serviceFailure
+argument	serviceFailure	0	object	false
+observed	trackChange
+argument	trackChange	0	object	false
+observed	unsupportedBorderStyleClick
+argument	unsupportedBorderStyleClick	0	object	false
+unraised	viewChange
+observed	zoomFactorChange
+argument	zoomFactorChange	0	object	false
+plain	@syncfusion/ej2-documenteditor	FormFieldFillEventArgs
+member	@syncfusion/ej2-documenteditor	FormFieldFillEventArgs	fieldName	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	FormFieldFillEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	FormFieldFillEventArgs	value	property	false	false	false	string
+plain	@syncfusion/ej2-documenteditor	RevisionActionEventArgs
+member	@syncfusion/ej2-documenteditor	RevisionActionEventArgs	actionType	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	RevisionActionEventArgs	author	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	RevisionActionEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	RevisionActionEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	RevisionActionEventArgs	revisionType	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	RevisionActionEventArgs	source	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source
+chain	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	documenteditor.Revision
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	author	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	canSkipTableItems	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	customData	property	false	true	false	null
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	date	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	hasChanges	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	isContentRemoved	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	isTableRevision	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	owner	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source.owner
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	ownerNode	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source.ownerNode
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	range	property	false	false	false	array
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	revisionID	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	revisionType	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RevisionActionEventArgs.source	skipUnLinkElement	property	false	false	false	boolean
+plain	@syncfusion/ej2-documenteditor	CommentActionEventArgs
+member	@syncfusion/ej2-documenteditor	CommentActionEventArgs	author	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	CommentActionEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	CommentActionEventArgs	mentions	property	false	false	false	array
+member	@syncfusion/ej2-documenteditor	CommentActionEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	CommentActionEventArgs	text	property	true	false	false	string
+member	@syncfusion/ej2-documenteditor	CommentActionEventArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-documenteditor	BeforePaneSwitchEventArgs
+member	@syncfusion/ej2-documenteditor	BeforePaneSwitchEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	BeforePaneSwitchEventArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-documenteditor	BeforePasteEventArgs
+member	@syncfusion/ej2-documenteditor	BeforePasteEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	BeforePasteEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	BeforePasteEventArgs	pasteContent	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	BeforePasteEventArgs	pasteType	property	false	false	false	string
+plain	@syncfusion/ej2-documenteditor	XmlHttpRequestEventArgs
+member	@syncfusion/ej2-documenteditor	XmlHttpRequestEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	XmlHttpRequestEventArgs	clipboardData	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.XmlHttpRequestEventArgs.clipboardData
+plain	@syncfusion/ej2-documenteditor	DocumentEditor.XmlHttpRequestEventArgs.clipboardData
+member	@syncfusion/ej2-documenteditor	DocumentEditor.XmlHttpRequestEventArgs.clipboardData	content	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.XmlHttpRequestEventArgs.clipboardData	type	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	XmlHttpRequestEventArgs	headers	property	false	false	false	array
+member	@syncfusion/ej2-documenteditor	XmlHttpRequestEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	XmlHttpRequestEventArgs	serverActionType	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	XmlHttpRequestEventArgs	timeout	property	false	false	false	number
+member	@syncfusion/ej2-documenteditor	XmlHttpRequestEventArgs	withCredentials	property	false	false	false	boolean
+type	@syncfusion/ej2-documenteditor	DocumentEditor.commentBegin
+plain	@syncfusion/ej2-documenteditor	CommentDeleteEventArgs
+member	@syncfusion/ej2-documenteditor	CommentDeleteEventArgs	author	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	CommentDeleteEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	CommentDeleteEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-documenteditor	DocumentEditor.commentEnd
+plain	@syncfusion/ej2-documenteditor	ContentChangeEventArgs
+member	@syncfusion/ej2-documenteditor	ContentChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	ContentChangeEventArgs	source	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source
+chain	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	documenteditor.DocumentEditor base.Component base.Base
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	currentUser	property	true	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	defaultPasteOption	property	true	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	documentEditorSettings	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source.documentEditorSettings
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableAutoFocus	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableBookmarkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableBordersAndShadingDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableCollaborativeEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableColumnsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableComment	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableContextMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableEditor	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableEditorHistory	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableFontDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableFootnoteAndEndnoteDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableFormField	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableHyperlinkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableImageResizer	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableLayout	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableListDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableLocalPaste	property	true	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableLockAndEdit	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableOptionsPane	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enablePageSetupDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableParagraphDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enablePrint	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableSearch	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableSfdtExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableSpellCheck	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableStyleDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableTableDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableTableOfContentsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableTableOptionsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableTablePropertiesDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableTextExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableTrackChanges	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	enableWordExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	height	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	isReadOnly	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	locale	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	pageGap	property	false	false	false	number
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	pageOutline	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	showComments	property	true	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	showRevisions	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	useCtrlClickToFollowHyperlink	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	width	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ContentChangeEventArgs.source	zoomFactor	property	false	false	false	number
+type	@syncfusion/ej2-documenteditor	DocumentEditor.contentControl
+plain	@syncfusion/ej2-documenteditor	BeforeOpenCloseCustomContentMenuEventArgs
+member	@syncfusion/ej2-documenteditor	BeforeOpenCloseCustomContentMenuEventArgs	ids	property	false	false	false	array
+member	@syncfusion/ej2-documenteditor	BeforeOpenCloseCustomContentMenuEventArgs	name	property	false	false	false	string
+type	@syncfusion/ej2-documenteditor	DocumentEditor.destroyed
+plain	@syncfusion/ej2-documenteditor	DocumentEditor.destroyed
+member	@syncfusion/ej2-documenteditor	DocumentEditor.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-documenteditor	DocumentChangeEventArgs
+member	@syncfusion/ej2-documenteditor	DocumentChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentChangeEventArgs	source	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source
+chain	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	documenteditor.DocumentEditor base.Component base.Base
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	currentUser	property	true	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	documentEditorSettings	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source.documentEditorSettings
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableAutoFocus	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableBookmarkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableBordersAndShadingDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableCollaborativeEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableColumnsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableComment	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableContextMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableCursorOnReadOnly	property	true	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableEditor	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableEditorHistory	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableFontDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableFootnoteAndEndnoteDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableFormField	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableHyperlinkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableImageResizer	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableLayout	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableListDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableLockAndEdit	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableOptionsPane	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enablePageSetupDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableParagraphDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enablePrint	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableSearch	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableSfdtExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableSpellCheck	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableStyleDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableTableDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableTableOfContentsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableTableOptionsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableTablePropertiesDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableTextExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableTrackChanges	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	enableWordExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	height	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	isReadOnly	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	locale	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	pageGap	property	false	false	false	number
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	pageOutline	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	showComments	property	true	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	showRevisions	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	useCtrlClickToFollowHyperlink	property	true	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	width	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentChangeEventArgs.source	zoomFactor	property	false	false	false	number
+plain	@syncfusion/ej2-documenteditor	DocumentEditorKeyDownEventArgs
+member	@syncfusion/ej2-documenteditor	DocumentEditorKeyDownEventArgs	event	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.event
+chain	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.event	unexported unexported unexported unexported
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.event	isTrusted	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditorKeyDownEventArgs	isHandled	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditorKeyDownEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditorKeyDownEventArgs	source	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source
+chain	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	documenteditor.DocumentEditor base.Component base.Base
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	currentUser	property	true	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	documentEditorSettings	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source.documentEditorSettings
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableAutoFocus	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableBookmarkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableBordersAndShadingDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableCollaborativeEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableColumnsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableComment	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableContextMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableCursorOnReadOnly	property	true	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableEditor	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableEditorHistory	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableFontDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableFootnoteAndEndnoteDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableFormField	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableHyperlinkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableImageResizer	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableLayout	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableListDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableLockAndEdit	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableOptionsPane	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enablePageSetupDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableParagraphDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enablePrint	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableSearch	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableSfdtExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableSpellCheck	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableStyleDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableTableDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableTableOfContentsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableTableOptionsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableTablePropertiesDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableTextExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableTrackChanges	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	enableWordExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	height	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	isReadOnly	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	locale	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	pageGap	property	false	false	false	number
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	pageOutline	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	serviceUrl	property	true	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	showComments	property	true	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	showRevisions	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	useCtrlClickToFollowHyperlink	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	width	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.DocumentEditorKeyDownEventArgs.source	zoomFactor	property	false	false	false	number
+plain	@syncfusion/ej2-documenteditor	RequestNavigateEventArgs
+member	@syncfusion/ej2-documenteditor	RequestNavigateEventArgs	isHandled	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	RequestNavigateEventArgs	linkType	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	RequestNavigateEventArgs	localReference	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	RequestNavigateEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	RequestNavigateEventArgs	navigationLink	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	RequestNavigateEventArgs	source	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source
+chain	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	documenteditor.DocumentEditor base.Component base.Base
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	documentEditorSettings	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source.documentEditorSettings
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableAutoFocus	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableBookmarkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableBordersAndShadingDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableCollaborativeEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableColumnsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableComment	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableContextMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableEditor	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableEditorHistory	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableFontDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableFootnoteAndEndnoteDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableFormField	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableHyperlinkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableImageResizer	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableLayout	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableListDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableLockAndEdit	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableOptionsPane	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enablePageSetupDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableParagraphDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enablePrint	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableSearch	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableSfdtExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableSpellCheck	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableStyleDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableTableDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableTableOfContentsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableTableOptionsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableTablePropertiesDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableTextExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableTrackChanges	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	enableWordExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	height	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	isReadOnly	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	locale	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	pageGap	property	false	false	false	number
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	pageOutline	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	showRevisions	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	useCtrlClickToFollowHyperlink	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	width	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.RequestNavigateEventArgs.source	zoomFactor	property	false	false	false	number
+plain	@syncfusion/ej2-documenteditor	SearchResultsChangeEventArgs
+member	@syncfusion/ej2-documenteditor	SearchResultsChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	SearchResultsChangeEventArgs	source	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source
+chain	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	documenteditor.DocumentEditor base.Component base.Base
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	currentUser	property	true	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	documentEditorSettings	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source.documentEditorSettings
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableAutoFocus	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableBookmarkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableBordersAndShadingDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableCollaborativeEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableColumnsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableComment	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableContextMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableEditor	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableEditorHistory	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableFontDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableFootnoteAndEndnoteDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableFormField	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableHyperlinkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableImageResizer	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableLayout	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableListDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableLockAndEdit	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableOptionsPane	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enablePageSetupDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableParagraphDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enablePrint	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableSearch	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableSfdtExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableSpellCheck	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableStyleDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableTableDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableTableOfContentsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableTableOptionsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableTablePropertiesDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableTextExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableTrackChanges	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	enableWordExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	height	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	isReadOnly	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	locale	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	pageGap	property	false	false	false	number
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	pageOutline	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	showComments	property	true	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	showRevisions	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	useCtrlClickToFollowHyperlink	property	true	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	width	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SearchResultsChangeEventArgs.source	zoomFactor	property	false	false	false	number
+plain	@syncfusion/ej2-documenteditor	SelectionChangeEventArgs
+member	@syncfusion/ej2-documenteditor	SelectionChangeEventArgs	isCompleted	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	SelectionChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	SelectionChangeEventArgs	source	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source
+chain	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	documenteditor.DocumentEditor base.Component base.Base
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	currentUser	property	true	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	defaultPasteOption	property	true	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	documentEditorSettings	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source.documentEditorSettings
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableAutoFocus	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableBookmarkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableBordersAndShadingDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableCollaborativeEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableColumnsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableComment	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableContextMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableCursorOnReadOnly	property	true	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableEditor	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableEditorHistory	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableFontDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableFootnoteAndEndnoteDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableFormField	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableHyperlinkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableImageResizer	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableLayout	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableListDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableLocalPaste	property	true	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableLockAndEdit	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableOptionsPane	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enablePageSetupDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableParagraphDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enablePrint	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableSearch	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableSfdtExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableSpellCheck	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableStyleDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableTableDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableTableOfContentsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableTableOptionsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableTablePropertiesDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableTextExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableTrackChanges	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	enableWordExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	height	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	isReadOnly	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	locale	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	pageGap	property	false	false	false	number
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	pageOutline	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	serviceUrl	property	true	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	showComments	property	true	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	showRevisions	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	useCtrlClickToFollowHyperlink	property	true	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	width	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.SelectionChangeEventArgs.source	zoomFactor	property	false	false	false	number
+plain	@syncfusion/ej2-documenteditor	ServiceFailureArgs
+member	@syncfusion/ej2-documenteditor	ServiceFailureArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	ServiceFailureArgs	status	property	false	false	false	number
+member	@syncfusion/ej2-documenteditor	ServiceFailureArgs	statusText	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	ServiceFailureArgs	url	property	true	false	false	string
+plain	@syncfusion/ej2-documenteditor	TrackChangeEventArgs
+member	@syncfusion/ej2-documenteditor	TrackChangeEventArgs	isTrackChangesEnabled	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	TrackChangeEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-documenteditor	UnsupportedBorderStyleClickEventArgs
+member	@syncfusion/ej2-documenteditor	UnsupportedBorderStyleClickEventArgs	alertMessage	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	UnsupportedBorderStyleClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	UnsupportedBorderStyleClickEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-documenteditor	ZoomFactorChangeEventArgs
+member	@syncfusion/ej2-documenteditor	ZoomFactorChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	ZoomFactorChangeEventArgs	source	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source
+chain	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	documenteditor.DocumentEditor base.Component base.Base
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	currentUser	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	documentEditorSettings	property	false	false	false	object
+type	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source.documentEditorSettings
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableAutoFocus	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableBookmarkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableBordersAndShadingDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableCollaborativeEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableColumnsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableComment	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableContextMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableEditor	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableEditorHistory	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableFontDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableFootnoteAndEndnoteDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableFormField	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableHyperlinkDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableImageResizer	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableLayout	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableListDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableLockAndEdit	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableOptionsPane	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enablePageSetupDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableParagraphDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enablePrint	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableSearch	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableSfdtExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableSpellCheck	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableStyleDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableTableDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableTableOfContentsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableTableOptionsDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableTablePropertiesDialog	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableTextExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableTrackChanges	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	enableWordExport	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	height	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	isReadOnly	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	layoutType	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	locale	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	pageGap	property	false	false	false	number
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	pageOutline	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	showComments	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	showRevisions	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	useCtrlClickToFollowHyperlink	property	false	false	false	boolean
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	width	property	false	false	false	string
+member	@syncfusion/ej2-documenteditor	DocumentEditor.ZoomFactorChangeEventArgs.source	zoomFactor	property	false	false	false	number
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

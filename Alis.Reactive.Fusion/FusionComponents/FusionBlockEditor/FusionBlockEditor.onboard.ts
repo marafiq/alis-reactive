@@ -24,7 +24,7 @@ const dragged: Gesture = async (page, probe) => {
   await page.mouse.up();
 };
 
-const uploadingTo = (saveUrl: string) => ({ imageBlockSettings: { saveUrl, path: "http://probe.test/images/" } });
+const uploadingTo = (saveUrl: string) => ({ height: "400px", imageBlockSettings: { saveUrl, path: "http://probe.test/images/" } });
 
 const browsed: Gesture = async (page) => {
   await page.getByText("She walked to the garden.").hover();

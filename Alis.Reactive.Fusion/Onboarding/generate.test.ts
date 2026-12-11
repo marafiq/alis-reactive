@@ -16,7 +16,7 @@ import type { SliceModel } from "./ir.ts";
 import { camel, enumMember } from "./names.ts";
 import { sideBySide, unpinnedOutcomes } from "./onboard.ts";
 import { answerOf, launch, openPage } from "./page.ts";
-import { ended, performed, probeOf, probeSlice, setupOf, watchedOf } from "./probe.ts";
+import { ended, performed, probedAlone, probeOf, probeSlice, setupOf, watchedOf } from "./probe.ts";
 import { skipTexts } from "./reasons.ts";
 import { filesProblems, readRecord, recordRows, takesNullProblems, unraisedProblems, type Call, type RecordInput } from "./record.ts";
 import { components, repository, work } from "./repository.ts";
@@ -470,9 +470,15 @@ invariant("EJ2's Record of string keys reads as the untyped object it is, so und
   assert.deepEqual([lines(result), skipped(result, "extra")], [["public Property<TRow> Data<TRow>() => Property<TRow>();"], "untyped (any or Object), not observed by the probe"]);
 });
 
-invariant("A string member whose declared text joins string with one EJ2 enum, or with literals EJ2 declares under that name alone, is that enum.", () => {
+invariant("A string member whose declared text joins string with one EJ2 enum, or with the literals of the one union its declaration names, is that enum.", () => {
   const result = gauge((t) => {
     t.type("api:Side", "Side", "enum");
+    t.type("api:FloatLabel", "FloatLabel", "alias");
+    t.row("names", "api:Gauge.iconPosition", 0, "api:Side");
+    t.row("names", "api:Elsewhere.label", 0, "api:FloatLabel");
+    t.row("names", "api:Gauge.floatLabelType", 0, "api:FloatLabel");
+    t.row("names", "api:Gauge.mode", 0, "api:Side");
+    t.row("names", "api:Gauge.mode", 1, "api:FloatLabel");
     t.row("enum-member", "api:Side", "Left", "Left");
     t.row("enum-member", "api:Side", "Right", "Right");
     t.holds(t.member("api:Gauge", "iconPosition", "property", { typeText: "string | Side" }), "read", "other", "", "string");
@@ -1011,6 +1017,29 @@ invariant("A written enum member resolves through the enum its own type refers t
       true,
     ],
   );
+});
+
+invariant("A string member whose declared text joins string with a union of literals reads the union its own declaration names, so two packages that each declare a union of one name each keep their own.", () => {
+  const table = extracted(
+    ['import { Action } from "grids";', "", "export declare class Grid {", "  requestType: Action | string;", "}"],
+    {
+      grids: ["export declare type Action = 'paging' | 'sorting';", "export interface ActionArgs {", "  requestType: Action;", "}"],
+      documenteditor: ["export declare type Action = 'Insert' | 'Delete';", "export interface HistoryInfo {", "  action: Action;", "}"],
+    },
+  );
+  const grid = generate(parseTable(table), { slice: "FusionGrid", root: { module: "api", name: "Grid" }, summary: "A grid.", generic: null });
+  assert.deepEqual(
+    [lines(grid), declaration(grid).includes('[JsonStringEnumMemberName("sorting")]'), declaration(grid).includes('[JsonStringEnumMemberName("Insert")]')],
+    [["public Property<FusionGridRequestType> RequestType => Property<FusionGridRequestType>();"], true, false],
+  );
+});
+
+invariant("A member EJ2 names with a capital beside one it names in camelCase that differs only by that capital gets no door, since a door reaches the camelCase of its C# name, and a coverage line that names why.", () => {
+  const result = gauge((t) => {
+    t.holds(t.member("api:Gauge", "beforeActionData"), "read", "other", "", "string");
+    t.holds(t.member("api:Gauge", "BeforeActionData"), "read", "other", "", "string");
+  });
+  assert.deepEqual([lines(result), skipped(result, "BeforeActionData")], [["public Property<string> BeforeActionData => Property<string>();"], "differs from a member EJ2 names in camelCase only by its capital, and a door reaches the camelCase of its C# name"]);
 });
 
 invariant("A list EJ2 writes as text is a list of its type.", () => {
@@ -2055,25 +2084,24 @@ invariant("A call the page raises from a timer after a gesture is recorded: a ge
   }
 });
 
-invariant("A gesture reads an element's box once the element shows, for at most 5000 ms, and ends once the event it is named for is recorded, for at most 10000 ms, and then once the calls the probe saw stop growing, so an event its gesture raises after more than 1000 ms of quiet is recorded.", async () => {
+invariant("A gesture's every wait on its page, for an element to show or for a page event such as a file chooser, ends on its condition, for at most 10000 ms, the probe's settle bound, and the gesture ends once the event it is named for is recorded, for at most 10000 ms, and then once the calls the probe saw stop growing, so an event its gesture raises after more than 1000 ms of quiet is recorded.", async () => {
   const browser = await launch();
   try {
-    const page = await browser.newPage();
-    await page.setContent('<div id="late" style="display: none">Late</div><button id="raise">Raise</button>');
-    await page.addScriptTag({ content: "window.probeSettled = " + settled.toString() + ";" });
+    const errors: string[] = [];
+    const { page } = await openPage(browser, { html: '<button id="subject">Send</button><div id="late" style="display: none">Late</div><button id="raise">Raise</button>', global: "ej.buttons.Button", generic: null, options: { content: "Send" }, inject: [], watching: [], animated: false, speech: null, resources: null, source: null }, errors);
     await page.evaluate(() => {
-      window.probeSeen = [];
       window.probeWatching = ["raised"];
       setTimeout(() => {
         document.getElementById("late")?.style.setProperty("display", "block");
-      }, 300);
+        console.log("late");
+      }, 6000);
       document.getElementById("raise")?.addEventListener("click", () => {
         setTimeout(() => {
           window.probeSeen.push({ name: "raised", value: { type: "object", members: {} }, rest: [] });
         }, 1500);
       });
     });
-    const box = await probeOf(page).box(page.locator("#late"));
+    const [box] = await Promise.all([probeOf(page).box(page.locator("#late")), page.waitForEvent("console", (message) => message.text() === "late")]);
     assert.ok(box.width > 0 && box.height > 0);
     await page.locator("#raise").click();
     await ended(page, "raised", () => page.evaluate((timing) => window.probeSettled(() => window.probeSeen, timing), SETTLE));
@@ -2087,7 +2115,7 @@ invariant("The probe page removes EJ2's license notice each time EJ2 adds it, fo
   const browser = await launch();
   try {
     const errors: string[] = [];
-    const { page } = await openPage(browser, { html: '<button id="subject">Send</button>', global: "ej.buttons.Button", generic: null, options: { content: "Send" }, inject: [], watching: [], animated: false, speech: null }, errors);
+    const { page } = await openPage(browser, { html: '<button id="subject">Send</button>', global: "ej.buttons.Button", generic: null, options: { content: "Send" }, inject: [], watching: [], animated: false, speech: null, resources: null, source: null }, errors);
     await page.evaluate(() => {
       const notice = document.createElement("div");
       notice.setAttribute("style", "position: fixed; inset: 0; z-index: 999999999; background: #EEF2FF;");
@@ -2238,6 +2266,47 @@ invariant("The probe page answers an upload posted to its own address at once wi
   );
 });
 
+invariant("The probe page serves the folder of a pinned package a slice's resources name at the url they state, to the page and to its workers, and refuses every other request but its own page, a stylesheet and its uploads.", async () => {
+  const resources = { url: "http://probe.test/lib/", folder: "@syncfusion/ej2-pdfviewer/dist/ej2-pdfviewer-lib" };
+  assert.deepEqual(
+    [answerOf("http://probe.test/lib/pdfium.js", "script", "", resources.url), answerOf("http://probe.test/lib/pdfium.js", "script", "", null), answerOf("http://probe.test/other.js", "script", "", resources.url)],
+    ["resource", "refused", "refused"],
+  );
+  const browser = await launch();
+  try {
+    const errors: string[] = [];
+    const { page } = await openPage(browser, { html: '<button id="subject">Send</button>', global: "ej.buttons.Button", generic: null, options: { content: "Send" }, inject: [], watching: [], animated: false, speech: null, resources, source: null }, errors);
+    const loaded = await page.evaluate(async (url) => {
+      const wasm = new Uint8Array(await (await fetch(url + "pdfium.wasm")).arrayBuffer()).slice(0, 4);
+      const worker = new Worker(URL.createObjectURL(new Blob(["importScripts('" + url + "pdfium.js'); postMessage(typeof PDFiumModule);"], { type: "text/javascript" })));
+      const imported = await new Promise((resolve) => {
+        worker.onmessage = (event) => {
+          resolve(event.data);
+        };
+        worker.onerror = () => {
+          resolve("failed");
+        };
+      });
+      return [Array.from(wasm), imported];
+    }, resources.url);
+    assert.deepEqual([loaded, errors], [[[0, 97, 115, 109], "function"], []]);
+  } finally {
+    await browser.close();
+  }
+});
+
+invariant("A slice whose subject reads another component by id states that component, and the probe page builds it first under that id, by its global, modules and options as a page builds it, and then the subject.", async () => {
+  const browser = await launch();
+  try {
+    const errors: string[] = [];
+    const source = { root: { module: "@syncfusion/ej2-diagrams", name: "Diagram", global: "ej.diagrams.Diagram" }, id: "pathway", options: { width: "300px", height: "200px" }, inject: [] };
+    const { page } = await openPage(browser, { html: '<div id="pathway"></div><div id="subject"></div>', global: "ej.diagrams.Overview", generic: null, options: { sourceID: "pathway", width: "200px", height: "150px" }, inject: [], watching: [], animated: false, speech: null, resources: null, source }, errors);
+    assert.deepEqual([await page.evaluate(() => window.probeInstance !== undefined), await page.locator("#pathway svg").count() > 0, errors], [true, true, []]);
+  } finally {
+    await browser.close();
+  }
+});
+
 invariant("A slice that states animated runs its gestures with EJ2's animation on, and any other slice with it off.", () => {
   const scene = { options: {}, inject: [] };
   assert.deepEqual([setupOf(gaugeSlice({ animated: true }), scene, []).animated, setupOf(gaugeSlice({}), scene, []).animated], [true, false]);
@@ -2313,6 +2382,30 @@ invariant("A template is an option the component is built with, and an event and
       ["sortComparer", "assigned", true],
       ["itemTemplate", "option", true],
     ],
+  );
+});
+
+invariant("The probe sets on no page a template or callback the slice names under unraisable, so one whose answer EJ2 cannot take never runs.", () => {
+  const target = { module: "api", mirror: "Gauge.change", named: false };
+  const watched = watchedOf({
+    events: [
+      { member: { name: "change" }, target, answers: false },
+      { member: { name: "sortComparer" }, target, answers: true },
+      { member: { name: "getCustomTool" }, target, answers: true },
+    ],
+    templates: [
+      { member: { name: "itemTemplate" }, target },
+      { member: { name: "setNodeTemplate" }, target },
+    ],
+  }, []);
+  const unraisable = { change: "no gesture raises it", getCustomTool: "EJ2 takes its answer as a tool", setNodeTemplate: "EJ2 measures its answer as a diagram element" };
+  assert.deepEqual(
+    probedAlone(watched, unraisable).map((entry) => entry.name),
+    ["sortComparer", "itemTemplate"],
+  );
+  assert.deepEqual(
+    probedAlone(watched, {}).map((entry) => entry.name),
+    ["sortComparer", "getCustomTool", "itemTemplate", "setNodeTemplate"],
   );
 });
 

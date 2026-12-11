@@ -69,6 +69,7 @@ export interface ContractTable {
   readonly parameters: ReadonlyMap<string, readonly ParameterRow[]>;
   readonly parameterNames: ReadonlyMap<string, { readonly name: string; readonly typeText: string }>;
   readonly documented: ReadonlyMap<string, Documented>;
+  readonly named: ReadonlyMap<string, readonly string[]>;
   readonly enums: ReadonlyMap<string, readonly EnumValue[]>;
   readonly promised: ReadonlySet<string>;
   readonly defaultNull: ReadonlySet<string>;
@@ -115,6 +116,7 @@ export function parseTable(text: string): ContractTable {
   const parameters = new Map<string, ParameterRow[]>();
   const parameterNames = new Map<string, { readonly name: string; readonly typeText: string }>();
   const documented = new Map<string, Documented>();
+  const named = new Map<string, string[]>();
   const enums = new Map<string, EnumValue[]>();
   const promised = new Set<string>();
   const defaultNull = new Set<string>();
@@ -153,6 +155,9 @@ export function parseTable(text: string): ContractTable {
       case "documented":
         documented.set(c1, { text: c2, hidden: c3 === "true", deprecated: c4 === "true", typeText: c5 });
         break;
+      case "names":
+        pushed(named, c1, c3);
+        break;
       case "enum-member":
         pushed(enums, c1, { name: c2, value: c3 });
         break;
@@ -165,7 +170,7 @@ export function parseTable(text: string): ContractTable {
     }
   }
   const ordered = new Map([...bases].map(([id, list]) => [id, list.filter((base) => base.length > 0)]));
-  return { types, names, namespaces, bases: ordered, members, privates, holds, signatures, parameters, parameterNames, documented, enums, promised, defaultNull };
+  return { types, names, namespaces, bases: ordered, members, privates, holds, signatures, parameters, parameterNames, documented, named, enums, promised, defaultNull };
 }
 
 export function typeId(table: ContractTable, module: string, name: string): string {
@@ -257,6 +262,10 @@ export function signaturesOf(table: ContractTable, memberId: string): readonly T
 
 export function holdsOf(table: ContractTable, ownerId: string, slot: string): readonly TableHold[] {
   return table.holds.get(ownerId + "|" + slot) ?? [];
+}
+
+export function namedOf(table: ContractTable, id: string): readonly string[] {
+  return table.named.get(id) ?? [];
 }
 
 export function documentedOf(table: ContractTable, id: string): Documented {

@@ -336,6 +336,20 @@ const memberTypes = (symbol, node, resolved) => {
   const implicitUndefined = node.questionToken !== undefined && node.type !== undefined && !parts(checker.getTypeFromTypeNode(node.type)).some((part) => (part.flags & ts.TypeFlags.Undefined) !== 0);
   return implicitUndefined ? values.filter((part) => (part.flags & ts.TypeFlags.Undefined) === 0) : values;
 };
+const namedBy = (typeNode) => {
+  const found = [];
+  const visit = (node) => {
+    if (ts.isTypeReferenceNode(node)) {
+      const symbol = checker.getSymbolAtLocation(node.typeName);
+      const target = symbol !== undefined && (symbol.flags & ts.SymbolFlags.Alias) !== 0 ? checker.getAliasedSymbol(symbol) : symbol;
+      const entries = target === undefined ? [] : bySymbol.get(target) ?? [];
+      if (entries.length === 1) found.push(entries[0].id);
+    }
+    ts.forEachChild(node, visit);
+  };
+  if (typeNode !== undefined) visit(typeNode);
+  return found;
+};
 const emitMember = (symbol, context, resolved) => {
   const nodes = symbol.declarations ?? [];
   if (nodes.length === 0 || nodes.some(concealed)) return;
@@ -363,6 +377,7 @@ const emitMember = (symbol, context, resolved) => {
   if (onboarding) {
     const tags = nodes.flatMap((declaration) => ts.getJSDocTags(declaration)).map((tag) => tag.tagName.text);
     write("documented", id, ts.displayPartsToString(symbol.getDocumentationComment(checker)), tags.includes("hidden"), tags.includes("deprecated"), node.type === undefined ? "" : node.type.getText());
+    for (const [ordinal, ref] of namedBy(node.type).entries()) write("names", id, ordinal, ref);
   }
   if (!method && kind !== "writeonly") emitHolds("member", id, "read", read, context, addRead);
   if (!method && kind !== "readonly") emitHolds("member", id, "write", writeTypes, context, addWrite);

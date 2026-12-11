@@ -1,0 +1,19 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@model WardSheet
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Ward sheet";
+    var plan = Html.ReactivePlan<WardSheet>();
+}
+<h1>Ward sheet</h1>
+@(Html.FusionSpreadsheet(plan, "ward-sheet", build => build
+        .Height("320px")
+        .ShowRibbon(false)
+        .ShowFormulaBar(false)
+        .Sheets(Model.Sheets))
+    .Reactive(sheet => sheet.CellSave, (saved, pipeline) => pipeline.Element("saved-cell").Text.Set(saved.Value)))
+<p>Saved cell: <output id="saved-cell" aria-label="Saved cell">None</output></p>
+@Html.RenderPlan(plan)

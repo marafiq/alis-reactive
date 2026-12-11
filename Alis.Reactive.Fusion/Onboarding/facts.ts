@@ -30,6 +30,18 @@ export interface InPlace {
   readonly reason: string;
 }
 
+export interface Resources {
+  readonly url: string;
+  readonly folder: string;
+}
+
+export interface Source {
+  readonly root: { readonly module: string; readonly name: string; readonly global: string };
+  readonly id: string;
+  readonly options: Readonly<Record<string, unknown>>;
+  readonly inject?: readonly string[];
+}
+
 export interface SliceFacts {
   readonly root: { readonly module: string; readonly name: string; readonly global: string };
   readonly summary: string;
@@ -53,6 +65,8 @@ export interface SliceFacts {
   readonly handPart?: string;
   readonly animated?: boolean;
   readonly speech?: string;
+  readonly resources?: Resources;
+  readonly source?: Source;
 }
 
 export type SliceConfig = SliceFacts & { readonly slice: string; readonly argumentTypes: ReadonlyMap<string, CsType> };
@@ -106,6 +120,8 @@ const keys: { readonly [Key in keyof SliceFacts]-?: true } = {
   handPart: true,
   animated: true,
   speech: true,
+  resources: true,
+  source: true,
 };
 
 const factKeys: readonly string[] = Object.keys(keys);

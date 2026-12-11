@@ -211,6 +211,20 @@ leaves this file with the unit that closes it, or with the owner's decision that
     not kept. It closes with a slice script whose own page raises noDataTemplate with a template EJ2 compiles, and
     the slice onboarded.
 
+38. **PdfViewer has no slice.** The pinned package ships the files PdfViewer's worker imports from its `resourceUrl`
+    (`@syncfusion/ej2-pdfviewer/src/pdfviewer/pdfium/pdfium-runner.js:169`) at
+    `@syncfusion/ej2-pdfviewer/dist/ej2-pdfviewer-lib/pdfium.js` and `pdfium.wasm`, and the probe page serves a pinned
+    package's folder at the url a slice's `resources` state (`Alis.Reactive.Fusion/Onboarding/page.ts`, `resourceFile`).
+    With `@syncfusion/ej2-pdfviewer` imported into `vendor-contract.d.ts`, tsc reports TS2416 at
+    `@syncfusion/ej2-pdf/src/pdf/core/security/digital-signature/signature/pdf-cipher-signer.d.ts:76`, in a package eight
+    of ej2-pdfviewer's own declaration files import, as `tsc -b Alis.Reactive.Fusion` and
+    `tsc -p Alis.Reactive.Fusion/vendor-contract.tsconfig.json` show. The extractor reports only its tsconfig's own
+    diagnostics (`Alis.Reactive.Analyzers/Vendors/vendor-contract.mjs:30-31`); the gate that fails is check.sh's tsc -b,
+    whose Fusion program takes `vendor-contract.d.ts` through its `**/*.ts` include
+    (`Alis.Reactive.Fusion/tsconfig.json`) with skipLibCheck off, so it checks every vendor declaration the contract
+    imports, ones no Fusion runtime file imports among them. It closes with the contract's input out of the runtime's
+    program, PdfViewer's slice, a page whose app serves the same folder, and its browser test.
+
 ## The browser tests
 
 8. **The measured waits predate the move-in pages.**

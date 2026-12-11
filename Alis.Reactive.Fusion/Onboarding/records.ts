@@ -5,7 +5,7 @@ import { mentions, named, type Branch, type CsType, type DataRecord, type Skip }
 import { alias, identifier, modulePascal, pascal } from "./names.ts";
 import { refusal } from "./reasons.ts";
 import { branches, shape, widened } from "./shapes.ts";
-import { documentedOf, holdsOf, membersOf } from "./table.ts";
+import { documentedOf, holdsOf, membersOf, namedOf } from "./table.ts";
 
 const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
@@ -73,7 +73,7 @@ export function recordOf(context: Context, ref: string): CsType | null {
       plain = false;
       break;
     }
-    const parts = widened(context.table, shape(context.table, holdsOf(context.table, member.id, "read"), context.rootId).parts, documented.typeText, type.module);
+    const parts = widened(context.table, shape(context.table, holdsOf(context.table, member.id, "read"), context.rootId).parts, documented.typeText, namedOf(context.table, member.id));
     const found = branches(context, parts, member.name, { alias: alias(documented.typeText), owner: type.bare });
     const rows = ROWS.has(member.name) ? found.find((branch) => branch.kind === "rows" || branch.kind === "row") : undefined;
     const [only] = found;

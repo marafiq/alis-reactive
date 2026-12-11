@@ -1796,6 +1796,36 @@ public static class Promises
         public const string M21_X73010_0 = "M21.F73010 M21.X73010 0";
     }
 
+    public static class M21_F75001
+    {
+        public const string M21_X75001_0 = "M21.F75001 M21.X75001 0";
+    }
+
+    public static class M21_F75002
+    {
+        public const string M21_X75002_0 = "M21.F75002 M21.X75002 0";
+    }
+
+    public static class M21_F75003
+    {
+        public const string M21_X75003_0 = "M21.F75003 M21.X75003 0";
+    }
+
+    public static class M21_F75004
+    {
+        public const string M21_X75004_0 = "M21.F75004 M21.X75004 0";
+    }
+
+    public static class M21_F75005
+    {
+        public const string M21_X75005_0 = "M21.F75005 M21.X75005 0";
+    }
+
+    public static class M21_F75006
+    {
+        public const string M21_X75006_0 = "M21.F75006 M21.X75006 0";
+    }
+
     public static class M22_F1
     {
         public const string X15_1_0 = "M22.F1 X15.1 0";

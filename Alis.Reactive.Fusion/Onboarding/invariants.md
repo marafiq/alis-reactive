@@ -45,7 +45,8 @@ when a line here and a test there differ. The lines under the last heading are h
 - A member EJ2 types as one scalar that the probe saw hold an object or an element reads what the probe saw, as a member EJ2's type lacks does.
 - A member or argument under a ROWS name that EJ2 types as its component's fields model holds the caller's row, as an untyped one does.
 - EJ2's Record of string keys reads as the untyped object it is, so under a ROWS name it holds the caller's row.
-- A string member whose declared text joins string with one EJ2 enum, or with literals EJ2 declares under that name alone, is that enum.
+- A string member whose declared text joins string with one EJ2 enum, or with the literals of the one union its declaration names, is that enum.
+- A string member whose declared text joins string with a union of literals reads the union its own declaration names, so two packages that each declare a union of one name each keep their own.
 - A DOM element mirror reads nodeName and nodeType, as a page that walks ancestors to the document reads them.
 - An object type of only an index signature whose values are a scalar is a dictionary of that scalar.
 - A union member's object branch of plain data is written as its record, as each branch of a union of scalars is written.
@@ -120,12 +121,16 @@ when a line here and a test there differ. The lines under the last heading are h
 - A run refuses each of its slices while the EJ2 installed is not the pinned one, naming both.
 - A gesture that throws ends the page that probes one event or template alone, and fails the probe anywhere else, naming the slice and the gesture.
 - A call the page raises from a timer after a gesture is recorded: a gesture ends once the calls the probe saw have not grown for 1000 ms, read every 50 ms, and a page whose calls still grow 10000 ms after it is refused by their names.
-- A gesture reads an element's box once the element shows, for at most 5000 ms, and ends once the event it is named for is recorded, for at most 10000 ms, and then once the calls the probe saw stop growing, so an event its gesture raises after more than 1000 ms of quiet is recorded.
+- A gesture's every wait on its page, for an element to show or for a page event such as a file chooser, ends on its condition, for at most 10000 ms, the probe's settle bound, and the gesture ends once the event it is named for is recorded, for at most 10000 ms, and then once the calls the probe saw stop growing, so an event its gesture raises after more than 1000 ms of quiet is recorded.
 - The probe page answers an upload posted to its own address at once with 200 and no body, as a server that took the file, and one sent to the held address through the network after a hold, so the browser reports its progress and a gesture acts on it in flight, and refuses every request but its own page, a stylesheet and those uploads.
+- The probe page serves the folder of a pinned package a slice's resources name at the url they state, to the page and to its workers, and refuses every other request but its own page, a stylesheet and its uploads.
+- A member EJ2 names with a capital beside one it names in camelCase that differs only by that capital gets no door, since a door reaches the camelCase of its C# name, and a coverage line that names why.
+- A slice whose subject reads another component by id states that component, and the probe page builds it first under that id, by its global, modules and options as a page builds it, and then the subject.
 - A slice that states animated runs its gestures with EJ2's animation on, and any other slice with it off.
 - A slice that states speech gets a scripted SpeechRecognition before EJ2 builds, which starts, hears those words as one final result, ends when stopped and errs as aborted when aborted, and any other slice the browser's own.
 - Void events share one page, a gesture with its own options or modules runs on a page of its own, and a slice with an input, generic or not, runs the shared gestures again on a page without its start value.
 - A template is an option the component is built with, and an event and a callback that answers a value are each assigned to its property once the component is built, as a page listens, a callback probed alone.
+- The probe sets on no page a template or callback the slice names under unraisable, so one whose answer EJ2 cannot take never runs.
 - The seeded rows are the page's `dataSource` or `eventSettings.dataSource`, or its `result` where the page binds one page of rows.
 - A recorded template answers one empty element, the shape EJ2's compile returns.
 - The probe refuses a stated literal EJ2's table lacks, and a stated return that answers no member on any page it opens or a member its type does not hold.

@@ -21,6 +21,10 @@ interface Listened {
   readonly templates: readonly { readonly member: { readonly name: string }; readonly target: Target }[];
 }
 
+export function probedAlone(watched: readonly WatchEntry[], unraisable: Readonly<Record<string, string>>): readonly WatchEntry[] {
+  return watched.filter((entry) => entry.alone && !Object.hasOwn(unraisable, entry.name));
+}
+
 export function watchedOf(found: Listened, inPlace: readonly string[]): readonly WatchEntry[] {
   return [
     ...found.events.map((entry): WatchEntry => ({ name: entry.member.name, target: entry.target, hearing: "assigned", alone: entry.answers || inPlace.includes(entry.member.name) })),
@@ -84,6 +88,8 @@ export function setupOf(config: SliceConfig, scene: Pick<Scene, "options" | "inj
     watching: watching.map((entry) => ({ name: entry.name, hearing: entry.hearing })),
     animated: config.animated === true,
     speech: config.speech ?? null,
+    resources: config.resources ?? null,
+    source: config.source ?? null,
   };
 }
 
@@ -161,7 +167,7 @@ export async function probeSlice(config: SliceConfig, folder: string, model: Con
         reads.push(...result.reads);
         for (const [method, keys] of result.answers) for (const key of keys) answered.get(method)?.add(key);
       }
-      for (const entry of watched.filter((other) => other.alone)) {
+      for (const entry of probedAlone(watched, config.unraisable ?? {})) {
         for (const scene of scenes) {
           const result = await run(browser, config, errors, [entry], scene, true, [], []);
           seen.push(...result.found);
