@@ -1312,6 +1312,74 @@
       ]
     },
     {
+      "id": "family-liaison",
+      "area": "care",
+      "under": "record",
+      "title": "Family liaison",
+      "user": "filters a resident's care records, opens the record ribbon's commands, answers the family in a chat and asks an AI to reword a care note",
+      "parts": [
+        {
+          "id": "recordFilter",
+          "kind": "fusion",
+          "role": "the care record filter, FusionQueryBuilder"
+        },
+        {
+          "id": "recordRibbon",
+          "kind": "fusion",
+          "role": "the care record ribbon, FusionRibbon"
+        },
+        {
+          "id": "familyChat",
+          "kind": "fusion",
+          "role": "the family chat, FusionChatUI"
+        },
+        {
+          "id": "noteAssist",
+          "kind": "fusion",
+          "role": "the note rewording assist, FusionInlineAIAssist"
+        }
+      ]
+    },
+    {
+      "id": "care-records",
+      "area": "care",
+      "under": "record",
+      "title": "Care records",
+      "user": "picks a resident in the ward tree, picks a task of a stay plan, adds a field to the census, searches the care documents, starts a handover note and opens a ward photo",
+      "parts": [
+        {
+          "id": "residentTree",
+          "kind": "fusion",
+          "role": "the resident tree, FusionTreeGrid"
+        },
+        {
+          "id": "stayPlan",
+          "kind": "fusion",
+          "role": "the stay plan, FusionGantt"
+        },
+        {
+          "id": "censusFields",
+          "kind": "fusion",
+          "role": "the census field list, FusionPivotFieldList"
+        },
+        {
+          "id": "careDocuments",
+          "kind": "fusion",
+          "role": "the care documents, FusionFileManager"
+        },
+        {
+          "id": "handoverNote",
+          "kind": "fusion",
+          "role": "the handover note, FusionBlockEditor"
+        },
+        {
+          "id": "wardPhoto",
+          "kind": "fusion",
+          "role": "the ward photo, FusionImageEditor"
+        }
+      ]
+    },
+    {
       "id": "shell",
       "area": "care",
       "title": "App shell",
@@ -24046,6 +24114,156 @@
       ],
       "parts": [
         "wingMap"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F73001",
+      "for": "M21.X73001",
+      "index": 0,
+      "screen": "family-liaison",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "recordFilter"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F73002",
+      "for": "M21.X73002",
+      "index": 0,
+      "screen": "family-liaison",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "recordRibbon"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F73003",
+      "for": "M21.X73003",
+      "index": 0,
+      "screen": "family-liaison",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "familyChat"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F73004",
+      "for": "M21.X73004",
+      "index": 0,
+      "screen": "family-liaison",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "noteAssist"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F73005",
+      "for": "M21.X73005",
+      "index": 0,
+      "screen": "care-records",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "residentTree"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F73006",
+      "for": "M21.X73006",
+      "index": 0,
+      "screen": "care-records",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "stayPlan"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F73007",
+      "for": "M21.X73007",
+      "index": 0,
+      "screen": "care-records",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "censusFields"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F73008",
+      "for": "M21.X73008",
+      "index": 0,
+      "screen": "care-records",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "careDocuments"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F73009",
+      "for": "M21.X73009",
+      "index": 0,
+      "screen": "care-records",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "handoverNote"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F73010",
+      "for": "M21.X73010",
+      "index": 0,
+      "screen": "care-records",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "wardPhoto"
       ],
       "harness": [
         "seed"

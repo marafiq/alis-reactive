@@ -1,0 +1,1508 @@
+probe	1	33.1.47
+observed	actionBegin
+argument	actionBegin	0	object	false
+observed	actionComplete
+argument	actionComplete	0	object	false
+unraised	actionFailure
+observed	beforeDataBound
+argument	beforeDataBound	0	object	false
+observed	beforeExcelExport
+argument	beforeExcelExport	0	object	false
+observed	beforePdfExport
+argument	beforePdfExport	0	object	false
+observed	beforeTooltipRender
+argument	beforeTooltipRender	0	object	false
+observed	cellDeselected
+argument	cellDeselected	0	object	false
+observed	cellDeselecting
+argument	cellDeselecting	0	object	false
+observed	cellEdit
+argument	cellEdit	0	object	false
+observed	cellSave
+argument	cellSave	0	object	false
+observed	cellSelected
+argument	cellSelected	0	object	false
+observed	cellSelecting
+argument	cellSelecting	0	object	false
+observed	collapsed
+argument	collapsed	0	object	false
+observed	collapsing
+argument	collapsing	0	object	false
+observed	columnDrag
+argument	columnDrag	0	object	false
+observed	columnDragStart
+argument	columnDragStart	0	object	false
+observed	columnDrop
+argument	columnDrop	0	object	false
+observed	columnMenuClick
+argument	columnMenuClick	0	object	false
+observed	columnMenuOpen
+argument	columnMenuOpen	0	object	false
+observed	contextMenuClick
+argument	contextMenuClick	0	object	false
+observed	contextMenuOpen
+argument	contextMenuOpen	0	object	false
+observed	dataBound
+argument	dataBound	0	object	false
+observed	dataStateChange
+argument	dataStateChange	0	object	false
+observed	destroyed
+argument	destroyed	0	object	false
+observed	endEdit
+argument	endEdit	0	object	false
+observed	excelExportComplete
+argument	excelExportComplete	0	object	false
+observed	excelHeaderQueryCellInfo
+argument	excelHeaderQueryCellInfo	0	object	false
+observed	excelQueryCellInfo
+argument	excelQueryCellInfo	0	object	false
+observed	expanded
+argument	expanded	0	object	false
+observed	expanding
+argument	expanding	0	object	false
+observed	headerCellInfo
+argument	headerCellInfo	0	object	false
+unraised	load
+unraised	onMouseMove
+unraised	onTaskbarClick
+unraised	pdfColumnHeaderQueryCellInfo
+observed	pdfExportComplete
+argument	pdfExportComplete	0	object	false
+unraised	pdfQueryCellInfo
+unraised	pdfQueryTaskbarInfo
+unraised	pdfQueryTimelineCellInfo
+unraised	queryCellInfo
+observed	queryTaskbarInfo
+argument	queryTaskbarInfo	0	object	false
+observed	recordDoubleClick
+argument	recordDoubleClick	0	object	false
+observed	resizeStart
+argument	resizeStart	0	object	false
+observed	resizeStop
+argument	resizeStop	0	object	false
+observed	resizing
+argument	resizing	0	object	false
+observed	rowDataBound
+argument	rowDataBound	0	object	false
+observed	rowDeselected
+argument	rowDeselected	0	object	false
+observed	rowDeselecting
+argument	rowDeselecting	0	object	false
+observed	rowDrag
+argument	rowDrag	0	object	false
+observed	rowDragStart
+argument	rowDragStart	0	object	false
+observed	rowDragStartHelper
+argument	rowDragStartHelper	0	object	false
+observed	rowDrop
+argument	rowDrop	0	object	false
+observed	rowSelected
+argument	rowSelected	0	object	false
+observed	rowSelecting
+argument	rowSelecting	0	object	false
+observed	splitterResizeStart
+argument	splitterResizeStart	0	object	false
+observed	splitterResized
+argument	splitterResized	0	object	false
+observed	splitterResizing
+argument	splitterResizing	0	object	false
+observed	taskbarEdited
+argument	taskbarEdited	0	object	false
+observed	taskbarEditing
+argument	taskbarEditing	0	object	false
+observed	toolbarClick
+argument	toolbarClick	0	object	false
+observed	emptyRecordTemplate
+argument	emptyRecordTemplate	0	rows	false
+argument	emptyRecordTemplate	1	object	false
+argument	emptyRecordTemplate	2	string	false
+argument	emptyRecordTemplate	4	object	false
+observed	milestoneTemplate
+argument	milestoneTemplate	0	row	false
+argument	milestoneTemplate	1	object	false
+argument	milestoneTemplate	2	string	false
+argument	milestoneTemplate	3	element	false
+argument	milestoneTemplate	4	object	false
+observed	parentTaskbarTemplate
+argument	parentTaskbarTemplate	0	row	false
+argument	parentTaskbarTemplate	1	object	false
+argument	parentTaskbarTemplate	2	string	false
+argument	parentTaskbarTemplate	3	element	false
+argument	parentTaskbarTemplate	4	object	false
+observed	taskbarTemplate
+argument	taskbarTemplate	0	row	false
+argument	taskbarTemplate	1	object	false
+argument	taskbarTemplate	2	string	false
+argument	taskbarTemplate	3	element	false
+argument	taskbarTemplate	4	object	false
+observed	timelineTemplate
+argument	timelineTemplate	0	object	false
+argument	timelineTemplate	1	object	false
+argument	timelineTemplate	2	string	false
+type	@syncfusion/ej2-gantt	Gantt.actionBegin
+plain	@syncfusion/ej2-gantt	Gantt.actionBegin
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	General	property	true	false	false	row
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	cell	property	true	false	false	element
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	column	property	true	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.column
+chain	@syncfusion/ej2-gantt	Gantt.actionBegin.column	grids.Column
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	clipMode	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.column.edit
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	editType	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	field	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.column.filter
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	freeze	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	index	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.column.parent
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.column.templateOptions
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	type	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.column	width	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	columnName	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	columnObject	property	true	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject
+chain	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	grids.Column
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	clipMode	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	edit	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject.edit
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	editType	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	field	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	filter	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject.filter
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	freeze	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	headerText	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	index	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	parent	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject.parent
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject.templateOptions
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	type	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	uid	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.columnObject	width	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	data	property	true	false	false	mixed:row|rows
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	dialogModel	property	true	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel
+plain	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	allowDragging	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	animationSettings	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel.animationSettings
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	beforeClose	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	buttons	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	close	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	closeOnEscape	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	header	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	height	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	isModal	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	locale	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	open	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	position	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel.position
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	showCloseIcon	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.dialogModel	target	property	false	false	false	element
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	direction	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	draggableType	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	dropIndex	property	true	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	dropPosition	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	dropRecord	property	true	false	false	row
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	foreignKeyData	property	true	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.foreignKeyData
+plain	@syncfusion/ej2-gantt	Gantt.actionBegin.foreignKeyData
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	fromIndex	property	true	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	isForeignKey	property	true	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	modifiedRecords	property	true	false	false	rows
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	modifiedTaskData	property	true	false	false	rows
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	previousValue	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	primaryKey	property	true	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	requestType	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	row	property	true	false	false	element
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	rowData	property	true	false	false	row
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	rowIndex	property	true	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	rows	property	true	false	false	elements
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	tabModel	property	true	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.tabModel
+plain	@syncfusion/ej2-gantt	Gantt.actionBegin.tabModel
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.tabModel	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.tabModel	items	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.tabModel	locale	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin.tabModel	swipeMode	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	target	property	true	false	false	element
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	taskBarEditAction	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	toColumnUid	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	toIndex	property	true	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	type	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	validationRules	property	true	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionBegin.validationRules
+plain	@syncfusion/ej2-gantt	Gantt.actionBegin.validationRules
+member	@syncfusion/ej2-gantt	Gantt.actionBegin	value	property	true	false	false	string
+type	@syncfusion/ej2-gantt	Gantt.actionComplete
+plain	@syncfusion/ej2-gantt	Gantt.actionComplete
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	action	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	column	property	true	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionComplete.column
+chain	@syncfusion/ej2-gantt	Gantt.actionComplete.column	treegrid.Column
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	clipMode	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionComplete.column.edit
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	editType	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	field	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionComplete.column.filter
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	freeze	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	index	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionComplete.column.parent
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionComplete.column.templateOptions
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	type	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.column	width	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	columnName	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	data	property	true	false	false	mixed:array|row
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	direction	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	draggableType	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	dropIndex	property	true	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	dropPosition	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	dropRecord	property	true	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord
+plain	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	Duration	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	EndDate	property	false	false	false	date
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	StartDate	property	false	false	false	date
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	TaskID	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	TaskName	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	childRecords	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	expanded	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	ganttProperties	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord.ganttProperties
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	hasChildRecords	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	index	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	level	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	parentItem	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	parentUniqueID	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	taskData	property	false	false	false	row
+member	@syncfusion/ej2-gantt	Gantt.actionComplete.dropRecord	uniqueID	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	element	property	true	false	false	element
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	fromIndex	property	true	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	modifiedRecords	property	true	false	false	mixed:array|rows
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	modifiedTaskData	property	true	false	false	rows
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	modifiedTasks	property	true	false	false	rows
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	previousData	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	promise	property	true	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	requestType	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	row	property	true	false	false	element
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	rows	property	true	false	false	mixed:array|elements
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	target	property	true	false	false	element
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	taskBarEditAction	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	toColumnUid	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	toIndex	property	true	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.actionComplete	type	property	true	false	false	string
+plain	@syncfusion/ej2-grids	BeforeDataBoundArgs
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	BeforeDataBoundArgs	result	property	false	false	false	mixed:array|rows
+type	@syncfusion/ej2-gantt	Gantt.beforeExcelExport
+plain	@syncfusion/ej2-gantt	Gantt.beforeExcelExport
+member	@syncfusion/ej2-gantt	Gantt.beforeExcelExport	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforeExcelExport	isCsv	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforeExcelExport	name	property	false	false	false	string
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport
+plain	@syncfusion/ej2-gantt	Gantt.beforePdfExport
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport	ganttObject	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject
+chain	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	gantt.Gantt base.Component base.Base
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	addDialogFields	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	allowExcelExport	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	allowKeyboard	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	allowParentDependency	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	allowRowDragAndDrop	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	allowSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	allowTaskbarDragAndDrop	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	allowTaskbarOverlap	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	allowUnscheduledTasks	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	autoCalculateDateScheduling	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	baselineColor	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	calendarSettings	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject.calendarSettings
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	collapseAllParentTasks	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	columnMenuItems	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	columns	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	connectorLineBackground	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	connectorLineWidth	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	dateFormat	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	dayWorkingTime	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	durationUnit	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	editDialogFields	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	editSettings	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject.editSettings
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	emptyRecordTemplate	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enableAdaptiveUI	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enableContextMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enableCriticalPath	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enableHover	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enableImmutableMode	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enableMultiTaskbar	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enablePredecessorValidation	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enableTimelineVirtualization	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enableUndoRedo	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enableVirtualMaskRow	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enableVirtualization	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	enableWBS	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	eventMarkers	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	filterSettings	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject.filterSettings
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	frozenColumns	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	gridLines	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	height	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	highlightWeekends	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	holidays	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	includeWeekend	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	labelSettings	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject.labelSettings
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	loadChildOnDemand	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	loadingIndicator	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject.loadingIndicator
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	locale	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	milestoneTemplate	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	parentTaskbarTemplate	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	projectEndDate	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	projectStartDate	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	query	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	queryCellInfo	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	queryTaskbarInfo	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	readOnly	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	renderBaseline	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	resourceFields	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject.resourceFields
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	resourceIDMapping	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	resourceNameMapping	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	rowHeight	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	searchSettings	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject.searchSettings
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	selectedRowIndex	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject.selectionSettings
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	showOverAllocation	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	sortSettings	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject.sortSettings
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	splitterSettings	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject.splitterSettings
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	taskFields	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject.taskFields
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	taskMode	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	taskType	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	taskbarHeight	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	taskbarTemplate	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	timelineSettings	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject.timelineSettings
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	timelineTemplate	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	timezone	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	toolbar	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	tooltipSettings	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject.tooltipSettings
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	treeColumnIndex	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	viewType	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	weekWorkingTime	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	width	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	workUnit	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	workWeek	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	zoomingLevels	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.beforePdfExport	requestType	property	false	false	false	string
+plain	@syncfusion/ej2-gantt	BeforeTooltipRenderEventArgs
+member	@syncfusion/ej2-gantt	BeforeTooltipRenderEventArgs	args	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.BeforeTooltipRenderEventArgs.args
+plain	@syncfusion/ej2-gantt	Gantt.BeforeTooltipRenderEventArgs.args
+member	@syncfusion/ej2-gantt	Gantt.BeforeTooltipRenderEventArgs.args	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.BeforeTooltipRenderEventArgs.args	element	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.BeforeTooltipRenderEventArgs.args	event	property	false	true	false	event:MouseEvent
+member	@syncfusion/ej2-gantt	Gantt.BeforeTooltipRenderEventArgs.args	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.BeforeTooltipRenderEventArgs.args	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.BeforeTooltipRenderEventArgs.args	target	property	false	false	false	element
+member	@syncfusion/ej2-gantt	Gantt.BeforeTooltipRenderEventArgs.args	type	property	false	true	false	string
+member	@syncfusion/ej2-gantt	BeforeTooltipRenderEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-gantt	BeforeTooltipRenderEventArgs	content	method	false	false	true	function
+member	@syncfusion/ej2-gantt	BeforeTooltipRenderEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-gantt	BeforeTooltipRenderEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	CellDeselectEventArgs
+member	@syncfusion/ej2-grids	CellDeselectEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	CellDeselectEventArgs	cellIndexes	property	false	false	false	array
+member	@syncfusion/ej2-grids	CellDeselectEventArgs	cells	property	false	false	false	elements
+member	@syncfusion/ej2-grids	CellDeselectEventArgs	data	property	false	false	false	rows
+member	@syncfusion/ej2-grids	CellDeselectEventArgs	foreignKeyData	property	false	false	false	array
+member	@syncfusion/ej2-grids	CellDeselectEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-gantt	CellEditArgs
+member	@syncfusion/ej2-gantt	CellEditArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	CellEditArgs	cell	property	false	false	false	element
+member	@syncfusion/ej2-gantt	CellEditArgs	columnName	property	false	false	false	string
+member	@syncfusion/ej2-gantt	CellEditArgs	columnObject	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject
+chain	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	grids.Column
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	clipMode	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	edit	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject.edit
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	editType	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	field	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	filter	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject.filter
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	freeze	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	headerText	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	index	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	parent	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject.parent
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject.templateOptions
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	type	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	uid	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.CellEditArgs.columnObject	width	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-gantt	CellEditArgs	foreignKeyData	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.CellEditArgs.foreignKeyData
+plain	@syncfusion/ej2-gantt	Gantt.CellEditArgs.foreignKeyData
+member	@syncfusion/ej2-gantt	CellEditArgs	isForeignKey	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	CellEditArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	CellEditArgs	primaryKey	property	false	false	false	array
+member	@syncfusion/ej2-gantt	CellEditArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-gantt	CellEditArgs	rowData	property	false	false	false	row
+member	@syncfusion/ej2-gantt	CellEditArgs	type	property	false	false	false	string
+member	@syncfusion/ej2-gantt	CellEditArgs	validationRules	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.CellEditArgs.validationRules
+plain	@syncfusion/ej2-gantt	Gantt.CellEditArgs.validationRules
+member	@syncfusion/ej2-gantt	CellEditArgs	value	property	false	false	false	string
+plain	@syncfusion/ej2-grids	CellSaveArgs
+member	@syncfusion/ej2-grids	CellSaveArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	CellSaveArgs	cell	property	true	false	false	element
+member	@syncfusion/ej2-grids	CellSaveArgs	column	property	true	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column
+chain	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	grids.Column
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	clipMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column.edit
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	editType	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column.filter
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	freeze	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column.parent
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column.templateOptions
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.column	width	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-grids	CellSaveArgs	columnName	property	true	false	false	string
+member	@syncfusion/ej2-grids	CellSaveArgs	columnObject	property	true	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject
+chain	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	grids.Column
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	clipMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject.edit
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	editType	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject.filter
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	freeze	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject.parent
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject.templateOptions
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.CellSaveArgs.columnObject	width	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-grids	CellSaveArgs	direction	property	true	false	false	string
+member	@syncfusion/ej2-grids	CellSaveArgs	foreignKeyData	property	true	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSaveArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	Gantt.CellSaveArgs.foreignKeyData
+member	@syncfusion/ej2-grids	CellSaveArgs	fromIndex	property	true	false	false	number
+member	@syncfusion/ej2-grids	CellSaveArgs	isForeignKey	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	CellSaveArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	CellSaveArgs	previousValue	property	true	false	false	string
+member	@syncfusion/ej2-grids	CellSaveArgs	primaryKey	property	true	false	false	array
+member	@syncfusion/ej2-grids	CellSaveArgs	requestType	property	true	false	false	string
+member	@syncfusion/ej2-grids	CellSaveArgs	row	property	true	false	false	element
+member	@syncfusion/ej2-grids	CellSaveArgs	rowData	property	true	false	false	row
+member	@syncfusion/ej2-grids	CellSaveArgs	target	property	true	false	false	element
+member	@syncfusion/ej2-grids	CellSaveArgs	toColumnUid	property	true	false	false	string
+member	@syncfusion/ej2-grids	CellSaveArgs	toIndex	property	true	false	false	number
+member	@syncfusion/ej2-grids	CellSaveArgs	type	property	true	false	false	string
+member	@syncfusion/ej2-grids	CellSaveArgs	validationRules	property	true	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSaveArgs.validationRules
+plain	@syncfusion/ej2-grids	Gantt.CellSaveArgs.validationRules
+member	@syncfusion/ej2-grids	CellSaveArgs	value	property	true	false	false	string
+plain	@syncfusion/ej2-grids	CellSelectEventArgs
+member	@syncfusion/ej2-grids	CellSelectEventArgs	cellIndex	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSelectEventArgs.cellIndex
+plain	@syncfusion/ej2-grids	Gantt.CellSelectEventArgs.cellIndex
+member	@syncfusion/ej2-grids	Gantt.CellSelectEventArgs.cellIndex	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.CellSelectEventArgs.cellIndex	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	CellSelectEventArgs	currentCell	property	false	false	false	element
+member	@syncfusion/ej2-grids	CellSelectEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-grids	CellSelectEventArgs	foreignKeyData	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSelectEventArgs.foreignKeyData
+plain	@syncfusion/ej2-grids	Gantt.CellSelectEventArgs.foreignKeyData
+member	@syncfusion/ej2-grids	CellSelectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	CellSelectEventArgs	previousRowCell	property	false	true	false	element
+member	@syncfusion/ej2-grids	CellSelectEventArgs	previousRowCellIndex	property	false	true	false	object
+type	@syncfusion/ej2-grids	Gantt.CellSelectEventArgs.previousRowCellIndex
+plain	@syncfusion/ej2-grids	Gantt.CellSelectEventArgs.previousRowCellIndex
+member	@syncfusion/ej2-grids	Gantt.CellSelectEventArgs.previousRowCellIndex	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.CellSelectEventArgs.previousRowCellIndex	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	CellSelectEventArgs	selectedRowCellIndex	property	false	false	false	array
+plain	@syncfusion/ej2-gantt	CellSelectingEventArgs
+member	@syncfusion/ej2-gantt	CellSelectingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	CellSelectingEventArgs	cellIndex	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.CellSelectingEventArgs.cellIndex
+plain	@syncfusion/ej2-gantt	Gantt.CellSelectingEventArgs.cellIndex
+member	@syncfusion/ej2-gantt	Gantt.CellSelectingEventArgs.cellIndex	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.CellSelectingEventArgs.cellIndex	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-gantt	CellSelectingEventArgs	currentCell	property	false	false	false	element
+member	@syncfusion/ej2-gantt	CellSelectingEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-gantt	CellSelectingEventArgs	foreignKeyData	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.CellSelectingEventArgs.foreignKeyData
+plain	@syncfusion/ej2-gantt	Gantt.CellSelectingEventArgs.foreignKeyData
+member	@syncfusion/ej2-gantt	CellSelectingEventArgs	isCtrlPressed	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	CellSelectingEventArgs	isShiftPressed	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	CellSelectingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	CellSelectingEventArgs	previousRowCell	property	false	true	false	element
+member	@syncfusion/ej2-gantt	CellSelectingEventArgs	previousRowCellIndex	property	false	true	false	object
+type	@syncfusion/ej2-gantt	Gantt.CellSelectingEventArgs.previousRowCellIndex
+plain	@syncfusion/ej2-gantt	Gantt.CellSelectingEventArgs.previousRowCellIndex
+member	@syncfusion/ej2-gantt	Gantt.CellSelectingEventArgs.previousRowCellIndex	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.CellSelectingEventArgs.previousRowCellIndex	rowIndex	property	false	false	false	number
+plain	@syncfusion/ej2-gantt	ICollapsingEventArgs
+member	@syncfusion/ej2-gantt	ICollapsingEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-gantt	ICollapsingEventArgs	chartRow	property	true	false	false	element
+member	@syncfusion/ej2-gantt	ICollapsingEventArgs	data	property	false	false	false	mixed:row|rows
+member	@syncfusion/ej2-gantt	ICollapsingEventArgs	gridRow	property	true	false	false	element
+member	@syncfusion/ej2-gantt	ICollapsingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	ICollapsingEventArgs	row	property	true	false	false	element
+plain	@syncfusion/ej2-grids	ColumnDragEventArgs
+member	@syncfusion/ej2-grids	ColumnDragEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column
+chain	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	grids.Column
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column.edit
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	editType	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column.filter
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	freeze	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	isPrimaryKey	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column.parent
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	parserFn	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnDragEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	ColumnDragEventArgs	draggableType	property	false	false	false	string
+member	@syncfusion/ej2-grids	ColumnDragEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	ColumnDragEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-grids	ColumnMenuClickEventArgs
+member	@syncfusion/ej2-grids	ColumnMenuClickEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column
+chain	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	grids.Column
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	clipMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column.edit
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	editType	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column.filter
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	freeze	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column.parent
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.column	width	property	false	false	false	string
+member	@syncfusion/ej2-grids	ColumnMenuClickEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-grids	ColumnMenuClickEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-grids	ColumnMenuClickEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.item
+chain	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.item	navigations.MenuItem base.ChildProperty
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.item	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.item	items	property	false	false	false	array
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.item	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuClickEventArgs.item	url	property	false	false	false	string
+member	@syncfusion/ej2-grids	ColumnMenuClickEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column
+chain	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	grids.Column
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	clipMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column.edit
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	editType	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column.filter
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	freeze	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column.parent
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	event	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event
+plain	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	NONE	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	altKey	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	bubbles	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	button	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	buttons	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	cancelBubble	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	cancelable	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	clientX	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	clientY	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	composed	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	composedPath	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	ctrlKey	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	currentTarget	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	defaultPrevented	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	detail	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	eventPhase	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	fromElement	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	getModifierState	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	initEvent	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	initMouseEvent	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	initUIEvent	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	isTrusted	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	layerX	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	layerY	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	metaKey	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	movementX	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	movementY	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	offsetX	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	offsetY	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	pageX	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	pageY	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	preventDefault	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	pseudoTarget	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	relatedTarget	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	returnValue	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	screenX	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	screenY	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	shiftKey	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	sourceCapabilities	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	srcElement	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	stopImmediatePropagation	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	stopPropagation	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	target	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	timeStamp	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	toElement	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	view	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	which	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	x	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ColumnMenuOpenEventArgs.event	y	property	false	false	false	number
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	left	property	false	false	false	number
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	parentItem	property	false	true	false	null
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	showSubMenuOn	property	false	false	false	string
+member	@syncfusion/ej2-grids	ColumnMenuOpenEventArgs	top	property	false	false	false	number
+plain	@syncfusion/ej2-gantt	ContextMenuClickEventArgs
+member	@syncfusion/ej2-gantt	ContextMenuClickEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-gantt	ContextMenuClickEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-gantt	ContextMenuClickEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.ContextMenuClickEventArgs.item
+chain	@syncfusion/ej2-gantt	Gantt.ContextMenuClickEventArgs.item	navigations.MenuItem base.ChildProperty
+member	@syncfusion/ej2-gantt	Gantt.ContextMenuClickEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ContextMenuClickEventArgs.item	iconCss	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.ContextMenuClickEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.ContextMenuClickEventArgs.item	items	property	false	false	false	array
+member	@syncfusion/ej2-gantt	Gantt.ContextMenuClickEventArgs.item	separator	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.ContextMenuClickEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.ContextMenuClickEventArgs.item	url	property	false	false	false	string
+member	@syncfusion/ej2-gantt	ContextMenuClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	ContextMenuClickEventArgs	rowData	property	false	false	false	row
+member	@syncfusion/ej2-gantt	ContextMenuClickEventArgs	type	property	false	false	false	string
+plain	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	chartRow	property	false	true	false	null
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	disableItems	property	false	false	false	array
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	gridRow	property	false	false	false	element
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	hideChildItems	property	false	false	false	array
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	hideItems	property	false	false	false	array
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	items	property	false	false	false	array
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	left	property	false	false	false	number
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	parentItem	property	false	true	false	null
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	rowData	property	false	false	false	row
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	showSubMenuOn	property	false	false	false	string
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	top	property	false	false	false	number
+member	@syncfusion/ej2-gantt	ContextMenuOpenEventArgs	type	property	false	false	false	string
+type	@syncfusion/ej2-gantt	Gantt.dataBound
+plain	@syncfusion/ej2-gantt	Gantt.dataBound
+member	@syncfusion/ej2-gantt	Gantt.dataBound	isGanttCreated	property	true	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.dataBound	name	property	false	false	false	string
+plain	@syncfusion/ej2-treegrid	DataStateChangeEventArgs
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	childData	property	false	false	false	array
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	childDataBind	method	false	false	true	function
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	requestType	property	false	false	false	string
+member	@syncfusion/ej2-treegrid	DataStateChangeEventArgs	row	property	false	false	false	element
+type	@syncfusion/ej2-gantt	Gantt.destroyed
+plain	@syncfusion/ej2-gantt	Gantt.destroyed
+member	@syncfusion/ej2-gantt	Gantt.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-gantt	ITaskbarEditedEventArgs
+member	@syncfusion/ej2-gantt	ITaskbarEditedEventArgs	action	property	true	false	false	string
+member	@syncfusion/ej2-gantt	ITaskbarEditedEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-gantt	ITaskbarEditedEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-gantt	ITaskbarEditedEventArgs	editingFields	property	true	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields
+plain	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	baselineLeft	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	baselineWidth	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	calendarContext	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields.calendarContext
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	constraintDate	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	constraintType	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	cssClass	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	duration	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	durationUnit	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	endDate	property	false	false	false	date
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	indicators	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	isAutoSchedule	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	isMilestone	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	left	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	notes	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	predecessorsName	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	progress	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	progressWidth	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	resourceInfo	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	rowUniqueID	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	startDate	property	false	false	false	date
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	taskId	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	taskName	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	taskType	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	totalProgress	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	uniqueID	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	width	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	work	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.editingFields	workUnit	property	false	false	false	string
+member	@syncfusion/ej2-gantt	ITaskbarEditedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	ITaskbarEditedEventArgs	previousData	property	true	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData
+plain	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	autoDuration	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	autoEndDate	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	autoLeft	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	autoStartDate	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	autoWidth	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	duration	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	endDate	property	false	false	false	date
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	isMilestone	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	left	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	progress	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	progressWidth	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	segments	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	startDate	property	false	false	false	date
+member	@syncfusion/ej2-gantt	Gantt.ITaskbarEditedEventArgs.previousData	width	property	false	false	false	number
+member	@syncfusion/ej2-gantt	ITaskbarEditedEventArgs	recordIndex	property	true	false	false	number
+member	@syncfusion/ej2-gantt	ITaskbarEditedEventArgs	roundOffDuration	property	true	false	false	boolean
+member	@syncfusion/ej2-gantt	ITaskbarEditedEventArgs	segmentIndex	property	true	false	false	number
+member	@syncfusion/ej2-gantt	ITaskbarEditedEventArgs	target	property	true	false	false	element
+member	@syncfusion/ej2-gantt	ITaskbarEditedEventArgs	taskBarEditAction	property	true	false	false	string
+plain	@syncfusion/ej2-grids	ExcelExportCompleteArgs
+member	@syncfusion/ej2-grids	ExcelExportCompleteArgs	gridInstance	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance
+chain	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	grids.Grid base.Component base.Base
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	adaptiveUIMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	aggregates	property	false	false	false	array
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	allowExcelExport	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	allowKeyboard	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	allowMultiSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	allowPaging	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	allowPdfExport	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	allowRowDragAndDrop	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	allowSelection	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	allowTextWrap	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	childGrid	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	clipMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	columnChooserSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.columnChooserSettings
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	columnQueryMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	columns	property	false	false	false	array
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	contextMenuItems	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	currentViewData	property	false	false	false	rows
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	dataSource	property	false	false	false	rows
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	detailTemplate	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	editSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.editSettings
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	emptyRecordTemplate	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableAdaptiveUI	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableAltRow	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableAutoFill	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableColumnVirtualization	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableHeaderFocus	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableHover	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableHtmlSanitizer	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableImmutableMode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableInfiniteScrolling	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enablePersistence	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableRtl	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableStickyHeader	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableVirtualMaskRow	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	enableVirtualization	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	filterSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.filterSettings
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	frozenColumns	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	frozenRows	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	gridLines	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	groupSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.groupSettings
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	height	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	infiniteScrollSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.infiniteScrollSettings
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	isRowPinned	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	isRowSelectable	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	loadingIndicator	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.loadingIndicator
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	locale	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	pageSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.pageSettings
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	parentDetails	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	printMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	query	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.query
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	rowDropSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.rowDropSettings
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	rowHeight	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	rowRenderingMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	rowTemplate	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	searchSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.searchSettings
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	selectedRowIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	selectionSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.selectionSettings
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	showColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	showHider	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.showHider
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	sortSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.sortSettings
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	textWrapSettings	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance.textWrapSettings
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	toolbar	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	toolbarTemplate	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ExcelExportCompleteArgs.gridInstance	width	property	false	false	false	string
+member	@syncfusion/ej2-grids	ExcelExportCompleteArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs
+member	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.cell
+plain	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.cell
+member	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.cell	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.cell	value	property	false	false	false	string
+member	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs	gridCell	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.gridCell
+chain	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.gridCell	grids.Cell
+member	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.gridCell	cellType	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.gridCell	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.gridCell.column
+member	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.gridCell	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.gridCell	isDataCell	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.gridCell	isRowSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.gridCell	isSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.gridCell	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	ExcelHeaderQueryCellInfoEventArgs	style	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.style
+plain	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.style
+member	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.style	bold	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.style	borders	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.style.borders
+member	@syncfusion/ej2-grids	Gantt.ExcelHeaderQueryCellInfoEventArgs.style	fontSize	property	false	false	false	number
+plain	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.cell
+plain	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.cell
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	colSpan	property	false	false	false	number
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column
+chain	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	grids.Column
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	clipMode	property	true	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column.edit
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	editType	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column.filter
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	freeze	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	isPrimaryKey	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column.parent
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	parserFn	method	true	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column.templateOptions
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	foreignKeyData	property	false	true	false	null
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	style	property	false	true	false	object
+type	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.style
+plain	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.style
+member	@syncfusion/ej2-grids	Gantt.ExcelQueryCellInfoEventArgs.style	indent	property	false	false	false	number
+member	@syncfusion/ej2-grids	ExcelQueryCellInfoEventArgs	value	property	false	false	false	mixed:number|string
+plain	@syncfusion/ej2-grids	HeaderCellInfoEventArgs
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell
+chain	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	grids.Cell
+member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	cellType	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	className	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	colIndex	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell.column
+member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	isColumnSelected	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	isDataCell	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	isRowSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	isSelected	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	isSpanned	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	isTemplate	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	rowID	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	node	property	false	false	false	element
+type	@syncfusion/ej2-gantt	Gantt.pdfExportComplete
+plain	@syncfusion/ej2-gantt	Gantt.pdfExportComplete
+member	@syncfusion/ej2-gantt	Gantt.pdfExportComplete	name	property	false	false	false	string
+plain	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	baselineColor	property	false	true	false	null
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	leftLabelColor	property	false	true	false	null
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	progressBarBgColor	property	false	false	false	string
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	rightLabelColor	property	false	true	false	null
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	rowElement	property	false	false	false	element
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	taskLabelColor	property	false	false	false	string
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	taskbarBgColor	property	false	false	false	string
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	taskbarBorderColor	property	false	false	false	string
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	taskbarElement	property	false	false	false	element
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	taskbarType	property	false	false	false	string
+plain	@syncfusion/ej2-gantt	RecordDoubleClickEventArgs
+member	@syncfusion/ej2-gantt	RecordDoubleClickEventArgs	cell	property	false	false	false	element
+member	@syncfusion/ej2-gantt	RecordDoubleClickEventArgs	cellIndex	property	false	false	false	number
+member	@syncfusion/ej2-gantt	RecordDoubleClickEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column
+chain	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	grids.Column
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	clipMode	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column.edit
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	editType	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column.filter
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	freeze	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column.parent
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column.templateOptions
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.RecordDoubleClickEventArgs.column	width	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-gantt	RecordDoubleClickEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-gantt	RecordDoubleClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	RecordDoubleClickEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-gantt	RecordDoubleClickEventArgs	rowData	property	false	false	false	row
+member	@syncfusion/ej2-gantt	RecordDoubleClickEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-gantt	RecordDoubleClickEventArgs	target	property	false	false	false	element
+plain	@syncfusion/ej2-grids	ResizeArgs
+member	@syncfusion/ej2-grids	ResizeArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ResizeArgs.column
+chain	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	grids.Column
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	clipMode	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ResizeArgs.column.edit
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	editType	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ResizeArgs.column.filter
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	freeze	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ResizeArgs.column.parent
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-grids	Gantt.ResizeArgs.column.templateOptions
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-grids	Gantt.ResizeArgs.column	width	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-grids	ResizeArgs	e	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-grids	ResizeArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-gantt	RowDataBoundEventArgs
+member	@syncfusion/ej2-gantt	RowDataBoundEventArgs	data	property	false	false	false	mixed:object|row
+member	@syncfusion/ej2-gantt	RowDataBoundEventArgs	isPrinting	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	RowDataBoundEventArgs	isSelectable	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	RowDataBoundEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	RowDataBoundEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-gantt	RowDataBoundEventArgs	rowHeight	property	false	false	false	number
+plain	@syncfusion/ej2-gantt	RowDeselectEventArgs
+member	@syncfusion/ej2-gantt	RowDeselectEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-gantt	RowDeselectEventArgs	data	property	false	false	false	mixed:row|rows
+member	@syncfusion/ej2-gantt	RowDeselectEventArgs	foreignKeyData	property	false	false	false	mixed:array|object
+member	@syncfusion/ej2-gantt	RowDeselectEventArgs	isHeaderCheckboxClicked	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	RowDeselectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	RowDeselectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	RowDeselectEventArgs	row	property	false	false	false	mixed:element|elements
+member	@syncfusion/ej2-gantt	RowDeselectEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-gantt	RowDeselectEventArgs	rowIndexes	property	true	false	false	array
+member	@syncfusion/ej2-gantt	RowDeselectEventArgs	target	property	false	true	false	element
+plain	@syncfusion/ej2-grids	RowDragEventArgs
+member	@syncfusion/ej2-grids	RowDragEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	RowDragEventArgs	cloneElement	property	true	false	false	element
+member	@syncfusion/ej2-grids	RowDragEventArgs	data	property	false	false	false	mixed:row|rows
+member	@syncfusion/ej2-grids	RowDragEventArgs	dragelement	property	true	false	false	element
+member	@syncfusion/ej2-grids	RowDragEventArgs	draggableType	property	true	false	false	string
+member	@syncfusion/ej2-grids	RowDragEventArgs	dropIndex	property	true	false	false	number
+member	@syncfusion/ej2-grids	RowDragEventArgs	dropPosition	property	true	false	false	string
+member	@syncfusion/ej2-grids	RowDragEventArgs	dropRecord	property	true	false	false	row
+member	@syncfusion/ej2-grids	RowDragEventArgs	fromIndex	property	true	false	false	number
+member	@syncfusion/ej2-grids	RowDragEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	RowDragEventArgs	originalEvent	property	true	false	false	object
+type	@syncfusion/ej2-grids	Gantt.RowDragEventArgs.originalEvent
+plain	@syncfusion/ej2-grids	Gantt.RowDragEventArgs.originalEvent
+member	@syncfusion/ej2-grids	Gantt.RowDragEventArgs.originalEvent	element	property	false	false	false	element
+member	@syncfusion/ej2-grids	Gantt.RowDragEventArgs.originalEvent	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-grids	Gantt.RowDragEventArgs.originalEvent	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	Gantt.RowDragEventArgs.originalEvent	target	property	false	false	false	element
+member	@syncfusion/ej2-grids	RowDragEventArgs	rows	property	true	false	false	mixed:element|elements
+member	@syncfusion/ej2-grids	RowDragEventArgs	selectedRow	property	true	false	false	elements
+member	@syncfusion/ej2-grids	RowDragEventArgs	target	property	true	false	false	element
+plain	@syncfusion/ej2-gantt	RowSelectEventArgs
+member	@syncfusion/ej2-gantt	RowSelectEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-gantt	RowSelectEventArgs	isHeaderCheckBoxClicked	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	RowSelectEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	RowSelectEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	RowSelectEventArgs	previousRow	property	false	true	false	element
+member	@syncfusion/ej2-gantt	RowSelectEventArgs	previousRowIndex	property	false	true	false	number
+member	@syncfusion/ej2-gantt	RowSelectEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-gantt	RowSelectEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-gantt	RowSelectEventArgs	rowIndexes	property	false	false	false	number
+member	@syncfusion/ej2-gantt	RowSelectEventArgs	target	property	false	true	false	element
+plain	@syncfusion/ej2-gantt	RowSelectingEventArgs
+member	@syncfusion/ej2-gantt	RowSelectingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	RowSelectingEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-gantt	RowSelectingEventArgs	isCtrlPressed	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	RowSelectingEventArgs	isHeaderCheckboxClicked	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	RowSelectingEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	RowSelectingEventArgs	isShiftPressed	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	RowSelectingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	RowSelectingEventArgs	previousRow	property	false	true	false	element
+member	@syncfusion/ej2-gantt	RowSelectingEventArgs	previousRowIndex	property	false	true	false	number
+member	@syncfusion/ej2-gantt	RowSelectingEventArgs	row	property	false	false	false	element
+member	@syncfusion/ej2-gantt	RowSelectingEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-gantt	RowSelectingEventArgs	target	property	false	true	false	element
+plain	@syncfusion/ej2-layouts	ResizeEventArgs
+member	@syncfusion/ej2-layouts	ResizeEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-layouts	ResizeEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-layouts	ResizeEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-layouts	ResizeEventArgs	index	property	false	false	false	array
+member	@syncfusion/ej2-layouts	ResizeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-layouts	ResizeEventArgs	pane	property	false	false	false	elements
+member	@syncfusion/ej2-layouts	ResizeEventArgs	separator	property	false	false	false	element
+plain	@syncfusion/ej2-gantt	ISplitterResizedEventArgs
+member	@syncfusion/ej2-gantt	ISplitterResizedEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-gantt	ISplitterResizedEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-gantt	ISplitterResizedEventArgs	index	property	false	false	false	array
+member	@syncfusion/ej2-gantt	ISplitterResizedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	ISplitterResizedEventArgs	pane	property	false	false	false	elements
+member	@syncfusion/ej2-gantt	ISplitterResizedEventArgs	paneSize	property	false	false	false	array
+member	@syncfusion/ej2-gantt	ISplitterResizedEventArgs	separator	property	false	false	false	element
+plain	@syncfusion/ej2-layouts	ResizingEventArgs
+member	@syncfusion/ej2-layouts	ResizingEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-layouts	ResizingEventArgs	event	property	false	false	false	event:MouseEvent
+member	@syncfusion/ej2-layouts	ResizingEventArgs	index	property	false	false	false	array
+member	@syncfusion/ej2-layouts	ResizingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-layouts	ResizingEventArgs	pane	property	false	false	false	elements
+member	@syncfusion/ej2-layouts	ResizingEventArgs	paneSize	property	false	false	false	array
+member	@syncfusion/ej2-layouts	ResizingEventArgs	separator	property	false	false	false	element
+plain	@syncfusion/ej2-navigations	ClickEventArgs
+member	@syncfusion/ej2-navigations	ClickEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	ClickEventArgs	item	property	false	false	false	object
+type	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item
+chain	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	navigations.Item base.ChildProperty
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	align	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	click	property	false	true	false	null
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	cssClass	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	disabled	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	htmlAttributes	property	false	true	false	null
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	id	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	overflow	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	prefixIcon	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	showAlwaysInPopup	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	showTextOn	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	suffixIcon	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	tabIndex	property	false	false	false	number
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	template	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	text	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	tooltipText	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	type	property	false	false	false	string
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-navigations	Gantt.ClickEventArgs.item	width	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-navigations	ClickEventArgs	originalEvent	property	false	false	false	event:PointerEvent
+type	@syncfusion/ej2-gantt	Gantt.emptyRecordTemplate
+type	@syncfusion/ej2-gantt	Gantt.milestoneTemplate
+type	@syncfusion/ej2-gantt	Gantt.parentTaskbarTemplate
+type	@syncfusion/ej2-gantt	Gantt.taskbarTemplate
+type	@syncfusion/ej2-gantt	Gantt.timelineTemplate
+plain	@syncfusion/ej2-gantt	Gantt.timelineTemplate
+member	@syncfusion/ej2-gantt	Gantt.timelineTemplate	date	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.timelineTemplate	tier	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.timelineTemplate	value	property	false	false	false	string
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

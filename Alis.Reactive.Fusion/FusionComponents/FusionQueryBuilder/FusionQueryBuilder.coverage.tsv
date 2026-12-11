@@ -1,0 +1,654 @@
+coverage	1
+FusionQueryBuilder	actionBegin	door	Event<ActionEventArgs>
+FusionQueryBuilder	addEventListener	skip	EJ2 base plumbing
+FusionQueryBuilderRuleModel	rules	skip	holds objects %40syncfusion%2Fej2-querybuilder:RuleModel@1
+FusionQueryBuilderRuleModel	value	skip	a union of value bool, value double, values IReadOnlyList<double>, value string, values IReadOnlyList<string>
+FusionQueryBuilder	addGroups	door	1 overload
+FusionQueryBuilder	addRuleToNewGroups	door	Property<bool>
+FusionQueryBuilder	addRules	door	1 overload
+FusionQueryBuilder	allowDragAndDrop	door	Property<bool>
+FusionQueryBuilder	allowServerDataBinding	skip	EJ2 base plumbing
+FusionQueryBuilder	allowValidation	door	Property<bool>
+FusionQueryBuilder	appendTo	skip	EJ2 base plumbing
+FusionQueryBuilder	autoSelectField	door	Property<bool>
+FusionQueryBuilder	autoSelectOperator	door	Property<bool>
+FusionQueryBuilder	beforeChange	door	Event<ChangeEventArgs>
+FusionQueryBuilder	change	door	Event<ChangeEventArgs>
+FusionQueryBuilder	cloneGroup	door	1 overload
+FusionQueryBuilder	cloneRule	door	1 overload
+FusionQueryBuilder	columns	door	LiveObjects<ColumnsModel>
+FusionQueryBuilder	created	skip	EJ2 base plumbing
+FusionQueryBuilder	cssClass	door	Property<string>
+FusionQueryBuilder	currentContext	skip	EJ2 base plumbing
+FusionQueryBuilder	dataBind	door	1 overload
+FusionQueryBuilder	dataBound	skip	a page never hears it: QueryBuilder.initialize raises it as the query builder renders (query-builder.js:417, called from initControl at :5208), and a page listens once the query builder is built
+FusionQueryBuilder	dataSource	door	Property<IReadOnlyList<TRow>>
+FusionQueryBuilder	deleteGroup	door	2 overloads
+FusionQueryBuilder	deleteGroups	door	1 overload
+FusionQueryBuilder	deleteRules	door	1 overload
+FusionQueryBuilder	destroy	door	1 overload
+FusionQueryBuilder	destroyed	door	Event<DestroyedEventArgs>
+FusionQueryBuilder	displayMode	door	Property<FusionQueryBuilderDisplayMode>
+FusionQueryBuilder	drag	door	Event<DragEventArgs>
+FusionQueryBuilder	dragStart	door	Event<DragEventArgs>
+FusionQueryBuilder	drop	door	Event<DropEventArgs>
+FusionQueryBuilder	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionQueryBuilder	element	door	LiveObject<HTMLDivElement>
+FusionQueryBuilder	enableNotCondition	door	Property<bool>
+FusionQueryBuilder	enablePersistence	door	Property<bool>
+FusionQueryBuilder	enableRtl	door	Property<bool>
+FusionQueryBuilder	enableSeparateConnector	door	Property<bool>
+FusionQueryBuilder	fieldMode	door	Property<FusionQueryBuilderFieldMode>
+FusionQueryBuilder	fieldModel	skip	a union of object %40syncfusion%2Fej2-dropdowns:DropDownListModel@1, object %40syncfusion%2Fej2-dropdowns:DropDownTreeModel@1
+FusionQueryBuilder	getDataManagerQuery	door	1 overload
+FusionQueryBuilder	getFilteredRecords	door	1 overload
+FusionQueryBuilder	getGroup	door	2 overloads
+FusionQueryBuilder	getMongoQuery	door	2 overloads
+FusionQueryBuilder	getOperators	door	1 overload
+FusionQueryBuilder	getParameterizedNamedSql	door	2 overloads
+FusionQueryBuilder	getParameterizedSql	door	2 overloads
+FusionQueryBuilder	getPredicate	door	1 overload
+FusionQueryBuilder	getRootElement	door	1 overload
+FusionQueryBuilder	getRule	door	2 overloads
+FusionQueryBuilder	getRules	door	1 overload
+FusionQueryBuilder	getRulesFromSql	door	2 overloads
+FusionQueryBuilder	getSqlFromRules	door	4 overloads
+FusionQueryBuilder	getValidRules	door	2 overloads
+FusionQueryBuilder	getValues	door	1 overload
+FusionQueryBuilder	headerTemplate	door	WriteOnly<string>
+HeaderTemplateArgs	propName	door	Argument
+HeaderTemplateArgs	data	door	Argument
+FusionQueryBuilder	headerTemplate	door	Callback<HeaderTemplateArgs, string>
+FusionQueryBuilder	height	door	Property<string>
+FusionQueryBuilder	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionQueryBuilder	immediateModeDelay	door	Property<double>
+FusionQueryBuilder	isAngular	skip	EJ2 base plumbing
+FusionQueryBuilder	isDestroyed	door	Property<bool>
+FusionQueryBuilder	isReact	skip	EJ2 base plumbing
+FusionQueryBuilder	isServerRendered	skip	EJ2 base plumbing
+FusionQueryBuilder	isVue	skip	EJ2 base plumbing
+FusionQueryBuilder	locale	door	Property<string>
+FusionQueryBuilder	lockGroup	door	1 overload
+FusionQueryBuilder	lockRule	door	1 overload
+FusionQueryBuilder	matchCase	door	Property<bool>
+FusionQueryBuilder	maxGroupCount	door	Property<int>
+FusionQueryBuilder	notifyChange	door	14 overloads
+FusionQueryBuilder	onPropertyChanged	door	1 overload
+FusionQueryBuilder	operatorModel	door	LiveObject<DropDownListModel>
+FusionQueryBuilder	portals	skip	EJ2 base plumbing
+FusionQueryBuilder	readonly	door	Property<bool>
+FusionQueryBuilder	refresh	door	1 overload
+FusionQueryBuilder	removeEventListener	skip	EJ2 base plumbing
+FusionQueryBuilder	requiredModules	door	1 overload
+FusionQueryBuilder	reset	door	1 overload
+FusionQueryBuilder	root	skip	EJ2 base plumbing
+FusionQueryBuilder	rule	door	LiveObject<RuleModel>
+FusionQueryBuilder	ruleChange	door	Event<RuleChangeEventArgs>
+FusionQueryBuilder	separator	door	Property<string>
+FusionQueryBuilder	serverDataBind	skip	EJ2 base plumbing
+FusionQueryBuilder	setMongoQuery	door	2 overloads
+FusionQueryBuilder	setParameterizedNamedSql	door	1 overload
+FusionQueryBuilder	setParameterizedSql	door	1 overload
+FusionQueryBuilder	setRules	door	1 overload
+FusionQueryBuilder	setRulesFromSql	door	2 overloads
+FusionQueryBuilder	showButtons	door	LiveObject<ShowButtonsModel>
+FusionQueryBuilder	sortDirection	door	Property<FusionQueryBuilderSortDirection>
+FusionQueryBuilder	summaryView	door	Property<bool>
+FusionQueryBuilder	validateFields	door	1 overload
+FusionQueryBuilder	valueModel	door	LiveObject<ValueModelObject>
+FusionQueryBuilder	width	door	Property<string>
+FusionQueryBuilder	attachUnloadEvent	skip	@private
+FusionQueryBuilder	createElement	skip	@private
+FusionQueryBuilder	detachUnloadEvent	skip	@private
+FusionQueryBuilder	getInjectedModules	skip	@private
+FusionQueryBuilder	getLocalData	skip	@private
+FusionQueryBuilder	handleUnload	skip	@private
+FusionQueryBuilder	isStringTemplate	skip	@private
+FusionQueryBuilder	notify	skip	@private
+FusionQueryBuilder	off	skip	@private
+FusionQueryBuilder	on	skip	@private
+FusionQueryBuilder	setProperties	skip	@private
+FusionQueryBuilder	trigger	skip	@private
+FusionQueryBuilder	triggerStateChange	skip	@private
+ActionEventArgs	action	door	Property<string>
+ActionEventArgs	columns	door	LiveObjects<ColumnsModel>
+ActionEventArgs	condition	door	Property<string>
+ActionEventArgs	field	door	Property<string>
+ActionEventArgs	fields	door	LiveObject<ActionEventArgsFields>
+ActionEventArgs	groupID	door	Property<string>
+ActionEventArgs	name	door	Property<string>
+ActionEventArgs	notCondition	door	Property<bool>
+ActionEventArgs	operator	door	Property<string>
+ActionEventArgs	operatorFields	skip	untyped (any or Object), not observed by the probe
+ActionEventArgs	operators	skip	untyped (any or Object), not observed by the probe
+ActionEventArgs	renderTemplate	door	Property<bool>
+ActionEventArgs	requestType	door	Property<string>
+ActionEventArgs	rule	door	LiveObject<RuleModel>
+ActionEventArgs	ruleID	door	Property<string>
+ChangeEventArgs	cancel	door	Property<bool>
+ChangeEventArgs	childGroupID	door	Property<string>
+ChangeEventArgs	groupID	door	Property<string>
+ChangeEventArgs	name	door	Property<string>
+ChangeEventArgs	not	door	Property<bool>
+ChangeEventArgs	ruleID	door	Property<string>
+ChangeEventArgs	selectedField	door	Property<string>
+ChangeEventArgs	selectedIndex	door	Property<int>
+ChangeEventArgs	type	door	Property<string>
+ChangeEventArgs	value	skip	a union of value DateTime, value bool, value double, value string, values IReadOnlyList<string>
+ColumnsModel	category	door	Property<string?>
+ColumnsModel	columns	door	LiveObjects<ColumnsModel>
+ColumnsModel	field	door	Property<string?>
+ColumnsModel	format	door	Property<string?>
+ColumnsModel	format	door	WriteOnly<FusionQueryBuilderFormatObject?>
+ColumnsModel	label	door	Property<string?>
+ColumnsModel	operators	skip	untyped (any or Object), not observed by the probe
+ColumnsModel	ruleTemplate	door	WriteOnly<string>
+ColumnsModel	ruleTemplate as a function	skip	a template the probe never saw called
+ColumnsModel	step	door	Property<double?>
+ColumnsModel	template	door	WriteOnly<string>
+ColumnsModel	template as a function	skip	a template the probe never saw called
+ColumnsModel	type	door	Property<string?>
+ColumnsModel	validation	door	LiveObject<Validation>
+ColumnsModel	value	skip	a union of value DateTime, value bool, value double, values IReadOnlyList<double>, value string, values IReadOnlyList<string>
+ColumnsModel	values	skip	a union of values IReadOnlyList<bool>, values IReadOnlyList<double>, values IReadOnlyList<string>
+ElementObject	className	door	Property<string>
+ElementObject	clientHeight	door	ReadOnly<double>
+ElementObject	clientWidth	door	ReadOnly<double>
+ElementObject	getAttribute	door	1 overload
+ElementObject	hasAttribute	door	1 overload
+ElementObject	id	door	Property<string>
+ElementObject	nodeName	door	ReadOnly<string>
+ElementObject	nodeType	door	ReadOnly<double>
+ElementObject	scrollHeight	door	ReadOnly<double>
+ElementObject	scrollLeft	door	Property<double>
+ElementObject	scrollTop	door	Property<double>
+ElementObject	scrollWidth	door	ReadOnly<double>
+ElementObject	tagName	door	ReadOnly<string>
+ElementObject	textContent	door	Property<string>
+DestroyedEventArgs	cancel	door	Property<bool>
+DestroyedEventArgs	name	door	Property<string>
+DragEventArgs	cancel	door	Property<bool>
+DragEventArgs	dragGroupID	door	Property<string>
+DragEventArgs	dragRuleID	door	Property<string>
+DragEventArgs	name	door	Property<string>
+DropEventArgs	cancel	door	Property<bool>
+DropEventArgs	dropGroupID	door	Property<string>
+DropEventArgs	dropRuleID	door	Property<string>
+DropEventArgs	name	door	Property<string>
+HTMLDivElement	blur	door	1 overload
+HTMLDivElement	className	door	Property<string>
+HTMLDivElement	click	door	1 overload
+HTMLDivElement	clientHeight	door	ReadOnly<double>
+HTMLDivElement	clientWidth	door	ReadOnly<double>
+HTMLDivElement	focus	door	1 overload
+HTMLDivElement	getAttribute	door	1 overload
+HTMLDivElement	hasAttribute	door	1 overload
+HTMLDivElement	id	door	Property<string>
+HTMLDivElement	innerText	door	Property<string>
+HTMLDivElement	nodeName	door	ReadOnly<string>
+HTMLDivElement	nodeType	door	ReadOnly<double>
+HTMLDivElement	offsetHeight	door	ReadOnly<double>
+HTMLDivElement	offsetLeft	door	ReadOnly<double>
+HTMLDivElement	offsetTop	door	ReadOnly<double>
+HTMLDivElement	offsetWidth	door	ReadOnly<double>
+HTMLDivElement	scrollHeight	door	ReadOnly<double>
+HTMLDivElement	scrollLeft	door	Property<double>
+HTMLDivElement	scrollTop	door	Property<double>
+HTMLDivElement	scrollWidth	door	ReadOnly<double>
+HTMLDivElement	tagName	door	ReadOnly<string>
+HTMLDivElement	textContent	door	Property<string>
+HTMLDivElement	title	door	Property<string>
+Query	addParams	door	1 overload
+Query	aggregate	door	1 overload
+Query	clone	door	1 overload
+Query	dataManager	skip	@hidden
+Query	distinct	skip	@hidden
+Query	distincts	skip	@hidden
+Query	execute	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	executeLocal	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	expand	door	1 overload
+Query	expands	skip	@hidden
+Query	fKey	skip	@hidden
+Query	foreignKey	door	1 overload
+Query	from	door	1 overload
+Query	fromTable	skip	@hidden
+Query	group	door	1 overload
+Query	groupedColumns	skip	@hidden
+Query	hierarchy	skip	parameter selectorFn has no usable type
+Query	isChild	skip	@hidden
+Query	isCountRequired	skip	@hidden
+Query	key	skip	@hidden
+Query	lazyLoad	skip	@hidden
+Query	lookups	skip	@hidden
+Query	moduleName	skip	@hidden
+Query	page	door	1 overload
+Query	params	skip	@hidden
+Query	queries	skip	@hidden
+Query	range	door	1 overload
+Query	requiresCount	door	1 overload
+Query	search	door	15 overloads
+Query	select	door	1 overload
+Query	setKey	door	1 overload
+Query	skip	door	1 overload
+Query	sortBy	door	3 overloads
+Query	sortByDesc	door	1 overload
+Query	sortByForeignKey	door	5 overloads
+Query	sortedColumns	skip	@hidden
+Query	subQuery	skip	@hidden
+Query	subQuerySelector	skip	@hidden
+Query	take	door	1 overload
+Query	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
+Query	where	door	36 overloads
+ParameterizedNamedSql	params	skip	untyped (any or Object), not observed by the probe
+ParameterizedNamedSql	sql	door	Property<string>
+ParameterizedSql	params	skip	untyped (any or Object), not observed by the probe
+ParameterizedSql	sql	door	Property<string>
+Predicate	[index]	skip	not a C# identifier
+Predicate	and	door	28 overloads
+Predicate	andnot	door	28 overloads
+Predicate	comparer	skip	@hidden
+Predicate	condition	skip	@hidden
+Predicate	field	skip	@hidden
+Predicate	ignoreAccent	skip	@hidden
+Predicate	ignoreCase	skip	@hidden
+Predicate	isComplex	skip	@hidden
+Predicate	matchCase	skip	@hidden
+Predicate	operator	skip	@hidden
+Predicate	or	door	28 overloads
+Predicate	ornot	door	28 overloads
+Predicate	predicates	skip	@hidden
+Predicate	toJson	door	1 overload
+Predicate	validate	door	1 overload
+Predicate	value	skip	@hidden
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+HeaderTemplateArgs	condition	door	Property<string>
+HeaderTemplateArgs	groupID	skip	the probe saw null
+HeaderTemplateArgs	notCondition	skip	the probe saw null
+HeaderTemplateArgs	requestType	door	Property<string>
+HeaderTemplateArgs	rule	door	LiveObject<HeaderTemplateArgsRule>
+HeaderTemplateArgs	ruleID	door	Property<string>
+QueryBuilderModel	actionBegin	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	addRuleToNewGroups	door	Property<bool>
+QueryBuilderModel	allowDragAndDrop	door	Property<bool>
+QueryBuilderModel	allowValidation	door	Property<bool>
+QueryBuilderModel	autoSelectField	door	Property<bool>
+QueryBuilderModel	autoSelectOperator	door	Property<bool>
+QueryBuilderModel	beforeChange	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	change	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	columns	door	LiveObjects<ColumnsModel>
+QueryBuilderModel	created	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	cssClass	door	Property<string>
+QueryBuilderModel	dataBound	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	dataSource	door	Property<IReadOnlyList<TRow>>
+QueryBuilderModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	displayMode	door	Property<FusionQueryBuilderDisplayMode>
+QueryBuilderModel	drag	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	dragStart	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	drop	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	enableNotCondition	door	Property<bool>
+QueryBuilderModel	enablePersistence	door	Property<bool>
+QueryBuilderModel	enableRtl	door	Property<bool>
+QueryBuilderModel	enableSeparateConnector	door	Property<bool>
+QueryBuilderModel	fieldMode	door	Property<FusionQueryBuilderFieldMode>
+QueryBuilderModel	fieldModel	skip	a union of object %40syncfusion%2Fej2-dropdowns:DropDownListModel@1, object %40syncfusion%2Fej2-dropdowns:DropDownTreeModel@1
+QueryBuilderModel	headerTemplate	door	WriteOnly<string>
+QueryBuilderModel	headerTemplate	door	Callback<HeaderTemplateArgs, string>
+QueryBuilderModel	height	door	Property<string>
+QueryBuilderModel	immediateModeDelay	door	Property<double>
+QueryBuilderModel	locale	door	Property<string>
+QueryBuilderModel	matchCase	door	Property<bool>
+QueryBuilderModel	maxGroupCount	door	Property<int>
+QueryBuilderModel	operatorModel	door	LiveObject<DropDownListModel>
+QueryBuilderModel	readonly	door	Property<bool>
+QueryBuilderModel	rule	door	LiveObject<RuleModel>
+QueryBuilderModel	ruleChange	skip	an event of a nested object: only the component's own events are listened to
+QueryBuilderModel	separator	door	Property<string>
+QueryBuilderModel	showButtons	door	LiveObject<ShowButtonsModel>
+QueryBuilderModel	sortDirection	door	Property<FusionQueryBuilderSortDirection>
+QueryBuilderModel	summaryView	door	Property<bool>
+QueryBuilderModel	valueModel	door	LiveObject<ValueModelObject>
+QueryBuilderModel	width	door	Property<string>
+DropDownListModel	actionBegin	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	actionComplete	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	actionFailure	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	actionFailureTemplate	door	WriteOnly<string>
+DropDownListModel	actionFailureTemplate as a function	skip	a template the probe never saw called
+DropDownListModel	allowFiltering	door	Property<bool>
+DropDownListModel	allowObjectBinding	door	Property<bool>
+DropDownListModel	allowResize	door	Property<bool>
+DropDownListModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	blur	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	change	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	close	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	created	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	cssClass	door	Property<string?>
+DropDownListModel	dataBound	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	dataSource	door	Property<IReadOnlyList<TRow>>
+DropDownListModel	debounceDelay	door	Property<double>
+DropDownListModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	enablePersistence	door	Property<bool>
+DropDownListModel	enableRtl	door	Property<bool>
+DropDownListModel	enableVirtualization	door	Property<bool>
+DropDownListModel	enabled	door	Property<bool>
+DropDownListModel	fields	door	LiveObject<FieldSettingsModel>
+DropDownListModel	filterBarPlaceholder	door	Property<string?>
+DropDownListModel	filterType	door	Property<FusionQueryBuilderFilterType>
+DropDownListModel	filtering	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	floatLabelType	door	Property<FusionQueryBuilderFloatLabelType>
+DropDownListModel	focus	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	footerTemplate	door	WriteOnly<string>
+DropDownListModel	footerTemplate as a function	skip	a template the probe never saw called
+DropDownListModel	groupTemplate	door	WriteOnly<string>
+DropDownListModel	groupTemplate as a function	skip	a template the probe never saw called
+DropDownListModel	headerTemplate	door	WriteOnly<string>
+DropDownListModel	headerTemplate	door	Callback<HeaderTemplateArgs, string>
+DropDownListModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+DropDownListModel	ignoreAccent	door	Property<bool>
+DropDownListModel	ignoreCase	door	Property<bool>
+DropDownListModel	index	door	Property<int?>
+DropDownListModel	isDeviceFullScreen	door	Property<bool>
+DropDownListModel	itemTemplate	door	WriteOnly<string>
+DropDownListModel	itemTemplate as a function	skip	a template the probe never saw called
+DropDownListModel	locale	door	Property<string>
+DropDownListModel	noRecordsTemplate	door	WriteOnly<string>
+DropDownListModel	noRecordsTemplate as a function	skip	a template the probe never saw called
+DropDownListModel	open	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	placeholder	door	Property<string?>
+DropDownListModel	popupHeight	door	WriteOnly<double>
+DropDownListModel	popupHeight	door	WriteOnly<string>
+DropDownListModel	popupWidth	door	WriteOnly<double>
+DropDownListModel	popupWidth	door	WriteOnly<string>
+DropDownListModel	query	door	LiveObject<Query>
+DropDownListModel	readonly	door	Property<bool>
+DropDownListModel	resizeStart	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	resizeStop	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	resizing	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	select	skip	an event of a nested object: only the component's own events are listened to
+DropDownListModel	showClearButton	door	Property<bool>
+DropDownListModel	sortOrder	door	Property<FusionQueryBuilderSortOrder?>
+DropDownListModel	text	door	Property<string?>
+DropDownListModel	value	skip	a union of value bool, value double, weak, value string
+DropDownListModel	valueTemplate	door	WriteOnly<string>
+DropDownListModel	valueTemplate as a function	skip	a template the probe never saw called
+DropDownListModel	width	door	WriteOnly<double>
+DropDownListModel	width	door	WriteOnly<string>
+DropDownListModel	zIndex	door	Property<int>
+ModuleDeclaration	args	skip	untyped (any or Object), not observed by the probe
+ModuleDeclaration	isProperty	door	Property<bool>
+ModuleDeclaration	member	door	Property<string>
+ModuleDeclaration	name	door	Property<string>
+RuleModel	condition	door	Property<string?>
+RuleModel	field	door	Property<string?>
+RuleModel	isLocked	door	Property<bool?>
+RuleModel	label	door	Property<string?>
+RuleModel	not	door	Property<bool>
+RuleModel	operator	door	Property<string?>
+RuleModel	rules	door	LiveObjects<RuleModel>
+RuleModel	type	door	Property<string?>
+RuleModel	value	skip	a union of value bool, value double, values IReadOnlyList<double>, value string, values IReadOnlyList<string>
+RuleChangeEventArgs	name	door	Property<string>
+RuleChangeEventArgs	previousRule	door	LiveObject<RuleModel>
+RuleChangeEventArgs	rule	door	LiveObject<RuleModel>
+RuleChangeEventArgs	type	door	Property<string>
+ShowButtonsModel	cloneGroup	door	Property<bool>
+ShowButtonsModel	cloneRule	door	Property<bool>
+ShowButtonsModel	groupDelete	door	Property<bool>
+ShowButtonsModel	groupInsert	door	Property<bool>
+ShowButtonsModel	lockGroup	door	Property<bool>
+ShowButtonsModel	lockRule	door	Property<bool>
+ShowButtonsModel	ruleDelete	door	Property<bool>
+ValueModelObject	datePickerModel	door	LiveObject<DatePickerModel>
+ValueModelObject	multiSelectModel	door	LiveObject<MultiSelectModel>
+ValueModelObject	numericTextBoxModel	door	LiveObject<NumericTextBoxModel>
+ValueModelObject	radioButtonModel	door	LiveObject<RadioButtonModel>
+ValueModelObject	textBoxModel	door	LiveObject<TextBoxModel>
+ActionEventArgsFields	text	door	Property<string>
+ActionEventArgsFields	value	door	Property<string>
+Validation	isRequired	door	Property<bool>
+Validation	max	door	Property<double>
+Validation	min	door	Property<double>
+HeaderTemplateArgsRule	condition	door	Property<string>
+HeaderTemplateArgsRule	rules	skip	the probe saw array
+FieldSettingsModel	disabled	door	Property<string?>
+FieldSettingsModel	groupBy	door	Property<string?>
+FieldSettingsModel	htmlAttributes	door	Property<string?>
+FieldSettingsModel	iconCss	door	Property<string?>
+FieldSettingsModel	text	door	Property<string?>
+FieldSettingsModel	value	door	Property<string?>
+DatePickerModel	allowEdit	door	Property<bool>
+DatePickerModel	blur	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	calendarMode	door	Property<FusionQueryBuilderCalendarType>
+DatePickerModel	change	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	cleared	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	close	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	created	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	cssClass	door	Property<string?>
+DatePickerModel	dayHeaderFormat	door	Property<FusionQueryBuilderDayHeaderFormats>
+DatePickerModel	depth	door	Property<FusionQueryBuilderCalendarView>
+DatePickerModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	enableMask	door	Property<bool>
+DatePickerModel	enablePersistence	door	Property<bool>
+DatePickerModel	enableRtl	door	Property<bool>
+DatePickerModel	enabled	door	Property<bool>
+DatePickerModel	firstDayOfWeek	door	Property<double>
+DatePickerModel	floatLabelType	door	Property<FusionQueryBuilderFloatLabelType>
+DatePickerModel	focus	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	format	door	Property<string?>
+DatePickerModel	format	door	WriteOnly<FusionQueryBuilderCalendarsFormatObject?>
+DatePickerModel	fullScreenMode	door	Property<bool>
+DatePickerModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+DatePickerModel	inputFormats	door	Property<IReadOnlyList<string>?>
+DatePickerModel	inputFormats	door	WriteOnly<IReadOnlyList<FusionQueryBuilderCalendarsFormatObject>?>
+DatePickerModel	keyConfigs	door	Property<IReadOnlyDictionary<string, string>?>
+DatePickerModel	locale	door	Property<string>
+DatePickerModel	maskPlaceholder	door	LiveObject<MaskPlaceholderModel>
+DatePickerModel	max	door	Property<DateTime>
+DatePickerModel	min	door	Property<DateTime>
+DatePickerModel	navigated	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	open	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	openOnFocus	door	Property<bool>
+DatePickerModel	placeholder	door	Property<string?>
+DatePickerModel	readonly	door	Property<bool>
+DatePickerModel	renderDayCell	skip	an event of a nested object: only the component's own events are listened to
+DatePickerModel	serverTimezoneOffset	door	Property<double?>
+DatePickerModel	showClearButton	door	Property<bool>
+DatePickerModel	showTodayButton	door	Property<bool>
+DatePickerModel	start	door	Property<FusionQueryBuilderCalendarView>
+DatePickerModel	strictMode	door	Property<bool>
+DatePickerModel	value	door	Property<DateTime?>
+DatePickerModel	weekNumber	door	Property<bool>
+DatePickerModel	weekRule	door	Property<FusionQueryBuilderWeekRule>
+DatePickerModel	width	door	WriteOnly<double>
+DatePickerModel	width	door	WriteOnly<string>
+DatePickerModel	zIndex	door	Property<int>
+DatePickerModel	isMultiSelection	skip	@private
+DatePickerModel	values	skip	@private
+MultiSelectModel	actionBegin	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	actionComplete	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	actionFailure	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	actionFailureTemplate	door	WriteOnly<string>
+MultiSelectModel	actionFailureTemplate as a function	skip	a template the probe never saw called
+MultiSelectModel	addTagOnBlur	door	Property<bool>
+MultiSelectModel	allowCustomValue	door	Property<bool>
+MultiSelectModel	allowFiltering	door	Property<bool?>
+MultiSelectModel	allowObjectBinding	door	Property<bool>
+MultiSelectModel	allowResize	door	Property<bool>
+MultiSelectModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	beforeSelectAll	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	blur	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	change	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	changeOnBlur	door	Property<bool>
+MultiSelectModel	chipSelection	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	close	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	closePopupOnSelect	door	Property<bool>
+MultiSelectModel	created	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	cssClass	door	Property<string?>
+MultiSelectModel	customValueSelection	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	dataBound	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	dataSource	door	Property<IReadOnlyList<TRow>>
+MultiSelectModel	debounceDelay	door	Property<double>
+MultiSelectModel	delimiterChar	door	Property<string>
+MultiSelectModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	enableGroupCheckBox	door	Property<bool>
+MultiSelectModel	enableHtmlSanitizer	door	Property<bool>
+MultiSelectModel	enablePersistence	door	Property<bool>
+MultiSelectModel	enableRtl	door	Property<bool>
+MultiSelectModel	enableSelectionOrder	door	Property<bool>
+MultiSelectModel	enableVirtualization	door	Property<bool>
+MultiSelectModel	enabled	door	Property<bool>
+MultiSelectModel	fields	door	LiveObject<FieldSettingsModel>
+MultiSelectModel	filterBarPlaceholder	door	Property<string?>
+MultiSelectModel	filterType	door	Property<FusionQueryBuilderFilterType>
+MultiSelectModel	filtering	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	floatLabelType	door	Property<FusionQueryBuilderFloatLabelType>
+MultiSelectModel	focus	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	footerTemplate	door	WriteOnly<string>
+MultiSelectModel	footerTemplate as a function	skip	a template the probe never saw called
+MultiSelectModel	groupTemplate	door	WriteOnly<string>
+MultiSelectModel	groupTemplate as a function	skip	a template the probe never saw called
+MultiSelectModel	headerTemplate	door	WriteOnly<string>
+MultiSelectModel	headerTemplate	door	Callback<HeaderTemplateArgs, string>
+MultiSelectModel	hideSelectedItem	door	Property<bool>
+MultiSelectModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+MultiSelectModel	ignoreAccent	door	Property<bool>
+MultiSelectModel	ignoreCase	door	Property<bool>
+MultiSelectModel	isDeviceFullScreen	door	Property<bool>
+MultiSelectModel	itemTemplate	door	WriteOnly<string>
+MultiSelectModel	itemTemplate as a function	skip	a template the probe never saw called
+MultiSelectModel	locale	door	Property<string>
+MultiSelectModel	maximumSelectionLength	door	Property<double>
+MultiSelectModel	mode	door	Property<FusionQueryBuilderMode>
+MultiSelectModel	noRecordsTemplate	door	WriteOnly<string>
+MultiSelectModel	noRecordsTemplate as a function	skip	a template the probe never saw called
+MultiSelectModel	open	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	openOnClick	door	Property<bool>
+MultiSelectModel	placeholder	door	Property<string?>
+MultiSelectModel	popupHeight	door	WriteOnly<double>
+MultiSelectModel	popupHeight	door	WriteOnly<string>
+MultiSelectModel	popupWidth	door	WriteOnly<double>
+MultiSelectModel	popupWidth	door	WriteOnly<string>
+MultiSelectModel	query	door	LiveObject<Query>
+MultiSelectModel	readonly	door	Property<bool>
+MultiSelectModel	removed	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	removing	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	resizeStart	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	resizeStop	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	resizing	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	select	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	selectAllText	door	Property<string>
+MultiSelectModel	selectedAll	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	showClearButton	door	Property<bool>
+MultiSelectModel	showDropDownIcon	door	Property<bool>
+MultiSelectModel	showSelectAll	door	Property<bool>
+MultiSelectModel	sortOrder	door	Property<FusionQueryBuilderSortOrder?>
+MultiSelectModel	tagging	skip	an event of a nested object: only the component's own events are listened to
+MultiSelectModel	text	door	Property<string?>
+MultiSelectModel	unSelectAllText	door	Property<string>
+MultiSelectModel	value	skip	a union of values IReadOnlyList<bool>, values IReadOnlyList<double>, weak, values IReadOnlyList<string>
+MultiSelectModel	valueTemplate	door	WriteOnly<string>
+MultiSelectModel	valueTemplate as a function	skip	a template the probe never saw called
+MultiSelectModel	width	door	WriteOnly<double>
+MultiSelectModel	width	door	WriteOnly<string>
+MultiSelectModel	zIndex	door	Property<int>
+NumericTextBoxModel	allowMouseWheel	door	Property<bool>
+NumericTextBoxModel	appendTemplate	door	WriteOnly<string>
+NumericTextBoxModel	appendTemplate as a function	skip	a template the probe never saw called
+NumericTextBoxModel	blur	skip	an event of a nested object: only the component's own events are listened to
+NumericTextBoxModel	change	skip	an event of a nested object: only the component's own events are listened to
+NumericTextBoxModel	created	skip	an event of a nested object: only the component's own events are listened to
+NumericTextBoxModel	cssClass	door	Property<string?>
+NumericTextBoxModel	currency	door	Property<string?>
+NumericTextBoxModel	decimals	door	Property<double?>
+NumericTextBoxModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+NumericTextBoxModel	enablePersistence	door	Property<bool>
+NumericTextBoxModel	enableRtl	door	Property<bool>
+NumericTextBoxModel	enabled	door	Property<bool>
+NumericTextBoxModel	floatLabelType	door	Property<FusionQueryBuilderFloatLabelType>
+NumericTextBoxModel	focus	skip	an event of a nested object: only the component's own events are listened to
+NumericTextBoxModel	format	door	Property<string>
+NumericTextBoxModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+NumericTextBoxModel	locale	door	Property<string>
+NumericTextBoxModel	max	door	Property<double?>
+NumericTextBoxModel	min	door	Property<double?>
+NumericTextBoxModel	placeholder	door	Property<string?>
+NumericTextBoxModel	prependTemplate	door	WriteOnly<string>
+NumericTextBoxModel	prependTemplate as a function	skip	a template the probe never saw called
+NumericTextBoxModel	readonly	door	Property<bool>
+NumericTextBoxModel	showClearButton	door	Property<bool>
+NumericTextBoxModel	showSpinButton	door	Property<bool>
+NumericTextBoxModel	step	door	Property<double>
+NumericTextBoxModel	strictMode	door	Property<bool>
+NumericTextBoxModel	validateDecimalOnType	door	Property<bool>
+NumericTextBoxModel	value	door	Property<double?>
+NumericTextBoxModel	width	door	WriteOnly<double>
+NumericTextBoxModel	width	door	WriteOnly<string>
+NumericTextBoxModel	currencyCode	skip	@private
+RadioButtonModel	change	skip	an event of a nested object: only the component's own events are listened to
+RadioButtonModel	checked	door	Property<bool>
+RadioButtonModel	created	skip	an event of a nested object: only the component's own events are listened to
+RadioButtonModel	cssClass	door	Property<string>
+RadioButtonModel	disabled	door	Property<bool>
+RadioButtonModel	enableHtmlSanitizer	door	Property<bool>
+RadioButtonModel	enablePersistence	door	Property<bool>
+RadioButtonModel	enableRtl	door	Property<bool>
+RadioButtonModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+RadioButtonModel	label	door	Property<string>
+RadioButtonModel	labelPosition	door	Property<FusionQueryBuilderRadioLabelPosition>
+RadioButtonModel	locale	door	Property<string>
+RadioButtonModel	name	door	Property<string>
+RadioButtonModel	value	door	Property<string>
+TextBoxModel	appendTemplate	door	WriteOnly<string>
+TextBoxModel	appendTemplate as a function	skip	a template the probe never saw called
+TextBoxModel	autocomplete	door	Property<string>
+TextBoxModel	blur	skip	an event of a nested object: only the component's own events are listened to
+TextBoxModel	change	skip	an event of a nested object: only the component's own events are listened to
+TextBoxModel	created	skip	an event of a nested object: only the component's own events are listened to
+TextBoxModel	cssClass	door	Property<string>
+TextBoxModel	destroyed	skip	an event of a nested object: only the component's own events are listened to
+TextBoxModel	enablePersistence	door	Property<bool>
+TextBoxModel	enableRtl	door	Property<bool>
+TextBoxModel	enabled	door	Property<bool>
+TextBoxModel	floatLabelType	door	Property<FusionQueryBuilderFloatLabelType>
+TextBoxModel	focus	skip	an event of a nested object: only the component's own events are listened to
+TextBoxModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>>
+TextBoxModel	input	skip	an event of a nested object: only the component's own events are listened to
+TextBoxModel	locale	door	Property<string>
+TextBoxModel	multiline	door	Property<bool>
+TextBoxModel	placeholder	door	Property<string?>
+TextBoxModel	prependTemplate	door	WriteOnly<string>
+TextBoxModel	prependTemplate as a function	skip	a template the probe never saw called
+TextBoxModel	readonly	door	Property<bool>
+TextBoxModel	showClearButton	door	Property<bool>
+TextBoxModel	type	door	Property<string>
+TextBoxModel	value	door	Property<string?>
+TextBoxModel	width	door	WriteOnly<double>
+TextBoxModel	width	door	WriteOnly<string>
+MaskPlaceholderModel	day	door	Property<string>
+MaskPlaceholderModel	dayOfTheWeek	door	Property<string>
+MaskPlaceholderModel	hour	door	Property<string>
+MaskPlaceholderModel	minute	door	Property<string>
+MaskPlaceholderModel	month	door	Property<string>
+MaskPlaceholderModel	second	door	Property<string>
+MaskPlaceholderModel	year	door	Property<string>

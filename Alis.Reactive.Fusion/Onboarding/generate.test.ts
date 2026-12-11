@@ -964,8 +964,8 @@ invariant("A union of one enum's members is that enum, and a list of string lite
     t.row("enum", "api:Swipe", "Mouse", "\"Mouse\"", 0);
     t.row("enum", "api:Swipe", "Touch", "\"Touch\"", 1);
     const mode = t.member("api:Gauge", "swipeMode");
-    t.holds(mode, "read", "other", "", "Swipe.Mouse", 0);
-    t.holds(mode, "read", "other", "", "Swipe.Touch", 1);
+    t.holds(mode, "read", "other", "api:Swipe", "Swipe.Mouse", 0);
+    t.holds(mode, "read", "other", "api:Swipe", "Swipe.Touch", 1);
     const handles = t.member("api:Gauge", "resizeHandles");
     t.holds(handles, "read", "items", "", "\"East\"", 0);
     t.holds(handles, "read", "items", "", "\"West\"", 1);
@@ -975,6 +975,40 @@ invariant("A union of one enum's members is that enum, and a list of string lite
     [
       ["public Property<IReadOnlyList<FusionGaugeResizeHandles>> ResizeHandles => Property<IReadOnlyList<FusionGaugeResizeHandles>>();", "public Property<FusionGaugeSwipe> SwipeMode => Property<FusionGaugeSwipe>();"],
       ["FusionGaugeResizeHandles", "FusionGaugeSwipe"],
+    ],
+  );
+});
+
+invariant("A written enum member resolves through the enum its own type refers to, so two packages that each declare an enum of one name each keep their own.", () => {
+  const table = extracted(
+    [
+      'import { ToolbarItem } from "grids";',
+      'import { ToolbarItem as TreeToolbarItem } from "treegrid";',
+      "",
+      "export declare class Grid {",
+      "  item: ToolbarItem;",
+      "  toolbar: ToolbarItem[];",
+      "}",
+      "",
+      "export declare class TreeGrid {",
+      "  item: TreeToolbarItem;",
+      "  toolbar: TreeToolbarItem[];",
+      "}",
+    ],
+    {
+      grids: ["export declare enum ToolbarItem {", "  Add = 0,", "  Print = 1,", "}"],
+      treegrid: ["export declare enum ToolbarItem {", "  Indent = 0,", "  Outdent = 1,", "}"],
+    },
+  );
+  const grid = generate(parseTable(table), { slice: "FusionGrid", root: { module: "api", name: "Grid" }, summary: "A grid.", generic: null });
+  const tree = generate(parseTable(table), { slice: "FusionTreeGrid", root: { module: "api", name: "TreeGrid" }, summary: "A tree grid.", generic: null });
+  assert.deepEqual(
+    [lines(grid), lines(tree), declaration(grid).includes("    Print = 1,"), declaration(tree).includes("    Outdent = 1,")],
+    [
+      ["public Property<FusionGridToolbarItem> Item => Property<FusionGridToolbarItem>();", "public Property<IReadOnlyList<FusionGridToolbarItem>> Toolbar => Property<IReadOnlyList<FusionGridToolbarItem>>();"],
+      ["public Property<FusionTreeGridToolbarItem> Item => Property<FusionTreeGridToolbarItem>();", "public Property<IReadOnlyList<FusionTreeGridToolbarItem>> Toolbar => Property<IReadOnlyList<FusionTreeGridToolbarItem>>();"],
+      true,
+      true,
     ],
   );
 });
@@ -2129,10 +2163,14 @@ const gaugeSlice = (facts: Partial<SliceFacts>): SliceConfig => ({
   ...facts,
 });
 
-invariant("The probe page answers an upload sent to the held address through the network after a hold, so the browser reports its progress and a gesture acts on it in flight, and refuses every request but its own page, a stylesheet and that upload.", () => {
+invariant("The probe page answers an upload posted to its own address at once with 200 and no body, as a server that took the file, and one sent to the held address through the network after a hold, so the browser reports its progress and a gesture acts on it in flight, and refuses every request but its own page, a stylesheet and those uploads.", () => {
   assert.deepEqual(
-    ["http://probe.test/", heldUpload, "http://probe.test/upload", "http://probe.test/theme.css", "http://127.0.0.1:5000/"].map((url) => answerOf(url, url.endsWith(".css") ? "stylesheet" : "xhr")),
-    ["page", "held", "refused", "style", "refused"],
+    [
+      ...["http://probe.test/", heldUpload, "http://probe.test/upload", "http://probe.test/theme.css", "http://127.0.0.1:5000/"].map((url) => answerOf(url, url.endsWith(".css") ? "stylesheet" : "xhr", "")),
+      answerOf("http://probe.test/", "xhr", "multipart/form-data; boundary=probe"),
+      answerOf("http://probe.test/upload", "xhr", "multipart/form-data; boundary=probe"),
+    ],
+    ["page", "held", "refused", "style", "refused", "uploaded", "refused"],
   );
 });
 

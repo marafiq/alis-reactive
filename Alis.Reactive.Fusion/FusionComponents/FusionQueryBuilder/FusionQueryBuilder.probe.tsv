@@ -1,0 +1,105 @@
+probe	1	33.1.47
+observed	actionBegin
+argument	actionBegin	0	object	false
+observed	beforeChange
+argument	beforeChange	0	object	false
+observed	change
+argument	change	0	object	false
+unraised	dataBound
+observed	destroyed
+argument	destroyed	0	object	false
+observed	drag
+argument	drag	0	object	false
+observed	dragStart
+argument	dragStart	0	object	false
+observed	drop
+argument	drop	0	object	false
+observed	ruleChange
+argument	ruleChange	0	object	false
+observed	headerTemplate
+argument	headerTemplate	0	object	false
+argument	headerTemplate	1	object	false
+argument	headerTemplate	2	string	false
+plain	@syncfusion/ej2-querybuilder	ActionEventArgs
+member	@syncfusion/ej2-querybuilder	ActionEventArgs	action	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	ActionEventArgs	fields	property	false	false	false	object
+type	@syncfusion/ej2-querybuilder	QueryBuilder.ActionEventArgs.fields
+plain	@syncfusion/ej2-querybuilder	QueryBuilder.ActionEventArgs.fields
+member	@syncfusion/ej2-querybuilder	QueryBuilder.ActionEventArgs.fields	text	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	QueryBuilder.ActionEventArgs.fields	value	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	ActionEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	ActionEventArgs	requestType	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	ActionEventArgs	rule	property	false	false	false	object
+type	@syncfusion/ej2-querybuilder	QueryBuilder.ActionEventArgs.rule
+plain	@syncfusion/ej2-querybuilder	QueryBuilder.ActionEventArgs.rule
+member	@syncfusion/ej2-querybuilder	QueryBuilder.ActionEventArgs.rule	field	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	QueryBuilder.ActionEventArgs.rule	label	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	QueryBuilder.ActionEventArgs.rule	operator	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	QueryBuilder.ActionEventArgs.rule	type	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	QueryBuilder.ActionEventArgs.rule	value	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	ActionEventArgs	ruleID	property	false	false	false	string
+plain	@syncfusion/ej2-querybuilder	ChangeEventArgs
+member	@syncfusion/ej2-querybuilder	ChangeEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-querybuilder	ChangeEventArgs	groupID	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	ChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	ChangeEventArgs	ruleID	property	true	false	false	string
+member	@syncfusion/ej2-querybuilder	ChangeEventArgs	type	property	false	false	false	string
+type	@syncfusion/ej2-querybuilder	QueryBuilder.destroyed
+plain	@syncfusion/ej2-querybuilder	QueryBuilder.destroyed
+member	@syncfusion/ej2-querybuilder	QueryBuilder.destroyed	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-querybuilder	QueryBuilder.destroyed	name	property	false	false	false	string
+plain	@syncfusion/ej2-querybuilder	DragEventArgs
+member	@syncfusion/ej2-querybuilder	DragEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-querybuilder	DragEventArgs	dragGroupID	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	DragEventArgs	dragRuleID	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	DragEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-querybuilder	DropEventArgs
+member	@syncfusion/ej2-querybuilder	DropEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-querybuilder	DropEventArgs	dropGroupID	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	DropEventArgs	dropRuleID	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	DropEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-querybuilder	RuleChangeEventArgs
+member	@syncfusion/ej2-querybuilder	RuleChangeEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	RuleChangeEventArgs	previousRule	property	false	false	false	object
+type	@syncfusion/ej2-querybuilder	QueryBuilder.RuleChangeEventArgs.previousRule
+plain	@syncfusion/ej2-querybuilder	QueryBuilder.RuleChangeEventArgs.previousRule
+member	@syncfusion/ej2-querybuilder	QueryBuilder.RuleChangeEventArgs.previousRule	condition	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	QueryBuilder.RuleChangeEventArgs.previousRule	rules	property	false	false	false	array
+member	@syncfusion/ej2-querybuilder	RuleChangeEventArgs	rule	property	false	false	false	object
+type	@syncfusion/ej2-querybuilder	QueryBuilder.RuleChangeEventArgs.rule
+plain	@syncfusion/ej2-querybuilder	QueryBuilder.RuleChangeEventArgs.rule
+member	@syncfusion/ej2-querybuilder	QueryBuilder.RuleChangeEventArgs.rule	condition	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	QueryBuilder.RuleChangeEventArgs.rule	rules	property	false	false	false	array
+member	@syncfusion/ej2-querybuilder	RuleChangeEventArgs	type	property	false	false	false	string
+type	@syncfusion/ej2-querybuilder	QueryBuilder.headerTemplate
+plain	@syncfusion/ej2-querybuilder	QueryBuilder.headerTemplate
+member	@syncfusion/ej2-querybuilder	QueryBuilder.headerTemplate	condition	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	QueryBuilder.headerTemplate	groupID	property	false	true	false	null
+member	@syncfusion/ej2-querybuilder	QueryBuilder.headerTemplate	notCondition	property	false	true	false	null
+member	@syncfusion/ej2-querybuilder	QueryBuilder.headerTemplate	requestType	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	QueryBuilder.headerTemplate	rule	property	false	false	false	object
+type	@syncfusion/ej2-querybuilder	QueryBuilder.headerTemplate.rule
+plain	@syncfusion/ej2-querybuilder	QueryBuilder.headerTemplate.rule
+member	@syncfusion/ej2-querybuilder	QueryBuilder.headerTemplate.rule	condition	property	false	false	false	string
+member	@syncfusion/ej2-querybuilder	QueryBuilder.headerTemplate.rule	rules	property	false	false	false	array
+member	@syncfusion/ej2-querybuilder	QueryBuilder.headerTemplate	ruleID	property	false	false	false	string
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

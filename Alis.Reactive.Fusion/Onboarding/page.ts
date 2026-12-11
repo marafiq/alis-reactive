@@ -58,10 +58,10 @@ const address = "http://probe.test/";
 const hold = 1000;
 const loopback = new WeakMap<Browser, string>();
 
-type Answer = "page" | "held" | "style" | "refused";
+type Answer = "page" | "uploaded" | "held" | "style" | "refused";
 
-export function answerOf(url: string, resourceType: string): Answer {
-  if (url === address) return "page";
+export function answerOf(url: string, resourceType: string, contentType: string): Answer {
+  if (url === address) return contentType.startsWith("multipart/form-data") ? "uploaded" : "page";
   if (url === heldUpload) return "held";
   return resourceType === "stylesheet" ? "style" : "refused";
 }
@@ -100,9 +100,11 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
   const held = loopback.get(browser);
   if (held === undefined) throw new Error("the probe page opens in a browser launch() started");
   await page.route("**/*", (route) => {
-    switch (answerOf(route.request().url(), route.request().resourceType())) {
+    switch (answerOf(route.request().url(), route.request().resourceType(), route.request().headers()["content-type"] ?? "")) {
       case "page":
         return route.fulfill({ contentType: "text/html", body: "<!doctype html><html><body>" + setup.html + "</body></html>" });
+      case "uploaded":
+        return route.fulfill({ status: 200, body: "" });
       case "held":
         return route.continue({ url: held });
       case "style":

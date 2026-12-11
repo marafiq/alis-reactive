@@ -1,0 +1,17 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.BlockEditor
+@model HandoverDraft
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Handover note";
+    var plan = Html.ReactivePlan<HandoverDraft>();
+}
+<h1>Handover note</h1>
+@(Html.FusionBlockEditor(plan, "handover-note", build => build
+        .Blocks(Model.Blocks))
+    .Reactive(note => note.Focus, (_, pipeline) => pipeline.Element("note-state").Text.Set("Writing")))
+<p>Note: <output id="note-state" aria-label="Note">Idle</output></p>
+@Html.RenderPlan(plan)

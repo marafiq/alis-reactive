@@ -838,6 +838,36 @@ Each name is gate 2's; each door is the capability it carries.
   render helper `Html.FusionMaps(plan, elementId, build => ..)`, which renders it under the developer's id and writes
   a list handed to a DataSource as the plan writes it, refusing one that is no list (M21.X43013). Each JavaScript name
   is EJ2 33.1.47's public member (`@syncfusion/ej2-maps/src/maps/maps.d.ts:290`).
+- `M21.N73001` new: `FusionQueryBuilder`, the QueryBuilder of `@syncfusion/ej2-querybuilder`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-querybuilder/src/query-builder/query-builder.d.ts:289`); and the render helper
+  `Html.FusionQueryBuilder(plan, elementId, build => ..)`.
+- `M21.N73002` new: `FusionRibbon`, the Ribbon of `@syncfusion/ej2-ribbon`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-ribbon/src/ribbon/base/ribbon.d.ts:15`); and the render helper
+  `Html.FusionRibbon(plan, elementId, build => ..)`.
+- `M21.N73003` new: `FusionChatUI`, the ChatUI of `@syncfusion/ej2-interactive-chat`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-interactive-chat/src/chat-ui/chat-ui.d.ts:528`); and the render helper
+  `Html.FusionChatUI(plan, elementId, build => ..)`.
+- `M21.N73004` new: `FusionInlineAIAssist`, the InlineAIAssist of `@syncfusion/ej2-interactive-chat`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-interactive-chat/src/inline-ai-assist/inline-ai-assist.d.ts:374`); and the render helper
+  `Html.FusionInlineAIAssist(plan, elementId, build => ..)`.
+- `M21.N73005` new: `FusionTreeGrid`, the TreeGrid of `@syncfusion/ej2-treegrid`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-treegrid/src/treegrid/base/treegrid.d.ts:73`); and the render helper
+  `Html.FusionTreeGrid(plan, elementId, build => ..)`.
+- `M21.N73006` new: `FusionGantt`, the Gantt of `@syncfusion/ej2-gantt`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-gantt/src/gantt/base/gantt.d.ts:84`); and the render helper
+  `Html.FusionGantt(plan, elementId, build => ..)`.
+- `M21.N73007` new: `FusionPivotFieldList`, the PivotFieldList of `@syncfusion/ej2-pivotview`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-pivotview/src/pivotfieldlist/base/field-list.d.ts:36`); and the render helper
+  `Html.FusionPivotFieldList(plan, elementId, build => ..)`.
+- `M21.N73008` new: `FusionFileManager`, the FileManager of `@syncfusion/ej2-filemanager`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-filemanager/src/file-manager/base/file-manager.d.ts:38`); and the render helper
+  `Html.FusionFileManager(plan, elementId, build => ..)`.
+- `M21.N73009` new: `FusionBlockEditor`, the BlockEditor of `@syncfusion/ej2-blockeditor`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-blockeditor/src/blockeditor/base/blockeditor.d.ts:19`); and the render helper
+  `Html.FusionBlockEditor(plan, elementId, build => ..)`.
+- `M21.N73010` new: `FusionImageEditor`, the ImageEditor of `@syncfusion/ej2-image-editor`, declared by the onboarding tool by its JavaScript
+  names, each EJ2 33.1.47's public member (`@syncfusion/ej2-image-editor/src/image-editor/base/image-editor.d.ts:241`); and the render helper
+  `Html.FusionImageEditor(plan, elementId, build => ..)`.
 
 The meaning `M21.D1` and the defects `M21.X1` to `M21.X4` are in `spec/FusionComponents/features.json`, on the
 features they give.

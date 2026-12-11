@@ -1,0 +1,553 @@
+coverage	1
+FusionImageEditor	activeObj	skip	@hidden
+FusionImageEditor	addEventListener	skip	EJ2 base plumbing
+FusionImageEditor	afterCropActions	skip	@hidden
+FusionImageEditor	allowDownScale	skip	@hidden
+FusionImageEditor	allowServerDataBinding	skip	EJ2 base plumbing
+FusionImageEditor	allowUndoRedo	door	Property<bool>
+FusionImageEditor	appendTo	skip	EJ2 base plumbing
+FusionImageEditor	apply	door	1 overload
+FusionImageEditor	applyImageFilter	door	1 overload
+FusionImageEditor	aspectHeight	skip	@hidden
+FusionImageEditor	aspectRatioBaseDimension	skip	@hidden
+FusionImageEditor	aspectWidth	skip	@hidden
+FusionImageEditor	baseImg	skip	@hidden
+FusionImageEditor	baseImgCanvas	skip	@hidden
+FusionImageEditor	beforeSave	door	Event<BeforeSaveEventArgs>
+FusionImageEditor	borderRadius	skip	@hidden
+FusionImageEditor	bringForward	door	1 overload
+FusionImageEditor	bringToFront	door	1 overload
+FusionImageEditor	canRedo	door	1 overload
+FusionImageEditor	canUndo	door	1 overload
+FusionImageEditor	cancelCropSelection	skip	@hidden
+FusionImageEditor	canvasFilter	skip	@hidden
+FusionImageEditor	clearContext	skip	@hidden
+FusionImageEditor	clearImage	door	1 overload
+FusionImageEditor	clearSelection	door	2 overloads
+FusionImageEditor	click	door	Event<ImageEditorClickEventArgs>
+FusionImageEditor	cloneShape	door	1 overload
+FusionImageEditor	created	skip	EJ2 base plumbing
+FusionImageEditor	crop	door	1 overload
+FusionImageEditor	cropObj	skip	@hidden
+FusionImageEditor	cropSelectedState	skip	@hidden
+FusionImageEditor	cropping	door	Event<CropEventArgs>
+FusionImageEditor	cssClass	door	Property<string>
+FusionImageEditor	curFilterObjEvent	skip	@hidden
+FusionImageEditor	curFinetuneObjEvent	skip	@hidden
+FusionImageEditor	curFrameObjEvent	skip	@hidden
+FusionImageEditor	currObjType	skip	@hidden
+FusionImageEditor	currSelectionPoint	skip	@hidden
+FusionImageEditor	currentContext	skip	EJ2 base plumbing
+FusionImageEditor	currentFilter	skip	@hidden
+FusionImageEditor	cursor	skip	@hidden
+FusionImageEditor	cxtTbarHeight	skip	@hidden
+FusionImageEditor	dataBind	door	1 overload
+FusionImageEditor	deleteRedact	door	1 overload
+FusionImageEditor	deleteShape	door	1 overload
+FusionImageEditor	destroy	door	1 overload
+FusionImageEditor	destroyed	door	Event<EventObject>
+FusionImageEditor	disabled	door	Property<bool>
+FusionImageEditor	discard	door	1 overload
+FusionImageEditor	drawArrow	door	10 overloads
+FusionImageEditor	drawEllipse	door	10 overloads
+FusionImageEditor	drawFrame	door	9 overloads
+FusionImageEditor	drawImage	door	9 overloads
+FusionImageEditor	drawLine	door	8 overloads
+FusionImageEditor	drawPath	door	4 overloads
+FusionImageEditor	drawRectangle	door	11 overloads
+FusionImageEditor	drawRedact	door	7 overloads
+FusionImageEditor	drawText	door	17 overloads
+FusionImageEditor	drawingShape	skip	@hidden
+FusionImageEditor	editComplete	door	Event<EditCompleteEventArgs>
+FusionImageEditor	editCompleteArgs	skip	@hidden
+FusionImageEditor	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionImageEditor	element	door	LiveObject<HTMLDivElement>
+FusionImageEditor	enableShapeDrawing	door	1 overload
+FusionImageEditor	enableTextEditing	door	1 overload
+FusionImageEditor	eventType	skip	@hidden
+FusionImageEditor	events	skip	@hidden
+FusionImageEditor	export	door	4 overloads
+FusionImageEditor	fileOpened	door	Event<OpenEventArgs>
+FusionImageEditor	finetuneImage	door	1 overload
+FusionImageEditor	finetuneSettings	door	LiveObject<FinetuneSettingsModel>
+FusionImageEditor	finetuneValueChanging	door	Event<FinetuneEventArgs>
+FusionImageEditor	flip	door	1 overload
+FusionImageEditor	flipping	door	Event<FlipEventArgs>
+FusionImageEditor	fontFamily	door	LiveObject<FontFamilyModel>
+FusionImageEditor	fontSizeColl	skip	@hidden
+FusionImageEditor	formatSizeUnits	skip	@hidden
+FusionImageEditor	frameChange	door	Event<FrameChangeEventArgs>
+FusionImageEditor	frameDestPoints	skip	@hidden
+FusionImageEditor	frameObj	skip	@hidden
+FusionImageEditor	frameType	skip	@hidden
+FusionImageEditor	freehandCounter	skip	@hidden
+FusionImageEditor	freehandDraw	door	1 overload
+FusionImageEditor	getCurrAdjustmentValue	skip	@hidden
+FusionImageEditor	getCurrentCanvasData	skip	@hidden
+FusionImageEditor	getDefaultFilter	skip	@hidden
+FusionImageEditor	getExtensionArray	skip	@hidden
+FusionImageEditor	getExtensionString	skip	@hidden
+FusionImageEditor	getFontSizes	skip	@hidden
+FusionImageEditor	getImageData	door	2 overloads
+FusionImageEditor	getImageDimension	door	1 overload
+FusionImageEditor	getImageFilter	door	1 overload
+FusionImageEditor	getObjFromId	skip	@hidden
+FusionImageEditor	getRedacts	door	1 overload
+FusionImageEditor	getRootElement	door	1 overload
+FusionImageEditor	getRotatedCanvasDim	skip	@hidden
+FusionImageEditor	getSelectionType	skip	@hidden
+FusionImageEditorShapeSettings	imageData	skip	a union of other ImageData, value string
+FusionImageEditor	getShapeSetting	door	1 overload
+FusionImageEditor	getShapeSettings	door	1 overload
+FusionImageEditor	getSquarePointForPath	skip	@hidden
+FusionImageEditor	gradientColor	skip	@hidden
+FusionImageEditor	height	door	Property<string>
+FusionImageEditor	horizontalFlip	skip	@hidden
+FusionImageEditor	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionImageEditor	imageFiltering	door	Event<ImageFilterEventArgs>
+FusionImageEditor	imageLoaded	skip	@hidden
+FusionImageEditor	imageSettings	skip	@hidden
+FusionImageEditor	imageSmoothingEnabled	door	Property<bool>
+FusionImageEditor	img	skip	@hidden
+FusionImageEditor	imgSrc	skip	@hidden
+FusionImageEditor	inMemoryCanvas	skip	@hidden
+FusionImageEditor	initialAdjustmentValue	skip	@hidden
+FusionImageEditor	initialize	door	1 overload
+FusionImageEditor	inset	skip	@hidden
+FusionImageEditor	isAngular	skip	EJ2 base plumbing
+FusionImageEditor	isAspectRatio	skip	@hidden
+FusionImageEditor	isChangesSaved	skip	@hidden
+FusionImageEditor	isCircleCrop	skip	@hidden
+FusionImageEditor	isCropTab	skip	@hidden
+FusionImageEditor	isCropToolbar	skip	@hidden
+FusionImageEditor	isCroppedEvent	skip	@hidden
+FusionImageEditor	isDestroyed	door	Property<bool>
+FusionImageEditor	isFilterCanvasClick	skip	@hidden
+FusionImageEditor	isFinetuneBtnClick	skip	@hidden
+FusionImageEditor	isFinetuning	skip	@hidden
+FusionImageEditor	isFrameBtnClick	skip	@hidden
+FusionImageEditor	isImageLoaded	skip	@hidden
+FusionImageEditor	isImageUpdated	skip	@hidden
+FusionImageEditor	isKBDNavigation	skip	@hidden
+FusionImageEditor	isMaskImage	skip	@hidden
+FusionImageEditor	isPublicMethod	skip	@hidden
+FusionImageEditor	isReact	skip	EJ2 base plumbing
+FusionImageEditor	isResize	skip	@hidden
+FusionImageEditor	isResizeOkBtn	skip	@hidden
+FusionImageEditor	isSafari	skip	@hidden
+FusionImageEditor	isServerRendered	skip	EJ2 base plumbing
+FusionImageEditor	isShapeDrawing	skip	@hidden
+FusionImageEditor	isStraightening	skip	@hidden
+FusionImageEditor	isUndoRedo	skip	@hidden
+FusionImageEditor	isUndoRedoStack	skip	@hidden
+FusionImageEditor	isVue	skip	EJ2 base plumbing
+FusionImageEditor	isZoomBtnClick	skip	@hidden
+FusionImageEditor	lineCount	skip	@hidden
+FusionImageEditor	locale	door	Property<string>
+FusionImageEditor	lowerCanvas	skip	@hidden
+FusionImageEditor	maskCanvas	skip	@hidden
+FusionImageEditor	noPushUndo	skip	@hidden
+FusionImageEditor	noRedact	skip	@hidden
+FusionImageEditor	objColl	skip	@hidden
+FusionImageEditor	offset	skip	@hidden
+FusionImageEditor	okBtn	skip	@hidden
+FusionImageEditor	open	door	3 overloads
+FusionImageEditor	pan	door	3 overloads
+FusionImageEditor	panEventArgs	skip	@hidden
+FusionImageEditor	panPoint	skip	@hidden
+FusionImageEditor	panning	door	Event<PanEventArgsObject>
+FusionImageEditor	pascalToSplitWords	skip	@hidden
+FusionImageEditor	pointColl	skip	@hidden
+FusionImageEditor	points	skip	@hidden
+FusionImageEditor	portals	skip	EJ2 base plumbing
+FusionImageEditor	prevCropObj	skip	@hidden
+FusionImageEditor	prevCurrSelectionPoint	skip	@hidden
+FusionImageEditor	prevEventObjPoint	skip	@hidden
+FusionImageEditor	prevEventSelectionPoint	skip	@hidden
+FusionImageEditor	prevObj	skip	@hidden
+FusionImageEditor	prevStraightenedDegree	skip	@hidden
+FusionImageEditor	quickAccessToolbarItemClick	door	Event<ClickEventArgs>
+FusionImageEditor	quickAccessToolbarOpen	door	Event<QuickAccessToolbarEventArgs>
+FusionImageEditor	quickAccessToolbarTemplate	door	WriteOnly<string>
+QuickAccessToolbarTemplateArgs	propName	door	Argument
+QuickAccessToolbarTemplateArgs	data	door	Argument
+FusionImageEditor	quickAccessToolbarTemplate	door	Callback<QuickAccessToolbarTemplateArgs, string>
+FusionImageEditor	redo	door	1 overload
+FusionImageEditor	refresh	door	1 overload
+FusionImageEditor	removeEventListener	skip	EJ2 base plumbing
+FusionImageEditor	requiredModules	skip	@hidden
+FusionImageEditor	reset	door	1 overload
+FusionImageEditor	resize	door	2 overloads
+FusionImageEditor	resizeSrc	skip	@hidden
+FusionImageEditor	resizing	door	Event<ResizeEventArgs>
+FusionImageEditor	root	skip	EJ2 base plumbing
+FusionImageEditor	rotate	door	1 overload
+FusionImageEditor	rotateFlipColl	skip	@hidden
+FusionImageEditor	rotateImage	skip	@hidden
+FusionImageEditor	rotating	door	Event<RotateEventArgs>
+FusionImageEditor	saved	door	Event<SaveEventArgs>
+FusionImageEditor	select	door	5 overloads
+FusionImageEditor	selectMaskImage	skip	@hidden
+FusionImageEditor	selectRedact	door	1 overload
+FusionImageEditor	selectShape	door	1 overload
+FusionImageEditor	selectionChanging	door	Event<SelectionChangeEventArgs>
+FusionImageEditor	selectionSettings	door	LiveObject<SelectionSettingsModel>
+FusionImageEditor	sendBackward	door	1 overload
+FusionImageEditor	sendToBack	door	1 overload
+FusionImageEditor	serverDataBind	skip	EJ2 base plumbing
+FusionImageEditor	setCurrAdjustmentValue	skip	@hidden
+FusionImageEditor	setStraighten	skip	@hidden
+FusionImageEditor	setTempFilterProperties	skip	@hidden
+FusionImageEditor	shapeChange	door	Event<ShapeChangeEventArgs>
+FusionImageEditor	shapeChanging	door	Event<ShapeChangeEventArgs>
+FusionImageEditor	shapeColl	skip	@hidden
+FusionImageEditor	showDialogPopup	skip	@hidden
+FusionImageEditor	showQuickAccessToolbar	door	Property<bool>
+FusionImageEditor	size	skip	@hidden
+FusionImageEditor	straightenBaseImageCanvas	skip	@hidden
+FusionImageEditor	straightenImage	door	1 overload
+FusionImageEditor	straightenPoint	skip	@hidden
+FusionImageEditor	tempFrameObj	skip	@hidden
+FusionImageEditor	tempFrameZoomLevel	skip	@hidden
+FusionImageEditor	tempObjColl	skip	@hidden
+FusionImageEditor	tempPointColl	skip	@hidden
+FusionImageEditor	tempRedactBlur	skip	@hidden
+FusionImageEditor	tempRedactPixel	skip	@hidden
+FusionImageEditor	tempShapeColl	skip	@hidden
+FusionImageEditor	tempStraighten	skip	@hidden
+FusionImageEditor	textArea	skip	@hidden
+FusionImageEditor	theme	door	Property<FusionImageEditorTheme>
+FusionImageEditor	themeColl	skip	@hidden
+FusionImageEditor	toPascalCase	skip	@hidden
+FusionImageEditor	togglePan	skip	@hidden
+FusionImageEditor	togglePen	skip	@hidden
+FusionImageEditor	toolbar	door	Property<IReadOnlyList<string>?>
+FusionImageEditor	toolbar	door	LiveObjects<ItemModel>
+FusionImageEditor	toolbarCreated	door	Event<ToolbarEventArgs>
+FusionImageEditor	toolbarHeight	skip	@hidden
+FusionImageEditor	toolbarItemClicked	door	Event<ClickEventArgs>
+FusionImageEditor	toolbarTemplate	door	WriteOnly<string>
+ToolbarTemplateArgs	propName	door	Argument
+ToolbarTemplateArgs	data	door	Argument
+FusionImageEditor	toolbarTemplate	door	Callback<ToolbarTemplateArgs, string>
+FusionImageEditor	toolbarUpdating	door	Event<ToolbarEventArgs>
+FusionImageEditor	transform	skip	@hidden
+FusionImageEditor	transformSelect	skip	@hidden
+FusionImageEditor	triggerEditCompleteEvent	door	1 overload
+FusionImageEditor	undo	door	1 overload
+FusionImageEditor	update	door	1 overload
+FusionImageEditor	updateArrow	skip	@hidden
+FusionImageEditor	updateCropTransformItems	skip	@hidden
+FusionImageEditor	updateDropInfoContent	skip	@hidden
+FusionImageEditor	updateFillColor	skip	@hidden
+FusionImageEditor	updateFontColor	skip	@hidden
+FusionImageEditor	updateFontFamily	skip	@hidden
+FusionImageEditor	updateFontSize	skip	@hidden
+FusionImageEditor	updatePenStrokeColor	skip	@hidden
+FusionImageEditor	updatePenStrokeWidth	skip	@hidden
+FusionImageEditor	updateRedact	door	2 overloads
+FusionImageEditor	updateShape	door	2 overloads
+FusionImageEditor	updateShapeOrder	skip	@hidden
+FusionImageEditor	updateStrokeColor	skip	@hidden
+FusionImageEditor	updateStrokeTextColor	skip	@hidden
+FusionImageEditor	updateStrokeWidth	skip	@hidden
+FusionImageEditor	uploadSettings	door	LiveObject<UploadSettingsModel>
+FusionImageEditor	upperCanvas	skip	@hidden
+FusionImageEditor	verticalFlip	skip	@hidden
+FusionImageEditor	width	door	Property<string>
+FusionImageEditor	zoom	door	2 overloads
+FusionImageEditor	zoomSettings	door	LiveObject<ZoomSettingsModel>
+FusionImageEditor	zooming	door	Event<ZoomEventArgs>
+FusionImageEditor	attachUnloadEvent	skip	@private
+FusionImageEditor	createElement	skip	@private
+FusionImageEditor	detachUnloadEvent	skip	@private
+FusionImageEditor	enablePersistence	skip	@private
+FusionImageEditor	enableRtl	skip	@private
+FusionImageEditor	freeHandDraw	skip	@private
+FusionImageEditor	getInjectedModules	skip	@private
+FusionImageEditor	getLocalData	skip	@private
+FusionImageEditor	getModuleName	skip	@private
+FusionImageEditor	getPersistData	skip	@private
+FusionImageEditor	handleUnload	skip	@private
+FusionImageEditor	isReadOnly	skip	@private
+FusionImageEditor	isStringTemplate	skip	@private
+FusionImageEditor	notify	skip	@private
+FusionImageEditor	off	skip	@private
+FusionImageEditor	on	skip	@private
+FusionImageEditor	onPropertyChanged	skip	@private
+FusionImageEditor	setProperties	skip	@private
+FusionImageEditor	trigger	skip	@private
+FusionImageEditor	triggerStateChange	skip	@private
+BeforeSaveEventArgs	cancel	door	Property<bool>
+BeforeSaveEventArgs	fileName	door	Property<string>
+BeforeSaveEventArgs	fileType	door	Property<FusionImageEditorFileType>
+BeforeSaveEventArgs	imageQuality	door	ReadOnly<double?>
+BeforeSaveEventArgs	name	door	Property<string>
+ImageEditorClickEventArgs	point	door	LiveObject<Point>
+ImageEditorClickEventArgs	name	door	Property<string>
+CropEventArgs	cancel	door	Property<bool>
+CropEventArgs	endPoint	door	LiveObject<Point>
+CropEventArgs	preventScaling	door	Property<bool>
+CropEventArgs	startPoint	door	LiveObject<Point>
+CropEventArgs	name	door	Property<string>
+EventObject	AT_TARGET	skip	not a C# identifier
+EventObject	BUBBLING_PHASE	skip	not a C# identifier
+EventObject	CAPTURING_PHASE	skip	not a C# identifier
+EventObject	NONE	door	ReadOnly<double>
+EventObject	bubbles	door	ReadOnly<bool>
+EventObject	cancelBubble	skip	@deprecated
+EventObject	cancelable	door	ReadOnly<bool>
+EventObject	composed	door	ReadOnly<bool>
+EventObject	composedPath	door	1 overload
+EventObject	currentTarget	door	LiveObject<EventTarget>
+EventObject	defaultPrevented	door	ReadOnly<bool>
+EventObject	eventPhase	door	ReadOnly<double>
+EventObject	initEvent	skip	@deprecated
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	returnValue	skip	@deprecated
+EventObject	srcElement	skip	@deprecated
+EventObject	stopImmediatePropagation	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	target	door	LiveObject<EventTarget>
+EventObject	timeStamp	door	ReadOnly<double>
+EventObject	type	door	ReadOnly<string>
+EditCompleteEventArgs	action	door	Property<string>
+EditCompleteEventArgs	actionEventArgs	door	LiveObject<EditCompleteEventArgsActionEventArgs>
+EditCompleteEventArgs	name	door	Property<string>
+HTMLDivElement	blur	door	1 overload
+HTMLDivElement	className	door	Property<string>
+HTMLDivElement	click	door	1 overload
+HTMLDivElement	clientHeight	door	ReadOnly<double>
+HTMLDivElement	clientWidth	door	ReadOnly<double>
+HTMLDivElement	focus	door	1 overload
+HTMLDivElement	getAttribute	door	1 overload
+HTMLDivElement	hasAttribute	door	1 overload
+HTMLDivElement	id	door	Property<string>
+HTMLDivElement	innerText	door	Property<string>
+HTMLDivElement	nodeName	door	ReadOnly<string>
+HTMLDivElement	nodeType	door	ReadOnly<double>
+HTMLDivElement	offsetHeight	door	ReadOnly<double>
+HTMLDivElement	offsetLeft	door	ReadOnly<double>
+HTMLDivElement	offsetTop	door	ReadOnly<double>
+HTMLDivElement	offsetWidth	door	ReadOnly<double>
+HTMLDivElement	scrollHeight	door	ReadOnly<double>
+HTMLDivElement	scrollLeft	door	Property<double>
+HTMLDivElement	scrollTop	door	Property<double>
+HTMLDivElement	scrollWidth	door	ReadOnly<double>
+HTMLDivElement	tagName	door	ReadOnly<string>
+HTMLDivElement	textContent	door	Property<string>
+HTMLDivElement	title	door	Property<string>
+OpenEventArgs	fileName	door	Property<string>
+OpenEventArgs	fileType	door	Property<FusionImageEditorFileType>
+OpenEventArgs	isValidImage	door	Property<bool>
+OpenEventArgs	name	door	Property<string>
+FinetuneSettingsModel	blur	door	LiveObject<ImageFinetuneValue>
+FinetuneSettingsModel	brightness	door	LiveObject<ImageFinetuneValue>
+FinetuneSettingsModel	contrast	door	LiveObject<ImageFinetuneValue>
+FinetuneSettingsModel	exposure	door	LiveObject<ImageFinetuneValue>
+FinetuneSettingsModel	hue	door	LiveObject<ImageFinetuneValue>
+FinetuneSettingsModel	opacity	door	LiveObject<ImageFinetuneValue>
+FinetuneSettingsModel	saturation	door	LiveObject<ImageFinetuneValue>
+FinetuneEventArgs	cancel	door	Property<bool>
+FinetuneEventArgs	finetune	door	Property<FusionImageEditorImageFinetuneOption>
+FinetuneEventArgs	value	door	Property<double>
+FinetuneEventArgs	name	door	Property<string>
+FlipEventArgs	cancel	door	Property<bool>
+FlipEventArgs	direction	door	Property<string>
+FlipEventArgs	previousDirection	door	Property<string>
+FlipEventArgs	name	door	Property<string>
+FontFamilyModel	default	door	Property<string>
+FontFamilyModel	items	door	LiveObjects<ItemModelObject>
+FrameChangeEventArgs	cancel	door	Property<bool>
+FrameChangeEventArgs	currentFrameSetting	door	LiveObject<FrameSettings>
+FrameChangeEventArgs	previousFrameSetting	door	LiveObject<FrameSettings>
+FrameChangeEventArgs	name	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+ImageFilterEventArgs	cancel	door	Property<bool>
+ImageFilterEventArgs	filter	door	Property<FusionImageEditorImageFilterOption>
+ImageFilterEventArgs	name	door	Property<string>
+PanEventArgsObject	cancel	door	Property<bool>
+PanEventArgsObject	endPoint	door	LiveObject<Point>
+PanEventArgsObject	startPoint	door	LiveObject<Point>
+PanEventArgsObject	name	door	Property<string>
+ClickEventArgs	cancel	door	Property<bool>
+ClickEventArgs	item	door	LiveObject<ItemModel>
+ClickEventArgs	name	door	Property<string>
+ClickEventArgs	originalEvent	door	LiveObject<EventObject>
+QuickAccessToolbarEventArgs	cancel	door	Property<bool>
+QuickAccessToolbarEventArgs	shape	door	Property<string>
+QuickAccessToolbarEventArgs	toolbarItems	door	Property<IReadOnlyList<string>>
+QuickAccessToolbarEventArgs	toolbarItems	door	LiveObjects<ItemModel>
+QuickAccessToolbarEventArgs	name	door	Property<string>
+QuickAccessToolbarTemplateArgs	type	door	Property<string>
+ResizeEventArgs	cancel	door	Property<bool>
+ResizeEventArgs	height	door	Property<double>
+ResizeEventArgs	isAspectRatio	door	Property<bool>
+ResizeEventArgs	previousHeight	door	Property<double>
+ResizeEventArgs	previousWidth	door	Property<double>
+ResizeEventArgs	width	door	Property<double>
+ResizeEventArgs	name	door	Property<string>
+RotateEventArgs	cancel	door	Property<bool>
+RotateEventArgs	currentDegree	door	Property<double>
+RotateEventArgs	previousDegree	door	Property<double>
+RotateEventArgs	name	door	Property<string>
+SaveEventArgs	fileName	door	Property<string>
+SaveEventArgs	fileType	door	Property<FusionImageEditorFileType>
+SaveEventArgs	name	door	Property<string>
+SelectionChangeEventArgs	action	door	Property<string>
+SelectionChangeEventArgs	currentSelectionSettings	door	LiveObject<CropSelectionSettings>
+SelectionChangeEventArgs	previousSelectionSettings	door	LiveObject<CropSelectionSettings>
+SelectionChangeEventArgs	name	door	Property<string>
+SelectionSettingsModel	fillColor	door	Property<string?>
+SelectionSettingsModel	showCircle	door	Property<bool>
+SelectionSettingsModel	strokeColor	door	Property<string?>
+ShapeChangeEventArgs	action	door	Property<string>
+ShapeChangeEventArgs	allowShapeOverflow	door	Property<bool>
+ShapeChangeEventArgs	cancel	door	Property<bool>
+ShapeChangeEventArgs	currentShapeSettings	door	LiveObject<ShapeSettings>
+ShapeChangeEventArgs	previousShapeSettings	door	LiveObject<ShapeSettings>
+ShapeChangeEventArgs	name	door	Property<string>
+ItemModel	align	door	Property<FusionImageEditorItemAlign>
+ItemModel	click	skip	an event of a nested object: only the component's own events are listened to
+ItemModel	cssClass	door	Property<string>
+ItemModel	disabled	door	Property<bool>
+ItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
+ItemModel	id	door	Property<string>
+ItemModel	overflow	door	Property<FusionImageEditorOverflowOption>
+ItemModel	prefixIcon	door	Property<string>
+ItemModel	showAlwaysInPopup	door	Property<bool>
+ItemModel	showTextOn	door	Property<FusionImageEditorDisplayMode>
+ItemModel	suffixIcon	door	Property<string>
+ItemModel	tabIndex	door	Property<int>
+ItemModel	template	door	WriteOnly<string>
+ItemModel	template as a function	skip	a template the probe never saw called
+ItemModel	text	door	Property<string>
+ItemModel	tooltipText	door	Property<string>
+ItemModel	type	door	Property<FusionImageEditorItemType>
+ItemModel	visible	door	Property<bool>
+ItemModel	width	door	WriteOnly<double>
+ItemModel	width	door	WriteOnly<string>
+ToolbarEventArgs	cancel	door	Property<bool>
+ToolbarEventArgs	item	door	LiveObject<ItemModel>
+ToolbarEventArgs	toolbarItems	door	Property<IReadOnlyList<string>>
+ToolbarEventArgs	toolbarItems	door	LiveObjects<ItemModel>
+ToolbarEventArgs	toolbarType	door	Property<string>
+ToolbarEventArgs	name	door	Property<string>
+ToolbarTemplateArgs	type	door	Property<string>
+UploadSettingsModel	allowedExtensions	door	Property<string?>
+UploadSettingsModel	maxFileSize	door	Property<double?>
+UploadSettingsModel	minFileSize	door	Property<double?>
+ZoomSettingsModel	maxZoomFactor	door	Property<double>
+ZoomSettingsModel	minZoomFactor	door	Property<double>
+ZoomSettingsModel	zoomFactor	door	Property<double>
+ZoomSettingsModel	zoomPoint	door	LiveObject<Point>
+ZoomSettingsModel	zoomTrigger	door	Property<FusionImageEditorZoomTrigger?>
+ZoomEventArgs	cancel	door	Property<bool>
+ZoomEventArgs	currentZoomFactor	door	Property<double>
+ZoomEventArgs	previousZoomFactor	door	Property<double>
+ZoomEventArgs	zoomPoint	door	LiveObject<Point>
+ZoomEventArgs	zoomTrigger	door	Property<string>
+ZoomEventArgs	name	door	Property<string>
+Point	x	door	Property<double>
+Point	y	door	Property<double>
+Point	ratioX	skip	@private
+Point	ratioY	skip	@private
+Point	time	skip	@private
+EditCompleteEventArgsActionEventArgs	action	door	Property<string>
+EditCompleteEventArgsActionEventArgs	cancel	door	Property<bool>
+EditCompleteEventArgsActionEventArgs	currentDegree	door	Property<double>
+EditCompleteEventArgsActionEventArgs	currentSelectionSettings	door	LiveObject<EditCompleteEventArgsActionEventArgsCurrentSelectionSettings>
+EditCompleteEventArgsActionEventArgs	currentShapeSettings	door	LiveObject<EditCompleteEventArgsActionEventArgsCurrentShapeSettings>
+EditCompleteEventArgsActionEventArgs	currentZoomFactor	door	Property<double>
+EditCompleteEventArgsActionEventArgs	direction	door	Property<string>
+EditCompleteEventArgsActionEventArgs	endPoint	door	LiveObject<EditCompleteEventArgsActionEventArgsEndPoint>
+EditCompleteEventArgsActionEventArgs	fileName	door	Property<string>
+EditCompleteEventArgsActionEventArgs	fileType	door	Property<string>
+EditCompleteEventArgsActionEventArgs	isValidImage	door	Property<bool>
+EditCompleteEventArgsActionEventArgs	name	door	Property<string>
+EditCompleteEventArgsActionEventArgs	preventScaling	door	Property<bool>
+EditCompleteEventArgsActionEventArgs	previousDegree	door	Property<double>
+EditCompleteEventArgsActionEventArgs	previousDirection	door	Property<string>
+EditCompleteEventArgsActionEventArgs	previousSelectionSettings	door	LiveObject<EditCompleteEventArgsActionEventArgsPreviousSelectionSettings>
+EditCompleteEventArgsActionEventArgs	previousShapeSettings	door	LiveObject<EditCompleteEventArgsActionEventArgsPreviousShapeSettings>
+EditCompleteEventArgsActionEventArgs	previousZoomFactor	door	Property<double>
+EditCompleteEventArgsActionEventArgs	startPoint	door	LiveObject<EditCompleteEventArgsActionEventArgsStartPoint>
+EditCompleteEventArgsActionEventArgs	zoomPoint	door	LiveObject<EditCompleteEventArgsActionEventArgsZoomPoint>
+EditCompleteEventArgsActionEventArgs	zoomTrigger	door	Property<string>
+ImageFinetuneValue	defaultValue	door	Property<double?>
+ImageFinetuneValue	max	door	Property<double?>
+ImageFinetuneValue	min	door	Property<double?>
+ItemModelObject	disabled	door	Property<bool>
+ItemModelObject	iconCss	door	Property<string>
+ItemModelObject	id	door	Property<string>
+ItemModelObject	separator	door	Property<bool>
+ItemModelObject	text	door	Property<string>
+ItemModelObject	url	door	Property<string>
+FrameSettings	borderRadius	door	Property<double>
+FrameSettings	color	door	Property<string>
+FrameSettings	frameLineStyle	door	Property<FusionImageEditorFrameLineStyle>
+FrameSettings	gradientColor	door	Property<string>
+FrameSettings	inset	door	Property<double>
+FrameSettings	lineCount	door	Property<int>
+FrameSettings	offset	door	Property<double>
+FrameSettings	size	door	Property<double>
+FrameSettings	type	door	Property<FusionImageEditorFrameType>
+CropSelectionSettings	height	door	Property<double>
+CropSelectionSettings	startX	door	Property<double>
+CropSelectionSettings	startY	door	Property<double>
+CropSelectionSettings	type	door	Property<string>
+CropSelectionSettings	width	door	Property<double>
+ShapeSettings	arrowHead	door	Property<FusionImageEditorArrowheadType>
+ShapeSettings	arrowTail	door	Property<FusionImageEditorArrowheadType>
+ShapeSettings	borderRadius	door	Property<double>
+ShapeSettings	color	door	Property<string>
+ShapeSettings	degree	door	Property<double>
+ShapeSettings	endX	door	Property<double>
+ShapeSettings	endY	door	Property<double>
+ShapeSettings	fillColor	door	Property<string>
+ShapeSettings	fontFamily	door	Property<string>
+ShapeSettings	fontSize	door	Property<double>
+ShapeSettings	fontStyle	door	Property<IReadOnlyList<string>>
+ShapeSettings	height	door	Property<double>
+ShapeSettings	id	door	Property<string>
+ShapeSettings	imageData	skip	a union of other ImageData, value string
+ShapeSettings	index	door	Property<int>
+ShapeSettings	length	door	Property<int>
+ShapeSettings	opacity	door	Property<double>
+ShapeSettings	points	door	LiveObjects<Point>
+ShapeSettings	radius	door	Property<double>
+ShapeSettings	radiusX	door	Property<double>
+ShapeSettings	radiusY	door	Property<double>
+ShapeSettings	startX	door	Property<double>
+ShapeSettings	startY	door	Property<double>
+ShapeSettings	strokeColor	door	Property<string>
+ShapeSettings	strokeWidth	door	Property<double>
+ShapeSettings	text	door	Property<string>
+ShapeSettings	transformCollection	door	LiveObjects<TransformationCollection>
+ShapeSettings	type	door	Property<FusionImageEditorShapeType>
+ShapeSettings	width	door	Property<double>
+TransformationCollection	degree	door	Property<double>
+TransformationCollection	flip	door	Property<FusionImageEditorDirection>

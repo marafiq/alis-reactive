@@ -1,0 +1,314 @@
+coverage	1
+FusionChatUI	addEventListener	skip	EJ2 base plumbing
+FusionChatUIMessageReplyModel	attachedFile	skip	holds object %40syncfusion%2Fej2-inputs:FileInfo@1
+FusionChatUIMessageModel	attachedFile	skip	holds object %40syncfusion%2Fej2-inputs:FileInfo@1
+FusionChatUI	addMessage	door	2 overloads
+FusionChatUI	allowServerDataBinding	skip	EJ2 base plumbing
+FusionChatUI	appendTo	skip	EJ2 base plumbing
+FusionChatUI	attachmentRemoved	door	Event<RemovingEventArgs>
+FusionChatUI	attachmentSettings	door	LiveObject<FileAttachmentSettingsModel>
+FusionChatUI	attachmentUploadFailure	door	Event<FailureEventArgs>
+FusionChatUI	attachmentUploadSuccess	door	Event<SuccessEventArgs>
+FusionChatUI	autoScrollToBottom	door	Property<bool>
+FusionChatUI	beforeAttachmentUpload	door	Event<BeforeUploadEventArgs>
+FusionChatUI	created	skip	EJ2 base plumbing
+FusionChatUI	cssClass	door	Property<string>
+FusionChatUI	currentContext	skip	EJ2 base plumbing
+FusionChatUI	dataBind	door	1 overload
+FusionChatUI	destroy	door	1 overload
+FusionChatUI	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionChatUI	element	door	LiveObject<HTMLElement>
+FusionChatUI	emptyChatTemplate	door	WriteOnly<string>
+EmptyChatTemplateArgs	data	door	Argument
+FusionChatUI	emptyChatTemplate	door	Callback<EmptyChatTemplateArgs, string>
+FusionChatUI	enableAttachments	door	Property<bool>
+FusionChatUI	enableCompactMode	door	Property<bool>
+FusionChatUI	enablePersistence	door	Property<bool>
+FusionChatUI	enableRtl	door	Property<bool>
+FusionChatUI	focus	door	1 overload
+FusionChatUI	footerTemplate	door	WriteOnly<string>
+FooterTemplateArgs	data	door	Argument
+FusionChatUI	footerTemplate	door	Callback<FooterTemplateArgs, string>
+FusionChatUI	getRootElement	door	1 overload
+FusionChatUI	headerIconCss	door	Property<string>
+FusionChatUI	headerText	door	Property<string>
+FusionChatUI	headerToolbar	door	LiveObject<ToolbarSettingsModel>
+FusionChatUI	height	door	WriteOnly<double>
+FusionChatUI	height	door	WriteOnly<string>
+FusionChatUI	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionChatUI	isAngular	skip	EJ2 base plumbing
+FusionChatUI	isDestroyed	door	Property<bool>
+FusionChatUI	isReact	skip	EJ2 base plumbing
+FusionChatUI	isServerRendered	skip	EJ2 base plumbing
+FusionChatUI	isVue	skip	EJ2 base plumbing
+FusionChatUI	loadOnDemand	door	Property<bool>
+FusionChatUI	locale	door	Property<string>
+FusionChatUI	mentionSelect	door	Event<MentionSelectEventArgs>
+FusionChatUI	mentionTriggerChar	door	Property<string>
+FusionChatUI	mentionUsers	door	LiveObjects<UserModel>
+FusionChatUI	messageSend	door	Event<MessageSendEventArgs>
+FusionChatUI	messageTemplate	door	WriteOnly<string>
+MessageTemplateArgs	data	door	Argument
+FusionChatUI	messageTemplate	door	Callback<MessageTemplateArgs, string>
+FusionChatUI	messageToolbarSettings	door	LiveObject<MessageToolbarSettingsModel>
+FusionChatUI	messages	door	LiveObjects<MessageModel>
+FusionChatUI	placeholder	door	Property<string>
+FusionChatUI	portals	skip	EJ2 base plumbing
+FusionChatUI	refresh	door	1 overload
+FusionChatUI	removeEventListener	skip	EJ2 base plumbing
+FusionChatUI	root	skip	EJ2 base plumbing
+FusionChatUI	scrollToBottom	door	1 overload
+FusionChatUI	scrollToMessage	door	1 overload
+FusionChatUI	serverDataBind	skip	EJ2 base plumbing
+FusionChatUI	showFooter	door	Property<bool>
+FusionChatUI	showHeader	door	Property<bool>
+FusionChatUI	showTimeBreak	door	Property<bool>
+FusionChatUI	showTimeStamp	door	Property<bool>
+FusionChatUI	suggestionTemplate	door	WriteOnly<string>
+SuggestionTemplateArgs	data	door	Argument
+FusionChatUI	suggestionTemplate	door	Callback<SuggestionTemplateArgs, string>
+FusionChatUI	suggestions	door	Property<IReadOnlyList<string>?>
+FusionChatUI	timeBreakTemplate	door	WriteOnly<string>
+TimeBreakTemplateArgs	data	door	Argument
+FusionChatUI	timeBreakTemplate	door	Callback<TimeBreakTemplateArgs, string>
+FusionChatUI	timeStampFormat	door	Property<string>
+FusionChatUI	typingUsers	door	LiveObjects<UserModel>
+FusionChatUI	typingUsersTemplate	door	WriteOnly<string>
+TypingUsersTemplateArgs	data	door	Argument
+FusionChatUI	typingUsersTemplate	door	Callback<TypingUsersTemplateArgs, string>
+FusionChatUI	updateMessage	door	1 overload
+FusionChatUI	user	door	LiveObject<UserModel>
+FusionChatUI	userTyping	door	Event<TypingEventArgs>
+FusionChatUI	width	door	WriteOnly<double>
+FusionChatUI	width	door	WriteOnly<string>
+FusionChatUI	attachUnloadEvent	skip	@private
+FusionChatUI	createElement	skip	@private
+FusionChatUI	detachUnloadEvent	skip	@private
+FusionChatUI	getInjectedModules	skip	@private
+FusionChatUI	getLocalData	skip	@private
+FusionChatUI	getModuleName	skip	@private
+FusionChatUI	handleUnload	skip	@private
+FusionChatUI	isStringTemplate	skip	@private
+FusionChatUI	notify	skip	@private
+FusionChatUI	off	skip	@private
+FusionChatUI	on	skip	@private
+FusionChatUI	onPropertyChanged	skip	@private
+FusionChatUI	setProperties	skip	@private
+FusionChatUI	trigger	skip	@private
+FusionChatUI	triggerStateChange	skip	@private
+RemovingEventArgs	cancel	door	Property<bool>
+RemovingEventArgs	currentRequest	skip	holds other XMLHttpRequest
+RemovingEventArgs	customFormData	skip	untyped (any or Object), not observed by the probe
+RemovingEventArgs	event	skip	a union of object %40syncfusion%2Fej2-base:KeyboardEventArgs@1, object lib.dom:MouseEvent@1, object lib.dom:TouchEvent@1
+RemovingEventArgs	filesData	door	LiveObjects<FileInfo>
+RemovingEventArgs	postRawFile	door	Property<bool>
+RemovingEventArgs	e	door	LiveObject<ProgressEvent>
+RemovingEventArgs	file	door	LiveObject<RemovingEventArgsFile>
+RemovingEventArgs	name	door	Property<string>
+RemovingEventArgs	operation	door	Property<string>
+RemovingEventArgs	response	door	LiveObject<RemovingEventArgsResponse>
+FileAttachmentSettingsModel	allowedFileTypes	door	Property<string>
+FileAttachmentSettingsModel	attachmentClick	skip	an event of a nested object: only the component's own events are listened to
+FileAttachmentSettingsModel	attachmentTemplate	door	WriteOnly<string>
+FileAttachmentSettingsModel	attachmentTemplate as a function	skip	a template the probe never saw called
+FileAttachmentSettingsModel	enableDragAndDrop	door	Property<bool>
+FileAttachmentSettingsModel	maxFileSize	door	Property<double>
+FileAttachmentSettingsModel	maximumCount	door	Property<int>
+FileAttachmentSettingsModel	path	door	Property<string>
+FileAttachmentSettingsModel	previewTemplate	door	WriteOnly<string>
+FileAttachmentSettingsModel	previewTemplate as a function	skip	a template the probe never saw called
+FileAttachmentSettingsModel	removeUrl	door	Property<string>
+FileAttachmentSettingsModel	saveFormat	door	Property<FusionChatUISaveFormat>
+FileAttachmentSettingsModel	saveUrl	door	Property<string>
+FailureEventArgs	chunkIndex	door	Property<int>
+FailureEventArgs	chunkSize	door	Property<double>
+FailureEventArgs	e	door	LiveObject<ProgressEvent>
+FailureEventArgs	event	skip	untyped (any or Object), not observed by the probe
+FailureEventArgs	file	door	LiveObject<FileInfo>
+FailureEventArgs	operation	door	Property<string>
+FailureEventArgs	response	door	LiveObject<ResponseEventArgs>
+FailureEventArgs	statusText	door	Property<string>
+FailureEventArgs	totalChunk	door	Property<double>
+FailureEventArgs	name	door	Property<string>
+SuccessEventArgs	chunkIndex	door	Property<int>
+SuccessEventArgs	chunkSize	door	Property<double>
+SuccessEventArgs	e	door	LiveObject<ProgressEvent>
+SuccessEventArgs	event	skip	untyped (any or Object), not observed by the probe
+SuccessEventArgs	file	door	LiveObject<FileInfo>
+SuccessEventArgs	operation	door	Property<string>
+SuccessEventArgs	response	door	LiveObject<ResponseEventArgs>
+SuccessEventArgs	statusText	door	Property<string>
+SuccessEventArgs	totalChunk	door	Property<double>
+SuccessEventArgs	name	door	Property<string>
+BeforeUploadEventArgs	cancel	door	Property<bool>
+BeforeUploadEventArgs	currentRequest	door	Property<IReadOnlyList<IReadOnlyDictionary<string, string>>>
+BeforeUploadEventArgs	customFormData	skip	the probe saw array
+BeforeUploadEventArgs	fileData	door	LiveObject<BeforeUploadEventArgsFileData>
+BeforeUploadEventArgs	name	door	Property<string>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+ToolbarSettingsModel	itemClicked	skip	an event of a nested object: only the component's own events are listened to
+ToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
+MentionSelectEventArgs	cancel	door	Property<bool>
+MentionSelectEventArgs	event	door	LiveObject<EventObject>
+MentionSelectEventArgs	isInteracted	door	Property<bool>
+MentionSelectEventArgs	itemData	door	Property<TRow>
+MentionSelectEventArgs	name	door	Property<string>
+UserModel	avatarBgColor	door	Property<string>
+UserModel	avatarUrl	door	Property<string>
+UserModel	cssClass	door	Property<string>
+UserModel	id	door	Property<string>
+UserModel	statusIconCss	door	Property<string>
+UserModel	user	door	Property<string>
+MessageSendEventArgs	cancel	door	Property<bool>
+MessageSendEventArgs	message	door	LiveObject<MessageModel>
+MessageSendEventArgs	name	door	Property<string>
+MessageTemplateArgs	index	door	Property<int>
+MessageTemplateArgs	message	door	LiveObject<MessageTemplateArgsMessage>
+MessageToolbarSettingsModel	itemClicked	skip	an event of a nested object: only the component's own events are listened to
+MessageToolbarSettingsModel	items	door	LiveObjects<ToolbarItemModel>
+MessageToolbarSettingsModel	width	door	WriteOnly<double>
+MessageToolbarSettingsModel	width	door	WriteOnly<string>
+MessageModel	attachedFile	door	LiveObject<FileInfo>
+MessageModel	author	door	LiveObject<UserModel>
+MessageModel	id	door	Property<string>
+MessageModel	isForwarded	door	Property<bool>
+MessageModel	isPinned	door	Property<bool>
+MessageModel	mentionUsers	door	LiveObjects<UserModel>
+MessageModel	replyTo	door	LiveObject<MessageReplyModel>
+MessageModel	status	door	LiveObject<MessageStatusModel>
+MessageModel	text	door	Property<string>
+MessageModel	timeStamp	door	Property<DateTime>
+MessageModel	timeStampFormat	door	Property<string>
+SuggestionTemplateArgs	index	door	Property<int>
+SuggestionTemplateArgs	suggestion	door	Property<string>
+TimeBreakTemplateArgs	messageDate	skip	the probe saw date
+TypingUsersTemplateArgs	users	skip	the probe saw array
+TypingEventArgs	event	door	LiveObject<EventObject>
+TypingEventArgs	isTyping	door	Property<bool>
+TypingEventArgs	message	door	Property<string>
+TypingEventArgs	name	door	Property<string>
+TypingEventArgs	user	door	LiveObject<UserModel>
+FileInfo	fileSource	door	Property<string>
+FileInfo	id	door	Property<string>
+FileInfo	input	door	LiveObject<HTMLInputElement>
+FileInfo	list	door	LiveObject<HTMLElement>
+FileInfo	name	door	Property<string>
+FileInfo	rawFile	skip	a union of other Blob, value string
+FileInfo	size	door	Property<double>
+FileInfo	status	door	Property<string>
+FileInfo	statusCode	door	Property<string>
+FileInfo	type	door	Property<string>
+FileInfo	validationMessages	door	LiveObject<ValidationMessages>
+ProgressEvent	isTrusted	door	ReadOnly<bool>
+ProgressEvent	preventDefault	door	1 overload
+ProgressEvent	stopPropagation	door	1 overload
+ProgressEvent	type	door	ReadOnly<string>
+RemovingEventArgsFile	fileSource	door	Property<string>
+RemovingEventArgsFile	id	door	Property<string>
+RemovingEventArgsFile	name	door	Property<string>
+RemovingEventArgsFile	rawFile	door	LiveObject<BrowserFile>
+RemovingEventArgsFile	size	door	Property<double>
+RemovingEventArgsFile	status	door	Property<string>
+RemovingEventArgsFile	statusCode	door	Property<string>
+RemovingEventArgsFile	type	door	Property<string>
+RemovingEventArgsFile	validationMessages	door	LiveObject<RemovingEventArgsFileValidationMessages>
+RemovingEventArgsResponse	headers	door	Property<string>
+RemovingEventArgsResponse	readyState	door	Property<double>
+RemovingEventArgsResponse	statusCode	door	Property<double>
+RemovingEventArgsResponse	statusText	door	Property<string>
+RemovingEventArgsResponse	withCredentials	door	Property<bool>
+ResponseEventArgs	headers	door	Property<string>
+ResponseEventArgs	readyState	skip	untyped (any or Object), not observed by the probe
+ResponseEventArgs	statusCode	skip	untyped (any or Object), not observed by the probe
+ResponseEventArgs	statusText	door	Property<string>
+ResponseEventArgs	withCredentials	door	Property<bool>
+BeforeUploadEventArgsFileData	fileSource	door	Property<string>
+BeforeUploadEventArgsFileData	id	door	Property<string>
+BeforeUploadEventArgsFileData	name	door	Property<string>
+BeforeUploadEventArgsFileData	rawFile	door	LiveObject<BrowserFile>
+BeforeUploadEventArgsFileData	size	door	Property<double>
+BeforeUploadEventArgsFileData	status	door	Property<string>
+BeforeUploadEventArgsFileData	statusCode	door	Property<string>
+BeforeUploadEventArgsFileData	type	door	Property<string>
+BeforeUploadEventArgsFileData	validationMessages	door	LiveObject<BeforeUploadEventArgsFileDataValidationMessages>
+ToolbarItemModel	align	door	Property<FusionChatUIItemAlign>
+ToolbarItemModel	cssClass	door	Property<string>
+ToolbarItemModel	disabled	door	Property<bool>
+ToolbarItemModel	iconCss	door	Property<string>
+ToolbarItemModel	tabIndex	door	Property<int>
+ToolbarItemModel	template	door	WriteOnly<string>
+ToolbarItemModel	template as a function	skip	a template the probe never saw called
+ToolbarItemModel	text	door	Property<string?>
+ToolbarItemModel	tooltip	door	Property<string>
+ToolbarItemModel	type	door	Property<FusionChatUIItemType>
+ToolbarItemModel	visible	door	Property<bool>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+MessageTemplateArgsMessage	attachedFile	skip	the probe saw null
+MessageTemplateArgsMessage	author	door	LiveObject<MessageTemplateArgsMessageAuthor>
+MessageTemplateArgsMessage	id	door	Property<string>
+MessageTemplateArgsMessage	isForwarded	door	Property<bool>
+MessageTemplateArgsMessage	mentionUsers	skip	the probe saw array
+MessageTemplateArgsMessage	replyTo	door	LiveObject<MessageTemplateArgsMessageReplyTo>
+MessageTemplateArgsMessage	text	door	Property<string>
+MessageTemplateArgsMessage	timeStamp	skip	the probe saw date
+MessageTemplateArgsMessage	timeStampFormat	door	Property<string>
+MessageReplyModel	attachedFile	door	LiveObject<FileInfo>
+MessageReplyModel	mentionUsers	door	LiveObjects<UserModel>
+MessageReplyModel	messageID	door	Property<string>
+MessageReplyModel	text	door	Property<string>
+MessageReplyModel	timestamp	door	Property<DateTime>
+MessageReplyModel	timestampFormat	door	Property<string>
+MessageReplyModel	user	door	LiveObject<UserModel>
+MessageStatusModel	iconCss	door	Property<string>
+MessageStatusModel	text	door	Property<string>
+MessageStatusModel	tooltip	door	Property<string>
+HTMLInputElement	blur	door	1 overload
+HTMLInputElement	className	door	Property<string>
+HTMLInputElement	click	door	1 overload
+HTMLInputElement	clientHeight	door	ReadOnly<double>
+HTMLInputElement	clientWidth	door	ReadOnly<double>
+HTMLInputElement	focus	door	1 overload
+HTMLInputElement	getAttribute	door	1 overload
+HTMLInputElement	hasAttribute	door	1 overload
+HTMLInputElement	id	door	Property<string>
+HTMLInputElement	innerText	door	Property<string>
+HTMLInputElement	nodeName	door	ReadOnly<string>
+HTMLInputElement	nodeType	door	ReadOnly<double>
+HTMLInputElement	offsetHeight	door	ReadOnly<double>
+HTMLInputElement	offsetLeft	door	ReadOnly<double>
+HTMLInputElement	offsetTop	door	ReadOnly<double>
+HTMLInputElement	offsetWidth	door	ReadOnly<double>
+HTMLInputElement	scrollHeight	door	ReadOnly<double>
+HTMLInputElement	scrollLeft	door	Property<double>
+HTMLInputElement	scrollTop	door	Property<double>
+HTMLInputElement	scrollWidth	door	ReadOnly<double>
+HTMLInputElement	tagName	door	ReadOnly<string>
+HTMLInputElement	textContent	door	Property<string>
+HTMLInputElement	title	door	Property<string>
+ValidationMessages	maxSize	door	Property<string>
+ValidationMessages	minSize	door	Property<string>

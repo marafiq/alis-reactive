@@ -53,7 +53,7 @@ internal sealed class RootListening
             {
                 foreach (var member in definition.Members)
                 {
-                    if (table.TryMember(module, name, member.Name, context.CancellationToken, out var contract))
+                    if (table.TryMember(module, name, member.Name, member.Location.SourceTree?.FilePath ?? "", context.CancellationToken, out var contract))
                         read(context, new RootListening(type.Name, module, name, member.Name, member.Location, definition.Returned, contract));
                 }
             }

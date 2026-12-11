@@ -4858,6 +4858,76 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F73001 M21.X73001 0": {
+    "modules": [],
+    "views": [
+      "/Care/Liaison/CareRecordFilter.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F73002 M21.X73002 0": {
+    "modules": [],
+    "views": [
+      "/Care/Liaison/CareRecordRibbon.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F73003 M21.X73003 0": {
+    "modules": [],
+    "views": [
+      "/Care/Liaison/FamilyChat.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F73004 M21.X73004 0": {
+    "modules": [],
+    "views": [
+      "/Care/Liaison/NoteRewording.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F73005 M21.X73005 0": {
+    "modules": [],
+    "views": [
+      "/Care/Records/ResidentTree.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F73006 M21.X73006 0": {
+    "modules": [],
+    "views": [
+      "/Care/Records/StayPlan.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F73007 M21.X73007 0": {
+    "modules": [],
+    "views": [
+      "/Care/Records/CensusFieldList.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F73008 M21.X73008 0": {
+    "modules": [],
+    "views": [
+      "/Care/Records/CareDocumentShelf.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F73009 M21.X73009 0": {
+    "modules": [],
+    "views": [
+      "/Care/Records/HandoverNote.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F73010 M21.X73010 0": {
+    "modules": [],
+    "views": [
+      "/Care/Records/WardPhoto.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F8 M21.X1004 0": {
     "modules": [],
     "views": [

@@ -60,7 +60,7 @@ function listed(part: Part | null, items: boolean): Part | null {
   return part === null ? null : { ...part, items };
 }
 
-function written(table: ContractTable, text: string, rootId: string): Part | null {
+function written(table: ContractTable, text: string, rootId: string, declaredBy: string): Part | null {
   if (text === "void") return null;
   if (text === "string" || text === "number" || text === "boolean") return { kind: "scalar", text, items: false };
   if (quoted(text)) return { kind: "literal", text: text.slice(1, -1), items: false };
@@ -74,14 +74,14 @@ function written(table: ContractTable, text: string, rootId: string): Part | nul
   const listedType = isList ? namedType(table, item, ["interface", "class", "alias"]) : undefined;
   if (listedType !== undefined) return listed(part(table, { kind: "object", ref: listedType, text: "" }, rootId), true);
   const [enumName = "", memberName = "", ...rest] = text.split(".");
-  const enumType = rest.length === 0 && lettersOnly(enumName) && lettersOnly(memberName) ? namedType(table, enumName, ["enum"]) : undefined;
+  const enumType = rest.length === 0 && lettersOnly(enumName) && lettersOnly(memberName) && table.types.get(declaredBy)?.kind === "enum" ? declaredBy : undefined;
   if (enumType !== undefined) return { kind: "enum", ref: enumType, items: false };
   return { kind: "other", text, items: false };
 }
 
 function declared(table: ContractTable, hold: TableHold, rootId: string): Part | null {
   const items = hold.kind === "items";
-  if (hold.ref.length === 0) return listed(written(table, hold.text, rootId), items);
+  if (hold.ref.length === 0 || hold.text.length > 0) return listed(written(table, hold.text, rootId, hold.ref), items);
   if (hold.ref === rootId) return { kind: "self", items };
   const type = table.types.get(hold.ref);
   const name = type?.bare ?? "";
@@ -119,7 +119,7 @@ function part(table: ContractTable, hold: TableHold, rootId: string): Part | nul
     case "function":
       return { kind: "function", ref: hold.ref, items: false };
     case "other":
-      return written(table, hold.text, rootId);
+      return written(table, hold.text, rootId, hold.ref);
     case "object":
     case "items":
       return declared(table, hold, rootId);

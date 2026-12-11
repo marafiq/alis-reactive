@@ -1,0 +1,20 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.TreeGrid
+@model ResidentTree
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Resident tree";
+    var plan = Html.ReactivePlan<ResidentTree>();
+}
+<h1>Resident tree</h1>
+@(Html.FusionTreeGrid(plan, "resident-tree", build => build
+        .DataSource(Model.Wards)
+        .ChildMapping("Residents")
+        .TreeColumnIndex(0)
+        .Columns(new List<TreeGridColumn> { new() { Field = "Name", HeaderText = "Name", Width = "160" }, new() { Field = "Age", HeaderText = "Age", Width = "80" } }))
+    .Reactive(tree => tree.RowSelected, (selected, pipeline) => pipeline.Element("selected-row").Text.Set(selected.RowIndex)))
+<p>Selected row: <output id="selected-row" aria-label="Selected row">None</output></p>
+@Html.RenderPlan(plan)

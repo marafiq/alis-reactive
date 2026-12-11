@@ -1,0 +1,63 @@
+probe	1	33.1.47
+observed	launcherIconClick
+argument	launcherIconClick	0	object	false
+unraised	overflowPopupClose
+unraised	overflowPopupOpen
+observed	ribbonCollapsing
+argument	ribbonCollapsing	0	object	false
+observed	ribbonExpanding
+argument	ribbonExpanding	0	object	false
+observed	ribbonLayoutSwitched
+argument	ribbonLayoutSwitched	0	object	false
+observed	tabSelected
+argument	tabSelected	0	object	false
+observed	tabSelecting
+argument	tabSelecting	0	object	false
+observed	helpPaneTemplate
+argument	helpPaneTemplate	0	object	false
+argument	helpPaneTemplate	1	object	false
+argument	helpPaneTemplate	2	string	false
+plain	@syncfusion/ej2-ribbon	LauncherClickEventArgs
+member	@syncfusion/ej2-ribbon	LauncherClickEventArgs	groupId	property	false	false	false	string
+member	@syncfusion/ej2-ribbon	LauncherClickEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-ribbon	ExpandCollapseEventArgs
+member	@syncfusion/ej2-ribbon	ExpandCollapseEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-ribbon	ExpandCollapseEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-ribbon	LayoutSwitchedEventArgs
+member	@syncfusion/ej2-ribbon	LayoutSwitchedEventArgs	activeLayout	property	false	false	false	string
+member	@syncfusion/ej2-ribbon	LayoutSwitchedEventArgs	event	property	false	false	false	event:PointerEvent
+member	@syncfusion/ej2-ribbon	LayoutSwitchedEventArgs	name	property	false	false	false	string
+plain	@syncfusion/ej2-ribbon	TabSelectedEventArgs
+member	@syncfusion/ej2-ribbon	TabSelectedEventArgs	isContextual	property	false	false	false	boolean
+member	@syncfusion/ej2-ribbon	TabSelectedEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-ribbon	TabSelectedEventArgs	previousIndex	property	false	false	false	number
+member	@syncfusion/ej2-ribbon	TabSelectedEventArgs	selectedIndex	property	false	false	false	number
+plain	@syncfusion/ej2-ribbon	TabSelectingEventArgs
+member	@syncfusion/ej2-ribbon	TabSelectingEventArgs	cancel	property	false	false	false	boolean
+member	@syncfusion/ej2-ribbon	TabSelectingEventArgs	isContextual	property	false	false	false	boolean
+member	@syncfusion/ej2-ribbon	TabSelectingEventArgs	isInteracted	property	false	false	false	boolean
+member	@syncfusion/ej2-ribbon	TabSelectingEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-ribbon	TabSelectingEventArgs	previousIndex	property	false	false	false	number
+member	@syncfusion/ej2-ribbon	TabSelectingEventArgs	selectedIndex	property	false	false	false	number
+type	@syncfusion/ej2-ribbon	Ribbon.helpPaneTemplate
+plain	@syncfusion/ej2-ribbon	Ribbon.helpPaneTemplate
+fluent	@syncfusion/ej2-data	Query	addParams	true
+fluent	@syncfusion/ej2-data	Query	aggregate	true
+fluent	@syncfusion/ej2-data	Query	clone	false
+fluent	@syncfusion/ej2-data	Query	distinct	true
+fluent	@syncfusion/ej2-data	Query	expand	true
+fluent	@syncfusion/ej2-data	Query	foreignKey	true
+fluent	@syncfusion/ej2-data	Query	from	true
+fluent	@syncfusion/ej2-data	Query	group	true
+fluent	@syncfusion/ej2-data	Query	page	true
+fluent	@syncfusion/ej2-data	Query	range	true
+fluent	@syncfusion/ej2-data	Query	requiresCount	true
+fluent	@syncfusion/ej2-data	Query	search	true
+fluent	@syncfusion/ej2-data	Query	select	true
+fluent	@syncfusion/ej2-data	Query	setKey	true
+fluent	@syncfusion/ej2-data	Query	skip	true
+fluent	@syncfusion/ej2-data	Query	sortBy	true
+fluent	@syncfusion/ej2-data	Query	sortByDesc	true
+fluent	@syncfusion/ej2-data	Query	sortByForeignKey	true
+fluent	@syncfusion/ej2-data	Query	take	true
+fluent	@syncfusion/ej2-data	Query	where	true

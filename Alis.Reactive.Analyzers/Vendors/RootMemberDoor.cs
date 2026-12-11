@@ -89,7 +89,7 @@ internal sealed class RootMemberDoor
         var declaredBy = call.Arguments.FirstOrDefault(argument => argument.Parameter?.Name == "declaredBy");
         if (nameArgument?.Value.ConstantValue is not { HasValue: true } constant || declaredBy is not { IsImplicit: true, Value.ConstantValue: { HasValue: true, Value: string declaredName } }) return null;
         var name = constant.Value as string ?? CamelCase(declaredName);
-        if (!table.TryMember(module, type, name, context.CancellationToken, out var vendor)) return null;
+        if (!table.TryMember(module, type, name, call.Syntax.SyntaxTree.FilePath, context.CancellationToken, out var vendor)) return null;
         var member = author.AssociatedSymbol ?? author;
         ISymbol? definition = member switch
         {

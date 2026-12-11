@@ -30149,6 +30149,746 @@
     }
    ],
    "verdicts": []
+  },
+  {
+   "id": "M21.F73001",
+   "summary": "FusionQueryBuilder: one declaration of the Syncfusion QueryBuilder of @syncfusion/ej2-querybuilder by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionQueryBuilder(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a QueryBuilder slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionQueryBuilder declares the EJ2 QueryBuilder by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-querybuilder/src/query-builder/query-builder.d.ts:289), and Html.FusionQueryBuilder(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionQueryBuilder>(id) reaches it from any block.",
+     "doors": [
+      "M21.N73001",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's QueryBuilder as its TypeScript declares it (@syncfusion/ej2-querybuilder/src/query-builder/query-builder.d.ts, class QueryBuilder at :289), read member by member by the onboarding tool; and the browser.",
+   "defects": [
+    {
+     "id": "M21.X73001",
+     "rung": "behavior",
+     "defect": "The declaration's Change door listens to change, the event EJ2's QueryBuilder raises once a person adds, edits or removes a rule (@syncfusion/ej2-querybuilder/src/query-builder/query-builder.d.ts:390), its payload's Type naming the kind of change, insertRule for an added rule (@syncfusion/ej2-querybuilder/src/query-builder/query-builder.js:993); a door that names another event, or a render helper that renders the query builder at an id the plan does not name, leaves the page's handler unrun, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X73001",
+     "page": "A care record filter page whose FusionQueryBuilder of two rules, Ward equal North and Age greater than 80, is rendered by Html.FusionQueryBuilder(plan, \"care-record-filter\", b => ..), whose Change handler sets the element last-change's text to the payload's Type; last-change starts as No change.",
+     "gesture": "Click the Add Group/Condition button, whose label EJ2 writes as dropdownbutton, and choose Add Condition.",
+     "outcome": "last-change reads insertRule.",
+     "opposite": "Before the click, last-change reads No change.",
+     "defect": "The Change door names an event EJ2 never raises, or the helper renders the filter at an id the plan does not name, so the handler never runs and last-change keeps No change."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F73002",
+   "summary": "FusionRibbon: one declaration of the Syncfusion Ribbon of @syncfusion/ej2-ribbon by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionRibbon(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a Ribbon slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionRibbon declares the EJ2 Ribbon by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-ribbon/src/ribbon/base/ribbon.d.ts:15), and Html.FusionRibbon(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionRibbon>(id) reaches it from any block.",
+     "doors": [
+      "M21.N73002",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Ribbon as its TypeScript declares it (@syncfusion/ej2-ribbon/src/ribbon/base/ribbon.d.ts, class Ribbon at :15), read member by member by the onboarding tool; and the browser.",
+   "defects": [
+    {
+     "id": "M21.X73002",
+     "rung": "behavior",
+     "defect": "The declaration's TabSelected door listens to tabSelected, the event EJ2's Ribbon raises once a person opens a tab (@syncfusion/ej2-ribbon/src/ribbon/base/ribbon.d.ts:134), its payload's SelectedIndex the index of the tab opened; a door that names another event, or a render helper that renders the ribbon at an id the plan does not name, leaves the page's handler unrun, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X73002",
+     "page": "A care record ribbon page whose FusionRibbon of two tabs, Home and Insert, is rendered by Html.FusionRibbon(plan, \"care-record-ribbon\", b => ..), whose TabSelected handler sets the element opened-tab's text to the payload's SelectedIndex; opened-tab starts as None.",
+     "gesture": "Click the Insert tab, then the Home tab.",
+     "outcome": "opened-tab reads 1 after Insert and 0 after Home.",
+     "opposite": "Before a tab is clicked, opened-tab reads None.",
+     "defect": "The TabSelected door names an event EJ2 never raises, or the helper renders the ribbon at an id the plan does not name, so the handler never runs and opened-tab keeps None."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F73003",
+   "summary": "FusionChatUI: one declaration of the Syncfusion ChatUI of @syncfusion/ej2-interactive-chat by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionChatUI(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a ChatUI slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionChatUI declares the EJ2 ChatUI by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-interactive-chat/src/chat-ui/chat-ui.d.ts:528), and Html.FusionChatUI(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionChatUI>(id) reaches it from any block.",
+     "doors": [
+      "M21.N73003",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's ChatUI as its TypeScript declares it (@syncfusion/ej2-interactive-chat/src/chat-ui/chat-ui.d.ts, class ChatUI at :528), read member by member by the onboarding tool; and the browser.",
+   "defects": [
+    {
+     "id": "M21.X73003",
+     "rung": "behavior",
+     "defect": "The declaration's MessageSend door listens to messageSend, the event EJ2's ChatUI raises once a person sends a message (@syncfusion/ej2-interactive-chat/src/chat-ui/chat-ui.d.ts:783), its payload's Message holding the text sent; a door that names another event, or a render helper that renders the chat at an id the plan does not name, leaves the page's handler unrun, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X73003",
+     "page": "A family chat page whose FusionChatUI, Nurse Ada's conversation with Ruth Ellis, is rendered by Html.FusionChatUI(plan, \"family-chat\", b => ..), whose MessageSend handler sets the element last-sent's text to the payload's Message text; last-sent starts as Nothing sent.",
+     "gesture": "Type She ate well today in the message box and click Submit.",
+     "outcome": "last-sent reads She ate well today.",
+     "opposite": "Before the message is sent, last-sent reads Nothing sent.",
+     "defect": "The MessageSend door names an event EJ2 never raises, or the helper renders the chat at an id the plan does not name, so the handler never runs and last-sent keeps Nothing sent."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F73004",
+   "summary": "FusionInlineAIAssist: one declaration of the Syncfusion InlineAIAssist of @syncfusion/ej2-interactive-chat by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionInlineAIAssist(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a InlineAIAssist slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionInlineAIAssist declares the EJ2 InlineAIAssist by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-interactive-chat/src/inline-ai-assist/inline-ai-assist.d.ts:374), and Html.FusionInlineAIAssist(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionInlineAIAssist>(id) reaches it from any block.",
+     "doors": [
+      "M21.N73004",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's InlineAIAssist as its TypeScript declares it (@syncfusion/ej2-interactive-chat/src/inline-ai-assist/inline-ai-assist.d.ts, class InlineAIAssist at :374), read member by member by the onboarding tool; and the browser.",
+   "defects": [
+    {
+     "id": "M21.X73004",
+     "rung": "behavior",
+     "defect": "The declaration's ShowPopup door calls showPopup, which opens EJ2's InlineAIAssist beside its text (@syncfusion/ej2-interactive-chat/src/inline-ai-assist/inline-ai-assist.d.ts:666), and its PromptRequest door listens to promptRequest, the event EJ2 raises once a person asks a prompt (@syncfusion/ej2-interactive-chat/src/inline-ai-assist/inline-ai-assist.d.ts:527), its payload's Prompt the text asked; a door that names another member, or a render helper that renders the assist at an id the plan does not name, leaves the page's button and handler without effect, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X73004",
+     "page": "A note rewording page whose FusionInlineAIAssist relates to the note Ruth ate her breakfast, rendered by Html.FusionInlineAIAssist(plan, \"note-assist\", b => ..), whose Reword the note button's click calls ShowPopup and whose PromptRequest handler sets the element last-prompt's text to the payload's Prompt; last-prompt starts as Nothing asked.",
+     "gesture": "Click Reword the note, type Make it formal in the prompt box and press Enter.",
+     "outcome": "last-prompt reads Make it formal.",
+     "opposite": "Before the prompt is asked, last-prompt reads Nothing asked.",
+     "defect": "The ShowPopup or PromptRequest door names a member EJ2 does not hold, or the helper renders the assist at an id the plan does not name, so the prompt box never opens or the handler never runs and last-prompt keeps Nothing asked."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F73005",
+   "summary": "FusionTreeGrid: one declaration of the Syncfusion TreeGrid of @syncfusion/ej2-treegrid by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionTreeGrid(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a TreeGrid slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionTreeGrid declares the EJ2 TreeGrid by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-treegrid/src/treegrid/base/treegrid.d.ts:73), and Html.FusionTreeGrid(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionTreeGrid>(id) reaches it from any block.",
+     "doors": [
+      "M21.N73005",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's TreeGrid as its TypeScript declares it (@syncfusion/ej2-treegrid/src/treegrid/base/treegrid.d.ts, class TreeGrid at :73), read member by member by the onboarding tool; and the browser.",
+   "defects": [
+    {
+     "id": "M21.X73005",
+     "rung": "behavior",
+     "defect": "The declaration's RowSelected door listens to rowSelected, the event EJ2's TreeGrid raises once a person selects a row (@syncfusion/ej2-treegrid/src/treegrid/base/treegrid.d.ts:961), its payload's RowIndex naming the row's place among the rows shown; a door that names another event, or a render helper that renders the tree grid at an id the plan does not name, leaves the page's handler unrun, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X73005",
+     "page": "A resident tree page whose FusionTreeGrid shows the North ward with Ada and Ben under it and the South ward with Cy, rendered by Html.FusionTreeGrid(plan, \"resident-tree\", b => ..), whose RowSelected handler sets the element selected-row's text to the payload's RowIndex; selected-row starts as None.",
+     "gesture": "Click the cell Ben.",
+     "outcome": "selected-row reads 2.",
+     "opposite": "Before the click, selected-row reads None.",
+     "defect": "The RowSelected door names an event EJ2 never raises, or the helper renders the tree grid at an id the plan does not name, so the handler never runs and selected-row keeps None."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F73006",
+   "summary": "FusionGantt: one declaration of the Syncfusion Gantt of @syncfusion/ej2-gantt by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionGantt(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a Gantt slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionGantt declares the EJ2 Gantt by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-gantt/src/gantt/base/gantt.d.ts:84), and Html.FusionGantt(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionGantt>(id) reaches it from any block.",
+     "doors": [
+      "M21.N73006",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's Gantt as its TypeScript declares it (@syncfusion/ej2-gantt/src/gantt/base/gantt.d.ts, class Gantt at :84), read member by member by the onboarding tool; and the browser.",
+   "defects": [
+    {
+     "id": "M21.X73006",
+     "rung": "behavior",
+     "defect": "The declaration's RowSelected door listens to rowSelected, the event EJ2's Gantt raises once a person selects a task row (@syncfusion/ej2-gantt/src/gantt/base/gantt.d.ts:1442), its payload's RowIndex naming the row's place among the rows shown; a door that names another event, or a render helper that renders the Gantt chart at an id the plan does not name, leaves the page's handler unrun, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X73006",
+     "page": "A stay plan page whose FusionGantt shows Admission with Assessment and Care plan under it and Review after it, rendered by Html.FusionGantt(plan, \"stay-plan\", b => ..), whose RowSelected handler sets the element selected-task's text to the payload's RowIndex; selected-task starts as None.",
+     "gesture": "Click the cell Care plan.",
+     "outcome": "selected-task reads 2.",
+     "opposite": "Before the click, selected-task reads None.",
+     "defect": "The RowSelected door names an event EJ2 never raises, or the helper renders the Gantt chart at an id the plan does not name, so the handler never runs and selected-task keeps None."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F73007",
+   "summary": "FusionPivotFieldList: one declaration of the Syncfusion PivotFieldList of @syncfusion/ej2-pivotview by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionPivotFieldList(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a PivotFieldList slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionPivotFieldList declares the EJ2 PivotFieldList by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-pivotview/src/pivotfieldlist/base/field-list.d.ts:36), and Html.FusionPivotFieldList(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionPivotFieldList>(id) reaches it from any block.",
+     "doors": [
+      "M21.N73007",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's PivotFieldList as its TypeScript declares it (@syncfusion/ej2-pivotview/src/pivotfieldlist/base/field-list.d.ts, class PivotFieldList at :36), read member by member by the onboarding tool; and the browser.",
+   "defects": [
+    {
+     "id": "M21.X73007",
+     "rung": "behavior",
+     "defect": "The declaration's FieldDrop door listens to fieldDrop, the event EJ2's PivotFieldList raises once a person places a field in an axis (@syncfusion/ej2-pivotview/src/pivotfieldlist/base/field-list.d.ts:348), its payload's DropAxis naming the axis, values for a number field checked in the list (@syncfusion/ej2-pivotview/src/pivotfieldlist/renderer/tree-renderer.js:659); a door that names another event, or a render helper that renders the field list at an id the plan does not name, leaves the page's handler unrun, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X73007",
+     "page": "A census fields page whose FusionPivotFieldList, rendered fixed by Html.FusionPivotFieldList(plan, \"census-fields\", b => ..), lists Ward in rows and Residents in values over census rows that also carry Beds, and whose FieldDrop handler sets the element placed-in's text to the payload's DropAxis; placed-in starts as Nowhere.",
+     "gesture": "Check the field Beds in the list.",
+     "outcome": "placed-in reads values.",
+     "opposite": "Before the check, placed-in reads Nowhere.",
+     "defect": "The FieldDrop door names an event EJ2 never raises, or the helper renders the field list at an id the plan does not name, so the handler never runs and placed-in keeps Nowhere."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F73008",
+   "summary": "FusionFileManager: one declaration of the Syncfusion FileManager of @syncfusion/ej2-filemanager by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionFileManager(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a FileManager slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionFileManager declares the EJ2 FileManager by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-filemanager/src/file-manager/base/file-manager.d.ts:38), and Html.FusionFileManager(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionFileManager>(id) reaches it from any block.",
+     "doors": [
+      "M21.N73008",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's FileManager as its TypeScript declares it (@syncfusion/ej2-filemanager/src/file-manager/base/file-manager.d.ts, class FileManager at :38), read member by member by the onboarding tool; and the browser.",
+   "defects": [
+    {
+     "id": "M21.X73008",
+     "rung": "behavior",
+     "defect": "The declaration's Search door listens to search, the event EJ2's FileManager raises as a person types in its search box (@syncfusion/ej2-filemanager/src/file-manager/base/file-manager.d.ts:538), its payload's SearchText holding what was typed; a door that names another event, or a render helper that renders the file manager at an id the plan does not name, leaves the page's handler unrun, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X73008",
+     "page": "A care documents page whose FusionFileManager over local files, the Records folder holding Care plans and Ruth.txt, is rendered by Html.FusionFileManager(plan, \"care-documents\", b => ..), whose Search handler sets the element searched-for's text to the payload's SearchText; searched-for starts as Nothing.",
+     "gesture": "Type ruth in the box Search Records.",
+     "outcome": "searched-for reads ruth.",
+     "opposite": "Before the typing, searched-for reads Nothing.",
+     "defect": "The Search door names an event EJ2 never raises, or the helper renders the file manager at an id the plan does not name, so the handler never runs and searched-for keeps Nothing."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F73009",
+   "summary": "FusionBlockEditor: one declaration of the Syncfusion BlockEditor of @syncfusion/ej2-blockeditor by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionBlockEditor(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a BlockEditor slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionBlockEditor declares the EJ2 BlockEditor by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-blockeditor/src/blockeditor/base/blockeditor.d.ts:19), and Html.FusionBlockEditor(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionBlockEditor>(id) reaches it from any block.",
+     "doors": [
+      "M21.N73009",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's BlockEditor as its TypeScript declares it (@syncfusion/ej2-blockeditor/src/blockeditor/base/blockeditor.d.ts, class BlockEditor at :19), read member by member by the onboarding tool; and the browser.",
+   "defects": [
+    {
+     "id": "M21.X73009",
+     "rung": "behavior",
+     "defect": "The declaration's Focus door listens to focus, the event EJ2's BlockEditor raises once a person puts the caret in a block (@syncfusion/ej2-blockeditor/src/blockeditor/managers/event-manager.js:101) (@syncfusion/ej2-blockeditor/src/blockeditor/base/blockeditor.d.ts:303); a door that names another event, or a render helper that renders the block editor at an id the plan does not name, leaves the page's handler unrun, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X73009",
+     "page": "A handover note page whose FusionBlockEditor of two paragraphs, Ruth ate breakfast. and She walked to the garden., is rendered by Html.FusionBlockEditor(plan, \"handover-note\", b => ..), whose Focus handler sets the element note-state's text to Writing; note-state starts as Idle.",
+     "gesture": "Click the text Ruth ate breakfast.",
+     "outcome": "note-state reads Writing.",
+     "opposite": "Before the click, note-state reads Idle.",
+     "defect": "The Focus door names an event EJ2 never raises, or the helper renders the block editor at an id the plan does not name, so the handler never runs and note-state keeps Idle."
+    }
+   ],
+   "verdicts": []
+  },
+  {
+   "id": "M21.F73010",
+   "summary": "FusionImageEditor: one declaration of the Syncfusion ImageEditor of @syncfusion/ej2-image-editor by its JavaScript names, written by the onboarding tool from EJ2 33.1.47's TypeScript, each member a public one; and the render helper Html.FusionImageEditor(plan, elementId, build => ..), which renders it on EJ2's builder with an element id the view gives and a plan. Neither main nor the redesign holds a ImageEditor slice.",
+   "status": "new",
+   "types": [],
+   "claims": [],
+   "sentences": [
+    {
+     "line": "proposed",
+     "text": "FusionImageEditor declares the EJ2 ImageEditor by its JavaScript names as the onboarding tool reads them (@syncfusion/ej2-image-editor/src/image-editor/base/image-editor.d.ts:241), and Html.FusionImageEditor(plan, elementId, build => ..) renders it on EJ2's builder under the view's id, the rendered component's Reactive handles its events from the plan's start, and pipeline.Component<FusionImageEditor>(id) reaches it from any block.",
+     "doors": [
+      "M21.N73010",
+      "M12.N3",
+      "M12.N2"
+     ]
+    }
+   ],
+   "nodes": [
+    "obj",
+    "element",
+    "fn",
+    "get",
+    "do",
+    "call",
+    "lit",
+    "on"
+   ],
+   "writes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Fusion/FusionComponent.cs:12-27"
+    }
+   ],
+   "executes": [
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/vendor-driver.ts:10-93"
+    },
+    {
+     "line": "redesign",
+     "cite": "Alis.Reactive.Assets/runtime/objects/plan-objects.ts:34-62"
+    }
+   ],
+   "core": [
+    "Q17",
+    "Q5",
+    "Q2",
+    "Q7"
+   ],
+   "checker": [
+    "core:Q17",
+    "core:Q5"
+   ],
+   "meanings": [],
+   "oracle": "Syncfusion EJ2 33.1.47's ImageEditor as its TypeScript declares it (@syncfusion/ej2-image-editor/src/image-editor/base/image-editor.d.ts, class ImageEditor at :241), read member by member by the onboarding tool; and the browser.",
+   "defects": [
+    {
+     "id": "M21.X73010",
+     "rung": "behavior",
+     "defect": "The declaration's FileOpened door listens to fileOpened, the event EJ2's ImageEditor raises once a picture a person chooses is open (@syncfusion/ej2-image-editor/src/image-editor/action/draw.js:2646) (@syncfusion/ej2-image-editor/src/image-editor/base/image-editor.d.ts:803), its payload's FileName holding the chosen file's name without its extension; a door that names another event, or a render helper that renders the image editor at an id the plan does not name, leaves the page's handler unrun, against D17.13. The rewrite's slice is written by the tool from EJ2's declaration and its probe record, and its helper renders under the plan's id with the options the view sets."
+    }
+   ],
+   "promises": [
+    {
+     "for": "M21.X73010",
+     "page": "A ward photo page whose FusionImageEditor is rendered by Html.FusionImageEditor(plan, \"ward-photo\", b => ..), whose FileOpened handler sets the element opened-photo's text to the payload's FileName; opened-photo starts as None.",
+     "gesture": "Choose the picture ward.png in the editor's file input.",
+     "outcome": "opened-photo reads ward.",
+     "opposite": "Before the choice, opened-photo reads None.",
+     "defect": "The FileOpened door names an event EJ2 never raises, or the helper renders the image editor at an id the plan does not name, so the handler never runs and opened-photo keeps None."
+    }
+   ],
+   "verdicts": []
   }
  ]
 }

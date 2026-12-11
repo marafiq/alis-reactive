@@ -178,6 +178,11 @@ const refOf = (type, context, forceFunction = false) => {
   pending.push(entry);
   return entry.id;
 };
+const enumOf = (type) => {
+  if (!onboarding || (type.flags & ts.TypeFlags.EnumLiteral) === 0) return "";
+  const named = namedTypes.get(checker.getBaseTypeOfLiteralType(type));
+  return named !== undefined && named.kind === "enum" && (bySymbol.get(named.symbol)?.length ?? 0) === 1 ? named.id : "";
+};
 const sortedParts = (types) => [...new Set(types)].sort((left, right) => {
   const rank = (type) => (type.flags & ts.TypeFlags.Null) !== 0 ? 0 : (type.flags & ts.TypeFlags.Undefined) !== 0 ? 1 : 2;
   return rank(left) - rank(right) || compare(textOf(left), textOf(right));
@@ -199,11 +204,11 @@ const emitHolds = (ownerKind, ownerId, slot, types, context, addNull = false) =>
     else if (checker.isArrayType(type)) {
       for (const item of sortedParts(parts(checker.getTypeArguments(type)[0]))) {
         const object = (item.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0 && !checker.isArrayType(item) && !checker.isTupleType(item);
-        entries.push(["items", object ? refOf(item, context, calls([item]).length !== 0) : "", object ? "" : textOf(item)]);
+        entries.push(["items", object ? refOf(item, context, calls([item]).length !== 0) : enumOf(item), object ? "" : textOf(item)]);
       }
     } else if (checker.isTupleType(type)) entries.push(["other", "", textOf(type)]);
     else if ((type.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0) entries.push(["object", refOf(type, context), ""]);
-    else entries.push(["other", "", textOf(type)]);
+    else entries.push(["other", enumOf(type), textOf(type)]);
   }
   for (const [ordinal, entry] of entries.entries()) write("holds", ownerId + "/" + slot + "/" + ordinal, ownerKind, ownerId, slot, ordinal, ...entry);
   for (const [ordinal, constraint] of constraints) emitHolds("holds", ownerId + "/" + slot + "/" + ordinal, "constraint", parts(constraint), context);

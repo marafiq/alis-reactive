@@ -1,0 +1,19 @@
+@using Alis.Reactive.Conformance.App.Care
+@using Alis.Reactive.Fusion.FusionComponents
+@using Alis.Reactive.RenderingAndDelivery
+@using Alis.Reactive.TriggersAndPipelines
+@using Syncfusion.EJ2.InteractiveChat
+@model FamilyChat
+@{
+    Layout = "/Shared/_FusionLayout.cshtml";
+    ViewData["Title"] = "Family chat";
+    var plan = Html.ReactivePlan<FamilyChat>();
+}
+<h1>Family chat</h1>
+@(Html.FusionChatUI(plan, "family-chat", build => build
+        .HeaderText("Ruth Ellis")
+        .User(new ChatUIUser { Id = "nurse", User = Model.Nurse })
+        .Messages(new List<ChatUIMessage> { new() { Author = new ChatUIUser { Id = "family", User = "Ruth Ellis" }, Text = Model.Question } }))
+    .Reactive(chat => chat.MessageSend, (sent, pipeline) => pipeline.Element("last-sent").Text.Set(sent.Message.Text)))
+<p>Last message sent: <output id="last-sent" aria-label="Last message sent">Nothing sent</output></p>
+@Html.RenderPlan(plan)

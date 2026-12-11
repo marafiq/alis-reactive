@@ -1,0 +1,772 @@
+coverage	1
+FusionBlockEditorContentModel	properties	skip	a union of object %40syncfusion%2Fej2-blockeditor:BaseStylesProp@1, object %40syncfusion%2Fej2-blockeditor:ILabelContentSettings@1, object %40syncfusion%2Fej2-blockeditor:ILinkContentSettings@1, object %40syncfusion%2Fej2-blockeditor:IMentionContentSettings@1
+FusionBlockEditor	addBlock	door	3 overloads
+FusionBlockEditor	addEventListener	skip	EJ2 base plumbing
+FusionBlockEditor	afterPasteCleanup	door	Event<AfterPasteCleanupEventArgs>
+FusionBlockEditor	allowServerDataBinding	skip	EJ2 base plumbing
+FusionBlockEditor	appendTo	skip	EJ2 base plumbing
+FusionBlockEditor	backgroundColorSettings	door	LiveObject<BackgroundColorSettingsModel>
+FusionBlockEditor	beforeFileUpload	door	Event<BeforeUploadEventArgs>
+FusionBlockEditor	beforePasteCleanup	door	Event<BeforePasteCleanupEventArgs>
+FusionBlockEditor	blockActionMenuModule	skip	@hidden
+FusionBlockEditor	blockActionMenuSettings	door	LiveObject<BlockActionMenuSettingsModel>
+FusionBlockEditor	blockChanged	door	Event<BlockChangedEventArgs>
+FusionBlockEditor	blockContainer	skip	@hidden
+FusionBlockEditor	blockDragStart	door	Event<BlockDragEventArgs>
+FusionBlockEditor	blockDragging	door	Event<BlockDragEventArgs>
+FusionBlockEditor	blockDropped	door	Event<BlockDropEventArgs>
+FusionBlockEditor	blockManager	door	LiveObject<BlockManagerObject>
+FusionBlockEditor	blocks	door	LiveObjects<BlockModel>
+FusionBlockEditor	blur	door	Event<BlurEventArgs>
+FusionBlockEditor	codeBlockSettings	door	LiveObject<CodeBlockSettingsModel>
+FusionBlockEditor	commandMenuSettings	door	LiveObject<CommandMenuSettingsModel>
+FusionBlockEditor	contextMenuModule	skip	@hidden
+FusionBlockEditor	contextMenuSettings	door	LiveObject<ContextMenuSettingsModel>
+FusionBlockEditor	created	skip	EJ2 base plumbing
+FusionBlockEditor	cssClass	door	Property<string>
+FusionBlockEditor	currentContext	skip	EJ2 base plumbing
+FusionBlockEditor	dataBind	door	1 overload
+FusionBlockEditor	destroy	door	1 overload
+FusionBlockEditor	dialogRenderer	skip	@hidden
+FusionBlockEditor	disableToolbarItems	door	2 overloads
+FusionBlockEditor	dropdownListRenderer	skip	@hidden
+FusionBlockEditor	ej2StatePersistenceVersion	skip	EJ2 base plumbing
+FusionBlockEditor	element	door	LiveObject<HTMLElement>
+FusionBlockEditor	enableDragAndDrop	door	Property<bool>
+FusionBlockEditor	enableHtmlEncode	door	Property<bool>
+FusionBlockEditor	enableHtmlSanitizer	door	Property<bool>
+FusionBlockEditor	enablePersistence	door	Property<bool>
+FusionBlockEditor	enableRtl	door	Property<bool>
+FusionBlockEditor	enableToolbarItems	door	2 overloads
+FusionBlockEditor	eventManager	skip	@hidden
+FusionBlockEditor	executeToolbarAction	door	2 overloads
+FusionBlockEditor	fileUploadFailed	door	Event<FailureEventArgs>
+FusionBlockEditor	fileUploadSuccess	door	Event<FileUploadSuccessEventArgs>
+FusionBlockEditor	fileUploading	door	Event<UploadingEventArgs>
+FusionBlockEditor	floatingIconRenderer	skip	@hidden
+FusionBlockEditor	focus	door	Event<FocusEventArgs>
+FusionBlockEditor	focusIn	door	1 overload
+FusionBlockEditor	focusOut	door	1 overload
+FusionBlockEditor	fontColorSettings	door	LiveObject<FontColorSettingsModel>
+FusionBlockEditor	getBlock	door	1 overload
+FusionBlockEditor	getBlockCount	door	1 overload
+FusionBlockEditor	getCurrentFocusedBlockModel	skip	@hidden
+FusionBlockEditor	getDataAsHtml	door	2 overloads
+FusionBlockEditor	getDataAsJson	skip	a return that is a union
+FusionBlockEditor	getRange	door	1 overload
+FusionBlockEditor	getRootElement	door	1 overload
+FusionBlockEditor	getSelectedBlocks	door	1 overload
+FusionBlockEditor	height	door	WriteOnly<double>
+FusionBlockEditor	height	door	WriteOnly<string>
+FusionBlockEditor	ignoreCollectionWatch	skip	EJ2 base plumbing
+FusionBlockEditor	imageBlockSettings	door	LiveObject<ImageBlockSettingsModel>
+FusionBlockEditor	imageUploaderRenderer	skip	@hidden
+FusionBlockEditor	inlineContentInsertionModule	skip	@hidden
+FusionBlockEditor	inlineToolbarModule	skip	@hidden
+FusionBlockEditor	inlineToolbarSettings	door	LiveObject<InlineToolbarSettingsModel>
+FusionBlockEditor	intermediate	door	LiveObject<IntermediateObject>
+FusionBlockEditor	isAngular	skip	EJ2 base plumbing
+FusionBlockEditor	isDestroyed	door	Property<bool>
+FusionBlockEditor	isProtectedOnChange	skip	@hidden
+FusionBlockEditor	isReact	skip	EJ2 base plumbing
+FusionBlockEditor	isServerRendered	skip	EJ2 base plumbing
+FusionBlockEditor	isVue	skip	EJ2 base plumbing
+FusionBlockEditor	keyCommandMap	skip	@hidden
+FusionBlockEditor	keyConfig	door	Property<IReadOnlyDictionary<string, string>?>
+FusionBlockEditor	l10n	skip	@hidden
+FusionBlockEditor	labelSettings	door	LiveObject<LabelSettingsModel>
+FusionBlockEditor	linkModule	skip	@hidden
+FusionBlockEditor	locale	door	Property<string>
+FusionBlockEditor	mentionRenderer	skip	@hidden
+FusionBlockEditor	menubarRenderer	skip	@hidden
+FusionBlockEditor	moveBlock	door	1 overload
+FusionBlockEditor	onPropertyChanged	skip	@hidden
+FusionBlockEditor	parseHtmlToBlocks	door	1 overload
+FusionBlockEditor	pasteCleanupSettings	door	LiveObject<PasteCleanupSettingsModel>
+FusionBlockEditor	portals	skip	EJ2 base plumbing
+FusionBlockEditor	print	door	1 overload
+FusionBlockEditor	progressBarRenderer	skip	@hidden
+FusionBlockEditor	readOnly	door	Property<bool>
+FusionBlockEditor	refresh	door	1 overload
+FusionBlockEditor	removeBlock	door	1 overload
+FusionBlockEditor	removeEventListener	skip	EJ2 base plumbing
+FusionBlockEditor	renderBlocks	skip	@hidden
+FusionBlockEditor	renderBlocksFromJson	door	3 overloads
+FusionBlockEditor	renderTemplate	skip	@hidden
+FusionBlockEditor	root	skip	EJ2 base plumbing
+FusionBlockEditor	selectAllBlocks	door	1 overload
+FusionBlockEditor	selectBlock	door	1 overload
+FusionBlockEditor	selectRange	skip	parameter range has no usable type
+FusionBlockEditor	selectionChanged	door	Event<SelectionChangedEventArgs>
+FusionBlockEditor	serverDataBind	skip	EJ2 base plumbing
+FusionBlockEditor	setCursorPosition	door	1 overload
+FusionBlockEditor	setSelection	door	1 overload
+FusionBlockEditor	slashCommandModule	skip	@hidden
+FusionBlockEditor	tabRenderer	skip	@hidden
+FusionBlockEditor	tooltipRenderer	skip	@hidden
+FusionBlockEditor	transformSettings	door	LiveObject<TransformSettingsModel>
+FusionBlockEditor	undoRedoStack	door	Property<double>
+FusionBlockEditor	updateBlock	skip	parameter properties has no usable type
+FusionBlockEditor	updateEditorReadyOnlyState	skip	@hidden
+FusionBlockEditor	uploaderRenderer	skip	@hidden
+FusionBlockEditor	users	door	LiveObjects<UserModel>
+FusionBlockEditor	width	door	WriteOnly<double>
+FusionBlockEditor	width	door	WriteOnly<string>
+FusionBlockEditor	attachUnloadEvent	skip	@private
+FusionBlockEditor	createElement	skip	@private
+FusionBlockEditor	detachUnloadEvent	skip	@private
+FusionBlockEditor	getInjectedModules	skip	@private
+FusionBlockEditor	getLocalData	skip	@private
+FusionBlockEditor	getModuleName	skip	@private
+FusionBlockEditor	handleUnload	skip	@private
+FusionBlockEditor	isStringTemplate	skip	@private
+FusionBlockEditor	notify	skip	@private
+FusionBlockEditor	off	skip	@private
+FusionBlockEditor	on	skip	@private
+FusionBlockEditor	setProperties	skip	@private
+FusionBlockEditor	trigger	skip	@private
+FusionBlockEditor	triggerStateChange	skip	@private
+BlockModel	blockType	door	Property<FusionBlockEditorBlockType>
+BlockModel	content	door	LiveObjects<ContentModel>
+BlockModel	cssClass	door	Property<string>
+BlockModel	id	door	Property<string>
+BlockModel	indent	door	Property<double>
+BlockModel	parentId	door	Property<string>
+BlockModel	properties	skip	a union of object %40syncfusion%2Fej2-blockeditor:BaseChildrenProp@1, object %40syncfusion%2Fej2-blockeditor:IQuoteBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:ITableBlockSettings@1, weak, object %40syncfusion%2Fej2-blockeditor:BasePlaceholderProp@1, object %40syncfusion%2Fej2-blockeditor:IChecklistBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:ICodeBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:ICollapsibleBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:ICollapsibleHeadingBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:IDividerBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:IHeadingBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:IImageBlockSettings@1
+BlockModel	template	door	WriteOnly<string>
+BlockModel	template as a function	skip	a template the probe never saw called
+AfterPasteCleanupEventArgs	content	door	Property<string>
+BackgroundColorSettingsModel	colorCode	skip	untyped (any or Object), not observed by the probe
+BackgroundColorSettingsModel	columns	door	Property<double>
+BackgroundColorSettingsModel	default	door	Property<string>
+BackgroundColorSettingsModel	mode	door	Property<FusionBlockEditorColorModeType>
+BackgroundColorSettingsModel	modeSwitcher	door	Property<bool>
+BeforeUploadEventArgs	cancel	door	Property<bool>
+BeforeUploadEventArgs	currentRequest	door	ReadOnly<IReadOnlyList<IReadOnlyDictionary<string, string>>?>
+BeforeUploadEventArgs	customFormData	skip	the probe saw array
+BeforeUploadEventArgs	name	door	Property<string>
+BeforePasteCleanupEventArgs	cancel	door	Property<bool>
+BeforePasteCleanupEventArgs	content	door	Property<string>
+BlockActionMenuSettingsModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
+BlockActionMenuSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+BlockActionMenuSettingsModel	enable	door	Property<bool>
+BlockActionMenuSettingsModel	enableTooltip	door	Property<bool>
+BlockActionMenuSettingsModel	itemSelect	skip	an event of a nested object: only the component's own events are listened to
+BlockActionMenuSettingsModel	items	door	LiveObjects<BlockActionItemModel>
+BlockActionMenuSettingsModel	popupHeight	door	Property<string>
+BlockActionMenuSettingsModel	popupWidth	door	Property<string>
+BlockChangedEventArgs	changes	door	LiveObjects<BlockChange>
+BlockChangedEventArgs	name	door	Property<string>
+BlockDragEventArgs	blocks	door	LiveObjects<BlockModel>
+BlockDragEventArgs	cancel	door	Property<bool>
+BlockDragEventArgs	dropIndex	door	Property<int>
+BlockDragEventArgs	event	door	LiveObject<EventObject>
+BlockDragEventArgs	fromIndex	door	Property<IReadOnlyList<int>>
+BlockDragEventArgs	target	door	LiveObject<HTMLElement>
+BlockDragEventArgs	name	door	Property<string>
+BlockDropEventArgs	blocks	door	LiveObjects<BlockModel>
+BlockDropEventArgs	dropIndex	door	Property<int>
+BlockDropEventArgs	event	door	LiveObject<EventObject>
+BlockDropEventArgs	fromIndex	door	Property<IReadOnlyList<int>>
+BlockDropEventArgs	target	door	LiveObject<HTMLElement>
+BlockDropEventArgs	name	door	Property<string>
+BlockManagerObject	adjustViewForFocusedBlock	skip	@hidden
+BlockManagerObject	blockActionMenuModule	skip	a live object of a type EJ2 marks @hidden
+BlockManagerObject	blockActionMenuSettings	door	LiveObject<BlockActionMenuSettingsModel>
+BlockManagerObject	blockCommand	door	LiveObject<BlockCommand>
+BlockManagerObject	blockContainer	door	LiveObject<HTMLElement>
+BlockManagerObject	blockRenderer	door	LiveObject<BlockRenderer>
+BlockManagerObject	blockService	door	LiveObject<BlockService>
+BlockManagerObject	blocks	door	LiveObjects<BlockModel>
+BlockManagerObject	clipboardAction	door	LiveObject<ClipboardAction>
+BlockManagerObject	codeBlockSettings	door	LiveObject<CodeBlockSettingsModel>
+BlockManagerObject	commandMenuSettings	door	LiveObject<CommandMenuSettingsModel>
+BlockManagerObject	contextMenuModule	skip	a live object of a type EJ2 marks @hidden
+BlockManagerObject	contextMenuSettings	door	LiveObject<ContextMenuSettingsModel>
+BlockManagerObject	currentFocusedBlock	door	LiveObject<HTMLElement>
+BlockManagerObject	currentHoveredBlock	door	LiveObject<HTMLElement>
+BlockManagerObject	destroy	door	1 overload
+BlockManagerObject	dragAndDropAction	door	LiveObject<DragAndDropAction>
+BlockManagerObject	editorMethods	door	LiveObject<BlockEditorMethods>
+BlockManagerObject	enableDragAndDrop	door	Property<bool>
+BlockManagerObject	eventAction	door	LiveObject<EventAction>
+BlockManagerObject	eventService	door	LiveObject<EventService>
+FusionBlockEditorCommandOptions	state	skip	holds weak
+BlockManagerObject	execCommand	door	1 overload
+BlockManagerObject	floatingIconAction	door	LiveObject<FloatingIcon>
+BlockManagerObject	formattingAction	door	LiveObject<FormattingAction>
+BlockManagerObject	getBlockElementById	skip	@hidden
+BlockManagerObject	getEditorBlocks	skip	@hidden
+BlockManagerObject	getPlaceholderValue	skip	@hidden
+BlockManagerObject	imageBlockSettings	door	LiveObject<ImageBlockSettingsModel>
+BlockManagerObject	initialize	door	1 overload
+BlockManagerObject	initializeKeyBindings	door	1 overload
+BlockManagerObject	inlineContentInsertionModule	skip	a type EJ2 declares twice under one name in one module, which the vendor contract cannot tell apart
+BlockManagerObject	inlineToolbarModule	skip	a live object of a type EJ2 marks @hidden
+BlockManagerObject	inlineToolbarSettings	door	LiveObject<InlineToolbarSettingsModel>
+BlockManagerObject	isEntireEditorSelected	door	Property<bool>
+BlockManagerObject	isPopupOpenedOnAddIconClick	door	Property<bool>
+BlockManagerObject	keyCommandMap	skip	holds other Map
+BlockManagerObject	keyConfig	door	Property<IReadOnlyDictionary<string, string>>
+BlockManagerObject	labelSettings	door	LiveObject<LabelSettingsModel>
+BlockManagerObject	lastHighlightedBlockId	door	Property<string?>
+BlockManagerObject	linkModule	skip	a live object of a type EJ2 marks @hidden
+BlockManagerObject	listPlugin	door	LiveObject<ListPlugin>
+BlockManagerObject	localeJson	skip	untyped (any or Object), not observed by the probe
+BlockManagerObject	mentionAction	door	LiveObject<MentionAction>
+BlockManagerObject	nodeCutter	door	LiveObject<NodeCutter>
+BlockManagerObject	nodeSelection	door	LiveObject<NodeSelection>
+BlockManagerObject	observer	door	LiveObject<Observer>
+BlockManagerObject	pasteCleanupSettings	door	LiveObject<PasteCleanupSettingsModel>
+BlockManagerObject	popupRenderer	skip	a live object of a type EJ2 marks @hidden
+BlockManagerObject	previousSelection	door	LiveObject<IBlockSelectionState>
+BlockManagerObject	readOnly	door	Property<bool>
+BlockManagerObject	refreshPlaceholder	skip	@hidden
+BlockManagerObject	removeAndNullify	door	1 overload
+BlockManagerObject	removeFocusAndUIForBlock	skip	@hidden
+BlockManagerObject	rootEditorElement	door	LiveObject<HTMLElement>
+BlockManagerObject	scrollParentElements	skip	@hidden
+BlockManagerObject	selectionOverlay	door	LiveObject<SelectionOverlay>
+BlockManagerObject	serializeValue	skip	@hidden
+BlockManagerObject	setCursorAfterBulkBlockAddition	skip	@hidden
+BlockManagerObject	setEditorBlocks	skip	@hidden
+BlockManagerObject	setFocusAndUIForNewBlock	skip	@hidden
+BlockManagerObject	setFocusToBlock	skip	@hidden
+BlockManagerObject	slashCommandModule	skip	a live object of a type EJ2 marks @hidden
+BlockManagerObject	stateManager	door	LiveObject<StateManager>
+BlockManagerObject	tableSelectionManager	door	LiveObject<TableSelectionManager>
+BlockManagerObject	tableService	skip	a live object of a type EJ2 marks @hidden
+BlockManagerObject	togglePlaceholder	skip	@hidden
+BlockManagerObject	undoRedoAction	door	LiveObject<UndoRedoAction>
+BlockManagerObject	undoRedoStack	door	Property<double>
+BlockManagerObject	updateContext	skip	parameter BlockEditorObj has no usable type
+BlockManagerObject	updateFocusAndCursor	skip	@hidden
+BlockManagerObject	updateTimer	door	Property<double>
+BlockManagerObject	users	door	LiveObjects<UserModel>
+BlurEventArgs	blockId	door	Property<string>
+BlurEventArgs	event	door	LiveObject<EventObject>
+BlurEventArgs	name	door	Property<string>
+CodeBlockSettingsModel	defaultLanguage	door	Property<string>
+CodeBlockSettingsModel	languages	door	LiveObjects<CodeLanguageModel>
+CommandMenuSettingsModel	commands	door	LiveObjects<CommandItemModel>
+CommandMenuSettingsModel	filtering	skip	an event of a nested object: only the component's own events are listened to
+CommandMenuSettingsModel	itemSelect	skip	an event of a nested object: only the component's own events are listened to
+CommandMenuSettingsModel	popupHeight	door	Property<string>
+CommandMenuSettingsModel	popupWidth	door	Property<string>
+ContextMenuSettingsModel	beforeClose	skip	an event of a nested object: only the component's own events are listened to
+ContextMenuSettingsModel	beforeOpen	skip	an event of a nested object: only the component's own events are listened to
+ContextMenuSettingsModel	enable	door	Property<bool>
+ContextMenuSettingsModel	itemSelect	skip	an event of a nested object: only the component's own events are listened to
+ContextMenuSettingsModel	itemTemplate	door	WriteOnly<string>
+ContextMenuSettingsModel	itemTemplate as a function	skip	a template the probe never saw called
+ContextMenuSettingsModel	items	door	LiveObjects<ContextMenuItemModel>
+ContextMenuSettingsModel	showItemOnClick	door	Property<bool>
+HTMLElement	blur	door	1 overload
+HTMLElement	className	door	Property<string>
+HTMLElement	click	door	1 overload
+HTMLElement	clientHeight	door	ReadOnly<double>
+HTMLElement	clientWidth	door	ReadOnly<double>
+HTMLElement	focus	door	1 overload
+HTMLElement	getAttribute	door	1 overload
+HTMLElement	hasAttribute	door	1 overload
+HTMLElement	id	door	Property<string>
+HTMLElement	innerText	door	Property<string>
+HTMLElement	nodeName	door	ReadOnly<string>
+HTMLElement	nodeType	door	ReadOnly<double>
+HTMLElement	offsetHeight	door	ReadOnly<double>
+HTMLElement	offsetLeft	door	ReadOnly<double>
+HTMLElement	offsetTop	door	ReadOnly<double>
+HTMLElement	offsetWidth	door	ReadOnly<double>
+HTMLElement	scrollHeight	door	ReadOnly<double>
+HTMLElement	scrollLeft	door	Property<double>
+HTMLElement	scrollTop	door	Property<double>
+HTMLElement	scrollWidth	door	ReadOnly<double>
+HTMLElement	tagName	door	ReadOnly<string>
+HTMLElement	textContent	door	Property<string>
+HTMLElement	title	door	Property<string>
+FailureEventArgs	chunkIndex	door	Property<int>
+FailureEventArgs	chunkSize	door	Property<double>
+FailureEventArgs	e	door	LiveObject<ProgressEvent>
+FailureEventArgs	event	skip	untyped (any or Object), not observed by the probe
+FailureEventArgs	file	door	LiveObject<FileInfo>
+FailureEventArgs	operation	door	Property<string>
+FailureEventArgs	response	door	LiveObject<ResponseEventArgs>
+FailureEventArgs	statusText	door	Property<string>
+FailureEventArgs	totalChunk	door	Property<double>
+FailureEventArgs	name	door	Property<string>
+FileUploadSuccessEventArgs	chunkIndex	door	Property<int>
+FileUploadSuccessEventArgs	chunkSize	door	Property<double>
+FileUploadSuccessEventArgs	e	door	LiveObject<ProgressEvent>
+FileUploadSuccessEventArgs	event	skip	untyped (any or Object), not observed by the probe
+FileUploadSuccessEventArgs	file	door	LiveObject<FileInfo>
+FileUploadSuccessEventArgs	fileUrl	door	Property<string>
+FileUploadSuccessEventArgs	operation	door	Property<string>
+FileUploadSuccessEventArgs	response	door	LiveObject<ResponseEventArgs>
+FileUploadSuccessEventArgs	statusText	door	Property<string>
+FileUploadSuccessEventArgs	totalChunk	door	Property<double>
+FileUploadSuccessEventArgs	name	door	Property<string>
+UploadingEventArgs	cancel	door	Property<bool>
+UploadingEventArgs	chunkSize	door	Property<double>
+UploadingEventArgs	currentChunkIndex	door	Property<int>
+UploadingEventArgs	currentRequest	skip	holds other XMLHttpRequest
+UploadingEventArgs	customFormData	skip	the probe saw array
+UploadingEventArgs	fileData	door	LiveObject<FileInfo>
+UploadingEventArgs	name	door	Property<string>
+FocusEventArgs	blockId	door	Property<string>
+FocusEventArgs	event	door	LiveObject<EventObject>
+FocusEventArgs	selectionRange	skip	holds other [number, number]
+FocusEventArgs	name	door	Property<string>
+FontColorSettingsModel	colorCode	skip	untyped (any or Object), not observed by the probe
+FontColorSettingsModel	columns	door	Property<double>
+FontColorSettingsModel	default	door	Property<string>
+FontColorSettingsModel	mode	door	Property<FusionBlockEditorColorModeType>
+FontColorSettingsModel	modeSwitcher	door	Property<bool>
+ImageBlockSettingsModel	allowedTypes	door	Property<IReadOnlyList<string>>
+ImageBlockSettingsModel	enableResize	door	Property<bool>
+ImageBlockSettingsModel	height	door	WriteOnly<double>
+ImageBlockSettingsModel	height	door	WriteOnly<string>
+ImageBlockSettingsModel	maxFileSize	door	Property<double>
+ImageBlockSettingsModel	maxHeight	door	WriteOnly<double>
+ImageBlockSettingsModel	maxHeight	door	WriteOnly<string>
+ImageBlockSettingsModel	maxWidth	door	WriteOnly<double>
+ImageBlockSettingsModel	maxWidth	door	WriteOnly<string>
+ImageBlockSettingsModel	minHeight	door	WriteOnly<double>
+ImageBlockSettingsModel	minHeight	door	WriteOnly<string>
+ImageBlockSettingsModel	minWidth	door	WriteOnly<double>
+ImageBlockSettingsModel	minWidth	door	WriteOnly<string>
+ImageBlockSettingsModel	path	door	Property<string>
+ImageBlockSettingsModel	saveFormat	door	Property<FusionBlockEditorSaveFormat>
+ImageBlockSettingsModel	saveUrl	door	Property<string>
+ImageBlockSettingsModel	width	door	WriteOnly<double>
+ImageBlockSettingsModel	width	door	WriteOnly<string>
+InlineToolbarSettingsModel	enable	door	Property<bool>
+InlineToolbarSettingsModel	itemClick	skip	an event of a nested object: only the component's own events are listened to
+InlineToolbarSettingsModel	items	door	Property<IReadOnlyList<string>>
+InlineToolbarSettingsModel	items	door	LiveObjects<IToolbarItemModel>
+InlineToolbarSettingsModel	popupWidth	door	WriteOnly<double>
+InlineToolbarSettingsModel	popupWidth	door	WriteOnly<string>
+IntermediateObject	processActions	skip	@hidden
+IntermediateObject	unWireGlobalEvents	skip	@hidden
+IntermediateObject	wireGlobalEvents	skip	@hidden
+LabelSettingsModel	items	door	LiveObjects<LabelItemModel>
+LabelSettingsModel	triggerChar	door	Property<string>
+PasteCleanupSettingsModel	allowedStyles	door	Property<IReadOnlyList<string>>
+PasteCleanupSettingsModel	deniedTags	door	Property<IReadOnlyList<string>>
+PasteCleanupSettingsModel	keepFormat	door	Property<bool>
+PasteCleanupSettingsModel	plainText	door	Property<bool>
+SelectionChangedEventArgs	event	door	LiveObject<EventObject>
+SelectionChangedEventArgs	previousRange	skip	holds other [number, number]
+SelectionChangedEventArgs	range	skip	holds other [number, number]
+SelectionChangedEventArgs	name	door	Property<string>
+Node	nodeName	door	ReadOnly<string>
+Node	nodeType	door	ReadOnly<double>
+Node	textContent	door	Property<string?>
+TransformSettingsModel	itemSelect	skip	an event of a nested object: only the component's own events are listened to
+TransformSettingsModel	items	door	Property<IReadOnlyList<string>>
+TransformSettingsModel	items	door	WriteOnly<IReadOnlyList<FusionBlockEditorTransformItemModel>>
+TransformSettingsModel	popupHeight	door	Property<string>
+TransformSettingsModel	popupWidth	door	Property<string>
+UserModel	avatarBgColor	door	Property<string>
+UserModel	avatarUrl	door	Property<string>
+UserModel	cssClass	door	Property<string>
+UserModel	id	door	Property<string>
+UserModel	user	door	Property<string>
+ContentModel	content	door	Property<string>
+ContentModel	contentType	door	Property<FusionBlockEditorContentType>
+ContentModel	properties	skip	a union of object %40syncfusion%2Fej2-blockeditor:BaseStylesProp@1, object %40syncfusion%2Fej2-blockeditor:ILabelContentSettings@1, object %40syncfusion%2Fej2-blockeditor:ILinkContentSettings@1, object %40syncfusion%2Fej2-blockeditor:IMentionContentSettings@1
+BlockActionItemModel	disabled	door	Property<bool>
+BlockActionItemModel	iconCss	door	Property<string>
+BlockActionItemModel	id	door	Property<string>
+BlockActionItemModel	label	door	Property<string>
+BlockActionItemModel	shortcut	door	Property<string>
+BlockActionItemModel	tooltip	door	Property<string>
+BlockChange	action	door	Property<FusionBlockEditorBlockAction>
+BlockChange	data	door	LiveObject<BlockData>
+EventObject	isTrusted	door	ReadOnly<bool>
+EventObject	preventDefault	door	1 overload
+EventObject	stopPropagation	door	1 overload
+EventObject	type	door	ReadOnly<string>
+BlockCommand	addBlock	skip	@hidden
+BlockCommand	addBulkBlocks	skip	@hidden
+BlockCommand	createDefaultEmptyBlock	skip	@hidden
+BlockCommand	deleteBlock	skip	@hidden
+BlockCommand	deleteBlockAtCursor	skip	@hidden
+BlockCommand	deleteNonMergableBlock	skip	@hidden
+BlockCommand	destroy	door	1 overload
+BlockCommand	duplicateBlock	skip	@hidden
+BlockCommand	getContentModelForFragment	skip	@hidden
+BlockCommand	getDestinationBlockDataForMove	skip	@hidden
+BlockCommand	handleBlockIndentation	skip	@hidden
+FusionBlockEditorTransformBlockInteraction	block	skip	holds object %40syncfusion%2Fej2-blockeditor:BlockModel@1
+FusionBlockEditorTransformBlockInteraction	blockElement	skip	holds element lib.dom:HTMLElement@1
+FusionBlockEditorTransformBlockInteraction	oldBlockModel	skip	holds object %40syncfusion%2Fej2-blockeditor:BlockModel@1
+FusionBlockEditorTransformBlockInteraction	props	skip	a union of object %40syncfusion%2Fej2-blockeditor:BaseChildrenProp@1, object %40syncfusion%2Fej2-blockeditor:BasePlaceholderProp@1, object %40syncfusion%2Fej2-blockeditor:ITableBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:IChecklistBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:ICodeBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:ICollapsibleBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:ICollapsibleHeadingBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:IDividerBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:IHeadingBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:IImageBlockSettings@1, object %40syncfusion%2Fej2-blockeditor:IQuoteBlockSettings@1
+BlockCommand	handleBlockTransformation	door	1 overload
+BlockCommand	handleEntireBlockDeletion	skip	@hidden
+BlockCommand	handleMultipleBlockDeletion	skip	@hidden
+BlockCommand	handleSelectiveDeletions	skip	@hidden
+BlockCommand	moveBlock	skip	@hidden
+BlockCommand	splitBlock	skip	@hidden
+BlockCommand	transformBlock	skip	@hidden
+BlockCommand	transformBlockToParagraph	skip	@hidden
+BlockCommand	transformBlocksForSelection	skip	@hidden
+BlockCommand	transformToggleBlocksAsRegular	door	1 overload
+BlockRenderer	calloutRenderer	skip	@hidden
+BlockRenderer	clearEditorAndRenderDefaultBlock	skip	@hidden
+BlockRenderer	codeRenderer	skip	@hidden
+BlockRenderer	collapsibleRenderer	skip	@hidden
+BlockRenderer	commonBlocksRenderer	skip	@hidden
+BlockRenderer	contentRenderer	skip	@hidden
+BlockRenderer	createAndReplaceBlockElement	skip	@hidden
+BlockRenderer	createBlockElement	skip	@hidden
+BlockRenderer	destroy	door	1 overload
+BlockRenderer	handleBlockUIUpdates	skip	parameter options has no usable type
+BlockRenderer	headingRenderer	skip	@hidden
+BlockRenderer	imageRenderer	skip	@hidden
+BlockRenderer	insertBlockElementInDOM	skip	@hidden
+BlockRenderer	isEntireBlocksRendering	skip	@hidden
+BlockRenderer	listRenderer	skip	@hidden
+BlockRenderer	paragraphRenderer	skip	@hidden
+BlockRenderer	quoteRenderer	skip	@hidden
+BlockRenderer	reRenderBlockContent	skip	@hidden
+BlockRenderer	renderBlockContent	skip	@hidden
+BlockRenderer	renderBlocks	skip	@hidden
+BlockRenderer	renderNestedTypeBlockContent	skip	@hidden
+BlockRenderer	tableRenderer	skip	@hidden
+BlockRenderer	updateBlockCssClass	skip	@hidden
+BlockRenderer	updateBlockIndentAttribute	skip	@hidden
+BlockService	addBlock	skip	@hidden
+BlockService	applyIndentation	skip	@hidden
+BlockService	applyLineBreak	skip	@hidden
+BlockService	applyLinkFormatting	skip	@hidden
+BlockService	assignParentIdToBlocks	skip	@hidden
+BlockService	blocks	door	LiveObjects<BlockModel>
+BlockService	duplicateBlock	skip	@hidden
+BlockService	gatherBlocksInfoForMove	skip	@hidden
+BlockService	generateNewIdsForBlock	skip	@hidden
+BlockService	getBlocks	skip	@hidden
+BlockService	getIndexToAdjust	skip	@hidden
+BlockService	moveBlocks	skip	@hidden
+BlockService	removeBlock	skip	@hidden
+BlockService	removeBlocksForMove	skip	@hidden
+BlockService	replaceBlock	skip	@hidden
+BlockService	setBlocks	skip	@hidden
+BlockService	toggleContentStyles	skip	@hidden
+BlockService	updateBlock	skip	@hidden
+BlockService	updateContent	skip	@hidden
+ClipboardAction	clipboardCleanupModule	skip	@hidden
+ClipboardAction	destroy	door	1 overload
+ClipboardAction	getClipboardPayload	skip	@hidden
+ClipboardAction	getTablePayload	door	1 overload
+FusionBlockEditorTableColumnModel	width	skip	a union of value double, value string
+FusionBlockEditorTableCellModel	blocks	skip	holds objects %40syncfusion%2Fej2-blockeditor:BlockModel@1
+FusionBlockEditorTableRowModel	height	skip	a union of value double, value string
+FusionBlockEditorTableBlockSettings	width	skip	a union of value double, value string
+ClipboardAction	handleCellPasteInsideTable	door	2 overloads
+ClipboardAction	handleContextCopy	skip	@hidden
+ClipboardAction	handleContextCut	skip	@hidden
+ClipboardAction	handleContextPaste	skip	@hidden
+ClipboardAction	handleCopy	skip	@hidden
+ClipboardAction	handleCut	skip	@hidden
+ClipboardAction	handleMultiBlocksPaste	skip	@hidden
+ClipboardAction	handlePaste	skip	@hidden
+ClipboardAction	isClipboardEmpty	skip	@hidden
+ClipboardAction	performCutOperation	door	1 overload
+FusionBlockEditorClipboardPayloadOptions	e	skip	holds object lib.dom:ClipboardEvent@1
+FusionBlockEditorClipboardPayloadOptions	file	skip	a union of other Blob, other File
+ClipboardAction	performPasteOperation	door	1 overload
+DragAndDropAction	destroy	door	1 overload
+DragAndDropAction	unwireDragEvents	door	1 overload
+DragAndDropAction	wireDragEvents	door	1 overload
+BlockEditorMethods	addBlock	door	4 overloads
+BlockEditorMethods	enableDisableToolbarItems	door	2 overloads
+BlockEditorMethods	executeToolbarAction	door	2 overloads
+BlockEditorMethods	focusIn	door	1 overload
+BlockEditorMethods	focusOut	door	1 overload
+BlockEditorMethods	getBlock	door	1 overload
+BlockEditorMethods	getBlockCount	door	1 overload
+BlockEditorMethods	getDataAsHtml	door	2 overloads
+BlockEditorMethods	getDataAsJson	skip	a return that is a union
+BlockEditorMethods	getRange	door	1 overload
+BlockEditorMethods	getSelectedBlocks	door	1 overload
+BlockEditorMethods	moveBlock	door	1 overload
+BlockEditorMethods	parseHtmlToBlocks	door	1 overload
+BlockEditorMethods	print	door	1 overload
+BlockEditorMethods	removeBlock	door	1 overload
+BlockEditorMethods	renderBlocksFromJson	door	1 overload
+BlockEditorMethods	replaceAllBlocks	skip	@hidden
+BlockEditorMethods	selectAllBlocks	door	1 overload
+BlockEditorMethods	selectBlock	door	1 overload
+BlockEditorMethods	selectRange	skip	parameter range has no usable type
+BlockEditorMethods	setCursorPosition	door	1 overload
+BlockEditorMethods	setSelection	door	1 overload
+BlockEditorMethods	updateBlock	skip	parameter properties has no usable type
+EventAction	destroy	door	1 overload
+EventAction	isAnyPopupOpen	door	1 overload
+EventAction	unWireGlobalEvents	skip	@hidden
+EventAction	wireGlobalEvents	skip	@hidden
+EventService	addChange	skip	@hidden
+EventService	getChanges	skip	@hidden
+FloatingIcon	destroy	door	1 overload
+FloatingIcon	floatingIconContainer	door	LiveObject<HTMLElement>
+FloatingIcon	hideDragIconForEmptyBlock	skip	@hidden
+FloatingIcon	hideFloatingIcons	skip	@hidden
+FloatingIcon	showFloatingIcons	skip	@hidden
+FloatingIcon	unWireGlobalEvents	door	1 overload
+FloatingIcon	wireGlobalEvents	door	1 overload
+FormattingAction	activeInlineFormats	skip	@hidden
+FormattingAction	destroy	door	1 overload
+FormattingAction	execCommand	skip	@hidden
+FormattingAction	handleTypingWithActiveFormats	skip	@hidden
+FormattingAction	lastRemovedFormat	skip	@hidden
+FormattingAction	nodeSelection	skip	@hidden
+FormattingAction	toggleActiveFormats	skip	@hidden
+ListPlugin	handleListKeyActions	skip	@hidden
+ListPlugin	handleListTriggerKey	skip	@hidden
+ListPlugin	recalculateMarkersForListItems	skip	@hidden
+ListPlugin	updateListItemMarkers	skip	@hidden
+MentionAction	cleanMentionArtifacts	skip	@hidden
+MentionAction	onMentionOpen	door	1 overload
+MentionAction	removeMentionQueryKeysFromModel	skip	@hidden
+NodeCutter	getSpliceNode	skip	parameter range has no usable type
+NodeCutter	splitContent	skip	@hidden
+NodeSelection	checkIsEntireEditorSelected	skip	@hidden
+NodeSelection	clearSelection	skip	@hidden
+NodeSelection	createRangeWithOffsets	skip	@hidden
+NodeSelection	editorWrapper	door	LiveObject<HTMLElement>
+NodeSelection	getNodeFromSelection	skip	@hidden
+NodeSelection	getRange	skip	@hidden
+NodeSelection	getSelectedText	skip	@hidden
+NodeSelection	getSelection	skip	@hidden
+NodeSelection	getSelectionPosition	skip	@hidden
+NodeSelection	getStoredBackupRange	skip	@hidden
+NodeSelection	getStoredRange	skip	@hidden
+NodeSelection	isCollapsed	skip	@hidden
+NodeSelection	restoreSelection	door	1 overload
+NodeSelection	saveSelection	door	1 overload
+NodeSelection	savedSelectionState	door	LiveObject<IBlockSelectionState>
+NodeSelection	selectionContainsNodeType	skip	@hidden
+NodeSelection	storeCurrentRange	skip	@hidden
+Observer	dateReviver	skip	parameter key has no usable type
+Observer	destroy	door	1 overload
+Observer	isJson	door	1 overload
+Observer	notify	door	1 overload
+Observer	off	door	1 overload
+Observer	offIntlEvents	door	1 overload
+Observer	on	skip	parameter handler has no usable type
+IBlockSelectionState	endBlockId	door	Property<string>
+IBlockSelectionState	endContainerPath	door	Property<IReadOnlyList<double>>
+IBlockSelectionState	endOffset	door	Property<double>
+IBlockSelectionState	isCollapsed	door	Property<bool>
+IBlockSelectionState	startBlockId	door	Property<string>
+IBlockSelectionState	startContainerPath	door	Property<IReadOnlyList<double>>
+IBlockSelectionState	startOffset	door	Property<double>
+SelectionOverlay	clearSelectionOverlay	door	1 overload
+SelectionOverlay	destroy	door	1 overload
+SelectionOverlay	hide	door	1 overload
+SelectionOverlay	reposition	door	1 overload
+SelectionOverlay	selectionOverlayInfo	skip	holds other an object type EJ2 does not name, which the vendor contract cannot hold
+SelectionOverlay	show	door	1 overload
+StateManager	populateUniqueIds	skip	@hidden
+StateManager	updateContentOnUserTyping	skip	@hidden
+StateManager	updateManagerBlocks	skip	@hidden
+TableSelectionManager	attachTableEvents	door	1 overload
+TableSelectionManager	getAllCellBlocks	door	1 overload
+TableSelectionManager	getSelectedCellBlocks	door	1 overload
+UndoRedoAction	adjustUndoRedoStacks	skip	@hidden
+UndoRedoAction	applyNextRedoSibling	door	1 overload
+UndoRedoAction	applyNextUndoSibling	door	1 overload
+UndoRedoAction	beginBatchTransform	skip	@hidden
+UndoRedoAction	canRedo	skip	@hidden
+UndoRedoAction	canUndo	skip	@hidden
+UndoRedoAction	clear	skip	@hidden
+UndoRedoAction	destroy	door	1 overload
+UndoRedoAction	endBatchTransform	skip	@hidden
+UndoRedoAction	getIsBatchMode	skip	@hidden
+UndoRedoAction	index	skip	@hidden
+UndoRedoAction	isRedoing	skip	@hidden
+UndoRedoAction	isUndoing	skip	@hidden
+UndoRedoAction	processUndoRedoAction	skip	@hidden
+UndoRedoAction	pushActionIntoUndoStack	skip	@hidden
+UndoRedoAction	redo	skip	@hidden
+UndoRedoAction	restoreSelectionState	skip	@hidden
+UndoRedoAction	trackBlockAdditionForUndoRedo	skip	@hidden
+UndoRedoAction	trackBlockMoveForUndoRedo	skip	@hidden
+UndoRedoAction	trackBlockRemovalForUndoRedo	skip	@hidden
+UndoRedoAction	trackBlockTransformForUndoRedo	skip	@hidden
+UndoRedoAction	trackBulkColumnDeletionForUndoRedo	skip	@hidden
+UndoRedoAction	trackBulkRowDeletionForUndoRedo	skip	@hidden
+UndoRedoAction	trackCheckedStateForUndoRedo	door	1 overload
+UndoRedoAction	trackClipboardPasteForUndoRedo	skip	@hidden
+UndoRedoAction	trackContentChangedForUndoRedo	door	1 overload
+UndoRedoAction	trackExpandedStateForUndoRedo	skip	@hidden
+UndoRedoAction	trackFormattingForUndoRedo	skip	parameter oldBlockModels has no usable type
+UndoRedoAction	trackImageInsertionForUndoRedo	skip	@hidden
+UndoRedoAction	trackIndentActionForUndoRedo	skip	@hidden
+UndoRedoAction	trackLineBreakActionForUndoRedo	skip	@hidden
+UndoRedoAction	trackTableCellsClearForUndoRedo	skip	@hidden
+UndoRedoAction	trackTableCellsPasteForUndoRedo	skip	@hidden
+UndoRedoAction	trackTableColumnDeletionForUndoRedo	skip	@hidden
+UndoRedoAction	trackTableColumnInsertionForUndoRedo	skip	@hidden
+UndoRedoAction	trackTableColumnResizeForUndoRedo	skip	@hidden
+UndoRedoAction	trackTableHeaderInputForUndoRedo	skip	@hidden
+UndoRedoAction	trackTableRowDeletionForUndoRedo	skip	@hidden
+UndoRedoAction	trackTableRowInsertionForUndoRedo	skip	@hidden
+UndoRedoAction	undo	skip	@hidden
+UndoRedoAction	undoRedoManager	skip	@hidden
+UndoRedoAction	undoRedoStack	skip	@hidden
+CodeLanguageModel	label	door	Property<string>
+CodeLanguageModel	language	door	Property<string>
+CommandItemModel	disabled	door	Property<bool>
+CommandItemModel	groupBy	door	Property<string>
+CommandItemModel	iconCss	door	Property<string>
+CommandItemModel	id	door	Property<string>
+CommandItemModel	label	door	Property<string>
+CommandItemModel	shortcut	door	Property<string>
+CommandItemModel	tooltip	door	Property<string>
+CommandItemModel	type	door	Property<FusionBlockEditorBlockType>
+ContextMenuItemModel	iconCss	door	Property<string>
+ContextMenuItemModel	id	door	Property<string>
+ContextMenuItemModel	items	door	LiveObjects<ContextMenuItemModel>
+ContextMenuItemModel	separator	door	Property<bool>
+ContextMenuItemModel	shortcut	door	Property<string>
+ContextMenuItemModel	text	door	Property<string>
+ProgressEvent	isTrusted	door	ReadOnly<bool>
+ProgressEvent	preventDefault	door	1 overload
+ProgressEvent	stopPropagation	door	1 overload
+ProgressEvent	type	door	ReadOnly<string>
+FileInfo	fileSource	door	Property<string>
+FileInfo	id	door	Property<string>
+FileInfo	input	door	LiveObject<HTMLInputElement>
+FileInfo	list	door	LiveObject<HTMLElement>
+FileInfo	name	door	Property<string>
+FileInfo	rawFile	skip	a union of other Blob, value string
+FileInfo	size	door	Property<double>
+FileInfo	status	door	Property<string>
+FileInfo	statusCode	door	Property<string>
+FileInfo	type	door	Property<string>
+FileInfo	validationMessages	door	LiveObject<ValidationMessages>
+ResponseEventArgs	headers	door	Property<string>
+ResponseEventArgs	readyState	skip	untyped (any or Object), not observed by the probe
+ResponseEventArgs	statusCode	skip	untyped (any or Object), not observed by the probe
+ResponseEventArgs	statusText	door	Property<string>
+ResponseEventArgs	withCredentials	door	Property<bool>
+IToolbarItemModel	align	door	Property<FusionBlockEditorItemAlign>
+IToolbarItemModel	click	skip	an event of a nested object: only the component's own events are listened to
+IToolbarItemModel	command	door	Property<FusionBlockEditorCommandName>
+IToolbarItemModel	cssClass	door	Property<string>
+IToolbarItemModel	disabled	door	Property<bool>
+IToolbarItemModel	htmlAttributes	door	Property<IReadOnlyDictionary<string, string>?>
+IToolbarItemModel	iconCss	door	Property<string>
+IToolbarItemModel	id	door	Property<string>
+IToolbarItemModel	overflow	door	Property<FusionBlockEditorOverflowOption>
+IToolbarItemModel	prefixIcon	door	Property<string>
+IToolbarItemModel	showAlwaysInPopup	door	Property<bool>
+IToolbarItemModel	showTextOn	door	Property<FusionBlockEditorDisplayMode>
+IToolbarItemModel	suffixIcon	door	Property<string>
+IToolbarItemModel	tabIndex	door	Property<int>
+IToolbarItemModel	template	door	WriteOnly<string>
+IToolbarItemModel	template as a function	skip	a template the probe never saw called
+IToolbarItemModel	text	door	Property<string>
+IToolbarItemModel	tooltipText	door	Property<string>
+IToolbarItemModel	type	door	Property<FusionBlockEditorItemType>
+IToolbarItemModel	visible	door	Property<bool>
+IToolbarItemModel	width	door	WriteOnly<double>
+IToolbarItemModel	width	door	WriteOnly<string>
+LabelItemModel	groupBy	door	Property<string>
+LabelItemModel	iconCss	door	Property<string>
+LabelItemModel	id	door	Property<string>
+LabelItemModel	labelColor	door	Property<string>
+LabelItemModel	text	door	Property<string>
+BlockData	block	door	LiveObject<BlockModel>
+BlockData	currentParent	door	LiveObject<BlockModel>
+BlockData	prevBlock	door	LiveObject<BlockModel>
+BlockData	prevParent	door	LiveObject<BlockModel>
+TableContext	props	door	LiveObject<ITableBlockSettings>
+TableContext	startDataCol	door	Property<double>
+TableContext	startDataRow	door	Property<double>
+TableContext	tableBlockEl	door	LiveObject<HTMLElement>
+TableContext	tableEl	door	LiveObject<HTMLTableElement>
+HTMLTableElement	blur	door	1 overload
+HTMLTableElement	className	door	Property<string>
+HTMLTableElement	click	door	1 overload
+HTMLTableElement	clientHeight	door	ReadOnly<double>
+HTMLTableElement	clientWidth	door	ReadOnly<double>
+HTMLTableElement	focus	door	1 overload
+HTMLTableElement	getAttribute	door	1 overload
+HTMLTableElement	hasAttribute	door	1 overload
+HTMLTableElement	id	door	Property<string>
+HTMLTableElement	innerText	door	Property<string>
+HTMLTableElement	nodeName	door	ReadOnly<string>
+HTMLTableElement	nodeType	door	ReadOnly<double>
+HTMLTableElement	offsetHeight	door	ReadOnly<double>
+HTMLTableElement	offsetLeft	door	ReadOnly<double>
+HTMLTableElement	offsetTop	door	ReadOnly<double>
+HTMLTableElement	offsetWidth	door	ReadOnly<double>
+HTMLTableElement	scrollHeight	door	ReadOnly<double>
+HTMLTableElement	scrollLeft	door	Property<double>
+HTMLTableElement	scrollTop	door	Property<double>
+HTMLTableElement	scrollWidth	door	ReadOnly<double>
+HTMLTableElement	tagName	door	ReadOnly<string>
+HTMLTableElement	textContent	door	Property<string>
+HTMLTableElement	title	door	Property<string>
+HTMLInputElement	blur	door	1 overload
+HTMLInputElement	className	door	Property<string>
+HTMLInputElement	click	door	1 overload
+HTMLInputElement	clientHeight	door	ReadOnly<double>
+HTMLInputElement	clientWidth	door	ReadOnly<double>
+HTMLInputElement	focus	door	1 overload
+HTMLInputElement	getAttribute	door	1 overload
+HTMLInputElement	hasAttribute	door	1 overload
+HTMLInputElement	id	door	Property<string>
+HTMLInputElement	innerText	door	Property<string>
+HTMLInputElement	nodeName	door	ReadOnly<string>
+HTMLInputElement	nodeType	door	ReadOnly<double>
+HTMLInputElement	offsetHeight	door	ReadOnly<double>
+HTMLInputElement	offsetLeft	door	ReadOnly<double>
+HTMLInputElement	offsetTop	door	ReadOnly<double>
+HTMLInputElement	offsetWidth	door	ReadOnly<double>
+HTMLInputElement	scrollHeight	door	ReadOnly<double>
+HTMLInputElement	scrollLeft	door	Property<double>
+HTMLInputElement	scrollTop	door	Property<double>
+HTMLInputElement	scrollWidth	door	ReadOnly<double>
+HTMLInputElement	tagName	door	ReadOnly<string>
+HTMLInputElement	textContent	door	Property<string>
+HTMLInputElement	title	door	Property<string>
+ValidationMessages	maxSize	door	Property<string>
+ValidationMessages	minSize	door	Property<string>
+ITableBlockSettings	columns	door	LiveObjects<TableColumnModel>
+ITableBlockSettings	enableHeader	door	Property<bool>
+ITableBlockSettings	enableRowNumbers	door	Property<bool>
+ITableBlockSettings	readOnly	door	Property<bool>
+ITableBlockSettings	rows	door	LiveObjects<TableRowModel>
+ITableBlockSettings	width	door	WriteOnly<double>
+ITableBlockSettings	width	door	WriteOnly<string>
+TableColumnModel	headerText	door	Property<string>
+TableColumnModel	id	door	Property<string>
+TableColumnModel	type	door	Property<FusionBlockEditorTableColumnType>
+TableColumnModel	width	door	WriteOnly<double>
+TableColumnModel	width	door	WriteOnly<string>
+TableRowModel	cells	door	LiveObjects<TableCellModel>
+TableRowModel	height	door	WriteOnly<double>
+TableRowModel	height	door	WriteOnly<string>
+TableRowModel	id	door	Property<string>
+TableCellModel	blocks	door	LiveObjects<BlockModel>
+TableCellModel	columnId	door	Property<string>
+TableCellModel	id	door	Property<string>
+FusionBlockEditor	element	door	ReadOnly<HTMLElement>
+BlockDragEventArgs	target	door	ReadOnly<HTMLElement?>
+BlockDropEventArgs	target	door	ReadOnly<HTMLElement?>
+BlockManagerObject	blockContainer	door	ReadOnly<HTMLElement>
+BlockManagerObject	currentFocusedBlock	door	ReadOnly<HTMLElement>
+BlockManagerObject	currentHoveredBlock	door	ReadOnly<HTMLElement>
+BlockManagerObject	rootEditorElement	door	ReadOnly<HTMLElement>
+FloatingIcon	floatingIconContainer	door	ReadOnly<HTMLElement>
+NodeSelection	editorWrapper	door	ReadOnly<HTMLElement>
+FileInfo	list	door	ReadOnly<HTMLElement?>
+BlockData	block	door	ReadOnly<BlockModel>
+BlockData	currentParent	door	ReadOnly<BlockModel?>
+BlockData	prevBlock	door	ReadOnly<BlockModel?>
+BlockData	prevParent	door	ReadOnly<BlockModel?>
+TableContext	tableBlockEl	door	ReadOnly<HTMLElement>
+TableContext	tableEl	door	ReadOnly<HTMLTableElement>

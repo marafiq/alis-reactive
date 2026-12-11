@@ -36,6 +36,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - An object a component holds is a nested mirror of its type, read as a live object.
 - A union of DOM event types is one mirror of Event holding the closed list.
 - A union of one enum's members is that enum, and a list of string literals a list of an enum.
+- A written enum member resolves through the enum its own type refers to, so two packages that each declare an enum of one name each keep their own.
 - A list EJ2 writes as text is a list of its type.
 - A union of two forms is a door for each, the second named by its form: Number, Boolean, Date, List, Element, Elements, Object or Objects.
 - A union of two forms the probe saw hold one of, on its class or along a payload path that reaches its class, reads that form alone where what it saw names one form: the other is written only, or has no door where it cannot be written.
@@ -118,7 +119,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A gesture that throws ends the page that probes one event or template alone, and fails the probe anywhere else, naming the slice and the gesture.
 - A call the page raises from a timer after a gesture is recorded: a gesture ends once the calls the probe saw have not grown for 1000 ms, read every 50 ms, and a page whose calls still grow 10000 ms after it is refused by their names.
 - A gesture reads an element's box once the element shows, for at most 5000 ms, and ends once the event it is named for is recorded, for at most 10000 ms, and then once the calls the probe saw stop growing, so an event its gesture raises after more than 1000 ms of quiet is recorded.
-- The probe page answers an upload sent to the held address through the network after a hold, so the browser reports its progress and a gesture acts on it in flight, and refuses every request but its own page, a stylesheet and that upload.
+- The probe page answers an upload posted to its own address at once with 200 and no body, as a server that took the file, and one sent to the held address through the network after a hold, so the browser reports its progress and a gesture acts on it in flight, and refuses every request but its own page, a stylesheet and those uploads.
 - A slice that states animated runs its gestures with EJ2's animation on, and any other slice with it off.
 - A slice that states speech gets a scripted SpeechRecognition before EJ2 builds, which starts, hears those words as one final result, ends when stopped and errs as aborted when aborted, and any other slice the browser's own.
 - Void events share one page, a gesture with its own options or modules runs on a page of its own, and a slice with an input, generic or not, runs the shared gestures again on a page without its start value.

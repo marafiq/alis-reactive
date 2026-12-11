@@ -16,31 +16,29 @@ internal sealed class VendorContract
 
     private readonly ImmutableDictionary<(string Module, string Name), (Table Table, string Id)> _roots;
 
-    private readonly ImmutableDictionary<(string Module, string Name), ImmutableDictionary<string, Member>> _probed;
+    private readonly ImmutableDictionary<string, Probe> _probes;
 
-    private readonly ImmutableHashSet<(string Module, string Type, string Name)> _takesNull;
-
-    private VendorContract(ImmutableDictionary<(string Module, string Name), int> types, ImmutableDictionary<(string Module, string Name), (Table Table, string Id)> roots, ImmutableDictionary<(string Module, string Name), ImmutableDictionary<string, Member>> probed, ImmutableHashSet<(string Module, string Type, string Name)> takesNull)
+    private VendorContract(ImmutableDictionary<(string Module, string Name), int> types, ImmutableDictionary<(string Module, string Name), (Table Table, string Id)> roots, ImmutableDictionary<string, Probe> probes)
     {
         _types = types;
         _roots = roots;
-        _probed = probed;
-        _takesNull = takesNull;
+        _probes = probes;
     }
 
-    internal bool TryMember(string module, string type, string name, CancellationToken cancellationToken, out Member? member)
+    internal bool TryMember(string module, string type, string name, string path, CancellationToken cancellationToken, out Member? member)
     {
         member = null;
-        if (Count(module, type) != 1) return false;
+        if (Count(module, type, path) != 1) return false;
+        _probes.TryGetValue(Folder(path), out var probe);
         if (_roots.TryGetValue((module, type), out var root)) member = root.Table.Find(root.Id, name, new HashSet<string>(StringComparer.Ordinal), cancellationToken);
-        if (member is null && _probed.TryGetValue((module, type), out var observed) && observed.TryGetValue(name, out var seen)) member = seen;
-        if (member is not null && _takesNull.Contains((module, type, name))) member = member.TakingNull();
+        if (member is null && probe is not null && probe.Members.TryGetValue((module, type), out var observed) && observed.TryGetValue(name, out var seen)) member = seen;
+        if (member is not null && probe is not null && probe.TakesNull.Contains((module, type, name))) member = member.TakingNull();
         return true;
     }
 
     internal bool DeclaresEvent(string module, string type, string name, CancellationToken cancellationToken)
     {
-        if (Count(module, type) != 1 || !_roots.TryGetValue((module, type), out var root)) return false;
+        if (!_types.TryGetValue((module, type), out var count) || count != 1 || !_roots.TryGetValue((module, type), out var root)) return false;
         return root.Table.DeclaresEvent(root.Id, name, cancellationToken);
     }
 
@@ -138,7 +136,17 @@ internal sealed class VendorContract
         }
     }
 
-    internal int Count(string module, string name) => _types.TryGetValue((module, name), out var count) ? count : 0;
+    internal int Count(string module, string name, string path)
+    {
+        var declared = _types.TryGetValue((module, name), out var count) ? count : 0;
+        return declared == 0 && _probes.TryGetValue(Folder(path), out var probe) && probe.Types.Contains((module, name)) ? 1 : declared;
+    }
+
+    private static string Folder(string path)
+    {
+        var normal = path.Replace('\\', '/');
+        return normal.Substring(0, normal.LastIndexOf('/') + 1);
+    }
 
     internal static bool IsProbe(string path)
     {
@@ -157,15 +165,15 @@ internal sealed class VendorContract
         var types = ImmutableDictionary.CreateBuilder<(string Module, string Name), int>();
         var roots = ImmutableDictionary.CreateBuilder<(string Module, string Name), (Table Table, string Id)>();
         var read = false;
-        var probedTypes = new HashSet<(string Module, string Name)>();
-        var probedMembers = new Dictionary<(string Module, string Name), Dictionary<string, Member>>();
-        var probedNulls = new HashSet<(string Module, string Type, string Name)>();
+        var probes = new Dictionary<string, (HashSet<(string Module, string Name)> Types, Dictionary<(string Module, string Name), Dictionary<string, Member>> Members, HashSet<(string Module, string Type, string Name)> TakesNull)>(StringComparer.Ordinal);
         foreach (var file in options.AdditionalFiles)
         {
             cancellationToken.ThrowIfCancellationRequested();
             if (IsProbe(file.Path))
             {
-                ReadProbe(file.GetText(cancellationToken), probedTypes, probedMembers, probedNulls, cancellationToken);
+                var folder = Folder(file.Path);
+                if (!probes.TryGetValue(folder, out var probe)) probes[folder] = probe = (new HashSet<(string Module, string Name)>(), new Dictionary<(string Module, string Name), Dictionary<string, Member>>(), new HashSet<(string Module, string Type, string Name)>());
+                ReadProbe(file.GetText(cancellationToken), probe.Types, probe.Members, probe.TakesNull, cancellationToken);
                 continue;
             }
 
@@ -265,12 +273,7 @@ internal sealed class VendorContract
         }
 
         if (!read) return null;
-        foreach (var probed in probedTypes)
-        {
-            if (!types.ContainsKey(probed)) types[probed] = 1;
-        }
-
-        return new VendorContract(types.ToImmutable(), roots.ToImmutable(), probedMembers.ToImmutableDictionary(pair => pair.Key, pair => pair.Value.ToImmutableDictionary(StringComparer.Ordinal)), probedNulls.ToImmutableHashSet());
+        return new VendorContract(types.ToImmutable(), roots.ToImmutable(), probes.ToImmutableDictionary(pair => pair.Key, pair => new Probe(pair.Value.Types.ToImmutableHashSet(), pair.Value.Members.ToImmutableDictionary(owner => owner.Key, owner => owner.Value.ToImmutableDictionary(StringComparer.Ordinal)), pair.Value.TakesNull.ToImmutableHashSet()), StringComparer.Ordinal));
     }
 
     private static void ReadProbe(SourceText? text, HashSet<(string Module, string Name)> types, Dictionary<(string Module, string Name), Dictionary<string, Member>> members, HashSet<(string Module, string Type, string Name)> takesNull, CancellationToken cancellationToken)
@@ -296,6 +299,15 @@ internal sealed class VendorContract
                     break;
             }
         }
+    }
+
+    private sealed class Probe(ImmutableHashSet<(string Module, string Name)> types, ImmutableDictionary<(string Module, string Name), ImmutableDictionary<string, Member>> members, ImmutableHashSet<(string Module, string Type, string Name)> takesNull)
+    {
+        internal ImmutableHashSet<(string Module, string Name)> Types { get; } = types;
+
+        internal ImmutableDictionary<(string Module, string Name), ImmutableDictionary<string, Member>> Members { get; } = members;
+
+        internal ImmutableHashSet<(string Module, string Type, string Name)> TakesNull { get; } = takesNull;
     }
 
     private static string Unescape(string text)

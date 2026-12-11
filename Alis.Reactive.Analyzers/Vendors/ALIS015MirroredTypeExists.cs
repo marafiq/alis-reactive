@@ -50,7 +50,7 @@ public sealed class ALIS015MirroredTypeExists : DiagnosticAnalyzer
             if (!DerivesFrom(type, declaration)) return;
             var attribute = type.GetAttributes().FirstOrDefault(candidate => SymbolEqualityComparer.Default.Equals(candidate.AttributeClass, mirrors));
             if (attribute is null || attribute.AttributeConstructor is null || attribute.ConstructorArguments.Length != 2 || attribute.ConstructorArguments[0].Value is not string module || attribute.ConstructorArguments[1].Value is not string name) return;
-            var count = table.Count(module, name);
+            var count = table.Count(module, name, attribute.ApplicationSyntaxReference?.SyntaxTree.FilePath ?? "");
             if (count == 1) return;
             if (attribute.ApplicationSyntaxReference?.GetSyntax(context.CancellationToken) is not AttributeSyntax { ArgumentList: { } arguments }) return;
             var parameter = attribute.AttributeConstructor.Parameters[1];
