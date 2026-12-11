@@ -59,8 +59,8 @@ Each name is gate 2's; each door is the capability it carries.
   member (`@syncfusion/ej2-dropdowns/src/multi-select/multi-select.d.ts:277`, `:102`, `:962`, `:1018`, `:622`, `:565`,
   `@syncfusion/ej2-popups/src/popup/popup.d.ts:125`).
 - `M21.N2` kept: the package. `FusionComponent`, the base of every Fusion declaration, carries `FusionVendor`:
-  `ComponentVendor.Define("fusion", objectPath: "ej2_instances.0", subscribe: "addEventListener", unsubscribe:
-  "removeEventListener")`, with no payload kind, since each event declares its payload's place (N17.1; module 12). It
+  `ComponentVendor.DefineCallbackProperties("fusion", objectPath: "ej2_instances.0")`, which hears each event as EJ2's
+  own helpers do (M12.D3), with no payload kind, since each event declares its payload's place (N17.1; module 12). It
   replaces main's string vendor (`Alis.Reactive.Fusion/FusionComponent.cs:14` at 623dd4a27). Every Fusion render helper
   writes the C# values it hands EJ2 by M21.D1, so `AddReactiveFusion` leaves (gate 2). Every Fusion declaration marks
   `optional: true` on each member EJ2's TypeScript marks `?` (D5.3, N5.4), which ALIS022 checks both ways; neither line
@@ -303,7 +303,8 @@ Each name is gate 2's; each door is the capability it carries.
 - `M21.N22` kept: `FusionUploader`, Fusion and EJ2's class name
   (`@syncfusion/ej2-inputs/src/uploader/uploader.d.ts:483`), which both lines' `FusionFileUpload` is renamed to (the
   owner, 2026-11-09): `GetFilesData` in place of the private `filesData` (M21.X707), `ChosenFiles` (M21.D701), `ClearAll`,
-  `Selected` and the framework's `FilesChanged`, with `IInputComponent.Input` committed by `FilesChanged` (M7.N3); the
+  `Selected` and the framework's `FilesChanged`, an event property the slice's code gives the Uploader on `alis:mount`
+  (M12.D3), with `IInputComponent.Input` committed by `FilesChanged` (M7.N3); the
   payloads `FusionUploader.SelectedEventArgs` (`FilesData`, `Cancel`, `probe:ej2-payload-uploader-selected`) and
   `FusionUploader.FilesChangedEventArgs` (`FilesData`), with no `FilesCount` or `IsInteracted` (M21.X708); the item
   `FusionUploader.FileInfo` (`Name`, `Size`, `Type`, `Status`, `RawFile`); the framework's component code that raises

@@ -61,6 +61,7 @@ export default slice(import.meta, {
     },
     fieldRemove: (page) => page.getByRole("treeitem", { name: "Shift" }).locator(".e-frame").click(),
     afterServiceInvoke: server,
+    aggregateCellInfo: (page) => page.getByRole("treeitem", { name: "Beds" }).locator(".e-frame").click(),
   },
   unraisable: {
     beforeServiceInvoke: "In server mode the field list raises it before each request (field-list.js:421); the first request goes out as the field list is built, before a listener, and the probe page's server answers with HTML, on which the field list renders no field a later gesture could send a request from, as the run shows",
@@ -70,6 +71,5 @@ export default slice(import.meta, {
   },
   unheard: {
     load: "PivotFieldList.render raises it as the field list is built (field-list.js:588), and a page listens once the field list is built",
-    aggregateCellInfo: "PivotFieldList hands getValueCellInfo to the engine only while its aggregateCellInfo property holds a handler (field-list.js:849), and a page listens by addEventListener once the field list is built",
   },
 });

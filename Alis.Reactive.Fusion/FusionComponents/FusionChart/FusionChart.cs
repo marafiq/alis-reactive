@@ -21,6 +21,9 @@ public sealed class FusionChart : FusionComponent
     /// <summary>accumulationDistributionIndicatorModule is used to predict the market trend using Accumulation Distribution approach.</summary>
     public AccumulationDistributionIndicator AccumulationDistributionIndicatorModule => LiveObject<AccumulationDistributionIndicator>();
 
+    /// <summary>Triggers after the export is completed.</summary>
+    public Event<IAfterExportEventArgs> AfterExport => Event<IAfterExportEventArgs>();
+
     /// <summary>To enable export feature in blazor chart.</summary>
     public Property<bool> AllowExport => Property<bool>();
 
@@ -50,6 +53,9 @@ public sealed class FusionChart : FusionComponent
 
     /// <summary>Configuration options for the secondary axis in the chart.</summary>
     public LiveObjects<AxisModel> Axes => LiveObjects<AxisModel>();
+
+    /// <summary>Triggers when the x-axis label is clicked.</summary>
+    public Event<IAxisLabelClickEventArgs> AxisLabelClick => Event<IAxisLabelClickEventArgs>();
 
     /// <summary>Triggers before each axis label is rendered.</summary>
     public Event<IAxisLabelRenderEventArgs> AxisLabelRender => Event<IAxisLabelRenderEventArgs>();
@@ -354,6 +360,15 @@ public sealed class FusionChart : FusionComponent
     /// <summary>paretoSeriesModule is used to add pareto series to the chart.</summary>
     public ParetoSeries ParetoSeriesModule => LiveObject<ParetoSeries>();
 
+    /// <summary>Triggers on point click.</summary>
+    public Event<IPointEventArgs> PointClick => Event<IPointEventArgs>();
+
+    /// <summary>Triggers on point double-click.</summary>
+    public Event<IPointEventArgs> PointDoubleClick => Event<IPointEventArgs>();
+
+    /// <summary>Triggers when a data point is hovered.</summary>
+    public Event<IPointEventArgs> PointMove => Event<IPointEventArgs>();
+
     /// <summary>Triggers before each point in the series is rendered.</summary>
     public Event<IPointRenderEventArgs> PointRender => Event<IPointRenderEventArgs>();
 
@@ -617,6 +632,20 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Mirrors EJ2's appendPathElement.</summary>
         public void AppendPathElement(TypedSource<PathOption> options, TypedSource<SeriesObject> series, Arg<string> clipRect) => Method([(Arg<PathOption>)options, (Arg<SeriesObject>)series, clipRect]);
+    }
+
+    /// <summary>Interface representing the arguments passed to an event that occurs after exporting data.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "IAfterExportEventArgs")]
+    public sealed class IAfterExportEventArgs : JsObject
+    {
+        /// <summary>Defines the event's cancellation status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Provides the data URL generated after exporting.</summary>
+        public Property<string> DataUrl => Property<string>();
+
+        /// <summary>Specifies the name of the event.</summary>
+        public Property<string> Name => Property<string>();
     }
 
     /// <summary>What EJ2 passes or holds as IAnimationCompleteEventArgs.</summary>
@@ -938,6 +967,41 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Sets the position of the zoomed axis on the chart, with the zoomPosition property specifying the position within the zoomed range, from 0 (start) to 1 (end).</summary>
         public Property<double> ZoomPosition => Property<double>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as IAxisLabelClickEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "IAxisLabelClickEventArgs")]
+    public sealed class IAxisLabelClickEventArgs : JsObject
+    {
+        /// <summary>Defines the axis to which the clicked label belongs.</summary>
+        public Axis Axis => LiveObject<Axis>();
+
+        /// <summary>Defines the event's cancellation status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the index of the clicked axis label.</summary>
+        public Property<int> Index => Property<int>();
+
+        /// <summary>Defines the ID of the clicked axis label element.</summary>
+        public Property<string> LabelID => Property<string>();
+
+        /// <summary>Defines the location of the clicked axis label on the chart.</summary>
+        public ChartLocation Location => LiveObject<ChartLocation>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the text of the clicked axis label.</summary>
+        public Property<string> Text => Property<string>();
+
+        /// <summary>Defines the value associated with the clicked axis label.</summary>
+        public Property<double> Value => Property<double>();
+
+        /// <summary>Defines the axis to which the clicked label belongs.</summary>
+        public ReadOnly<Axis> AxisSource => ReadOnly<Axis>(name: "axis");
+
+        /// <summary>Defines the location of the clicked axis label on the chart.</summary>
+        public ReadOnly<ChartLocation> LocationSource => ReadOnly<ChartLocation>(name: "location");
     }
 
     /// <summary>What EJ2 passes or holds as IAxisLabelRenderEventArgs.</summary>
@@ -2433,6 +2497,47 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Mirrors EJ2's element.</summary>
         public ReadOnly<HTMLElement> ElementSource => ReadOnly<HTMLElement>(name: "element");
+    }
+
+    /// <summary>What EJ2 passes or holds as IPointEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-charts", "IPointEventArgs")]
+    public sealed class IPointEventArgs : JsObject
+    {
+        /// <summary>Defines the event's cancellation status.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the x-coordinate of the mouse relative to the page.</summary>
+        public Property<double> PageX => Property<double>(optional: true);
+
+        /// <summary>Defines the y-coordinate of the mouse relative to the page.</summary>
+        public Property<double> PageY => Property<double>(optional: true);
+
+        /// <summary>Defines the clicked point.</summary>
+        public Points Point => LiveObject<Points>();
+
+        /// <summary>Defines the index of the clicked point within the series.</summary>
+        public Property<int> PointIndex => Property<int>();
+
+        /// <summary>Defines the series associated with the clicked point.</summary>
+        public SeriesModel Series => LiveObject<SeriesModel>();
+
+        /// <summary>Defines the index of the series containing the clicked point.</summary>
+        public Property<int> SeriesIndex => Property<int>();
+
+        /// <summary>Defines the x-coordinate of the mouse when the point was clicked.</summary>
+        public Property<double> X => Property<double>();
+
+        /// <summary>Defines the y-coordinate of the mouse when the point was clicked.</summary>
+        public Property<double> Y => Property<double>();
+
+        /// <summary>Defines the clicked point.</summary>
+        public ReadOnly<Points> PointSource => ReadOnly<Points>(name: "point");
+
+        /// <summary>Defines the series associated with the clicked point.</summary>
+        public ReadOnly<SeriesModel> SeriesSource => ReadOnly<SeriesModel>(name: "series");
     }
 
     /// <summary>What EJ2 passes or holds as IPointRenderEventArgs.</summary>
@@ -7227,6 +7332,9 @@ public sealed class FusionChart : FusionComponent
 
         /// <summary>Gets volume, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Volume => Property<string>();
+
+        /// <summary>Gets width, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<double> Width => Property<double>(optional: true);
 
         /// <summary>Gets xName, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> XName => Property<string>();

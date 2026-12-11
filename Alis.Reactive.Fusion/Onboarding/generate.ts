@@ -10,7 +10,7 @@ import { recordList } from "./records.ts";
 import { declareSeen } from "./seen.ts";
 import { membersOf, privatesOf, type ContractTable } from "./table.ts";
 
-const sections = ["unheard", "fixed", "literals", "returns", "arguments"] as const;
+const sections = ["unheard", "hand", "inPlaceOf", "fixed", "literals", "returns", "arguments"] as const;
 
 function bindsValue(entry: ClassEntry, bound: ReadonlySet<string>): boolean {
   return entry.doors.some((door) => typesOf(door).some((type) => mentions(type, "TValue")) || mirrorsOf(door).some((mirror) => bound.has(mirror)));
@@ -50,6 +50,7 @@ export function generate(table: ContractTable, config: GenerateConfig, probe: Pr
   const input = config.input === undefined || config.input === null ? null : inputOf(config.slice, context.verdicts, config.input);
   for (const name of context.valueTyped) throw refusal("valueTypedUnheld", name, config.slice);
   for (const section of sections) for (const key of context.stated[section].keys()) if (!context.used[section].has(key)) throw refusal("keyUnused", section, key, config.slice);
+  for (const [key, pair] of context.stated.inPlaceOf) if (!context.root.doors.some((each) => each.kind === "Event" && each.js === pair.event)) throw refusal("inPlaceOfNoDoor", key, pair.event, config.slice);
   const { enums, unions } = nameEnums(context);
   const entries = [...context.classes.values()];
   const generic = config.generic === "TValue";

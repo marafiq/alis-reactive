@@ -60,7 +60,7 @@ public sealed class FusionMaps : FusionComponent
     /// <summary>Gets or sets the center position of the maps.</summary>
     public CenterPositionModel CenterPosition => LiveObject<CenterPositionModel>();
 
-    /// <summary>Triggers when a user clicks on an element in Maps.</summary>
+    /// <summary>Triggers when a user clicks on an element in Maps. While a page listens to Onclick, EJ2 raises Onclick in place of Click, so the page hears no Click.</summary>
     public Event<IMouseEventArgs> Click => Event<IMouseEventArgs>();
 
     /// <summary>When invoked, applies the pending property changes immediately to the component.</summary>
@@ -194,6 +194,9 @@ public sealed class FusionMaps : FusionComponent
 
     /// <summary>This event is triggered when the mouse pointer moves over the map.</summary>
     public Event<IMouseMoveEventArgs> MouseMove => Event<IMouseMoveEventArgs>();
+
+    /// <summary>Triggers when a user clicks on an element in Maps. While a page listens to Onclick, EJ2 raises Onclick in place of Click, so the page hears no Click.</summary>
+    public Event<IMouseEventArgs> Onclick => Event<IMouseEventArgs>();
 
     /// <summary>Triggers before performing the panning operation.</summary>
     public Event<IMapPanEventArgs> Pan => Event<IMapPanEventArgs>();

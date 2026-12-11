@@ -6,7 +6,8 @@ argument	actionComplete	0	object	false
 unraised	actionFailure
 observed	afterServiceInvoke
 argument	afterServiceInvoke	0	object	false
-unraised	aggregateCellInfo
+observed	aggregateCellInfo
+argument	aggregateCellInfo	0	object	false
 observed	aggregateMenuOpen
 argument	aggregateMenuOpen	0	object	false
 unraised	beforeServiceInvoke
@@ -162,6 +163,55 @@ plain	@syncfusion/ej2-pivotview	AfterServiceInvokeEventArgs
 member	@syncfusion/ej2-pivotview	AfterServiceInvokeEventArgs	action	property	false	false	false	string
 member	@syncfusion/ej2-pivotview	AfterServiceInvokeEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-pivotview	AfterServiceInvokeEventArgs	response	property	false	false	false	string
+plain	@syncfusion/ej2-pivotview	AggregateEventArgs
+member	@syncfusion/ej2-pivotview	AggregateEventArgs	aggregateType	property	false	false	false	string
+member	@syncfusion/ej2-pivotview	AggregateEventArgs	cellSets	property	false	false	false	array
+member	@syncfusion/ej2-pivotview	AggregateEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column
+plain	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	actualText	property	false	false	false	string
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	axis	property	false	false	false	string
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	colSpan	property	true	false	false	number
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	formattedText	property	false	false	false	string
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	hasChild	property	false	false	false	boolean
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	index	property	false	false	false	array
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	indexObject	property	false	false	false	object
+type	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column.indexObject
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	isDrilled	property	false	false	false	boolean
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	isSum	property	false	false	false	boolean
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	level	property	false	false	false	number
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	members	property	false	false	false	array
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	ordinal	property	false	false	false	number
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	type	property	true	false	false	string
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column	valueSort	property	false	false	false	object
+type	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.column.valueSort
+member	@syncfusion/ej2-pivotview	AggregateEventArgs	columnCellType	property	false	false	false	string
+member	@syncfusion/ej2-pivotview	AggregateEventArgs	fieldName	property	false	false	false	string
+member	@syncfusion/ej2-pivotview	AggregateEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-pivotview	AggregateEventArgs	row	property	false	false	false	object
+type	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row
+plain	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	actualText	property	false	false	false	string
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	axis	property	false	false	false	string
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	colIndex	property	false	false	false	number
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	colSpan	property	true	false	false	number
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	formattedText	property	false	false	false	string
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	hasChild	property	false	false	false	boolean
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	index	property	false	false	false	array
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	indexObject	property	false	false	false	object
+type	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row.indexObject
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	isDrilled	property	false	false	false	boolean
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	isSum	property	false	false	false	boolean
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	level	property	false	false	false	number
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	members	property	false	false	false	array
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	ordinal	property	false	false	false	number
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	type	property	true	false	false	string
+member	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row	valueSort	property	false	false	false	object
+type	@syncfusion/ej2-pivotview	PivotFieldList.AggregateEventArgs.row.valueSort
+member	@syncfusion/ej2-pivotview	AggregateEventArgs	rowCellType	property	false	false	false	string
+member	@syncfusion/ej2-pivotview	AggregateEventArgs	skipFormatting	property	false	false	false	boolean
+member	@syncfusion/ej2-pivotview	AggregateEventArgs	value	property	false	true	false	number
 plain	@syncfusion/ej2-pivotview	AggregateMenuOpenEventArgs
 member	@syncfusion/ej2-pivotview	AggregateMenuOpenEventArgs	aggregateTypes	property	false	false	false	array
 member	@syncfusion/ej2-pivotview	AggregateMenuOpenEventArgs	cancel	property	false	false	false	boolean

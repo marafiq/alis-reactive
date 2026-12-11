@@ -72,6 +72,9 @@ public sealed class FusionPivotView : FusionComponent
     /// <summary>It triggers before a calculated field created/edited during runtime.</summary>
     public Event<CalculatedFieldCreateEventArgs> CalculatedFieldCreate => Event<CalculatedFieldCreateEventArgs>();
 
+    /// <summary>It triggers when a cell is clicked in the pivot table.</summary>
+    public Event<CellClickEventArgs> CellClick => Event<CellClickEventArgs>();
+
     /// <summary>It triggers when a cell got selected in the pivot table.</summary>
     public Event<PivotCellSelectedEventArgs> CellSelected => Event<PivotCellSelectedEventArgs>();
 
@@ -666,6 +669,26 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
+    }
+
+    /// <summary>The cell click event arguments provides the necessary information about the cell clicked in the pivot table.</summary>
+    [Mirrors("@syncfusion/ej2-pivotview", "CellClickEventArgs")]
+    public sealed class CellClickEventArgs : JsObject
+    {
+        /// <summary>Defines the cell element that is clicked.</summary>
+        public ElementObject CurrentCell => LiveObject<ElementObject>();
+
+        /// <summary>Gets data, which EJ2 passes here at run time (seen by the probe).</summary>
+        public CellClickEventArgsData Data => LiveObject<CellClickEventArgsData>();
+
+        /// <summary>Defines the native event properties.</summary>
+        public MouseEvent NativeEvent => LiveObject<MouseEvent>();
+
+        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the cell element that is clicked.</summary>
+        public ReadOnly<ElementObject> CurrentCellSource => ReadOnly<ElementObject>(name: "currentCell");
     }
 
     /// <summary>The cell selected event arguments provide the necessary information about the pivot cells that have been selected.</summary>
@@ -3960,28 +3983,6 @@ public sealed class FusionPivotView : FusionComponent
         public Property<string> Name => Property<string>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as IIndex.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "IIndex")]
-    public sealed class IIndex : JsObject
-    {
-        /// <summary>Mirrors EJ2's cellIndex.</summary>
-        public Property<int> CellIndex => Property<int>(optional: true);
-
-        /// <summary>Mirrors EJ2's rowIndex.</summary>
-        public Property<int> RowIndex => Property<int>(optional: true);
-    }
-
-    /// <summary>What EJ2 passes or holds as ISelectedCell.</summary>
-    [Mirrors("@syncfusion/ej2-grids", "ISelectedCell")]
-    public sealed class ISelectedCell : JsObject
-    {
-        /// <summary>Mirrors EJ2's cellIndexes.</summary>
-        public Property<IReadOnlyList<int>> CellIndexes => Property<IReadOnlyList<int>>();
-
-        /// <summary>Mirrors EJ2's rowIndex.</summary>
-        public Property<int> RowIndex => Property<int>();
-    }
-
     /// <summary>Element is the most general base class from which all element objects (i.e., objects that represent elements) in a Document inherit.</summary>
     [Mirrors("lib.dom", "Element")]
     public sealed class ElementObject : JsObject
@@ -4027,6 +4028,122 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>[MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent).</summary>
         public Property<string> TextContent => Property<string>();
+    }
+
+    /// <summary>What EJ2 passes or holds as PivotView.CellClickEventArgs.data.</summary>
+    [Mirrors("@syncfusion/ej2-pivotview", "PivotView.CellClickEventArgs.data")]
+    public sealed class CellClickEventArgsData : JsObject
+    {
+        /// <summary>Gets actualText, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> ActualText => Property<string>();
+
+        /// <summary>Gets actualValue, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<double> ActualValue => Property<double>(optional: true);
+
+        /// <summary>Gets axis, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Axis => Property<string>();
+
+        /// <summary>Gets colIndex, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<int> ColIndex => Property<int>();
+
+        /// <summary>Gets columnHeaders, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> ColumnHeaders => Property<string>(optional: true);
+
+        /// <summary>Gets formattedText, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> FormattedText => Property<string>();
+
+        /// <summary>Gets indexObject, which EJ2 passes here at run time (seen by the probe).</summary>
+        public CellClickEventArgsDataIndexObject IndexObject => LiveObject<CellClickEventArgsDataIndexObject>(nullable: true);
+
+        /// <summary>Gets isGrandSum, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> IsGrandSum => Property<bool>(optional: true);
+
+        /// <summary>Gets isSum, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> IsSum => Property<bool>(optional: true);
+
+        /// <summary>Gets level, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<double> Level => Property<double>(optional: true);
+
+        /// <summary>Gets rowHeaders, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> RowHeaders => Property<string>(optional: true);
+
+        /// <summary>Gets rowIndex, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<int> RowIndex => Property<int>();
+
+        /// <summary>Gets showSubTotals, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> ShowSubTotals => Property<bool>(optional: true);
+
+        /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<double> Value => Property<double>(optional: true);
+
+        /// <summary>Gets valueSort, which EJ2 passes here at run time (seen by the probe).</summary>
+        public CellClickEventArgsDataValueSort ValueSort => LiveObject<CellClickEventArgsDataValueSort>(optional: true);
+    }
+
+    /// <summary>The MouseEvent interface represents events that occur due to the user interacting with a pointing device (such as a mouse).</summary>
+    [Mirrors("lib.dom", "MouseEvent")]
+    public sealed class MouseEvent : JsObject
+    {
+        /// <summary>The MouseEvent.altKey read-only property is a boolean value that indicates whether the alt key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> AltKey => ReadOnly<bool>();
+
+        /// <summary>The MouseEvent.button read-only property indicates which button was pressed or released on the mouse to trigger the event.</summary>
+        public ReadOnly<double> Button => ReadOnly<double>();
+
+        /// <summary>The clientX read-only property of the MouseEvent interface provides the horizontal coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
+        public ReadOnly<double> ClientX => ReadOnly<double>();
+
+        /// <summary>The clientY read-only property of the MouseEvent interface provides the vertical coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
+        public ReadOnly<double> ClientY => ReadOnly<double>();
+
+        /// <summary>The MouseEvent.ctrlKey read-only property is a boolean value that indicates whether the ctrl key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
+
+        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
+        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+
+        /// <summary>The MouseEvent.metaKey read-only property is a boolean value that indicates whether the meta key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
+
+        /// <summary>The pageX read-only property of the MouseEvent interface returns the X (horizontal) coordinate (in pixels) at which the mouse was clicked, relative to the left edge of the entire document.</summary>
+        public ReadOnly<double> PageX => ReadOnly<double>();
+
+        /// <summary>The pageY read-only property of the MouseEvent interface returns the Y (vertical) coordinate (in pixels) at which the mouse was clicked, relative to the top edge of the entire document.</summary>
+        public ReadOnly<double> PageY => ReadOnly<double>();
+
+        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
+        public void PreventDefault() => Method();
+
+        /// <summary>The MouseEvent.shiftKey read-only property is a boolean value that indicates whether the shift key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
+
+        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
+        public void StopPropagation() => Method();
+
+        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
+        public ReadOnly<string> Type => ReadOnly<string>();
+    }
+
+    /// <summary>What EJ2 passes or holds as IIndex.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "IIndex")]
+    public sealed class IIndex : JsObject
+    {
+        /// <summary>Mirrors EJ2's cellIndex.</summary>
+        public Property<int> CellIndex => Property<int>(optional: true);
+
+        /// <summary>Mirrors EJ2's rowIndex.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as ISelectedCell.</summary>
+    [Mirrors("@syncfusion/ej2-grids", "ISelectedCell")]
+    public sealed class ISelectedCell : JsObject
+    {
+        /// <summary>Mirrors EJ2's cellIndexes.</summary>
+        public Property<IReadOnlyList<int>> CellIndexes => Property<IReadOnlyList<int>>();
+
+        /// <summary>Mirrors EJ2's rowIndex.</summary>
+        public Property<int> RowIndex => Property<int>();
     }
 
     /// <summary>Defines the selected cells information on the pivot table.</summary>
@@ -5444,50 +5561,6 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Gets valueSort, which EJ2 passes here at run time (seen by the probe).</summary>
         public HyperCellClickEventArgsDataValueSort ValueSort => LiveObject<HyperCellClickEventArgsDataValueSort>();
-    }
-
-    /// <summary>The MouseEvent interface represents events that occur due to the user interacting with a pointing device (such as a mouse).</summary>
-    [Mirrors("lib.dom", "MouseEvent")]
-    public sealed class MouseEvent : JsObject
-    {
-        /// <summary>The MouseEvent.altKey read-only property is a boolean value that indicates whether the alt key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> AltKey => ReadOnly<bool>();
-
-        /// <summary>The MouseEvent.button read-only property indicates which button was pressed or released on the mouse to trigger the event.</summary>
-        public ReadOnly<double> Button => ReadOnly<double>();
-
-        /// <summary>The clientX read-only property of the MouseEvent interface provides the horizontal coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
-        public ReadOnly<double> ClientX => ReadOnly<double>();
-
-        /// <summary>The clientY read-only property of the MouseEvent interface provides the vertical coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
-        public ReadOnly<double> ClientY => ReadOnly<double>();
-
-        /// <summary>The MouseEvent.ctrlKey read-only property is a boolean value that indicates whether the ctrl key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
-
-        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
-        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
-
-        /// <summary>The MouseEvent.metaKey read-only property is a boolean value that indicates whether the meta key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
-
-        /// <summary>The pageX read-only property of the MouseEvent interface returns the X (horizontal) coordinate (in pixels) at which the mouse was clicked, relative to the left edge of the entire document.</summary>
-        public ReadOnly<double> PageX => ReadOnly<double>();
-
-        /// <summary>The pageY read-only property of the MouseEvent interface returns the Y (vertical) coordinate (in pixels) at which the mouse was clicked, relative to the top edge of the entire document.</summary>
-        public ReadOnly<double> PageY => ReadOnly<double>();
-
-        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
-        public void PreventDefault() => Method();
-
-        /// <summary>The MouseEvent.shiftKey read-only property is a boolean value that indicates whether the shift key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
-
-        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
-        public void StopPropagation() => Method();
-
-        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
-        public ReadOnly<string> Type => ReadOnly<string>();
     }
 
     /// <summary>Interface for a class ConditionalSettings.</summary>
@@ -7534,6 +7607,18 @@ public sealed class FusionPivotView : FusionComponent
 
         /// <summary>Mirrors EJ2's toolbar.</summary>
         public NavigationsToolbar Toolbar => LiveObject<NavigationsToolbar>();
+    }
+
+    /// <summary>What EJ2 passes or holds as PivotView.CellClickEventArgs.data.indexObject.</summary>
+    [Mirrors("@syncfusion/ej2-pivotview", "PivotView.CellClickEventArgs.data.indexObject")]
+    public sealed class CellClickEventArgsDataIndexObject : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as PivotView.CellClickEventArgs.data.valueSort.</summary>
+    [Mirrors("@syncfusion/ej2-pivotview", "PivotView.CellClickEventArgs.data.valueSort")]
+    public sealed class CellClickEventArgsDataValueSort : JsObject
+    {
     }
 
     /// <summary>What EJ2 passes or holds as PivotView.cellTemplate.cellInfo.indexObject.</summary>

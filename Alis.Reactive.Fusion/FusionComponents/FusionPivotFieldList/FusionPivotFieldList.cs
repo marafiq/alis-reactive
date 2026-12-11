@@ -24,6 +24,9 @@ public sealed class FusionPivotFieldList : FusionComponent
     /// <summary>It triggers after the response is returned from the service.</summary>
     public Event<AfterServiceInvokeEventArgs> AfterServiceInvoke => Event<AfterServiceInvokeEventArgs>();
 
+    /// <summary>It allows to change the each cell value during engine populating.</summary>
+    public Event<AggregateEventArgs> AggregateCellInfo => Event<AggregateEventArgs>();
+
     /// <summary>It triggers before aggregate type context menu opens.</summary>
     public Event<AggregateMenuOpenEventArgs> AggregateMenuOpen => Event<AggregateMenuOpenEventArgs>();
 
@@ -207,6 +210,41 @@ public sealed class FusionPivotFieldList : FusionComponent
 
         /// <summary>Defines the response received from the service.</summary>
         public Property<string> Response => Property<string>(optional: true);
+
+        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Name => Property<string>();
+    }
+
+    /// <summary>The aggregate event arguments provide the necessary information on each pivot value cell framing in the pivot engine for pivot table render.</summary>
+    [Mirrors("@syncfusion/ej2-pivotview", "AggregateEventArgs")]
+    public sealed class AggregateEventArgs : JsObject
+    {
+        /// <summary>Defines the current aggregate type of the value cell.</summary>
+        public Property<FusionPivotFieldListSummaryTypes> AggregateType => Property<FusionPivotFieldListSummaryTypes>(optional: true);
+
+        /// <summary>Defines the actual data source collection that used to aggregate the value of the current cell.</summary>
+        public LiveObjects<IDataSet> CellSets => LiveObjects<IDataSet>(optional: true);
+
+        /// <summary>Defines the column header information of the value cell.</summary>
+        public IAxisSet Column => LiveObject<IAxisSet>(optional: true);
+
+        /// <summary>Defines whether the column header cell type is header or sub-total or grand-total.</summary>
+        public Property<string> ColumnCellType => Property<string>(optional: true);
+
+        /// <summary>Defines the field name of the value cell.</summary>
+        public Property<string> FieldName => Property<string>(optional: true);
+
+        /// <summary>Defines the row header information of the value cell.</summary>
+        public IAxisSet Row => LiveObject<IAxisSet>(optional: true);
+
+        /// <summary>Defines whether the row header cell type is header or sub-total or grand-total.</summary>
+        public Property<string> RowCellType => Property<string>(optional: true);
+
+        /// <summary>Defines an option to restrict the number formating of the current value cell.</summary>
+        public Property<bool> SkipFormatting => Property<bool>(optional: true);
+
+        /// <summary>Defines the aggregate cell value of the current cell.</summary>
+        public ReadOnly<double?> Value => ReadOnly<double?>(optional: true);
 
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
@@ -1175,6 +1213,140 @@ public sealed class FusionPivotFieldList : FusionComponent
         public IValueSortSettings ValueSortInfo => LiveObject<IValueSortSettings>(optional: true);
     }
 
+    /// <summary>What EJ2 passes or holds as IDataSet.</summary>
+    [Mirrors("@syncfusion/ej2-pivotview", "IDataSet")]
+    public sealed class IDataSet : JsObject
+    {
+    }
+
+    /// <summary>Allows you to configure the pivot cell information retrieved from the data source.</summary>
+    [Mirrors("@syncfusion/ej2-pivotview", "IAxisSet")]
+    public sealed class IAxisSet : JsObject
+    {
+        /// <summary>It allows to set the actual text.</summary>
+        public WriteOnly<double> ActualTextNumber => WriteOnly<double>(name: "actualText", optional: true);
+
+        /// <summary>It allows to set the actual text.</summary>
+        public WriteOnly<string> ActualText => WriteOnly<string>(optional: true);
+
+        /// <summary>It allows to set actual value of the cell.</summary>
+        public Property<double> ActualValue => Property<double>(optional: true);
+
+        /// <summary>It allows to set the axis name of the member.</summary>
+        public Property<string> Axis => Property<string>(optional: true);
+
+        /// <summary>It allows to set column index to the cell.</summary>
+        public Property<int> ColIndex => Property<int>(optional: true);
+
+        /// <summary>It allows to set column ordinal of the cell.</summary>
+        public Property<double> ColOrdinal => Property<double>(optional: true);
+
+        /// <summary>It allows to set column span to the cell.</summary>
+        public Property<double> ColSpan => Property<double>(optional: true);
+
+        /// <summary>Specifies the column header of a value cell.</summary>
+        public WriteOnly<DateTime> ColumnHeadersDate => WriteOnly<DateTime>(name: "columnHeaders", optional: true);
+
+        /// <summary>Specifies the column header of a value cell.</summary>
+        public WriteOnly<double> ColumnHeadersNumber => WriteOnly<double>(name: "columnHeaders", optional: true);
+
+        /// <summary>Specifies the column header of a value cell.</summary>
+        public WriteOnly<string> ColumnHeaders => WriteOnly<string>(optional: true);
+
+        /// <summary>It allows to custom class names to the cell.</summary>
+        public Property<string> CssClass => Property<string>(optional: true);
+
+        /// <summary>It allows set the formatted date string of the cell.</summary>
+        public WriteOnly<double> DateTextNumber => WriteOnly<double>(name: "dateText", optional: true);
+
+        /// <summary>It allows set the formatted date string of the cell.</summary>
+        public WriteOnly<string> DateText => WriteOnly<string>(optional: true);
+
+        /// <summary>It allows to set depth of the cell.</summary>
+        public Property<double> Depth => Property<double>(optional: true);
+
+        /// <summary>It allows to set the visibility of hyperlink to the cell.</summary>
+        public Property<bool> EnableHyperlink => Property<bool>(optional: true);
+
+        /// <summary>It allows to set the formatted text.</summary>
+        public Property<string> FormattedText => Property<string>(optional: true);
+
+        /// <summary>It allows to set whether the member has children or not.</summary>
+        public Property<bool> HasChild => Property<bool>(optional: true);
+
+        /// <summary>It allows to set whether the member field is a attribute hierarchy or not.</summary>
+        public Property<string> Hierarchy => Property<string>(optional: true);
+
+        /// <summary>Specifies its position collections in data source.</summary>
+        public Property<IReadOnlyList<int>> Index => Property<IReadOnlyList<int>>(optional: true);
+
+        /// <summary>Specifies its position collections in data source with indexed object.</summary>
+        public INumberIndex IndexObject => LiveObject<INumberIndex>(optional: true);
+
+        /// <summary>It allows to set whether the member is drilled or not.</summary>
+        public Property<bool> IsDrilled => Property<bool>(optional: true);
+
+        /// <summary>Specifies whether the cell is grand summary or not.</summary>
+        public Property<bool> IsGrandSum => Property<bool>(optional: true);
+
+        /// <summary>Specifies whether the level of the cell is filtered or not.</summary>
+        public Property<bool> IsLevelFiltered => Property<bool>(optional: true);
+
+        /// <summary>It allows to set whether field is a namedset or not.</summary>
+        public Property<bool> IsNamedSet => Property<bool>(optional: true);
+
+        /// <summary>Specifies whether the cell is summary or not.</summary>
+        public Property<bool> IsSum => Property<bool>(optional: true);
+
+        /// <summary>It allows to set level of the member.</summary>
+        public Property<double> Level => Property<double>(optional: true);
+
+        /// <summary>It allows to set the parent unique name.</summary>
+        public Property<string> LevelUniqueName => Property<string>(optional: true);
+
+        /// <summary>It allows to set member type.</summary>
+        public Property<double> MemberType => Property<double>(optional: true);
+
+        /// <summary>It allows to set the cell ordinal.</summary>
+        public Property<double> Ordinal => Property<double>(optional: true);
+
+        /// <summary>It allows to set the parent unique name.</summary>
+        public Property<string> ParentUniqueName => Property<string>(optional: true);
+
+        /// <summary>Specifies the row header of a value cell.</summary>
+        public WriteOnly<DateTime> RowHeadersDate => WriteOnly<DateTime>(name: "rowHeaders", optional: true);
+
+        /// <summary>Specifies the row header of a value cell.</summary>
+        public WriteOnly<double> RowHeadersNumber => WriteOnly<double>(name: "rowHeaders", optional: true);
+
+        /// <summary>Specifies the row header of a value cell.</summary>
+        public WriteOnly<string> RowHeaders => WriteOnly<string>(optional: true);
+
+        /// <summary>It allows to set row index to the cell.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+
+        /// <summary>It allows to set row ordinal of the cell.</summary>
+        public Property<double> RowOrdinal => Property<double>(optional: true);
+
+        /// <summary>It allows to set row span to the cell.</summary>
+        public Property<double> RowSpan => Property<double>(optional: true);
+
+        /// <summary>It allows enable/disable sub totals.</summary>
+        public Property<bool> ShowSubTotals => Property<bool>(optional: true);
+
+        /// <summary>It allows to set the style information for conditional formatting.</summary>
+        public IStyle Style => LiveObject<IStyle>(optional: true);
+
+        /// <summary>It allows to set the member type.</summary>
+        public Property<string> Type => Property<string>(optional: true);
+
+        /// <summary>It allows to set value of the cell.</summary>
+        public Property<double> Value => Property<double>(optional: true);
+
+        /// <summary>Specifies the data collection which is to be framed for value sorted members.</summary>
+        public IDataSet ValueSort => LiveObject<IDataSet>(optional: true);
+    }
+
     /// <summary>Allows specific fields associated with field information that needs to be displayed in the field axes of pivot table.</summary>
     [Mirrors("@syncfusion/ej2-pivotview", "IFieldOptions")]
     public sealed class IFieldOptions : JsObject
@@ -1718,134 +1890,6 @@ public sealed class FusionPivotFieldList : FusionComponent
     [Mirrors("@syncfusion/ej2-pivotview", "IFieldListOptions")]
     public sealed class IFieldListOptions : JsObject
     {
-    }
-
-    /// <summary>Allows you to configure the pivot cell information retrieved from the data source.</summary>
-    [Mirrors("@syncfusion/ej2-pivotview", "IAxisSet")]
-    public sealed class IAxisSet : JsObject
-    {
-        /// <summary>It allows to set the actual text.</summary>
-        public WriteOnly<double> ActualTextNumber => WriteOnly<double>(name: "actualText", optional: true);
-
-        /// <summary>It allows to set the actual text.</summary>
-        public WriteOnly<string> ActualText => WriteOnly<string>(optional: true);
-
-        /// <summary>It allows to set actual value of the cell.</summary>
-        public Property<double> ActualValue => Property<double>(optional: true);
-
-        /// <summary>It allows to set the axis name of the member.</summary>
-        public Property<string> Axis => Property<string>(optional: true);
-
-        /// <summary>It allows to set column index to the cell.</summary>
-        public Property<int> ColIndex => Property<int>(optional: true);
-
-        /// <summary>It allows to set column ordinal of the cell.</summary>
-        public Property<double> ColOrdinal => Property<double>(optional: true);
-
-        /// <summary>It allows to set column span to the cell.</summary>
-        public Property<double> ColSpan => Property<double>(optional: true);
-
-        /// <summary>Specifies the column header of a value cell.</summary>
-        public WriteOnly<DateTime> ColumnHeadersDate => WriteOnly<DateTime>(name: "columnHeaders", optional: true);
-
-        /// <summary>Specifies the column header of a value cell.</summary>
-        public WriteOnly<double> ColumnHeadersNumber => WriteOnly<double>(name: "columnHeaders", optional: true);
-
-        /// <summary>Specifies the column header of a value cell.</summary>
-        public WriteOnly<string> ColumnHeaders => WriteOnly<string>(optional: true);
-
-        /// <summary>It allows to custom class names to the cell.</summary>
-        public Property<string> CssClass => Property<string>(optional: true);
-
-        /// <summary>It allows set the formatted date string of the cell.</summary>
-        public WriteOnly<double> DateTextNumber => WriteOnly<double>(name: "dateText", optional: true);
-
-        /// <summary>It allows set the formatted date string of the cell.</summary>
-        public WriteOnly<string> DateText => WriteOnly<string>(optional: true);
-
-        /// <summary>It allows to set depth of the cell.</summary>
-        public Property<double> Depth => Property<double>(optional: true);
-
-        /// <summary>It allows to set the visibility of hyperlink to the cell.</summary>
-        public Property<bool> EnableHyperlink => Property<bool>(optional: true);
-
-        /// <summary>It allows to set the formatted text.</summary>
-        public Property<string> FormattedText => Property<string>(optional: true);
-
-        /// <summary>It allows to set whether the member has children or not.</summary>
-        public Property<bool> HasChild => Property<bool>(optional: true);
-
-        /// <summary>It allows to set whether the member field is a attribute hierarchy or not.</summary>
-        public Property<string> Hierarchy => Property<string>(optional: true);
-
-        /// <summary>Specifies its position collections in data source.</summary>
-        public Property<IReadOnlyList<int>> Index => Property<IReadOnlyList<int>>(optional: true);
-
-        /// <summary>Specifies its position collections in data source with indexed object.</summary>
-        public INumberIndex IndexObject => LiveObject<INumberIndex>(optional: true);
-
-        /// <summary>It allows to set whether the member is drilled or not.</summary>
-        public Property<bool> IsDrilled => Property<bool>(optional: true);
-
-        /// <summary>Specifies whether the cell is grand summary or not.</summary>
-        public Property<bool> IsGrandSum => Property<bool>(optional: true);
-
-        /// <summary>Specifies whether the level of the cell is filtered or not.</summary>
-        public Property<bool> IsLevelFiltered => Property<bool>(optional: true);
-
-        /// <summary>It allows to set whether field is a namedset or not.</summary>
-        public Property<bool> IsNamedSet => Property<bool>(optional: true);
-
-        /// <summary>Specifies whether the cell is summary or not.</summary>
-        public Property<bool> IsSum => Property<bool>(optional: true);
-
-        /// <summary>It allows to set level of the member.</summary>
-        public Property<double> Level => Property<double>(optional: true);
-
-        /// <summary>It allows to set the parent unique name.</summary>
-        public Property<string> LevelUniqueName => Property<string>(optional: true);
-
-        /// <summary>It allows to set member type.</summary>
-        public Property<double> MemberType => Property<double>(optional: true);
-
-        /// <summary>It allows to set the cell ordinal.</summary>
-        public Property<double> Ordinal => Property<double>(optional: true);
-
-        /// <summary>It allows to set the parent unique name.</summary>
-        public Property<string> ParentUniqueName => Property<string>(optional: true);
-
-        /// <summary>Specifies the row header of a value cell.</summary>
-        public WriteOnly<DateTime> RowHeadersDate => WriteOnly<DateTime>(name: "rowHeaders", optional: true);
-
-        /// <summary>Specifies the row header of a value cell.</summary>
-        public WriteOnly<double> RowHeadersNumber => WriteOnly<double>(name: "rowHeaders", optional: true);
-
-        /// <summary>Specifies the row header of a value cell.</summary>
-        public WriteOnly<string> RowHeaders => WriteOnly<string>(optional: true);
-
-        /// <summary>It allows to set row index to the cell.</summary>
-        public Property<int> RowIndex => Property<int>(optional: true);
-
-        /// <summary>It allows to set row ordinal of the cell.</summary>
-        public Property<double> RowOrdinal => Property<double>(optional: true);
-
-        /// <summary>It allows to set row span to the cell.</summary>
-        public Property<double> RowSpan => Property<double>(optional: true);
-
-        /// <summary>It allows enable/disable sub totals.</summary>
-        public Property<bool> ShowSubTotals => Property<bool>(optional: true);
-
-        /// <summary>It allows to set the style information for conditional formatting.</summary>
-        public IStyle Style => LiveObject<IStyle>(optional: true);
-
-        /// <summary>It allows to set the member type.</summary>
-        public Property<string> Type => Property<string>(optional: true);
-
-        /// <summary>It allows to set value of the cell.</summary>
-        public Property<double> Value => Property<double>(optional: true);
-
-        /// <summary>Specifies the data collection which is to be framed for value sorted members.</summary>
-        public IDataSet ValueSort => LiveObject<IDataSet>(optional: true);
     }
 
     /// <summary>Interface for a class ChartSettings.</summary>
@@ -2509,10 +2553,27 @@ public sealed class FusionPivotFieldList : FusionComponent
         public GridSettings GridSettings => LiveObject<GridSettings>(optional: true);
     }
 
-    /// <summary>What EJ2 passes or holds as IDataSet.</summary>
-    [Mirrors("@syncfusion/ej2-pivotview", "IDataSet")]
-    public sealed class IDataSet : JsObject
+    /// <summary>What EJ2 passes or holds as INumberIndex.</summary>
+    [Mirrors("@syncfusion/ej2-pivotview", "INumberIndex")]
+    public sealed class INumberIndex : JsObject
     {
+    }
+
+    /// <summary>Allows the style information to customize the pivot table cell appearance.</summary>
+    [Mirrors("@syncfusion/ej2-pivotview", "IStyle")]
+    public sealed class IStyle : JsObject
+    {
+        /// <summary>It allows to set the background color to the value cell in the pivot table.</summary>
+        public Property<string> BackgroundColor => Property<string>(optional: true);
+
+        /// <summary>It allows to set the font color to the value cell in the pivot table.</summary>
+        public Property<string> Color => Property<string>(optional: true);
+
+        /// <summary>It allows to set the font family to the value cell in the pivot table.</summary>
+        public Property<string> FontFamily => Property<string>(optional: true);
+
+        /// <summary>It allows to set the font size to the value cell in the pivot table.</summary>
+        public Property<string> FontSize => Property<string>(optional: true);
     }
 
     /// <summary>Represents Grid Column model class.</summary>
@@ -2947,23 +3008,6 @@ public sealed class FusionPivotFieldList : FusionComponent
         public ExcelStyle Record => LiveObject<ExcelStyle>(optional: true);
     }
 
-    /// <summary>Allows the style information to customize the pivot table cell appearance.</summary>
-    [Mirrors("@syncfusion/ej2-pivotview", "IStyle")]
-    public sealed class IStyle : JsObject
-    {
-        /// <summary>It allows to set the background color to the value cell in the pivot table.</summary>
-        public Property<string> BackgroundColor => Property<string>(optional: true);
-
-        /// <summary>It allows to set the font color to the value cell in the pivot table.</summary>
-        public Property<string> Color => Property<string>(optional: true);
-
-        /// <summary>It allows to set the font family to the value cell in the pivot table.</summary>
-        public Property<string> FontFamily => Property<string>(optional: true);
-
-        /// <summary>It allows to set the font size to the value cell in the pivot table.</summary>
-        public Property<string> FontSize => Property<string>(optional: true);
-    }
-
     /// <summary>Allows to specify the custom group information of specific field to create custom groups.</summary>
     [Mirrors("@syncfusion/ej2-pivotview", "ICustomGroups")]
     public sealed class ICustomGroups : JsObject
@@ -2973,12 +3017,6 @@ public sealed class FusionPivotFieldList : FusionComponent
 
         /// <summary>It allows to set the headers which needs to be grouped from display.</summary>
         public Property<IReadOnlyList<string>> Items => Property<IReadOnlyList<string>>(optional: true);
-    }
-
-    /// <summary>What EJ2 passes or holds as INumberIndex.</summary>
-    [Mirrors("@syncfusion/ej2-pivotview", "INumberIndex")]
-    public sealed class INumberIndex : JsObject
-    {
     }
 
     /// <summary>Interface for a class Border.</summary>

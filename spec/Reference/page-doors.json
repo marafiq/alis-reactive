@@ -3825,6 +3825,20 @@
       "/Shared/_FusionLayout.cshtml"
     ]
   },
+  "M21.F34 M21.X74001 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/WardCensus.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F34 M21.X74002 0": {
+    "modules": [],
+    "views": [
+      "/Care/BedBoard/WardCensusNoted.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
   "M21.F35 M21.X1021 0": {
     "modules": [],
     "views": [
@@ -4796,6 +4810,13 @@
     ]
   },
   "M21.F71001 M21.X71001 0": {
+    "modules": [],
+    "views": [
+      "/Care/RecordContacts/IntakeColumns.cshtml",
+      "/Shared/_FusionLayout.cshtml"
+    ]
+  },
+  "M21.F71001 M21.X74003 0": {
     "modules": [],
     "views": [
       "/Care/RecordContacts/IntakeColumns.cshtml",

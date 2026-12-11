@@ -37,7 +37,7 @@ FusionPivotView	beginDrillThrough	door	Event<BeginDrillThroughEventArgs>
 FusionPivotView	bindTriggerEvents	skip	@hidden
 FusionPivotView	calculatedFieldCreate	door	Event<CalculatedFieldCreateEventArgs>
 FusionPivotView	calculatedFieldModule	skip	@hidden
-FusionPivotView	cellClick	skip	a page never hears it: PivotView.cellClicked raises it only while its cellClick property holds a handler (pivotview.js:4536), and a page listens by addEventListener once the pivot is built
+FusionPivotView	cellClick	door	Event<CellClickEventArgs>
 FusionPivotView	cellDeselected	skip	@hidden
 FusionPivotView	cellSelected	door	Event<PivotCellSelectedEventArgs>
 FusionPivotView	cellSelecting	door	Event<PivotCellSelectedEventArgs>
@@ -384,6 +384,10 @@ CalculatedFieldCreateEventArgs	cancel	door	Property<bool>
 CalculatedFieldCreateEventArgs	dataSourceSettings	door	LiveObject<IDataOptions>
 CalculatedFieldCreateEventArgs	fieldName	door	Property<string>
 CalculatedFieldCreateEventArgs	name	door	Property<string>
+CellClickEventArgs	currentCell	door	LiveObject<ElementObject>
+CellClickEventArgs	data	door	LiveObject<CellClickEventArgsData>
+CellClickEventArgs	nativeEvent	door	LiveObject<MouseEvent>
+CellClickEventArgs	name	door	Property<string>
 PivotCellSelectedEventArgs	cancel	door	Property<bool>
 PivotCellSelectedEventArgs	cellIndex	door	LiveObject<IIndex>
 PivotCellSelectedEventArgs	cellIndexes	door	LiveObjects<ISelectedCell>
@@ -1564,10 +1568,6 @@ ICalculatedFieldSettings	formatString	door	Property<string>
 ICalculatedFieldSettings	formula	door	Property<string>
 ICalculatedFieldSettings	hierarchyUniqueName	door	Property<string>
 ICalculatedFieldSettings	name	door	Property<string>
-IIndex	cellIndex	door	Property<int>
-IIndex	rowIndex	door	Property<int>
-ISelectedCell	cellIndexes	door	Property<IReadOnlyList<int>>
-ISelectedCell	rowIndex	door	Property<int>
 ElementObject	className	door	Property<string>
 ElementObject	clientHeight	door	ReadOnly<double>
 ElementObject	clientWidth	door	ReadOnly<double>
@@ -1582,6 +1582,40 @@ ElementObject	scrollTop	door	Property<double>
 ElementObject	scrollWidth	door	ReadOnly<double>
 ElementObject	tagName	door	ReadOnly<string>
 ElementObject	textContent	door	Property<string>
+CellClickEventArgsData	actualText	door	Property<string>
+CellClickEventArgsData	actualValue	door	Property<double>
+CellClickEventArgsData	axis	door	Property<string>
+CellClickEventArgsData	colIndex	door	Property<int>
+CellClickEventArgsData	columnHeaders	door	Property<string>
+CellClickEventArgsData	formattedText	door	Property<string>
+CellClickEventArgsData	hierarchyName	skip	the probe saw null
+CellClickEventArgsData	index	skip	the probe saw null
+CellClickEventArgsData	indexObject	door	LiveObject<CellClickEventArgsDataIndexObject>
+CellClickEventArgsData	isGrandSum	door	Property<bool>
+CellClickEventArgsData	isSum	door	Property<bool>
+CellClickEventArgsData	level	door	Property<double>
+CellClickEventArgsData	rowHeaders	door	Property<string>
+CellClickEventArgsData	rowIndex	door	Property<int>
+CellClickEventArgsData	showSubTotals	door	Property<bool>
+CellClickEventArgsData	value	door	Property<double>
+CellClickEventArgsData	valueSort	door	LiveObject<CellClickEventArgsDataValueSort>
+MouseEvent	altKey	door	ReadOnly<bool>
+MouseEvent	button	door	ReadOnly<double>
+MouseEvent	clientX	door	ReadOnly<double>
+MouseEvent	clientY	door	ReadOnly<double>
+MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
+MouseEvent	metaKey	door	ReadOnly<bool>
+MouseEvent	pageX	door	ReadOnly<double>
+MouseEvent	pageY	door	ReadOnly<double>
+MouseEvent	preventDefault	door	1 overload
+MouseEvent	shiftKey	door	ReadOnly<bool>
+MouseEvent	stopPropagation	door	1 overload
+MouseEvent	type	door	ReadOnly<string>
+IIndex	cellIndex	door	Property<int>
+IIndex	rowIndex	door	Property<int>
+ISelectedCell	cellIndexes	door	Property<IReadOnlyList<int>>
+ISelectedCell	rowIndex	door	Property<int>
 CellSelectedObject	columnHeaders	door	WriteOnly<DateTime>
 CellSelectedObject	columnHeaders	door	WriteOnly<double>
 CellSelectedObject	columnHeaders	door	WriteOnly<string>
@@ -2033,19 +2067,6 @@ HyperCellClickEventArgsData	indexObject	skip	the probe saw null
 HyperCellClickEventArgsData	level	door	Property<double>
 HyperCellClickEventArgsData	rowIndex	door	Property<int>
 HyperCellClickEventArgsData	valueSort	door	LiveObject<HyperCellClickEventArgsDataValueSort>
-MouseEvent	altKey	door	ReadOnly<bool>
-MouseEvent	button	door	ReadOnly<double>
-MouseEvent	clientX	door	ReadOnly<double>
-MouseEvent	clientY	door	ReadOnly<double>
-MouseEvent	ctrlKey	door	ReadOnly<bool>
-MouseEvent	isTrusted	door	ReadOnly<bool>
-MouseEvent	metaKey	door	ReadOnly<bool>
-MouseEvent	pageX	door	ReadOnly<double>
-MouseEvent	pageY	door	ReadOnly<double>
-MouseEvent	preventDefault	door	1 overload
-MouseEvent	shiftKey	door	ReadOnly<bool>
-MouseEvent	stopPropagation	door	1 overload
-MouseEvent	type	door	ReadOnly<string>
 ConditionalSettingsModel	conditions	door	Property<FusionPivotViewCondition>
 ConditionalSettingsModel	label	door	Property<string>
 ConditionalSettingsModel	measure	door	Property<string>
@@ -3715,6 +3736,7 @@ ButtonModel	isToggle	door	Property<bool>
 ButtonModel	locale	skip	@private
 FusionPivotView	element	door	ReadOnly<HTMLElement>
 BeforeExportEventArgs	workbook	door	ReadOnly<Workbook?>
+CellClickEventArgs	currentCell	door	ReadOnly<ElementObject>
 PivotCellSelectedEventArgs	currentCell	door	ReadOnly<ElementObject?>
 PivotCellSelectedEventArgs	currentTarget	door	ReadOnly<ElementObject?>
 PivotCellSelectedEventArgs	previousRowCell	door	ReadOnly<ElementObject?>

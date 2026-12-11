@@ -48,7 +48,6 @@ member	@syncfusion/ej2-calendars	DateTimePicker.blur.model	minTime	property	fals
 member	@syncfusion/ej2-calendars	DateTimePicker.blur.model	openOnFocus	property	false	false	false	boolean
 member	@syncfusion/ej2-calendars	DateTimePicker.blur.model	placeholder	property	false	false	false	string
 member	@syncfusion/ej2-calendars	DateTimePicker.blur.model	readonly	property	false	false	false	boolean
-member	@syncfusion/ej2-calendars	DateTimePicker.blur.model	renderDayCell	property	true	true	false	null
 member	@syncfusion/ej2-calendars	DateTimePicker.blur.model	scrollTo	property	false	true	false	null
 member	@syncfusion/ej2-calendars	DateTimePicker.blur.model	serverTimezoneOffset	property	false	true	false	null
 member	@syncfusion/ej2-calendars	DateTimePicker.blur.model	showClearButton	property	false	false	false	boolean
@@ -132,7 +131,6 @@ member	@syncfusion/ej2-calendars	DateTimePicker.focus.model	minTime	property	fal
 member	@syncfusion/ej2-calendars	DateTimePicker.focus.model	openOnFocus	property	true	false	false	boolean
 member	@syncfusion/ej2-calendars	DateTimePicker.focus.model	placeholder	property	false	false	false	string
 member	@syncfusion/ej2-calendars	DateTimePicker.focus.model	readonly	property	false	false	false	boolean
-member	@syncfusion/ej2-calendars	DateTimePicker.focus.model	renderDayCell	property	true	true	false	null
 member	@syncfusion/ej2-calendars	DateTimePicker.focus.model	scrollTo	property	false	true	false	null
 member	@syncfusion/ej2-calendars	DateTimePicker.focus.model	serverTimezoneOffset	property	false	true	false	null
 member	@syncfusion/ej2-calendars	DateTimePicker.focus.model	showClearButton	property	false	false	false	boolean

@@ -18,9 +18,11 @@
         DataSource = Model.Residents,
         Rows = new List<PivotViewRow> { new() { Name = entry.Field(e => e.Ward), Caption = "Ward" } },
         Values = new List<PivotViewRow> { new() { Name = entry.Field(e => e.Residents), Caption = "Residents" } },
-    })))
+    }))
+    .Reactive(pivot => pivot.CellClick, (cell, pipeline) => pipeline.Element("census-cell").Text.Set(cell.Data.FormattedText)))
 <button type="button" @Html.Raises(plan, CensusViews.WhichView)>Which view</button>
 <p>View: <output id="view-name">No view</output></p>
+<p>Cell: <output id="census-cell">No cell</output></p>
 @{
     Html.On(plan, trigger => trigger.CustomEvent(CensusViews.WhichView, pipeline =>
         pipeline.Element("view-name").Text.Set(pipeline.Component<FusionPivotView>("ward-census").DisplayOption.View)));

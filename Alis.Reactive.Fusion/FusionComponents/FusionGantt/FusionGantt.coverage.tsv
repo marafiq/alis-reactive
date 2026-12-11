@@ -277,8 +277,8 @@ FusionGantt	nextTimeSpan	door	2 overloads
 FusionGantt	nonWorkingDayIndex	skip	@hidden
 FusionGantt	nonWorkingHours	skip	@hidden
 FusionGantt	nonWorkingTimeRanges	skip	@hidden
-FusionGantt	onMouseMove	skip	a page never hears it: Gantt raises it only while its onMouseMove property holds a handler (gantt-chart.js:843), and a page listens by addEventListener once the Gantt chart is built
-FusionGantt	onTaskbarClick	skip	a page never hears it: Gantt raises it only while its onTaskbarClick property holds a handler (gantt-chart.js:720), and a page listens by addEventListener once the Gantt chart is built
+FusionGantt	onMouseMove	door	Event<IMouseMoveEventArgs>
+FusionGantt	onTaskbarClick	door	Event<ITaskbarClickEventArgs>
 FusionGantt	openAddDialog	door	1 overload
 FusionGantt	openEditDialog	door	3 overloads
 FusionGantt	outdent	door	1 overload
@@ -286,7 +286,7 @@ FusionGantt	parentTaskbarTemplate	door	WriteOnly<string>
 ParentTaskbarTemplateArgs	data	door	Argument
 ParentTaskbarTemplateArgs	propName	door	Argument
 FusionGantt	parentTaskbarTemplate	door	Callback<ParentTaskbarTemplateArgs, string>
-FusionGantt	pdfColumnHeaderQueryCellInfo	skip	a page never hears it: Gantt raises it only while its pdfColumnHeaderQueryCellInfo property holds a handler (export-helper.js:237), and a page listens by addEventListener once the Gantt chart is built
+FusionGantt	pdfColumnHeaderQueryCellInfo	door	Event<PdfColumnHeaderQueryCellInfoEventArgs>
 FusionGanttPdfHeaderFooterContent	font	skip	a union of object %40syncfusion%2Fej2-pdf-export:PdfStandardFont@1, object %40syncfusion%2Fej2-pdf-export:PdfTrueTypeFont@1
 FusionGanttPdfHeaderFooterContent	stringFormat	skip	holds object %40syncfusion%2Fej2-pdf-export:PdfStringFormat@1
 FusionGanttPdfHeaderFooterContent	value	skip	holds weak
@@ -306,9 +306,9 @@ FusionGanttGanttStyle	taskbar	skip	holds object %40syncfusion%2Fej2-gantt:ITaskb
 FusionGantt	pdfExport	door	3 overloads
 FusionGantt	pdfExportComplete	door	Event<PdfExportCompleteEventArgs>
 FusionGantt	pdfExportModule	skip	a live object of a type EJ2 marks @hidden
-FusionGantt	pdfQueryCellInfo	skip	a page never hears it: Gantt raises it only while its pdfQueryCellInfo property holds a handler (export-helper.js:401), and a page listens by addEventListener once the Gantt chart is built
-FusionGantt	pdfQueryTaskbarInfo	skip	a page never hears it: Gantt raises it only while its pdfQueryTaskbarInfo property holds a handler (export-helper.js:626), and a page listens by addEventListener once the Gantt chart is built
-FusionGantt	pdfQueryTimelineCellInfo	skip	a page never hears it: Gantt raises it only while its pdfQueryTimelineCellInfo property holds a handler (pdf-timeline.js:182), and a page listens by addEventListener once the Gantt chart is built
+FusionGantt	pdfQueryCellInfo	door	Event<PdfQueryCellInfoEventArgs>
+FusionGantt	pdfQueryTaskbarInfo	door	Event<PdfQueryTaskbarInfoEventArgs>
+FusionGantt	pdfQueryTimelineCellInfo	door	Event<PdfQueryTimelineCellInfoEventArgs>
 FusionGantt	perDayWidth	skip	@hidden
 FusionGantt	portals	skip	EJ2 base plumbing
 FusionGantt	predecessorModule	skip	@hidden
@@ -323,7 +323,7 @@ FusionGantt	projectEndDate	door	WriteOnly<string>
 FusionGantt	projectStartDate	door	WriteOnly<DateTime>
 FusionGantt	projectStartDate	door	WriteOnly<string>
 FusionGantt	query	door	LiveObject<QueryObject>
-FusionGantt	queryCellInfo	skip	a page never hears it: Gantt raises it only while its queryCellInfo property holds a handler (tree-grid.js:246), and a page listens by addEventListener once the Gantt chart is built
+FusionGantt	queryCellInfo	skip	a page never hears it: Gantt hands its tree grid a queryCellInfo handler only if its queryCellInfo property holds one as the tree grid is built (tree-grid.js:246, bindEvents from renderTreeGrid at gantt.js:1386 and :1524), and a page listens once the Gantt chart is built
 FusionGantt	queryTaskbarInfo	door	Event<IQueryTaskbarInfoEventArgs>
 FusionGantt	readOnly	door	Property<bool>
 FusionGantt	recordDoubleClick	door	Event<RecordDoubleClickEventArgs>
@@ -1103,7 +1103,44 @@ LabelSettingsModel	leftLabel	door	Property<string?>
 LabelSettingsModel	rightLabel	door	Property<string?>
 LabelSettingsModel	taskLabel	door	Property<string?>
 LoadingIndicatorModel	indicatorType	door	Property<FusionGanttIndicatorType>
+IMouseMoveEventArgs	column	door	LiveObject<IMouseMoveEventArgsColumn>
+IMouseMoveEventArgs	data	door	Property<TRow>
+IMouseMoveEventArgs	date	door	Property<DateTime>
+IMouseMoveEventArgs	eventMarkers	door	LiveObject<EventMarkerModel>
+IMouseMoveEventArgs	indicator	door	LiveObject<IIndicator>
+IMouseMoveEventArgs	originalEvent	door	LiveObject<MouseEvent>
+IMouseMoveEventArgs	predecessor	door	LiveObject<PredecessorTooltip>
+IMouseMoveEventArgs	name	door	Property<string>
+ITaskbarClickEventArgs	data	door	Property<TRow>
+ITaskbarClickEventArgs	rowIndex	door	Property<int>
+ITaskbarClickEventArgs	target	door	LiveObject<ElementObject>
+ITaskbarClickEventArgs	taskbarElement	door	LiveObject<ElementObject>
+ITaskbarClickEventArgs	name	door	Property<string>
+PdfColumnHeaderQueryCellInfoEventArgs	cell	door	LiveObject<PdfTreeGridCell>
+PdfColumnHeaderQueryCellInfoEventArgs	column	door	LiveObject<ColumnModel>
+PdfColumnHeaderQueryCellInfoEventArgs	headerTemplate	door	LiveObject<ITemplateDetails>
+PdfColumnHeaderQueryCellInfoEventArgs	image	door	LiveObject<PdfImage>
+PdfColumnHeaderQueryCellInfoEventArgs	style	door	LiveObject<PdfGanttCellStyle>
+PdfColumnHeaderQueryCellInfoEventArgs	value	door	Property<string>
+PdfColumnHeaderQueryCellInfoEventArgs	name	door	Property<string>
 PdfExportCompleteEventArgs	name	door	Property<string>
+PdfQueryCellInfoEventArgs	cell	door	LiveObject<PdfTreeGridCell>
+PdfQueryCellInfoEventArgs	column	door	LiveObject<ColumnModel>
+PdfQueryCellInfoEventArgs	data	door	Property<TRow>
+PdfQueryCellInfoEventArgs	hyperLink	door	LiveObject<HyperlinkObject>
+PdfQueryCellInfoEventArgs	image	door	LiveObject<ImageObject>
+PdfQueryCellInfoEventArgs	style	door	LiveObject<PdfGanttCellStyle>
+PdfQueryCellInfoEventArgs	value	door	Property<string>
+PdfQueryCellInfoEventArgs	name	door	Property<string>
+PdfQueryTaskbarInfoEventArgs	data	door	Property<TRow>
+PdfQueryTaskbarInfoEventArgs	indicators	skip	the probe saw null
+PdfQueryTaskbarInfoEventArgs	labelSettings	door	LiveObject<PdfQueryTaskbarInfoEventArgsLabelSettings>
+PdfQueryTaskbarInfoEventArgs	name	door	Property<string>
+PdfQueryTaskbarInfoEventArgs	taskbar	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbar>
+PdfQueryTaskbarInfoEventArgs	taskbarTemplate	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarTemplate>
+PdfQueryTimelineCellInfoEventArgs	timelineCell	door	LiveObject<PdfGanttCellStyle>
+PdfQueryTimelineCellInfoEventArgs	value	door	Property<string>
+PdfQueryTimelineCellInfoEventArgs	name	door	Property<string>
 QueryObject	addParams	door	1 overload
 QueryObject	aggregate	door	1 overload
 QueryObject	clone	door	1 overload
@@ -1146,7 +1183,7 @@ QueryObject	take	door	1 overload
 QueryObject	using	skip	EJ2's DataManager, which the owner left out of 1.0 on 2026-12-01: the framework's HTTP feeds a component
 QueryObject	where	door	36 overloads
 IQueryTaskbarInfoEventArgs	baselineColor	door	ReadOnly<string?>
-IQueryTaskbarInfoEventArgs	data	door	Property<TRow>
+IQueryTaskbarInfoEventArgs	data	door	LiveObject<IGanttData>
 IQueryTaskbarInfoEventArgs	leftLabelColor	door	ReadOnly<string?>
 IQueryTaskbarInfoEventArgs	milestoneColor	door	Property<string>
 IQueryTaskbarInfoEventArgs	progressBarBgColor	door	Property<string>
@@ -1696,8 +1733,6 @@ BeforePdfExportEventArgsGanttObject	parentTaskbarTemplate	skip	the probe saw nul
 BeforePdfExportEventArgsGanttObject	projectEndDate	door	Property<string>
 BeforePdfExportEventArgsGanttObject	projectStartDate	door	Property<string>
 BeforePdfExportEventArgsGanttObject	query	skip	the probe saw null
-BeforePdfExportEventArgsGanttObject	queryCellInfo	skip	the probe saw null
-BeforePdfExportEventArgsGanttObject	queryTaskbarInfo	skip	the probe saw null
 BeforePdfExportEventArgsGanttObject	readOnly	door	Property<bool>
 BeforePdfExportEventArgsGanttObject	renderBaseline	door	Property<bool>
 BeforePdfExportEventArgsGanttObject	resourceFields	door	LiveObject<BeforePdfExportEventArgsGanttObjectResourceFields>
@@ -2220,6 +2255,137 @@ ICustomOptr	dateOperator	skip	untyped (any or Object), not observed by the probe
 ICustomOptr	datetimeOperator	skip	untyped (any or Object), not observed by the probe
 ICustomOptr	numberOperator	skip	untyped (any or Object), not observed by the probe
 ICustomOptr	stringOperator	skip	untyped (any or Object), not observed by the probe
+IMouseMoveEventArgsColumn	allowEditing	door	Property<bool>
+IMouseMoveEventArgsColumn	allowFiltering	door	Property<bool>
+IMouseMoveEventArgsColumn	allowGrouping	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	allowReordering	door	Property<bool>
+IMouseMoveEventArgsColumn	allowResizing	door	Property<bool>
+IMouseMoveEventArgsColumn	allowSearching	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	allowSorting	door	Property<bool>
+IMouseMoveEventArgsColumn	autoFit	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	clipMode	door	Property<string>
+IMouseMoveEventArgsColumn	disableHtmlEncode	door	Property<bool>
+IMouseMoveEventArgsColumn	edit	door	LiveObject<IMouseMoveEventArgsColumnEdit>
+IMouseMoveEventArgsColumn	editType	door	Property<string>
+IMouseMoveEventArgsColumn	enableColumnSpan	door	Property<bool>
+IMouseMoveEventArgsColumn	enableGroupByFormat	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	enableRowSpan	door	Property<bool>
+IMouseMoveEventArgsColumn	field	door	Property<string>
+IMouseMoveEventArgsColumn	filter	door	LiveObject<IMouseMoveEventArgsColumnFilter>
+IMouseMoveEventArgsColumn	foreignKeyField	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	freeze	skip	the probe saw null
+IMouseMoveEventArgsColumn	getEditTemplate	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	getFilterTemplate	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	headerText	door	Property<string>
+IMouseMoveEventArgsColumn	headerValueAccessor	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	index	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	isFrozen	skip	the probe saw null
+IMouseMoveEventArgsColumn	isPrimaryKey	door	Property<bool>
+IMouseMoveEventArgsColumn	parent	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	parserFn	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	showColumnMenu	door	Property<bool>
+IMouseMoveEventArgsColumn	showInColumnChooser	door	Property<bool>
+IMouseMoveEventArgsColumn	sortDirection	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	templateOptions	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	toJSON	skip	no public declaration on its EJ2 class
+IMouseMoveEventArgsColumn	type	door	Property<string>
+IMouseMoveEventArgsColumn	uid	door	Property<string>
+IMouseMoveEventArgsColumn	valueAccessor	door	Method
+IMouseMoveEventArgsColumn	visible	door	Property<bool>
+IMouseMoveEventArgsColumn	width	skip	the probe saw mixed:number|string
+MouseEvent	altKey	door	ReadOnly<bool>
+MouseEvent	button	door	ReadOnly<double>
+MouseEvent	clientX	door	ReadOnly<double>
+MouseEvent	clientY	door	ReadOnly<double>
+MouseEvent	ctrlKey	door	ReadOnly<bool>
+MouseEvent	isTrusted	door	ReadOnly<bool>
+MouseEvent	metaKey	door	ReadOnly<bool>
+MouseEvent	pageX	door	ReadOnly<double>
+MouseEvent	pageY	door	ReadOnly<double>
+MouseEvent	preventDefault	door	1 overload
+MouseEvent	shiftKey	door	ReadOnly<bool>
+MouseEvent	stopPropagation	door	1 overload
+MouseEvent	type	door	ReadOnly<string>
+PredecessorTooltip	fromId	door	Property<string>
+PredecessorTooltip	fromName	door	Property<string>
+PredecessorTooltip	linkText	door	Property<string>
+PredecessorTooltip	linkType	door	Property<string>
+PredecessorTooltip	offset	door	Property<double>
+PredecessorTooltip	offsetString	door	Property<string>
+PredecessorTooltip	offsetUnit	door	Property<string>
+PredecessorTooltip	toId	door	Property<string>
+PredecessorTooltip	toName	door	Property<string>
+PdfTreeGridCell	value	skip	untyped (any or Object), not observed by the probe
+PdfTreeGridCell	columnSpan	skip	@private
+PdfTreeGridCell	draw	skip	@private
+PdfTreeGridCell	drawCellBackground	skip	@private
+PdfTreeGridCell	finishedDrawingCell	skip	@private
+PdfTreeGridCell	fontStyle	skip	@private
+PdfTreeGridCell	height	skip	@private
+PdfTreeGridCell	image	skip	@private
+PdfTreeGridCell	isCellMergeContinue	skip	@private
+PdfTreeGridCell	isCellMergeStart	skip	@private
+PdfTreeGridCell	isHeaderCell	skip	@private
+PdfTreeGridCell	isRowMergeContinue	skip	@private
+PdfTreeGridCell	isRowMergeStart	skip	@private
+PdfTreeGridCell	measureHeight	skip	@private
+PdfTreeGridCell	remainingString	skip	@private
+PdfTreeGridCell	row	skip	@private
+PdfTreeGridCell	rowSpan	skip	@private
+PdfTreeGridCell	style	skip	@private
+PdfTreeGridCell	width	skip	@private
+ITemplateDetails	fontStyle	door	LiveObject<PdfGanttFontStyle>
+ITemplateDetails	image	door	LiveObjects<ImageObject>
+ITemplateDetails	value	door	Property<string>
+PdfImage	bitsPerComponent	skip	@private
+PdfImage	element	skip	@private
+PdfImage	getPointSize	skip	@private
+PdfImage	height	skip	@private
+PdfImage	horizontalResolution	skip	@private
+PdfImage	imageStream	skip	@private
+PdfImage	physicalDimension	skip	@private
+PdfImage	save	skip	@private
+PdfImage	size	skip	@private
+PdfImage	verticalResolution	skip	@private
+PdfImage	width	skip	@private
+PdfGanttCellStyle	backgroundColor	door	LiveObject<PdfColor>
+PdfGanttCellStyle	borderColor	door	LiveObject<PdfColor>
+PdfGanttCellStyle	borders	door	LiveObject<PdfBorders>
+PdfGanttCellStyle	fontBrush	door	LiveObject<PdfColor>
+PdfGanttCellStyle	fontColor	door	LiveObject<PdfColor>
+PdfGanttCellStyle	fontFamily	door	Property<FusionGanttPdfFontFamily>
+PdfGanttCellStyle	fontSize	door	Property<double>
+PdfGanttCellStyle	fontStyle	door	Property<FusionGanttPdfFontStyle>
+PdfGanttCellStyle	format	door	LiveObject<PdfStringFormat>
+PdfGanttCellStyle	padding	door	LiveObject<PdfPaddings>
+HyperlinkObject	displayText	door	Property<string>
+HyperlinkObject	target	door	Property<string>
+ImageObject	base64	door	Property<string>
+ImageObject	height	door	Property<double>
+ImageObject	width	door	Property<double>
+PdfQueryTaskbarInfoEventArgsLabelSettings	leftLabel	door	LiveObject<PdfQueryTaskbarInfoEventArgsLabelSettingsLeftLabel>
+PdfQueryTaskbarInfoEventArgsLabelSettings	rightLabel	door	LiveObject<PdfQueryTaskbarInfoEventArgsLabelSettingsRightLabel>
+PdfQueryTaskbarInfoEventArgsLabelSettings	taskLabel	door	LiveObject<PdfQueryTaskbarInfoEventArgsLabelSettingsTaskLabel>
+PdfQueryTaskbarInfoEventArgsTaskbar	baselineBorderColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarBaselineBorderColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	baselineColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarBaselineColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualChildBackground	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualChildBackground>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualChildBorder	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualChildBorder>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualChildProgress	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualChildProgress>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualLineColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualLineColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualParentBackground	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualParentBackground>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualParentBorder	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualParentBorder>
+PdfQueryTaskbarInfoEventArgsTaskbar	manualParentProgress	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualParentProgress>
+PdfQueryTaskbarInfoEventArgsTaskbar	milestoneColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarMilestoneColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	progressColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarProgressColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	progressFontColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarProgressFontColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	splitLineBackground	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarSplitLineBackground>
+PdfQueryTaskbarInfoEventArgsTaskbar	taskBorderColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarTaskBorderColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	taskColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarTaskColor>
+PdfQueryTaskbarInfoEventArgsTaskbar	taskSegmentStyles	skip	the probe saw null
+PdfQueryTaskbarInfoEventArgsTaskbar	unscheduledTaskBarColor	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarUnscheduledTaskBarColor>
+PdfQueryTaskbarInfoEventArgsTaskbarTemplate	fontStyle	door	LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarTemplateFontStyle>
+PdfQueryTaskbarInfoEventArgsTaskbarTemplate	image	skip	the probe saw null
+PdfQueryTaskbarInfoEventArgsTaskbarTemplate	value	skip	the probe saw null
 RowDragEventArgsOriginalEvent	element	door	LiveObject<HTMLElement>
 RowDragEventArgsOriginalEvent	event	door	LiveObject<MouseEvent>
 RowDragEventArgsOriginalEvent	name	door	Property<string>
@@ -2282,19 +2448,62 @@ IWorkTimelineRanges	width	door	Property<double>
 IWorkTimelineRanges	workPerDay	door	Property<double>
 ExcelBorder	color	door	Property<string>
 ExcelBorder	lineStyle	door	Property<FusionGanttExcelBorderLineStyle>
-MouseEvent	altKey	door	ReadOnly<bool>
-MouseEvent	button	door	ReadOnly<double>
-MouseEvent	clientX	door	ReadOnly<double>
-MouseEvent	clientY	door	ReadOnly<double>
-MouseEvent	ctrlKey	door	ReadOnly<bool>
-MouseEvent	isTrusted	door	ReadOnly<bool>
-MouseEvent	metaKey	door	ReadOnly<bool>
-MouseEvent	pageX	door	ReadOnly<double>
-MouseEvent	pageY	door	ReadOnly<double>
-MouseEvent	preventDefault	door	1 overload
-MouseEvent	shiftKey	door	ReadOnly<bool>
-MouseEvent	stopPropagation	door	1 overload
-MouseEvent	type	door	ReadOnly<string>
+PdfGanttFontStyle	backgroundColor	door	LiveObject<PdfColor>
+PdfGanttFontStyle	borderColor	door	LiveObject<PdfColor>
+PdfGanttFontStyle	fontBrush	door	LiveObject<PdfColor>
+PdfGanttFontStyle	fontColor	door	LiveObject<PdfColor>
+PdfGanttFontStyle	fontFamily	door	Property<FusionGanttPdfFontFamily>
+PdfGanttFontStyle	fontSize	door	Property<double>
+PdfGanttFontStyle	fontStyle	door	Property<FusionGanttPdfFontStyle>
+PdfGanttFontStyle	format	door	LiveObject<PdfStringFormat>
+PdfColor	a	skip	@private
+PdfColor	b	skip	@private
+PdfColor	blue	skip	@private
+PdfColor	c	skip	@private
+PdfColor	g	skip	@private
+PdfColor	gray	skip	@private
+PdfColor	green	skip	@private
+PdfColor	isEmpty	skip	@private
+PdfColor	k	skip	@private
+PdfColor	m	skip	@private
+PdfColor	r	skip	@private
+PdfColor	red	skip	@private
+PdfColor	toArray	skip	@private
+PdfColor	toString	skip	@private
+PdfColor	y	skip	@private
+PdfBorders	all	skip	@private
+PdfBorders	bottom	skip	@private
+PdfBorders	isAll	skip	@private
+PdfBorders	left	skip	@private
+PdfBorders	right	skip	@private
+PdfBorders	top	skip	@private
+PdfStringFormat	alignment	door	Property<FusionGanttPdfTextAlignment>
+PdfStringFormat	characterSpacing	door	Property<double>
+PdfStringFormat	lineAlignment	door	Property<FusionGanttPdfVerticalAlignment>
+PdfStringFormat	lineSpacing	door	Property<double>
+PdfStringFormat	textDirection	door	Property<FusionGanttPdfTextDirection>
+PdfStringFormat	wordSpacing	door	Property<double>
+PdfStringFormat	clipPath	skip	@private
+PdfStringFormat	clone	skip	@private
+PdfStringFormat	firstLineIndent	skip	@private
+PdfStringFormat	horizontalScalingFactor	skip	@private
+PdfStringFormat	lineLimit	skip	@private
+PdfStringFormat	measureTrailingSpaces	skip	@private
+PdfStringFormat	noClip	skip	@private
+PdfStringFormat	paragraphIndent	skip	@private
+PdfStringFormat	rightToLeft	skip	@private
+PdfStringFormat	subSuperScript	skip	@private
+PdfStringFormat	wordWrap	skip	@private
+PdfStringFormat	wordWrapType	skip	@private
+PdfPaddings	all	skip	@private
+PdfPaddings	bottom	skip	@private
+PdfPaddings	hasBottomPad	skip	@private
+PdfPaddings	hasLeftPad	skip	@private
+PdfPaddings	hasRightPad	skip	@private
+PdfPaddings	hasTopPad	skip	@private
+PdfPaddings	left	skip	@private
+PdfPaddings	right	skip	@private
+PdfPaddings	top	skip	@private
 CommandButtonOptions	click	skip	an event of a nested object: only the component's own events are listened to
 CommandButtonOptions	content	door	Property<string>
 CommandButtonOptions	created	skip	an event of a nested object: only the component's own events are listened to
@@ -2353,6 +2562,8 @@ ITaskbarEditedEventArgs	target	door	ReadOnly<ElementObject?>
 Filter	filterMenuElement	door	ReadOnly<HTMLElement>
 HeaderCellInfoEventArgs	node	door	ReadOnly<ElementObject?>
 KeyboardEvents	element	door	ReadOnly<HTMLElement>
+ITaskbarClickEventArgs	target	door	ReadOnly<ElementObject?>
+ITaskbarClickEventArgs	taskbarElement	door	ReadOnly<ElementObject?>
 IQueryTaskbarInfoEventArgs	rowElement	door	ReadOnly<ElementObject>
 IQueryTaskbarInfoEventArgs	taskbarElement	door	ReadOnly<ElementObject>
 RecordDoubleClickEventArgs	cell	door	ReadOnly<ElementObject?>

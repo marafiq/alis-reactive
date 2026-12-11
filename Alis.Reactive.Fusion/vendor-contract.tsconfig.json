@@ -12,5 +12,10 @@
   },
   "files": [
     "vendor-contract.d.ts"
-  ]
+  ],
+  "vendorContract": {
+    "augmentations": [
+      "FusionComponents/FusionUploader/fusion-uploader.ts"
+    ]
+  }
 }

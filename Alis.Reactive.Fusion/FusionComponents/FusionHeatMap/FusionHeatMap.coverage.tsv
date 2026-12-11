@@ -7,7 +7,7 @@ FusionHeatMap	axisCollections	skip	@hidden
 FusionHeatMap	backgroundColor	door	Property<string?>
 FusionHeatMap	cellClick	door	Event<ICellClickEventArgs>
 FusionHeatMap	cellDoubleClick	door	Event<ICellClickEventArgs>
-FusionHeatMap	cellRender	skip	a page never hears it: Series.renderRectSeries raises it only while its cellRender property holds a handler (series.js:154), and a page listens by addEventListener once the heat map is built
+FusionHeatMap	cellRender	door	Event<ICellEventArgs>
 FusionHeatMap	cellSelected	door	Event<ISelectedEventArgs>
 FusionHeatMap	cellSettings	door	LiveObject<CellSettingsModel>
 FusionHeatMap	clearSelection	door	1 overload
@@ -53,7 +53,7 @@ FusionHeatMap	serverDataBind	skip	EJ2 base plumbing
 FusionHeatMap	showTooltip	door	Property<bool>
 FusionHeatMap	theme	door	Property<FusionHeatMapHeatMapTheme>
 FusionHeatMap	titleSettings	door	LiveObject<TitleModel>
-FusionHeatMap	tooltipRender	skip	a page never hears it: Tooltip.renderTooltip raises it only while its tooltipRender property holds a handler (tooltip.js:274), and a page listens by addEventListener once the heat map is built
+FusionHeatMap	tooltipRender	door	Event<ITooltipEventArgs>
 FusionHeatMap	tooltipSettings	door	LiveObject<TooltipSettingsModel>
 FusionHeatMap	width	door	Property<string?>
 FusionHeatMap	xAxis	door	LiveObject<AxisModel>
@@ -162,6 +162,17 @@ ICellClickEventArgs	yLabel	door	Property<string>
 ICellClickEventArgs	yValue	door	Property<string>
 ICellClickEventArgs	x	door	Property<double>
 ICellClickEventArgs	y	door	Property<double>
+ICellEventArgs	cancel	door	Property<bool>
+ICellEventArgs	cellColor	door	Property<string>
+ICellEventArgs	displayText	door	Property<string>
+ICellEventArgs	heatmap	skip	the component itself
+ICellEventArgs	name	door	Property<string>
+ICellEventArgs	value	door	Property<double>
+ICellEventArgs	value	skip	the probe saw number
+ICellEventArgs	xLabel	door	Property<string>
+ICellEventArgs	xValue	door	Property<string>
+ICellEventArgs	yLabel	door	Property<string>
+ICellEventArgs	yValue	door	Property<string>
 ISelectedEventArgs	cancel	door	Property<bool>
 ISelectedEventArgs	data	door	LiveObjects<SelectedCellDetails>
 ISelectedEventArgs	heatmap	skip	the component itself
@@ -273,6 +284,16 @@ IResizeEventArgs	name	door	Property<string>
 IResizeEventArgs	previousSize	door	LiveObject<Size>
 TitleModel	text	door	Property<string>
 TitleModel	textStyle	door	LiveObject<FontModel>
+ITooltipEventArgs	cancel	door	Property<bool>
+ITooltipEventArgs	content	door	Property<IReadOnlyList<string>>
+ITooltipEventArgs	heatmap	skip	the component itself
+ITooltipEventArgs	name	door	Property<string>
+ITooltipEventArgs	value	door	Property<double>
+ITooltipEventArgs	value	skip	the probe saw number
+ITooltipEventArgs	xLabel	door	Property<string>
+ITooltipEventArgs	xValue	door	Property<string>
+ITooltipEventArgs	yLabel	door	Property<string>
+ITooltipEventArgs	yValue	door	Property<string>
 TooltipSettingsModel	border	door	LiveObject<TooltipBorderModel>
 TooltipSettingsModel	fill	door	Property<string>
 TooltipSettingsModel	template	door	Property<string>

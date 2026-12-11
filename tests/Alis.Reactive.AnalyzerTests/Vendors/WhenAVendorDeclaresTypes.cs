@@ -29,6 +29,35 @@ public sealed class WhenAVendorDeclaresTypes
         Assert.That(table, Does.Contain("type\tapi:State@1\tapi\tState\tenum\tState"));
     }
 
+    [AcceptedCase]
+    public async Task a_file_read_for_its_augmentations_adds_what_they_declare_and_nothing_else_of_it()
+    {
+        using var program = new VendorProgram("export type Ward = number;");
+        program.Write("node_modules/care/gauge.d.ts", "export declare class Gauge { value: number; }");
+        program.Write("ward.ts", """
+            import type { Gauge } from 'care/gauge';
+            declare module 'care/gauge' { interface Gauge { changed: (level: Level) => void; } interface Level { value: number; } }
+            const read = (gauge: Gauge): number => gauge.value;
+            export function mounts(gauge: Gauge): number { return read(gauge); }
+            """);
+        program.Write("tsconfig.json", """{"compilerOptions":{"strict":true,"noLib":true,"types":[],"target":"ES2022"},"files":["api.ts","node_modules/care/gauge.d.ts"],"vendorContract":{"augmentations":["ward.ts"]}}""");
+        var table = await program.Extract();
+        Assert.That(table, Does.Contain("member\tcare:Gauge@1.changed\tcare:Gauge@1\tchanged\tproperty\tfalse\tfalse\tfalse\ttrue"));
+        Assert.That(table, Does.Contain("type\tcare%2Fgauge:Level@1\tcare/gauge\tLevel\tinterface\tLevel"));
+        Assert.That(table, Has.None.Contains("mounts"));
+        Assert.That(table, Has.None.Contains("read@"));
+        Assert.That(table, Has.None.Contains("care%2Fgauge:Gauge@"));
+    }
+
+    [RefusedCase]
+    public void a_file_read_for_its_augmentations_that_augments_no_module_is_refused_by_name()
+    {
+        using var program = new VendorProgram("export type Ward = number;");
+        program.Write("ward.ts", "export const ward = 1;\n");
+        program.Write("tsconfig.json", """{"compilerOptions":{"strict":true,"noLib":true,"types":[],"target":"ES2022"},"files":["api.ts"],"vendorContract":{"augmentations":["ward.ts"]}}""");
+        Assert.That(async () => await program.Extract(), Throws.InvalidOperationException.With.Message.Contains("vendorContract.augmentations names ward.ts, which augments no module"));
+    }
+
     [RefusedCase]
     public async Task two_files_that_declare_one_name_keep_two_declarations()
     {

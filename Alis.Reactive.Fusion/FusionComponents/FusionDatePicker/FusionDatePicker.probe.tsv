@@ -45,7 +45,6 @@ member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	min	property	fal
 member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	openOnFocus	property	false	false	false	boolean
 member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	placeholder	property	false	false	false	string
 member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	readonly	property	false	false	false	boolean
-member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	renderDayCell	property	true	true	false	null
 member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	serverTimezoneOffset	property	false	true	false	null
 member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	showClearButton	property	false	false	false	boolean
 member	@syncfusion/ej2-calendars	DatePicker.BlurEventArgs.model	showTodayButton	property	false	false	false	boolean
@@ -125,7 +124,6 @@ member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	min	property	tr
 member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	openOnFocus	property	true	false	false	boolean
 member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	placeholder	property	false	false	false	string
 member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	readonly	property	false	false	false	boolean
-member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	renderDayCell	property	true	true	false	null
 member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	serverTimezoneOffset	property	false	true	false	null
 member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	showClearButton	property	false	false	false	boolean
 member	@syncfusion/ej2-calendars	DatePicker.FocusEventArgs.model	showTodayButton	property	true	false	false	boolean

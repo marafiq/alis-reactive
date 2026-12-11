@@ -759,6 +759,7 @@ Uploader	enabled	door	Property<bool>
 Uploader	failure	skip	an event of a nested object: only the component's own events are listened to
 Uploader	fileListRendering	skip	an event of a nested object: only the component's own events are listened to
 Uploader	files	door	LiveObjects<FilesPropModel>
+Uploader	filesChanged	skip	an event of a nested object: only the component's own events are listened to
 Uploader	getFilesData	door	2 overloads
 Uploader	getModuleName	door	1 overload
 Uploader	getRootElement	door	1 overload

@@ -77,7 +77,6 @@ type	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap.border
 member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	colorValuePath	property	false	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	dataSource	property	false	false	false	rows
 member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	description	property	false	true	false	null
-member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	doubleClick	property	true	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	drillDownView	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IItemClickEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
@@ -129,7 +128,6 @@ type	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap.border
 member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	colorValuePath	property	false	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	dataSource	property	false	false	false	rows
 member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	description	property	false	true	false	null
-member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	doubleClick	property	false	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	drillDownView	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IDoubleClickEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
@@ -362,7 +360,6 @@ type	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap.border
 member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	colorValuePath	property	false	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	dataSource	property	false	false	false	rows
 member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	description	property	false	true	false	null
-member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	doubleClick	property	true	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	drillDownView	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IItemMoveEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
@@ -442,7 +439,6 @@ type	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap.border
 member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	colorValuePath	property	false	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	dataSource	property	false	false	false	rows
 member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	description	property	false	true	false	null
-member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	doubleClick	property	true	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	drillDownView	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IItemRenderingEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
@@ -497,7 +493,6 @@ type	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap.border
 member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	colorValuePath	property	false	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	dataSource	property	false	false	false	rows
 member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	description	property	false	true	false	null
-member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	doubleClick	property	true	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	drillDownView	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IItemSelectedEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
@@ -551,7 +546,6 @@ type	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap.borde
 member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	colorValuePath	property	false	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	dataSource	property	false	false	false	rows
 member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	description	property	false	true	false	null
-member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	doubleClick	property	true	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	drillDownView	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.ILegendItemRenderingEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
@@ -603,7 +597,6 @@ type	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap.border
 member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	colorValuePath	property	false	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	dataSource	property	false	false	false	rows
 member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	description	property	false	true	false	null
-member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	doubleClick	property	true	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	drillDownView	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.ILegendRenderingEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
@@ -702,7 +695,6 @@ type	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap.border
 member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	colorValuePath	property	false	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	dataSource	property	false	false	false	rows
 member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	description	property	false	true	false	null
-member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	doubleClick	property	true	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	drillDownView	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.ILoadedEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
@@ -754,7 +746,6 @@ type	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap.border
 member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	colorValuePath	property	false	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	dataSource	property	false	false	false	rows
 member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	description	property	false	true	false	null
-member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	doubleClick	property	true	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	drillDownView	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IMouseMoveEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
@@ -815,7 +806,6 @@ type	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap.border
 member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	colorValuePath	property	false	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	dataSource	property	false	false	false	rows
 member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	description	property	false	true	false	null
-member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	doubleClick	property	false	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	drillDownView	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.IResizeEventArgs.treemap	enableDrillDown	property	false	false	false	boolean
@@ -899,7 +889,6 @@ type	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap.bord
 member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	colorValuePath	property	false	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	dataSource	property	false	false	false	rows
 member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	description	property	false	true	false	null
-member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	doubleClick	property	true	true	false	null
 member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	drillDownView	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	enableBreadcrumb	property	false	false	false	boolean
 member	@syncfusion/ej2-treemap	TreeMap.ITreeMapTooltipRenderEventArgs.treemap	enableDrillDown	property	false	false	false	boolean

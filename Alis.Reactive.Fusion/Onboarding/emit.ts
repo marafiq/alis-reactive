@@ -114,6 +114,7 @@ function skipText(model: SliceModel, skipped: Skip): string {
   if (skipped.reason === "argumentHolds") return composedSkipTexts.argumentHolds(skipped.position, skipped.observed);
   if (skipped.reason === "probeSaw") return composedSkipTexts.probeSaw(skipped.observed);
   if (skipped.reason === "unheard") return composedSkipTexts.unheard(skipped.text);
+  if (skipped.reason === "hand") return composedSkipTexts.hand(skipped.text);
   return skipTexts[skipped.reason];
 }
 

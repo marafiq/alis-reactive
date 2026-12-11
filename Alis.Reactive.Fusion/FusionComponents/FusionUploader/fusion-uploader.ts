@@ -1,12 +1,23 @@
+import type { EmitType } from "@syncfusion/ej2-base";
+import type { Uploader } from "@syncfusion/ej2-inputs";
+import type { FilesChangedEventArgs } from "@syncfusion/ej2-inputs/src/uploader/uploader";
 import { mountsEach } from "../mounted";
+
+declare module "@syncfusion/ej2-inputs/src/uploader/uploader" {
+  interface FilesChangedEventArgs {
+    filesData: FileInfo[];
+  }
+
+  interface Uploader {
+    filesChanged: EmitType<FilesChangedEventArgs>;
+  }
+}
 
 const marker = "data-fusion-uploader";
 
-interface Uploader {
-  getFilesData(): readonly unknown[];
-  addEventListener(eventName: string, handler: () => void): void;
-  trigger(eventName: string, eventProp: object): void;
-}
+const filesChanged = "filesChanged" satisfies keyof Uploader;
+
+type Handler = (...args: unknown[]) => void;
 
 type GetComponent = (element: HTMLElement, moduleName: string) => unknown;
 
@@ -22,16 +33,38 @@ function uploaderOn(input: HTMLInputElement): Uploader {
   return uploader as Uploader;
 }
 
+function isHandler(value: unknown): value is Handler {
+  return typeof value === "function";
+}
+
+function holdsFilesChanged(uploader: Uploader): void {
+  let held: Handler | undefined;
+  Object.defineProperty(uploader, filesChanged, {
+    configurable: true,
+    enumerable: true,
+    get: (): Handler | undefined => held,
+    set: (handler: unknown): void => {
+      if (handler !== undefined && !isHandler(handler)) throw new Error("The uploader '" + uploader.element.id + "' takes a function or undefined as its " + filesChanged + ", and was handed " + typeof handler + ".");
+      if (handler === held) return;
+      if (held !== undefined) uploader.removeEventListener(filesChanged, held);
+      held = handler;
+      if (held !== undefined) uploader.addEventListener(filesChanged, held);
+    },
+  });
+}
+
 function raisesFilesChanged(uploader: Uploader): () => void {
   return () => {
     queueMicrotask(() => {
-      uploader.trigger("filesChanged", { filesData: [...uploader.getFilesData()] });
+      const changed: FilesChangedEventArgs = { filesData: [...uploader.getFilesData()] };
+      uploader.trigger(filesChanged, changed);
     });
   };
 }
 
 function mountsUploader(input: HTMLInputElement): void {
   const uploader = uploaderOn(input);
+  holdsFilesChanged(uploader);
   const raises = raisesFilesChanged(uploader);
   uploader.addEventListener("selected", raises);
   uploader.addEventListener("removing", raises);

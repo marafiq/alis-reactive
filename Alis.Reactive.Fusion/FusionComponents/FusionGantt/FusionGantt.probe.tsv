@@ -63,14 +63,20 @@ argument	expanding	0	object	false
 observed	headerCellInfo
 argument	headerCellInfo	0	object	false
 unraised	load
-unraised	onMouseMove
-unraised	onTaskbarClick
-unraised	pdfColumnHeaderQueryCellInfo
+observed	onMouseMove
+argument	onMouseMove	0	object	false
+observed	onTaskbarClick
+argument	onTaskbarClick	0	object	false
+observed	pdfColumnHeaderQueryCellInfo
+argument	pdfColumnHeaderQueryCellInfo	0	object	false
 observed	pdfExportComplete
 argument	pdfExportComplete	0	object	false
-unraised	pdfQueryCellInfo
-unraised	pdfQueryTaskbarInfo
-unraised	pdfQueryTimelineCellInfo
+observed	pdfQueryCellInfo
+argument	pdfQueryCellInfo	0	object	false
+observed	pdfQueryTaskbarInfo
+argument	pdfQueryTaskbarInfo	0	object	false
+observed	pdfQueryTimelineCellInfo
+argument	pdfQueryTimelineCellInfo	0	object	false
 unraised	queryCellInfo
 observed	queryTaskbarInfo
 argument	queryTaskbarInfo	0	object	false
@@ -457,8 +463,6 @@ member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	parentTaskbarTemp
 member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	projectEndDate	property	false	false	false	string
 member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	projectStartDate	property	false	false	false	string
 member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	query	property	false	true	false	null
-member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	queryCellInfo	property	false	true	false	null
-member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	queryTaskbarInfo	property	false	true	false	null
 member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	readOnly	property	false	false	false	boolean
 member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	renderBaseline	property	false	false	false	boolean
 member	@syncfusion/ej2-gantt	Gantt.beforePdfExport.ganttObject	resourceFields	property	false	false	false	object
@@ -1251,20 +1255,318 @@ member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	rowID	property	f
 member	@syncfusion/ej2-grids	Gantt.HeaderCellInfoEventArgs.cell	visible	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	HeaderCellInfoEventArgs	node	property	false	false	false	element
+plain	@syncfusion/ej2-gantt	IMouseMoveEventArgs
+member	@syncfusion/ej2-gantt	IMouseMoveEventArgs	column	property	true	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column
+chain	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	treegrid.Column
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	clipMode	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column.edit
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	editType	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column.filter
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	freeze	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	isPrimaryKey	property	true	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column.parent
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	parserFn	method	true	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column.templateOptions
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.IMouseMoveEventArgs.column	width	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-gantt	IMouseMoveEventArgs	data	property	true	false	false	row
+member	@syncfusion/ej2-gantt	IMouseMoveEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	IMouseMoveEventArgs	originalEvent	property	false	false	false	event:MouseEvent
+plain	@syncfusion/ej2-gantt	ITaskbarClickEventArgs
+member	@syncfusion/ej2-gantt	ITaskbarClickEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-gantt	ITaskbarClickEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	ITaskbarClickEventArgs	rowIndex	property	false	false	false	number
+member	@syncfusion/ej2-gantt	ITaskbarClickEventArgs	target	property	false	false	false	element
+member	@syncfusion/ej2-gantt	ITaskbarClickEventArgs	taskbarElement	property	false	false	false	element
+plain	@syncfusion/ej2-gantt	PdfColumnHeaderQueryCellInfoEventArgs
+member	@syncfusion/ej2-gantt	PdfColumnHeaderQueryCellInfoEventArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell
+chain	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell	gantt.PdfTreeGridCell
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell	cellHeight	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell	cellWidth	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell	columnSpan	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell	finishedDrawingCell	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell	fontStyle	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell.fontStyle
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell	isHeaderCell	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell	row	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell.row
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell	rowSpan	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell	style	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell.style
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.cell	value	property	false	false	false	string
+member	@syncfusion/ej2-gantt	PdfColumnHeaderQueryCellInfoEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column
+chain	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	treegrid.Column
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	clipMode	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column.edit
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	editType	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column.filter
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	freeze	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	isPrimaryKey	property	true	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column.parent
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	parserFn	method	true	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column.templateOptions
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-gantt	PdfColumnHeaderQueryCellInfoEventArgs	headerTemplate	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.headerTemplate
+plain	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.headerTemplate
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.headerTemplate	fontStyle	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.headerTemplate.fontStyle
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.headerTemplate	image	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.headerTemplate	value	property	false	true	false	null
+member	@syncfusion/ej2-gantt	PdfColumnHeaderQueryCellInfoEventArgs	image	property	false	true	false	null
+member	@syncfusion/ej2-gantt	PdfColumnHeaderQueryCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	PdfColumnHeaderQueryCellInfoEventArgs	style	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style
+plain	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style	backgroundColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style.backgroundColor
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style	borderColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style.borderColor
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style	borders	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style.borders
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style	fontColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style.fontColor
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style	fontStyle	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style	format	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style.format
+member	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style	padding	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfColumnHeaderQueryCellInfoEventArgs.style.padding
+member	@syncfusion/ej2-gantt	PdfColumnHeaderQueryCellInfoEventArgs	value	property	false	false	false	string
 type	@syncfusion/ej2-gantt	Gantt.pdfExportComplete
 plain	@syncfusion/ej2-gantt	Gantt.pdfExportComplete
 member	@syncfusion/ej2-gantt	Gantt.pdfExportComplete	name	property	false	false	false	string
+plain	@syncfusion/ej2-gantt	PdfQueryCellInfoEventArgs
+member	@syncfusion/ej2-gantt	PdfQueryCellInfoEventArgs	cell	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.cell
+chain	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.cell	gantt.PdfTreeGridCell
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.cell	cellHeight	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.cell	cellWidth	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.cell	columnSpan	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.cell	finishedDrawingCell	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.cell	isHeaderCell	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.cell	row	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.cell.row
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.cell	rowSpan	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.cell	style	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.cell.style
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.cell	value	property	false	false	false	mixed:number|string
+member	@syncfusion/ej2-gantt	PdfQueryCellInfoEventArgs	column	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column
+chain	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	treegrid.Column
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	allowEditing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	allowFiltering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	allowGrouping	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	allowReordering	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	allowResizing	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	allowSearching	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	allowSorting	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	autoFit	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	clipMode	property	true	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	disableHtmlEncode	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	edit	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column.edit
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	editType	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	enableColumnSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	enableGroupByFormat	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	enableRowSpan	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	field	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	filter	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column.filter
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	foreignKeyField	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	freeze	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	getEditTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	getFilterTemplate	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	headerText	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	headerValueAccessor	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	index	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	isFrozen	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	isPrimaryKey	property	true	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	parent	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column.parent
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	parserFn	method	true	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	showColumnMenu	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	showInColumnChooser	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	sortDirection	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	templateOptions	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column.templateOptions
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	toJSON	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	type	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	uid	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	valueAccessor	method	false	false	true	function
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	visible	property	false	false	false	boolean
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.column	width	property	false	false	false	number
+member	@syncfusion/ej2-gantt	PdfQueryCellInfoEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-gantt	PdfQueryCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	PdfQueryCellInfoEventArgs	style	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style
+plain	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style	backgroundColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style.backgroundColor
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style	borderColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style.borderColor
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style	borders	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style.borders
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style	fontColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style.fontColor
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style	fontStyle	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style	format	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style.format
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style	padding	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryCellInfoEventArgs.style.padding
+member	@syncfusion/ej2-gantt	PdfQueryCellInfoEventArgs	value	property	false	false	false	string
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo
+plain	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo	data	property	false	false	false	row
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo	indicators	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo	labelSettings	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.labelSettings
+plain	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.labelSettings
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.labelSettings	leftLabel	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.labelSettings.leftLabel
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.labelSettings	rightLabel	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.labelSettings.rightLabel
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.labelSettings	taskLabel	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.labelSettings.taskLabel
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo	taskbar	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar
+plain	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	baselineBorderColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.baselineBorderColor
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	baselineColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.baselineColor
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	manualChildBackground	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.manualChildBackground
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	manualChildBorder	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.manualChildBorder
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	manualChildProgress	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.manualChildProgress
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	manualLineColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.manualLineColor
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	manualParentBackground	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.manualParentBackground
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	manualParentBorder	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.manualParentBorder
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	manualParentProgress	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.manualParentProgress
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	milestoneColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.milestoneColor
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	progressColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.progressColor
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	progressFontColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.progressFontColor
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	splitLineBackground	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.splitLineBackground
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	taskBorderColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.taskBorderColor
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	taskColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.taskColor
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	taskSegmentStyles	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar	unscheduledTaskBarColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbar.unscheduledTaskBarColor
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo	taskbarTemplate	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbarTemplate
+plain	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbarTemplate
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbarTemplate	fontStyle	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbarTemplate.fontStyle
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbarTemplate	image	property	false	true	false	null
+member	@syncfusion/ej2-gantt	Gantt.pdfQueryTaskbarInfo.taskbarTemplate	value	property	false	true	false	null
+plain	@syncfusion/ej2-gantt	PdfQueryTimelineCellInfoEventArgs
+member	@syncfusion/ej2-gantt	PdfQueryTimelineCellInfoEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-gantt	PdfQueryTimelineCellInfoEventArgs	timelineCell	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryTimelineCellInfoEventArgs.timelineCell
+plain	@syncfusion/ej2-gantt	Gantt.PdfQueryTimelineCellInfoEventArgs.timelineCell
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryTimelineCellInfoEventArgs.timelineCell	backgroundColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryTimelineCellInfoEventArgs.timelineCell.backgroundColor
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryTimelineCellInfoEventArgs.timelineCell	borderColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryTimelineCellInfoEventArgs.timelineCell.borderColor
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryTimelineCellInfoEventArgs.timelineCell	fontColor	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryTimelineCellInfoEventArgs.timelineCell.fontColor
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryTimelineCellInfoEventArgs.timelineCell	fontSize	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryTimelineCellInfoEventArgs.timelineCell	fontStyle	property	false	false	false	number
+member	@syncfusion/ej2-gantt	Gantt.PdfQueryTimelineCellInfoEventArgs.timelineCell	format	property	false	false	false	object
+type	@syncfusion/ej2-gantt	Gantt.PdfQueryTimelineCellInfoEventArgs.timelineCell.format
+member	@syncfusion/ej2-gantt	PdfQueryTimelineCellInfoEventArgs	value	property	false	false	false	string
 plain	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs
 member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	baselineColor	property	false	true	false	null
-member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	data	property	false	false	false	row
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	data	property	false	false	false	mixed:object|row
 member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	leftLabelColor	property	false	true	false	null
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	milestoneColor	property	true	false	false	string
 member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	name	property	false	false	false	string
-member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	progressBarBgColor	property	false	false	false	string
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	progressBarBgColor	property	true	false	false	string
 member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	rightLabelColor	property	false	true	false	null
 member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	rowElement	property	false	false	false	element
-member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	taskLabelColor	property	false	false	false	string
-member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	taskbarBgColor	property	false	false	false	string
-member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	taskbarBorderColor	property	false	false	false	string
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	taskLabelColor	property	true	false	false	string
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	taskbarBgColor	property	true	false	false	string
+member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	taskbarBorderColor	property	true	false	false	string
 member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	taskbarElement	property	false	false	false	element
 member	@syncfusion/ej2-gantt	IQueryTaskbarInfoEventArgs	taskbarType	property	false	false	false	string
 plain	@syncfusion/ej2-gantt	RecordDoubleClickEventArgs

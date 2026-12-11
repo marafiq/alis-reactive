@@ -1813,6 +1813,70 @@ invariant("An event the slice names under unheard, one a page never hears, gets 
   assert.throws(() => gauge(build, "probe\t1\t33.1.47", { unheard: { loadLevel: reason } }), { message: "unheard names loadLevel, which is no event of FusionGauge" });
 });
 
+invariant("An event the slice names under hand, one whose door the slice's hand part declares, gets no generated door and a coverage line that carries the slice's reason.", () => {
+  const build = (t: Table): void => {
+    for (const [name, payload] of [
+      ["change", "ChangeArgs"],
+      ["filled", "FilledArgs"],
+    ] as const) {
+      t.type("api:" + payload, payload);
+      t.holds(t.member("api:" + payload, name + "Level"), "read", "other", "", "number");
+      const id = t.member("api:Gauge", name, "property", { callable: true });
+      t.holds(id, "read", "function", "api:Fn");
+      const signature = t.signature(id);
+      t.holds(signature, "returns", "other", "", "void");
+      t.holds(t.parameter(signature, "args", 0), "value", "object", "api:" + payload);
+    }
+  };
+  const reason = "FusionGauge.Level.cs declares Filled, the event the slice's own code raises";
+  const handed = gauge(build, "probe\t1\t33.1.47", { hand: { filled: reason } });
+  assert.deepEqual(lines(handed), ["public Event<ChangeArgs> Change => Event<ChangeArgs>();", "public Property<double> ChangeLevel => Property<double>();"]);
+  assert.equal(skipped(handed, "filled"), "its door is the slice's hand part's: " + reason);
+  assert.deepEqual(lines(gauge(build)), [
+    "public Event<ChangeArgs> Change => Event<ChangeArgs>();",
+    "public Event<FilledArgs> Filled => Event<FilledArgs>();",
+    "public Property<double> ChangeLevel => Property<double>();",
+    "public Property<double> FilledLevel => Property<double>();",
+  ]);
+  assert.throws(() => gauge(build, "probe\t1\t33.1.47", { hand: { filledLevel: reason } }), { message: "hand names filledLevel, which is no event of FusionGauge" });
+});
+
+invariant("An event the slice names under inPlaceOf, one EJ2 raises in place of another while its own property holds a handler, is probed on pages that do not listen to the other, so each of the pair is seen raised, and both doors' docs say that a page listening to it hears no other.", () => {
+  const build = (t: Table): void => {
+    t.type("api:ChangeArgs", "ChangeArgs");
+    t.holds(t.member("api:ChangeArgs", "level"), "read", "other", "", "number");
+    for (const name of ["change", "onchange"]) {
+      const id = t.member("api:Gauge", name, "property", { callable: true });
+      t.holds(id, "read", "function", "api:Fn");
+      const signature = t.signature(id);
+      t.holds(signature, "returns", "other", "", "void");
+      t.holds(t.parameter(signature, "args", 0), "value", "object", "api:ChangeArgs");
+    }
+  };
+  const docs = (result: SliceModel): readonly (readonly [string, string])[] => result.root.doors.flatMap((door) => (door.kind === "Event" ? [[door.js, door.doc] as const] : []));
+  const reason = "Gauge.gaugeOnChange raises onchange in place of change while its onchange property holds a handler (gauge.js:120)";
+  const told = " While a page listens to Onchange, EJ2 raises Onchange in place of Change, so the page hears no Change.";
+  assert.deepEqual(docs(gauge(build, "probe\t1\t33.1.47", { inPlaceOf: { onchange: { event: "change", reason } } })), [
+    ["change", "Mirrors EJ2's change." + told],
+    ["onchange", "Mirrors EJ2's onchange." + told],
+  ]);
+  assert.deepEqual(docs(gauge(build)), [
+    ["change", "Mirrors EJ2's change."],
+    ["onchange", "Mirrors EJ2's onchange."],
+  ]);
+  assert.throws(() => gauge(build, "probe\t1\t33.1.47", { inPlaceOf: { onchangeLevel: { event: "change", reason } } }), { message: "inPlaceOf names onchangeLevel, which is no event of FusionGauge" });
+  assert.throws(() => gauge(build, "probe\t1\t33.1.47", { inPlaceOf: { onchange: { event: "changed", reason } } }), { message: "inPlaceOf names onchange in place of changed, which is no event door of FusionGauge" });
+  const target = { module: "api", mirror: "Gauge.change", named: false };
+  const events = [{ member: { name: "change" }, target, answers: false }, { member: { name: "onchange" }, target, answers: false }];
+  assert.deepEqual(
+    [["onchange"], []].map((inPlace) => watchedOf({ events, templates: [] }, inPlace).map((entry) => [entry.name, entry.alone])),
+    [
+      [["change", false], ["onchange", true]],
+      [["change", false], ["onchange", false]],
+    ],
+  );
+});
+
 invariant("A Function is a template only beside a string or under a Template name.", () => {
   const result = gauge((t) => {
     t.row("type", "lib:Function", "lib.es5", "Function", "interface", "Function");
@@ -2239,13 +2303,13 @@ invariant("Void events share one page, a gesture with its own options or modules
   ]);
 });
 
-invariant("A template is an option the component is built with, and a callback that answers a value is assigned once it is built, each probed alone; an event is listened to by addEventListener once the component is built, as a page listens.", () => {
+invariant("A template is an option the component is built with, and an event and a callback that answers a value are each assigned to its property once the component is built, as a page listens, a callback probed alone.", () => {
   const target = { module: "api", mirror: "Gauge.change", named: false };
-  const watched = watchedOf({ events: [{ member: { name: "change" }, target, answers: false }, { member: { name: "sortComparer" }, target, answers: true }], templates: [{ member: { name: "itemTemplate" }, target }] });
+  const watched = watchedOf({ events: [{ member: { name: "change" }, target, answers: false }, { member: { name: "sortComparer" }, target, answers: true }], templates: [{ member: { name: "itemTemplate" }, target }] }, []);
   assert.deepEqual(
     watched.map((entry) => [entry.name, entry.hearing, entry.alone]),
     [
-      ["change", "listened", false],
+      ["change", "assigned", false],
       ["sortComparer", "assigned", true],
       ["itemTemplate", "option", true],
     ],

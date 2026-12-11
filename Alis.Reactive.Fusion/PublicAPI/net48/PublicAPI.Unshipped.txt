@@ -3783,6 +3783,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionChart.AccumulationTooltip.Text.get -
 Alis.Reactive.Fusion.FusionComponents.FusionChart.AccumulationTooltip.TextElements.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionChart.ElementObject!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.AccumulationTooltip.TextStyle.get -> Alis.Reactive.Fusion.FusionComponents.FusionChart.FontModel!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.AccumulationTooltip.ToolTipInterval.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.AfterExport.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionChart.IAfterExportEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.AllowExport.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.AllowMultiSelection.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.Animated.get -> Alis.Reactive.Declarations.Property<bool>!
@@ -3876,6 +3877,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionChart.Axis.Visible.get -> Alis.React
 Alis.Reactive.Fusion.FusionComponents.FusionChart.Axis.ZoomFactor.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.Axis.ZoomingScrollBar.get -> Alis.Reactive.Fusion.FusionComponents.FusionChart.ScrollBar!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.Axis.ZoomPosition.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.AxisLabelClick.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelClickEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.AxisLabelRender.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelRenderEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.AxisLineModel
 Alis.Reactive.Fusion.FusionComponents.FusionChart.AxisLineModel.AxisLineModel() -> void
@@ -5007,6 +5009,11 @@ Alis.Reactive.Fusion.FusionComponents.FusionChart.HTMLElement.ScrollWidth.get ->
 Alis.Reactive.Fusion.FusionComponents.FusionChart.HTMLElement.TagName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.HTMLElement.TextContent.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.HTMLElement.Title.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAfterExportEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAfterExportEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAfterExportEventArgs.DataUrl.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAfterExportEventArgs.IAfterExportEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAfterExportEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IAnimationCompleteEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IAnimationCompleteEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IAnimationCompleteEventArgs.IAnimationCompleteEventArgs() -> void
@@ -5027,6 +5034,18 @@ Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisData.AxisRange.get -> Ali
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisData.IAxisData() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisData.ZoomFactor.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisData.ZoomPosition.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelClickEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelClickEventArgs.Axis.get -> Alis.Reactive.Fusion.FusionComponents.FusionChart.Axis!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelClickEventArgs.AxisSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionChart.Axis!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelClickEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelClickEventArgs.IAxisLabelClickEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelClickEventArgs.Index.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelClickEventArgs.LabelID.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelClickEventArgs.Location.get -> Alis.Reactive.Fusion.FusionComponents.FusionChart.ChartLocation!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelClickEventArgs.LocationSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionChart.ChartLocation!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelClickEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelClickEventArgs.Text.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelClickEventArgs.Value.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelRenderEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelRenderEventArgs.Axis.get -> Alis.Reactive.Fusion.FusionComponents.FusionChart.Axis!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IAxisLabelRenderEventArgs.AxisSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionChart.Axis!>!
@@ -5143,6 +5162,20 @@ Alis.Reactive.Fusion.FusionComponents.FusionChart.IndexesModel.IndexesModel() ->
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IndexesModel.Point.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IndexesModel.Series.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.Indicators.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionChart.TechnicalIndicatorModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs.IPointEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs.PageX.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs.PageY.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs.Point.get -> Alis.Reactive.Fusion.FusionComponents.FusionChart.Points!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs.PointIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs.PointSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionChart.Points!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs.Series.get -> Alis.Reactive.Fusion.FusionComponents.FusionChart.SeriesModel!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs.SeriesIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs.SeriesSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionChart.SeriesModel!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs.X.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs.Y.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointInformation
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointInformation.IPointInformation() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointInformation.PointIndex.get -> Alis.Reactive.Declarations.Property<int>!
@@ -5383,6 +5416,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionChart.ITooltipRenderEventArgsSeries.
 Alis.Reactive.Fusion.FusionComponents.FusionChart.ITooltipRenderEventArgsSeries.Type.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.ITooltipRenderEventArgsSeries.Visible.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.ITooltipRenderEventArgsSeries.Volume.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.ITooltipRenderEventArgsSeries.Width.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.ITooltipRenderEventArgsSeries.XName.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.ITooltipRenderEventArgsSeries.YName.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.ITooltipRenderEventArgsSeries.ZOrder.get -> Alis.Reactive.Declarations.Property<double>!
@@ -5746,6 +5780,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionChart.Point3D.Point3D() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionChart.Point3D.PointSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionChart.Chart3DPoint!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.Point3D.Series.get -> Alis.Reactive.Fusion.FusionComponents.FusionChart.Chart3DSeries!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.Point3D.SeriesSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionChart.Chart3DSeries!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.PointClick.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.PointData
 Alis.Reactive.Fusion.FusionComponents.FusionChart.PointData.LierIndex.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.PointData.Point.get -> Alis.Reactive.Fusion.FusionComponents.FusionChart.Points!
@@ -5753,6 +5788,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionChart.PointData.PointData() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionChart.PointData.PointSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionChart.Points!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.PointData.Series.get -> Alis.Reactive.Fusion.FusionComponents.FusionChart.SeriesObject!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.PointData.SeriesSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionChart.SeriesObject!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.PointDoubleClick.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.PointerEvent
 Alis.Reactive.Fusion.FusionComponents.FusionChart.PointerEvent.AltKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.PointerEvent.Button.get -> Alis.Reactive.Declarations.ReadOnly<double>!
@@ -5768,6 +5804,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionChart.PointerEvent.PreventDefault() 
 Alis.Reactive.Fusion.FusionComponents.FusionChart.PointerEvent.ShiftKey.get -> Alis.Reactive.Declarations.ReadOnly<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.PointerEvent.StopPropagation() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionChart.PointerEvent.Type.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionChart.PointMove.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.PointRender.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionChart.IPointRenderEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionChart.Points
 Alis.Reactive.Fusion.FusionComponents.FusionChart.Points.Average.get -> Alis.Reactive.Declarations.Property<double>!
@@ -16399,6 +16436,10 @@ Alis.Reactive.Fusion.FusionComponents.FusionGantt.Hyperlink
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.Hyperlink.DisplayText.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.Hyperlink.Hyperlink() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.Hyperlink.Target.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.HyperlinkObject
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.HyperlinkObject.DisplayText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.HyperlinkObject.HyperlinkObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.HyperlinkObject.Target.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ICollapsingEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ICollapsingEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ICollapsingEventArgs.ChartRow.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.Node!
@@ -16443,6 +16484,48 @@ Alis.Reactive.Fusion.FusionComponents.FusionGantt.Image.Base64.get -> Alis.React
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.Image.Height.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.Image.Image() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.Image.Width.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ImageObject
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ImageObject.Base64.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ImageObject.Height.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ImageObject.ImageObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ImageObject.Width.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgs.Column.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgs.Data<TRow>() -> Alis.Reactive.Declarations.Property<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgs.Date.get -> Alis.Reactive.Declarations.Property<System.DateTime>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgs.EventMarkers.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.EventMarkerModel!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgs.IMouseMoveEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgs.Indicator.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.IIndicator!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgs.OriginalEvent.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.MouseEvent!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgs.Predecessor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PredecessorTooltip!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.AllowEditing.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.AllowFiltering.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.AllowReordering.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.AllowResizing.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.AllowSorting.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.ClipMode.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.DisableHtmlEncode.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.Edit.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumnEdit!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.EditType.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.EnableColumnSpan.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.EnableRowSpan.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.Field.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.Filter.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumnFilter!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.HeaderText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.IMouseMoveEventArgsColumn() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.IsPrimaryKey.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.ShowColumnMenu.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.ShowInColumnChooser.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.Type.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.Uid.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.ValueAccessor() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumn.Visible.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumnEdit
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumnEdit.IMouseMoveEventArgsColumnEdit() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumnFilter
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgsColumnFilter.IMouseMoveEventArgsColumnFilter() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.IncludeWeekend.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.Indent() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.IParent
@@ -16462,7 +16545,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGantt.IPredecessor.To.get -> Alis.Re
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.IPredecessor.Type.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.IQueryTaskbarInfoEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.IQueryTaskbarInfoEventArgs.BaselineColor.get -> Alis.Reactive.Declarations.ReadOnly<string?>!
-Alis.Reactive.Fusion.FusionComponents.FusionGantt.IQueryTaskbarInfoEventArgs.Data<TRow>() -> Alis.Reactive.Declarations.Property<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.IQueryTaskbarInfoEventArgs.Data.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.IGanttData!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.IQueryTaskbarInfoEventArgs.IQueryTaskbarInfoEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.IQueryTaskbarInfoEventArgs.LeftLabelColor.get -> Alis.Reactive.Declarations.ReadOnly<string?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.IQueryTaskbarInfoEventArgs.MilestoneColor.get -> Alis.Reactive.Declarations.Property<string!>!
@@ -16498,6 +16581,15 @@ Alis.Reactive.Fusion.FusionComponents.FusionGantt.ISplitterResizedEventArgs.Sepa
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ISplitterResizedEventArgs.SeparatorSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionGantt.HTMLElement?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.IsToolBarClick.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.IsVirtualScroll.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITaskbarClickEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITaskbarClickEventArgs.Data<TRow>() -> Alis.Reactive.Declarations.Property<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITaskbarClickEventArgs.ITaskbarClickEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITaskbarClickEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITaskbarClickEventArgs.RowIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITaskbarClickEventArgs.Target.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITaskbarClickEventArgs.TargetSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionGantt.ElementObject?>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITaskbarClickEventArgs.TaskbarElement.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITaskbarClickEventArgs.TaskbarElementSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionGantt.ElementObject?>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITaskbarEditedEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITaskbarEditedEventArgs.Action.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITaskbarEditedEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
@@ -16594,6 +16686,11 @@ Alis.Reactive.Fusion.FusionComponents.FusionGantt.ItemModel.Type.get -> Alis.Rea
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ItemModel.Visible.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ItemModel.Width.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ItemModel.WidthNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITemplateDetails
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITemplateDetails.FontStyle.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttFontStyle!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITemplateDetails.Image.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionGantt.ImageObject!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITemplateDetails.ITemplateDetails() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITemplateDetails.Value.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITreeData
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITreeData.CheckboxState.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITreeData.ChildRecords.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITreeData!>!
@@ -16724,6 +16821,8 @@ Alis.Reactive.Fusion.FusionComponents.FusionGantt.Offsets
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.Offsets.Left.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.Offsets.Offsets() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.Offsets.Top.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.OnMouseMove.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGantt.IMouseMoveEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.OnTaskbarClick.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITaskbarClickEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.OpenAddDialog() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.OpenEditDialog() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.OpenEditDialog(Alis.Reactive.ValuesAndSources.Arg<double>! taskId) -> void
@@ -16735,6 +16834,20 @@ Alis.Reactive.Fusion.FusionComponents.FusionGantt.ParentTaskbarTemplateArgs.Data
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ParentTaskbarTemplateArgs.ParentTaskbarTemplateArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ParentTaskbarTemplateArgs.PropName.get -> Alis.Reactive.Declarations.ReadOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.ParentTaskbarTemplateCallback.get -> Alis.Reactive.Declarations.Callback<Alis.Reactive.Fusion.FusionComponents.FusionGantt.ParentTaskbarTemplateArgs!, string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfBorders
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfBorders.PdfBorders() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColor
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColor.PdfColor() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColumnHeaderQueryCellInfo.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColumnHeaderQueryCellInfoEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColumnHeaderQueryCellInfoEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColumnHeaderQueryCellInfoEventArgs.Cell.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfTreeGridCell!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColumnHeaderQueryCellInfoEventArgs.Column.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.ColumnModel!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColumnHeaderQueryCellInfoEventArgs.HeaderTemplate.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.ITemplateDetails!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColumnHeaderQueryCellInfoEventArgs.Image.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfImage!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColumnHeaderQueryCellInfoEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColumnHeaderQueryCellInfoEventArgs.PdfColumnHeaderQueryCellInfoEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColumnHeaderQueryCellInfoEventArgs.Style.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColumnHeaderQueryCellInfoEventArgs.Value.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfExport() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfExport(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfExportProperties!>! pdfExportProperties) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfExport(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfExportProperties!>! pdfExportProperties, Alis.Reactive.ValuesAndSources.Arg<bool>! isMultipleExport) -> void
@@ -16742,12 +16855,150 @@ Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfExportComplete.get -> Alis.
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfExportCompleteEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfExportCompleteEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfExportCompleteEventArgs.PdfExportCompleteEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle.BackgroundColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle.BorderColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle.Borders.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfBorders!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle.FontBrush.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle.FontColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle.FontFamily.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfFontFamily>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle.FontSize.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle.FontStyle.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfFontStyle>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle.Format.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfStringFormat!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle.Padding.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfPaddings!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle.PdfGanttCellStyle() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttFontStyle
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttFontStyle.BackgroundColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttFontStyle.BorderColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttFontStyle.FontBrush.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttFontStyle.FontColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttFontStyle.FontFamily.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfFontFamily>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttFontStyle.FontSize.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttFontStyle.FontStyle.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfFontStyle>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttFontStyle.Format.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfStringFormat!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttFontStyle.PdfGanttFontStyle() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfImage
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfImage.PdfImage() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfPaddings
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfPaddings.PdfPaddings() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryCellInfo.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryCellInfoEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryCellInfoEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryCellInfoEventArgs.Cell.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfTreeGridCell!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryCellInfoEventArgs.Column.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.ColumnModel!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryCellInfoEventArgs.Data<TRow>() -> Alis.Reactive.Declarations.Property<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryCellInfoEventArgs.HyperLink.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.HyperlinkObject!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryCellInfoEventArgs.Image.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.ImageObject!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryCellInfoEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryCellInfoEventArgs.PdfQueryCellInfoEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryCellInfoEventArgs.Style.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryCellInfoEventArgs.Value.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfo.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgs.Data<TRow>() -> Alis.Reactive.Declarations.Property<TRow>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgs.LabelSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettings!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgs.PdfQueryTaskbarInfoEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgs.Taskbar.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgs.TaskbarTemplate.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarTemplate!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettings
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettings.LeftLabel.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettingsLeftLabel!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettings.PdfQueryTaskbarInfoEventArgsLabelSettings() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettings.RightLabel.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettingsRightLabel!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettings.TaskLabel.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettingsTaskLabel!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettingsLeftLabel
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettingsLeftLabel.PdfQueryTaskbarInfoEventArgsLabelSettingsLeftLabel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettingsRightLabel
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettingsRightLabel.PdfQueryTaskbarInfoEventArgsLabelSettingsRightLabel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettingsTaskLabel
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsLabelSettingsTaskLabel.PdfQueryTaskbarInfoEventArgsLabelSettingsTaskLabel() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.BaselineBorderColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarBaselineBorderColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.BaselineColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarBaselineColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.ManualChildBackground.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualChildBackground!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.ManualChildBorder.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualChildBorder!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.ManualChildProgress.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualChildProgress!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.ManualLineColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualLineColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.ManualParentBackground.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualParentBackground!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.ManualParentBorder.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualParentBorder!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.ManualParentProgress.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualParentProgress!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.MilestoneColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarMilestoneColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.PdfQueryTaskbarInfoEventArgsTaskbar() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.ProgressColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarProgressColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.ProgressFontColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarProgressFontColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.SplitLineBackground.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarSplitLineBackground!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.TaskBorderColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarTaskBorderColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.TaskColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarTaskColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbar.UnscheduledTaskBarColor.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarUnscheduledTaskBarColor!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarBaselineBorderColor
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarBaselineBorderColor.PdfQueryTaskbarInfoEventArgsTaskbarBaselineBorderColor() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarBaselineColor
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarBaselineColor.PdfQueryTaskbarInfoEventArgsTaskbarBaselineColor() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualChildBackground
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualChildBackground.PdfQueryTaskbarInfoEventArgsTaskbarManualChildBackground() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualChildBorder
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualChildBorder.PdfQueryTaskbarInfoEventArgsTaskbarManualChildBorder() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualChildProgress
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualChildProgress.PdfQueryTaskbarInfoEventArgsTaskbarManualChildProgress() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualLineColor
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualLineColor.PdfQueryTaskbarInfoEventArgsTaskbarManualLineColor() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualParentBackground
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualParentBackground.PdfQueryTaskbarInfoEventArgsTaskbarManualParentBackground() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualParentBorder
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualParentBorder.PdfQueryTaskbarInfoEventArgsTaskbarManualParentBorder() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualParentProgress
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarManualParentProgress.PdfQueryTaskbarInfoEventArgsTaskbarManualParentProgress() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarMilestoneColor
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarMilestoneColor.PdfQueryTaskbarInfoEventArgsTaskbarMilestoneColor() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarProgressColor
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarProgressColor.PdfQueryTaskbarInfoEventArgsTaskbarProgressColor() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarProgressFontColor
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarProgressFontColor.PdfQueryTaskbarInfoEventArgsTaskbarProgressFontColor() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarSplitLineBackground
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarSplitLineBackground.PdfQueryTaskbarInfoEventArgsTaskbarSplitLineBackground() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarTaskBorderColor
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarTaskBorderColor.PdfQueryTaskbarInfoEventArgsTaskbarTaskBorderColor() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarTaskColor
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarTaskColor.PdfQueryTaskbarInfoEventArgsTaskbarTaskColor() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarTemplate
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarTemplate.FontStyle.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarTemplateFontStyle!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarTemplate.PdfQueryTaskbarInfoEventArgsTaskbarTemplate() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarTemplateFontStyle
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarTemplateFontStyle.PdfQueryTaskbarInfoEventArgsTaskbarTemplateFontStyle() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarUnscheduledTaskBarColor
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTaskbarInfoEventArgsTaskbarUnscheduledTaskBarColor.PdfQueryTaskbarInfoEventArgsTaskbarUnscheduledTaskBarColor() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTimelineCellInfo.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTimelineCellInfoEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTimelineCellInfoEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTimelineCellInfoEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTimelineCellInfoEventArgs.PdfQueryTimelineCellInfoEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTimelineCellInfoEventArgs.TimelineCell.get -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfGanttCellStyle!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfQueryTimelineCellInfoEventArgs.Value.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfStringFormat
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfStringFormat.Alignment.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextAlignment>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfStringFormat.CharacterSpacing.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfStringFormat.LineAlignment.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVerticalAlignment>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfStringFormat.LineSpacing.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfStringFormat.PdfStringFormat() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfStringFormat.TextDirection.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextDirection>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfStringFormat.WordSpacing.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfTreeGridCell
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PdfTreeGridCell.PdfTreeGridCell() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.PositionDataModel
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.PositionDataModel.PositionDataModel() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.PositionDataModel.X.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.PositionDataModel.XNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.PositionDataModel.Y.get -> Alis.Reactive.Declarations.WriteOnly<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.PositionDataModel.YNumber.get -> Alis.Reactive.Declarations.WriteOnly<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PredecessorTooltip
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PredecessorTooltip.FromId.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PredecessorTooltip.FromName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PredecessorTooltip.LinkText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PredecessorTooltip.LinkType.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PredecessorTooltip.Offset.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PredecessorTooltip.OffsetString.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PredecessorTooltip.OffsetUnit.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PredecessorTooltip.PredecessorTooltip() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PredecessorTooltip.ToId.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGantt.PredecessorTooltip.ToName.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.Predicate
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.Predicate.And(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! field) -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.Predicate!
 Alis.Reactive.Fusion.FusionComponents.FusionGantt.Predicate.And(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Declarations.Field!>! field, Alis.Reactive.ValuesAndSources.Arg<string!>! operator) -> Alis.Reactive.Fusion.FusionComponents.FusionGantt.Predicate!
@@ -18152,6 +18403,15 @@ Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfSize.Height.get -> double
 Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfSize.Height.init -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfSize.Width.get -> double
 Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfSize.Width.init -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextAlignment
+Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextAlignment.Center = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextAlignment
+Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextAlignment.Justify = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextAlignment
+Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextAlignment.Left = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextAlignment
+Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextAlignment.Right = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextAlignment
+Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextDirection
+Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextDirection.LeftToRight = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextDirection
+Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextDirection.None = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextDirection
+Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextDirection.RightToLeft = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTextDirection
 Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTheme
 Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTheme.Bootstrap = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTheme
 Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTheme.Bootstrap4 = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfTheme
@@ -18161,6 +18421,10 @@ Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVAlign
 Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVAlign.Bottom = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVAlign
 Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVAlign.Middle = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVAlign
 Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVAlign.Top = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVAlign
+Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVerticalAlignment
+Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVerticalAlignment.Bottom = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVerticalAlignment
+Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVerticalAlignment.Middle = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVerticalAlignment
+Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVerticalAlignment.Top = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGanttPdfVerticalAlignment
 Alis.Reactive.Fusion.FusionComponents.FusionGanttPredecessor
 Alis.Reactive.Fusion.FusionComponents.FusionGanttPredecessor.From.get -> string?
 Alis.Reactive.Fusion.FusionComponents.FusionGanttPredecessor.From.init -> void
@@ -18403,7 +18667,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionArgs.EndColumnIndex.get -
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionArgs.FromColumnUid.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<string!>!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionArgs.FromIndex.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionArgs.IsMultipleReorder.get -> Alis.Reactive.Declarations.Property<bool>!
-Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionArgs.RequestType.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionArgs.RequestType.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionGridAction>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionArgs.RHeight.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionArgs.StartColumnIndex.get -> Alis.Reactive.Declarations.Property<int>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.ActionArgs.ToColumnUid.get -> Alis.Reactive.Declarations.Property<string!>!
@@ -18916,6 +19180,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.BeforePdfExportEventArgsGridObj
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BeforePdfExportEventArgsGridObjectSortSettings.BeforePdfExportEventArgsGridObjectSortSettings() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BeforePdfExportEventArgsGridObjectTextWrapSettings
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BeforePdfExportEventArgsGridObjectTextWrapSettings.BeforePdfExportEventArgsGridObjectTextWrapSettings() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.BeforePrint.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BeginEdit.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.BeginEditArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BeginEditArgs
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.BeginEditArgs.BeginEditArgs() -> void
@@ -20973,6 +21238,16 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.PredicateModel.Predicate.get ->
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PredicateModel.PredicateModel() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PredicateModel.Uid.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Print() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintComplete.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintEventArgs.Element.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintEventArgs.ElementSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionGrid.ElementObject?>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintEventArgs.HierarchyPrintMode.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionGridHierarchyGridPrintMode>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintEventArgs.PrintEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintEventArgs.RequestType.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionGridAction>!
+Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintEventArgs.Type.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintMode.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionGridExportType>!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintModule.get -> Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintObject!
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.PrintObject
@@ -21480,6 +21755,38 @@ Alis.Reactive.Fusion.FusionComponents.FusionGrid.Workbook.Save(Alis.Reactive.Val
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Workbook.SaveAsBlob(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGridBlobSaveType>! blobSaveType) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Workbook.SaveAsBlob(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionGridBlobSaveType>! blobSaveType, Alis.Reactive.ValuesAndSources.Arg<string!>! encodingType) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionGrid.Workbook.Workbook() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Add = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.BatchCancel = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.BatchDelete = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Batchsave = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.BeginEdit = 4 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Booleanfilterrequest = 5 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Cancel = 6 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Columnstate = 7 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Delete = 8 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.FilterAfterOpen = 9 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.FilterBeforeOpen = 10 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Filterchoicerequest = 12 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Filtering = 13 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.FilterSearchBegin = 11 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Grouping = 14 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.InfiniteScroll = 15 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Paging = 16 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.PinRow = 17 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Print = 18 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Refresh = 19 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.RefreshAggregateOnSave = 20 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Reorder = 21 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Rowdraganddrop = 22 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Save = 23 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Searching = 24 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Selection = 25 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Sorting = 26 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Stringfilterrequest = 27 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Ungrouping = 28 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.UnpinRow = 29 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
+Alis.Reactive.Fusion.FusionComponents.FusionGridAction.Virtualscroll = 30 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAction
 Alis.Reactive.Fusion.FusionComponents.FusionGridAdaptiveMode
 Alis.Reactive.Fusion.FusionComponents.FusionGridAdaptiveMode.Both = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAdaptiveMode
 Alis.Reactive.Fusion.FusionComponents.FusionGridAdaptiveMode.Desktop = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGridAdaptiveMode
@@ -22161,38 +22468,6 @@ Alis.Reactive.Fusion.FusionComponents.FusionGridPdfVAlign
 Alis.Reactive.Fusion.FusionComponents.FusionGridPdfVAlign.Bottom = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGridPdfVAlign
 Alis.Reactive.Fusion.FusionComponents.FusionGridPdfVAlign.Middle = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGridPdfVAlign
 Alis.Reactive.Fusion.FusionComponents.FusionGridPdfVAlign.Top = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionGridPdfVAlign
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Add = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.BatchCancel = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.BatchDelete = 2 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Batchsave = 3 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.BeginEdit = 4 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Booleanfilterrequest = 5 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Cancel = 6 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Columnstate = 7 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Delete = 8 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.FilterAfterOpen = 9 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.FilterBeforeOpen = 10 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Filterchoicerequest = 12 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Filtering = 13 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.FilterSearchBegin = 11 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Grouping = 14 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.InfiniteScroll = 15 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Paging = 16 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.PinRow = 17 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Print = 18 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Refresh = 19 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.RefreshAggregateOnSave = 20 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Reorder = 21 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Rowdraganddrop = 22 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Save = 23 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Searching = 24 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Selection = 25 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Sorting = 26 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Stringfilterrequest = 27 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Ungrouping = 28 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.UnpinRow = 29 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
-Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType.Virtualscroll = 30 -> Alis.Reactive.Fusion.FusionComponents.FusionGridRequestType
 Alis.Reactive.Fusion.FusionComponents.FusionGridResizeHandles
 Alis.Reactive.Fusion.FusionComponents.FusionGridResizeHandles.All = 0 -> Alis.Reactive.Fusion.FusionComponents.FusionGridResizeHandles
 Alis.Reactive.Fusion.FusionComponents.FusionGridResizeHandles.East = 1 -> Alis.Reactive.Fusion.FusionComponents.FusionGridResizeHandles
@@ -22308,6 +22583,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.BubbleTooltipData.MappingNam
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.BubbleTooltipData.ValueType.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.CellClick.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellClickEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.CellDoubleClick.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellClickEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.CellRender.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.CellSelected.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ISelectedEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.CellSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.CellSettingsModel!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.CellSettingsModel
@@ -22432,6 +22708,17 @@ Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellClickEventArgs.XValue.g
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellClickEventArgs.Y.get -> Alis.Reactive.Declarations.Property<double>!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellClickEventArgs.YLabel.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellClickEventArgs.YValue.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellEventArgs.CellColor.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellEventArgs.DisplayText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellEventArgs.ICellEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellEventArgs.Value.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellEventArgs.XLabel.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellEventArgs.XValue.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellEventArgs.YLabel.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ICellEventArgs.YValue.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ILegendRenderEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ILegendRenderEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ILegendRenderEventArgs.ILegendRenderEventArgs() -> void
@@ -22453,6 +22740,16 @@ Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ISelectedEventArgs.Cancel.ge
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ISelectedEventArgs.Data.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.SelectedCellDetails!>!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ISelectedEventArgs.ISelectedEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ISelectedEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ITooltipEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ITooltipEventArgs.Cancel.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ITooltipEventArgs.Content.get -> Alis.Reactive.Declarations.Property<System.Collections.Generic.IReadOnlyList<string!>!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ITooltipEventArgs.ITooltipEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ITooltipEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ITooltipEventArgs.Value.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ITooltipEventArgs.XLabel.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ITooltipEventArgs.XValue.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ITooltipEventArgs.YLabel.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ITooltipEventArgs.YValue.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.LegendRender.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ILegendRenderEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.LegendSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.LegendSettingsModel!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.LegendSettingsModel
@@ -22577,6 +22874,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.TooltipBorderModel
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.TooltipBorderModel.Color.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.TooltipBorderModel.TooltipBorderModel() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.TooltipBorderModel.Width.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.TooltipRender.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.ITooltipEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.TooltipSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.TooltipSettingsModel!
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.TooltipSettingsModel
 Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.TooltipSettingsModel.Border.get -> Alis.Reactive.Fusion.FusionComponents.FusionHeatMap.TooltipBorderModel!
@@ -27827,6 +28125,7 @@ Alis.Reactive.Fusion.FusionComponents.FusionMaps.NavigationLineSettingsModel.Nav
 Alis.Reactive.Fusion.FusionComponents.FusionMaps.NavigationLineSettingsModel.SelectionSettings.get -> Alis.Reactive.Fusion.FusionComponents.FusionMaps.SelectionSettingsModel!
 Alis.Reactive.Fusion.FusionComponents.FusionMaps.NavigationLineSettingsModel.Visible.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionMaps.NavigationLineSettingsModel.Width.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionMaps.Onclick.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionMaps.IMouseEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMaps.Pan.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionMaps.IMapPanEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionMaps.PanByDirection(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionMapsPanDirection>! direction) -> void
 Alis.Reactive.Fusion.FusionComponents.FusionMaps.PanByDirection(Alis.Reactive.ValuesAndSources.Arg<Alis.Reactive.Fusion.FusionComponents.FusionMapsPanDirection>! direction, Alis.Reactive.ValuesAndSources.TypedSource<Alis.Reactive.Fusion.FusionComponents.FusionMaps.EventObject?>! mouseLocation) -> void
@@ -31415,6 +31714,19 @@ Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AfterServiceInvokeEve
 Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AfterServiceInvokeEventArgs.AfterServiceInvokeEventArgs() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AfterServiceInvokeEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AfterServiceInvokeEventArgs.Response.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateCellInfo.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateEventArgs.AggregateEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateEventArgs.AggregateType.get -> Alis.Reactive.Declarations.Property<Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldListSummaryTypes>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateEventArgs.CellSets.get -> Alis.Reactive.Declarations.LiveObjects<Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.IDataSet!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateEventArgs.Column.get -> Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.IAxisSet!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateEventArgs.ColumnCellType.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateEventArgs.FieldName.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateEventArgs.Row.get -> Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.IAxisSet!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateEventArgs.RowCellType.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateEventArgs.SkipFormatting.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateEventArgs.Value.get -> Alis.Reactive.Declarations.ReadOnly<double?>!
 Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateMenuOpen.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateMenuOpenEventArgs!>!
 Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateMenuOpenEventArgs
 Alis.Reactive.Fusion.FusionComponents.FusionPivotFieldList.AggregateMenuOpenEventArgs.AggregateMenuOpenEventArgs() -> void
@@ -34229,6 +34541,35 @@ Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CalculatedFieldSettingsMod
 Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CalculatedFieldSettingsModel.Formula.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CalculatedFieldSettingsModel.HierarchyUniqueName.get -> Alis.Reactive.Declarations.Property<string!>!
 Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CalculatedFieldSettingsModel.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClick.get -> Alis.Reactive.Declarations.Event<Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgs!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgs
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgs.CellClickEventArgs() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgs.CurrentCell.get -> Alis.Reactive.Fusion.FusionComponents.FusionPivotView.ElementObject!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgs.CurrentCellSource.get -> Alis.Reactive.Declarations.ReadOnly<Alis.Reactive.Fusion.FusionComponents.FusionPivotView.ElementObject!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgs.Data.get -> Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgs.Name.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgs.NativeEvent.get -> Alis.Reactive.Fusion.FusionComponents.FusionPivotView.MouseEvent!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.ActualText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.ActualValue.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.Axis.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.CellClickEventArgsData() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.ColIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.ColumnHeaders.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.FormattedText.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.IndexObject.get -> Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsDataIndexObject!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.IsGrandSum.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.IsSum.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.Level.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.RowHeaders.get -> Alis.Reactive.Declarations.Property<string!>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.RowIndex.get -> Alis.Reactive.Declarations.Property<int>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.ShowSubTotals.get -> Alis.Reactive.Declarations.Property<bool>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.Value.get -> Alis.Reactive.Declarations.Property<double>!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsData.ValueSort.get -> Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsDataValueSort!
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsDataIndexObject
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsDataIndexObject.CellClickEventArgsDataIndexObject() -> void
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsDataValueSort
+Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellClickEventArgsDataValueSort.CellClickEventArgsDataValueSort() -> void
 Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellEditSettingsModel
 Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellEditSettingsModel.AllowAdding.get -> Alis.Reactive.Declarations.Property<bool>!
 Alis.Reactive.Fusion.FusionComponents.FusionPivotView.CellEditSettingsModel.AllowCommandColumns.get -> Alis.Reactive.Declarations.Property<bool>!

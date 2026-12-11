@@ -71,7 +71,7 @@ FusionMaps	markerRendering	door	Event<IMarkerRenderingEventArgs>
 FusionMaps	mouseClickEvent	skip	untyped (any or Object), not observed by the probe
 FusionMaps	mouseDownEvent	skip	untyped (any or Object), not observed by the probe
 FusionMaps	mouseMove	door	Event<IMouseMoveEventArgs>
-FusionMaps	onclick	skip	a page never hears it: Maps.mapsOnClick raises it only while its onclick property holds a handler (maps.js:1131), and a page listens by addEventListener once the map is built
+FusionMaps	onclick	door	Event<IMouseEventArgs>
 FusionMaps	pan	door	Event<IMapPanEventArgs>
 FusionMaps	panByDirection	door	2 overloads
 FusionMaps	panComplete	door	Event<IMapPanEventArgs>

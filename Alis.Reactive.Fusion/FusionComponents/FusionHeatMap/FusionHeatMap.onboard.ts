@@ -27,15 +27,13 @@ export default slice(import.meta, {
   },
   gestures: {
     loaded: (_page, probe) => probe.call("refresh"),
+    cellRender: (_page, probe) => probe.call("refresh"),
+    tooltipRender: cell(0, "move"),
     cellClick: cell(1, "click"),
     cellDoubleClick: {
       options: { allowSelection: false },
       act: cell(2, "dblclick"),
     },
     resized: (page) => page.setViewportSize({ width: 1000, height: 700 }),
-  },
-  unheard: {
-    cellRender: "Series.renderRectSeries raises it only while its cellRender property holds a handler (series.js:154), and a page listens by addEventListener once the heat map is built",
-    tooltipRender: "Tooltip.renderTooltip raises it only while its tooltipRender property holds a handler (tooltip.js:274), and a page listens by addEventListener once the heat map is built",
   },
 });

@@ -25,6 +25,11 @@ export interface Literal {
   readonly values: Readonly<Record<string, string>>;
 }
 
+export interface InPlace {
+  readonly event: string;
+  readonly reason: string;
+}
+
 export interface SliceFacts {
   readonly root: { readonly module: string; readonly name: string; readonly global: string };
   readonly summary: string;
@@ -36,6 +41,8 @@ export interface SliceFacts {
   readonly gestures: Readonly<Record<string, Gesture | OwnPage>>;
   readonly unraisable?: Readonly<Record<string, string>>;
   readonly unheard?: Readonly<Record<string, string>>;
+  readonly hand?: Readonly<Record<string, string>>;
+  readonly inPlaceOf?: Readonly<Record<string, InPlace>>;
   readonly takesNull?: readonly string[];
   readonly valueTyped?: readonly string[];
   readonly arguments?: Readonly<Record<string, string>>;
@@ -58,6 +65,8 @@ export interface GenerateConfig {
   readonly input?: { readonly value: string; readonly committedBy: string } | null;
   readonly valueTyped?: readonly string[];
   readonly unheard?: Readonly<Record<string, string>>;
+  readonly hand?: Readonly<Record<string, string>>;
+  readonly inPlaceOf?: Readonly<Record<string, InPlace>>;
   readonly argumentTypes?: ReadonlyMap<string, CsType>;
   readonly returns?: Readonly<Record<string, string>>;
   readonly fixed?: Readonly<Record<string, string>>;
@@ -85,6 +94,8 @@ const keys: { readonly [Key in keyof SliceFacts]-?: true } = {
   gestures: true,
   unraisable: true,
   unheard: true,
+  hand: true,
+  inPlaceOf: true,
   takesNull: true,
   valueTyped: true,
   arguments: true,

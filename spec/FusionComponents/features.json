@@ -503,7 +503,7 @@
     },
     {
      "line": "proposed",
-     "text": "FusionComponent.FusionVendor is ComponentVendor.Define(\"fusion\", objectPath: \"ej2_instances.0\", subscribe: \"addEventListener\", unsubscribe: \"removeEventListener\"), and each Fusion event declares its payload as the listener's first argument.",
+     "text": "FusionComponent.FusionVendor is ComponentVendor.DefineCallbackProperties(\"fusion\", objectPath: \"ej2_instances.0\"), which listens through each event's property as EJ2's own helpers set a handler (M12.D3), and each Fusion event declares its payload as the listener's first argument.",
      "doors": [
       "M21.N2",
       "M12.N1",
@@ -10663,7 +10663,9 @@
    "oracle": "Syncfusion EJ2 33.1.47's Uploader as its TypeScript declares it (@syncfusion/ej2-inputs/src/uploader/uploader.d.ts, SelectedEventArgs and FileInfo there), its selected payload and file items as the browser hands them (probe:ej2-payload-uploader-selected, probe:ej2-uploader-getfilesdata-selected, probe:ej2-uploader-getfilesdata-preloaded), and as its source raises change (@syncfusion/ej2-inputs/src/uploader/uploader.js), each JavaScript name read there by hand, scratchpad m21/tools/dts.py's flags taken as leads; and the browser, by the facts named and the promises where a defect has them.",
    "checker": [
     "core:Q17",
-    "core:Q5"
+    "core:Q5",
+    "MountedProperty.tla:AListenerFindsTheMountedProperty",
+    "MountedProperty.tla:EveryChangeAfterTheStartIsHeard"
    ],
    "defects": [
     {
@@ -19327,6 +19329,16 @@
      "id": "M21.X1056",
      "rung": "refusal",
      "defect": "The rewrite's FusionPivotViewFields.Of<TRow>().Field(..) (M21.X1053), a door neither line has, takes a lambda of the row, which C# lets name a path past one member, while EJ2 33.1.47's pivot takes its fields as the first row's own member names, Object.keys(this.data[0]) (@syncfusion/ej2-pivotview/src/base/engine.js:283): a path's members joined with dots name a field no row holds, so the table shows no unit and says nothing. No type stages a lambda's shape, and the analyzers no unit has built wait until after 1.0 (the owner, 2026-11-15), so the rewrite's render helper refuses it where the view renders, as M21.X1041 refuses one: \"FusionPivotViewFields names 'u => u.Lead.Name', a path past one member of the row, and the pivot reads each field as one member of a row; name one member, such as row => row.Ward.\""
+    },
+    {
+     "id": "M21.X74001",
+     "rung": "behavior",
+     "defect": "EJ2 33.1.47's PivotView raises cellClick only while its cellClick property holds a handler (@syncfusion/ej2-pivotview/src/pivotview/base/pivotview.js:4536), and the fusion vendor listened by addEventListener (Alis.Reactive.Fusion/FusionComponents/FusionComponent.cs:16 at 1577d506f), so EJ2 raised no cellClick for a page's listener and the onboarding tool left CellClick out as an event a page never hears (Alis.Reactive.Fusion/FusionComponents/FusionPivotView/FusionPivotView.onboard.ts:199 at 1577d506f). The rewrite's fusion vendor listens through the property, as EJ2's own helpers set a handler (M12.D3), and FusionPivotView declares CellClick."
+    },
+    {
+     "id": "M21.X74002",
+     "rung": "behavior",
+     "defect": "A handler the page's own EJ2 builder sets, PivotViewBuilder's CellClick(\"noteCensusCell\"), is the value the cellClick property holds when the framework's listener subscribes, and EJ2's @Event setter takes the function a property held off the pivot's observer when it is assigned another (@syncfusion/ej2-base/src/notify-property-change.js:400-409): a listening that put the framework's function in its place without calling it would drop the page's own handler (CallbackProperty.tla's Replace mutant, which breaks EveryHearerHearsOnceInOrder). The rewrite's framework function calls the value it replaced first, then each listener (M12.D3, D17.3)."
     }
    ],
    "promises": [
@@ -19361,6 +19373,22 @@
      "opposite": "Its row named by .Field(u => u.Ward), the page renders and the table shows the row North 1.",
      "defect": "The path's members are joined with dots as lead.name, which no row holds, so the page renders and the table shows no unit.",
      "for": "M21.X1056"
+    },
+    {
+     "for": "M21.X74001",
+     "page": "The ward census as a table, Html.FusionPivotView(plan, \"ward-census\", ..) of the residents North, North and East with View = View.Table, whose Reactive on CellClick sets the output census-cell to the clicked cell's Data.FormattedText; census-cell starts as No cell.",
+     "gesture": "Click the North row's count, 2.",
+     "outcome": "census-cell reads 2.",
+     "opposite": "Before the click census-cell reads No cell.",
+     "defect": "The fusion vendor listens by addEventListener, so EJ2 raises no cellClick and census-cell keeps No cell."
+    },
+    {
+     "for": "M21.X74002",
+     "page": "The ward census noted by the page, Html.FusionPivotView(plan, \"ward-census\", ..) as a table of the residents North, North and East, whose builder sets CellClick(\"noteCensusCell\"), a function of the page's own script that writes Noted by the page into the output census-noted, and whose Reactive on CellClick sets the output census-cell to the clicked cell's Data.FormattedText; census-noted starts as Not noted and census-cell as No cell.",
+     "gesture": "Click the North row's count, 2.",
+     "outcome": "census-noted reads Noted by the page and census-cell reads 2.",
+     "opposite": "Before the click census-noted reads Not noted and census-cell reads No cell.",
+     "defect": "The framework's function takes the page's own handler's place without calling it, so census-noted keeps Not noted; or the page's own handler keeps the property and the framework's listener is never added, so census-cell keeps No cell."
     }
    ],
    "verdicts": [
@@ -29566,16 +29594,29 @@
      "id": "M21.X71001",
      "rung": "behavior",
      "defect": "The render helper renders the Chart by EJ2's builder under the view's id with the view's options, EJS().Chart(elementId) (@syncfusion/ej2-charts/src/chart/chart.d.ts:311): a helper that drops the view's options starts it at EJ2's defaults, and one that renders an id the plan does not name leaves the plan's ChartMouseClick listen nothing to reach, against D17.13. The rewrite's render helper renders the Chart under the plan's id with the options the view sets."
+    },
+    {
+     "id": "M21.X74003",
+     "rung": "behavior",
+     "defect": "A listener the fusion vendor adds with EJ2's addEventListener hears no pointClick, since Chart.chartOnMouseClick raises it only while the chart's pointClick property holds a handler (@syncfusion/ej2-charts/src/chart/chart.js:2366); the vendor listened that way at 027d3bfed, so a page's PointClick listen heard no column. The rewrite's fusion vendor listens through the event's property, as EJ2's own helpers set a handler (M12.D3)."
     }
    ],
    "promises": [
     {
      "for": "M21.X71001",
-     "page": "A ward page whose fluid intake FusionChart is rendered by Html.FusionChart(plan, \"intake-columns\", b => b.Title(\"Fluid intake by hour\").Series(..)), a line of the millilitres taken at 8, 12 and 16 o'clock, and whose ChartMouseClick sets the note under it to Chart read.",
+     "page": "A ward page whose fluid intake FusionChart is rendered by Html.FusionChart(plan, \"intake-columns\", b => b.Title(\"Fluid intake by hour\").Series(..)), columns of the millilitres taken at 8, 12 and 16 o'clock, and whose ChartMouseClick sets the note under it to Chart read.",
      "gesture": "Click the chart.",
      "outcome": "The note under the chart reads Chart read.",
      "opposite": "Before the gesture the note reads -, and it reads Chart read only once the chart raises chartMouseClick.",
      "defect": "The helper renders the chart at an id the plan does not name, so the plan's listen to ChartMouseClick reaches no chart and the note keeps its dash."
+    },
+    {
+     "for": "M21.X74003",
+     "page": "The same ward page, its intake drawn as columns, whose PointClick sets the output beside the chart to the clicked column's millilitres; the output starts as No column.",
+     "gesture": "Click the noon column.",
+     "outcome": "The output reads 400.",
+     "opposite": "Before the gesture the output reads No column, and it reads 400 only once the chart raises pointClick for the noon column.",
+     "defect": "The vendor listens by addEventListener, so EJ2 raises no pointClick and the output keeps No column."
     }
    ],
    "verdicts": []

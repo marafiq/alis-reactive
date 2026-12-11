@@ -98,6 +98,7 @@ export default slice(import.meta, {
     actionComplete: (page) => page.locator(".e-collapse").first().click(),
     drill: (page) => page.locator(".e-expand").first().click(),
     tooltipTemplate: (page) => page.locator(".e-valuescontent").first().hover(),
+    cellClick: value,
     destroyed: (_page, probe) => probe.call("destroy"),
     cellSelecting: { options: selection, act: value },
     cellSelected: {
@@ -196,7 +197,6 @@ export default slice(import.meta, {
     toolbarTemplate: "Toolbar.createToolbar reads it only as a string, the selector of the element the toolbar is appended to, and never calls it",
   },
   unheard: {
-    cellClick: "PivotView.cellClicked raises it only while its cellClick property holds a handler (pivotview.js:4536), and a page listens by addEventListener once the pivot is built",
     load: "PivotView.initialLoad raises it as the pivot is built (pivotview.js:1639), and a page listens once the pivot is built",
   },
 });

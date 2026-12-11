@@ -96,6 +96,8 @@ when a line here and a test there differ. The lines under the last heading are h
 - An event door never takes optional.
 - An event gets a door on the component alone, and an event of a nested object a coverage line that names why.
 - An event the slice names under `unheard`, one a page never hears, gets no door and a coverage line that carries the slice's reason.
+- An event the slice names under `hand`, one whose door the slice's hand part declares, gets no generated door and a coverage line that carries the slice's reason.
+- An event the slice names under `inPlaceOf`, one EJ2 raises in place of another while its own property holds a handler, is probed on pages that do not listen to the other, so each of the pair is seen raised, and both doors' docs say that a page listening to it hears no other.
 - A callback that answers with a promise gets no door.
 - A function that answers a value is a callback when its argument and answer have one type each.
 - A template is text, and a callback once the probe saw it called, whose summary says EJ2 renders its answer as HTML.
@@ -123,7 +125,7 @@ when a line here and a test there differ. The lines under the last heading are h
 - A slice that states animated runs its gestures with EJ2's animation on, and any other slice with it off.
 - A slice that states speech gets a scripted SpeechRecognition before EJ2 builds, which starts, hears those words as one final result, ends when stopped and errs as aborted when aborted, and any other slice the browser's own.
 - Void events share one page, a gesture with its own options or modules runs on a page of its own, and a slice with an input, generic or not, runs the shared gestures again on a page without its start value.
-- A template is an option the component is built with, and a callback that answers a value is assigned once it is built, each probed alone; an event is listened to by addEventListener once the component is built, as a page listens.
+- A template is an option the component is built with, and an event and a callback that answers a value are each assigned to its property once the component is built, as a page listens, a callback probed alone.
 - The seeded rows are the page's `dataSource` or `eventSettings.dataSource`, or its `result` where the page binds one page of rows.
 - A recorded template answers one empty element, the shape EJ2's compile returns.
 - The probe refuses a stated literal EJ2's table lacks, and a stated return that answers no member on any page it opens or a member its type does not hold.

@@ -13,6 +13,9 @@ public sealed class WardCensusController : Controller
     [HttpGet(CarePages.WardCensusAsTable)]
     public IActionResult AsATable() => View("/Care/BedBoard/WardCensus.cshtml", new WardCensus(Syncfusion.EJ2.PivotView.View.Table, Residents()));
 
+    [HttpGet(CarePages.WardCensusNoted)]
+    public IActionResult NotedByThePage() => View("/Care/BedBoard/WardCensusNoted.cshtml", new WardCensus(Syncfusion.EJ2.PivotView.View.Table, Residents()));
+
     private static IReadOnlyList<CensusEntry> Residents() => [new CensusEntry("North", 1), new CensusEntry("North", 1), new CensusEntry("East", 1)];
 }
 

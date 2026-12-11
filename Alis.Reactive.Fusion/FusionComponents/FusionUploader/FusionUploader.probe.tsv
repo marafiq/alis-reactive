@@ -20,6 +20,7 @@ observed	failure
 argument	failure	0	object	false
 observed	fileListRendering
 argument	fileListRendering	0	object	false
+unraised	filesChanged
 observed	pausing
 argument	pausing	0	object	false
 unraised	progress

@@ -16243,6 +16243,36 @@
       ]
     },
     {
+      "feature": "M21.F34",
+      "for": "M21.X74001",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "census"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F34",
+      "for": "M21.X74002",
+      "index": 0,
+      "screen": "bed-board",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "census"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
       "feature": "M21.F35",
       "for": "M21.X1021",
       "index": 0,
@@ -23987,6 +24017,21 @@
     {
       "feature": "M21.F71001",
       "for": "M21.X71001",
+      "index": 0,
+      "screen": "record-contacts",
+      "hosts": [
+        "net10"
+      ],
+      "parts": [
+        "intakeLine"
+      ],
+      "harness": [
+        "seed"
+      ]
+    },
+    {
+      "feature": "M21.F71001",
+      "for": "M21.X74003",
       "index": 0,
       "screen": "record-contacts",
       "hosts": [

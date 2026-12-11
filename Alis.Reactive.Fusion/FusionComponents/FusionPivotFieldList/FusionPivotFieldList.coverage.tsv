@@ -8,7 +8,7 @@ FusionPivotFieldList	actionFailureMethod	skip	@hidden
 FusionPivotFieldList	actionObj	skip	@hidden
 FusionPivotFieldList	addEventListener	skip	EJ2 base plumbing
 FusionPivotFieldList	afterServiceInvoke	door	Event<AfterServiceInvokeEventArgs>
-FusionPivotFieldList	aggregateCellInfo	skip	a page never hears it: PivotFieldList hands getValueCellInfo to the engine only while its aggregateCellInfo property holds a handler (field-list.js:849), and a page listens by addEventListener once the field list is built
+FusionPivotFieldList	aggregateCellInfo	door	Event<AggregateEventArgs>
 FusionPivotFieldList	aggregateMenuOpen	door	Event<AggregateMenuOpenEventArgs>
 FusionPivotFieldList	aggregateTypes	door	Property<IReadOnlyList<FusionPivotFieldListAggregateTypes>>
 FusionPivotFieldList	allowCalculatedField	door	Property<bool>
@@ -147,6 +147,16 @@ PivotActionFailureEventArgs	errorInfo	skip	holds other Error
 AfterServiceInvokeEventArgs	action	door	Property<string>
 AfterServiceInvokeEventArgs	response	door	Property<string>
 AfterServiceInvokeEventArgs	name	door	Property<string>
+AggregateEventArgs	aggregateType	door	Property<FusionPivotFieldListSummaryTypes>
+AggregateEventArgs	cellSets	door	LiveObjects<IDataSet>
+AggregateEventArgs	column	door	LiveObject<IAxisSet>
+AggregateEventArgs	columnCellType	door	Property<string>
+AggregateEventArgs	fieldName	door	Property<string>
+AggregateEventArgs	row	door	LiveObject<IAxisSet>
+AggregateEventArgs	rowCellType	door	Property<string>
+AggregateEventArgs	skipFormatting	door	Property<bool>
+AggregateEventArgs	value	door	ReadOnly<double?>
+AggregateEventArgs	name	door	Property<string>
 AggregateMenuOpenEventArgs	aggregateTypes	door	Property<IReadOnlyList<FusionPivotFieldListAggregateTypes>>
 AggregateMenuOpenEventArgs	cancel	door	Property<bool>
 AggregateMenuOpenEventArgs	displayMenuCount	door	Property<int>
@@ -650,6 +660,50 @@ PivotActionInfo	reportName	door	WriteOnly<FusionPivotFieldListPivotReportInfo>
 PivotActionInfo	sortInfo	door	LiveObject<ISort>
 PivotActionInfo	toolbarInfo	door	LiveObject<PivotToolbarInfo>
 PivotActionInfo	valueSortInfo	door	LiveObject<IValueSortSettings>
+IDataSet	[index]	skip	not a C# identifier
+IAxisSet	actualText	door	WriteOnly<double>
+IAxisSet	actualText	door	WriteOnly<string>
+IAxisSet	actualValue	door	Property<double>
+IAxisSet	axis	door	Property<string>
+IAxisSet	colIndex	door	Property<int>
+IAxisSet	colOrdinal	door	Property<double>
+IAxisSet	colSpan	door	Property<double>
+IAxisSet	columnHeaders	door	WriteOnly<DateTime>
+IAxisSet	columnHeaders	door	WriteOnly<double>
+IAxisSet	columnHeaders	door	WriteOnly<string>
+IAxisSet	cssClass	door	Property<string>
+IAxisSet	dateText	door	WriteOnly<double>
+IAxisSet	dateText	door	WriteOnly<string>
+IAxisSet	depth	door	Property<double>
+IAxisSet	enableHyperlink	door	Property<bool>
+IAxisSet	formattedText	door	Property<string>
+IAxisSet	hasChild	door	Property<bool>
+IAxisSet	hierarchy	door	Property<string>
+IAxisSet	hierarchyName	skip	@hidden
+IAxisSet	index	door	Property<IReadOnlyList<int>>
+IAxisSet	indexObject	door	LiveObject<INumberIndex>
+IAxisSet	isDrilled	door	Property<bool>
+IAxisSet	isGrandSum	door	Property<bool>
+IAxisSet	isLevelFiltered	door	Property<bool>
+IAxisSet	isNamedSet	door	Property<bool>
+IAxisSet	isSum	door	Property<bool>
+IAxisSet	level	door	Property<double>
+IAxisSet	levelUniqueName	door	Property<string>
+IAxisSet	memberType	door	Property<double>
+IAxisSet	members	skip	holds other this[]
+IAxisSet	ordinal	door	Property<double>
+IAxisSet	parentUniqueName	door	Property<string>
+IAxisSet	rowHeaders	door	WriteOnly<DateTime>
+IAxisSet	rowHeaders	door	WriteOnly<double>
+IAxisSet	rowHeaders	door	WriteOnly<string>
+IAxisSet	rowIndex	door	Property<int>
+IAxisSet	rowOrdinal	door	Property<double>
+IAxisSet	rowSpan	door	Property<double>
+IAxisSet	showSubTotals	door	Property<bool>
+IAxisSet	style	door	LiveObject<IStyle>
+IAxisSet	type	door	Property<string>
+IAxisSet	value	door	Property<double>
+IAxisSet	valueSort	door	LiveObject<IDataSet>
 IFieldOptions	allowDragAndDrop	door	Property<bool>
 IFieldOptions	axis	door	Property<string>
 IFieldOptions	baseField	door	Property<string>
@@ -803,49 +857,6 @@ ValueSortSettingsModel	rowHeaderText	door	Property<string>
 ValueSortSettingsModel	rowSortOrder	door	Property<FusionPivotFieldListSorting>
 ValueSortSettingsModel	sortOrder	door	Property<FusionPivotFieldListSorting>
 IFieldListOptions	[index]	skip	not a C# identifier
-IAxisSet	actualText	door	WriteOnly<double>
-IAxisSet	actualText	door	WriteOnly<string>
-IAxisSet	actualValue	door	Property<double>
-IAxisSet	axis	door	Property<string>
-IAxisSet	colIndex	door	Property<int>
-IAxisSet	colOrdinal	door	Property<double>
-IAxisSet	colSpan	door	Property<double>
-IAxisSet	columnHeaders	door	WriteOnly<DateTime>
-IAxisSet	columnHeaders	door	WriteOnly<double>
-IAxisSet	columnHeaders	door	WriteOnly<string>
-IAxisSet	cssClass	door	Property<string>
-IAxisSet	dateText	door	WriteOnly<double>
-IAxisSet	dateText	door	WriteOnly<string>
-IAxisSet	depth	door	Property<double>
-IAxisSet	enableHyperlink	door	Property<bool>
-IAxisSet	formattedText	door	Property<string>
-IAxisSet	hasChild	door	Property<bool>
-IAxisSet	hierarchy	door	Property<string>
-IAxisSet	hierarchyName	skip	@hidden
-IAxisSet	index	door	Property<IReadOnlyList<int>>
-IAxisSet	indexObject	door	LiveObject<INumberIndex>
-IAxisSet	isDrilled	door	Property<bool>
-IAxisSet	isGrandSum	door	Property<bool>
-IAxisSet	isLevelFiltered	door	Property<bool>
-IAxisSet	isNamedSet	door	Property<bool>
-IAxisSet	isSum	door	Property<bool>
-IAxisSet	level	door	Property<double>
-IAxisSet	levelUniqueName	door	Property<string>
-IAxisSet	memberType	door	Property<double>
-IAxisSet	members	skip	holds other this[]
-IAxisSet	ordinal	door	Property<double>
-IAxisSet	parentUniqueName	door	Property<string>
-IAxisSet	rowHeaders	door	WriteOnly<DateTime>
-IAxisSet	rowHeaders	door	WriteOnly<double>
-IAxisSet	rowHeaders	door	WriteOnly<string>
-IAxisSet	rowIndex	door	Property<int>
-IAxisSet	rowOrdinal	door	Property<double>
-IAxisSet	rowSpan	door	Property<double>
-IAxisSet	showSubTotals	door	Property<bool>
-IAxisSet	style	door	LiveObject<IStyle>
-IAxisSet	type	door	Property<string>
-IAxisSet	value	door	Property<double>
-IAxisSet	valueSort	door	LiveObject<IDataSet>
 ChartSettingsModel	accumulationSelectionMode	door	Property<FusionPivotFieldListAccumulationSelectionMode>
 ChartSettingsModel	animationComplete	skip	an event of a nested object: only the component's own events are listened to
 ChartSettingsModel	axisLabelRender	skip	an event of a nested object: only the component's own events are listened to
@@ -1095,7 +1106,11 @@ PivotExportInfo	type	door	Property<string>
 PivotToolbarInfo	chartSettings	door	LiveObject<ChartSettings>
 PivotToolbarInfo	displayOption	door	LiveObject<DisplayOption>
 PivotToolbarInfo	gridSettings	door	LiveObject<GridSettings>
-IDataSet	[index]	skip	not a C# identifier
+INumberIndex	[index]	skip	not a C# identifier
+IStyle	backgroundColor	door	Property<string>
+IStyle	color	door	Property<string>
+IStyle	fontFamily	door	Property<string>
+IStyle	fontSize	door	Property<string>
 Column	allowEditing	door	Property<bool>
 Column	allowFiltering	door	Property<bool>
 Column	allowGrouping	door	Property<bool>
@@ -1234,13 +1249,8 @@ Query	where	door	36 overloads
 ExcelTheme	caption	door	LiveObject<ExcelStyle>
 ExcelTheme	header	door	LiveObject<ExcelStyle>
 ExcelTheme	record	door	LiveObject<ExcelStyle>
-IStyle	backgroundColor	door	Property<string>
-IStyle	color	door	Property<string>
-IStyle	fontFamily	door	Property<string>
-IStyle	fontSize	door	Property<string>
 ICustomGroups	groupName	door	Property<string>
 ICustomGroups	items	door	Property<IReadOnlyList<string>>
-INumberIndex	[index]	skip	not a C# identifier
 BorderModel	color	door	Property<string>
 BorderModel	dashArray	door	Property<string>
 BorderModel	width	door	Property<double>

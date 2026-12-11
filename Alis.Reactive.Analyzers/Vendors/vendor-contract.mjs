@@ -34,9 +34,27 @@ if (parsed === undefined || diagnostics.length !== 0 || parsed.errors.length !==
     getNewLine: () => "\n",
   }));
 }
+const augmentations = new Map();
+for (const listed of parsed.raw?.vendorContract?.augmentations ?? []) {
+  const file = path.resolve(projectDirectory, listed);
+  const text = readFile(file);
+  if (text === undefined) throw new Error("vendorContract.augmentations names " + listed + ", which is no file");
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+  const augmenting = source.statements.filter((statement) => ts.isModuleDeclaration(statement) && ts.isStringLiteral(statement.name));
+  if (!ts.isExternalModule(source) || augmenting.length === 0) throw new Error("vendorContract.augmentations names " + listed + ", which augments no module");
+  const imports = source.statements.filter((statement) => ts.isImportDeclaration(statement) && statement.importClause?.isTypeOnly === true);
+  augmentations.set(file.replace(/\.[cm]?tsx?$/, ".augmentations.d.ts"), [...imports, ...augmenting].map((statement) => statement.getText(source)).join("\n") + "\nexport {};\n");
+}
 const host = ts.createCompilerHost(parsed.options);
-host.readFile = readFile;
-const program = ts.createProgram({ rootNames: parsed.fileNames, options: parsed.options, projectReferences: parsed.projectReferences, host });
+const hostFileExists = host.fileExists.bind(host);
+const hostSourceFile = host.getSourceFile.bind(host);
+host.readFile = (file) => augmentations.get(path.resolve(file)) ?? readFile(file);
+host.fileExists = (file) => augmentations.has(path.resolve(file)) || hostFileExists(file);
+host.getSourceFile = (file, language, ...rest) => {
+  const text = augmentations.get(path.resolve(file));
+  return text === undefined ? hostSourceFile(file, language, ...rest) : ts.createSourceFile(file, text, language, true);
+};
+const program = ts.createProgram({ rootNames: [...parsed.fileNames, ...augmentations.keys()], options: parsed.options, projectReferences: parsed.projectReferences, host });
 const checker = program.getTypeChecker();
 const compare = (left, right) => left < right ? -1 : left > right ? 1 : 0;
 const slash = (value) => value.split(path.sep).join("/");
@@ -120,6 +138,7 @@ const walk = (statements, module, prefix) => {
     if (kind === undefined || node.name === undefined) continue;
     const symbol = checker.getSymbolAtLocation(node.name);
     if (symbol === undefined) continue;
+    if (augmentations.has(path.resolve(node.getSourceFile().fileName)) && (symbol.declarations ?? []).some((other) => other.getSourceFile() !== node.getSourceFile())) continue;
     const name = prefix + node.name.text;
     declarations.push({ node, symbol, module, name, kind });
   }

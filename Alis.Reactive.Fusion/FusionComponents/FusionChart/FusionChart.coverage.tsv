@@ -5,7 +5,7 @@ FusionChart	accumulationDistributionIndicatorModule	door	LiveObject<Accumulation
 FusionChart	addAxes	skip	parameter axisCollection has no usable type
 FusionChart	addEventListener	skip	EJ2 base plumbing
 FusionChart	addSeries	skip	parameter seriesCollection has no usable type
-FusionChart	afterExport	skip	a page never hears it: Chart.export raises it only while its afterExport property holds a handler (chart.js:1792), and a page listens by addEventListener once the chart is built
+FusionChart	afterExport	door	Event<IAfterExportEventArgs>
 FusionChart	allowExport	door	Property<bool>
 FusionChart	allowMultiSelection	door	Property<bool>
 FusionChart	allowServerDataBinding	skip	EJ2 base plumbing
@@ -19,7 +19,7 @@ FusionChart	areaSeriesModule	door	LiveObject<AreaSeries>
 FusionChart	atrIndicatorModule	door	LiveObject<AtrIndicator>
 FusionChart	axes	door	LiveObjects<AxisModel>
 FusionChart	axisCollections	skip	@hidden
-FusionChart	axisLabelClick	skip	a page never hears it: Chart.chartOnMouseClick raises it only while its axisLabelClick property holds a handler (chart.js:2377), and a page listens by addEventListener once the chart is built
+FusionChart	axisLabelClick	door	Event<IAxisLabelClickEventArgs>
 FusionChart	axisLabelRender	door	Event<IAxisLabelRenderEventArgs>
 FusionChart	axisMultiLabelRender	door	Event<IAxisMultiLabelRenderEventArgs>
 FusionChart	axisRangeCalculated	door	Event<IAxisRangeCalculatedEventArgs>
@@ -132,9 +132,9 @@ FusionChart	noDataTemplate	door	Callback<NoDataTemplateArgs, string>
 FusionChart	onZooming	door	Event<IZoomingEventArgs>
 FusionChart	palettes	door	Property<IReadOnlyList<string>>
 FusionChart	paretoSeriesModule	door	LiveObject<ParetoSeries>
-FusionChart	pointClick	skip	a page never hears it: Chart.chartOnMouseClick raises it only while its pointClick property holds a handler (chart.js:2366), and a page listens by addEventListener once the chart is built
-FusionChart	pointDoubleClick	skip	a page never hears it: Chart.chartOnMouseClick raises it only while its pointDoubleClick property holds a handler (chart.js:2372), and a page listens by addEventListener once the chart is built
-FusionChart	pointMove	skip	a page never hears it: Chart.chartOnMouseMove raises it only while its pointMove property holds a handler (chart.js:2451), and a page listens by addEventListener once the chart is built
+FusionChart	pointClick	door	Event<IPointEventArgs>
+FusionChart	pointDoubleClick	door	Event<IPointEventArgs>
+FusionChart	pointMove	door	Event<IPointEventArgs>
 FusionChart	pointRender	door	Event<IPointRenderEventArgs>
 FusionChart	polarSeriesModule	door	LiveObject<PolarSeries>
 FusionChart	portals	skip	EJ2 base plumbing
@@ -346,6 +346,9 @@ AccumulationDistributionIndicator	removeEmptyPointsBorder	skip	@private
 AccumulationDistributionIndicator	renderMarker	skip	@private
 AccumulationDistributionIndicator	storePointLocation	skip	@private
 AccumulationDistributionIndicator	withinYRange	skip	@private
+IAfterExportEventArgs	cancel	door	Property<bool>
+IAfterExportEventArgs	dataUrl	door	Property<string>
+IAfterExportEventArgs	name	door	Property<string>
 IAnimationCompleteEventArgs	cancel	door	Property<bool>
 IAnimationCompleteEventArgs	name	door	Property<string>
 IAnimationCompleteEventArgs	series	door	LiveObject<SeriesObject>
@@ -490,6 +493,15 @@ AxisModel	valueType	door	Property<FusionChartValueType>
 AxisModel	visible	door	Property<bool>
 AxisModel	zoomFactor	door	Property<double>
 AxisModel	zoomPosition	door	Property<double>
+IAxisLabelClickEventArgs	axis	door	LiveObject<Axis>
+IAxisLabelClickEventArgs	cancel	door	Property<bool>
+IAxisLabelClickEventArgs	chart	skip	the component itself
+IAxisLabelClickEventArgs	index	door	Property<int>
+IAxisLabelClickEventArgs	labelID	door	Property<string>
+IAxisLabelClickEventArgs	location	door	LiveObject<ChartLocation>
+IAxisLabelClickEventArgs	name	door	Property<string>
+IAxisLabelClickEventArgs	text	door	Property<string>
+IAxisLabelClickEventArgs	value	door	Property<double>
 IAxisLabelRenderEventArgs	axis	door	LiveObject<Axis>
 IAxisLabelRenderEventArgs	cancel	door	Property<bool>
 IAxisLabelRenderEventArgs	labelStyle	door	LiveObject<FontModel>
@@ -1277,6 +1289,17 @@ ParetoSeries	options	skip	@private
 ParetoSeries	performCumulativeCalculation	skip	@private
 ParetoSeries	render	skip	@private
 ParetoSeries	renderMarker	skip	@private
+IPointEventArgs	cancel	door	Property<bool>
+IPointEventArgs	chart	skip	the component itself
+IPointEventArgs	name	door	Property<string>
+IPointEventArgs	pageX	door	Property<double>
+IPointEventArgs	pageY	door	Property<double>
+IPointEventArgs	point	door	LiveObject<Points>
+IPointEventArgs	pointIndex	door	Property<int>
+IPointEventArgs	series	door	LiveObject<SeriesModel>
+IPointEventArgs	seriesIndex	door	Property<int>
+IPointEventArgs	x	door	Property<double>
+IPointEventArgs	y	door	Property<double>
 IPointRenderEventArgs	border	door	LiveObject<BorderModel>
 IPointRenderEventArgs	cancel	door	Property<bool>
 IPointRenderEventArgs	cornerRadius	door	LiveObject<CornerRadiusModel>
@@ -3047,11 +3070,9 @@ CornerRadiusModel	bottomRight	door	Property<double>
 CornerRadiusModel	topLeft	door	Property<double>
 CornerRadiusModel	topRight	door	Property<double>
 IResizeEventArgsChart	accessibility	door	LiveObject<IResizeEventArgsChartAccessibility>
-IResizeEventArgsChart	afterExport	skip	the probe saw null
 IResizeEventArgsChart	allowMultiSelection	door	Property<bool>
 IResizeEventArgsChart	annotations	skip	the probe saw array
 IResizeEventArgsChart	axes	skip	the probe saw array
-IResizeEventArgsChart	axisLabelClick	skip	the probe saw null
 IResizeEventArgsChart	background	skip	the probe saw null
 IResizeEventArgsChart	backgroundImage	skip	the probe saw null
 IResizeEventArgsChart	border	door	LiveObject<IResizeEventArgsChartBorder>
@@ -3078,9 +3099,6 @@ IResizeEventArgsChart	locale	door	Property<string>
 IResizeEventArgsChart	margin	door	LiveObject<IResizeEventArgsChartMargin>
 IResizeEventArgsChart	noDataTemplate	skip	the probe saw null
 IResizeEventArgsChart	palettes	skip	the probe saw array
-IResizeEventArgsChart	pointClick	skip	the probe saw null
-IResizeEventArgsChart	pointDoubleClick	skip	the probe saw null
-IResizeEventArgsChart	pointMove	skip	the probe saw null
 IResizeEventArgsChart	primaryXAxis	door	LiveObject<IResizeEventArgsChartPrimaryXAxis>
 IResizeEventArgsChart	primaryYAxis	door	LiveObject<IResizeEventArgsChartPrimaryYAxis>
 IResizeEventArgsChart	rangeColorSettings	skip	the probe saw array
@@ -3666,6 +3684,7 @@ ITooltipRenderEventArgsSeries	type	door	Property<string>
 ITooltipRenderEventArgsSeries	unSelectedStyle	skip	the probe saw null
 ITooltipRenderEventArgsSeries	visible	door	Property<bool>
 ITooltipRenderEventArgsSeries	volume	door	Property<string>
+ITooltipRenderEventArgsSeries	width	door	Property<double>
 ITooltipRenderEventArgsSeries	xAxisName	skip	the probe saw null
 ITooltipRenderEventArgsSeries	xName	door	Property<string>
 ITooltipRenderEventArgsSeries	yAxisName	skip	the probe saw null
@@ -4584,6 +4603,8 @@ FusionChart	lastValueLabelElements	door	ReadOnly<ElementObject>
 IAnimationCompleteEventArgs	series	door	ReadOnly<SeriesObject>
 IAnnotationRenderEventArgs	content	door	ReadOnly<HTMLElement>
 IAnnotationRenderEventArgs	location	door	ReadOnly<ChartLocation>
+IAxisLabelClickEventArgs	axis	door	ReadOnly<Axis>
+IAxisLabelClickEventArgs	location	door	ReadOnly<ChartLocation>
 IAxisLabelRenderEventArgs	axis	door	ReadOnly<Axis>
 IAxisMultiLabelRenderEventArgs	axis	door	ReadOnly<Axis>
 IAxisRangeCalculatedEventArgs	axis	door	ReadOnly<Axis>
@@ -4601,6 +4622,8 @@ HistogramSeries	element	door	ReadOnly<HTMLElement>
 ILegendClickEventArgs	series	door	ReadOnly<SeriesObject>
 IMultiLevelLabelClickEventArgs	axis	door	ReadOnly<Axis>
 ParetoSeries	element	door	ReadOnly<HTMLElement>
+IPointEventArgs	point	door	ReadOnly<Points>
+IPointEventArgs	series	door	ReadOnly<SeriesModel>
 IPointRenderEventArgs	point	door	ReadOnly<Points>
 IPointRenderEventArgs	series	door	ReadOnly<SeriesObject>
 RangeColumnSeries	element	door	ReadOnly<HTMLElement>

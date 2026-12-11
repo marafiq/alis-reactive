@@ -91,7 +91,9 @@ export default slice(import.meta, {
     pausing: paused,
     resuming: paused,
   },
+  hand: { filesChanged: "FusionUploader.Input.cs declares FilesChanged, the event the slice's own code raises once EJ2's list holds the files chosen or removed" },
   unraisable: {
+    filesChanged: "the slice's own code, fusion-uploader.ts, gives the uploader this property on alis:mount and raises it once EJ2's list holds the files chosen or removed, and the probe page builds the uploader without that code",
     progress: "EJ2 raises it in uploadInProgress, the handler of the upload request's progress event, " + unanswered,
     canceling: "EJ2 raises it in cancelUploadingFile and chunkUploadComplete for a file the abort icon or cancel() marked canceled, and both reach only a file uploadInProgress or chunkUploadInProgress marked in progress, " + unanswered,
   },

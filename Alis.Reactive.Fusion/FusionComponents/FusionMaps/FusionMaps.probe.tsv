@@ -47,7 +47,8 @@ observed	markerRendering
 argument	markerRendering	0	object	false
 observed	mouseMove
 argument	mouseMove	0	object	false
-unraised	onclick
+observed	onclick
+argument	onclick	0	object	false
 observed	pan
 argument	pan	0	object	false
 observed	panComplete
@@ -101,7 +102,6 @@ member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	margin	propert
 type	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.IAnimationCompleteEventArgs.maps	titleSettings	property	false	false	false	object
@@ -163,7 +163,6 @@ member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	margin	property	fals
 type	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	onclick	property	false	true	false	null
 member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	shapeSelected	property	false	true	false	null
 member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.IBubbleClickEventArgs.maps	titleSettings	property	false	false	false	object
@@ -211,7 +210,6 @@ member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	margin	property	false
 type	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	onclick	property	false	true	false	null
 member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	shapeSelected	property	false	true	false	null
 member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.IBubbleMoveEventArgs.maps	titleSettings	property	false	false	false	object
@@ -268,7 +266,6 @@ member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	margin	property	
 type	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.IBubbleRenderingEventArgs.maps	titleSettings	property	false	false	false	object
@@ -339,7 +336,6 @@ member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	margin	property	f
 type	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.ILabelRenderingEventArgs.maps	titleSettings	property	false	false	false	object
@@ -395,7 +391,6 @@ member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	margin	property	false	
 type	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.ISelectionEventArgs.maps	titleSettings	property	false	false	false	object
@@ -473,7 +468,6 @@ member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	margin	property	f
 type	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.ILayerRenderingEventArgs.maps	titleSettings	property	false	false	false	object
@@ -525,7 +519,6 @@ member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	margin	property	false	false
 type	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.ILoadEventArgs.maps	titleSettings	property	false	false	false	object
@@ -566,7 +559,6 @@ member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	margin	property	false	fal
 type	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.ILoadedEventArgs.maps	titleSettings	property	false	false	false	object
@@ -618,7 +610,6 @@ member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	margin	property	fals
 type	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.IMarkerClickEventArgs.maps	titleSettings	property	false	false	false	object
@@ -873,7 +864,6 @@ member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	margin	property	false
 type	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.IMarkerMoveEventArgs.maps	titleSettings	property	false	false	false	object
@@ -933,7 +923,6 @@ member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	margin	property	
 type	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.IMarkerRenderingEventArgs.maps	titleSettings	property	false	false	false	object
@@ -1022,7 +1011,6 @@ member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	margin	property	false	fal
 type	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	onclick	property	false	true	false	null
 member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	shapeSelected	property	false	true	false	null
 member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.IMapPanEventArgs.maps	titleSettings	property	false	false	false	object
@@ -1086,7 +1074,6 @@ member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	margin	property	false	fal
 type	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	onclick	property	false	true	false	null
 member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	shapeSelected	property	false	true	false	null
 member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.IResizeEventArgs.maps	titleSettings	property	false	false	false	object
@@ -1143,7 +1130,6 @@ member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	margin	property	fa
 type	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.IShapeSelectedEventArgs.maps	titleSettings	property	false	false	false	object
@@ -1202,7 +1188,6 @@ member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	margin	property	f
 type	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.IShapeRenderingEventArgs.maps	titleSettings	property	false	false	false	object
@@ -1263,7 +1248,6 @@ member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	margin	property	fa
 type	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.ITooltipRenderEventArgs.maps	titleSettings	property	false	false	false	object
@@ -1315,7 +1299,6 @@ member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	margin	pro
 type	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	onclick	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	shapeSelected	property	true	true	false	null
 member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.ITooltipRenderCompleteEventArgs.maps	titleSettings	property	false	false	false	object
@@ -1366,7 +1349,6 @@ member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	margin	property	false	fa
 type	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps.margin
 member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	onclick	property	false	true	false	null
 member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	projectionType	property	false	false	false	string
-member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	shapeSelected	property	false	true	false	null
 member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	tabIndex	property	false	false	false	number
 member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	theme	property	false	false	false	string
 member	@syncfusion/ej2-maps	Maps.IMapZoomEventArgs.maps	titleSettings	property	false	false	false	object

@@ -678,6 +678,12 @@ public sealed class FusionGantt : FusionComponent
     /// <summary>To update timeline at end point with one unit.</summary>
     public void NextTimeSpan() => Method();
 
+    /// <summary>Event triggered on mouse move over the Gantt component.</summary>
+    public Event<IMouseMoveEventArgs> OnMouseMove => Event<IMouseMoveEventArgs>();
+
+    /// <summary>Event triggered when a taskbar element is clicked.</summary>
+    public Event<ITaskbarClickEventArgs> OnTaskbarClick => Event<ITaskbarClickEventArgs>();
+
     /// <summary>Method to open Add dialog.</summary>
     public void OpenAddDialog() => Method();
 
@@ -699,6 +705,9 @@ public sealed class FusionGantt : FusionComponent
     /// <summary>Defines a custom template for rendering parent task bars in the Gantt chart. EJ2 renders the callback's answer as HTML, not as text.</summary>
     public Callback<ParentTaskbarTemplateArgs, string> ParentTaskbarTemplateCallback => Callback<ParentTaskbarTemplateArgs, string>(name: "parentTaskbarTemplate");
 
+    /// <summary>Event triggered before each column header cell is exported to PDF.</summary>
+    public Event<PdfColumnHeaderQueryCellInfoEventArgs> PdfColumnHeaderQueryCellInfo => Event<PdfColumnHeaderQueryCellInfoEventArgs>();
+
     /// <summary>Export Gantt data to PDF document.</summary>
     public void PdfExport(Arg<FusionGanttPdfExportProperties> pdfExportProperties, Arg<bool> isMultipleExport) => MethodAsync([pdfExportProperties, isMultipleExport]);
 
@@ -710,6 +719,15 @@ public sealed class FusionGantt : FusionComponent
 
     /// <summary>Event triggered after Gantt data has been exported to PDF.</summary>
     public Event<PdfExportCompleteEventArgs> PdfExportComplete => Event<PdfExportCompleteEventArgs>();
+
+    /// <summary>Event triggered before each cell is exported to PDF.</summary>
+    public Event<PdfQueryCellInfoEventArgs> PdfQueryCellInfo => Event<PdfQueryCellInfoEventArgs>();
+
+    /// <summary>Event triggered before each taskbar is exported to PDF.</summary>
+    public Event<PdfQueryTaskbarInfoEventArgs> PdfQueryTaskbarInfo => Event<PdfQueryTaskbarInfoEventArgs>();
+
+    /// <summary>Event triggered before each timeline cell is exported to PDF.</summary>
+    public Event<PdfQueryTimelineCellInfoEventArgs> PdfQueryTimelineCellInfo => Event<PdfQueryTimelineCellInfoEventArgs>();
 
     /// <summary>Mirrors EJ2's previousFlatData.</summary>
     public LiveObjects<IGanttData> PreviousFlatData => LiveObjects<IGanttData>();
@@ -2814,6 +2832,61 @@ public sealed class FusionGantt : FusionComponent
         public ReadOnly<string> PropName => Argument<string>(2);
     }
 
+    /// <summary>What EJ2 passes or holds as IMouseMoveEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "IMouseMoveEventArgs")]
+    public sealed class IMouseMoveEventArgs : JsObject
+    {
+        /// <summary>Gets column, which EJ2 passes here at run time (seen by the probe).</summary>
+        public IMouseMoveEventArgsColumn Column => LiveObject<IMouseMoveEventArgsColumn>(optional: true);
+
+        /// <summary>Gets data, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the timeline date.</summary>
+        public Property<DateTime> Date => Property<DateTime>(optional: true);
+
+        /// <summary>Defines the event markers.</summary>
+        public EventMarkerModel EventMarkers => LiveObject<EventMarkerModel>(optional: true);
+
+        /// <summary>Defines the indicator.</summary>
+        public IIndicator Indicator => LiveObject<IIndicator>(optional: true);
+
+        /// <summary>Gets originalEvent, which EJ2 passes here at run time (seen by the probe).</summary>
+        public MouseEvent OriginalEvent => LiveObject<MouseEvent>(optional: true);
+
+        /// <summary>Defines the predecessor.</summary>
+        public PredecessorTooltip Predecessor => LiveObject<PredecessorTooltip>(optional: true);
+
+        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Name => Property<string>();
+    }
+
+    /// <summary>What EJ2 passes or holds as ITaskbarClickEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "ITaskbarClickEventArgs")]
+    public sealed class ITaskbarClickEventArgs : JsObject
+    {
+        /// <summary>Gets data, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the row index of record.</summary>
+        public Property<int> RowIndex => Property<int>(optional: true);
+
+        /// <summary>Defines the target element.</summary>
+        public ElementObject Target => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Defines the taskbar element.</summary>
+        public ElementObject TaskbarElement => LiveObject<ElementObject>(optional: true);
+
+        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines the target element.</summary>
+        public ReadOnly<ElementObject?> TargetSource => ReadOnly<ElementObject?>(name: "target", optional: true);
+
+        /// <summary>Defines the taskbar element.</summary>
+        public ReadOnly<ElementObject?> TaskbarElementSource => ReadOnly<ElementObject?>(name: "taskbarElement", optional: true);
+    }
+
     /// <summary>What EJ2 passes or holds as Gantt.parentTaskbarTemplate.</summary>
     [Mirrors("@syncfusion/ej2-gantt", "Gantt.parentTaskbarTemplate")]
     public sealed class ParentTaskbarTemplateArgs : JsObject
@@ -2825,10 +2898,99 @@ public sealed class FusionGantt : FusionComponent
         public ReadOnly<string> PropName => Argument<string>(2);
     }
 
+    /// <summary>What EJ2 passes or holds as PdfColumnHeaderQueryCellInfoEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "PdfColumnHeaderQueryCellInfoEventArgs")]
+    public sealed class PdfColumnHeaderQueryCellInfoEventArgs : JsObject
+    {
+        /// <summary>Defines the PDF grid current cell.</summary>
+        public PdfTreeGridCell Cell => LiveObject<PdfTreeGridCell>(optional: true);
+
+        /// <summary>Defines the current cell with column.</summary>
+        public ColumnModel Column => LiveObject<ColumnModel>(optional: true);
+
+        /// <summary>Defines the customized string content or image for the header cell.</summary>
+        public ITemplateDetails HeaderTemplate => LiveObject<ITemplateDetails>(optional: true);
+
+        /// <summary>Specify the image of the column header cell.</summary>
+        public PdfImage Image => LiveObject<PdfImage>(optional: true, nullable: true);
+
+        /// <summary>Defines the style of the current cell.</summary>
+        public PdfGanttCellStyle Style => LiveObject<PdfGanttCellStyle>(optional: true);
+
+        /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Value => Property<string>(optional: true);
+
+        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Name => Property<string>();
+    }
+
     /// <summary>What EJ2 passes or holds as Gantt.pdfExportComplete.</summary>
     [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfExportComplete")]
     public sealed class PdfExportCompleteEventArgs : JsObject
     {
+        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Name => Property<string>();
+    }
+
+    /// <summary>What EJ2 passes or holds as PdfQueryCellInfoEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "PdfQueryCellInfoEventArgs")]
+    public sealed class PdfQueryCellInfoEventArgs : JsObject
+    {
+        /// <summary>Defines the current PDF cell.</summary>
+        public PdfTreeGridCell Cell => LiveObject<PdfTreeGridCell>(optional: true);
+
+        /// <summary>Defines the column of the current cell.</summary>
+        public ColumnModel Column => LiveObject<ColumnModel>(optional: true);
+
+        /// <summary>Gets data, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>(optional: true);
+
+        /// <summary>Defines the hyperlink of the cell.</summary>
+        public HyperlinkObject HyperLink => LiveObject<HyperlinkObject>(optional: true);
+
+        /// <summary>Defines the image details.</summary>
+        public ImageObject Image => LiveObject<ImageObject>(optional: true);
+
+        /// <summary>Defines the style of the current cell.</summary>
+        public PdfGanttCellStyle Style => LiveObject<PdfGanttCellStyle>(optional: true);
+
+        /// <summary>Gets value, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Value => Property<string>(optional: true);
+
+        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Name => Property<string>();
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo")]
+    public sealed class PdfQueryTaskbarInfoEventArgs : JsObject
+    {
+        /// <summary>Gets data, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<TRow> Data<TRow>() => Property<TRow>();
+
+        /// <summary>Gets labelSettings, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsLabelSettings LabelSettings => LiveObject<PdfQueryTaskbarInfoEventArgsLabelSettings>();
+
+        /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Gets taskbar, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbar Taskbar => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbar>();
+
+        /// <summary>Gets taskbarTemplate, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarTemplate TaskbarTemplate => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarTemplate>();
+    }
+
+    /// <summary>What EJ2 passes or holds as PdfQueryTimelineCellInfoEventArgs.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "PdfQueryTimelineCellInfoEventArgs")]
+    public sealed class PdfQueryTimelineCellInfoEventArgs : JsObject
+    {
+        /// <summary>Defines the timeline cell.</summary>
+        public PdfGanttCellStyle TimelineCell => LiveObject<PdfGanttCellStyle>(optional: true);
+
+        /// <summary>Specify the value of the timeline cell.</summary>
+        public Property<string> Value => Property<string>(optional: true);
+
         /// <summary>Gets name, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<string> Name => Property<string>();
     }
@@ -3067,8 +3229,8 @@ public sealed class FusionGantt : FusionComponent
         /// <summary>Specifies the color used for the baseline representation.</summary>
         public ReadOnly<string?> BaselineColor => ReadOnly<string?>(optional: true);
 
-        /// <summary>Gets data, which EJ2 passes here at run time (seen by the probe).</summary>
-        public Property<TRow> Data<TRow>() => Property<TRow>();
+        /// <summary>Represents the Gantt task data associated with the taskbar.</summary>
+        public IGanttData Data => LiveObject<IGanttData>();
 
         /// <summary>Specifies the color of the left-side label.</summary>
         public ReadOnly<string?> LeftLabelColor => ReadOnly<string?>(optional: true);
@@ -6420,6 +6582,311 @@ public sealed class FusionGantt : FusionComponent
     {
     }
 
+    /// <summary>What EJ2 passes or holds as Gantt.IMouseMoveEventArgs.column.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.IMouseMoveEventArgs.column")]
+    public sealed class IMouseMoveEventArgsColumn : JsObject
+    {
+        /// <summary>Gets allowEditing, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> AllowEditing => Property<bool>();
+
+        /// <summary>Gets allowFiltering, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> AllowFiltering => Property<bool>();
+
+        /// <summary>Gets allowReordering, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> AllowReordering => Property<bool>();
+
+        /// <summary>Gets allowResizing, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> AllowResizing => Property<bool>();
+
+        /// <summary>Gets allowSorting, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> AllowSorting => Property<bool>();
+
+        /// <summary>Gets clipMode, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> ClipMode => Property<string>(optional: true);
+
+        /// <summary>Gets disableHtmlEncode, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> DisableHtmlEncode => Property<bool>();
+
+        /// <summary>Gets edit, which EJ2 passes here at run time (seen by the probe).</summary>
+        public IMouseMoveEventArgsColumnEdit Edit => LiveObject<IMouseMoveEventArgsColumnEdit>();
+
+        /// <summary>Gets editType, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> EditType => Property<string>();
+
+        /// <summary>Gets enableColumnSpan, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> EnableColumnSpan => Property<bool>();
+
+        /// <summary>Gets enableRowSpan, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> EnableRowSpan => Property<bool>();
+
+        /// <summary>Gets field, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Field => Property<string>();
+
+        /// <summary>Gets filter, which EJ2 passes here at run time (seen by the probe).</summary>
+        public IMouseMoveEventArgsColumnFilter Filter => LiveObject<IMouseMoveEventArgsColumnFilter>();
+
+        /// <summary>Gets headerText, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> HeaderText => Property<string>();
+
+        /// <summary>Gets isPrimaryKey, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> IsPrimaryKey => Property<bool>(optional: true);
+
+        /// <summary>Gets showColumnMenu, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> ShowColumnMenu => Property<bool>();
+
+        /// <summary>Gets showInColumnChooser, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> ShowInColumnChooser => Property<bool>();
+
+        /// <summary>Gets type, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Type => Property<string>();
+
+        /// <summary>Gets uid, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> Uid => Property<string>();
+
+        /// <summary>Gets valueAccessor, which EJ2 passes here at run time (seen by the probe).</summary>
+        public void ValueAccessor() => Method();
+
+        /// <summary>Gets visible, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<bool> Visible => Property<bool>();
+    }
+
+    /// <summary>The MouseEvent interface represents events that occur due to the user interacting with a pointing device (such as a mouse).</summary>
+    [Mirrors("lib.dom", "MouseEvent")]
+    public sealed class MouseEvent : JsObject
+    {
+        /// <summary>The MouseEvent.altKey read-only property is a boolean value that indicates whether the alt key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> AltKey => ReadOnly<bool>();
+
+        /// <summary>The MouseEvent.button read-only property indicates which button was pressed or released on the mouse to trigger the event.</summary>
+        public ReadOnly<double> Button => ReadOnly<double>();
+
+        /// <summary>The clientX read-only property of the MouseEvent interface provides the horizontal coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
+        public ReadOnly<double> ClientX => ReadOnly<double>();
+
+        /// <summary>The clientY read-only property of the MouseEvent interface provides the vertical coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
+        public ReadOnly<double> ClientY => ReadOnly<double>();
+
+        /// <summary>The MouseEvent.ctrlKey read-only property is a boolean value that indicates whether the ctrl key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
+
+        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
+        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+
+        /// <summary>The MouseEvent.metaKey read-only property is a boolean value that indicates whether the meta key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
+
+        /// <summary>The pageX read-only property of the MouseEvent interface returns the X (horizontal) coordinate (in pixels) at which the mouse was clicked, relative to the left edge of the entire document.</summary>
+        public ReadOnly<double> PageX => ReadOnly<double>();
+
+        /// <summary>The pageY read-only property of the MouseEvent interface returns the Y (vertical) coordinate (in pixels) at which the mouse was clicked, relative to the top edge of the entire document.</summary>
+        public ReadOnly<double> PageY => ReadOnly<double>();
+
+        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
+        public void PreventDefault() => Method();
+
+        /// <summary>The MouseEvent.shiftKey read-only property is a boolean value that indicates whether the shift key was pressed or not when a given mouse event occurs.</summary>
+        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
+
+        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
+        public void StopPropagation() => Method();
+
+        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
+        public ReadOnly<string> Type => ReadOnly<string>();
+    }
+
+    /// <summary>What EJ2 passes or holds as PredecessorTooltip.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "PredecessorTooltip")]
+    public sealed class PredecessorTooltip : JsObject
+    {
+        /// <summary>Represents the ID of the predecessor's source task.</summary>
+        public Property<string> FromId => Property<string>(optional: true);
+
+        /// <summary>Specifies the name of the predecessor's source task.</summary>
+        public Property<string> FromName => Property<string>(optional: true);
+
+        /// <summary>Defines the display text for the link type.</summary>
+        public Property<string> LinkText => Property<string>(optional: true);
+
+        /// <summary>Indicates the type of link between tasks (e.g., 'Finish-to-Start', 'Start-to-Start').</summary>
+        public Property<string> LinkType => Property<string>(optional: true);
+
+        /// <summary>Represents the offset value applied to the predecessor link.</summary>
+        public Property<double> Offset => Property<double>(optional: true);
+
+        /// <summary>Contains the formatted offset value as a string.</summary>
+        public Property<string> OffsetString => Property<string>(optional: true);
+
+        /// <summary>Specifies the unit of the offset (e.g., days, hours).</summary>
+        public Property<string> OffsetUnit => Property<string>(optional: true);
+
+        /// <summary>Represents the ID of the predecessor's target task.</summary>
+        public Property<string> ToId => Property<string>(optional: true);
+
+        /// <summary>Specifies the name of the predecessor's target task.</summary>
+        public Property<string> ToName => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as PdfTreeGridCell.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "PdfTreeGridCell")]
+    public sealed class PdfTreeGridCell : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as ITemplateDetails.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "ITemplateDetails")]
+    public sealed class ITemplateDetails : JsObject
+    {
+        /// <summary>Defines the appearance customization details of the template content.</summary>
+        public PdfGanttFontStyle FontStyle => LiveObject<PdfGanttFontStyle>(optional: true);
+
+        /// <summary>Specifies the images used in the template content.</summary>
+        public LiveObjects<ImageObject> Image => LiveObjects<ImageObject>(optional: true);
+
+        /// <summary>Defines the value of template content.</summary>
+        public Property<string> Value => Property<string>(optional: true);
+    }
+
+    /// <summary>PdfImage class represents the base class for images and provides functionality for the 'PdfBitmap' class.</summary>
+    [Mirrors("@syncfusion/ej2-pdf-export", "PdfImage")]
+    public sealed class PdfImage : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as PdfGanttCellStyle.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "PdfGanttCellStyle")]
+    public sealed class PdfGanttCellStyle : JsObject
+    {
+        /// <summary>Defines the background color of the cell.</summary>
+        public PdfColor BackgroundColor => LiveObject<PdfColor>(optional: true);
+
+        /// <summary>Defines the border color of the cell.</summary>
+        public PdfColor BorderColor => LiveObject<PdfColor>(optional: true);
+
+        /// <summary>Defines the cell borders.</summary>
+        public PdfBorders Borders => LiveObject<PdfBorders>(optional: true);
+
+        /// <summary>Defines the fontBrush.</summary>
+        public PdfColor FontBrush => LiveObject<PdfColor>(optional: true);
+
+        /// <summary>Defines the font color.</summary>
+        public PdfColor FontColor => LiveObject<PdfColor>(optional: true);
+
+        /// <summary>Defines the fontFamily.</summary>
+        public Property<FusionGanttPdfFontFamily> FontFamily => Property<FusionGanttPdfFontFamily>(optional: true);
+
+        /// <summary>Defines the font size.</summary>
+        public Property<double> FontSize => Property<double>(optional: true);
+
+        /// <summary>Defines the font style.</summary>
+        public Property<FusionGanttPdfFontStyle> FontStyle => Property<FusionGanttPdfFontStyle>(optional: true);
+
+        /// <summary>Defines the format of the cell value.</summary>
+        public PdfStringFormat Format => LiveObject<PdfStringFormat>(optional: true);
+
+        /// <summary>Defines the cell padding.</summary>
+        public PdfPaddings Padding => LiveObject<PdfPaddings>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as Hyperlink.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Hyperlink")]
+    public sealed class HyperlinkObject : JsObject
+    {
+        /// <summary>Defines the display text for hyperlink.</summary>
+        public Property<string> DisplayText => Property<string>(optional: true);
+
+        /// <summary>Defines the Url for hyperlink.</summary>
+        public Property<string> Target => Property<string>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as Image.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Image")]
+    public sealed class ImageObject : JsObject
+    {
+        /// <summary>Defines the base 64 string for image.</summary>
+        public Property<string> Base64 => Property<string>();
+
+        /// <summary>Defines the height for the image.</summary>
+        public Property<double> Height => Property<double>(optional: true);
+
+        /// <summary>Defines the height for the image.</summary>
+        public Property<double> Width => Property<double>(optional: true);
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.labelSettings.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.labelSettings")]
+    public sealed class PdfQueryTaskbarInfoEventArgsLabelSettings : JsObject
+    {
+        /// <summary>Gets leftLabel, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsLabelSettingsLeftLabel LeftLabel => LiveObject<PdfQueryTaskbarInfoEventArgsLabelSettingsLeftLabel>();
+
+        /// <summary>Gets rightLabel, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsLabelSettingsRightLabel RightLabel => LiveObject<PdfQueryTaskbarInfoEventArgsLabelSettingsRightLabel>();
+
+        /// <summary>Gets taskLabel, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsLabelSettingsTaskLabel TaskLabel => LiveObject<PdfQueryTaskbarInfoEventArgsLabelSettingsTaskLabel>();
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbar : JsObject
+    {
+        /// <summary>Gets baselineBorderColor, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarBaselineBorderColor BaselineBorderColor => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarBaselineBorderColor>();
+
+        /// <summary>Gets baselineColor, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarBaselineColor BaselineColor => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarBaselineColor>();
+
+        /// <summary>Gets manualChildBackground, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarManualChildBackground ManualChildBackground => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualChildBackground>();
+
+        /// <summary>Gets manualChildBorder, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarManualChildBorder ManualChildBorder => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualChildBorder>();
+
+        /// <summary>Gets manualChildProgress, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarManualChildProgress ManualChildProgress => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualChildProgress>();
+
+        /// <summary>Gets manualLineColor, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarManualLineColor ManualLineColor => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualLineColor>();
+
+        /// <summary>Gets manualParentBackground, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarManualParentBackground ManualParentBackground => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualParentBackground>();
+
+        /// <summary>Gets manualParentBorder, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarManualParentBorder ManualParentBorder => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualParentBorder>();
+
+        /// <summary>Gets manualParentProgress, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarManualParentProgress ManualParentProgress => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarManualParentProgress>();
+
+        /// <summary>Gets milestoneColor, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarMilestoneColor MilestoneColor => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarMilestoneColor>();
+
+        /// <summary>Gets progressColor, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarProgressColor ProgressColor => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarProgressColor>();
+
+        /// <summary>Gets progressFontColor, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarProgressFontColor ProgressFontColor => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarProgressFontColor>();
+
+        /// <summary>Gets splitLineBackground, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarSplitLineBackground SplitLineBackground => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarSplitLineBackground>();
+
+        /// <summary>Gets taskBorderColor, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarTaskBorderColor TaskBorderColor => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarTaskBorderColor>();
+
+        /// <summary>Gets taskColor, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarTaskColor TaskColor => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarTaskColor>();
+
+        /// <summary>Gets unscheduledTaskBarColor, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarUnscheduledTaskBarColor UnscheduledTaskBarColor => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarUnscheduledTaskBarColor>();
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbarTemplate.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbarTemplate")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarTemplate : JsObject
+    {
+        /// <summary>Gets fontStyle, which EJ2 passes here at run time (seen by the probe).</summary>
+        public PdfQueryTaskbarInfoEventArgsTaskbarTemplateFontStyle FontStyle => LiveObject<PdfQueryTaskbarInfoEventArgsTaskbarTemplateFontStyle>();
+    }
+
     /// <summary>What EJ2 passes or holds as Gantt.RowDragEventArgs.originalEvent.</summary>
     [Mirrors("@syncfusion/ej2-grids", "Gantt.RowDragEventArgs.originalEvent")]
     public sealed class RowDragEventArgsOriginalEvent : JsObject
@@ -6912,48 +7379,206 @@ public sealed class FusionGantt : FusionComponent
         public Property<FusionGanttExcelBorderLineStyle> LineStyle => Property<FusionGanttExcelBorderLineStyle>(optional: true);
     }
 
-    /// <summary>The MouseEvent interface represents events that occur due to the user interacting with a pointing device (such as a mouse).</summary>
-    [Mirrors("lib.dom", "MouseEvent")]
-    public sealed class MouseEvent : JsObject
+    /// <summary>What EJ2 passes or holds as Gantt.IMouseMoveEventArgs.column.edit.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.IMouseMoveEventArgs.column.edit")]
+    public sealed class IMouseMoveEventArgsColumnEdit : JsObject
     {
-        /// <summary>The MouseEvent.altKey read-only property is a boolean value that indicates whether the alt key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> AltKey => ReadOnly<bool>();
+    }
 
-        /// <summary>The MouseEvent.button read-only property indicates which button was pressed or released on the mouse to trigger the event.</summary>
-        public ReadOnly<double> Button => ReadOnly<double>();
+    /// <summary>What EJ2 passes or holds as Gantt.IMouseMoveEventArgs.column.filter.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.IMouseMoveEventArgs.column.filter")]
+    public sealed class IMouseMoveEventArgsColumnFilter : JsObject
+    {
+    }
 
-        /// <summary>The clientX read-only property of the MouseEvent interface provides the horizontal coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
-        public ReadOnly<double> ClientX => ReadOnly<double>();
+    /// <summary>What EJ2 passes or holds as PdfGanttFontStyle.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "PdfGanttFontStyle")]
+    public sealed class PdfGanttFontStyle : JsObject
+    {
+        /// <summary>Defines the background color of the cell.</summary>
+        public PdfColor BackgroundColor => LiveObject<PdfColor>(optional: true);
 
-        /// <summary>The clientY read-only property of the MouseEvent interface provides the vertical coordinate within the application's viewport at which the event occurred (as opposed to the coordinate within the page).</summary>
-        public ReadOnly<double> ClientY => ReadOnly<double>();
+        /// <summary>Defines the border color of the cell.</summary>
+        public PdfColor BorderColor => LiveObject<PdfColor>(optional: true);
 
-        /// <summary>The MouseEvent.ctrlKey read-only property is a boolean value that indicates whether the ctrl key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> CtrlKey => ReadOnly<bool>();
+        /// <summary>Defines the fontBrush.</summary>
+        public PdfColor FontBrush => LiveObject<PdfColor>(optional: true);
 
-        /// <summary>The isTrusted read-only property of the Event interface is a boolean value that is true when the event was generated by the user agent (including via user actions and programmatic methods such as HTMLElement.focus()), and false when the event was dispatched via EventTarget.dispatchEvent().</summary>
-        public ReadOnly<bool> IsTrusted => ReadOnly<bool>();
+        /// <summary>Defines the font color.</summary>
+        public PdfColor FontColor => LiveObject<PdfColor>(optional: true);
 
-        /// <summary>The MouseEvent.metaKey read-only property is a boolean value that indicates whether the meta key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> MetaKey => ReadOnly<bool>();
+        /// <summary>Defines the fontFamily.</summary>
+        public Property<FusionGanttPdfFontFamily> FontFamily => Property<FusionGanttPdfFontFamily>(optional: true);
 
-        /// <summary>The pageX read-only property of the MouseEvent interface returns the X (horizontal) coordinate (in pixels) at which the mouse was clicked, relative to the left edge of the entire document.</summary>
-        public ReadOnly<double> PageX => ReadOnly<double>();
+        /// <summary>Defines the font size.</summary>
+        public Property<double> FontSize => Property<double>(optional: true);
 
-        /// <summary>The pageY read-only property of the MouseEvent interface returns the Y (vertical) coordinate (in pixels) at which the mouse was clicked, relative to the top edge of the entire document.</summary>
-        public ReadOnly<double> PageY => ReadOnly<double>();
+        /// <summary>Defines the font style.</summary>
+        public Property<FusionGanttPdfFontStyle> FontStyle => Property<FusionGanttPdfFontStyle>(optional: true);
 
-        /// <summary>The preventDefault() method of the Event interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.</summary>
-        public void PreventDefault() => Method();
+        /// <summary>Defines the format of the cell value.</summary>
+        public PdfStringFormat Format => LiveObject<PdfStringFormat>(optional: true);
+    }
 
-        /// <summary>The MouseEvent.shiftKey read-only property is a boolean value that indicates whether the shift key was pressed or not when a given mouse event occurs.</summary>
-        public ReadOnly<bool> ShiftKey => ReadOnly<bool>();
+    /// <summary>Implements structures and routines working with color.</summary>
+    [Mirrors("@syncfusion/ej2-pdf-export", "PdfColor")]
+    public sealed class PdfColor : JsObject
+    {
+    }
 
-        /// <summary>The stopPropagation() method of the Event interface prevents further propagation of the current event in the capturing and bubbling phases.</summary>
-        public void StopPropagation() => Method();
+    /// <summary>PdfBorders class used represents the cell border of the PDF grid.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "PdfBorders")]
+    public sealed class PdfBorders : JsObject
+    {
+    }
 
-        /// <summary>The type read-only property of the Event interface returns a string containing the event's type.</summary>
-        public ReadOnly<string> Type => ReadOnly<string>();
+    /// <summary>PdfStringFormat class represents the text layout information on PDF.</summary>
+    [Mirrors("@syncfusion/ej2-pdf-export", "PdfStringFormat")]
+    public sealed class PdfStringFormat : JsObject
+    {
+        /// <summary>Gets or sets the horizontal text alignment typescript // create a new PDF document let document : PdfDocument = new PdfDocument(); // add a pages to the document let page1 : PdfPage = document.pages.add(); // set font let font : PdfStandardFont = new PdfStandardFont(PdfFontFamily.Helvetica, 20); // set brush let blackBrush : PdfSolidBrush = new PdfSolidBrush(new PdfColor(0, 0, 0)); // // set the format for string let stringFormat : PdfStringFormat = new PdfStringFormat(); // set the text alignment stringFormat.alignment = PdfTextAlignment.Center; // // draw the text page1.graphics.drawString('Hello World', font, blackBrush, new PointF(10, 10), stringFormat); // save the document document.save('output.pdf'); // destroy the document document.destroy();.</summary>
+        public Property<FusionGanttPdfTextAlignment> Alignment => Property<FusionGanttPdfTextAlignment>();
+
+        /// <summary>Gets or sets value that indicates a size among the characters in the text.</summary>
+        public Property<double> CharacterSpacing => Property<double>();
+
+        /// <summary>Gets or sets the vertical text alignment.</summary>
+        public Property<FusionGanttPdfVerticalAlignment> LineAlignment => Property<FusionGanttPdfVerticalAlignment>();
+
+        /// <summary>Gets or sets value that indicates the vertical distance between the baselines of adjacent lines of text.</summary>
+        public Property<double> LineSpacing => Property<double>();
+
+        /// <summary>Mirrors EJ2's textDirection.</summary>
+        public Property<FusionGanttPdfTextDirection> TextDirection => Property<FusionGanttPdfTextDirection>();
+
+        /// <summary>Gets or sets value that indicates a size among the words in the text.</summary>
+        public Property<double> WordSpacing => Property<double>();
+    }
+
+    /// <summary>What EJ2 passes or holds as PdfPaddings.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "PdfPaddings")]
+    public sealed class PdfPaddings : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.labelSettings.leftLabel.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.labelSettings.leftLabel")]
+    public sealed class PdfQueryTaskbarInfoEventArgsLabelSettingsLeftLabel : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.labelSettings.rightLabel.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.labelSettings.rightLabel")]
+    public sealed class PdfQueryTaskbarInfoEventArgsLabelSettingsRightLabel : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.labelSettings.taskLabel.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.labelSettings.taskLabel")]
+    public sealed class PdfQueryTaskbarInfoEventArgsLabelSettingsTaskLabel : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.baselineBorderColor.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.baselineBorderColor")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarBaselineBorderColor : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.baselineColor.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.baselineColor")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarBaselineColor : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.manualChildBackground.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.manualChildBackground")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarManualChildBackground : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.manualChildBorder.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.manualChildBorder")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarManualChildBorder : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.manualChildProgress.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.manualChildProgress")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarManualChildProgress : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.manualLineColor.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.manualLineColor")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarManualLineColor : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.manualParentBackground.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.manualParentBackground")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarManualParentBackground : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.manualParentBorder.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.manualParentBorder")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarManualParentBorder : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.manualParentProgress.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.manualParentProgress")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarManualParentProgress : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.milestoneColor.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.milestoneColor")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarMilestoneColor : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.progressColor.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.progressColor")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarProgressColor : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.progressFontColor.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.progressFontColor")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarProgressFontColor : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.splitLineBackground.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.splitLineBackground")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarSplitLineBackground : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.taskBorderColor.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.taskBorderColor")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarTaskBorderColor : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.taskColor.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.taskColor")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarTaskColor : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbar.unscheduledTaskBarColor.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbar.unscheduledTaskBarColor")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarUnscheduledTaskBarColor : JsObject
+    {
+    }
+
+    /// <summary>What EJ2 passes or holds as Gantt.pdfQueryTaskbarInfo.taskbarTemplate.fontStyle.</summary>
+    [Mirrors("@syncfusion/ej2-gantt", "Gantt.pdfQueryTaskbarInfo.taskbarTemplate.fontStyle")]
+    public sealed class PdfQueryTaskbarInfoEventArgsTaskbarTemplateFontStyle : JsObject
+    {
     }
 
     /// <summary>Defines options for custom command buttons.</summary>
@@ -9491,6 +10116,35 @@ public enum FusionGanttPdfPageSize
     Note,
 }
 
+/// <summary>public Enum for public.</summary>
+public enum FusionGanttPdfTextAlignment
+{
+    /// <summary>EJ2's 1.</summary>
+    Center = 1,
+
+    /// <summary>EJ2's 3.</summary>
+    Justify = 3,
+
+    /// <summary>EJ2's 0.</summary>
+    Left = 0,
+
+    /// <summary>EJ2's 2.</summary>
+    Right = 2,
+}
+
+/// <summary>public Enum for the text rendering direction.</summary>
+public enum FusionGanttPdfTextDirection
+{
+    /// <summary>EJ2's 1.</summary>
+    LeftToRight = 1,
+
+    /// <summary>EJ2's 0.</summary>
+    None = 0,
+
+    /// <summary>EJ2's 2.</summary>
+    RightToLeft = 2,
+}
+
 /// <summary>The values EJ2 takes here, written by name.</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<FusionGanttPdfTheme>))]
 public enum FusionGanttPdfTheme
@@ -9527,6 +10181,19 @@ public enum FusionGanttPdfVAlign
     /// <summary>EJ2's Top.</summary>
     [JsonStringEnumMemberName("Top")]
     Top,
+}
+
+/// <summary>public Enum for PdfVerticalAlignment.</summary>
+public enum FusionGanttPdfVerticalAlignment
+{
+    /// <summary>EJ2's 2.</summary>
+    Bottom = 2,
+
+    /// <summary>EJ2's 1.</summary>
+    Middle = 1,
+
+    /// <summary>EJ2's 0.</summary>
+    Top = 0,
 }
 
 /// <summary>The values EJ2 takes here, written by name.</summary>

@@ -1,4 +1,4 @@
-import type { GenerateConfig, Literal } from "./facts.ts";
+import type { GenerateConfig, InPlace, Literal } from "./facts.ts";
 import type { CsType, DataRecord, Door, Skip, Verdict } from "./ir.ts";
 import { modulePascal, pascal, reserved } from "./names.ts";
 import { refusal } from "./reasons.ts";
@@ -37,6 +37,8 @@ export interface EnumEntry {
 
 interface Stated {
   readonly unheard: string;
+  readonly hand: string;
+  readonly inPlaceOf: InPlace;
   readonly arguments: CsType;
   readonly returns: string;
   readonly fixed: string;
@@ -112,12 +114,14 @@ export function createContext(table: ContractTable, config: GenerateConfig, prob
     valueTyped: new Set(config.valueTyped ?? []),
     stated: {
       unheard: new Map(Object.entries(config.unheard ?? {})),
+      hand: new Map(Object.entries(config.hand ?? {})),
+      inPlaceOf: new Map(Object.entries(config.inPlaceOf ?? {})),
       arguments: config.argumentTypes ?? new Map(),
       returns: new Map(Object.entries(config.returns ?? {})),
       fixed: new Map(Object.entries(config.fixed ?? {})),
       literals: new Map(Object.entries(config.literals ?? {})),
     },
-    used: { unheard: new Set(), fixed: new Set(), literals: new Set(), returns: new Set(), arguments: new Set() },
+    used: { unheard: new Set(), hand: new Set(), inPlaceOf: new Set(), fixed: new Set(), literals: new Set(), returns: new Set(), arguments: new Set() },
     unions: new Map(),
     enums: new Map(),
     records: new Map(),

@@ -24,21 +24,27 @@ const dragged: Gesture = async (page, probe) => {
   await page.mouse.up();
 };
 
-const uploaded = (saveUrl: string): OwnPage => ({
-  options: { imageBlockSettings: { saveUrl, path: "http://probe.test/images/" } },
-  act: async (page) => {
-    await page.getByText("She walked to the garden.").hover();
-    await page.locator(".e-block-add-icon").click();
-    await page.getByText("Image", { exact: true }).click();
-    const chooser = page.waitForEvent("filechooser");
-    await page.getByText("Browse...").click();
-    await (await chooser).setFiles({ name: "ward.png", mimeType: "image/png", buffer: Buffer.from(picture.split(",")[1] ?? "", "base64") });
+const uploadingTo = (saveUrl: string) => ({ imageBlockSettings: { saveUrl, path: "http://probe.test/images/" } });
+
+const browsed: Gesture = async (page) => {
+  await page.getByText("She walked to the garden.").hover();
+  await page.locator(".e-block-add-icon").click();
+  await page.getByText("Image", { exact: true }).click();
+  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.getByText("Browse...").click()]);
+  await chooser.setFiles({ name: "ward.png", mimeType: "image/png", buffer: Buffer.from(picture.split(",")[1] ?? "", "base64") });
+};
+
+const sent: OwnPage = { options: uploadingTo("http://probe.test/"), act: browsed };
+
+const failed: OwnPage = {
+  options: uploadingTo("http://probe.test/upload"),
+  act: async (page, probe) => {
+    await browsed(page, probe);
+    await probe.seen("fileUploadFailed");
+    await probe.call("addBlock", { id: "pasted", blockType: "Image", properties: { src: picture } });
+    await page.locator("#pasted").getByRole("status").waitFor({ state: "attached" });
   },
-});
-
-const sent = uploaded("http://probe.test/");
-
-const failed = uploaded("http://probe.test/upload");
+};
 
 export default slice(import.meta, {
   root: { module: "@syncfusion/ej2-blockeditor", name: "BlockEditor", global: "ej.blockeditor.BlockEditor" },

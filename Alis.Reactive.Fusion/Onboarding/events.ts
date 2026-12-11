@@ -2,7 +2,7 @@ import { door, nested, skip, stated, synthetic, type ClassEntry, type Context } 
 import { TEMPLATE_ANSWER, TEMPLATE_ARGUMENTS } from "./ej2.ts";
 import type { Naming } from "./enums.ts";
 import { named, type Door } from "./ir.ts";
-import { pascal } from "./names.ts";
+import { csName, pascal } from "./names.ts";
 import { domEventMirror } from "./seen.ts";
 import { branches, integer, shape } from "./shapes.ts";
 import { declaredTwice, holdsOf, parametersOf, signaturesOf, type TableHold, type TableMember } from "./table.ts";
@@ -71,8 +71,21 @@ function positional(context: Context, member: TableMember, wanted: string, templ
   return name;
 }
 
+function told(context: Context, js: string, owner: ClassEntry, doc: string): string {
+  if (owner !== context.root) return doc;
+  const stating = stated(context, "inPlaceOf", js);
+  const pair = stating === undefined ? [...context.stated.inPlaceOf].find(([, other]) => other.event === js) : ([js, stating] as const);
+  if (pair === undefined) return doc;
+  const [raised, { event }] = pair;
+  const raisedCs = csName(raised, owner.name);
+  const silencedCs = csName(event, owner.name);
+  return doc + " While a page listens to " + raisedCs + ", EJ2 raises " + raisedCs + " in place of " + silencedCs + ", so the page hears no " + silencedCs + ".";
+}
+
 export function callable(context: Context, member: TableMember, owner: ClassEntry, cs: string, doc: string): readonly Door[] {
   const { table, rootId } = context;
+  const hand = owner === context.root ? stated(context, "hand", member.name) : undefined;
+  if (hand !== undefined) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "hand", text: hand });
   const [signature] = signaturesOf(table, member.id);
   if (signature === undefined) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "noSignature" });
   const [first] = parametersOf(table, signature.id);
@@ -89,7 +102,7 @@ export function callable(context: Context, member: TableMember, owner: ClassEntr
   if (answer.length === 0) {
     if (first !== undefined && args === null && context.probe.unraised.has(member.name)) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "unraised" });
     if (first !== undefined && args === null) return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "untypedPayload" });
-    return door(context, { kind: "Event", owner: owner.name, js: member.name, cs, doc, payload: args });
+    return door(context, { kind: "Event", owner: owner.name, js: member.name, cs, doc: told(context, member.name, owner, doc), payload: args });
   }
   if (signature.mode !== "none") return skip(context, { kind: "skip", owner: owner.name, js: member.name, reason: "promiseCallback" });
   const [only] = answer;

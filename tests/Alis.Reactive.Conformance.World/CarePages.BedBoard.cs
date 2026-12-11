@@ -90,6 +90,8 @@ public static partial class CarePages
 
     public const string WardCensusAsTable = BedBoard + "ward-census-as-table";
 
+    public const string WardCensusNoted = BedBoard + "ward-census-noted";
+
     public const string WardOccupancy = BedBoard + "ward-occupancy";
 
     public const string WardOccupancyAfterAMove = BedBoard + "ward-occupancy/after-a-move";

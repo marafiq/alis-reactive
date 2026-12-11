@@ -93,7 +93,7 @@ export default slice(import.meta, {
       },
     },
   },
-  unheard: {
-    onclick: "Maps.mapsOnClick raises it only while its onclick property holds a handler (maps.js:1131), and a page listens by addEventListener once the map is built",
+  inPlaceOf: {
+    onclick: { event: "click", reason: "Maps.mapsOnClick raises onclick in place of click while its onclick property holds a handler (maps.js:1131-1143)" },
   },
 });

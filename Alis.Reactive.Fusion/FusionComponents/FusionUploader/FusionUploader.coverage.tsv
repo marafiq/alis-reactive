@@ -37,6 +37,7 @@ FusionUploader	enabled	door	Property<bool>
 FusionUploader	failure	door	Event<FailureEventArgs>
 FusionUploader	fileListRendering	door	Event<FileListRenderingEventArgs>
 FusionUploader	files	door	LiveObjects<FilesPropModel>
+FusionUploader	filesChanged	skip	its door is the slice's hand part's: FusionUploader.Input.cs declares FilesChanged, the event the slice's own code raises once EJ2's list holds the files chosen or removed
 FusionUploader	getFilesData	door	2 overloads
 FusionUploader	getModuleName	door	1 overload
 FusionUploader	getRootElement	door	1 overload

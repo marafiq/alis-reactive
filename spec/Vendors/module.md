@@ -61,7 +61,7 @@ place is each handler's.
   declaration's component in the plan, as a reach does (M12.X2). The POC's form:
   `poc/Alis.Reactive.Poc/Hosting/ReactivePlan.cs:35-37`, `poc/Alis.Reactive.Poc/Hosting/ReactivePlan.cs:79-85`.
 
-The meanings `M12.D1` and `M12.D2` are in `spec/Vendors/features.json`, on the features they give.
+The meanings `M12.D1` to `M12.D3` are in `spec/Vendors/features.json`, on the features they give.
 
 ## Improvements
 

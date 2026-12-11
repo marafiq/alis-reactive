@@ -32,6 +32,10 @@ export default slice(import.meta, {
     tooltipRender: (page) => page.locator("#subject_Series_0_Point_1").hover(),
     selectionComplete: (page) => page.locator("#subject_Series_0_Point_1").click(),
     chartDoubleClick: (page) => page.locator("#subject_Series_0_Point_2").dblclick(),
+    pointClick: (page) => page.locator("#subject_Series_0_Point_0").click(),
+    pointDoubleClick: (page) => page.locator("#subject_Series_0_Point_0").dblclick(),
+    pointMove: (page) => page.locator("#subject_Series_0_Point_2").hover(),
+    axisLabelClick: (page) => page.locator("#subject0_AxisLabel_1").click(),
     chartMouseLeave: (page) => page.mouse.move(1100, 650),
     multiLevelLabelClick: (page) => page.getByText("Wings").click(),
     legendClick: async (page) => {
@@ -39,6 +43,7 @@ export default slice(import.meta, {
       await page.locator("#subject_chart_legend_text_0").click();
     },
     beforeExport: (_page, probe) => probe.call("export", "PNG", "intake"),
+    afterExport: (_page, probe) => probe.call("export", "PNG", "intake"),
     beforePrint: (_page, probe) => probe.call("print"),
     resized: (page) => page.setViewportSize({ width: 1000, height: 700 }),
     sharedTooltipRender: {
@@ -60,6 +65,7 @@ export default slice(import.meta, {
       inject: ["charts.Zoom", "charts.ScrollBar"],
       act: async (page, probe) => {
         await area(page, probe);
+        await probe.call("dataBind");
         const thumb = await probe.box(page.locator("[id$='scrollBarThumb_primaryXAxis']"));
         await page.mouse.move(thumb.x + thumb.width / 2, thumb.y + thumb.height / 2);
         await page.mouse.down();
@@ -82,12 +88,5 @@ export default slice(import.meta, {
         await page.mouse.up();
       },
     },
-  },
-  unheard: {
-    afterExport: "Chart.export raises it only while its afterExport property holds a handler (chart.js:1792), and a page listens by addEventListener once the chart is built",
-    axisLabelClick: "Chart.chartOnMouseClick raises it only while its axisLabelClick property holds a handler (chart.js:2377), and a page listens by addEventListener once the chart is built",
-    pointClick: "Chart.chartOnMouseClick raises it only while its pointClick property holds a handler (chart.js:2366), and a page listens by addEventListener once the chart is built",
-    pointDoubleClick: "Chart.chartOnMouseClick raises it only while its pointDoubleClick property holds a handler (chart.js:2372), and a page listens by addEventListener once the chart is built",
-    pointMove: "Chart.chartOnMouseMove raises it only while its pointMove property holds a handler (chart.js:2451), and a page listens by addEventListener once the chart is built",
   },
 });

@@ -49,6 +49,7 @@ TLC_SPECS = {
     "Run": {"question": "Q11", "step": 4, "expect": "green"},
     "Ownership": {"question": "Q12", "step": 4, "expect": "green"},
     "CallbackProperty": {"question": "Q17", "step": 4, "expect": "green"},
+    "MountedProperty": {"question": "Q17 with Q12", "step": 5, "expect": "green"},
     "DateWire": {"question": "date wire form", "step": 4, "expect": "green"},
     "Schema": {"question": "Q19", "step": 5, "expect": "green"},
     "ValidationToday": {"question": "Q16 at bff9eb6c0", "step": 5, "expect": "counterexamples", "gaps": 4},

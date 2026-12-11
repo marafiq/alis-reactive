@@ -440,6 +440,7 @@ rests on in its `checker` field, and a test names the action it observes.
 | `Lanes.tla` | Execution | the async lanes and their policies |
 | `Tracing.tla` | Tracing | spans, attempts and propagation |
 | `CallbackProperty.tla` | Vendors | the callback property's listener chain |
+| `MountedProperty.tla` | Vendors | an event property a component's own code gives its object on `alis:mount`, before a plan's listener assigns it, at boot and at each slot load |
 | `Validation.tla`, `ValidationToday.tla` | Validation | the rewrite's checks, and the redesign's for contrast |
 | `Request.tla` | RequestsAndResponses | a request's loading, guard, routes and finally |
 | `Composition.tla` | RequestsAndResponses | chained and parallel requests and their counts |

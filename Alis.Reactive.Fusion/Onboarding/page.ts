@@ -28,7 +28,7 @@ declare global {
   }
 }
 
-export type Hearing = "option" | "assigned" | "listened";
+export type Hearing = "option" | "assigned";
 
 interface Watching {
   readonly name: string;
@@ -159,10 +159,7 @@ export async function openPage(browser: Browser, setup: PageSetup, errors: strin
     window.probeInstance = instance;
     window.probeRead = (name) => window.probeDescribe(instance[name], 0, seeded, name);
     (instance as { readonly appendTo: (selector: string) => void }).appendTo("#subject");
-    for (const { entry, handler } of heard) {
-      if (entry.hearing === "assigned") instance[entry.name] = handler;
-      if (entry.hearing === "listened") (instance as { readonly addEventListener: (name: string, listener: (...args: unknown[]) => unknown) => void }).addEventListener(entry.name, handler);
-    }
+    for (const { entry, handler } of heard) if (entry.hearing === "assigned") instance[entry.name] = handler;
   }, { ...setup, rowOptions: ROW_OPTIONS });
   await page.evaluate(() => {
     const removeNotice = (): void => {

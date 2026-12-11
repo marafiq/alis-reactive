@@ -44,6 +44,7 @@ export const composedSkipTexts = {
   probeSaw: (observed: string): string => "the probe saw " + observed,
   unwrittenBranch: (branch: string): string => "its branch " + branch + " has no door",
   unheard: (reason: string): string => "a page never hears it: " + reason,
+  hand: (reason: string): string => "its door is the slice's hand part's: " + reason,
 };
 
 interface RefusalValues {
@@ -57,7 +58,8 @@ interface RefusalValues {
   readonly recordsShareName: [name: string];
   readonly valueTypedNotGeneric: [slice: string];
   readonly valueTypedUnheld: [member: string, slice: string];
-  readonly keyUnused: [section: "unheard" | "fixed" | "literals" | "returns" | "arguments", key: string, slice: string];
+  readonly keyUnused: [section: "unheard" | "hand" | "inPlaceOf" | "fixed" | "literals" | "returns" | "arguments", key: string, slice: string];
+  readonly inPlaceOfNoDoor: [key: string, event: string, slice: string];
   readonly inputUnreadable: [value: string, slice: string, held: string];
   readonly inputNoEvent: [event: string, slice: string];
   readonly doorClassShareName: [member: string, door: string];
@@ -78,7 +80,8 @@ const refusalTexts: { readonly [Id in RefusalId]: (...values: RefusalValues[Id])
   recordsShareName: (name) => "two EJ2 types of one module are both written as the record " + name,
   valueTypedNotGeneric: (slice) => "valueTyped names members of the value's type, and " + slice + " has no generic value",
   valueTypedUnheld: (member, slice) => "valueTyped names " + member + ", which no member of " + slice + " holds",
-  keyUnused: (section, key, slice) => section + " names " + key + ", which " + (section === "unheard" ? "is no event of " + slice : "no " + (section === "arguments" ? "member" : "method") + " of " + slice + " takes"),
+  keyUnused: (section, key, slice) => section + " names " + key + ", which " + (section === "unheard" || section === "hand" || section === "inPlaceOf" ? "is no event of " + slice : "no " + (section === "arguments" ? "member" : "method") + " of " + slice + " takes"),
+  inPlaceOfNoDoor: (key, event, slice) => "inPlaceOf names " + key + " in place of " + event + ", which is no event door of " + slice,
   inputUnreadable: (value, slice, held) => "input names " + value + ", which has no readable door on " + slice + ": " + held,
   inputNoEvent: (event, slice) => "input names the event " + event + ", which " + slice + " has no event door for",
   doorClassShareName: (member, door) => member + ": the door " + door + " and a nested class share a name; add the rule that tells them apart",

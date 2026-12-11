@@ -24,6 +24,9 @@ public sealed class FusionHeatMap : FusionComponent
     /// <summary>Triggers when performing the double click operation on the cells in the HeatMap.</summary>
     public Event<ICellClickEventArgs> CellDoubleClick => Event<ICellClickEventArgs>();
 
+    /// <summary>Triggers before each heatmap cell renders.</summary>
+    public Event<ICellEventArgs> CellRender => Event<ICellEventArgs>();
+
     /// <summary>Triggers when heatmap cell gets selected.</summary>
     public Event<ISelectedEventArgs> CellSelected => Event<ISelectedEventArgs>();
 
@@ -126,6 +129,9 @@ public sealed class FusionHeatMap : FusionComponent
     /// <summary>Sets and gets the options to customize the title of the heatmap.</summary>
     public TitleModel TitleSettings => LiveObject<TitleModel>();
 
+    /// <summary>Triggers before the tooltip of the heatmap is rendered on the heatmap cell.</summary>
+    public Event<ITooltipEventArgs> TooltipRender => Event<ITooltipEventArgs>();
+
     /// <summary>Sets and gets the options for customizing the tooltip of the heatmap.</summary>
     public TooltipSettingsModel TooltipSettings => LiveObject<TooltipSettingsModel>();
 
@@ -177,6 +183,38 @@ public sealed class FusionHeatMap : FusionComponent
 
         /// <summary>Gets y, which EJ2 passes here at run time (seen by the probe).</summary>
         public Property<double> Y => Property<double>();
+    }
+
+    /// <summary>Specifies the event argument for the cell render event.</summary>
+    [Mirrors("@syncfusion/ej2-heatmap", "ICellEventArgs")]
+    public sealed class ICellEventArgs : JsObject
+    {
+        /// <summary>Specifies the cancel state for the event.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines color of the cell that is currently rendered.</summary>
+        public Property<string> CellColor => Property<string>();
+
+        /// <summary>Defines label of the cell that is currently rendered.</summary>
+        public Property<string> DisplayText => Property<string>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines value of the cell that is currently rendered.</summary>
+        public Property<double> Value => Property<double>();
+
+        /// <summary>Defines x-axis label of the cell that is currently rendered.</summary>
+        public Property<string> XLabel => Property<string>();
+
+        /// <summary>Gets xValue, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> XValue => Property<string>();
+
+        /// <summary>Defines y-axis label of the cell that is currently rendered.</summary>
+        public Property<string> YLabel => Property<string>();
+
+        /// <summary>Gets yValue, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> YValue => Property<string>();
     }
 
     /// <summary>What EJ2 passes or holds as ISelectedEventArgs.</summary>
@@ -507,6 +545,35 @@ public sealed class FusionHeatMap : FusionComponent
 
         /// <summary>Sets and gets the options to customize the text of the title.</summary>
         public FontModel TextStyle => LiveObject<FontModel>(optional: true);
+    }
+
+    /// <summary>Specifies the event argument for the tooltip render event in heatmap.</summary>
+    [Mirrors("@syncfusion/ej2-heatmap", "ITooltipEventArgs")]
+    public sealed class ITooltipEventArgs : JsObject
+    {
+        /// <summary>Specifies the cancel state for the event.</summary>
+        public Property<bool> Cancel => Property<bool>();
+
+        /// <summary>Defines content of the tooltip.</summary>
+        public Property<IReadOnlyList<string>> Content => Property<IReadOnlyList<string>>();
+
+        /// <summary>Defines the name of the event.</summary>
+        public Property<string> Name => Property<string>();
+
+        /// <summary>Defines value of the cell on which the tooltip is rendered.</summary>
+        public Property<double> Value => Property<double>();
+
+        /// <summary>Defines x-axis label of the cell on which tooltip is rendered.</summary>
+        public Property<string> XLabel => Property<string>();
+
+        /// <summary>Gets xValue, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> XValue => Property<string>();
+
+        /// <summary>Defines y-axis label of the cell on which tooltip is rendered.</summary>
+        public Property<string> YLabel => Property<string>();
+
+        /// <summary>Gets yValue, which EJ2 passes here at run time (seen by the probe).</summary>
+        public Property<string> YValue => Property<string>();
     }
 
     /// <summary>Interface for a class TooltipSettings.</summary>

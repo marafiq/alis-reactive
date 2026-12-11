@@ -49,7 +49,13 @@ test("a contract that gains an import leaves every slice's coverage as it was", 
   mkdirSync(work, { recursive: true });
   const grown = mkdtempSync(path.join(work, "grown-"));
   try {
-    writeFileSync(path.join(grown, "tsconfig.json"), readFileSync(path.join(fusion, "vendor-contract.tsconfig.json"), "utf8"));
+    const config = readFileSync(path.join(fusion, "vendor-contract.tsconfig.json"), "utf8");
+    writeFileSync(path.join(grown, "tsconfig.json"), config);
+    const read = JSON.parse(config) as { readonly vendorContract?: { readonly augmentations?: readonly string[] } };
+    for (const augmentation of read.vendorContract?.augmentations ?? []) {
+      mkdirSync(path.dirname(path.join(grown, augmentation)), { recursive: true });
+      writeFileSync(path.join(grown, augmentation), readFileSync(path.join(fusion, augmentation), "utf8"));
+    }
     writeFileSync(path.join(grown, "vendor-contract.d.ts"), 'import "@syncfusion/ej2-heatmap";\n' + readFileSync(path.join(fusion, "vendor-contract.d.ts"), "utf8"));
     execFileSync(process.execPath, [path.join(repository, "Alis.Reactive.Analyzers", "Vendors", "vendor-contract.mjs"), path.join(grown, "tsconfig.json"), path.join(grown, "contract.tsv"), "--onboarding"]);
     const table = parseTable(readFileSync(path.join(grown, "contract.tsv"), "utf8"));

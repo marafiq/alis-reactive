@@ -231,6 +231,7 @@ export default slice(import.meta, {
       options: { enableAdaptiveUI: true, rowRenderingMode: "Vertical", filterSettings: { type: "Excel" }, toolbar: ["Search"] },
       act: (page) => page.getByRole("button", { name: "Sort" }).click(),
     },
+    beforePrint: { inject: ["grids.Print"], act: (_page, probe) => probe.call("print") },
     destroyed: (_page, probe) => probe.call("destroy"),
   },
   unraisable: {
@@ -238,7 +239,5 @@ export default slice(import.meta, {
   },
   unheard: {
     load: "Grid.render raises it as the grid is built (grid.js:943-962), and a page listens once the grid is built",
-    beforePrint: "Print.contentReady raises it on the print copy of the grid, which takes the grid's event properties alone (print.js:277), never a listener a page adds once the grid is built",
-    printComplete: "Print.printGrid raises it on the print copy of the grid, which takes the grid's event properties alone (print.js:277), never a listener a page adds once the grid is built",
   },
 });

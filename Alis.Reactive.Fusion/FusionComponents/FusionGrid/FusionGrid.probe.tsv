@@ -36,7 +36,8 @@ observed	beforePaste
 argument	beforePaste	0	object	false
 observed	beforePdfExport
 argument	beforePdfExport	0	object	false
-unraised	beforePrint
+observed	beforePrint
+argument	beforePrint	0	object	false
 observed	beginEdit
 argument	beginEdit	0	object	false
 observed	cellDeselected
@@ -135,7 +136,8 @@ observed	pdfHeaderQueryCellInfo
 argument	pdfHeaderQueryCellInfo	0	object	false
 observed	pdfQueryCellInfo
 argument	pdfQueryCellInfo	0	object	false
-unraised	printComplete
+observed	printComplete
+argument	printComplete	0	object	false
 observed	queryCellInfo
 argument	queryCellInfo	0	object	false
 observed	recordClick
@@ -616,8 +618,6 @@ member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	allowSelection	pr
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	allowSorting	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	allowTextWrap	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	autoFit	property	false	false	false	boolean
-member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	beforeDataBound	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	beforePrint	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	childGrid	property	false	true	false	object
 type	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject.childGrid
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	clipMode	property	false	false	false	string
@@ -662,7 +662,6 @@ member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	infiniteScrollSet
 type	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject.infiniteScrollSettings
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	isRowPinned	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	isRowSelectable	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	load	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	loadingIndicator	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject.loadingIndicator
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	locale	property	false	false	false	string
@@ -670,11 +669,9 @@ member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	pageSettings	prop
 type	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject.pageSettings
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	pagerTemplate	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	parentDetails	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	printComplete	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	printMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	query	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject.query
-member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	queryCellInfo	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	queryString	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	rowHeight	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforeExcelExport.gridObject	rowRenderingMode	property	false	false	false	string
@@ -814,8 +811,6 @@ member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	allowSelection	prop
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	allowSorting	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	allowTextWrap	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	autoFit	property	false	false	false	boolean
-member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	beforeDataBound	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	beforePrint	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	childGrid	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	clipMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	columnChooserSettings	property	false	false	false	object
@@ -859,7 +854,6 @@ member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	infiniteScrollSetti
 type	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject.infiniteScrollSettings
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	isRowPinned	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	isRowSelectable	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	load	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	loadingIndicator	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject.loadingIndicator
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	locale	property	false	false	false	string
@@ -867,11 +861,9 @@ member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	pageSettings	proper
 type	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject.pageSettings
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	pagerTemplate	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	parentDetails	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	printComplete	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	printMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	query	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject.query
-member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	queryCellInfo	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	queryString	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	rowHeight	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	rowRenderingMode	property	false	false	false	string
@@ -895,6 +887,15 @@ member	@syncfusion/ej2-grids	Grid.beforePdfExport.gridObject	width	property	fals
 member	@syncfusion/ej2-grids	Grid.beforePdfExport	headerPageNumbers	property	false	false	false	array
 member	@syncfusion/ej2-grids	Grid.beforePdfExport	name	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.beforePdfExport	requestType	property	false	false	false	string
+plain	@syncfusion/ej2-grids	PrintEventArgs
+member	@syncfusion/ej2-grids	PrintEventArgs	cancel	property	true	false	false	boolean
+member	@syncfusion/ej2-grids	PrintEventArgs	element	property	false	false	false	element
+member	@syncfusion/ej2-grids	PrintEventArgs	hierarchyPrintMode	property	true	false	false	string
+member	@syncfusion/ej2-grids	PrintEventArgs	name	property	false	false	false	string
+member	@syncfusion/ej2-grids	PrintEventArgs	requestType	property	true	false	false	string
+member	@syncfusion/ej2-grids	PrintEventArgs	selectedRows	property	true	false	false	object
+type	@syncfusion/ej2-grids	Grid.PrintEventArgs.selectedRows
+chain	@syncfusion/ej2-grids	Grid.PrintEventArgs.selectedRows	unexported
 plain	@syncfusion/ej2-grids	BeginEditArgs
 member	@syncfusion/ej2-grids	BeginEditArgs	cancel	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	BeginEditArgs	foreignKeyData	property	false	false	false	object
@@ -1765,8 +1766,6 @@ member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	allowSele
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	allowSorting	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	allowTextWrap	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	autoFit	property	false	false	false	boolean
-member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	beforeDataBound	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	beforePrint	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	childGrid	property	false	true	false	object
 type	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance.childGrid
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	clipMode	property	false	false	false	string
@@ -1811,7 +1810,6 @@ member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	infiniteS
 type	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance.infiniteScrollSettings
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	isRowPinned	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	isRowSelectable	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	load	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	loadingIndicator	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance.loadingIndicator
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	locale	property	false	false	false	string
@@ -1819,11 +1817,9 @@ member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	pageSetti
 type	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance.pageSettings
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	pagerTemplate	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	parentDetails	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	printComplete	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	printMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	query	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance.query
-member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	queryCellInfo	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	queryString	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	rowHeight	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExcelExportCompleteArgs.gridInstance	rowRenderingMode	property	false	false	false	string
@@ -1997,8 +1993,6 @@ member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	all
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	allowSorting	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	allowTextWrap	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	autoFit	property	false	false	false	boolean
-member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	beforeDataBound	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	beforePrint	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	childGrid	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	clipMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	columnChooserSettings	property	false	false	false	object
@@ -2042,7 +2036,6 @@ member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	inf
 type	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance.infiniteScrollSettings
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	isRowPinned	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	isRowSelectable	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	load	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	loadingIndicator	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance.loadingIndicator
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	locale	property	false	false	false	string
@@ -2050,11 +2043,9 @@ member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	pag
 type	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance.pageSettings
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	pagerTemplate	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	parentDetails	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	printComplete	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	printMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	query	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance.query
-member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	queryCellInfo	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	queryString	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	rowHeight	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.ExportDetailTemplateEventArgs.gridInstance	rowRenderingMode	property	false	false	false	string
@@ -2191,8 +2182,6 @@ member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	allowSelect
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	allowSorting	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	allowTextWrap	property	false	false	false	boolean
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	autoFit	property	false	false	false	boolean
-member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	beforeDataBound	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	beforePrint	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	childGrid	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	clipMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	columnChooserSettings	property	false	false	false	object
@@ -2236,7 +2225,6 @@ member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	infiniteScr
 type	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance.infiniteScrollSettings
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	isRowPinned	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	isRowSelectable	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	load	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	loadingIndicator	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance.loadingIndicator
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	locale	property	false	false	false	string
@@ -2244,11 +2232,9 @@ member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	pageSetting
 type	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance.pageSettings
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	pagerTemplate	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	parentDetails	property	false	true	false	null
-member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	printComplete	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	printMode	property	false	false	false	string
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	query	property	false	false	false	object
 type	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance.query
-member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	queryCellInfo	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	queryString	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	rowHeight	property	false	true	false	null
 member	@syncfusion/ej2-grids	Grid.PdfExportCompleteArgs.gridInstance	rowRenderingMode	property	false	false	false	string

@@ -313,7 +313,6 @@ BlurEventArgsModel	minTime	skip	the probe saw null
 BlurEventArgsModel	openOnFocus	door	Property<bool>
 BlurEventArgsModel	placeholder	door	Property<string>
 BlurEventArgsModel	readonly	door	Property<bool>
-BlurEventArgsModel	renderDayCell	skip	the probe saw null
 BlurEventArgsModel	scrollTo	skip	the probe saw null
 BlurEventArgsModel	serverTimezoneOffset	skip	the probe saw null
 BlurEventArgsModel	showClearButton	door	Property<bool>
@@ -366,7 +365,6 @@ FocusEventArgsModel	minTime	skip	the probe saw null
 FocusEventArgsModel	openOnFocus	door	Property<bool>
 FocusEventArgsModel	placeholder	door	Property<string>
 FocusEventArgsModel	readonly	door	Property<bool>
-FocusEventArgsModel	renderDayCell	skip	the probe saw null
 FocusEventArgsModel	scrollTo	skip	the probe saw null
 FocusEventArgsModel	serverTimezoneOffset	skip	the probe saw null
 FocusEventArgsModel	showClearButton	door	Property<bool>

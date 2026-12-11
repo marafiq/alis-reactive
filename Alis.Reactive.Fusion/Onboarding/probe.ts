@@ -21,9 +21,9 @@ interface Listened {
   readonly templates: readonly { readonly member: { readonly name: string }; readonly target: Target }[];
 }
 
-export function watchedOf(found: Listened): readonly WatchEntry[] {
+export function watchedOf(found: Listened, inPlace: readonly string[]): readonly WatchEntry[] {
   return [
-    ...found.events.map((entry): WatchEntry => ({ name: entry.member.name, target: entry.target, hearing: entry.answers ? "assigned" : "listened", alone: entry.answers })),
+    ...found.events.map((entry): WatchEntry => ({ name: entry.member.name, target: entry.target, hearing: "assigned", alone: entry.answers || inPlace.includes(entry.member.name) })),
     ...found.templates.map((entry): WatchEntry => ({ name: entry.member.name, target: entry.target, hearing: "option", alone: true })),
   ];
 }
@@ -128,7 +128,7 @@ async function run(browser: Browser, config: SliceConfig, errors: string[], watc
 }
 
 export async function probeSlice(config: SliceConfig, folder: string, model: ContractTable): Promise<string> {
-  const watched = watchedOf(listened(model, config));
+  const watched = watchedOf(listened(model, config), Object.keys(config.inPlaceOf ?? {}));
   const checks = fluentChecks(model, config);
   const returned = returnedMembers(model, config);
   const scalars = scalarCalls(generate(model, { ...config, input: null }));
