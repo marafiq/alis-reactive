@@ -142,6 +142,9 @@ when a line here and a test there differ. The lines under the last heading are h
 - A method the probe calls with no argument answers null when it returns null or undefined, and nothing when it throws.
 - A run probes its slices in their order, as many at once as the width it is given and no more, and keeps each slice's outcome in its place.
 - A slice's record does not depend on which slices were probed beside it.
+- A probe opens its pages as many at once as the width it is given and no more, each on the browser of its own lane, keeps each page's outcome in its place, opens no page once one has failed, and once its open pages have ended fails as the first page in order that failed.
+- A run of one slice gives its probe the run's whole width, and a run of more shares the width among the slices it probes side by side, at least one page at a time to each.
+- A slice's record does not depend on how many of its pages were probed at once.
 
 ## What does a probe run hold?
 

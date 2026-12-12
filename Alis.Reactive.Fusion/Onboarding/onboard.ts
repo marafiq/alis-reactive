@@ -58,6 +58,10 @@ async function timed<T>(step: string, work: () => T | Promise<T>): Promise<T> {
   return result;
 }
 
+export function pagesAtOnce(slices: number, width: number): number {
+  return Math.max(1, Math.floor(width / slices));
+}
+
 export async function sideBySide<T, R>(items: readonly T[], width: number, work: (item: T) => Promise<R>): Promise<readonly R[]> {
   const queue = items.map((item, index) => ({ item, index }));
   const results: R[] = [];
@@ -74,10 +78,10 @@ function handPartRefusal(slice: Slice): Refused | null {
   return { kind: "refused", slice: slice.name, reason: "its hand part " + part + " is no file of its folder" };
 }
 
-async function probed(slice: Slice, model: ContractTable): Promise<Refused | null> {
+async function probed(slice: Slice, model: ContractTable, width: number): Promise<Refused | null> {
   const start = performance.now();
   try {
-    await probeSlice(slice.config, slice.folder, model);
+    await probeSlice(slice.config, slice.folder, model, width);
     return null;
   } catch (error) {
     return { kind: "refused", slice: slice.name, reason: reasonOf(error) };
@@ -107,8 +111,9 @@ function generated(slice: Slice, model: ContractTable, pinned: string): Outcome 
 async function probeRefusals(slices: readonly Slice[], mode: Mode, model: ContractTable): Promise<ReadonlyMap<string, Refused>> {
   if (mode === "records") return new Map();
   const order = slices.toSorted((left, right) => Object.keys(right.config.gestures).length - Object.keys(left.config.gestures).length);
-  console.error("probe: " + String(slices.length) + " slices, at most " + String(SIDE_BY_SIDE) + " side by side, the slice with the most gestures first");
-  const refusals = await timed("probe", () => sideBySide(order, SIDE_BY_SIDE, (slice) => probed(slice, model)));
+  const pages = pagesAtOnce(slices.length, SIDE_BY_SIDE);
+  console.error("probe: " + String(slices.length) + " slices, at most " + String(SIDE_BY_SIDE) + " side by side, the slice with the most gestures first, " + String(pages) + " of each slice's pages at once");
+  const refusals = await timed("probe", () => sideBySide(order, SIDE_BY_SIDE, (slice) => probed(slice, model, pages)));
   return new Map(refusals.filter((refusal) => refusal !== null).map((refusal) => [refusal.slice, refusal]));
 }
 

@@ -14,9 +14,9 @@ import { heldUpload, scriptEnding, sliceOf, type GenerateConfig, type SliceConfi
 import { generate } from "./generate.ts";
 import type { SliceModel } from "./ir.ts";
 import { camel, enumMember } from "./names.ts";
-import { sideBySide, unpinnedOutcomes } from "./onboard.ts";
+import { pagesAtOnce, sideBySide, unpinnedOutcomes } from "./onboard.ts";
 import { answerOf, launch, openPage } from "./page.ts";
-import { ended, performed, probedAlone, probeOf, probeSlice, setupOf, watchedOf } from "./probe.ts";
+import { ended, onBrowsers, performed, probedAlone, probeOf, probeSlice, setupOf, watchedOf } from "./probe.ts";
 import { skipTexts } from "./reasons.ts";
 import { filesProblems, readRecord, recordRows, takesNullProblems, unraisedProblems, type Call, type RecordInput } from "./record.ts";
 import { components, repository, work } from "./repository.ts";
@@ -2579,13 +2579,80 @@ invariant("A slice's record does not depend on which slices were probed beside i
   const alone = mkdtempSync(path.join(work, "alone-"));
   const beside = mkdtempSync(path.join(work, "beside-"));
   try {
-    for (const slice of slices) await probeSlice(slice.config, alone, model);
-    await sideBySide(slices, slices.length, (slice) => probeSlice(slice.config, beside, model));
+    for (const slice of slices) await probeSlice(slice.config, alone, model, 1);
+    await sideBySide(slices, slices.length, (slice) => probeSlice(slice.config, beside, model, 1));
     const records = (folder: string): readonly string[] => slices.map((slice) => readFileSync(path.join(folder, slice.name + ".probe.tsv"), "utf8"));
     assert.deepEqual(records(beside), records(alone));
   } finally {
     rmSync(alone, { recursive: true, force: true });
     rmSync(beside, { recursive: true, force: true });
+  }
+});
+
+invariant("A probe opens its pages as many at once as the width it is given and no more, each on the browser of its own lane, keeps each page's outcome in its place, opens no page once one has failed, and once its open pages have ended fails as the first page in order that failed.", async () => {
+  const counts = { running: 0, most: 0, shared: 0, launched: 0 };
+  const busy = new Set<number>();
+  const stopped: number[] = [];
+  const ended: number[] = [];
+  const start = (): Promise<number> => {
+    counts.launched += 1;
+    return Promise.resolve(counts.launched);
+  };
+  const stop = (browser: number): Promise<void> => {
+    stopped.push(browser);
+    return Promise.resolve();
+  };
+  const page =
+    (wait: number, fails = false) =>
+    async (browser: number): Promise<number> => {
+      if (busy.has(browser)) counts.shared += 1;
+      busy.add(browser);
+      counts.running += 1;
+      counts.most = Math.max(counts.most, counts.running);
+      await new Promise((resolve) => setTimeout(resolve, wait));
+      counts.running -= 1;
+      busy.delete(browser);
+      ended.push(wait);
+      if (fails) throw new Error("the page of " + String(wait) + " ms failed");
+      return wait * 2;
+    };
+  const outcomes = await onBrowsers([page(60), page(10), page(40), page(0), page(20)], 2, start, stop);
+  const most = counts.most;
+  ended.length = 0;
+  const failure = await onBrowsers([page(50), page(30, true), page(0, true), page(10)], 3, start, stop).then(
+    () => "no failure",
+    (error: unknown) => (error instanceof Error ? error.message : String(error)) + " after " + String(ended.length) + " pages",
+  );
+  assert.deepEqual(
+    { outcomes, most, shared: counts.shared, launched: counts.launched, stopped: stopped.toSorted(), failure },
+    { outcomes: [120, 20, 80, 0, 40], most: 2, shared: 0, launched: 5, stopped: [1, 2, 3, 4, 5], failure: "the page of 30 ms failed after 3 pages" },
+  );
+});
+
+invariant("A run of one slice gives its probe the run's whole width, and a run of more shares the width among the slices it probes side by side, at least one page at a time to each.", () => {
+  assert.deepEqual(
+    [1, 2, 3, 4, 5, 8, 9, 99].map((slices) => pagesAtOnce(slices, 8)),
+    [8, 4, 2, 2, 1, 1, 1, 1],
+  );
+});
+
+invariant("A slice's record does not depend on how many of its pages were probed at once.", async () => {
+  const model = contractTable();
+  const script = path.join(components, "FusionDropDownList", "FusionDropDownList" + scriptEnding);
+  const loaded = (await import(pathToFileURL(script).href)) as { readonly default: SliceFacts };
+  const slice = sliceOf(script, loaded.default);
+  if (slice.kind === "refused") assert.fail(slice.reason);
+  mkdirSync(work, { recursive: true });
+  const one = mkdtempSync(path.join(work, "one-"));
+  const many = mkdtempSync(path.join(work, "many-"));
+  try {
+    await probeSlice(slice.config, one, model, 1);
+    await probeSlice(slice.config, many, model, 4);
+    const record = (folder: string): string => readFileSync(path.join(folder, slice.name + ".probe.tsv"), "utf8");
+    assert.equal(record(many), record(one));
+  } finally {
+    rmSync(one, { recursive: true, force: true });
+    rmSync(many, { recursive: true, force: true });
   }
 });
 

@@ -133,13 +133,52 @@ async function run(browser: Browser, config: SliceConfig, errors: string[], watc
   return { found, reads, answers, answersNull };
 }
 
-export async function probeSlice(config: SliceConfig, folder: string, model: ContractTable): Promise<string> {
+type Ended<R> = { readonly ok: true; readonly value: R } | { readonly ok: false; readonly error: unknown };
+
+export async function onBrowsers<B, R>(pages: readonly ((browser: B) => Promise<R>)[], width: number, start: () => Promise<B>, stop: (browser: B) => Promise<void>): Promise<readonly R[]> {
+  const queue = pages.map((page, index) => ({ page, index }));
+  const outcomes: Ended<R>[] = [];
+  const lane = async (): Promise<void> => {
+    const browser = await start();
+    try {
+      for (let next = queue.shift(); next !== undefined; next = queue.shift()) {
+        try {
+          outcomes[next.index] = { ok: true, value: await next.page(browser) };
+        } catch (error) {
+          outcomes[next.index] = { ok: false, error };
+          queue.length = 0;
+        }
+      }
+    } finally {
+      await stop(browser);
+    }
+  };
+  const lanes = await Promise.allSettled(Array.from({ length: Math.min(width, pages.length) }, lane));
+  const broken = lanes.find((settled) => settled.status === "rejected");
+  if (broken !== undefined) throw broken.reason;
+  return outcomes.map((outcome) => {
+    if (!outcome.ok) throw outcome.error;
+    return outcome.value;
+  });
+}
+
+interface Pages {
+  readonly errors: readonly string[];
+  readonly runs: readonly Run[];
+  readonly taken: readonly string[];
+  readonly misstated: readonly string[];
+  readonly fluent: readonly (readonly string[])[];
+}
+
+function ran(errors: readonly string[], runs: readonly Run[]): Pages {
+  return { errors, runs, taken: [], misstated: [], fluent: [] };
+}
+
+export async function probeSlice(config: SliceConfig, folder: string, model: ContractTable, width: number): Promise<string> {
   const watched = watchedOf(listened(model, config), Object.keys(config.inPlaceOf ?? {}));
   const checks = fluentChecks(model, config);
   const returned = returnedMembers(model, config);
   const scalars = scalarCalls(generate(model, { ...config, input: null }));
-  const answersNull = new Set<string>();
-  const answered = new Map([...returned.keys()].map((method) => [method, new Set<string>()]));
   const input = config.generic === "TValue" ? undefined : config.input;
   const writesNull = input !== undefined && membersOf(model, typeId(model, config.root.module, config.root.name)).find((member) => member.name === input.value)?.writesNull === true;
   const scenes = scenesOf(
@@ -147,38 +186,42 @@ export async function probeSlice(config: SliceConfig, folder: string, model: Con
     watched.map((entry) => entry.name),
     writesNull,
   );
-  const errors: string[] = [];
-  const stated: string[] = [];
-  const seen: Call[] = [];
-  const reads: Described[] = [];
-  const browser = await launch();
-  const { nulls, fluent } = await (async () => {
-    try {
-      const { page } = await openPage(browser, setupOf(config, { options: config.options, inject: config.inject ?? [] }, []), errors);
-      for (const name of await answeredNulls(page, scalars)) answersNull.add(name);
-      const taken = await takenNulls(page, config.takesNull ?? []);
-      stated.push(...(await misstatedLiterals(page, config.literals ?? {})));
-      const answers = await fluentAnswers(page, checks);
-      await page.close();
-      for (const scene of scenes) {
-        const result = await run(browser, config, errors, watched.filter((entry) => !entry.alone), scene, false, [...returned.keys()], scalars);
-        seen.push(...result.found);
-        for (const name of result.answersNull) answersNull.add(name);
-        reads.push(...result.reads);
-        for (const [method, keys] of result.answers) for (const key of keys) answered.get(method)?.add(key);
-      }
-      for (const entry of probedAlone(watched, config.unraisable ?? {})) {
-        for (const scene of scenes) {
-          const result = await run(browser, config, errors, [entry], scene, true, [], []);
-          seen.push(...result.found);
-          if (result.found.length > 0) break;
-        }
-      }
-      return { nulls: taken, fluent: answers };
-    } finally {
-      await browser.close();
+  const opening = async (browser: Browser): Promise<Pages> => {
+    const errors: string[] = [];
+    const { page } = await openPage(browser, setupOf(config, { options: config.options, inject: config.inject ?? [] }, []), errors);
+    const answersNull = await answeredNulls(page, scalars);
+    const taken = await takenNulls(page, config.takesNull ?? []);
+    const misstated = await misstatedLiterals(page, config.literals ?? {});
+    const fluent = await fluentAnswers(page, checks);
+    await page.close();
+    return { errors, runs: [{ found: [], reads: [], answers: [], answersNull }], taken, misstated, fluent };
+  };
+  const shared = (scene: Scene) => async (browser: Browser): Promise<Pages> => {
+    const errors: string[] = [];
+    const result = await run(browser, config, errors, watched.filter((entry) => !entry.alone), scene, false, [...returned.keys()], scalars);
+    return ran(errors, [result]);
+  };
+  const alone = (entry: WatchEntry) => async (browser: Browser): Promise<Pages> => {
+    const errors: string[] = [];
+    const runs: Run[] = [];
+    for (const scene of scenes) {
+      const result = await run(browser, config, errors, [entry], scene, true, [], []);
+      runs.push(result);
+      if (result.found.length > 0) break;
     }
-  })();
+    return ran(errors, runs);
+  };
+  const pages = await onBrowsers([opening, ...scenes.map(shared), ...probedAlone(watched, config.unraisable ?? {}).map(alone)], width, launch, (browser) => browser.close());
+  const runs = pages.flatMap((each) => each.runs);
+  const errors = pages.flatMap((each) => each.errors);
+  const stated = pages.flatMap((each) => each.misstated);
+  const nulls = pages.flatMap((each) => each.taken);
+  const fluent = pages.flatMap((each) => each.fluent);
+  const seen = runs.flatMap((result) => result.found);
+  const reads = runs.flatMap((result) => result.reads);
+  const answersNull = new Set(runs.flatMap((result) => result.answersNull));
+  const answered = new Map([...returned.keys()].map((method) => [method, new Set<string>()]));
+  for (const [method, keys] of runs.flatMap((result) => result.answers)) for (const key of keys) answered.get(method)?.add(key);
   stated.push(...returnsProblems(returned, answered));
   if (errors.length > 0) throw new Error("the page threw: " + errors.join("; "));
   if (stated.length > 0) throw new Error("the probe input states what EJ2 does not: " + stated.join("; "));
